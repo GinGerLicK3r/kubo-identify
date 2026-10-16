@@ -1,0 +1,377 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.65in,headheight=14pt,headsep=12pt,footskip=23pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,booktabs,multicol,microtype,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Sparse Identification of Two-Band Kubo Geometry: Supplementary Material},pdfauthor={Q1-2B project documentation}}
+\graphicspath{{artifacts/paper_build/}}
+\definecolor{inkblue}{RGB}{35,66,88}
+\definecolor{inkgreen}{RGB}{29,104,88}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize Q1\_2B \quad SUPPLEMENTARY MATERIAL}
+\fancyhead[R]{\footnotesize\nouppercase{\leftmark}}
+\fancyfoot[L]{\scriptsize Frozen evidence through Q1\_2B\_T006 \quad 16 October 2026}
+\fancyfoot[R]{\small S\thepage}
+\renewcommand{\headrulewidth}{0.3pt}\renewcommand{\footrulewidth}{0.3pt}
+\renewcommand{\theequation}{S\arabic{equation}}
+\setlength{\columnsep}{20pt}\setlength{\parindent}{1em}\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\secname}[1]{\par\vspace{6pt}\noindent{\bfseries\large #1}\par\vspace{5pt}}
+\newcommand{\subname}[1]{\par\vspace{5pt}\noindent{\bfseries #1}\par\vspace{3pt}}
+\newcommand{\figcap}[1]{{\small\noindent #1\par}\vspace{6pt}}
+\newcommand{\dd}{\mathrm{d}}\newcommand{\ii}{\mathrm{i}}
+\newcommand{\FD}{\mathrm{FD}}\newcommand{\BZ}{\mathrm{BZ}}
+\newcommand{\kvec}{\mathbf{k}}\newcommand{\qvec}{\mathbf{q}}
+\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Real}{Re}
+\newcommand{\colstart}{\begin{multicols}{2}\raggedcolumns}
+\newcommand{\colend}{\end{multicols}}
+\begin{document}
+\markboth{Physics system}{}
+\begin{center}
+{\fontsize{17}{20}\selectfont\bfseries Sparse Identification of Quantum-Geometric\\
+Contributions to a Two-Band Kubo Response\par}
+\vspace{7pt}
+{\small Supplementary methods and conference-style research overview\\
+Numerical evidence for a fixed sparse model; scientific review of the final test remains pending}
+\end{center}
+\noindent\textbf{Abstract.} We study the first spatial-gradient contribution to the reduced static
+interband conductivity of a two-dimensional two-band insulator. Independent matrix Kubo labels
+and numerical projector geometry define a supervised coefficient-identification problem.
+LASSO selects three of twelve energy/geometric candidates, followed by an unpenalized
+least-squares refit. Frozen predictions on two reserved Hamiltonians differ from direct
+Kubo labels by $0.0801\%$ and $0.1007\%$ in relative $L^2$ norm. The selected structure agrees
+with the supplied Nguyen--Kozii manuscript. This is sparse linear regression with no trained neural network.
+
+\secname{S1. Physical system and Hamiltonian}
+The system is clean, periodic, noninteracting, and insulating at zero temperature. The valence
+band $V$ is occupied and the conduction band $C$ is empty, with chemical potential $\mu=0$.
+We use $e=\hbar=a_{\mathrm{lattice}}=1$ and the Brillouin zone $[-\pi,\pi)^2$.
+The two orbitals form a $2\times2$ Bloch Hamiltonian,
+\begin{equation}\label{eq:ham}
+ H(\kvec)=d_0(\kvec)I+\mathbf d(\kvec)\cdot\boldsymbol\sigma,
+\end{equation}
+where $\boldsymbol\sigma$ denotes the Pauli matrices. The numerical family is
+\begin{equation}\label{eq:family}
+\begin{aligned}
+ d_0(\kvec)&=a\sin k_x+b\sin k_y+c\sin(k_x+k_y),\\
+ d_x(\kvec)&=s\bigl[t_x\sin k_x+u\sin(k_x+k_y)\bigr],\\
+ d_y(\kvec)&=s\bigl[t_y\sin k_y+v\sin(k_x-k_y)\bigr],\\
+ d_z(\kvec)&=s\bigl[m+z_x\cos k_x+z_y\cos k_y+z_m\cos(k_x+k_y)\bigr].
+\end{aligned}
+\end{equation}
+The twelve real parameters are listed in Table SIII. This family supplies eight Hamiltonians
+for the experiment; it is separate from the manuscript's three-band numerical example.
+\colstart
+\subname{A. Energies and band slopes}
+The band energies and direct gap are
+\begin{equation}\label{eq:energies}
+\begin{aligned}
+ \epsilon_{V,C}&=d_0\mp|\mathbf d|,\\
+ \Delta&=\epsilon_C-\epsilon_V=2|\mathbf d|>0.
+\end{aligned}
+\end{equation}
+The energy combination entering the response is
+\begin{equation}\label{eq:slopes}
+ S_i=\partial_i\epsilon_V+\partial_i\epsilon_C=2\partial_i d_0.
+\end{equation}
+The scalar tilt $d_0$ changes $S_i$ without changing the eigenspace geometry. Both energy
+and geometry therefore enter the candidate response.
+
+The analytic metric $g_{ij}=\tfrac14\partial_i\mathbf n\cdot\partial_j\mathbf n$, where
+$\mathbf n=\mathbf d/|\mathbf d|$, is evaluated only as a diagnostic. It does not replace
+numerical geometry in the fit or the primary final test.
+\columnbreak
+\subname{B. Numerical quantum metric}
+Let $P$ be the occupied-band projector obtained from numerical eigenvectors.
+On a periodic $N\times N$ mesh, with $N=256$ and $h=2\pi/N$, define
+\begin{equation}\label{eq:fd}
+ P_i(\kvec)=\frac{P(\kvec+h\hat{\mathbf e}_i)-P(\kvec-h\hat{\mathbf e}_i)}{2h}.
+\end{equation}
+The gauge-invariant numerical metric is
+\begin{equation}\label{eq:metric}
+ g_{ij}^{\FD}=\frac12\Real\Tr\!\left(P_iP_j\right).
+\end{equation}
+The derivatives $D_xg_{xy}^{\FD}$ and $D_yg_{xx}^{\FD}$ use the same periodic centered stencil.
+These finite-difference quantities are the actual learning inputs. The label path introduced
+next differentiates the matrix Kubo expression independently of these features.
+\colend
+
+\newpage\markboth{Kubo target}{}
+\secname{S2. Reduced static interband Kubo formula}
+The supplied manuscript [1], Eqs. (3), (4), and (12), fixes the current vertices and local
+momentum routing. Write $\qvec=q_x\hat{\mathbf x}$. The occupied state stays at $\kvec$,
+the empty state is at $\kvec+\qvec$, and each current vertex is at $\kvec+\qvec/2$.
+This routing is part of the definition of the pointwise label. Define
+\begin{equation}\label{eq:current}
+ J_i=\partial_iH,\qquad P=|u_V\rangle\langle u_V|,\qquad Q=I-P.
+\end{equation}
+The ordered amplitude and reduced kernel are
+\begin{align}
+ F_{ij}(\kvec,\qvec)
+ &=\Tr\!\left[P(\kvec)J_i\!\left(\kvec+\frac{\qvec}{2}\right)
+ Q(\kvec+\qvec)J_j\!\left(\kvec+\frac{\qvec}{2}\right)\right],\label{eq:F}\\
+ G_{ij}(\kvec,\qvec)
+ &=\frac{F_{ij}(\kvec,\qvec)}{\bigl[\epsilon_V(\kvec)-\epsilon_C(\kvec+\qvec)\bigr]^2},\label{eq:G}\\
+ K_{ij}(\kvec,\qvec)
+ &=-\ii\bigl[G_{ij}(\kvec,\qvec)-G_{ji}(\kvec,-\qvec)\bigr].\label{eq:K}
+\end{align}
+The symmetric channel and its local first-order coefficient are
+\begin{equation}\label{eq:sym}
+ K_S=\frac{K_{xy}+K_{yx}}{2},\qquad
+ Y_K=\left.\frac{1}{\ii}\frac{\partial K_S}{\partial q_x}\right|_{q_x=0}.
+\end{equation}
+The corresponding reduced conductivity is
+\begin{equation}\label{eq:sigma}
+ \sigma_S^{\mathrm{red}}=\ii q_x\int_{\BZ}\frac{\dd^2k}{(2\pi)^2}\,Y_K(\kvec)+\mathcal O(q_x^3).
+\end{equation}
+\colstart
+\subname{A. Labels independent of metric features}
+The code differentiates Eq.~\eqref{eq:K} directly at $q_x=0$. All matrices below are at
+$\kvec$; a prime means $\partial_{q_x}$ at zero, and $J_{i,x}=\partial_xJ_i$. Then
+\begin{equation}\label{eq:qder}
+ Q_x^{\mathrm{eig}}=\frac{PJ_xQ+QJ_xP}{\Delta},
+\end{equation}
+\begin{equation}\label{eq:fder}
+\begin{aligned}
+ F'_{ij}=\Tr\!\Bigl\{P\Bigl[&\tfrac12J_{i,x}QJ_j+J_iQ_x^{\mathrm{eig}}J_j\\[-1pt]
+             &+\tfrac12J_iQJ_{j,x}\Bigr]\Bigr\},
+\end{aligned}
+\end{equation}
+\begin{align}
+ G'_{ij}&=\frac{F'_{ij}}{\Delta^2}-\frac{2\epsilon_{C,x}F_{ij}}{\Delta^3},\label{eq:gder}\\
+ Y_K&=-\bigl(G'_{xy}+G'_{yx}\bigr).\label{eq:target}
+\end{align}
+Here $\epsilon_{C,x}=\langle u_C|J_x|u_C\rangle$. No quantum metric or candidate coefficient
+enters this label path. Earlier calibration also compared it with centered finite-$q$
+differences of the ordered amplitudes.
+\columnbreak
+\subname{B. Which conductivity is represented?}
+The symmetric kernel is imaginary and odd in $q_x$:
+$K_S=\ii q_xY_K+\mathcal O(q_x^3)$. The antisymmetric $xy/yx$ channel is even in $q_x$,
+and its first-order coefficient vanishes in this target.
+
+Equation~\eqref{eq:sigma} gives the corresponding reduced conductivity contribution.
+The source's common $e^2/\hbar$ prefactor is unity in our convention. The experiment fits
+the local coefficient $Y_K(\kvec)$ before Brillouin-zone integration.
+
+The source has already removed a full-derivative term before its Eq. (12). The calculation
+therefore covers that reduced static interband paramagnetic kernel. It does not compute
+a completed dc response with every diamagnetic and intraband term, a finite-frequency
+optical response, second-order $q$ terms, or a three-band extension.
+
+Re-centering both states about $\kvec$ would change the local target by derivative terms.
+Keeping the manuscript's routing is essential for a pointwise geometric formula.
+\colend
+
+\newpage\markboth{Learning model}{}
+\secname{S3. Model setup: LASSO selection and least-squares refit}
+There are twelve candidate inputs, twelve scalar linear weights, and one scalar output
+per momentum point. No hidden layer, activation, neural optimizer, or trained neural
+network is used. The supplied energy basis represents coefficient functions using a finite set of constants.
+\begin{center}
+\begin{tikzpicture}[>=Latex,box/.style={draw=inkblue,rounded corners=3pt,fill=inkblue!4,
+ align=center,font=\small,minimum height=13mm,inner sep=5pt}]
+\node[box,text width=29mm] (ham) at (0,0) {Hamiltonian $H(\kvec)$\\and its derivatives};
+\node[box,text width=44mm] (label) at (5,0) {Independent Kubo path\\supervised labels $Y_K$};
+\node[box,text width=29mm] (geom) at (0,-2) {Energies and numerical $P$\\4 geometric blocks\\$\times$ 3 energy weights};
+\node[box,text width=44mm] (fit) at (5,-2) {12 columns $X$; training RMS\\LASSO: 31 penalties\\7 distinct support refits};
+\node[box,text width=37mm,draw=inkgreen] (freeze) at (10.5,-2) {H5/H6 select support\\3 coefficients frozen\\H7/H8: prediction only};
+\draw[->] (ham)--(label);\draw[->] (ham)--(geom);
+\draw[->] (geom)--(fit);\draw[->] (label)--(fit);\draw[->] (fit)--(freeze);
+\end{tikzpicture}
+\end{center}
+\figcap{\textbf{FIG. S1.} Actual learning architecture. The Hamiltonian supplies two independent
+computational paths. Labels supervise coefficient selection; geometric features do not enter
+the Kubo-label formula. The final predictor is $X\boldsymbol\beta$, with three nonzero weights.}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{0.94\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule Block $B_\alpha$ & Definition & Energy weights applied to each block\\\midrule
+$M_x$ & $(S_x/E_0)g_{xy}^{\FD}$ & $E_0/\Delta,\quad1,\quad\Delta/E_0$\\
+$M_y$ & $(S_y/E_0)g_{xx}^{\FD}$ & $E_0/\Delta,\quad1,\quad\Delta/E_0$\\
+$D_x$ & $D_xg_{xy}^{\FD}$ & $E_0/\Delta,\quad1,\quad\Delta/E_0$\\
+$D_y$ & $D_yg_{xx}^{\FD}$ & $E_0/\Delta,\quad1,\quad\Delta/E_0$\\\bottomrule
+\end{tabular*}
+\end{center}
+\figcap{\textbf{TABLE SI.} Twelve fixed candidates
+$X_{\alpha r}=B_\alpha(\Delta/E_0)^r$, $r=-1,0,1$, with $E_0=1$.
+The block labels $D_x,D_y$ denote metric-derivative blocks; within their definitions,
+$D_i$ is the centered difference operator. Columns are ordered block by block, starting at index zero.}
+\colstart
+\subname{A. Objective and coefficient functions}
+The model is $\widehat Y=\sum_\alpha B_\alpha C_\alpha(\Delta)$, with
+\begin{equation}\label{eq:functions}
+ C_\alpha(\Delta)=\sum_{r=-1}^{1}\beta_{\alpha r}\left(\frac{\Delta}{E_0}\right)^r.
+\end{equation}
+Training-only column RMS scaling is
+\begin{equation}\label{eq:scale}
+ Z_{nj}=\frac{X_{nj}}{s_j},\qquad s_j^2=\frac1M\sum_{n=1}^M X_{nj}^2.
+\end{equation}
+LASSO minimizes [2]
+\begin{equation}\label{eq:lasso}
+ \min_{\mathbf b}\left\{\frac{\|Z\mathbf b-\mathbf y\|_2^2}{2M}
+                       +\lambda\|\mathbf b\|_1\right\}.
+\end{equation}
+Here $y_n=\Real Y_{K,n}$. Columns are not centered and the response is not rescaled.
+There is no intercept or sign constraint; $\beta_j=b_j/s_j$.
+
+The fixed path is $\lambda_r=\lambda_{\max}10^{-5r/30}$, $r=0,\ldots,30$, with
+$\lambda_{\max}=\max_j|Z_j^{\mathsf T}\mathbf y|/M$.
+Cyclic coordinate descent uses KKT checks and active-set acceleration.
+\columnbreak
+\subname{B. Whole-Hamiltonian splits and freeze}
+H1--H4 provide $262{,}144$ training rows; H5/H6 provide $131{,}072$ validation rows.
+Each Hamiltonian uses $65{,}536$ momentum points. No random momentum split is used.
+
+Each distinct nonempty LASSO support receives an unpenalized OLS refit. Require relative
+$L^2$ error below $1\%$ on both validation Hamiltonians; then select the smallest support,
+lowest equal-Hamiltonian RMS error, and larger first $\lambda$ for ties within $10^{-12}$.
+
+The coefficient vector is frozen before inspecting source coefficients or H7/H8 outcomes.
+Final testing adds $131{,}072$ rows and performs zero fits. Full OLS and eleven Ridge fits
+are separate baselines, not the selection rule.
+\colend
+
+\newpage\markboth{Frozen result}{}
+\secname{S4. Learned formula and comparison with Kubo}
+The selected indices are $[0,3,7]$: the inverse-gap $M_x$ and $M_y$ terms and the unweighted
+$D_x$ term. The other nine coefficients are exactly zero in the saved vector. The frozen result is
+\begin{equation}\label{eq:learned}
+\begin{aligned}
+ \widehat Y={}&1.00069951\,\frac{S_x}{\Delta}g_{xy}^{\FD}
+              -1.00045014\,\frac{S_y}{\Delta}g_{xx}^{\FD}\\
+             &-1.00143632\,D_xg_{xy}^{\FD}.
+\end{aligned}
+\end{equation}
+After selection was frozen, comparison with the two-band reduction of the supplied manuscript gave
+\begin{equation}\label{eq:source}
+ Y_{\mathrm{source}}=\frac{S_x}{\Delta}g_{xy}-\frac{S_y}{\Delta}g_{xx}-\partial_xg_{xy}.
+\end{equation}
+\noindent\includegraphics[width=\linewidth]{full_grid_errors.pdf}
+\figcap{\textbf{FIG. S2.} Full-grid prediction errors against independent Kubo labels at $N=256$
+($65{,}536$ points per Hamiltonian). Bars show $100R_H$; values are percentages.
+H5/H6 selected the model. H7/H8 were reserved until the coefficient vector was frozen.
+These are deterministic numerical discrepancies, not statistical error bars.}
+\noindent\includegraphics[width=\linewidth]{coefficient_witness.pdf}
+\figcap{\textbf{FIG. S3.} (a) Relative magnitude deviations of the three fitted coefficients from
+$(1,-1,-1)$. (b) The four saved witness points from each final-test Hamiltonian, compared with
+the identity line. Panel (b) contains only eight audit witnesses; full-grid accuracy is
+quantified in Fig. S2 and Table SII.}
+The selected three-column scaled design has rank $3$ and condition number $1.094$,
+compared with rank $12$ and condition number $199.4$ for the complete scaled library.
+The validation aggregate is $0.0955532\%$; the frozen final-test aggregate is $0.0909706\%$.
+These results establish coefficient recovery within the prescribed library and Hamiltonian family.
+
+\newpage\markboth{Validation and parameters}{}
+\secname{S5. Numerical comparison and limits of the claim}
+For each Hamiltonian, the relative error and the equal-Hamiltonian final aggregate are
+\begin{equation}\label{eq:error}
+ R_H=\frac{\|X_H\boldsymbol\beta-\mathbf Y_{K,H}\|_2}{\|\mathbf Y_{K,H}\|_2},
+ \qquad R_{\mathrm{final}}=\sqrt{\frac{R_{H7}^2+R_{H8}^2}{2}}.
+\end{equation}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule Predictor versus direct Kubo & H7: relative $L^2$ & H8: relative $L^2$\\\midrule
+Frozen sparse model, FD geometry & $8.006531\times10^{-4}$ & $1.007018\times10^{-3}$\\
+Source coefficients, FD geometry & $1.101705\times10^{-3}$ & $1.546788\times10^{-3}$\\
+Source coefficients, analytic geometry & $7.251123\times10^{-16}$ & $6.410903\times10^{-16}$\\
+Full OLS baseline, FD geometry & $5.805998\times10^{-4}$ & $1.127167\times10^{-3}$\\
+Selected Ridge baseline, FD geometry & $5.806398\times10^{-4}$ & $1.127455\times10^{-3}$\\\bottomrule
+\end{tabular*}
+\end{center}
+\figcap{\textbf{TABLE SII.} Dimensionless relative errors, not percentages. The analytic comparison
+diagnoses the formula and label path. The learned predictor uses finite-difference geometry;
+its coefficient offsets therefore do not contradict analytic agreement at floating-point precision.}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\input{artifacts/paper_build/parameter_rows.tex}
+\end{center}
+\figcap{\textbf{TABLE SIII.} Exact parameters of Eq.~\eqref{eq:family}. H1--H4 train; H5/H6 validate;
+H7/H8 are the frozen final test. The minimum direct gaps of H7/H8 are $3.760$ and $3.633$,
+respectively, with $\mu=0$ inside each gap.}
+\colstart
+\subname{A. Why the target is pointwise}
+A periodic total derivative integrates to zero:
+\begin{equation}\label{eq:integral}
+ \int_{\BZ}\frac{\dd^2k}{(2\pi)^2}\,\partial_xg_{xy}=0.
+\end{equation}
+Integrated conductivity alone therefore cannot fix the coefficient of $\partial_xg_{xy}$.
+The local Kubo labels retain that information, subject to the fixed momentum routing.
+\columnbreak
+\subname{B. Scope and scientific status}
+The tensor blocks and three energy weights were supplied. Their selection is not unrestricted
+tensor or function discovery, a universal proof, or a novelty claim. T006 passed its numerical
+gates and awaits scientific review. H1--H8 are now exposed; any later tuning requires a new evaluation protocol.
+\colend
+
+\newpage\markboth{Reproducibility}{}
+\secname{S6. Software, evidence, and exact usage}
+The canonical repository is \texttt{quantum\_geometry\_discovery}, connected to GitHub
+\texttt{GinGerLicK3r/kubo-identify}. The current program is the Q1\_2B workflow described here.
+The commands below inspect frozen results and verify provenance; they do not train a new model
+or execute another physics sweep.
+\subname{A. Run in Windows PowerShell on the current machine}
+{\small
+\begin{verbatim}
+Set-Location "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery"
+$py = "C:\Users\goose\AppData\Local\Programs\Python\Python313\python.exe"
+$env:PYTHONPATH = "$PWD\src"
+$env:PYTHONDONTWRITEBYTECODE = "1"
+$env:OPENBLAS_NUM_THREADS = "1"
+$env:OMP_NUM_THREADS = "1"
+& $py -m qgeom summary
+& $py -m qgeom verify
+& $py -m unittest discover -s tests -p test_evidence.py -v
+\end{verbatim}}
+The explicit Python path selects the tested Python 3.13.1 environment with NumPy 2.2.2.
+On another machine, use Python $\geq3.10$ and NumPy $\geq1.24$; from the repository root,
+install with \texttt{python -m pip install -e .}, then run the same module commands.
+A source checkout containing the frozen workflow packets is required.
+\colstart
+\subname{B. What the commands establish}
+\texttt{summary} prints the model identity, splits, selected terms, coefficients, held-out
+errors, and review state. \texttt{verify} checks packet hashes, frozen coefficient identity,
+saved full-grid sufficient statistics, witness predictions, source integrity, and the historical ledger.
+
+The cleanup audit passed $1{,}364$ checks and four portable tests. All 16 retained Q1 scientific
+modules match the frozen executed-source snapshots. No Hamiltonians were solved and no coefficients
+were refitted to produce this document or its typography revision.
+
+Historical scripts and \texttt{tests/test\_q1*.py} encode previously authorized research tickets.
+They are not ordinary smoke tests. A new scientific run needs a separately authorized ticket,
+preserved budgets, and a valid exposure protocol.
+\subname{C. Scientific execution record}
+T001 established independent Kubo labels and numerical geometry. T002 fitted the calibration
+library. T003 tested frozen transfer. T004 refined the grid to $N=256$. T005 selected the
+twelve-candidate model on H1--H6. T006 evaluated frozen predictions on H7/H8 with two base
+solve blocks, $131{,}072$ samples, zero shifted solves, and zero fits.
+\columnbreak
+\subname{D. Evidence map and reproducible figures}
+\texttt{configs/Q1\_2B\_T005.json} and \texttt{Q1\_2B\_T006.json} define the model family,
+grids, splits, and numerical settings.
+
+\texttt{workflow/outbox/Q1\_2B\_T005/} contains the selection freeze, fit diagnostics, and
+executed source. \texttt{Q1\_2B\_T006/} contains frozen predictions, source diagnostics, and witnesses.
+
+\texttt{workflow/state.json} and \texttt{budget\_ledger.csv} record the review state and cumulative
+historical accounting. Frozen packets preserve prior provenance even where retired branches are mentioned.
+
+\texttt{docs/paper/make\_figures.py} reads saved outputs. \texttt{supplement.tex} typesets native
+LaTeX mathematics; \texttt{build\_pdf.py} assembles the PDF. See the adjacent build instructions.
+\subname{References}
+{\small
+\noindent[1] P. Nguyen and V. Kozii, \textit{Quantum Geometry Description of Conductivity in an
+Inhomogenous Electric Field}, user-supplied manuscript, Eqs. (3), (4), and (12).
+The repository preserves the supplied PDF and source contract; no publication status is assumed.
+
+\noindent[2] R. Tibshirani, Regression Shrinkage and Selection Via the Lasso,
+\textit{J. R. Stat. Soc. B} \textbf{58}, 267--288 (1996).
+\href{https://doi.org/10.1111/j.2517-6161.1996.tb02080.x}{doi:10.1111/j.2517-6161.1996.tb02080.x}.}
+\colend
+\end{document}

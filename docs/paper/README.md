@@ -8,19 +8,28 @@ From the repository root, use a Python environment with NumPy and Matplotlib:
 python docs/paper/make_figures.py
 ```
 
-Then use an environment with ReportLab:
+Then use Python and a LaTeX installation with `pdflatex`:
 
 ```powershell
 python docs/paper/build_pdf.py
 ```
 
 The PDF is written to `output/pdf/two_band_kubo_geometry_supplement.pdf`.
-Equations, plot images, and the layout audit go to ignored `artifacts/paper_build/`.
+Vector plots, generated parameter tables, and compiler logs go to ignored
+`artifacts/paper_build/`.
 `figure_provenance.json` records the exact input hashes and plotted full-grid errors.
-The build defaults to Windows Times New Roman, Arial, and Consolas font files.
-Set `QGEOM_PAPER_FONT_DIR` to another directory containing the named font files if needed.
-The final PDF embeds the fonts. Equations are high-resolution Matplotlib renders;
-the learning architecture is drawn as vector graphics.
+`supplement.tex` is the editable paper source. Its native LaTeX equations use
+Latin Modern text and math fonts, aligned expressions, and automatic numbering.
+The architecture is drawn with TikZ; figures are vector PDFs. The final PDF
+contains no rasterized equation images.
+
+The builder runs `pdflatex` twice to resolve references, with shell escape
+disabled. It locates `pdflatex` on PATH or in the current user's MiKTeX installation;
+set `QGEOM_PDFLATEX` to override the executable. MiKTeX automatic package
+installation is disabled. Required packages are `geometry`, `fontenc`, `lmodern`,
+`amsmath`, `amssymb`, `graphicx`, `booktabs`, `multicol`, `microtype`, `fancyhdr`,
+`tikz`, and `hyperref`. The source includes generated files and plot assets, so
+build it from the repository root using the commands above.
 
 The supplement deliberately describes LASSO selection and least-squares refitting.
 There is no trained neural network in this project. Four saved witnesses per final
