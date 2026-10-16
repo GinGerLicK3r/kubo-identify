@@ -1,0 +1,4023 @@
+{
+  "schema_version": 1,
+  "package_version": "0.1.0",
+  "created_utc": "2026-10-16T03:52:05.444005+00:00",
+  "name": "Custom one-dimensional susceptibility",
+  "status": "VALIDATED_ON_HELD_OUT_MODELS",
+  "mode": "pointwise",
+  "candidate_integrand": "(2) * sum(m!=0, (E[m]-E[0])^-1 * real(T[0,m;0,0]))",
+  "reference": {
+    "name": "Symmetric ground-state susceptibility",
+    "units": "inverse energy",
+    "convention": "hbar=1; frequency in energy units",
+    "callback": {
+      "module": "kubo_user_problem",
+      "qualname": "reference",
+      "source_sha256": "f8ab3ee21447ed2aa56f2f8c9488b35cc8b9c41cec5b6fa08cb6683bc1ff54d6",
+      "source": "def reference(context, frequency):\n    energies, states = np.linalg.eigh(context.h)\n    ground = states[:, 0]\n    p = np.outer(ground, ground.conj())\n    q = np.eye(len(ground))-p\n    shifted = context.h-energies[0]*np.eye(len(ground))\n    v = q @ context.dh[0] @ ground\n    return sum(np.vdot(v, np.linalg.solve(shifted + sign*frequency*q + p, v)) for sign in (-1, 1))\n"
+    }
+  },
+  "target": {
+    "rule": "derivative",
+    "order": 2,
+    "at": 0.0,
+    "steps": [
+      0.04,
+      0.02,
+      0.01
+    ],
+    "radius": 3,
+    "taylor_coefficient": true,
+    "atol": 1e-07,
+    "rtol": 1e-05,
+    "strict": true
+  },
+  "gap_tolerance": 1e-08,
+  "fit": {
+    "expressions": [
+      "sum(m!=0, (E[m]-E[0])^-1 * real(T[0,m;0,0]))",
+      "g[0;0,0]",
+      "1.0"
+    ],
+    "coefficients": [
+      2.000000000006352,
+      0.0,
+      0.0
+    ],
+    "support": [
+      0
+    ],
+    "options": {
+      "method": "stlsq",
+      "threshold": 0.001,
+      "real_coefficients": true,
+      "max_iterations": 100,
+      "rcond": 1e-10,
+      "balance_models": true
+    },
+    "diagnostics": {
+      "full_design": {
+        "rank": 3,
+        "columns": 3,
+        "condition": 10.701375292418932,
+        "singular_values": [
+          11.722248832789534,
+          2.3214195769992094,
+          1.0953964805900984
+        ],
+        "null_directions_scaled": []
+      },
+      "active_design": {
+        "rank": 1,
+        "columns": 1,
+        "condition": 1.0,
+        "singular_values": [
+          6.928203230275509
+        ],
+        "null_directions_scaled": []
+      },
+      "column_rms": [
+        0.03352023936390758,
+        0.09245884425238951,
+        1.0
+      ],
+      "response_rms": 0.06704047872802806,
+      "scaled_coefficients": [
+        1.0000000000000002,
+        0.0,
+        0.0
+      ],
+      "zero_columns": [],
+      "support_history": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0
+        ]
+      ],
+      "warnings": [],
+      "threshold_definition": "Absolute scaled coefficient: column RMS contribution / response RMS",
+      "intercept": "None unless explicitly supplied as a constant candidate",
+      "training_rmse": 8.759592494309653e-13
+    }
+  },
+  "library": [
+    {
+      "expression": "sum(m!=0, (E[m]-E[0])^-1 * real(T[0,m;0,0]))",
+      "units": "energy^-1*momentum^-2",
+      "callback": {
+        "module": "kubo_identify.features",
+        "qualname": "spectral_geometry.<locals>.evaluate",
+        "source_sha256": "f5c1d7be033057f407896c003d99da88b4b4ac4d61802b8255de8de5244bf6a3",
+        "source": "    def evaluate(c):\n        c._band(n)\n        c._axis(i)\n        c._axis(j)\n        return sum(c.gap(n, m)**power * extract(c.pair_tensor(n, m, i, j))\n                   for m in range(len(c.energies)) if m != n)\n"
+      }
+    },
+    {
+      "expression": "g[0;0,0]",
+      "units": "momentum^-2",
+      "callback": {
+        "module": "kubo_identify.features",
+        "qualname": "metric.<locals>.<lambda>",
+        "source_sha256": "15c4f31cb83a78511b6ef170b9af9d92ec2e77795d15408a48e699e45defdf3d",
+        "source": "    return Candidate(f\"g[{n};{i},{j}]\", lambda c: c.qgt(n, i, j).real, \"momentum^-2\")\n"
+      }
+    },
+    {
+      "expression": "1.0",
+      "units": "1",
+      "callback": {
+        "module": "kubo_identify.features",
+        "qualname": "constant.<locals>.<lambda>",
+        "source_sha256": "24762ed67b8183785fe38aee43c6305f41f29e500ef06f5ebe60073702967d2d",
+        "source": "    return Candidate(label, lambda c: value, \"1\")\n"
+      }
+    }
+  ],
+  "training_cases": [
+    {
+      "case": "train_0",
+      "model": "train_0",
+      "momentum_dimension": 1,
+      "metadata": {
+        "mass": 0.8,
+        "hopping": 0.6
+      },
+      "parameters": {},
+      "points": [
+        [
+          -3.141592653589793
+        ],
+        [
+          -2.6179938779914944
+        ],
+        [
+          -2.0943951023931957
+        ],
+        [
+          -1.5707963267948966
+        ],
+        [
+          -1.0471975511965979
+        ],
+        [
+          -0.5235987755982991
+        ],
+        [
+          0.0
+        ],
+        [
+          0.5235987755982987
+        ],
+        [
+          1.0471975511965974
+        ],
+        [
+          1.5707963267948966
+        ],
+        [
+          2.094395102393195
+        ],
+        [
+          2.617993877991494
+        ]
+      ],
+      "weights": [
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333
+      ],
+      "hamiltonian": {
+        "module": "kubo_user_problem",
+        "qualname": "model.<locals>.h",
+        "source_sha256": "f89a73e79483ac533de621e2dd2ed22a6dc76cdba0696ea2dae1b1af6e0866d0",
+        "source": "    def h(k):\n        return np.array([[mass, hopping*np.exp(-1j*k[0])],\n                         [hopping*np.exp(1j*k[0]), -mass]])\n"
+      },
+      "derivative": {
+        "method": "five-point matrix finite difference",
+        "step": 0.0001
+      }
+    },
+    {
+      "case": "train_1",
+      "model": "train_1",
+      "momentum_dimension": 1,
+      "metadata": {
+        "mass": 1.3,
+        "hopping": 0.9
+      },
+      "parameters": {},
+      "points": [
+        [
+          -3.141592653589793
+        ],
+        [
+          -2.6179938779914944
+        ],
+        [
+          -2.0943951023931957
+        ],
+        [
+          -1.5707963267948966
+        ],
+        [
+          -1.0471975511965979
+        ],
+        [
+          -0.5235987755982991
+        ],
+        [
+          0.0
+        ],
+        [
+          0.5235987755982987
+        ],
+        [
+          1.0471975511965974
+        ],
+        [
+          1.5707963267948966
+        ],
+        [
+          2.094395102393195
+        ],
+        [
+          2.617993877991494
+        ]
+      ],
+      "weights": [
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333
+      ],
+      "hamiltonian": {
+        "module": "kubo_user_problem",
+        "qualname": "model.<locals>.h",
+        "source_sha256": "f89a73e79483ac533de621e2dd2ed22a6dc76cdba0696ea2dae1b1af6e0866d0",
+        "source": "    def h(k):\n        return np.array([[mass, hopping*np.exp(-1j*k[0])],\n                         [hopping*np.exp(1j*k[0]), -mass]])\n"
+      },
+      "derivative": {
+        "method": "five-point matrix finite difference",
+        "step": 0.0001
+      }
+    },
+    {
+      "case": "train_2",
+      "model": "train_2",
+      "momentum_dimension": 1,
+      "metadata": {
+        "mass": 1.8,
+        "hopping": 0.7
+      },
+      "parameters": {},
+      "points": [
+        [
+          -3.141592653589793
+        ],
+        [
+          -2.6179938779914944
+        ],
+        [
+          -2.0943951023931957
+        ],
+        [
+          -1.5707963267948966
+        ],
+        [
+          -1.0471975511965979
+        ],
+        [
+          -0.5235987755982991
+        ],
+        [
+          0.0
+        ],
+        [
+          0.5235987755982987
+        ],
+        [
+          1.0471975511965974
+        ],
+        [
+          1.5707963267948966
+        ],
+        [
+          2.094395102393195
+        ],
+        [
+          2.617993877991494
+        ]
+      ],
+      "weights": [
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333
+      ],
+      "hamiltonian": {
+        "module": "kubo_user_problem",
+        "qualname": "model.<locals>.h",
+        "source_sha256": "f89a73e79483ac533de621e2dd2ed22a6dc76cdba0696ea2dae1b1af6e0866d0",
+        "source": "    def h(k):\n        return np.array([[mass, hopping*np.exp(-1j*k[0])],\n                         [hopping*np.exp(1j*k[0]), -mass]])\n"
+      },
+      "derivative": {
+        "method": "five-point matrix finite difference",
+        "step": 0.0001
+      }
+    },
+    {
+      "case": "train_3",
+      "model": "train_3",
+      "momentum_dimension": 1,
+      "metadata": {
+        "mass": 1.1,
+        "hopping": 1.2
+      },
+      "parameters": {},
+      "points": [
+        [
+          -3.141592653589793
+        ],
+        [
+          -2.6179938779914944
+        ],
+        [
+          -2.0943951023931957
+        ],
+        [
+          -1.5707963267948966
+        ],
+        [
+          -1.0471975511965979
+        ],
+        [
+          -0.5235987755982991
+        ],
+        [
+          0.0
+        ],
+        [
+          0.5235987755982987
+        ],
+        [
+          1.0471975511965974
+        ],
+        [
+          1.5707963267948966
+        ],
+        [
+          2.094395102393195
+        ],
+        [
+          2.617993877991494
+        ]
+      ],
+      "weights": [
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.08333333333333333
+      ],
+      "hamiltonian": {
+        "module": "kubo_user_problem",
+        "qualname": "model.<locals>.h",
+        "source_sha256": "f89a73e79483ac533de621e2dd2ed22a6dc76cdba0696ea2dae1b1af6e0866d0",
+        "source": "    def h(k):\n        return np.array([[mass, hopping*np.exp(-1j*k[0])],\n                         [hopping*np.exp(1j*k[0]), -mass]])\n"
+      },
+      "derivative": {
+        "method": "five-point matrix finite difference",
+        "step": 0.0001
+      }
+    }
+  ],
+  "validation_cases": [
+    {
+      "case": "held_out",
+      "model": "held_out",
+      "momentum_dimension": 1,
+      "metadata": {
+        "mass": 1.5,
+        "hopping": 1.1
+      },
+      "parameters": {},
+      "points": [
+        [
+          -3.141592653589793
+        ],
+        [
+          -2.771993517873347
+        ],
+        [
+          -2.4023943821569005
+        ],
+        [
+          -2.0327952464404544
+        ],
+        [
+          -1.663196110724008
+        ],
+        [
+          -1.2935969750075618
+        ],
+        [
+          -0.9239978392911157
+        ],
+        [
+          -0.5543987035746691
+        ],
+        [
+          -0.18479956785822305
+        ],
+        [
+          0.18479956785822305
+        ],
+        [
+          0.5543987035746696
+        ],
+        [
+          0.9239978392911157
+        ],
+        [
+          1.2935969750075618
+        ],
+        [
+          1.6631961107240079
+        ],
+        [
+          2.032795246440455
+        ],
+        [
+          2.402394382156901
+        ],
+        [
+          2.771993517873347
+        ]
+      ],
+      "weights": [
+        0.058823529411764705,
+        0.058823529411764705,
+        0.058823529411764705,
+        0.058823529411764705,
+        0.058823529411764705,
+        0.058823529411764705,
+        0.058823529411764705,
+        0.058823529411764705,
+        0.058823529411764705,
+        0.058823529411764705,
+        0.058823529411764705,
+        0.058823529411764705,
+        0.058823529411764705,
+        0.058823529411764705,
+        0.058823529411764705,
+        0.058823529411764705,
+        0.058823529411764705
+      ],
+      "hamiltonian": {
+        "module": "kubo_user_problem",
+        "qualname": "model.<locals>.h",
+        "source_sha256": "f89a73e79483ac533de621e2dd2ed22a6dc76cdba0696ea2dae1b1af6e0866d0",
+        "source": "    def h(k):\n        return np.array([[mass, hopping*np.exp(-1j*k[0])],\n                         [hopping*np.exp(1j*k[0]), -mass]])\n"
+      },
+      "derivative": {
+        "method": "five-point matrix finite difference",
+        "step": 0.0001
+      }
+    }
+  ],
+  "training_data": {
+    "rows": [
+      {
+        "case": "train_0",
+        "model": "train_0",
+        "k": [
+          -3.141592653589793
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_0",
+        "model": "train_0",
+        "k": [
+          -2.6179938779914944
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_0",
+        "model": "train_0",
+        "k": [
+          -2.0943951023931957
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_0",
+        "model": "train_0",
+        "k": [
+          -1.5707963267948966
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_0",
+        "model": "train_0",
+        "k": [
+          -1.0471975511965979
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_0",
+        "model": "train_0",
+        "k": [
+          -0.5235987755982991
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_0",
+        "model": "train_0",
+        "k": [
+          0.0
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_0",
+        "model": "train_0",
+        "k": [
+          0.5235987755982987
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_0",
+        "model": "train_0",
+        "k": [
+          1.0471975511965974
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_0",
+        "model": "train_0",
+        "k": [
+          1.5707963267948966
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_0",
+        "model": "train_0",
+        "k": [
+          2.094395102393195
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_0",
+        "model": "train_0",
+        "k": [
+          2.617993877991494
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_1",
+        "model": "train_1",
+        "k": [
+          -3.141592653589793
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_1",
+        "model": "train_1",
+        "k": [
+          -2.6179938779914944
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_1",
+        "model": "train_1",
+        "k": [
+          -2.0943951023931957
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_1",
+        "model": "train_1",
+        "k": [
+          -1.5707963267948966
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_1",
+        "model": "train_1",
+        "k": [
+          -1.0471975511965979
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_1",
+        "model": "train_1",
+        "k": [
+          -0.5235987755982991
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_1",
+        "model": "train_1",
+        "k": [
+          0.0
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_1",
+        "model": "train_1",
+        "k": [
+          0.5235987755982987
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_1",
+        "model": "train_1",
+        "k": [
+          1.0471975511965974
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_1",
+        "model": "train_1",
+        "k": [
+          1.5707963267948966
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_1",
+        "model": "train_1",
+        "k": [
+          2.094395102393195
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_1",
+        "model": "train_1",
+        "k": [
+          2.617993877991494
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_2",
+        "model": "train_2",
+        "k": [
+          -3.141592653589793
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_2",
+        "model": "train_2",
+        "k": [
+          -2.6179938779914944
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_2",
+        "model": "train_2",
+        "k": [
+          -2.0943951023931957
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_2",
+        "model": "train_2",
+        "k": [
+          -1.5707963267948966
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_2",
+        "model": "train_2",
+        "k": [
+          -1.0471975511965979
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_2",
+        "model": "train_2",
+        "k": [
+          -0.5235987755982991
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_2",
+        "model": "train_2",
+        "k": [
+          0.0
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_2",
+        "model": "train_2",
+        "k": [
+          0.5235987755982987
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_2",
+        "model": "train_2",
+        "k": [
+          1.0471975511965974
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_2",
+        "model": "train_2",
+        "k": [
+          1.5707963267948966
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_2",
+        "model": "train_2",
+        "k": [
+          2.094395102393195
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_2",
+        "model": "train_2",
+        "k": [
+          2.617993877991494
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_3",
+        "model": "train_3",
+        "k": [
+          -3.141592653589793
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_3",
+        "model": "train_3",
+        "k": [
+          -2.6179938779914944
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_3",
+        "model": "train_3",
+        "k": [
+          -2.0943951023931957
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_3",
+        "model": "train_3",
+        "k": [
+          -1.5707963267948966
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_3",
+        "model": "train_3",
+        "k": [
+          -1.0471975511965979
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_3",
+        "model": "train_3",
+        "k": [
+          -0.5235987755982991
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_3",
+        "model": "train_3",
+        "k": [
+          0.0
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_3",
+        "model": "train_3",
+        "k": [
+          0.5235987755982987
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_3",
+        "model": "train_3",
+        "k": [
+          1.0471975511965974
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_3",
+        "model": "train_3",
+        "k": [
+          1.5707963267948966
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_3",
+        "model": "train_3",
+        "k": [
+          2.094395102393195
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "train_3",
+        "model": "train_3",
+        "k": [
+          2.617993877991494
+        ],
+        "parameters": {}
+      }
+    ],
+    "groups": [
+      "train_0",
+      "train_0",
+      "train_0",
+      "train_0",
+      "train_0",
+      "train_0",
+      "train_0",
+      "train_0",
+      "train_0",
+      "train_0",
+      "train_0",
+      "train_0",
+      "train_1",
+      "train_1",
+      "train_1",
+      "train_1",
+      "train_1",
+      "train_1",
+      "train_1",
+      "train_1",
+      "train_1",
+      "train_1",
+      "train_1",
+      "train_1",
+      "train_2",
+      "train_2",
+      "train_2",
+      "train_2",
+      "train_2",
+      "train_2",
+      "train_2",
+      "train_2",
+      "train_2",
+      "train_2",
+      "train_2",
+      "train_2",
+      "train_3",
+      "train_3",
+      "train_3",
+      "train_3",
+      "train_3",
+      "train_3",
+      "train_3",
+      "train_3",
+      "train_3",
+      "train_3",
+      "train_3",
+      "train_3"
+    ],
+    "target_diagnostics": [
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.1800000004181564,
+            "imag": 1.674138143302371e-26
+          },
+          {
+            "real": 0.1800000000081013,
+            "imag": 1.8056149608392068e-25
+          },
+          {
+            "real": 0.18000000000044544,
+            "imag": 6.899903384333124e-25
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.18000000000159247,
+            "imag": 1.8316181536409364e-25
+          },
+          {
+            "real": 0.18000000000032393,
+            "imag": 6.980765105340964e-25
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.18000000041812905,
+            "imag": 2.9393925565162594e-15
+          },
+          {
+            "real": 0.1800000000081075,
+            "imag": 5.155983664708848e-15
+          },
+          {
+            "real": 0.18000000000213545,
+            "imag": -2.6020852139652138e-15
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.18000000000159924,
+            "imag": 5.1911676505531744e-15
+          },
+          {
+            "real": 0.18000000000204067,
+            "imag": -2.7252291644203577e-15
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.1800000004180581,
+            "imag": -3.252606517456517e-16
+          },
+          {
+            "real": 0.18000000000772357,
+            "imag": 6.553399798134611e-15
+          },
+          {
+            "real": 0.1800000000022896,
+            "imag": 4.982511317111168e-14
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.18000000000121033,
+            "imag": 6.662584884640647e-15
+          },
+          {
+            "real": 0.18000000000220334,
+            "imag": 5.051196576433354e-14
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.18000000041713174,
+            "imag": -2.1912802922805916e-27
+          },
+          {
+            "real": 0.1800000000065362,
+            "imag": 1.8932661725304304e-25
+          },
+          {
+            "real": 0.17999999999950167,
+            "imag": 3.1694678147546455e-25
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.1800000000000188,
+            "imag": 1.9236658388074658e-25
+          },
+          {
+            "real": 0.17999999999939,
+            "imag": 3.1897249836788396e-25
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.1800000004170462,
+            "imag": -1.3733227518149734e-15
+          },
+          {
+            "real": 0.18000000000699107,
+            "imag": -1.2600838582442653e-14
+          },
+          {
+            "real": 0.18000000000102517,
+            "imag": -1.2528558437610286e-13
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.18000000000048225,
+            "imag": -1.2779053119436743e-14
+          },
+          {
+            "real": 0.18000000000093047,
+            "imag": -1.2707423113473238e-13
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.18000000041712444,
+            "imag": 7.794208951090245e-15
+          },
+          {
+            "real": 0.1800000000065362,
+            "imag": 9.950566605255858e-15
+          },
+          {
+            "real": 0.18000000000282002,
+            "imag": 2.0816681711721704e-14
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.18000000000001892,
+            "imag": 9.984794504528328e-15
+          },
+          {
+            "real": 0.18000000000276103,
+            "imag": 2.0989159729284654e-14
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.18000000041702113,
+            "imag": -1.7530242338244732e-28
+          },
+          {
+            "real": 0.18000000000658095,
+            "imag": -9.53645183200513e-26
+          },
+          {
+            "real": 0.17999999999951408,
+            "imag": -7.222459843356827e-25
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.18000000000006602,
+            "imag": -9.687545825491905e-26
+          },
+          {
+            "real": 0.17999999999940192,
+            "imag": -7.321964837962483e-25
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.18000000041712136,
+            "imag": -1.3010426069826065e-15
+          },
+          {
+            "real": 0.1800000000065362,
+            "imag": 5.541477770481475e-16
+          },
+          {
+            "real": 0.1800000000011794,
+            "imag": 2.563535803387951e-14
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.18000000000001898,
+            "imag": 5.835952434613341e-16
+          },
+          {
+            "real": 0.1800000000010944,
+            "imag": 2.6033472482400643e-14
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.1800000004172956,
+            "imag": -2.7767622306434334e-15
+          },
+          {
+            "real": 0.18000000000729177,
+            "imag": -1.1757570226065038e-14
+          },
+          {
+            "real": 0.18000000000253633,
+            "imag": -4.703028090426015e-14
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.18000000000078378,
+            "imag": -1.1900122733928873e-14
+          },
+          {
+            "real": 0.18000000000246083,
+            "imag": -4.759016520073944e-14
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.18000000041713252,
+            "imag": -2.585710744891097e-26
+          },
+          {
+            "real": 0.18000000000653935,
+            "imag": -8.589818745739914e-26
+          },
+          {
+            "real": 0.180000000001167,
+            "imag": -1.0980943800676495e-24
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.180000000000022,
+            "imag": -8.68512204734069e-26
+          },
+          {
+            "real": 0.18000000000108174,
+            "imag": -1.1141609862995583e-24
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.1800000004184509,
+            "imag": -4.113944910042224e-15
+          },
+          {
+            "real": 0.1800000000083727,
+            "imag": -1.756407519426519e-14
+          },
+          {
+            "real": 0.18000000000364655,
+            "imag": -1.898558470930174e-14
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.18000000000186353,
+            "imag": -1.7777569325760792e-14
+          },
+          {
+            "real": 0.18000000000357153,
+            "imag": -1.9008148352397556e-14
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.1800000004176464,
+            "imag": 1.9877039828900937e-15
+          },
+          {
+            "real": 0.18000000000710054,
+            "imag": -2.6574999916700283e-14
+          },
+          {
+            "real": 0.180000000002561,
+            "imag": 1.0408340855860855e-14
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.18000000000058394,
+            "imag": -2.7028376169074732e-14
+          },
+          {
+            "real": 0.18000000000248895,
+            "imag": 1.0995378010980874e-14
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.10245779620499115,
+            "imag": -9.063135288872523e-26
+          },
+          {
+            "real": 0.10245779618978416,
+            "imag": -5.301145283085205e-25
+          },
+          {
+            "real": 0.10245779618767169,
+            "imag": -2.050337143881103e-24
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.10245779618954279,
+            "imag": -5.370904517278823e-25
+          },
+          {
+            "real": 0.10245779618763816,
+            "imag": -2.0744676615886042e-24
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.10245779620483773,
+            "imag": -8.504963708608521e-15
+          },
+          {
+            "real": 0.10245779618903478,
+            "imag": -2.240684489803378e-14
+          },
+          {
+            "real": 0.10245779618798005,
+            "imag": -9.444605591429292e-14
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.10245779618878394,
+            "imag": -2.2627509678818306e-14
+          },
+          {
+            "real": 0.10245779618796332,
+            "imag": -9.558953545423354e-14
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.10245779620516232,
+            "imag": 3.903127820947821e-15
+          },
+          {
+            "real": 0.10245779618970709,
+            "imag": 1.170938346284346e-14
+          },
+          {
+            "real": 0.10245779618767169,
+            "imag": -4.43318221638518e-15
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.10245779618946177,
+            "imag": 1.183329228255609e-14
+          },
+          {
+            "real": 0.10245779618763938,
+            "imag": -4.689413417642778e-15
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.10245779620485083,
+            "imag": -8.151562687283796e-26
+          },
+          {
+            "real": 0.10245779619072787,
+            "imag": -1.5426613257655354e-25
+          },
+          {
+            "real": 0.10245779619064459,
+            "imag": -1.4501016462196036e-24
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.1024577961905037,
+            "imag": -1.5542090250835856e-25
+          },
+          {
+            "real": 0.10245779619064327,
+            "imag": -1.4706704638964775e-24
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.10245779620466193,
+            "imag": -6.22813914638896e-15
+          },
+          {
+            "real": 0.10245779618997848,
+            "imag": -3.66219400483993e-14
+          },
+          {
+            "real": 0.10245779619097767,
+            "imag": -8.962737959213512e-14
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.1024577961897454,
+            "imag": -3.71043813325582e-14
+          },
+          {
+            "real": 0.10245779619099353,
+            "imag": -9.046873577536902e-14
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.10245779620443604,
+            "imag": 6.8545670682694745e-15
+          },
+          {
+            "real": 0.10245779618924142,
+            "imag": -1.5516137757348125e-14
+          },
+          {
+            "real": 0.10245779619131072,
+            "imag": -4.606654563982859e-14
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.10245779618900024,
+            "imag": -1.5871228310135707e-14
+          },
+          {
+            "real": 0.10245779619134357,
+            "imag": -4.6551472749074315e-14
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.10245779620483156,
+            "imag": 5.171421489782194e-26
+          },
+          {
+            "real": 0.10245779618990136,
+            "imag": -4.003907350055095e-25
+          },
+          {
+            "real": 0.10245779619097767,
+            "imag": 1.6660742318267788e-24
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.10245779618966437,
+            "imag": -4.0756700405159414e-25
+          },
+          {
+            "real": 0.10245779619099475,
+            "imag": 1.698875263046339e-24
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.10245779620445376,
+            "imag": 9.73372617075876e-15
+          },
+          {
+            "real": 0.10245779618923526,
+            "imag": -3.8067542945046646e-15
+          },
+          {
+            "real": 0.10245779618795539,
+            "imag": 5.204170427930427e-14
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.1024577961889937,
+            "imag": -4.0216825558580525e-15
+          },
+          {
+            "real": 0.10245779618793507,
+            "imag": 5.292818774872981e-14
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.10245779620424868,
+            "imag": -2.698458740408369e-15
+          },
+          {
+            "real": 0.10245779618931233,
+            "imag": -2.491255658555584e-14
+          },
+          {
+            "real": 0.10245779618795539,
+            "imag": -4.201885752921603e-14
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.10245779618907525,
+            "imag": -2.5265161313256592e-14
+          },
+          {
+            "real": 0.10245779618793385,
+            "imag": -4.229038611562334e-14
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.10245779620466348,
+            "imag": 5.241542459135173e-26
+          },
+          {
+            "real": 0.10245779618998464,
+            "imag": -1.8932661725304306e-26
+          },
+          {
+            "real": 0.10245779619430834,
+            "imag": 0.0
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.10245779618975165,
+            "imag": -2.0065171031917895e-26
+          },
+          {
+            "real": 0.10245779619437696,
+            "imag": 3.0051844008419534e-28
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.10245779620514613,
+            "imag": -1.2082830877810688e-14
+          },
+          {
+            "real": 0.10245779618971325,
+            "imag": -2.0816681711721704e-14
+          },
+          {
+            "real": 0.10245779619102702,
+            "imag": -9.483155002006555e-14
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.10245779618946828,
+            "imag": -2.0955314264640926e-14
+          },
+          {
+            "real": 0.10245779619104788,
+            "imag": -9.600638919956308e-14
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.10245779620516539,
+            "imag": 8.830224360354173e-15
+          },
+          {
+            "real": 0.10245779619053975,
+            "imag": 2.2310471371590625e-14
+          },
+          {
+            "real": 0.10245779619069395,
+            "imag": -9.251858538542985e-15
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.1024577961903076,
+            "imag": 2.2524443546372156e-14
+          },
+          {
+            "real": 0.10245779619069639,
+            "imag": -9.7528479021959e-15
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.034009702790984746,
+            "imag": -2.4849118514461895e-26
+          },
+          {
+            "real": 0.034009702789377615,
+            "imag": 9.466330862652153e-27
+          },
+          {
+            "real": 0.03400970278823655,
+            "imag": 1.9213145602716218e-25
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.03400970278935211,
+            "imag": 1.0011020535304757e-26
+          },
+          {
+            "real": 0.03400970278821844,
+            "imag": 1.9503090245834488e-25
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.03400970279109113,
+            "imag": 3.3429566984969746e-16
+          },
+          {
+            "real": 0.03400970278850023,
+            "imag": -1.3853694426203688e-16
+          },
+          {
+            "real": 0.03400970278856962,
+            "imag": 1.9660199394403834e-14
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.034009702788459106,
+            "imag": -1.4604222385111202e-16
+          },
+          {
+            "real": 0.034009702788570725,
+            "imag": 1.9974465050573134e-14
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.03400970279101134,
+            "imag": 1.1444356265124782e-15
+          },
+          {
+            "real": 0.03400970278937144,
+            "imag": -4.637975960076886e-16
+          },
+          {
+            "real": 0.03400970278988955,
+            "imag": 1.3154986359490801e-14
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.03400970278934541,
+            "imag": -4.893251074762626e-16
+          },
+          {
+            "real": 0.034009702789897775,
+            "imag": 1.3371157533387603e-14
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.03400970279077734,
+            "imag": -6.762290981977905e-26
+          },
+          {
+            "real": 0.034009702789067675,
+            "imag": -1.135959703518258e-25
+          },
+          {
+            "real": 0.034009702788378414,
+            "imag": -3.2185524933017314e-25
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.03400970278904054,
+            "imag": -1.143257014713821e-25
+          },
+          {
+            "real": 0.03400970278836747,
+            "imag": -3.251609521710993e-25
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.03400970279076771,
+            "imag": -1.4757196236608269e-15
+          },
+          {
+            "real": 0.03400970278948401,
+            "imag": -9.155485012099826e-15
+          },
+          {
+            "real": 0.03400970278988955,
+            "imag": -2.886387116972523e-14
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.03400970278946363,
+            "imag": -9.277386050011555e-15
+          },
+          {
+            "real": 0.03400970278989599,
+            "imag": -2.917670269603674e-14
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.034009702790871024,
+            "imag": 3.8097659672060124e-16
+          },
+          {
+            "real": 0.034009702789855635,
+            "imag": 1.499813005271616e-15
+          },
+          {
+            "real": 0.03400970278972302,
+            "imag": 5.999252021086464e-15
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.034009702789839516,
+            "imag": 1.5175723133438543e-15
+          },
+          {
+            "real": 0.034009702789720916,
+            "imag": 6.07067168800416e-15
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.03400970279097665,
+            "imag": -1.1657611154932743e-26
+          },
+          {
+            "real": 0.03400970278940074,
+            "imag": -8.993014319519545e-26
+          },
+          {
+            "real": 0.03400970279155489,
+            "imag": 2.2719194070365168e-25
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.03400970278937573,
+            "imag": -9.117256433869168e-26
+          },
+          {
+            "real": 0.03400970279158908,
+            "imag": 2.3222562457506193e-25
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.03400970279077812,
+            "imag": 1.109801390446969e-15
+          },
+          {
+            "real": 0.034009702789064594,
+            "imag": -4.758442868130831e-16
+          },
+          {
+            "real": 0.034009702788378414,
+            "imag": 1.3106799596269222e-14
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.034009702789037394,
+            "imag": -5.010132658172109e-16
+          },
+          {
+            "real": 0.03400970278836752,
+            "imag": 1.3322397118222909e-14
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.034009702790871794,
+            "imag": 7.408714845317621e-16
+          },
+          {
+            "real": 0.03400970278944238,
+            "imag": 4.589789196855307e-15
+          },
+          {
+            "real": 0.03400970278988955,
+            "imag": 1.756407519426519e-14
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.03400970278941969,
+            "imag": 4.650883128796951e-15
+          },
+          {
+            "real": 0.03400970278989665,
+            "imag": 1.7770016241843126e-14
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.03400970279066286,
+            "imag": -2.848664379964768e-26
+          },
+          {
+            "real": 0.03400970278910623,
+            "imag": 9.115726015887258e-27
+          },
+          {
+            "real": 0.034009702788390744,
+            "imag": 1.907290366401026e-25
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.03400970278908152,
+            "imag": 9.712589028832257e-27
+          },
+          {
+            "real": 0.034009702788379385,
+            "imag": 1.9361178760239173e-25
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.03400970279105336,
+            "imag": -8.568208835336843e-16
+          },
+          {
+            "real": 0.03400970278934215,
+            "imag": -1.313089297788001e-15
+          },
+          {
+            "real": 0.03400970278990188,
+            "imag": -5.806504968200152e-15
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.03400970278931499,
+            "imag": -1.3203316535698155e-15
+          },
+          {
+            "real": 0.034009702789910765,
+            "imag": -5.8778290264606624e-15
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.03400970279101134,
+            "imag": 1.513365532427685e-15
+          },
+          {
+            "real": 0.034009702789374534,
+            "imag": 5.8908318038379124e-15
+          },
+          {
+            "real": 0.03400970278988955,
+            "imag": 2.3707887505016388e-14
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.034009702789348555,
+            "imag": 5.960315395447599e-15
+          },
+          {
+            "real": 0.034009702789897726,
+            "imag": 2.39906979129716e-14
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.1669028242181233,
+            "imag": -9.466330862652153e-27
+          },
+          {
+            "real": 0.1669028241975094,
+            "imag": -3.758483957319669e-25
+          },
+          {
+            "real": 0.16690282419599523,
+            "imag": 1.626806488989111e-25
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.1669028241971822,
+            "imag": -3.816639840632259e-25
+          },
+          {
+            "real": 0.1669028241959712,
+            "imag": 1.712287289724171e-25
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.1669028242180863,
+            "imag": 1.1299795975460046e-14
+          },
+          {
+            "real": 0.1669028241983482,
+            "imag": 4.703028090426015e-14
+          },
+          {
+            "real": 0.1669028241989928,
+            "imag": 5.003713492928662e-13
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.1669028241980349,
+            "imag": 4.759743145868555e-14
+          },
+          {
+            "real": 0.16690282419900304,
+            "imag": 5.075672392672885e-13
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.16690282421774552,
+            "imag": 2.471980953266953e-14
+          },
+          {
+            "real": 0.16690282419683092,
+            "imag": 1.6383499495336525e-14
+          },
+          {
+            "real": 0.16690282419630356,
+            "imag": 1.993004526844467e-13
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.16690282419649893,
+            "imag": 1.6251177113791557e-14
+          },
+          {
+            "real": 0.16690282419629518,
+            "imag": 2.0220389638586117e-13
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.1669028242167533,
+            "imag": 1.335804466174248e-25
+          },
+          {
+            "real": 0.1669028241956559,
+            "imag": 5.167915441314545e-25
+          },
+          {
+            "real": 0.16690282419356503,
+            "imag": 1.2874209973206926e-24
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.16690282419532104,
+            "imag": 5.228742599650105e-25
+          },
+          {
+            "real": 0.16690282419353183,
+            "imag": 1.299653210863379e-24
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.16690282421693908,
+            "imag": 1.7612261957486768e-14
+          },
+          {
+            "real": 0.1669028241980769,
+            "imag": -7.806255641895643e-15
+          },
+          {
+            "real": 0.16690282419592117,
+            "imag": 2.0816681711721708e-13
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.1669028241977775,
+            "imag": -8.209724175219173e-15
+          },
+          {
+            "real": 0.16690282419588695,
+            "imag": 2.1159496112926648e-13
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.16690282421690364,
+            "imag": -7.155734338404337e-15
+          },
+          {
+            "real": 0.16690282419641156,
+            "imag": 2.6020852139652138e-15
+          },
+          {
+            "real": 0.16690282419656266,
+            "imag": -1.5419764230904974e-15
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.1669028241960863,
+            "imag": 2.7569712386060004e-15
+          },
+          {
+            "real": 0.16690282419656505,
+            "imag": -1.607755179234239e-15
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.16690282421713418,
+            "imag": -9.466330862652153e-27
+          },
+          {
+            "real": 0.16690282419633443,
+            "imag": 3.758483957319669e-25
+          },
+          {
+            "real": 0.166902824199918,
+            "imag": -1.654854876730302e-24
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.16690282419600427,
+            "imag": 3.819645025033101e-25
+          },
+          {
+            "real": 0.16690282419997488,
+            "imag": -1.687088262007481e-24
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.16690282421696145,
+            "imag": 8.649523998273258e-15
+          },
+          {
+            "real": 0.16690282419640534,
+            "imag": -2.920117851227628e-14
+          },
+          {
+            "real": 0.16690282419989333,
+            "imag": 8.86636443277036e-15
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.16690282419607905,
+            "imag": -2.9801983314031036e-14
+          },
+          {
+            "real": 0.1669028241999487,
+            "imag": 9.470611146183799e-15
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.16690282421732303,
+            "imag": -2.3009179438303505e-14
+          },
+          {
+            "real": 0.16690282419709,
+            "imag": -1.1969591984239982e-13
+          },
+          {
+            "real": 0.16690282419625424,
+            "imag": -1.5766708926100326e-13
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.16690282419676883,
+            "imag": -1.212306300075442e-13
+          },
+          {
+            "real": 0.16690282419624097,
+            "imag": -1.5826980623590174e-13
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.16690282421694214,
+            "imag": 3.5060484676489464e-28
+          },
+          {
+            "real": 0.16690282419641156,
+            "imag": 1.9213145602716218e-25
+          },
+          {
+            "real": 0.16690282419658733,
+            "imag": -1.584733907377323e-24
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.16690282419608568,
+            "imag": 1.9517559652208912e-25
+          },
+          {
+            "real": 0.16690282419659014,
+            "imag": -1.6129381194948545e-24
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.1669028242186075,
+            "imag": 2.076849494850013e-14
+          },
+          {
+            "real": 0.1669028241981231,
+            "imag": -7.806255641895643e-15
+          },
+          {
+            "real": 0.16690282419904212,
+            "imag": 2.0816681711721708e-13
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.16690282419779795,
+            "imag": -8.259823111584465e-15
+          },
+          {
+            "real": 0.16690282419905672,
+            "imag": 2.1159496112926648e-13
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.16690282421729372,
+            "imag": -4.746396177325435e-15
+          },
+          {
+            "real": 0.16690282419704988,
+            "imag": -4.982511317111168e-14
+          },
+          {
+            "real": 0.16690282419294825,
+            "imag": -8.403771505843207e-14
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.16690282419672856,
+            "imag": -5.054064836148924e-14
+          },
+          {
+            "real": 0.16690282419288313,
+            "imag": -8.458077223124668e-14
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      }
+    ],
+    "feature_diagnostics": [],
+    "fingerprints": {
+      "train_0": "848ac79b41da6d94fe1c979380ece7ec0f300c8823ce70e9098b338a6bcf61c1",
+      "train_1": "056e2e681c3d1056e385223e1bee0a7752086275100d5e2a1f37f82b925c94f2",
+      "train_2": "6d4eceb2f1e255c44351f4091cbe11e4d275297d3cf66d2bc8e876db63f7a0fd",
+      "train_3": "e2aeec2f36d318746c9d3d0b23ff269908b4202688c85dd5c81b5af6236f25e0"
+    },
+    "timing": {
+      "labels_seconds": 0.027829899998323526,
+      "features_seconds": 0.006508799997391179
+    }
+  },
+  "validation_data": {
+    "rows": [
+      {
+        "case": "held_out",
+        "model": "held_out",
+        "k": [
+          -3.141592653589793
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "held_out",
+        "model": "held_out",
+        "k": [
+          -2.771993517873347
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "held_out",
+        "model": "held_out",
+        "k": [
+          -2.4023943821569005
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "held_out",
+        "model": "held_out",
+        "k": [
+          -2.0327952464404544
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "held_out",
+        "model": "held_out",
+        "k": [
+          -1.663196110724008
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "held_out",
+        "model": "held_out",
+        "k": [
+          -1.2935969750075618
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "held_out",
+        "model": "held_out",
+        "k": [
+          -0.9239978392911157
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "held_out",
+        "model": "held_out",
+        "k": [
+          -0.5543987035746691
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "held_out",
+        "model": "held_out",
+        "k": [
+          -0.18479956785822305
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "held_out",
+        "model": "held_out",
+        "k": [
+          0.18479956785822305
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "held_out",
+        "model": "held_out",
+        "k": [
+          0.5543987035746696
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "held_out",
+        "model": "held_out",
+        "k": [
+          0.9239978392911157
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "held_out",
+        "model": "held_out",
+        "k": [
+          1.2935969750075618
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "held_out",
+        "model": "held_out",
+        "k": [
+          1.6631961107240079
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "held_out",
+        "model": "held_out",
+        "k": [
+          2.032795246440455
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "held_out",
+        "model": "held_out",
+        "k": [
+          2.402394382156901
+        ],
+        "parameters": {}
+      },
+      {
+        "case": "held_out",
+        "model": "held_out",
+        "k": [
+          2.771993517873347
+        ],
+        "parameters": {}
+      }
+    ],
+    "groups": [
+      "held_out",
+      "held_out",
+      "held_out",
+      "held_out",
+      "held_out",
+      "held_out",
+      "held_out",
+      "held_out",
+      "held_out",
+      "held_out",
+      "held_out",
+      "held_out",
+      "held_out",
+      "held_out",
+      "held_out",
+      "held_out",
+      "held_out"
+    ],
+    "target_diagnostics": [
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.09400289451265506,
+            "imag": 2.4542339273542623e-27
+          },
+          {
+            "real": 0.09400289450792193,
+            "imag": -4.768225916002565e-26
+          },
+          {
+            "real": 0.0940028945023061,
+            "imag": 1.8932661725304306e-26
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.0940028945078468,
+            "imag": -4.847807651061898e-26
+          },
+          {
+            "real": 0.09400289450221697,
+            "imag": 1.9990041421896846e-26
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.09400289451268899,
+            "imag": 5.85469173142173e-15
+          },
+          {
+            "real": 0.09400289450707694,
+            "imag": 2.3804261031459542e-14
+          },
+          {
+            "real": 0.09400289449930849,
+            "imag": 9.40605618085203e-14
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.09400289450698786,
+            "imag": 2.4089174829872842e-14
+          },
+          {
+            "real": 0.09400289449918518,
+            "imag": 9.517574118593397e-14
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.09400289451322634,
+            "imag": -8.601337235051676e-15
+          },
+          {
+            "real": 0.0940028945076845,
+            "imag": -7.454492270378121e-14
+          },
+          {
+            "real": 0.0940028945023061,
+            "imag": -1.7964025329004285e-13
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.09400289450759652,
+            "imag": -7.559164628264994e-14
+          },
+          {
+            "real": 0.09400289450222073,
+            "imag": -1.8130843314061844e-13
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.0940028945128987,
+            "imag": 8.806130978743384e-15
+          },
+          {
+            "real": 0.09400289450700602,
+            "imag": 2.2310471371590625e-14
+          },
+          {
+            "real": 0.09400289450261448,
+            "imag": 1.4687325429936983e-13
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.09400289450691249,
+            "imag": 2.2524825981000898e-14
+          },
+          {
+            "real": 0.09400289450254477,
+            "imag": 1.488504413299695e-13
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.09400289451210146,
+            "imag": 8.944667923005421e-16
+          },
+          {
+            "real": 0.09400289450569534,
+            "imag": -3.011672701348628e-16
+          },
+          {
+            "real": 0.09400289449992527,
+            "imag": -2.6213599192538444e-14
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.09400289450559365,
+            "imag": -3.201455885862184e-16
+          },
+          {
+            "real": 0.09400289449983368,
+            "imag": -2.66249076357512e-14
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.0940028945125209,
+            "imag": -2.6743653587975797e-15
+          },
+          {
+            "real": 0.09400289450720033,
+            "imag": -2.510530363844215e-14
+          },
+          {
+            "real": 0.09400289450592048,
+            "imag": -4.3175339846533906e-14
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.09400289450711587,
+            "imag": -2.546135027780159e-14
+          },
+          {
+            "real": 0.09400289450590016,
+            "imag": -4.3462165818090916e-14
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.0940028945120691,
+            "imag": 1.1853943752508194e-14
+          },
+          {
+            "real": 0.09400289450575394,
+            "imag": 4.703028090426015e-14
+          },
+          {
+            "real": 0.09400289450323127,
+            "imag": 1.3685040754928158e-13
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.0940028945056537,
+            "imag": 4.7588635462224466e-14
+          },
+          {
+            "real": 0.09400289450319123,
+            "imag": 1.382761238452343e-13
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.0940028945124646,
+            "imag": 1.3034519451436856e-14
+          },
+          {
+            "real": 0.09400289450721266,
+            "imag": -3.0935901988253096e-14
+          },
+          {
+            "real": 0.09400289450592048,
+            "imag": 1.1564823173178725e-13
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.0940028945071293,
+            "imag": -3.163384518570849e-14
+          },
+          {
+            "real": 0.09400289450589996,
+            "imag": 1.1797496401305772e-13
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.09400289451250009,
+            "imag": -2.8008556122542224e-15
+          },
+          {
+            "real": 0.09400289450803917,
+            "imag": -5.252357191152004e-15
+          },
+          {
+            "real": 0.09400289450894272,
+            "imag": -4.963236611822537e-14
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.09400289450796837,
+            "imag": -5.291269914626572e-15
+          },
+          {
+            "real": 0.09400289450895706,
+            "imag": -5.0336810704369387e-14
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.09400289451251473,
+            "imag": -1.8009802754064786e-15
+          },
+          {
+            "real": 0.09400289450636766,
+            "imag": -5.806504968200152e-15
+          },
+          {
+            "real": 0.0940028945095842,
+            "imag": 2.8237443247844724e-14
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.09400289450627008,
+            "imag": -5.870084725228623e-15
+          },
+          {
+            "real": 0.09400289450963525,
+            "imag": 2.8777823378258134e-14
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.09400289451215316,
+            "imag": -2.4093381610789022e-17
+          },
+          {
+            "real": 0.09400289450568917,
+            "imag": -9.637352644315609e-17
+          },
+          {
+            "real": 0.09400289450656193,
+            "imag": 5.1656210173531645e-14
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.09400289450558658,
+            "imag": -9.752083032938414e-17
+          },
+          {
+            "real": 0.09400289450657578,
+            "imag": 5.2477679756070926e-14
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.09400289451241144,
+            "imag": -2.4454782334950845e-15
+          },
+          {
+            "real": 0.09400289450725892,
+            "imag": -5.102978225165113e-14
+          },
+          {
+            "real": 0.09400289450592048,
+            "imag": -3.454027187722713e-13
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.09400289450717714,
+            "imag": -5.180096168051075e-14
+          },
+          {
+            "real": 0.09400289450589923,
+            "imag": -3.500753050662494e-13
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.09400289451272907,
+            "imag": 3.3007932806780945e-15
+          },
+          {
+            "real": 0.09400289450794971,
+            "imag": 1.1805756989286615e-14
+          },
+          {
+            "real": 0.09400289450891806,
+            "imag": 9.887923813067812e-14
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.09400289450787386,
+            "imag": 1.1940756413232782e-14
+          },
+          {
+            "real": 0.09400289450893344,
+            "imag": 1.0026135687895417e-13
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.09400289451234665,
+            "imag": 1.4757196236608269e-15
+          },
+          {
+            "real": 0.09400289450643858,
+            "imag": 5.878785113032519e-15
+          },
+          {
+            "real": 0.09400289450625353,
+            "imag": 2.3804261031459542e-14
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.0940028945063448,
+            "imag": 5.9486750414352444e-15
+          },
+          {
+            "real": 0.09400289450625059,
+            "imag": 2.4088792395244097e-14
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.09400289451269515,
+            "imag": 3.493540333564408e-16
+          },
+          {
+            "real": 0.0940028945070831,
+            "imag": 0.0
+          },
+          {
+            "real": 0.09400289450596983,
+            "imag": 1.0485439677015378e-13
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.09400289450699402,
+            "imag": -5.545302116768901e-18
+          },
+          {
+            "real": 0.09400289450595216,
+            "imag": 1.0651875227444193e-13
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.09400289451322791,
+            "imag": 1.831097002419965e-14
+          },
+          {
+            "real": 0.0940028945076845,
+            "imag": 8.365222095265945e-14
+          },
+          {
+            "real": 0.09400289450899212,
+            "imag": 6.958168609195867e-14
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.09400289450759651,
+            "imag": 8.46893836658096e-14
+          },
+          {
+            "real": 0.09400289450901288,
+            "imag": 6.935834426877294e-14
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      },
+      {
+        "rule": "derivative",
+        "order": 2,
+        "at": 0.0,
+        "steps": [
+          0.04,
+          0.02,
+          0.01
+        ],
+        "radius": 3,
+        "taylor_coefficient": true,
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "strict": true,
+        "converged": true,
+        "evaluations": 15,
+        "estimates": [
+          {
+            "real": 0.09400289451288094,
+            "imag": 6.481119653302244e-15
+          },
+          {
+            "real": 0.09400289450783869,
+            "imag": 1.0311967329417696e-14
+          },
+          {
+            "real": 0.09400289450896744,
+            "imag": -5.2041704279304276e-15
+          }
+        ],
+        "extrapolated": [
+          {
+            "real": 0.09400289450775866,
+            "imag": 1.0372774435387783e-14
+          },
+          {
+            "real": 0.09400289450898536,
+            "imag": -5.450458328840715e-15
+          }
+        ],
+        "error_scope": "Stencil/refinement sensitivity, not a rigorous error bound"
+      }
+    ],
+    "feature_diagnostics": [],
+    "fingerprints": {
+      "held_out": "4d3fab5abcdafb279a50ee9c4db9892cdbaae1785b6f00f362546cdcc44ba54f"
+    },
+    "timing": {
+      "labels_seconds": 0.010005699994508177,
+      "features_seconds": 0.002340899998671375
+    }
+  },
+  "diagnostics": {
+    "training": {
+      "observations": 48,
+      "rmse": 8.759592494309653e-13,
+      "relative_l2": 1.3066124616809265e-11,
+      "max_abs_error": 2.3111635237778136e-12,
+      "passed": true,
+      "failed_rows": [],
+      "by_model": {
+        "train_0": {
+          "observations": 12,
+          "rmse": 6.233971439017406e-13,
+          "max_abs_error": 1.0971448306984507e-12,
+          "passed": true
+        },
+        "train_1": {
+          "observations": 12,
+          "rmse": 1.0719194040956757e-12,
+          "max_abs_error": 2.3093402190532686e-12,
+          "passed": true
+        },
+        "train_2": {
+          "observations": 12,
+          "rmse": 4.996749214208694e-13,
+          "max_abs_error": 1.071368688210228e-12,
+          "passed": true
+        },
+        "train_3": {
+          "observations": 12,
+          "rmse": 1.1322138453737494e-12,
+          "max_abs_error": 2.3111635237778136e-12,
+          "passed": true
+        }
+      },
+      "max_target_error_estimate": 2.3126570103393362e-12,
+      "all_targets_converged": true,
+      "atol": 1e-07,
+      "rtol": 0.0001
+    },
+    "validation": {
+      "observations": 17,
+      "rmse": 2.028797641300445e-12,
+      "relative_l2": 4.316457811168079e-11,
+      "max_abs_error": 4.429316929996037e-12,
+      "passed": true,
+      "failed_rows": [],
+      "by_model": {
+        "held_out": {
+          "observations": 17,
+          "rmse": 2.028797641300445e-12,
+          "max_abs_error": 4.429316929996037e-12,
+          "passed": true
+        }
+      },
+      "max_target_error_estimate": 3.9014994921718216e-12,
+      "all_targets_converged": true,
+      "atol": 1e-07,
+      "rtol": 0.0001
+    },
+    "leave_one_model_out": {
+      "available": true,
+      "folds": [
+        {
+          "held_out_training_model": "train_0",
+          "rmse": 7.331397403055891e-13,
+          "support": [
+            0
+          ],
+          "coefficients": [
+            2.000000000001728,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "held_out_training_model": "train_1",
+          "rmse": 1.0722544306715713e-12,
+          "support": [
+            0
+          ],
+          "coefficients": [
+            2.000000000006646,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "held_out_training_model": "train_2",
+          "rmse": 4.998197327619309e-13,
+          "support": [
+            0
+          ],
+          "coefficients": [
+            2.0000000000064793,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "held_out_training_model": "train_3",
+          "rmse": 1.1714769001626836e-12,
+          "support": [
+            0
+          ],
+          "coefficients": [
+            2.0000000000098845,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "coefficient_std": [
+        2.9090713241986056e-12,
+        0.0,
+        0.0
+      ],
+      "support_frequency": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "scope": "Training-model sensitivity; not a confidence interval or validation tuning"
+    },
+    "warnings": [
+      "Finite sampled agreement is evidence for a candidate expression, not an analytic identity or a complete library.",
+      "Some dH matrices use finite differences; vary difference_step and grid separately to assess discretization error."
+    ],
+    "split_audit": {
+      "training_models": [
+        "train_0",
+        "train_1",
+        "train_2",
+        "train_3"
+      ],
+      "validation_models": [
+        "held_out"
+      ],
+      "disjoint_ids": true,
+      "shared_callback": false,
+      "identical_grid_duplicate_check": "passed",
+      "scope": "IDs, callback identity and exact sampled-matrix hashes; user must choose genuinely distinct Hamiltonians"
+    },
+    "independence": "Separate matrix/reference and spectral/library passes; validation evaluated only after fit is frozen"
+  },
+  "environment": {
+    "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+    "numpy": "2.2.2",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "reproducibility": "Callbacks are trusted Python. Source excerpts/hashes and metadata are recorded; retain the problem script and all dependencies/closure parameters."
+}

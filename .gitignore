@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.venv/
+
+# Generated runs, temporary installations, and local delivery bookkeeping
+/artifacts/
+/BUNDLE_MANIFEST.sha256
+/DELIVERY.json
+
+# Local secrets and editor/OS state
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

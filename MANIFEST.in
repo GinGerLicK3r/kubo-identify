@@ -1,0 +1,7 @@
+include README.md
+include IMPLEMENTATION_AUDIT.md
+include GIT_GUIDE.md
+recursive-include examples *.py
+recursive-include tests *.py
+recursive-include tools *.py
+global-exclude *.pyc
