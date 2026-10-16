@@ -40,6 +40,11 @@ It is used after selection; it does not generate the Kubo labels or fix the fit.
 T001-T005 have scoped acceptance. T006 passes its prescribed numerical criteria
 and awaits scientific review. H1-H8 are all exposed; new tuning needs new tests.
 
+Read the six-page [physics supplement](output/pdf/two_band_kubo_geometry_supplement.pdf)
+for the Hamiltonian, Kubo formula, actual sparse-model architecture, frozen
+results, numerical comparisons, and exact usage commands. Its
+[build sources and provenance](docs/paper/README.md) use saved evidence only.
+
 ## Run on this computer
 
 ```powershell

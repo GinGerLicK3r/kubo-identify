@@ -1,0 +1,53 @@
+{
+  "operation": "Read-only presentation of frozen evidence; no solves or fits",
+  "input_sha256": {
+    "workflow/outbox/Q1_2B_T005/SELECTION_FREEZE.json": "8c04c93c1523cf8f651d6ea887e4efd66116d21ff2bf04a6a8b368fd8ceab4b4",
+    "workflow/outbox/Q1_2B_T006/PRIMARY_H7.json": "d49182cfc5246064325381145266a948b3aa98b92abbba6dd6b30538c41c30a7",
+    "workflow/outbox/Q1_2B_T006/PRIMARY_H8.json": "0fb837c410f4b1cd2ebf1e00522c36bb0aefb4f017b7848080df030deaf7a972",
+    "workflow/outbox/Q1_2B_T006/source_diagnostics.csv": "5a612ff7e25ebc37a953420560ea79bb7ced055dbc9a1e658de796a174636fde",
+    "configs/Q1_2B_T005.json": "78b37be1649c58f1ba95438884d6da3f88ee11ed81c8e9d25b635c38a5179731",
+    "configs/Q1_2B_T006.json": "d22ca1be83996a48b55c8ee0bc7d200219e622821e7032468b925fc955a593a9",
+    "workflow/outbox/Q1_2B_T006/witnesses/H7_N256.npz": "92ae9d8bbf39b4086b4e3c3ad6682a1f3e3c5ecfc2af355da6c1cdd9e747de89",
+    "workflow/outbox/Q1_2B_T006/witnesses/H8_N256.npz": "747f9f31bae38a520185cff5c149bf48e241a2a1e6f5676a76bf4e7bbe8799dd"
+  },
+  "full_grid_relative_l2": {
+    "H1": 0.0008491205537066127,
+    "H2": 0.0014148164434485372,
+    "H3": 0.0008580055143321644,
+    "H4": 0.0008615509442824409,
+    "H5": 0.0010897554485221287,
+    "H6": 0.0007990709240192994,
+    "H7": 0.0008006531001735377,
+    "H8": 0.0010070181837039632
+  },
+  "equations": {
+    "ham": "H(\\mathbf{k})=d_0(\\mathbf{k})I+\\mathbf{d}(\\mathbf{k})\\cdot\\boldsymbol{\\sigma}",
+    "d0": "d_0=a\\sin k_x+b\\sin k_y+c\\sin(k_x+k_y)",
+    "dx": "d_x=s[t_x\\sin k_x+u\\sin(k_x+k_y)]",
+    "dy": "d_y=s[t_y\\sin k_y+v\\sin(k_x-k_y)]",
+    "dz": "d_z=s[m+z_x\\cos k_x+z_y\\cos k_y+z_m\\cos(k_x+k_y)]",
+    "energy": "\\epsilon_{V,C}=d_0\\mp|\\mathbf{d}|,\\quad\\Delta=2|\\mathbf{d}|",
+    "slope": "S_i=\\partial_i\\epsilon_V+\\partial_i\\epsilon_C=2\\partial_i d_0",
+    "geom": "g_{ij}^{\\rm FD}=\\frac{1}{2}\\operatorname{Re}\\operatorname{Tr}(P_i P_j)",
+    "fd": "P_i(\\mathbf{k})=\\frac{P(\\mathbf{k}+h\\hat{\\mathbf{e}}_i)-P(\\mathbf{k}-h\\hat{\\mathbf{e}}_i)}{2h}",
+    "current": "J_i=\\partial_i H,\\quad P=|u_V\\rangle\\langle u_V|,\\quad Q=I-P",
+    "F": "F_{ij}(\\mathbf{k},\\mathbf{q})=\\operatorname{Tr}[P(\\mathbf{k})J_i(\\mathbf{k}+\\mathbf{q}/2)Q(\\mathbf{k}+\\mathbf{q})J_j(\\mathbf{k}+\\mathbf{q}/2)]",
+    "G": "G_{ij}(\\mathbf{k},\\mathbf{q})=\\frac{F_{ij}(\\mathbf{k},\\mathbf{q})}{[\\epsilon_V(\\mathbf{k})-\\epsilon_C(\\mathbf{k}+\\mathbf{q})]^2}",
+    "K": "K_{ij}(\\mathbf{k},\\mathbf{q})=-i[G_{ij}(\\mathbf{k},\\mathbf{q})-G_{ji}(\\mathbf{k},-\\mathbf{q})]",
+    "sym": "K_S=\\frac{K_{xy}+K_{yx}}{2},\\quad Y_K=\\left.\\frac{1}{i}\\partial_{q_x}K_S\\right|_{q_x=0}",
+    "sigma": "\\sigma_S^{\\rm red}=i q_x\\int_{\\rm BZ}\\frac{d^2k}{(2\\pi)^2}Y_K(\\mathbf{k})+O(q_x^3)",
+    "qder": "Q_x^{\\rm eig}=\\frac{P J_x Q+Q J_x P}{\\Delta}",
+    "fder1": "F'_{ij}=\\operatorname{Tr}P[\\frac{1}{2}J_{i,x}QJ_j+J_iQ_x^{\\rm eig}J_j",
+    "fder2": "+\\frac{1}{2}J_iQJ_{j,x}]",
+    "gder": "G'_{ij}=\\frac{F'_{ij}}{\\Delta^2}-\\frac{2\\epsilon_{C,x}F_{ij}}{\\Delta^3}",
+    "target": "Y_K=-(G'_{xy}+G'_{yx})",
+    "lasso": "\\min_b\\;\\frac{1}{2M}\\|Zb-y\\|_2^2+\\lambda\\|b\\|_1",
+    "scale": "Z_j=X_j/s_j,\\quad s_j^2=M^{-1}\\sum_{n=1}^{M}X_{nj}^2",
+    "functions": "C_\\alpha(\\Delta)=\\sum_{r=-1}^{1}\\beta_{\\alpha r}(\\Delta/E_0)^r",
+    "learned": "\\widehat{Y}=1.00069951\\,\\frac{S_x}{\\Delta}g_{xy}^{\\rm FD}-1.00045014\\,\\frac{S_y}{\\Delta}g_{xx}^{\\rm FD}-1.00143632\\,D_x g_{xy}^{\\rm FD}",
+    "source": "Y_{\\rm source}=\\frac{S_x}{\\Delta}g_{xy}-\\frac{S_y}{\\Delta}g_{xx}-\\partial_x g_{xy}",
+    "error": "R_H=\\frac{\\|X_H\\beta-Y_{K,H}\\|_2}{\\|Y_{K,H}\\|_2}",
+    "aggregate": "R_{\\rm final}=\\sqrt{(R_{H7}^2+R_{H8}^2)/2}",
+    "integral": "\\int_{\\rm BZ}\\frac{d^2 k}{(2\\pi)^2}\\partial_x g_{xy}=0"
+  }
+}
