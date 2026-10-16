@@ -1,0 +1,46 @@
+{
+  "record_version": "1.0",
+  "review_date": "2026-10-15",
+  "decision": "ACCEPT CHECKPOINT",
+  "branch": "Q1_2B",
+  "stage": 1,
+  "accepted_task": "Q1_2B_T001",
+  "task_version": "1.0",
+  "scope": "Independent pointwise reduced static two-band interband paramagnetic q^1 kernel and numerical-feature validation on C0,CX,CY at N32,64,128; no coefficients fitted.",
+  "source_archive_sha256": "322e9399792ff59a13c05b9ebeeff7f80044e6b19da5d93abe899e0363623f48",
+  "source_pdf_sha256": "a73c7222c0b8c1c33162d97ba730330aefc56e3f1730c34b470434f653831dbb",
+  "ticket_sha256": "bc919c7445bbd977eeb6f768c31f61bec6de371ed9f269b3081877421d547ee3",
+  "plan_sha256": "2d05e4432678adb0342f0584042e34dbf482fed8ce6b684e289c1a58d9415f89",
+  "code_digest": "3b53e193e90a999578ca281c32367410da46dfe24a2435a241cca62eaf7aeb3c",
+  "returned_state_version": 13,
+  "returned_state_sha256": "38c0b0467ac4d5a97d42636bedfe72f9eec6038118f9969f6b30a07d509861df",
+  "ledger_sha256": "6b97ef6995457e72c709eca0aa117c4b3033918d437cc3b3cab45264d118bd2b",
+  "task_numerical_seconds": "9.158144800",
+  "project_numerical_seconds": "78.985890300",
+  "project_ceiling_seconds": 600,
+  "ai_usage": "unavailable",
+  "accepted_facts": {
+    "blocks": 9,
+    "base_momentum_rows": 64512,
+    "local_eigh_array_calls": 63,
+    "source_comparison_max_relative": 7.337698121440717e-16,
+    "finest_q_error_max": 3.697463106863378e-05,
+    "finest_feature_error_max": 0.01017734221333654,
+    "coefficients_fitted": false
+  },
+  "limitations": [
+    "Chosen reduced interband paramagnetic symmetric local representation only.",
+    "Not a complete physical symmetric conductivity or nonzero first-order antisymmetric Hall term.",
+    "Calibration geometry only; no new-case generalization.",
+    "Raw shifted caches unavailable; base raw caches local.",
+    "Finest-grid feature error is not a coefficient-error guarantee."
+  ],
+  "next_task": {
+    "task_id": "Q1_2B_T002",
+    "status": "PROPOSED",
+    "authorization": "Only when forwarded by Wen",
+    "planned_fits": 6,
+    "new_physics_evaluations": 0
+  },
+  "live_state_modified_online": false
+}

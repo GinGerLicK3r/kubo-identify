@@ -1,0 +1,266 @@
+{
+  "task_id": "Q1_2B_T005",
+  "version": "1.0",
+  "N": 256,
+  "E0": 1,
+  "models": [
+    {
+      "case_id": "H1",
+      "s": 0.85,
+      "tx": 0.9,
+      "ty": 1.1,
+      "u": 0.15,
+      "v": -0.1,
+      "m": 3.35,
+      "zx": 0.9,
+      "zy": 0.75,
+      "zm": 0.2,
+      "a": 0.16,
+      "b": -0.11,
+      "c": 0.08
+    },
+    {
+      "case_id": "H2",
+      "s": 1.1,
+      "tx": 1.15,
+      "ty": 0.85,
+      "u": -0.18,
+      "v": 0.12,
+      "m": 3.5,
+      "zx": 0.8,
+      "zy": 1.0,
+      "zm": -0.25,
+      "a": -0.12,
+      "b": 0.15,
+      "c": 0.1
+    },
+    {
+      "case_id": "H3",
+      "s": 0.95,
+      "tx": 0.8,
+      "ty": 1.2,
+      "u": 0.2,
+      "v": 0.18,
+      "m": 3.8,
+      "zx": 1.0,
+      "zy": 0.7,
+      "zm": 0.3,
+      "a": 0.1,
+      "b": 0.14,
+      "c": -0.09
+    },
+    {
+      "case_id": "H4",
+      "s": 1.2,
+      "tx": 1.05,
+      "ty": 0.95,
+      "u": -0.12,
+      "v": -0.16,
+      "m": 3.2,
+      "zx": 0.75,
+      "zy": 0.8,
+      "zm": 0.15,
+      "a": 0.14,
+      "b": 0.09,
+      "c": 0.11
+    },
+    {
+      "case_id": "H5",
+      "s": 0.9,
+      "tx": 1.2,
+      "ty": 0.9,
+      "u": 0.1,
+      "v": 0.22,
+      "m": 3.6,
+      "zx": 0.95,
+      "zy": 0.85,
+      "zm": -0.2,
+      "a": 0.13,
+      "b": -0.16,
+      "c": 0.07
+    },
+    {
+      "case_id": "H6",
+      "s": 1.15,
+      "tx": 0.85,
+      "ty": 1.15,
+      "u": -0.22,
+      "v": 0.08,
+      "m": 3.9,
+      "zx": 0.7,
+      "zy": 1.05,
+      "zm": 0.25,
+      "a": -0.15,
+      "b": 0.12,
+      "c": 0.09
+    }
+  ],
+  "splits": {
+    "training": [
+      "H1",
+      "H2",
+      "H3",
+      "H4"
+    ],
+    "validation": [
+      "H5",
+      "H6"
+    ],
+    "reserved_ids": [
+      "H7",
+      "H8"
+    ]
+  },
+  "features": [
+    {
+      "index": 0,
+      "name": "Mx_m1",
+      "definition": "(E0/gap)*((Sx/E0)*gxy_FD)"
+    },
+    {
+      "index": 1,
+      "name": "Mx_0",
+      "definition": "(1)*((Sx/E0)*gxy_FD)"
+    },
+    {
+      "index": 2,
+      "name": "Mx_p1",
+      "definition": "(gap/E0)*((Sx/E0)*gxy_FD)"
+    },
+    {
+      "index": 3,
+      "name": "My_m1",
+      "definition": "(E0/gap)*((Sy/E0)*gxx_FD)"
+    },
+    {
+      "index": 4,
+      "name": "My_0",
+      "definition": "(1)*((Sy/E0)*gxx_FD)"
+    },
+    {
+      "index": 5,
+      "name": "My_p1",
+      "definition": "(gap/E0)*((Sy/E0)*gxx_FD)"
+    },
+    {
+      "index": 6,
+      "name": "Dx_m1",
+      "definition": "(E0/gap)*(Dx(gxy_FD))"
+    },
+    {
+      "index": 7,
+      "name": "Dx_0",
+      "definition": "(1)*(Dx(gxy_FD))"
+    },
+    {
+      "index": 8,
+      "name": "Dx_p1",
+      "definition": "(gap/E0)*(Dx(gxy_FD))"
+    },
+    {
+      "index": 9,
+      "name": "Dy_m1",
+      "definition": "(E0/gap)*(Dy(gxx_FD))"
+    },
+    {
+      "index": 10,
+      "name": "Dy_0",
+      "definition": "(1)*(Dy(gxx_FD))"
+    },
+    {
+      "index": 11,
+      "name": "Dy_p1",
+      "definition": "(gap/E0)*(Dy(gxx_FD))"
+    }
+  ],
+  "grid_schema": "k[j]=-pi+2*pi*j/256; j=0,...,255; axis0=x, axis1=y; indexing=ij; C-order",
+  "units": {
+    "e": 1,
+    "hbar": 1,
+    "a_lattice": 1,
+    "mu": 0,
+    "temperature": 0
+  },
+  "witness_indices": [
+    [
+      128,
+      128
+    ],
+    [
+      192,
+      128
+    ],
+    [
+      128,
+      192
+    ],
+    [
+      192,
+      192
+    ]
+  ],
+  "tolerances": {
+    "algebra": 1e-10,
+    "geometry_relative": 0.0075,
+    "geometry_near_zero_analytic_rms": 1e-12,
+    "geometry_absolute_rms": 1e-10,
+    "geometry_absolute_max": 1e-10,
+    "source_analytic": 1e-10,
+    "rank_rcond": 1e-12,
+    "scaled_condition_limit": 1000000.0,
+    "stationarity": 1e-10
+  },
+  "scaling": "training-only per-column RMS, no centering, no target scaling, no intercept",
+  "ridge": {
+    "objective": "||y-Z b||^2/(2M)+lambda*||b||^2/2",
+    "lambda_ref": "trace(Z.T@Z/M)/12, training-only dimensionless curvature",
+    "relative_penalties": [
+      1e-08,
+      1e-07,
+      1e-06,
+      1e-05,
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ]
+  },
+  "lasso": {
+    "objective": "||y-Z b||^2/(2M)+lambda*||b||_1",
+    "lambda_rule": "max(abs(Z.T@y))/M * 10**(-5*r/30), r=0,...,30",
+    "count": 31,
+    "kkt_normalized_tolerance": 1e-09,
+    "kkt_denominator": "max(lambda_max,lambda,1e-30)",
+    "max_sweeps": 20000,
+    "polish_every": 5,
+    "algorithm": "deterministic cyclic Gram coordinate descent, warm starts descending lambda, same-orthant active-set acceleration with objective decrease; exact nonzero support, no threshold pruning"
+  },
+  "selection": {
+    "per_validation_relative_l2_limit": 0.01,
+    "tie_tolerance": 1e-12,
+    "rule": "minimum cardinality; minimum equal-Hamiltonian validation RMS; aggregate tie within 1e-12 prefers support first reached at larger lambda"
+  },
+  "limits": {
+    "task_seconds": 120,
+    "command_seconds": 45,
+    "project_seconds": 600,
+    "repair_cycles": 1,
+    "workers": 1,
+    "threads": 2,
+    "base_solves": 6,
+    "matrix_samples": 393216,
+    "shifted_solves": 0,
+    "full_ols": 1,
+    "ridge_fits": 11,
+    "lasso_problems": 31,
+    "memory_advisory_bytes": 2147483648,
+    "archive_bytes": 6291456,
+    "incremental_bytes": 10485760,
+    "project_bytes": 125829120
+  },
+  "storage": "Full arrays transient RAM only; sufficient statistics, scalar metrics and four witnesses per evaluated case persist",
+  "source_policy": "No source mapping passed to fitter/selector; post-source module imported only after selection file is persisted and hashed"
+}

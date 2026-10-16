@@ -1,0 +1,33 @@
+{
+  "source_metrics_path": "workflow/outbox/Q1_2B_T001/metrics.json",
+  "source_metrics_sha256": "da9b0255d14c17e752cb07c20e148bf007424a12c41a6771f6186c835f499d0e",
+  "historical_inputs": [
+    {
+      "case_id": "C0",
+      "path": "workflow/outbox/Q1_2B_T001/arrays/C0_N128.npz",
+      "source_fd_errors": {
+        "64": 0.039784190197844245,
+        "128": 0.01017734221333547
+      },
+      "sha256": "95bd76b5263e6ebe4b014ce66e1f2de6485713b697f82c71a7b781c2b6ed47fb"
+    },
+    {
+      "case_id": "CX",
+      "path": "workflow/outbox/Q1_2B_T001/arrays/CX_N128.npz",
+      "source_fd_errors": {
+        "64": 0.03972281827684483,
+        "128": 0.01016159204328145
+      },
+      "sha256": "29ce31a898d1f5b969721e96cad5d769f6922d3ef4901b5fd186e88a30e9c8b7"
+    },
+    {
+      "case_id": "CY",
+      "path": "workflow/outbox/Q1_2B_T001/arrays/CY_N128.npz",
+      "source_fd_errors": {
+        "64": 0.038087503639535183,
+        "128": 0.009741325794379307
+      },
+      "sha256": "a97c62913bcce6edc1a7e41d36d0ec917db598fcfebae20bf1c83d8f2f8e5463"
+    }
+  ]
+}

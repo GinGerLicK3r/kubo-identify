@@ -1,0 +1,65 @@
+{
+  "calls": [
+    {
+      "name": "eigh",
+      "shape": [
+        256,
+        256,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "eigh",
+      "shape": [
+        256,
+        256,
+        2,
+        2
+      ]
+    }
+  ],
+  "numerical_case_access": [
+    {
+      "path": "matrices",
+      "case_id": "H7"
+    },
+    {
+      "path": "features",
+      "case_id": "H7"
+    },
+    {
+      "path": "matrices",
+      "case_id": "H8"
+    },
+    {
+      "path": "features",
+      "case_id": "H8"
+    },
+    {
+      "path": "analytic_geometry",
+      "case_id": "H7"
+    },
+    {
+      "path": "analytic_geometry",
+      "case_id": "H8"
+    },
+    {
+      "path": "features",
+      "case_id": "H7"
+    },
+    {
+      "path": "features",
+      "case_id": "H8"
+    }
+  ],
+  "eigh_calls": 2,
+  "model_evaluations": 2,
+  "matrix_samples": 131072,
+  "fits": 0,
+  "svds": 0,
+  "optimizations": 0,
+  "shifted_solves": 0,
+  "forbidden_calls_raise": true,
+  "fitter_module_loaded": false
+}

@@ -1,0 +1,1213 @@
+{
+  "project": "CMU10749_quantum_geometric_formula_discovery",
+  "state_version": 19,
+  "created_date": "2026-10-14",
+  "scientific_status": "READY_FOR_REVIEW",
+  "active_task_id": "Q1_2B_T004",
+  "proposed_next_task_id": null,
+  "authorized_task_ids": [
+    "CP1_T001",
+    "CP2_T001",
+    "CP2_T002",
+    "CP3_T001",
+    "CP4_T001",
+    "Q1_2B_T001",
+    "Q1_2B_T002",
+    "Q1_2B_T003",
+    "Q1_2B_T004"
+  ],
+  "accepted_checkpoints": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "latest_return_path": "workflow/outbox/Q1_2B_T004/report.md",
+  "repository_version_or_hash": "sha256:ee15cc20659123d658b25d1cadf5aa7e83605358822b6b87f142a262754a0752",
+  "source_brief_sha256": "7f8194975b9cc940d9ae9512bc39a0ada2d2e04f939a33a8941ce7007efda671",
+  "cumulative_numerical_subprocess_seconds": 89.90339700003292,
+  "per_task_consumption": {
+    "CP1_T001": {
+      "numerical_subprocess_seconds": 15.985624800047436,
+      "repair_cycles_consumed": 1,
+      "scientific_attempts": 1,
+      "status": "ACCEPTED_CLOSED",
+      "remaining_seconds": 584.0143752,
+      "repair_cycles_remaining": 1,
+      "physics_reruns": 0,
+      "plot_repair_cycles": 1
+    },
+    "CP2_T001": {
+      "numerical_subprocess_seconds": 9.318333800027709,
+      "scientific_attempts": 1,
+      "repair_cycles_consumed": 0,
+      "task_limit_seconds": 180,
+      "command_limit_seconds": 90,
+      "repair_cycle_limit": 1,
+      "status": "ACCEPTED_CLOSED",
+      "remaining_seconds": 170.6816662,
+      "repair_cycles_remaining": 1,
+      "physics_evaluations": 9,
+      "physics_reruns": 0
+    },
+    "CP2_T002": {
+      "numerical_subprocess_seconds": 19.173074300104094,
+      "scientific_attempts": 1,
+      "repair_cycles_consumed": 0,
+      "task_limit_seconds": 180,
+      "command_limit_seconds": 90,
+      "repair_cycle_limit": 1,
+      "status": "ACCEPTED_CLOSED",
+      "remaining_seconds": 160.8269256998959,
+      "repair_cycles_remaining": 1,
+      "physics_evaluations": 40,
+      "physics_reruns": 0,
+      "test_methods_passed": 8
+    },
+    "CP3_T001": {
+      "numerical_subprocess_seconds": 12.335003100114134,
+      "scientific_attempts": 1,
+      "repair_cycles_consumed": 0,
+      "task_limit_seconds": 90,
+      "command_limit_seconds": 45,
+      "repair_cycle_limit": 1,
+      "status": "ACCEPTED_CLOSED",
+      "remaining_seconds": 77.66499689988586,
+      "repair_cycles_remaining": 1,
+      "physics_evaluations": 0,
+      "repeated_valid_fits": 0,
+      "real_fit_counts": {
+        "ols": 4,
+        "ridge": 9,
+        "lasso": 25,
+        "lasso_candidate_patterns": 2025
+      },
+      "synthetic_fit_counts": {
+        "ols": 1,
+        "ridge": 2,
+        "lasso": 3,
+        "lasso_candidate_patterns": 243
+      },
+      "test_methods_passed": 8
+    },
+    "CP4_T001": {
+      "numerical_subprocess_seconds": 13.015709499828517,
+      "scientific_attempts": 1,
+      "repair_cycles_consumed": 0,
+      "task_limit_seconds": 90,
+      "command_limit_seconds": 45,
+      "repair_cycle_limit": 1,
+      "status": "ACCEPTED_CLOSED",
+      "remaining_seconds": 76.98429050017148,
+      "repair_cycles_remaining": 1,
+      "physics_evaluations": 16,
+      "physics_reruns": 0,
+      "fitting_problems": 0,
+      "test_methods_passed": 8
+    },
+    "Q1_2B_T001": {
+      "numerical_subprocess_seconds": 9.158144800000189,
+      "scientific_attempts": 1,
+      "repair_cycles_consumed": 0,
+      "repair_cycles_remaining": 1,
+      "task_limit_seconds": 90,
+      "command_limit_seconds": 45,
+      "repair_cycle_limit": 1,
+      "remaining_seconds": 80.84185519999981,
+      "status": "ACCEPTED_CLOSED",
+      "solver_calls": 63,
+      "physics_reruns": 0,
+      "fitting_problems": 0,
+      "model_grid_blocks": 9,
+      "base_rows": 64512,
+      "test_methods_passed": 8,
+      "checks_passed": 2207
+    },
+    "Q1_2B_T002": {
+      "numerical_subprocess_seconds": 2.5953957000001537,
+      "scientific_attempts": 1,
+      "repair_cycles_consumed": 0,
+      "repair_cycles_remaining": 1,
+      "task_limit_seconds": 30,
+      "command_limit_seconds": 15,
+      "repair_cycle_limit": 1,
+      "remaining_seconds": 27.404604299999846,
+      "status": "ACCEPTED_CLOSED",
+      "fitting_problems": 6,
+      "unscaled_svd_diagnostics": 3,
+      "new_physics_evaluations": 0,
+      "repeated_valid_fits": 0,
+      "test_methods_passed": 8,
+      "checks_passed": 415,
+      "matches_source": true
+    },
+    "Q1_2B_T003": {
+      "numerical_subprocess_seconds": 3.04048879999962,
+      "scientific_attempts": 1,
+      "repair_cycles_consumed": 0,
+      "repair_cycles_remaining": 1,
+      "task_limit_seconds": 60,
+      "command_limit_seconds": 30,
+      "repair_cycle_limit": 1,
+      "remaining_seconds": 56.95951120000038,
+      "status": "ACCEPTED_CLOSED",
+      "solver_calls": 18,
+      "matrix_samples": 110592,
+      "model_grid_blocks": 6,
+      "fitting_problems": 0,
+      "physics_reruns": 0,
+      "test_methods_passed": 8,
+      "checks_passed": 630,
+      "numerical_quality": true,
+      "frozen_prediction_success": true
+    },
+    "Q1_2B_T004": {
+      "numerical_subprocess_seconds": 5.281622200000129,
+      "scientific_attempts": 1,
+      "repair_cycles_consumed": 0,
+      "repair_cycles_remaining": 1,
+      "task_limit_seconds": 60,
+      "command_limit_seconds": 30,
+      "repair_cycle_limit": 1,
+      "remaining_seconds": 54.71837779999987,
+      "status": "READY_FOR_REVIEW",
+      "solver_calls": 6,
+      "matrix_samples": 393216,
+      "fitting_problems": 1,
+      "raw_svd_diagnostics": 1,
+      "physics_reruns": 0,
+      "shifted_solves": 0,
+      "test_methods_passed": 8,
+      "checks_passed": 238,
+      "numerical_quality": true,
+      "refinement_quality_success": true,
+      "recovery_success": true,
+      "exposed_transfer_success": true
+    }
+  },
+  "unreconciled_runs": [],
+  "ai_usage": {
+    "value": null,
+    "unit": null,
+    "source": "unavailable"
+  },
+  "accepted_scientific_facts": [
+    {
+      "checkpoint": 1,
+      "scope": "Specified three base models on N=16,32,64 and two constant-rescaled B1 variants at N=32; no spectra or ML acceptance.",
+      "review_path": "workflow/reviews/CP1_review_CP2_proposal/CP1_REVIEW.md"
+    },
+    {
+      "checkpoint": 2,
+      "task_id": "CP2_T001",
+      "full_checkpoint_accepted": false,
+      "scope": "Integration/convergence pilot on B1/B2/B3, N=32/64/128, eta=0.25, omega_j=0.5+0.5*j for j=0,...,23.",
+      "review_path": "workflow/reviews/CP2_review_dataset_proposal/CP2_REVIEW.md"
+    },
+    {
+      "checkpoint": 2,
+      "task_id": "CP2_T002",
+      "scope": "Restricted g_xx four-energy-weight training/validation dataset with numerical QA; final-test responses deliberately uncomputed; broader tensor decoys/curvature/parameter coverage deferred.",
+      "review_path": "workflow/reviews/CP2_dataset_review_CP3_proposal/CP2_T002_REVIEW.md",
+      "deferred": [
+        "final-test outcomes",
+        "broader tensor features/curvature",
+        "broader parameter coverage"
+      ]
+    },
+    {
+      "checkpoint": 3,
+      "task_id": "CP3_T001",
+      "scope": "Restricted four-energy-weight symbolic-identification experiment conditional on the supplied numerical g_xx; frozen training/validation protocol only.",
+      "review_path": "workflow/reviews/CP3_review_CP4_proposal/CP3_REVIEW_RECORD.json"
+    },
+    {
+      "checkpoint": 4,
+      "task_id": "CP4_T001",
+      "scope": "Restricted ordinary held-out evaluation on four reserved geometry groups with two seen-scale siblings each; fixed predictors on N64 and N128; constant-scaling controls and one periodic-derivative integral-ambiguity demonstration.",
+      "review_path": "workflow/inbox/Q1_2B_restart/prior_evidence/CP4_REVIEW_RECORD.json"
+    },
+    {
+      "branch": "Q1_2B",
+      "stage": 1,
+      "task_id": "Q1_2B_T001",
+      "scope": "Independent pointwise reduced static two-band interband paramagnetic q^1 kernel and numerical-feature validation on C0,CX,CY at N32,64,128; no coefficients fitted.",
+      "review_path": "workflow/inbox/Q1_2B_review_fit_proposal/Q1_2B_T001_REVIEW_RECORD.json"
+    },
+    {
+      "branch": "Q1_2B",
+      "stage": 2,
+      "task_id": "Q1_2B_T002",
+      "scope": "Q1_2B stage 2: unconstrained coefficient estimation on the fixed pointwise calibration library; no new-geometry acceptance.",
+      "review_path": "workflow/inbox/Q1_2B_fit_review_transfer_proposal/Q1_2B_T002_REVIEW_RECORD.json"
+    },
+    {
+      "branch": "Q1_2B",
+      "stage": 3,
+      "task_id": "Q1_2B_T003",
+      "scope": "Frozen FULL_N128 transfer on Tmix, Tani, Tcoupled at prescribed N64/N128; no broad generalization claim.",
+      "review_path": "workflow/inbox/Q1_2B_N256_refinement/Q1_2B_T003_ACCEPTANCE.md"
+    }
+  ],
+  "unresolved_questions": [
+    "Fixed N=64-trained coefficients have larger prediction errors on N=128 features; no retuning is authorized.",
+    "Four held-out geometry groups at seen scales do not establish OOD, changed-training-set stability, tensor discovery or unrestricted generalization.",
+    "All reserved outcomes are exposed; any subsequent model retuning needs a separately designed evaluation protocol.",
+    "No Checkpoint-5 task is authorized.",
+    "Online review of Q1_2B_T004 pending. No N512, later task or further coefficient fit authorized."
+  ],
+  "decision_history": [
+    {
+      "date": "2026-10-14",
+      "actor": "Wen",
+      "decision": "AUTHORIZE_CP1_T001_V1.0_ONLY",
+      "limits": {
+        "total_seconds": 600,
+        "command_seconds": 180,
+        "repair_cycles": 2
+      },
+      "source": "Explicit user message in this local chat; original ticket unchanged."
+    },
+    {
+      "date": "2026-10-14",
+      "actor": "local_executor",
+      "decision": "RETURN_READY_FOR_REVIEW_AND_STOP",
+      "checkpoint_accepted": false,
+      "scientific_batches": 1,
+      "plot_only_repair_cycles": 1
+    },
+    {
+      "date": "2026-10-14",
+      "actor": "online_scientific_advisor",
+      "decision": "ACCEPT_CHECKPOINT_1",
+      "scope": "Specified three base models on N=16,32,64 and two constant-rescaled B1 variants at N=32; no spectra or ML acceptance.",
+      "review_path": "workflow/reviews/CP1_review_CP2_proposal/CP1_REVIEW_RECORD.json"
+    },
+    {
+      "date": "2026-10-14",
+      "actor": "Wen",
+      "decision": "AUTHORIZE_CP2_T001_V1.0_ONLY",
+      "source": "User instruction: proceed on CP2; resolves to supplied CP2_T001 v1.0 review archive.",
+      "limits": {
+        "task_seconds": 180,
+        "command_seconds": 90,
+        "project_ceiling_seconds": 600,
+        "repair_cycles": 1
+      }
+    },
+    {
+      "date": "2026-10-14",
+      "actor": "local_executor",
+      "decision": "RETURN_CP2_T001_READY_FOR_REVIEW_AND_STOP",
+      "checkpoint_accepted": false,
+      "scientific_batches": 1,
+      "repair_cycles": 0
+    },
+    {
+      "date": "2026-10-14",
+      "actor": "online_scientific_advisor",
+      "decision": "ACCEPT_CP2_T001_INTEGRATION_SUBSTAGE",
+      "scope": "Integration/convergence pilot on B1/B2/B3, N=32/64/128, eta=0.25, omega_j=0.5+0.5*j for j=0,...,23.",
+      "full_checkpoint_2_accepted": false,
+      "review_path": "workflow/reviews/CP2_review_dataset_proposal/CP2_REVIEW_RECORD.json"
+    },
+    {
+      "date": "2026-10-14",
+      "actor": "Wen",
+      "decision": "AUTHORIZE_CP2_T002_V1.0_ONLY",
+      "source": "Explicit user forwarding in this chat",
+      "ticket_sha256": "b489eb651fdc07ad27fcb84ccb4c05f5fa598a012f120c4c8cf0546b864a7f99",
+      "limits": {
+        "task_seconds": 180,
+        "command_seconds": 90,
+        "project_ceiling_seconds": 600,
+        "repair_cycles": 1
+      }
+    },
+    {
+      "date": "2026-10-14",
+      "actor": "local_executor",
+      "decision": "RETURN_CP2_T002_READY_FOR_REVIEW_AND_STOP",
+      "checkpoint_accepted": false,
+      "scientific_batches": 1,
+      "repair_cycles": 0,
+      "reserved_test_computed": false
+    },
+    {
+      "date": "2026-10-14",
+      "actor": "online_scientific_advisor",
+      "decision": "ACCEPT_CHECKPOINT_2_RESTRICTED_DATASET",
+      "scope": "Restricted g_xx four-energy-weight training/validation dataset with numerical QA; final-test responses deliberately uncomputed; broader tensor decoys/curvature/parameter coverage deferred.",
+      "review_path": "workflow/reviews/CP2_dataset_review_CP3_proposal/CP2_T002_REVIEW_RECORD.json"
+    },
+    {
+      "date": "2026-10-14",
+      "actor": "Wen",
+      "decision": "AUTHORIZE_CP3_T001_V1.0_ONLY",
+      "source": "User: do next step; resolves to newly supplied CP2_dataset_review_CP3_proposal.zip and its sole CP3_T001 v1.0 ticket.",
+      "ticket_sha256": "258776790bba3643eee0c0c7ddceaf3176c87dc22c9da15793e6337e5ce67086",
+      "limits": {
+        "task_seconds": 90,
+        "command_seconds": 45,
+        "project_seconds": 600,
+        "repair_cycles": 1,
+        "new_physics_evaluations": 0,
+        "final_test_outcomes": 0
+      }
+    },
+    {
+      "date": "2026-10-14",
+      "actor": "local_executor",
+      "decision": "RETURN_CP3_T001_READY_FOR_REVIEW_AND_STOP",
+      "checkpoint_accepted": false,
+      "scientific_batches": 1,
+      "repair_cycles": 0,
+      "selection_sha256": "c77e1043a3ac40ba01666b01e86f2a4db97c742dee4103392eb07c6797ba5994",
+      "final_test_outcomes": 0,
+      "new_physics_evaluations": 0
+    },
+    {
+      "date": "2026-10-14",
+      "actor": "online_scientific_advisor",
+      "decision": "ACCEPT_CHECKPOINT_3_RESTRICTED_FROZEN_SELECTION",
+      "scope": "Restricted four-energy-weight symbolic-identification experiment conditional on the supplied numerical g_xx; frozen training/validation protocol only.",
+      "review_path": "workflow/reviews/CP3_review_CP4_proposal/CP3_REVIEW_RECORD.json"
+    },
+    {
+      "date": "2026-10-14",
+      "actor": "Wen",
+      "decision": "AUTHORIZE_CP4_T001_V1.0_ONLY",
+      "source": "User: proceed on CP4; resolves to sole supplied CP4_T001 v1.0 ticket.",
+      "ticket_sha256": "afcb9234cfa1ed5a4b3102b168840511aec918bf55e945fc9ca560211379e395",
+      "limits": {
+        "task_seconds": 90,
+        "command_seconds": 45,
+        "project_seconds": 600,
+        "threads": 2,
+        "workers": 1,
+        "repair_cycles": 1,
+        "memory_target_bytes": 2147483648,
+        "packet_bytes": 10485760,
+        "task_artifact_bytes": 20971520,
+        "project_artifact_bytes": 104857600
+      }
+    },
+    {
+      "date": "2026-10-14",
+      "actor": "local_executor",
+      "decision": "RETURN_CP4_T001_READY_FOR_REVIEW_AND_STOP",
+      "checkpoint_accepted": false,
+      "scientific_batches": 1,
+      "repair_cycles": 0,
+      "solver_calls": 16,
+      "fitting_problems": 0,
+      "generalization_goal_met": true,
+      "reserved_outcomes_now_exposed": true
+    },
+    {
+      "date": "2026-10-15",
+      "actor": "online_scientific_advisor",
+      "decision": "INCORPORATE_MATCHING_CP4_SCOPED_ACCEPTANCE",
+      "review_path": "workflow/inbox/Q1_2B_restart/prior_evidence/CP4_REVIEW_RECORD.json",
+      "original_review_date": "2026-10-14"
+    },
+    {
+      "date": "2026-10-15",
+      "actor": "Wen",
+      "decision": "AUTHORIZE_Q1_2B_T001_V1.0_ONLY",
+      "source": "User: implement it, following explicit choice of review versus implementation and execution of Q1_2B_T001 v1.0.",
+      "ticket_sha256": "bc919c7445bbd977eeb6f768c31f61bec6de371ed9f269b3081877421d547ee3",
+      "limits": {
+        "max_model_grid_blocks": 9,
+        "max_model_grid_q_blocks": 63,
+        "primary_point_rows": 64512,
+        "new_fits": 0,
+        "neural_runs": 0,
+        "task_seconds": 90,
+        "command_seconds": 45,
+        "project_seconds": 600,
+        "threads": 2,
+        "workers": 1,
+        "repair_cycles": 1,
+        "memory_target_bytes": 2147483648,
+        "return_bytes": 10485760,
+        "new_task_artifact_bytes": 33554432,
+        "project_artifact_bytes": 104857600
+      }
+    },
+    {
+      "date": "2026-10-15",
+      "actor": "local_executor",
+      "decision": "RETURN_Q1_2B_T001_READY_FOR_REVIEW_AND_STOP",
+      "scientific_batches": 1,
+      "repair_cycles": 0,
+      "solver_calls": 63,
+      "fitting_problems": 0,
+      "source_match": true,
+      "scientifically_accepted": false
+    },
+    {
+      "date": "2026-10-15",
+      "actor": "online_scientific_advisor",
+      "decision": "ACCEPT_Q1_2B_STAGE1_WITHIN_CALIBRATION_SCOPE",
+      "review_path": "workflow/inbox/Q1_2B_review_fit_proposal/Q1_2B_T001_REVIEW_RECORD.json"
+    },
+    {
+      "date": "2026-10-15",
+      "actor": "Wen",
+      "decision": "AUTHORIZE_Q1_2B_T002_V1.0_ONLY",
+      "source": "User supplied Q1_2B_review_fit_proposal.zip and requested: implement this.",
+      "ticket_sha256": "f149a5374c11837fef9ba5d35333d8cf7d08ebb3baf7f049395bf692da411237",
+      "limits": {
+        "fit_calls": 6,
+        "unscaled_svd_calls": 3,
+        "new_physics_evaluations": 0,
+        "task_seconds": 30,
+        "command_seconds": 15,
+        "project_seconds": 600,
+        "threads": 2,
+        "workers": 1,
+        "repair_cycles": 1,
+        "memory_target_bytes": 2147483648,
+        "return_bytes": 5242880,
+        "new_task_artifact_bytes": 8388608,
+        "project_artifact_bytes": 104857600
+      }
+    },
+    {
+      "date": "2026-10-15",
+      "actor": "local_executor",
+      "decision": "RETURN_Q1_2B_T002_READY_FOR_REVIEW_AND_STOP",
+      "scientific_batches": 1,
+      "repair_cycles": 0,
+      "fitting_problems": 6,
+      "new_physics_evaluations": 0,
+      "matches_source": true,
+      "primary_fit_id": "FULL_N128",
+      "fit_freeze_sha256": "1c0a0ba0a4f07bb5892c70d42520bb15c8e09055520c16a8153b82df24ff9fd8",
+      "scientifically_accepted": false
+    },
+    {
+      "date": "2026-10-15",
+      "actor": "online_scientific_advisor",
+      "decision": "ACCEPT_Q1_2B_STAGE2_WITHIN_CALIBRATION_SCOPE",
+      "review_path": "workflow/inbox/Q1_2B_fit_review_transfer_proposal/Q1_2B_T002_REVIEW_RECORD.json"
+    },
+    {
+      "date": "2026-10-15",
+      "actor": "Wen",
+      "decision": "AUTHORIZE_Q1_2B_T003_V1.0_ONLY",
+      "source": "User supplied Q1_2B_fit_review_transfer_proposal.zip and explicitly replied: implement it.",
+      "ticket_sha256": "5e0808188faf3e4f81d566a6fb629a327ee9a2ec7b7ce22875af99b69a98a8a0",
+      "limits": {
+        "task_seconds": 60,
+        "command_seconds": 30,
+        "project_seconds": 600,
+        "repair_cycles": 1,
+        "workers": 1,
+        "threads": 2,
+        "base_solves": 6,
+        "shifted_solves": 12,
+        "matrix_samples": 110592,
+        "archive_bytes": 6291456,
+        "incremental_bytes": 12582912,
+        "project_bytes": 104857600,
+        "memory_bytes_advisory": 2147483648
+      }
+    },
+    {
+      "date": "2026-10-15",
+      "actor": "local_executor",
+      "decision": "RETURN_Q1_2B_T003_READY_FOR_REVIEW_AND_STOP",
+      "scientific_batches": 1,
+      "repair_cycles": 0,
+      "solver_calls": 18,
+      "fitting_problems": 0,
+      "numerical_quality": true,
+      "frozen_prediction_success": true,
+      "scientifically_accepted": false
+    },
+    {
+      "date": "2026-10-15",
+      "actor": "online_scientific_advisor",
+      "decision": "ACCEPT_Q1_2B_STAGE3_FROZEN_TRANSFER_SCOPE",
+      "review_path": "workflow/inbox/Q1_2B_N256_refinement/Q1_2B_T003_ACCEPTANCE.md"
+    },
+    {
+      "date": "2026-10-15",
+      "actor": "Wen",
+      "decision": "AUTHORIZE_Q1_2B_T004_V1.0_ONLY",
+      "source": "User supplied Q1_2B_N256_refinement.zip and requested: implement it.",
+      "ticket_sha256": "4a8b538dbcf04c911c07a03bde2213b69b9652ba530ca6a76040860e1fc1c685",
+      "limits": {
+        "task_seconds": 60,
+        "command_seconds": 30,
+        "project_seconds": 600,
+        "repair_cycles": 1,
+        "workers": 1,
+        "threads": 2,
+        "base_solves": 6,
+        "shifted_solves": 0,
+        "matrix_samples": 393216,
+        "lstsq_calls": 1,
+        "raw_svd_diagnostics": 1,
+        "memory_advisory_bytes": 2147483648,
+        "archive_bytes": 4194304,
+        "incremental_bytes": 6291456,
+        "project_bytes": 104857600
+      }
+    },
+    {
+      "date": "2026-10-15",
+      "actor": "local_executor",
+      "decision": "RETURN_Q1_2B_T004_READY_FOR_REVIEW_AND_STOP",
+      "scientific_batches": 1,
+      "repairs": 0,
+      "base_solves": 6,
+      "fitting_problems": 1,
+      "scientifically_accepted": false,
+      "numerical_quality": true,
+      "refinement_quality_success": true,
+      "recovery_success": true,
+      "exposed_transfer_success": true
+    }
+  ],
+  "artifact_manifest": [
+    {
+      "path": "workflow/outbox/CP1_T001/report.md",
+      "sha256": "31c93fa475f36b2bf5c2c6d18a030b7db6a134843859c10739d79bbc08d6e1d8"
+    },
+    {
+      "path": "workflow/outbox/CP1_T001/metrics.json",
+      "sha256": "1e8fd02e453c2f3385c15b5722043707a1199c553558d773510e07447c363b90"
+    },
+    {
+      "path": "workflow/outbox/CP1_T001/metrics.csv",
+      "sha256": "70cb320b86a13647b96c2b3ab061f95c1830470f051d76c5788702164b0763b1"
+    },
+    {
+      "path": "workflow/outbox/CP1_T001/convergence.png",
+      "sha256": "61f0193404eaef2c79c43bf6403fb0f4f3d989813e7fcc7137716c5abcf0450d"
+    },
+    {
+      "path": "workflow/outbox/CP1_T001/test_output.txt",
+      "sha256": "6f5102772eceb4b6d8964ac450313ecc8d98f4c6f356d2e4f1a4a413d9e85be9"
+    },
+    {
+      "path": "workflow/outbox/CP1_T001/provenance.json",
+      "sha256": "c4f228a9b0d70538af76ff8ecc9010d9c7a1cccafc4d610d88f0f2bcfc0c3836"
+    },
+    {
+      "path": "workflow/outbox/CP2_T001/report.md",
+      "sha256": "e2da940144a1de1c79488841e796802804f4e72f42e851ba813f825074abbe2c"
+    },
+    {
+      "path": "workflow/outbox/CP2_T001/metrics.json",
+      "sha256": "3eff449c3402fe8edf032e00a90c14efa3d0963653c5c0993044ff251d3eaea0"
+    },
+    {
+      "path": "workflow/outbox/CP2_T001/spectra.csv",
+      "sha256": "f31d8db28de86f57c9375690a9bf5f95c0d9a57e9ff1c6fe3397d8d7f9353e44"
+    },
+    {
+      "path": "workflow/outbox/CP2_T001/convergence.png",
+      "sha256": "e3ed9bc5cf2c1633d73830eb307ed96a68b47df25b2801f9b3fce37fac76d6dc"
+    },
+    {
+      "path": "workflow/outbox/CP2_T001/spectra.png",
+      "sha256": "a347adf92803d3398ac2a3d82f2a02acd0b5be02fa2c60407dff0501d8048dca"
+    },
+    {
+      "path": "workflow/outbox/CP2_T001/test_output.txt",
+      "sha256": "0c777352a44f9b2469ed4911fa6cfd4c961a748a16ffcfbbb69175dfe7d82e99"
+    },
+    {
+      "path": "workflow/outbox/CP2_T001/provenance.json",
+      "sha256": "85cfc565e7c410ee3991e45dcbd931cdda81e0f89b262a209405518f4be35798"
+    },
+    {
+      "path": "workflow/outbox/CP2_T002/report.md",
+      "sha256": "03e4c58aa75fc71f77ebec749ce413a8b8a79098eb85035a6adda4f2a4d98451"
+    },
+    {
+      "path": "workflow/outbox/CP2_T002/metrics.json",
+      "sha256": "b42cccd213f5e46140c2b045f3d5fc8473b8ac5b1e83225856524ca4e0494d74"
+    },
+    {
+      "path": "workflow/outbox/CP2_T002/sampling_manifest.json",
+      "sha256": "581c53c208694f656aa37489fc7605243192e3bf5310e8f40589f974abd8d6ec"
+    },
+    {
+      "path": "workflow/outbox/CP2_T002/dataset_train.csv",
+      "sha256": "ce02e4b67df8a549e23d9b4822c75a055ad63122b9d13f72dad1075d47a3d2b4"
+    },
+    {
+      "path": "workflow/outbox/CP2_T002/dataset_validation.csv",
+      "sha256": "5f93303436f19f72a48a979e1590ab85d363a1bb46e1490ce93e8f8a3c1dcb73"
+    },
+    {
+      "path": "workflow/outbox/CP2_T002/sentinel_refinement.csv",
+      "sha256": "cb17baceeb545c58c4fdb381ea926d02669c1ddbde80f6f59a2bce2eb642b446"
+    },
+    {
+      "path": "workflow/outbox/CP2_T002/feature_schema.json",
+      "sha256": "6ecf43bfd21bd7cfd12436382d9dbe1a7d15c3cdb6c00816524d77e3b212d03a"
+    },
+    {
+      "path": "workflow/outbox/CP2_T002/sentinel_comparisons.json",
+      "sha256": "6edff62e9c1562802e57ac412d246acd6668e4d689500e1cb1291cc306ca3905"
+    },
+    {
+      "path": "workflow/outbox/CP2_T002/test_output.txt",
+      "sha256": "72be303dbd1061965b621d96bd94de9d17fed0fb783f5e85440e65c040ae01fd"
+    },
+    {
+      "path": "workflow/outbox/CP2_T002/provenance.json",
+      "sha256": "6a161d716e4620bda76ff6d9250d004833ff708015138bc57e1066fbd4445ff9"
+    },
+    {
+      "path": "workflow/outbox/CP3_T001/report.md",
+      "sha256": "56d3339df4cc565ecf35f8ef5f1baffff5bbf4494173d563dae5cf153b22e378"
+    },
+    {
+      "path": "workflow/outbox/CP3_T001/metrics.json",
+      "sha256": "147f346dd928b449aeac9895a6c462534fb749e8ab122745a0437539eb1c073c"
+    },
+    {
+      "path": "workflow/outbox/CP3_T001/fit_summary.csv",
+      "sha256": "ac14d259bf5bb8eef936810c2dfeb583ed4499166ebe74c000ce120432d72061"
+    },
+    {
+      "path": "workflow/outbox/CP3_T001/training_scaling.json",
+      "sha256": "46f3c55801a5048efd6dff2f025c0febe1b715c66f45e700214e12507553968a"
+    },
+    {
+      "path": "workflow/outbox/CP3_T001/conditioning.json",
+      "sha256": "337c4eee5397af2e8e3c73b8079593efe392abb66252751a86719fd37b71c348"
+    },
+    {
+      "path": "workflow/outbox/CP3_T001/lasso_path.json",
+      "sha256": "9435144d82acab1737a3afbc149dd5cd135d50f14f352fed4d718e9b859c712f"
+    },
+    {
+      "path": "workflow/outbox/CP3_T001/support_refits.json",
+      "sha256": "3988b32130a0bda82d5482b573ed2c2e714ed62bfb1591a1ea5e6129346c0554"
+    },
+    {
+      "path": "workflow/outbox/CP3_T001/predictions.csv",
+      "sha256": "f3b57962753cf4b2170bf6846b6fadf2b3cb7400e4b9e22f0b695f9699ee47a5"
+    },
+    {
+      "path": "workflow/outbox/CP3_T001/errors_by_model.csv",
+      "sha256": "7b76baa46bd83d34c515c96edc6e6445de4bcb41e211a44710e03d7156a07bdd"
+    },
+    {
+      "path": "workflow/outbox/CP3_T001/model_selection.json",
+      "sha256": "c77e1043a3ac40ba01666b01e86f2a4db97c742dee4103392eb07c6797ba5994"
+    },
+    {
+      "path": "workflow/outbox/CP3_T001/post_freeze_diagnostics.json",
+      "sha256": "ffc46642973e54f580840f7628e44daeb24b6d35fe2acfe74ea23113565c9fde"
+    },
+    {
+      "path": "workflow/outbox/CP3_T001/test_output.txt",
+      "sha256": "2961f6ebc3ad225b0a34ea4f07302eabf5ea0b4dee217f2528d3a3a016c4f105"
+    },
+    {
+      "path": "workflow/outbox/CP3_T001/provenance.json",
+      "sha256": "e9a752504ff1ece196a302db440e9c79cd0fa3550d5a14748784e2d084bfe83c"
+    },
+    {
+      "path": "workflow/outbox/CP4_T001/report.md",
+      "sha256": "1f101a99aff9902e1948fc390e70027def7954e041e1f43742f41d518b115bb7"
+    },
+    {
+      "path": "workflow/outbox/CP4_T001/metrics.json",
+      "sha256": "a857553b51abad24ec36afe9cf1ccb9934c2feb960267bcbc0425bece27e4753"
+    },
+    {
+      "path": "workflow/outbox/CP4_T001/evaluation_plan.json",
+      "sha256": "854ab8a6ed33f39cfa685afe81a791cd8390e38d99c2c567906bc7cbfd131bbe"
+    },
+    {
+      "path": "workflow/outbox/CP4_T001/test_exposure.jsonl",
+      "sha256": "54ac9a3e60f20a53ebb5a270ec6ffc95e9d73a8744107e9b37e52bf438e1126c"
+    },
+    {
+      "path": "workflow/outbox/CP4_T001/spectra_features.csv",
+      "sha256": "4148fbe5895587c421c6da051c438f25689a6d3851ea998f427af0c5e351a65c"
+    },
+    {
+      "path": "workflow/outbox/CP4_T001/predictions.csv",
+      "sha256": "9435b5e943455bb593cc6ba7d0790e831058019f5a958ddb12efb58bfea055e7"
+    },
+    {
+      "path": "workflow/outbox/CP4_T001/errors_by_model.csv",
+      "sha256": "9e15b856e39b62116ef929ae0c72ef67c72ffa5525e8c03fb3976e7026ce3b1a"
+    },
+    {
+      "path": "workflow/outbox/CP4_T001/refinement.json",
+      "sha256": "a9e905360130d2f33db586840f1b5d9672e741df38f5186ea7b892affd49b68b"
+    },
+    {
+      "path": "workflow/outbox/CP4_T001/scaling_pairs.json",
+      "sha256": "74a98d66025602bb55669dd5c2c5a2660bd4731b87e253bd7db12d31eaa3bb31"
+    },
+    {
+      "path": "workflow/outbox/CP4_T001/null_direction.json",
+      "sha256": "36af7f78f43cd75fb10af4b7faeeb607edf6aa259bbc7dd45e43443893ebcabd"
+    },
+    {
+      "path": "workflow/outbox/CP4_T001/null_direction_arrays.npz",
+      "sha256": "61d7baeb5375d08ddac56a03c0d8e93d8f71678586a4f82620eda1641fa6e18d"
+    },
+    {
+      "path": "workflow/outbox/CP4_T001/test_output.txt",
+      "sha256": "ca4e61b2d12b070c9b823167848ecb5a8e5e84ca1caa7aec9320a5476dfa2ecf"
+    },
+    {
+      "path": "workflow/outbox/CP4_T001/provenance.json",
+      "sha256": "cae2db2948a14bdc6efaac7afe106fc25145a896289a0b08a181ced7e90abe53"
+    },
+    {
+      "path": "workflow/outbox/Q1_2B_T001/report.md",
+      "sha256": "c8766779806077240da17590fe3a18d51822c40bc273ca6d07d7b135ec4e9c2e"
+    },
+    {
+      "path": "workflow/outbox/Q1_2B_T001/metrics.json",
+      "sha256": "da9b0255d14c17e752cb07c20e148bf007424a12c41a6771f6186c835f499d0e"
+    },
+    {
+      "path": "workflow/outbox/Q1_2B_T001/checks.csv",
+      "sha256": "276d9333ee20f4cc977744a9bce41e745f14705647cf623b21c257c47aa917ed"
+    },
+    {
+      "path": "workflow/outbox/Q1_2B_T001/provenance.json",
+      "sha256": "ce5a6a23395d21a9596cd46ed4b99ba17b4b4acc8354027c08af0d37c81b57d3"
+    },
+    {
+      "path": "workflow/outbox/Q1_2B_T002/report.md",
+      "sha256": "e099b7aaa65c09f137331b36238b1269003cfb557366fdaec4831ec578f1fadc"
+    },
+    {
+      "path": "workflow/outbox/Q1_2B_T002/metrics.json",
+      "sha256": "12a717cc846578806f7d3ce497e9b73a882902ca749b13beb45da64418a83782"
+    },
+    {
+      "path": "workflow/outbox/Q1_2B_T002/FIT_FREEZE.json",
+      "sha256": "1c0a0ba0a4f07bb5892c70d42520bb15c8e09055520c16a8153b82df24ff9fd8"
+    },
+    {
+      "path": "workflow/outbox/Q1_2B_T002/predictions.npz",
+      "sha256": "a209d4efb02cf1949f3caa067f4694e3e4c015fff764bc93c8b379dc7d5340bb"
+    },
+    {
+      "path": "workflow/outbox/Q1_2B_T002/coefficients.json",
+      "sha256": "0b6d093ef87ce9583f8ca6bdde7c9c5bfc594163dd6a582cb47975d6f21f2079"
+    }
+  ],
+  "setup_status": "PROJECT_LAYOUT_PREPARED",
+  "workflow_paths": {
+    "inbox": "workflow/inbox",
+    "work": "workflow/work",
+    "outbox": "workflow/outbox",
+    "state": "workflow/state.json",
+    "budget_ledger": "workflow/budget_ledger.csv"
+  },
+  "last_execution": {
+    "task_id": "Q1_2B_T004",
+    "attempt_id": "science-01",
+    "command_id": "57c36dd707634598b87c8d7590c1166d",
+    "command": "C:\\Users\\goose\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -B -m unittest discover -s tests -p test_q1_refinement.py -v",
+    "start_utc": "2026-10-15T19:01:26.914820+00:00",
+    "end_utc": "2026-10-15T19:01:31.188575+00:00",
+    "elapsed_seconds": "4.269977500",
+    "status": "PASSED",
+    "repair_cycle": 0,
+    "threads": 2,
+    "workers": 1,
+    "peak_memory_bytes": 138121216,
+    "task_cumulative_seconds": "5.281622200",
+    "project_cumulative_seconds": "89.903397000",
+    "ai_usage_value": "",
+    "ai_usage_unit": "",
+    "notes": "{\"timeout_seconds\": 30, \"output\": \"workflow/work/Q1_2B_T004/science-01-57c36dd7\", \"returncode\": 0, \"error\": null, \"repair_reason\": null, \"memory_method\": \"Windows PeakWorkingSetSize; memory target advisory\"}"
+  },
+  "measured_local_evidence": {
+    "task_id": "CP4_T001",
+    "tests_passed": 8,
+    "checks_passed": 633,
+    "checks_failed": 0,
+    "solver_calls": 16,
+    "physics_reruns": 0,
+    "fitting_problems": 0,
+    "generalization_goal_met": true,
+    "primary_sparse_fit_id": "REFIT_2",
+    "primary_equal_H_score": 0.0019343027217519422,
+    "primary_maximum_relative_l2": 0.0024375755670190727,
+    "row_counts": {
+      "spectra_features": 384,
+      "predictions": 1536,
+      "errors": 96
+    },
+    "reserved_hamiltonians_exposed": 8,
+    "geometry_groups": 4,
+    "scientifically_accepted": false,
+    "metrics_path": "workflow/outbox/CP4_T001/metrics.json"
+  },
+  "historical_metadata": {
+    "setup_note": "Only workspace reading and project-folder preparation were requested on 2026-10-14. CP1_T001 remains proposed; no scientific implementation, numerical tests, or experiments have run."
+  },
+  "project_numerical_ceiling_seconds": 600,
+  "current_summary": "Q1_2B stages 1-3 accepted within scoped tasks. N256 refinement completed six base solves and one calibration fit, with all predeclared targets passing. READY_FOR_REVIEW; exposed transfer diagnostics remain exposed and no later task is authorized.",
+  "measured_evidence_by_task": {
+    "CP1_T001": {
+      "task_id": "CP1_T001",
+      "tests_passed": 9,
+      "metric_checks_passed": 221,
+      "metric_checks_failed": 0,
+      "scientifically_accepted": true,
+      "metrics_path": "workflow/outbox/CP1_T001/metrics.json"
+    },
+    "CP2_T001": {
+      "task_id": "CP2_T001",
+      "tests_passed": 9,
+      "checks_passed": 270,
+      "checks_failed": 0,
+      "spectra_rows": 216,
+      "scientifically_accepted": true,
+      "metrics_path": "workflow/outbox/CP2_T001/metrics.json"
+    },
+    "CP2_T002": {
+      "task_id": "CP2_T002",
+      "tests_passed": 8,
+      "checks_passed": 1814,
+      "checks_failed": 0,
+      "rows": {
+        "train": 576,
+        "validation": 192,
+        "refinement": 192,
+        "reserved_test": 0
+      },
+      "physics_evaluations": 40,
+      "reserved_test_physics_calls": 0,
+      "scientifically_accepted": true,
+      "metrics_path": "workflow/outbox/CP2_T002/metrics.json"
+    },
+    "CP3_T001": {
+      "task_id": "CP3_T001",
+      "tests_passed": 8,
+      "checks_passed": 241,
+      "checks_failed": 0,
+      "sparse_accuracy_goal_met": true,
+      "primary_sparse_fit_id": "REFIT_2",
+      "beta": [
+        0.0,
+        0.0,
+        1.0048489926797093,
+        0.0
+      ],
+      "validation_score": 0.0017537787758799945,
+      "maximum_validation_error": 0.002421024494685751,
+      "model_selection_sha256": "c77e1043a3ac40ba01666b01e86f2a4db97c742dee4103392eb07c6797ba5994",
+      "physics_evaluations": 0,
+      "final_test_outcomes": 0,
+      "scientifically_accepted": true,
+      "metrics_path": "workflow/outbox/CP3_T001/metrics.json"
+    },
+    "CP4_T001": {
+      "task_id": "CP4_T001",
+      "tests_passed": 8,
+      "checks_passed": 633,
+      "checks_failed": 0,
+      "solver_calls": 16,
+      "physics_reruns": 0,
+      "fitting_problems": 0,
+      "generalization_goal_met": true,
+      "primary_sparse_fit_id": "REFIT_2",
+      "primary_equal_H_score": 0.0019343027217519422,
+      "primary_maximum_relative_l2": 0.0024375755670190727,
+      "row_counts": {
+        "spectra_features": 384,
+        "predictions": 1536,
+        "errors": 96
+      },
+      "reserved_hamiltonians_exposed": 8,
+      "geometry_groups": 4,
+      "scientifically_accepted": true,
+      "metrics_path": "workflow/outbox/CP4_T001/metrics.json"
+    },
+    "Q1_2B_T001": {
+      "task_id": "Q1_2B_T001",
+      "tests_passed": 8,
+      "checks_passed": 2207,
+      "checks_failed": 0,
+      "solver_calls": 63,
+      "model_grid_blocks": 9,
+      "base_rows": 64512,
+      "fits": 0,
+      "source_match": true,
+      "maximum_source_relative_error": 7.337698121440717e-16,
+      "maximum_finest_q_relative_error": 3.697463106863378e-05,
+      "maximum_N128_geometry_relative_error": 0.010177342213336538,
+      "scientifically_accepted": true,
+      "metrics_path": "workflow/outbox/Q1_2B_T001/metrics.json"
+    },
+    "Q1_2B_T002": {
+      "task_id": "Q1_2B_T002",
+      "tests_passed": 8,
+      "checks_passed": 415,
+      "checks_failed": 0,
+      "fitting_problems": 6,
+      "unscaled_svd_diagnostics": 3,
+      "new_physics_evaluations": 0,
+      "primary_fit_id": "FULL_N128",
+      "primary_beta": [
+        1.0020463772245827,
+        -1.0036633666786445,
+        -1.0077150395439753
+      ],
+      "matches_source": true,
+      "descriptive_targets": {
+        "coefficient_target_passed": true,
+        "each_case_error_target_passed": true,
+        "maximum_coefficient_error": 0.007715039543975344,
+        "maximum_primary_case_relative_l2": 0.006705743912534625,
+        "coefficient_threshold": 0.05,
+        "case_error_threshold": 0.02
+      },
+      "scientifically_accepted": true,
+      "metrics_path": "workflow/outbox/Q1_2B_T002/metrics.json"
+    },
+    "Q1_2B_T003": {
+      "task_id": "Q1_2B_T003",
+      "scientifically_accepted": true,
+      "tests_passed": 8,
+      "checks_passed": 630,
+      "checks_failed": 0,
+      "solver_calls": 18,
+      "matrix_samples": 110592,
+      "fitting_problems": 0,
+      "primary_fit_id": "FULL_N128",
+      "primary_beta": [
+        1.0020463772245827,
+        -1.0036633666786445,
+        -1.0077150395439753
+      ],
+      "numerical_quality": true,
+      "frozen_prediction_success": true,
+      "primary_case_relative_l2": {
+        "Tmix": 0.006491421673029187,
+        "Tani": 0.004814749485005286,
+        "Tcoupled": 0.005384105034068471
+      },
+      "exposure": {
+        "task_id": "Q1_2B_T003",
+        "status": "EXPOSED",
+        "case_ids": [
+          "Tmix",
+          "Tani",
+          "Tcoupled"
+        ],
+        "grids": [
+          64,
+          128
+        ],
+        "events_path": "workflow/work/Q1_2B_T003/exposure_events.jsonl",
+        "events_sha256": "3916bba7b43549b45c7adc740f5ebffb9969ce6111e86daeed16874223ee26e6",
+        "prior_outcomes_found": false,
+        "selection": "Advisor selected after calibration and before computation; not a random sample",
+        "future_use": "All three outcomes are exposed for future model development; retuning cannot reuse them as fresh tests."
+      },
+      "metrics_path": "workflow/outbox/Q1_2B_T003/metrics.json"
+    },
+    "Q1_2B_T004": {
+      "task_id": "Q1_2B_T004",
+      "scientifically_accepted": false,
+      "tests_passed": 8,
+      "checks_passed": 238,
+      "checks_failed": 0,
+      "base_solves": 6,
+      "shifted_solves": 0,
+      "fitting_problems": 1,
+      "beta256": [
+        1.0005107947982423,
+        -1.0009160310387715,
+        -1.00193260082495
+      ],
+      "coefficient_observed_orders": [
+        2.01104877814431,
+        1.9985411392072112,
+        1.9857761444847555
+      ],
+      "source_deviations": [
+        0.0005107947982423422,
+        0.0009160310387714699,
+        0.0019326008249500592
+      ],
+      "exposure": {
+        "task_id": "Q1_2B_T004",
+        "N": 256,
+        "case_ids": [
+          "C0",
+          "CX",
+          "CY",
+          "Tmix",
+          "Tani",
+          "Tcoupled"
+        ],
+        "status": "EXPOSED",
+        "transfer_case_ids": [
+          "Tmix",
+          "Tani",
+          "Tcoupled"
+        ],
+        "transfer_role": "Previously exposed in T003; refinement diagnostics only",
+        "event_log": "workflow/work/Q1_2B_T004/evaluation_events.jsonl",
+        "event_log_sha256": "068106afe6522a12406e03c34b2eb7df4e8248d4198dd457974306829a3fb5fd",
+        "prior_T003_exposure": {
+          "task_id": "Q1_2B_T003",
+          "status": "EXPOSED",
+          "case_ids": [
+            "Tmix",
+            "Tani",
+            "Tcoupled"
+          ],
+          "grids": [
+            64,
+            128
+          ],
+          "events_path": "workflow/work/Q1_2B_T003/exposure_events.jsonl",
+          "events_sha256": "3916bba7b43549b45c7adc740f5ebffb9969ce6111e86daeed16874223ee26e6",
+          "prior_outcomes_found": false,
+          "selection": "Advisor selected after calibration and before computation; not a random sample",
+          "future_use": "All three outcomes are exposed for future model development; retuning cannot reuse them as fresh tests."
+        }
+      },
+      "metrics_path": "workflow/outbox/Q1_2B_T004/metrics.json",
+      "numerical_quality": true,
+      "refinement_quality_success": true,
+      "recovery_success": true,
+      "exposed_transfer_success": true
+    }
+  },
+  "final_test_exposure": {
+    "task_id": "CP4_T001",
+    "status": "EXPOSED",
+    "model_ids": [
+      "G04_S075",
+      "G04_S105",
+      "G10_S075",
+      "G10_S105",
+      "G14_S075",
+      "G14_S105",
+      "G18_S075",
+      "G18_S105"
+    ],
+    "distinct_geometry_groups": 4,
+    "model_grid_outcomes": 16,
+    "plan_sha256": "854ab8a6ed33f39cfa685afe81a791cd8390e38d99c2c567906bc7cbfd131bbe",
+    "exposure_log": "workflow/work/CP4_T001/test_exposure.jsonl",
+    "exposure_sha256": "54ac9a3e60f20a53ebb5a270ec6ffc95e9d73a8744107e9b37e52bf438e1126c",
+    "fresh_for_subsequently_retuned_models": false,
+    "historical_sampling_manifest_unchanged": true
+  },
+  "branches": {
+    "Q1_2B": {
+      "status": "READY_FOR_REVIEW",
+      "active_task_id": "Q1_2B_T004",
+      "scope": "Two-band reduced static interband paramagnetic kernel through first order q; symmetric xy/yx coefficient.",
+      "scope_amendment": "workflow/inbox/Q1_2B_restart/SCOPE_AMENDMENT.md",
+      "accepted_stages": [
+        1,
+        2,
+        3
+      ],
+      "later_steps_authorized": false,
+      "source_match": true,
+      "latest_return_path": "workflow/outbox/Q1_2B_T004/report.md",
+      "pending_review": "N256 refinement, one new calibration fit and exposed transfer diagnostics",
+      "unresolved_issues": [
+        "T004 scientific review pending.",
+        "Three-grid orders and Richardson estimates are diagnostics, not a continuum proof.",
+        "Previously exposed transfer cases cannot establish untouched generalization."
+      ],
+      "primary_fit_id": "FULL_N128",
+      "primary_beta": [
+        1.0020463772245827,
+        -1.0036633666786445,
+        -1.0077150395439753
+      ],
+      "fit_freeze_sha256": "1c0a0ba0a4f07bb5892c70d42520bb15c8e09055520c16a8153b82df24ff9fd8",
+      "fit_freeze_path": "workflow/work/Q1_2B_T002/FIT_FREEZE.json",
+      "matches_source": true,
+      "numerical_quality": true,
+      "frozen_prediction_success": true,
+      "transfer_exposure": {
+        "task_id": "Q1_2B_T003",
+        "status": "EXPOSED",
+        "case_ids": [
+          "Tmix",
+          "Tani",
+          "Tcoupled"
+        ],
+        "grids": [
+          64,
+          128
+        ],
+        "events_path": "workflow/work/Q1_2B_T003/exposure_events.jsonl",
+        "events_sha256": "3916bba7b43549b45c7adc740f5ebffb9969ce6111e86daeed16874223ee26e6",
+        "prior_outcomes_found": false,
+        "selection": "Advisor selected after calibration and before computation; not a random sample",
+        "future_use": "All three outcomes are exposed for future model development; retuning cannot reuse them as fresh tests."
+      },
+      "refinement_fit_id": "FULL_N256",
+      "refinement_beta": [
+        1.0005107947982423,
+        -1.0009160310387715,
+        -1.00193260082495
+      ],
+      "refinement_fit_freeze_path": "workflow/outbox/Q1_2B_T004/FIT_FREEZE_N256.json",
+      "refinement_fit_freeze_sha256": "484d96f2fafc5102abd423dbcd927e1bd84bb4035b4744d1dc2865d39a21205f",
+      "refinement_exposure": {
+        "task_id": "Q1_2B_T004",
+        "N": 256,
+        "case_ids": [
+          "C0",
+          "CX",
+          "CY",
+          "Tmix",
+          "Tani",
+          "Tcoupled"
+        ],
+        "status": "EXPOSED",
+        "transfer_case_ids": [
+          "Tmix",
+          "Tani",
+          "Tcoupled"
+        ],
+        "transfer_role": "Previously exposed in T003; refinement diagnostics only",
+        "event_log": "workflow/work/Q1_2B_T004/evaluation_events.jsonl",
+        "event_log_sha256": "068106afe6522a12406e03c34b2eb7df4e8248d4198dd457974306829a3fb5fd",
+        "prior_T003_exposure": {
+          "task_id": "Q1_2B_T003",
+          "status": "EXPOSED",
+          "case_ids": [
+            "Tmix",
+            "Tani",
+            "Tcoupled"
+          ],
+          "grids": [
+            64,
+            128
+          ],
+          "events_path": "workflow/work/Q1_2B_T003/exposure_events.jsonl",
+          "events_sha256": "3916bba7b43549b45c7adc740f5ebffb9969ce6111e86daeed16874223ee26e6",
+          "prior_outcomes_found": false,
+          "selection": "Advisor selected after calibration and before computation; not a random sample",
+          "future_use": "All three outcomes are exposed for future model development; retuning cannot reuse them as fresh tests."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "task_id": "Q1_2B_T001",
+  "version": "1.0",
+  "branch": "Q1_2B",
+  "source_sha256": "a73c7222c0b8c1c33162d97ba730330aefc56e3f1730c34b470434f653831dbb",
+  "units": {
+    "e": 1,
+    "hbar": 1,
+    "a_lattice": 1
+  },
+  "model": {
+    "d": [
+      "sin(kx)",
+      "sin(ky)",
+      "3+cos(kx)+cos(ky)"
+    ],
+    "d0": "a_tilt*sin(kx)+b_tilt*sin(ky)",
+    "cases": [
+      {
+        "id": "C0",
+        "a_tilt": 0.0,
+        "b_tilt": 0.0
+      },
+      {
+        "id": "CX",
+        "a_tilt": 0.25,
+        "b_tilt": 0.0
+      },
+      {
+        "id": "CY",
+        "a_tilt": 0.0,
+        "b_tilt": 0.25
+      }
+    ]
+  },
+  "filling": {
+    "temperature": 0,
+    "chemical_potential": 0,
+    "occupied_band": 0,
+    "empty_band": 1
+  },
+  "grids": [
+    32,
+    64,
+    128
+  ],
+  "grid_order": "N ascending, then C0/CX/CY",
+  "q_axis": 0,
+  "positive_q_steps": [
+    0.02,
+    0.01,
+    0.005
+  ],
+  "q_evaluation_values": [
+    0.0,
+    0.02,
+    -0.02,
+    0.01,
+    -0.01,
+    0.005,
+    -0.005
+  ],
+  "pointwise_routing": "occupied at k; empty at k+q; currents at k+q/2",
+  "gauge_seed": 2026,
+  "gauge_grid": 32,
+  "feature_order": [
+    "Sx_over_Delta_gxy",
+    "Sy_over_Delta_gxx",
+    "Dx_gxy"
+  ],
+  "feature_definition": "periodic centered projector differences; Dx of numerical gxy",
+  "reference_derivative": "differentiate Eq12 using spectral projector perturbation and Hamiltonian Hessian",
+  "thresholds": {
+    "algebra_relative_or_scaled_absolute": 1e-10,
+    "minimum_direct_gap_stop": 0.5,
+    "minimum_distance_to_mu_stop": 0.25,
+    "minimum_cross_band_denominator_abs_stop": 0.5,
+    "finite_q_relative_error_finest": 0.0005,
+    "finite_q_convergence_floor": 1e-10,
+    "geometry_relative_error_finest": 0.02,
+    "first_order_relative_error_finest": 0.02,
+    "feature_nontrivial_rms": 1e-08
+  },
+  "limits": {
+    "max_model_grid_blocks": 9,
+    "max_model_grid_q_blocks": 63,
+    "primary_point_rows": 64512,
+    "new_fits": 0,
+    "neural_runs": 0,
+    "task_seconds": 90,
+    "command_seconds": 45,
+    "project_seconds": 600,
+    "threads": 2,
+    "workers": 1,
+    "repair_cycles": 1,
+    "memory_target_bytes": 2147483648,
+    "return_bytes": 10485760,
+    "new_task_artifact_bytes": 33554432,
+    "project_artifact_bytes": 104857600
+  }
+}

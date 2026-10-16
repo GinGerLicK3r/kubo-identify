@@ -1,0 +1,98 @@
+{
+  "task_id": "Q1_2B_T006",
+  "case_id": "H8",
+  "N": 256,
+  "rows": 65536,
+  "status": "PERSISTED_PENDING_NUMERICAL_QA",
+  "selection_sha256": "8c04c93c1523cf8f651d6ea887e4efd66116d21ff2bf04a6a8b368fd8ceab4b4",
+  "coefficient_record_sha256": "eb4cd7ed34a0650eb89da247fc28be8a3be78a3b7f3702860ea7d1d74f5b18c6",
+  "beta": [
+    1.0006995085712065,
+    0.0,
+    0.0,
+    -1.000450142878902,
+    0.0,
+    0.0,
+    0.0,
+    -1.0014363221717797,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "support": [
+    0,
+    3,
+    7
+  ],
+  "error": {
+    "relative_l2": 0.0010070181837039632,
+    "mse": 9.30957667135706e-11,
+    "absolute_rms": 9.64861475620053e-06,
+    "max_abs": 5.6974213170263126e-05,
+    "label_l2": 2.4528309593200603,
+    "label_rms": 0.00958137093484398,
+    "mean_residual": [
+      6.650805946211881e-09,
+      -3.2335653367434255e-21
+    ],
+    "integrated_residual": [
+      6.650805946211881e-09,
+      -3.2335653367434255e-21
+    ],
+    "absolute_integrated_residual": 6.650805946211881e-09
+  },
+  "fields": {
+    "Y_K": {
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "complex128",
+      "sha256": "0892fb92957cf62e2789eb527373ad7104496b1755433c4a75905d09b8b7f0de"
+    },
+    "X_FD": {
+      "shape": [
+        256,
+        256,
+        12
+      ],
+      "dtype": "float64",
+      "sha256": "f5282d522d3436fefcfeaec341892d0c4bd8eff71452955ea221f94953069515"
+    },
+    "prediction": {
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "float64",
+      "sha256": "dd06c5a22f49653274cd962a9b8cddce1493abdb7296005e9a3dc942da0bfd07"
+    },
+    "gap": {
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "float64",
+      "sha256": "930c50bc012336d7e4b0dd1df1d3ec33966d6d83e19d103d1a48118c5537706a"
+    },
+    "Sx": {
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "complex128",
+      "sha256": "74d31a57ebbf422ba2cff8057b8879a410f0bcb558993e22e44837723f64510c"
+    },
+    "Sy": {
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "complex128",
+      "sha256": "830c5cae32a9d0b9cb1be5c695d78e896e714c94958d4a8741d5a3f4b54938a2"
+    }
+  },
+  "source_diagnostics_performed": false,
+  "analytic_geometry_performed": false
+}

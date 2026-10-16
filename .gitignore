@@ -1,22 +1,49 @@
+# Python caches and build products
 __pycache__/
-*.pyc
+*.py[cod]
 *.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
 build/
 dist/
+
+# Local environments
 .venv/
+venv/
+env/
+.conda/
 
-# Generated runs, temporary installations, and local delivery bookkeeping
-/artifacts/
-/BUNDLE_MANIFEST.sha256
-/DELIVERY.json
-
-# Local secrets and editor/OS state
+# Credentials and local configuration
 .env
 .env.*
 !.env.example
+.aws/
+.ssh/
 *.pem
 *.key
-.vscode/
+
+# Editor and operating-system files
 .idea/
+.vscode/
+.ipynb_checkpoints/
 .DS_Store
 Thumbs.db
+Desktop.ini
+
+# Large data, intermediate work, and model weights
+/data/
+/workflow/work/*
+!/workflow/work/.gitkeep
+/results/raw/
+/checkpoints/
+*.pt
+*.pth
+*.ckpt
+
+# Documentation build intermediates and local maintenance
+/artifacts/
+/tmp/

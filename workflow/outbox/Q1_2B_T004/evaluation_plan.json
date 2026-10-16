@@ -1,0 +1,325 @@
+{
+  "task_id": "Q1_2B_T004",
+  "version": "1.0",
+  "frozen_utc": "2026-10-15T19:01:17.077289+00:00",
+  "config": {
+    "task_id": "Q1_2B_T004",
+    "version": "1.0",
+    "N": 256,
+    "calibration": [
+      {
+        "case_id": "C0",
+        "tx": 1.0,
+        "ty": 1.0,
+        "tz": 1.0,
+        "m": 3.0,
+        "a": 0.0,
+        "b": 0.0,
+        "c": 0.0
+      },
+      {
+        "case_id": "CX",
+        "tx": 1.0,
+        "ty": 1.0,
+        "tz": 1.0,
+        "m": 3.0,
+        "a": 0.25,
+        "b": 0.0,
+        "c": 0.0
+      },
+      {
+        "case_id": "CY",
+        "tx": 1.0,
+        "ty": 1.0,
+        "tz": 1.0,
+        "m": 3.0,
+        "a": 0.0,
+        "b": 0.25,
+        "c": 0.0
+      }
+    ],
+    "transfer_case_ids": [
+      "Tmix",
+      "Tani",
+      "Tcoupled"
+    ],
+    "transfer_config": "configs/Q1_2B_T003.json",
+    "historical_freeze": "workflow/work/Q1_2B_T002/FIT_FREEZE.json",
+    "historical_freeze_sha256": "1c0a0ba0a4f07bb5892c70d42520bb15c8e09055520c16a8153b82df24ff9fd8",
+    "fit_id": "FULL_N256",
+    "fit_rows": 196608,
+    "rcond": 1e-12,
+    "scaling": "Per-column RMS on stacked N256 C0,CX,CY numerical features only, no centering, no target scaling; original-unit beta=scaled_beta/scales",
+    "fit_order": "C0,CX,CY physics; one OLS; freeze beta256; freeze p and beta_inf; source comparisons; Tmix,Tani,Tcoupled physics/predictions; final convergence summary",
+    "grid_schema": "k[j]=-pi+2*pi*j/256, j=0,...,255; axis0=kx, axis1=ky; indexing=ij; C-order arrays; N256[::2,::2] matches N128",
+    "witness_indices": [
+      [
+        128,
+        128
+      ],
+      [
+        192,
+        128
+      ],
+      [
+        128,
+        192
+      ],
+      [
+        192,
+        192
+      ]
+    ],
+    "units": {
+      "e": 1,
+      "hbar": 1,
+      "a_lattice": 1,
+      "mu": 0,
+      "temperature": 0
+    },
+    "richardson_denominator_safety": 1e-12,
+    "criteria": {
+      "algebra": 1e-10,
+      "source_analytic_relative_l2": 1e-10,
+      "coefficient_max_deviation": 0.003,
+      "calibration_relative_l2": 0.005,
+      "transfer_relative_l2": 0.005,
+      "source_fd_improves_over_N128": true
+    },
+    "limits": {
+      "task_seconds": 60,
+      "command_seconds": 30,
+      "project_seconds": 600,
+      "repair_cycles": 1,
+      "workers": 1,
+      "threads": 2,
+      "base_solves": 6,
+      "shifted_solves": 0,
+      "matrix_samples": 393216,
+      "lstsq_calls": 1,
+      "raw_svd_diagnostics": 1,
+      "memory_advisory_bytes": 2147483648,
+      "archive_bytes": 4194304,
+      "incremental_bytes": 6291456,
+      "project_bytes": 104857600
+    },
+    "storage": "Process in RAM; retain no full N256 arrays; save original-unit sufficient statistics, scalar QA/prediction metrics, field hashes/shapes/dtypes and four fixed witnesses per case",
+    "exposure": "Tmix,Tani,Tcoupled already EXPOSED by T003. N256 outcomes are diagnostics only, never used to refit or select coefficients."
+  },
+  "transfer_cases": [
+    {
+      "case_id": "Tmix",
+      "tx": 1.0,
+      "ty": 1.0,
+      "tz": 1.0,
+      "m": 3.0,
+      "a": 0.15,
+      "b": -0.2,
+      "c": 0.0,
+      "role": "old geometry, combined scalar terms"
+    },
+    {
+      "case_id": "Tani",
+      "tx": 0.8,
+      "ty": 1.2,
+      "tz": 0.9,
+      "m": 3.2,
+      "a": 0.2,
+      "b": 0.15,
+      "c": 0.0,
+      "role": "new anisotropic geometry"
+    },
+    {
+      "case_id": "Tcoupled",
+      "tx": 1.1,
+      "ty": 0.9,
+      "tz": 1.0,
+      "m": 3.3,
+      "a": -0.12,
+      "b": 0.18,
+      "c": 0.1,
+      "role": "second new geometry, mixed scalar dispersion"
+    }
+  ],
+  "historical_inputs": [
+    {
+      "case_id": "C0",
+      "path": "workflow/outbox/Q1_2B_T001/arrays/C0_N128.npz",
+      "source_fd_errors": {
+        "64": 0.039784190197844245,
+        "128": 0.01017734221333547
+      },
+      "sha256": "95bd76b5263e6ebe4b014ce66e1f2de6485713b697f82c71a7b781c2b6ed47fb"
+    },
+    {
+      "case_id": "CX",
+      "path": "workflow/outbox/Q1_2B_T001/arrays/CX_N128.npz",
+      "source_fd_errors": {
+        "64": 0.03972281827684483,
+        "128": 0.01016159204328145
+      },
+      "sha256": "29ce31a898d1f5b969721e96cad5d769f6922d3ef4901b5fd186e88a30e9c8b7"
+    },
+    {
+      "case_id": "CY",
+      "path": "workflow/outbox/Q1_2B_T001/arrays/CY_N128.npz",
+      "source_fd_errors": {
+        "64": 0.038087503639535183,
+        "128": 0.009741325794379307
+      },
+      "sha256": "a97c62913bcce6edc1a7e41d36d0ec917db598fcfebae20bf1c83d8f2f8e5463"
+    },
+    {
+      "case_id": "Tmix",
+      "path": "workflow/outbox/Q1_2B_T003/arrays/Tmix_N128.npz",
+      "source_fd_errors": {
+        "64": 0.038646421210005666,
+        "128": 0.009884973759945525
+      },
+      "sha256": "fdfae4e2d6cabd2f4b32603594ecf9f2c5d6eed23e7eb3282f99a7b9dd343c0c"
+    },
+    {
+      "case_id": "Tani",
+      "path": "workflow/outbox/Q1_2B_T003/arrays/Tani_N128.npz",
+      "source_fd_errors": {
+        "64": 0.02291780640215951,
+        "128": 0.005799451681182842
+      },
+      "sha256": "f713da1bc84e6b28a931beff32f59993c5ae52aa630db0be734ee65a47737524"
+    },
+    {
+      "case_id": "Tcoupled",
+      "path": "workflow/outbox/Q1_2B_T003/arrays/Tcoupled_N128.npz",
+      "source_fd_errors": {
+        "64": 0.03199340341093418,
+        "128": 0.008145528535514032
+      },
+      "sha256": "3abff1920c852204e01937fe1d1274d8eaf331c4c898e2fe3f198b2e34fb9600"
+    }
+  ],
+  "code_sha256": {
+    "src/qgeom/q1_refinement.py": "49b32e83d980694efbd7690c04f771b62fc39071f6098cd3c5d3924782989caa",
+    "tests/test_q1_refinement.py": "b2567562cce8dbd85cd26e00be34444068aa07b72414f26a789bf97807408065",
+    "scripts/run_task.py": "1d782719c83cb89e881563d26bcb7746b311793796817137f417b786eb938d94",
+    "scripts/run_cp1.py": "a7d526d63f1a1bb1410e67770e6f2dae2d6c13cac22e507d11a4a673845bda22",
+    "src/qgeom/__init__.py": "e80098a4f0a14aa741da3434c2142ce8d578232a52b5b6459f03a8fcd357a684",
+    "src/qgeom/physics.py": "1fefd5358dbefc26dbc95e492a93e0289677235a26691f65c67eb52ea96fa235",
+    "src/qgeom/geometry.py": "ac92ffff55bf9f83172dd628dcfbf7ab93160cce05ad68edf2cee995db39dd82",
+    "src/qgeom/q1_kernel.py": "32e22a850e563d36ee5daa16c49017099f89adb374120cddbebdee8501273539",
+    "src/qgeom/q1_geometry.py": "97594d6dcf48e326d3406fecdb0d693be93b513345d9b6affe41c850de0afe3d",
+    "src/qgeom/q1_diagnostic.py": "5634e2f3dddf293626b3d89f862afb80817b4e15bf426b7d120f4d2a190fc1e6",
+    "src/qgeom/q1_transfer_model.py": "f705f5f46775433b46f86eaa6bb4602d7cb3ad877fcc4891e8a7ae674ed67a97",
+    "src/qgeom/q1_transfer_diagnostic.py": "2f2ebbcf1d896d542648cb774198c1361b151770f715d07906062b737eae1424",
+    "src/qgeom/q1_transfer.py": "4ce007031db50f55037571bf6e9c2d3aa006599cfafa135660c7e97bb0f791ce",
+    "src/qgeom/q1_fit.py": "4b0b66ba3038573aa3e3b8e32f0c1da9e7980a08bf4004c97ece8ab9b50bb845",
+    "pyproject.toml": "c0b2a210b2b4399999ea32fccda13b244484b17abc01229650239c3d67dc3f5c"
+  },
+  "input_sha256": {
+    "workflow/work/Q1_2B_T002/FIT_FREEZE.json": "1c0a0ba0a4f07bb5892c70d42520bb15c8e09055520c16a8153b82df24ff9fd8",
+    "configs/Q1_2B_T003.json": "f2de7c83e2ea53130f1fbb5fde18cc8df8b0aea3a9e425cbce07caf464847921",
+    "configs/Q1_2B_T001.json": "bc59332376b9ec2a47e16445e1cddcb74a1fd0807506da8134424e1c2bede20a",
+    "configs/Q1_2B_T004.json": "f95e63dac2fb07b8eaedd21bc3b89d8a323b7127397cd3592a02a1a8221d5d08",
+    "workflow/inbox/Q1_2B_T004.md": "4a8b538dbcf04c911c07a03bde2213b69b9652ba530ca6a76040860e1fc1c685",
+    "workflow/work/Q1_2B_T004/old_file_manifest.json": "e06b2e1963b710bb1f8f25bcfb0505b956cacd791ac65f1b10bf1821bb16fa63",
+    "workflow/work/Q1_2B_T004/incoming_manifest.json": "47e953a8fe147a0c3eae224a156c56ce95e72b9dfd6055c4ea31b351333844ea",
+    "workflow/work/Q1_2B_T003/exposure_events.jsonl": "3916bba7b43549b45c7adc740f5ebffb9969ce6111e86daeed16874223ee26e6",
+    "workflow/outbox/Q1_2B_T001/metrics.json": "da9b0255d14c17e752cb07c20e148bf007424a12c41a6771f6186c835f499d0e",
+    "workflow/outbox/Q1_2B_T002/metrics.json": "12a717cc846578806f7d3ce497e9b73a882902ca749b13beb45da64418a83782",
+    "workflow/outbox/Q1_2B_T003/metrics.json": "c702b21143f8ccece90ff8075e0dcfd7a310b50e16bab909c41f703f0f5d4b2e",
+    "workflow/inbox/Q1_2B_N256_refinement/HANDOFF.txt": "77f5d196b48cbe7b1716dfea9c1fb0297334a0f0cfb4a406b25c0afeaeb0f41b",
+    "workflow/inbox/Q1_2B_N256_refinement/Q1_2B_T003_ACCEPTANCE.md": "01e2827bd7ec829edf6c46813e27ad62a34c33e29e02b3b35224869f3bb536b4",
+    "workflow/inbox/Q1_2B_N256_refinement/Q1_2B_T004.md": "4a8b538dbcf04c911c07a03bde2213b69b9652ba530ca6a76040860e1fc1c685",
+    "workflow/inbox/Q1_2B_restart/SOURCE_CONTRACT.md": "ccf7f132f2940e4704e52c536b5ed68363beb48027e620b4f06335901b01fd51",
+    "workflow/inbox/Q1_2B_restart/SCOPE_AMENDMENT.md": "c337d5d59389692424f29b1b114fdcae792731f74cf9bebcd13f5213945a97ac",
+    "workflow/inbox/Q1_2B_restart/ANALYTIC_NOTES.md": "20241331bf3386bcd9dc5c97bdc72000660704052f7267b92b704799d80dfb87",
+    "workflow/inbox/Q1_2B_restart/source/Non_uniform_Hall_conductivity_and_hydrodynamics.pdf": "a73c7222c0b8c1c33162d97ba730330aefc56e3f1730c34b470434f653831dbb",
+    "workflow/outbox/Q1_2B_T001/arrays/C0_N128.npz": "95bd76b5263e6ebe4b014ce66e1f2de6485713b697f82c71a7b781c2b6ed47fb",
+    "workflow/outbox/Q1_2B_T001/arrays/CX_N128.npz": "29ce31a898d1f5b969721e96cad5d769f6922d3ef4901b5fd186e88a30e9c8b7",
+    "workflow/outbox/Q1_2B_T001/arrays/CY_N128.npz": "a97c62913bcce6edc1a7e41d36d0ec917db598fcfebae20bf1c83d8f2f8e5463",
+    "workflow/outbox/Q1_2B_T003/arrays/Tmix_N128.npz": "fdfae4e2d6cabd2f4b32603594ecf9f2c5d6eed23e7eb3282f99a7b9dd343c0c",
+    "workflow/outbox/Q1_2B_T003/arrays/Tani_N128.npz": "f713da1bc84e6b28a931beff32f59993c5ae52aa630db0be734ee65a47737524",
+    "workflow/outbox/Q1_2B_T003/arrays/Tcoupled_N128.npz": "3abff1920c852204e01937fe1d1274d8eaf331c4c898e2fe3f198b2e34fb9600"
+  },
+  "protected_scientific_files": {
+    "configs/.gitkeep": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "configs/CP1_T001.json": "6401c17a71cb0093735c4c52f059ef17b807716acf2a6efde2f393f04ae263aa",
+    "configs/CP2_T001.json": "e2d03690d5f324d0903692397c2975ead785341b2281dc1eabc20555b71877a3",
+    "configs/CP2_T002.json": "9be689141f02cd7e7e31a2b46d53d91b6d1d8407a5c113a6a52ed05bf34409f3",
+    "configs/CP3_T001.json": "f4e56c0ad0900a325db45f7b782f210ab42833fd182031122ef4086a90bb1565",
+    "configs/CP4_T001.json": "71e8a030f2a3c0b311a776adc6525c2a4969db825730dddd54d490bc1e2b4dc4",
+    "configs/Q1_2B_T001.json": "bc59332376b9ec2a47e16445e1cddcb74a1fd0807506da8134424e1c2bede20a",
+    "configs/Q1_2B_T002.json": "b2145e9ba89a8685311d2ac43a812b5cbea6943fa7bf0d3fc65d22ee48fc1a0f",
+    "configs/Q1_2B_T003.json": "f2de7c83e2ea53130f1fbb5fde18cc8df8b0aea3a9e425cbce07caf464847921",
+    "tests/.gitkeep": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "tests/test_cp1.py": "7deb1b470ba4b7f7eb79be8b33e13321d8530efe9fbb783cdb8c044adad35c12",
+    "tests/test_cp2.py": "60cd70eccdaa5f394531f339dd1e6b43fe45110e0d734f97c8c06105614eb53c",
+    "tests/test_cp2_dataset.py": "3fbce6f834291d0054cf08baa0d39e98c0b2ecefa69e8f3042684559b0efe7c4",
+    "tests/test_cp3.py": "d73b85b1d7cfed1a33ebcd5223a993df4fdca02e814784e7131c54afe01bc36c",
+    "tests/test_cp4.py": "9eafdc5d6ba5b17c1edf90dcc444940ec59257c887b7da9cc827b14d8a69b32b",
+    "tests/test_q1_2b.py": "36b9777326581cf49de211c271030c8d2cc6a07a945b23e9649bf8e10551fe59",
+    "tests/test_q1_fit.py": "8bc94d04c3e8cc12a72b8933cf1d73d5a2a2e2e7905eb7ca1fa33a97a2e7bf24",
+    "tests/test_q1_transfer.py": "4929cbcf090c26f43435f652f35618f7a14493610bc49da1283417de16dd3b69",
+    "src/qgeom/cp1.py": "aeca3ccb250f7876c8487ba5cb94e98e4533d798db7f4b919cc1b284a071db1e",
+    "src/qgeom/cp2.py": "450574584a237c8b78d5efda1d46b66fb8673f5d25140d43253cbd94427bed06",
+    "src/qgeom/cp2_dataset.py": "03cc338bb383cd113bb84423797cc616d5467e405378c4840a2572168f7e1da3",
+    "src/qgeom/cp3.py": "d75528ca7af026be5fbf03330475c6318ad6c1f6da7bed4ebc219257ac498a1e",
+    "src/qgeom/cp4.py": "b362d0ad72109f56236f70774fbc5a589f1f4778e15d2b799d1b889554895fa7",
+    "src/qgeom/diagnostics.py": "6b3dafa04461551b88262888dbcf5b6b9e00e9acf58d112dd8d8958f7c971b46",
+    "src/qgeom/features.py": "79bf68317409895355256361b82b11338275dcb0b6c010267b838cafcb3d4b8e",
+    "src/qgeom/fitting.py": "96e6a93ea642d09a017903c3936b97959be888117999c028384f8ef849450975",
+    "src/qgeom/geometry.py": "ac92ffff55bf9f83172dd628dcfbf7ab93160cce05ad68edf2cee995db39dd82",
+    "src/qgeom/physics.py": "1fefd5358dbefc26dbc95e492a93e0289677235a26691f65c67eb52ea96fa235",
+    "src/qgeom/q1_diagnostic.py": "5634e2f3dddf293626b3d89f862afb80817b4e15bf426b7d120f4d2a190fc1e6",
+    "src/qgeom/q1_evaluate.py": "d1a27a80d4c2661fb5649f69f9276044a1ab4388d77686d3b103c8cd8997d7e0",
+    "src/qgeom/q1_fit.py": "4b0b66ba3038573aa3e3b8e32f0c1da9e7980a08bf4004c97ece8ab9b50bb845",
+    "src/qgeom/q1_fit_evaluate.py": "021cd47c508112af921f812819a35722904e7f389478ea5fd713bbca564b944a",
+    "src/qgeom/q1_geometry.py": "97594d6dcf48e326d3406fecdb0d693be93b513345d9b6affe41c850de0afe3d",
+    "src/qgeom/q1_kernel.py": "32e22a850e563d36ee5daa16c49017099f89adb374120cddbebdee8501273539",
+    "src/qgeom/q1_transfer.py": "4ce007031db50f55037571bf6e9c2d3aa006599cfafa135660c7e97bb0f791ce",
+    "src/qgeom/q1_transfer_diagnostic.py": "2f2ebbcf1d896d542648cb774198c1361b151770f715d07906062b737eae1424",
+    "src/qgeom/q1_transfer_model.py": "f705f5f46775433b46f86eaa6bb4602d7cb3ad877fcc4891e8a7ae674ed67a97",
+    "src/qgeom/response.py": "2ff31b635b7c84ceac14c0bcd95a552f255b0a59e887675b75066fed7553f61b",
+    "src/qgeom/sampling.py": "30d3653c7e52fb8aa285de9d55659e37270cbf4b141793c9767a3706b38e8a8e",
+    "src/qgeom/__init__.py": "e80098a4f0a14aa741da3434c2142ce8d578232a52b5b6459f03a8fcd357a684"
+  },
+  "mutable_old_paths": [
+    "AGENTS.md",
+    "README.md",
+    "scripts/run_task.py",
+    "workflow/state.json",
+    "workflow/budget_ledger.csv"
+  ],
+  "baseline_project_bytes": 95132339,
+  "preflight_project_bytes": 95510887,
+  "compact_packet_reservation_bytes": 4194304,
+  "prior_attempt_search": "No Q1_2B_T004 or FIT_FREEZE_N256 matches in source, tests, configs, work or outbox before extraction.",
+  "prior_transfer_exposure": {
+    "task_id": "Q1_2B_T003",
+    "status": "EXPOSED",
+    "case_ids": [
+      "Tmix",
+      "Tani",
+      "Tcoupled"
+    ],
+    "grids": [
+      64,
+      128
+    ],
+    "events_path": "workflow/work/Q1_2B_T003/exposure_events.jsonl",
+    "events_sha256": "3916bba7b43549b45c7adc740f5ebffb9969ce6111e86daeed16874223ee26e6",
+    "prior_outcomes_found": false,
+    "selection": "Advisor selected after calibration and before computation; not a random sample",
+    "future_use": "All three outcomes are exposed for future model development; retuning cannot reuse them as fresh tests."
+  },
+  "thread_environment": {
+    "OMP_NUM_THREADS": "2",
+    "OMP_THREAD_LIMIT": "2",
+    "OPENBLAS_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "VECLIB_MAXIMUM_THREADS": "2",
+    "NUMEXPR_NUM_THREADS": "2",
+    "BLIS_NUM_THREADS": "2"
+  },
+  "numerical_quality_policy": "Stop on algebra/source/matched-point failure. FD improvement and recovery thresholds are reported scientific outcomes; retain all prescribed cases without tuning.",
+  "convergence_policy": "Coefficient order log2(abs(beta64-beta128)/abs(beta128-beta256)); beta_inf frozen before source comparison. Error orders log2(E64/E128), log2(E128/E256); also report three-level difference order when defined."
+}

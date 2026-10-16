@@ -1,0 +1,22 @@
+The online advisor has accepted Q1_2B_T001 stage 1 on the three prescribed controls.
+This does not mean A,B,C have been fitted. No old physics task needs to be rerun.
+
+Read the applicable live project instructions, state and append-only budget ledger
+first. Then read the supplied Q1_2B_T001_REVIEW.md, Q1_2B_T001_REVIEW_RECORD.json,
+INPUTS.json, and Q1_2B_T002.md version 1.0. Retain the existing Q1_2B scope amendment,
+source contract and analytical notes. Use the same existing project.
+
+I authorize Q1_2B_T002 ONLY, subject to its limits and the remaining live budget.
+Incorporate the stage-1 acceptance additively after matching its source/task/array
+hashes; do not replace newer state or reset history. Check whether this task was
+already attempted and reuse valid completed fit records rather than repeat work.
+
+Use only the accepted saved pointwise arrays. Perform the six specified fits,
+freeze their coefficients and roles, and then report the required source,
+resolution and drop-one comparisons. Do not regenerate any Hamiltonian, solve
+any eigenproblem, change data/features, fit analytic features, tune a regularizer,
+start a neural network, or create new test cases. Preserve recovery failures.
+
+Return Q1_2B_T002_return.zip with report, actual coefficients/predictions,
+metrics/fit diagnostics, code/tests/logs, provenance and updated state/ledger.
+Stop after packaging. Do not start stage 3.

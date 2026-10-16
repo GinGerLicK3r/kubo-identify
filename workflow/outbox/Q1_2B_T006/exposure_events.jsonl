@@ -1,0 +1,13 @@
+{"utc": "2026-10-15T23:39:28.732641+00:00", "event": "PLAN_AND_INPUTS_VERIFIED", "plan_sha256": "cc5ad850be24ebf093d44c0428db55547108b5babf709f7999c9cd44645da60f", "selection_sha256": "8c04c93c1523cf8f651d6ea887e4efd66116d21ff2bf04a6a8b368fd8ceab4b4", "reserved_sha256": "18d23f74f91297a2014a330f8389d2929864f0c8c5025a15bf589716d1f2f93a", "coefficients_sha256": "eb4cd7ed34a0650eb89da247fc28be8a3be78a3b7f3702860ea7d1d74f5b18c6"}
+{"utc": "2026-10-15T23:39:28.737846+00:00", "event": "FINAL_TEST_EXPOSURE_START", "case_ids": ["H7", "H8"], "N": 256, "status": "EXPOSED_FOREVER", "note": "Both cases are exposed after this event, including on any partial failure."}
+{"utc": "2026-10-15T23:39:28.750316+00:00", "event": "MODEL_EVALUATION_START", "case_id": "H7", "N": 256}
+{"utc": "2026-10-15T23:39:28.779789+00:00", "event": "EIGHSOLVE_START", "case_id": "H7", "N": 256}
+{"utc": "2026-10-15T23:39:29.209527+00:00", "event": "PRIMARY_PREDICTION_PERSISTED", "case_id": "H7", "N": 256, "path": "workflow/outbox/Q1_2B_T006/PRIMARY_H7.json", "sha256": "d49182cfc5246064325381145266a948b3aa98b92abbba6dd6b30538c41c30a7", "interpretation": "Pending numerical QA"}
+{"utc": "2026-10-15T23:39:29.231877+00:00", "event": "MODEL_EVALUATION_START", "case_id": "H8", "N": 256}
+{"utc": "2026-10-15T23:39:29.259279+00:00", "event": "EIGHSOLVE_START", "case_id": "H8", "N": 256}
+{"utc": "2026-10-15T23:39:29.678913+00:00", "event": "PRIMARY_PREDICTION_PERSISTED", "case_id": "H8", "N": 256, "path": "workflow/outbox/Q1_2B_T006/PRIMARY_H8.json", "sha256": "0fb837c410f4b1cd2ebf1e00522c36bb0aefb4f017b7848080df030deaf7a972", "interpretation": "Pending numerical QA"}
+{"utc": "2026-10-15T23:39:29.693140+00:00", "event": "ANALYTIC_GEOMETRY_START_AFTER_PRIMARY_PERSISTENCE", "case_id": "H7", "N": 256}
+{"utc": "2026-10-15T23:39:29.759924+00:00", "event": "ANALYTIC_GEOMETRY_START_AFTER_PRIMARY_PERSISTENCE", "case_id": "H8", "N": 256}
+{"utc": "2026-10-15T23:39:29.830284+00:00", "event": "PRIMARY_DECISION_PERSISTED", "sha256": "6300cd056842b2eb2106eda79f7d23c45b45b0bb7f070350905b3df78b015fad", "success": true}
+{"utc": "2026-10-15T23:39:29.835448+00:00", "event": "SOURCE_DIAGNOSTICS_START_AFTER_PRIMARY_DECISION"}
+{"utc": "2026-10-15T23:39:29.858836+00:00", "event": "BATCH_COMPLETE", "success": true, "stop_reason": null}

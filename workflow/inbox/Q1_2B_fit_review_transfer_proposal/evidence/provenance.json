@@ -1,0 +1,363 @@
+{
+  "task_id": "Q1_2B_T002",
+  "ticket_sha256": "f149a5374c11837fef9ba5d35333d8cf7d08ebb3baf7f049395bf692da411237",
+  "source_review_sha256": "bbe63dcbf79a8c0c13940a34d92c04519a3e07c9c2e87e7325790d34102eb3e4",
+  "T001_archive_sha256": "322e9399792ff59a13c05b9ebeeff7f80044e6b19da5d93abe899e0363623f48",
+  "inputs_manifest_sha256": "77fedba35e6711a175e27bfadccfa50d03d6af1889c20de0d0fe5bcd9e5c09d5",
+  "plan_sha256": "9563aa3f6d5ee04c4a447b0569ed5a0841bc548de4f475e094cd7c77c03daccf",
+  "fit_freeze_sha256": "1c0a0ba0a4f07bb5892c70d42520bb15c8e09055520c16a8153b82df24ff9fd8",
+  "source_digest": "3ec8b6b933d93d43eb7236bc97e1c3ef93890bef340209d72727e9b24e12a8e4",
+  "code_sha256": {
+    "src/qgeom/q1_fit.py": "4b0b66ba3038573aa3e3b8e32f0c1da9e7980a08bf4004c97ece8ab9b50bb845",
+    "src/qgeom/q1_fit_evaluate.py": "021cd47c508112af921f812819a35722904e7f389478ea5fd713bbca564b944a",
+    "tests/test_q1_fit.py": "8bc94d04c3e8cc12a72b8933cf1d73d5a2a2e2e7905eb7ca1fa33a97a2e7bf24",
+    "scripts/run_task.py": "224cf09cac9b7fa71b0752872207fc310e9e874fcfb8fbd79216be3088e41023",
+    "scripts/run_cp1.py": "a7d526d63f1a1bb1410e67770e6f2dae2d6c13cac22e507d11a4a673845bda22",
+    "src/qgeom/__init__.py": "e80098a4f0a14aa741da3434c2142ce8d578232a52b5b6459f03a8fcd357a684",
+    "pyproject.toml": "c0b2a210b2b4399999ea32fccda13b244484b17abc01229650239c3d67dc3f5c"
+  },
+  "input_sha256": {
+    "workflow/inbox/Q1_2B_review_fit_proposal/audit_saved_return.py": "6d479dad718a5ad5b236ce2b0000d05dbaf8ef35bbeec9b74d7f6d6c1dc2b295",
+    "workflow/inbox/Q1_2B_review_fit_proposal/HANDOFF.txt": "d36a81a475f14308b4e89ac21c36bbc0e5af4a9ffffc9c13a6c3b56e541e38e6",
+    "workflow/inbox/Q1_2B_review_fit_proposal/INPUTS.json": "77fedba35e6711a175e27bfadccfa50d03d6af1889c20de0d0fe5bcd9e5c09d5",
+    "workflow/inbox/Q1_2B_review_fit_proposal/MANIFEST.json": "36d8ad6ceb22a6927d3d2dbd3604fdf2976b2126dd4308533fa8c94d6eca895a",
+    "workflow/inbox/Q1_2B_review_fit_proposal/Q1_2B_T001_REVIEW.md": "fcccb9d372560d2e3a13037e965405975a78d86c6b555cbc9516b81b5f945f58",
+    "workflow/inbox/Q1_2B_review_fit_proposal/Q1_2B_T001_REVIEW_AUDIT.json": "f79b090123d6bdde46800d8e9b8e3d3129152206e56441aefe8563f10785d7fc",
+    "workflow/inbox/Q1_2B_review_fit_proposal/Q1_2B_T001_REVIEW_RECORD.json": "bbe63dcbf79a8c0c13940a34d92c04519a3e07c9c2e87e7325790d34102eb3e4",
+    "workflow/inbox/Q1_2B_review_fit_proposal/Q1_2B_T002.md": "f149a5374c11837fef9ba5d35333d8cf7d08ebb3baf7f049395bf692da411237",
+    "workflow/inbox/Q1_2B_review_fit_proposal/README.md": "83c4a80dbc4102f2d0ac7294a435384db2a64e206b439d333ad8b21d41cdd04c",
+    "workflow/inbox/Q1_2B_review_fit_proposal/recalculated_array_checks.csv": "34d90584f04e6a0e75e85a4f38808ec2b2ec068d3d04403c3dbed939402f0510",
+    "workflow/inbox/Q1_2B_review_fit_proposal/recalculated_grid_convergence.csv": "ae7311e80c601e359959d98608a6d315d52713c43cd37b3c9083b4f7a6764c98",
+    "workflow/inbox/Q1_2B_review_fit_proposal/recalculated_quality.csv": "03dec31ab8dd3593650886bf43b64aac0f9774dff70e8c2495749d7c5e626b33",
+    "workflow/inbox/Q1_2B_review_fit_proposal/recalculated_q_convergence.csv": "d279998532bd0696b892455e5f003d3767ba2ce2830237a35599d60108f6de17",
+    "workflow/inbox/Q1_2B_review_fit_proposal/reconstructed_witnesses.csv": "ae30635fba954eb93d0941d0e4ba5db04c8113f9d670c6c5d5c9805aa0c99b6f",
+    "workflow/inbox/Q1_2B_review_fit_proposal/evidence/budget_ledger_snapshot.csv": "6b97ef6995457e72c709eca0aa117c4b3033918d437cc3b3cab45264d118bd2b",
+    "workflow/inbox/Q1_2B_review_fit_proposal/evidence/local_report.md": "c8766779806077240da17590fe3a18d51822c40bc273ca6d07d7b135ec4e9c2e",
+    "workflow/inbox/Q1_2B_review_fit_proposal/evidence/provenance.json": "ce5a6a23395d21a9596cd46ed4b99ba17b4b4acc8354027c08af0d37c81b57d3",
+    "workflow/inbox/Q1_2B_review_fit_proposal/evidence/resource_accounting.json": "adad225c425e1a6a3f0fcd92a0a7a6ddd54ada5b8066885bf8f7abf1a8a94fc5",
+    "workflow/inbox/Q1_2B_review_fit_proposal/evidence/returned_state_snapshot.json": "38c0b0467ac4d5a97d42636bedfe72f9eec6038118f9969f6b30a07d509861df",
+    "workflow/work/Q1_2B_T001/cache/C0_N32.npz": "a8c382bdc258747ad06d5c93984c91972135cd929be6da464e3efd0b273fe35b",
+    "workflow/work/Q1_2B_T001/cache/CX_N32.npz": "56660f165bede796340b636a7888353888d6d441f71ceefa3b7db9d10f58c04f",
+    "workflow/work/Q1_2B_T001/cache/CY_N32.npz": "6c3ab9c3773a866d6738ae7dcfdace35ebe587b481dbfc314e7fbe9b7707b4c6",
+    "workflow/work/Q1_2B_T001/cache/C0_N64.npz": "b6e0fef446188bf1ba04e59c4210fc478375af2e38e63f0d3cbe2669791630d4",
+    "workflow/work/Q1_2B_T001/cache/CX_N64.npz": "2b70bf4f43b88cf1e7eda0bd390e543857cf637b56c6bfdfc49de790a55608c0",
+    "workflow/work/Q1_2B_T001/cache/CY_N64.npz": "4e5768b0b95ad3db6a4498529de9b154016cc7793dedadaae7384643b0a0c19c",
+    "workflow/work/Q1_2B_T001/cache/C0_N128.npz": "95bd76b5263e6ebe4b014ce66e1f2de6485713b697f82c71a7b781c2b6ed47fb",
+    "workflow/work/Q1_2B_T001/cache/CX_N128.npz": "29ce31a898d1f5b969721e96cad5d769f6922d3ef4901b5fd186e88a30e9c8b7",
+    "workflow/work/Q1_2B_T001/cache/CY_N128.npz": "a97c62913bcce6edc1a7e41d36d0ec917db598fcfebae20bf1c83d8f2f8e5463",
+    "configs/Q1_2B_T002.json": "b2145e9ba89a8685311d2ac43a812b5cbea6943fa7bf0d3fc65d22ee48fc1a0f",
+    "workflow/inbox/Q1_2B_T002.md": "f149a5374c11837fef9ba5d35333d8cf7d08ebb3baf7f049395bf692da411237",
+    "workflow/work/Q1_2B_T002/old_file_manifest.json": "f80f19d07ff3333d025e86ab24f06c4829ae9be8d69cf41862234d3bdd87b3ce",
+    "workflow/outbox/Q1_2B_T001/provenance.json": "ce5a6a23395d21a9596cd46ed4b99ba17b4b4acc8354027c08af0d37c81b57d3",
+    "workflow/work/Q1_2B_T001/evaluation_plan.json": "2d05e4432678adb0342f0584042e34dbf482fed8ce6b684e289c1a58d9415f89",
+    "workflow/inbox/Q1_2B_restart/SCOPE_AMENDMENT.md": "c337d5d59389692424f29b1b114fdcae792731f74cf9bebcd13f5213945a97ac",
+    "workflow/inbox/Q1_2B_restart/SOURCE_CONTRACT.md": "ccf7f132f2940e4704e52c536b5ed68363beb48027e620b4f06335901b01fd51",
+    "workflow/inbox/Q1_2B_restart/ANALYTIC_NOTES.md": "20241331bf3386bcd9dc5c97bdc72000660704052f7267b92b704799d80dfb87"
+  },
+  "fit_fields": [
+    "Phi_FD",
+    "real(Y_K) after imaginary QA"
+  ],
+  "primary_role_fixed_before_fits": true,
+  "source_comparison_after_freeze": true,
+  "data_role": "Calibration: three controls share one geometry. Cross-resolution rows are not held-out tests.",
+  "predictions": {
+    "path": "workflow/outbox/Q1_2B_T002/predictions.npz",
+    "sha256": "a209d4efb02cf1949f3caa067f4694e3e4c015fff764bc93c8b379dc7d5340bb",
+    "bytes": 2290826,
+    "arrays": {
+      "own__FULL_N128": {
+        "N": 128,
+        "category": "own_grid_calibration",
+        "fit_id": "FULL_N128",
+        "feature_field": "Phi_FD",
+        "shape": [
+          49152
+        ],
+        "dtype": "float64",
+        "sha256": "0c5a72a9745aeb8609b15728b976362933bd0ef616436399d9f452d13b6bf726",
+        "case_order": [
+          "C0",
+          "CX",
+          "CY"
+        ],
+        "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+      },
+      "own__FULL_N64": {
+        "N": 64,
+        "category": "own_grid_calibration",
+        "fit_id": "FULL_N64",
+        "feature_field": "Phi_FD",
+        "shape": [
+          12288
+        ],
+        "dtype": "float64",
+        "sha256": "4177d18e80ac5f2e4a63e4429abf013c00a249635bc449d8c118217c6bc743ba",
+        "case_order": [
+          "C0",
+          "CX",
+          "CY"
+        ],
+        "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+      },
+      "own__FULL_N32": {
+        "N": 32,
+        "category": "own_grid_calibration",
+        "fit_id": "FULL_N32",
+        "feature_field": "Phi_FD",
+        "shape": [
+          3072
+        ],
+        "dtype": "float64",
+        "sha256": "9cece797e757aebd046b442808f1146488974ea8974f09a5485005949abba1d6",
+        "case_order": [
+          "C0",
+          "CX",
+          "CY"
+        ],
+        "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+      },
+      "own__DROP_PHI1_N128": {
+        "N": 128,
+        "category": "own_grid_calibration",
+        "fit_id": "DROP_PHI1_N128",
+        "feature_field": "Phi_FD",
+        "shape": [
+          49152
+        ],
+        "dtype": "float64",
+        "sha256": "221eb793df115eb271250f0a9a1d0c57562ac875155cb42966fd392351ddc09d",
+        "case_order": [
+          "C0",
+          "CX",
+          "CY"
+        ],
+        "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+      },
+      "own__DROP_PHI2_N128": {
+        "N": 128,
+        "category": "own_grid_calibration",
+        "fit_id": "DROP_PHI2_N128",
+        "feature_field": "Phi_FD",
+        "shape": [
+          49152
+        ],
+        "dtype": "float64",
+        "sha256": "965e176687241660985c8c890c99b3f0e44f4b9b9daeca5f76ac2d4a4230e80a",
+        "case_order": [
+          "C0",
+          "CX",
+          "CY"
+        ],
+        "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+      },
+      "own__DROP_PHI3_N128": {
+        "N": 128,
+        "category": "own_grid_calibration",
+        "fit_id": "DROP_PHI3_N128",
+        "feature_field": "Phi_FD",
+        "shape": [
+          49152
+        ],
+        "dtype": "float64",
+        "sha256": "15bf953fd0b4fca8323cdb051831b9b137e29b983fcad78de0124c299b34a11c",
+        "case_order": [
+          "C0",
+          "CX",
+          "CY"
+        ],
+        "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+      },
+      "cross__FULL_N128__N32": {
+        "N": 32,
+        "category": "cross_resolution_calibration",
+        "fit_id": "FULL_N128",
+        "feature_field": "Phi_FD",
+        "shape": [
+          3072
+        ],
+        "dtype": "float64",
+        "sha256": "962210e17e2fc346eeaaf06c9ac014f27cc2e35fe2ab0a77f2c942a3226137b2",
+        "case_order": [
+          "C0",
+          "CX",
+          "CY"
+        ],
+        "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+      },
+      "cross__FULL_N128__N64": {
+        "N": 64,
+        "category": "cross_resolution_calibration",
+        "fit_id": "FULL_N128",
+        "feature_field": "Phi_FD",
+        "shape": [
+          12288
+        ],
+        "dtype": "float64",
+        "sha256": "591b40acc3c8ab737bc309ab4cd5690b5869e03c110fde7f6b1ed253d864d3b2",
+        "case_order": [
+          "C0",
+          "CX",
+          "CY"
+        ],
+        "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+      },
+      "diag__FULL_N32": {
+        "N": 32,
+        "category": "fixed_fit_analytic_diagnostic",
+        "fit_id": "FULL_N32",
+        "feature_field": "Phi_diag",
+        "shape": [
+          3072
+        ],
+        "dtype": "float64",
+        "sha256": "0fb77a4a7b947390815ff6b3468267478bc38316d9b95d383da6bd3432bd27cd",
+        "case_order": [
+          "C0",
+          "CX",
+          "CY"
+        ],
+        "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+      },
+      "source_fd__N32": {
+        "N": 32,
+        "category": "unfitted_source_numeric",
+        "fit_id": "SOURCE",
+        "feature_field": "Phi_FD",
+        "shape": [
+          3072
+        ],
+        "dtype": "float64",
+        "sha256": "931e64e1d80b98caf8b06fb77b322ae597069d524ed4d96a4e1dbda6b00bbbdc",
+        "case_order": [
+          "C0",
+          "CX",
+          "CY"
+        ],
+        "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+      },
+      "source_diag__N32": {
+        "N": 32,
+        "category": "unfitted_source_analytic",
+        "fit_id": "SOURCE",
+        "feature_field": "Phi_diag",
+        "shape": [
+          3072
+        ],
+        "dtype": "float64",
+        "sha256": "063a0c084ed066bcfce0ec6d9c668ac42703443d0b774a043d952eccfe2c52bf",
+        "case_order": [
+          "C0",
+          "CX",
+          "CY"
+        ],
+        "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+      },
+      "diag__FULL_N64": {
+        "N": 64,
+        "category": "fixed_fit_analytic_diagnostic",
+        "fit_id": "FULL_N64",
+        "feature_field": "Phi_diag",
+        "shape": [
+          12288
+        ],
+        "dtype": "float64",
+        "sha256": "533218fe2a2646898b3f50e133db15ec12ec36615753eed9536e304d1682c656",
+        "case_order": [
+          "C0",
+          "CX",
+          "CY"
+        ],
+        "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+      },
+      "source_fd__N64": {
+        "N": 64,
+        "category": "unfitted_source_numeric",
+        "fit_id": "SOURCE",
+        "feature_field": "Phi_FD",
+        "shape": [
+          12288
+        ],
+        "dtype": "float64",
+        "sha256": "089f6d1409b7e9e7e7259a7aabe00298ad20e18abff032f80ca36ff62ad96f15",
+        "case_order": [
+          "C0",
+          "CX",
+          "CY"
+        ],
+        "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+      },
+      "source_diag__N64": {
+        "N": 64,
+        "category": "unfitted_source_analytic",
+        "fit_id": "SOURCE",
+        "feature_field": "Phi_diag",
+        "shape": [
+          12288
+        ],
+        "dtype": "float64",
+        "sha256": "0cdebdfb42b96bf526e21e0dcc06a48b7b45fd258bee2da96b19f1d0b065923a",
+        "case_order": [
+          "C0",
+          "CX",
+          "CY"
+        ],
+        "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+      },
+      "diag__FULL_N128": {
+        "N": 128,
+        "category": "fixed_fit_analytic_diagnostic",
+        "fit_id": "FULL_N128",
+        "feature_field": "Phi_diag",
+        "shape": [
+          49152
+        ],
+        "dtype": "float64",
+        "sha256": "afe4480ecbd1f28f9f07695a30e305f05f3007437bd729757a52ee474effb6e0",
+        "case_order": [
+          "C0",
+          "CX",
+          "CY"
+        ],
+        "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+      },
+      "source_fd__N128": {
+        "N": 128,
+        "category": "unfitted_source_numeric",
+        "fit_id": "SOURCE",
+        "feature_field": "Phi_FD",
+        "shape": [
+          49152
+        ],
+        "dtype": "float64",
+        "sha256": "d364d8a292b4d45b0a76df32fa55afa8a8c220f086ed332fc3b1867b9d9827f6",
+        "case_order": [
+          "C0",
+          "CX",
+          "CY"
+        ],
+        "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+      },
+      "source_diag__N128": {
+        "N": 128,
+        "category": "unfitted_source_analytic",
+        "fit_id": "SOURCE",
+        "feature_field": "Phi_diag",
+        "shape": [
+          49152
+        ],
+        "dtype": "float64",
+        "sha256": "95bb8dc564eda44000ef9c5acbfd539deeb31057ae6bac1ea5f0015b683f16b2",
+        "case_order": [
+          "C0",
+          "CX",
+          "CY"
+        ],
+        "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+      }
+    }
+  },
+  "T001_inputs_duplicated": false,
+  "AI_usage": "unavailable",
+  "git": "Existing untracked project with no commits; no commit created."
+}

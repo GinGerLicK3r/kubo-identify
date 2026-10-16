@@ -1,0 +1,44 @@
+{
+  "task_id": "Q1_2B_T005",
+  "status": "RESERVED_UNTOUCHED",
+  "models": [
+    {
+      "case_id": "H7",
+      "s": 1.0,
+      "tx": 1.1,
+      "ty": 0.8,
+      "u": 0.17,
+      "v": -0.2,
+      "m": 3.45,
+      "zx": 0.85,
+      "zy": 0.9,
+      "zm": 0.18,
+      "a": 0.11,
+      "b": 0.17,
+      "c": -0.08
+    },
+    {
+      "case_id": "H8",
+      "s": 1.05,
+      "tx": 0.9,
+      "ty": 1.2,
+      "u": -0.14,
+      "v": 0.15,
+      "m": 3.75,
+      "zx": 1.05,
+      "zy": 0.75,
+      "zm": -0.22,
+      "a": -0.13,
+      "b": -0.1,
+      "c": 0.12
+    }
+  ],
+  "prohibited_paths": [
+    "solver",
+    "cache lookup",
+    "feature construction",
+    "source diagnostic",
+    "fitting"
+  ],
+  "authorization": "Separate later ticket required; zero H7/H8 evaluation in T005"
+}

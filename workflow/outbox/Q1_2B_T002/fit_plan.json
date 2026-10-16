@@ -1,0 +1,193 @@
+{
+  "task_id": "Q1_2B_T002",
+  "version": "1.0",
+  "config": {
+    "task_id": "Q1_2B_T002",
+    "version": "1.0",
+    "input_manifest": "workflow/inbox/Q1_2B_review_fit_proposal/INPUTS.json",
+    "case_order": [
+      "C0",
+      "CX",
+      "CY"
+    ],
+    "grid_order_for_inputs": [
+      32,
+      64,
+      128
+    ],
+    "row_order": "case C0,CX,CY; C-order flatten (kx axis 0, ky axis 1)",
+    "fit_fields": [
+      "Phi_FD",
+      "Y_K"
+    ],
+    "primary_fit_id": "FULL_N128",
+    "fit_order": [
+      {
+        "fit_id": "FULL_N128",
+        "N": 128,
+        "columns": [
+          0,
+          1,
+          2
+        ],
+        "role": "primary"
+      },
+      {
+        "fit_id": "FULL_N64",
+        "N": 64,
+        "columns": [
+          0,
+          1,
+          2
+        ],
+        "role": "resolution_diagnostic"
+      },
+      {
+        "fit_id": "FULL_N32",
+        "N": 32,
+        "columns": [
+          0,
+          1,
+          2
+        ],
+        "role": "resolution_diagnostic"
+      },
+      {
+        "fit_id": "DROP_PHI1_N128",
+        "N": 128,
+        "columns": [
+          1,
+          2
+        ],
+        "role": "ablation"
+      },
+      {
+        "fit_id": "DROP_PHI2_N128",
+        "N": 128,
+        "columns": [
+          0,
+          2
+        ],
+        "role": "ablation"
+      },
+      {
+        "fit_id": "DROP_PHI3_N128",
+        "N": 128,
+        "columns": [
+          0,
+          1
+        ],
+        "role": "ablation"
+      }
+    ],
+    "numerical_options": {
+      "dtype": "float64",
+      "rcond": 1e-12,
+      "minimum_column_rms": 1e-12,
+      "centering": false,
+      "intercept": false,
+      "label_scaling": false,
+      "coefficient_constraints": false,
+      "algebra_tolerance": 1e-10,
+      "imaginary_tolerance": 1e-10,
+      "prediction_denominator_floor": 1e-30
+    },
+    "descriptive_targets": {
+      "max_absolute_coefficient_error": 0.05,
+      "maximum_each_case_relative_l2": 0.02
+    },
+    "limits": {
+      "fit_calls": 6,
+      "unscaled_svd_calls": 3,
+      "new_physics_evaluations": 0,
+      "task_seconds": 30,
+      "command_seconds": 15,
+      "project_seconds": 600,
+      "threads": 2,
+      "workers": 1,
+      "repair_cycles": 1,
+      "memory_target_bytes": 2147483648,
+      "return_bytes": 5242880,
+      "new_task_artifact_bytes": 8388608,
+      "project_artifact_bytes": 104857600
+    }
+  },
+  "code_sha256": {
+    "src/qgeom/q1_fit.py": "4b0b66ba3038573aa3e3b8e32f0c1da9e7980a08bf4004c97ece8ab9b50bb845",
+    "src/qgeom/q1_fit_evaluate.py": "021cd47c508112af921f812819a35722904e7f389478ea5fd713bbca564b944a",
+    "tests/test_q1_fit.py": "8bc94d04c3e8cc12a72b8933cf1d73d5a2a2e2e7905eb7ca1fa33a97a2e7bf24",
+    "scripts/run_task.py": "224cf09cac9b7fa71b0752872207fc310e9e874fcfb8fbd79216be3088e41023",
+    "scripts/run_cp1.py": "a7d526d63f1a1bb1410e67770e6f2dae2d6c13cac22e507d11a4a673845bda22",
+    "src/qgeom/__init__.py": "e80098a4f0a14aa741da3434c2142ce8d578232a52b5b6459f03a8fcd357a684",
+    "pyproject.toml": "c0b2a210b2b4399999ea32fccda13b244484b17abc01229650239c3d67dc3f5c"
+  },
+  "input_sha256": {
+    "workflow/inbox/Q1_2B_review_fit_proposal/audit_saved_return.py": "6d479dad718a5ad5b236ce2b0000d05dbaf8ef35bbeec9b74d7f6d6c1dc2b295",
+    "workflow/inbox/Q1_2B_review_fit_proposal/HANDOFF.txt": "d36a81a475f14308b4e89ac21c36bbc0e5af4a9ffffc9c13a6c3b56e541e38e6",
+    "workflow/inbox/Q1_2B_review_fit_proposal/INPUTS.json": "77fedba35e6711a175e27bfadccfa50d03d6af1889c20de0d0fe5bcd9e5c09d5",
+    "workflow/inbox/Q1_2B_review_fit_proposal/MANIFEST.json": "36d8ad6ceb22a6927d3d2dbd3604fdf2976b2126dd4308533fa8c94d6eca895a",
+    "workflow/inbox/Q1_2B_review_fit_proposal/Q1_2B_T001_REVIEW.md": "fcccb9d372560d2e3a13037e965405975a78d86c6b555cbc9516b81b5f945f58",
+    "workflow/inbox/Q1_2B_review_fit_proposal/Q1_2B_T001_REVIEW_AUDIT.json": "f79b090123d6bdde46800d8e9b8e3d3129152206e56441aefe8563f10785d7fc",
+    "workflow/inbox/Q1_2B_review_fit_proposal/Q1_2B_T001_REVIEW_RECORD.json": "bbe63dcbf79a8c0c13940a34d92c04519a3e07c9c2e87e7325790d34102eb3e4",
+    "workflow/inbox/Q1_2B_review_fit_proposal/Q1_2B_T002.md": "f149a5374c11837fef9ba5d35333d8cf7d08ebb3baf7f049395bf692da411237",
+    "workflow/inbox/Q1_2B_review_fit_proposal/README.md": "83c4a80dbc4102f2d0ac7294a435384db2a64e206b439d333ad8b21d41cdd04c",
+    "workflow/inbox/Q1_2B_review_fit_proposal/recalculated_array_checks.csv": "34d90584f04e6a0e75e85a4f38808ec2b2ec068d3d04403c3dbed939402f0510",
+    "workflow/inbox/Q1_2B_review_fit_proposal/recalculated_grid_convergence.csv": "ae7311e80c601e359959d98608a6d315d52713c43cd37b3c9083b4f7a6764c98",
+    "workflow/inbox/Q1_2B_review_fit_proposal/recalculated_quality.csv": "03dec31ab8dd3593650886bf43b64aac0f9774dff70e8c2495749d7c5e626b33",
+    "workflow/inbox/Q1_2B_review_fit_proposal/recalculated_q_convergence.csv": "d279998532bd0696b892455e5f003d3767ba2ce2830237a35599d60108f6de17",
+    "workflow/inbox/Q1_2B_review_fit_proposal/reconstructed_witnesses.csv": "ae30635fba954eb93d0941d0e4ba5db04c8113f9d670c6c5d5c9805aa0c99b6f",
+    "workflow/inbox/Q1_2B_review_fit_proposal/evidence/budget_ledger_snapshot.csv": "6b97ef6995457e72c709eca0aa117c4b3033918d437cc3b3cab45264d118bd2b",
+    "workflow/inbox/Q1_2B_review_fit_proposal/evidence/local_report.md": "c8766779806077240da17590fe3a18d51822c40bc273ca6d07d7b135ec4e9c2e",
+    "workflow/inbox/Q1_2B_review_fit_proposal/evidence/provenance.json": "ce5a6a23395d21a9596cd46ed4b99ba17b4b4acc8354027c08af0d37c81b57d3",
+    "workflow/inbox/Q1_2B_review_fit_proposal/evidence/resource_accounting.json": "adad225c425e1a6a3f0fcd92a0a7a6ddd54ada5b8066885bf8f7abf1a8a94fc5",
+    "workflow/inbox/Q1_2B_review_fit_proposal/evidence/returned_state_snapshot.json": "38c0b0467ac4d5a97d42636bedfe72f9eec6038118f9969f6b30a07d509861df",
+    "workflow/work/Q1_2B_T001/cache/C0_N32.npz": "a8c382bdc258747ad06d5c93984c91972135cd929be6da464e3efd0b273fe35b",
+    "workflow/work/Q1_2B_T001/cache/CX_N32.npz": "56660f165bede796340b636a7888353888d6d441f71ceefa3b7db9d10f58c04f",
+    "workflow/work/Q1_2B_T001/cache/CY_N32.npz": "6c3ab9c3773a866d6738ae7dcfdace35ebe587b481dbfc314e7fbe9b7707b4c6",
+    "workflow/work/Q1_2B_T001/cache/C0_N64.npz": "b6e0fef446188bf1ba04e59c4210fc478375af2e38e63f0d3cbe2669791630d4",
+    "workflow/work/Q1_2B_T001/cache/CX_N64.npz": "2b70bf4f43b88cf1e7eda0bd390e543857cf637b56c6bfdfc49de790a55608c0",
+    "workflow/work/Q1_2B_T001/cache/CY_N64.npz": "4e5768b0b95ad3db6a4498529de9b154016cc7793dedadaae7384643b0a0c19c",
+    "workflow/work/Q1_2B_T001/cache/C0_N128.npz": "95bd76b5263e6ebe4b014ce66e1f2de6485713b697f82c71a7b781c2b6ed47fb",
+    "workflow/work/Q1_2B_T001/cache/CX_N128.npz": "29ce31a898d1f5b969721e96cad5d769f6922d3ef4901b5fd186e88a30e9c8b7",
+    "workflow/work/Q1_2B_T001/cache/CY_N128.npz": "a97c62913bcce6edc1a7e41d36d0ec917db598fcfebae20bf1c83d8f2f8e5463",
+    "configs/Q1_2B_T002.json": "b2145e9ba89a8685311d2ac43a812b5cbea6943fa7bf0d3fc65d22ee48fc1a0f",
+    "workflow/inbox/Q1_2B_T002.md": "f149a5374c11837fef9ba5d35333d8cf7d08ebb3baf7f049395bf692da411237",
+    "workflow/work/Q1_2B_T002/old_file_manifest.json": "f80f19d07ff3333d025e86ab24f06c4829ae9be8d69cf41862234d3bdd87b3ce",
+    "workflow/outbox/Q1_2B_T001/provenance.json": "ce5a6a23395d21a9596cd46ed4b99ba17b4b4acc8354027c08af0d37c81b57d3",
+    "workflow/work/Q1_2B_T001/evaluation_plan.json": "2d05e4432678adb0342f0584042e34dbf482fed8ce6b684e289c1a58d9415f89",
+    "workflow/inbox/Q1_2B_restart/SCOPE_AMENDMENT.md": "c337d5d59389692424f29b1b114fdcae792731f74cf9bebcd13f5213945a97ac",
+    "workflow/inbox/Q1_2B_restart/SOURCE_CONTRACT.md": "ccf7f132f2940e4704e52c536b5ed68363beb48027e620b4f06335901b01fd51",
+    "workflow/inbox/Q1_2B_restart/ANALYTIC_NOTES.md": "20241331bf3386bcd9dc5c97bdc72000660704052f7267b92b704799d80dfb87"
+  },
+  "numerical_code_sha256": {
+    "src/qgeom/q1_fit.py": "4b0b66ba3038573aa3e3b8e32f0c1da9e7980a08bf4004c97ece8ab9b50bb845",
+    "src/qgeom/q1_fit_evaluate.py": "021cd47c508112af921f812819a35722904e7f389478ea5fd713bbca564b944a",
+    "src/qgeom/__init__.py": "e80098a4f0a14aa741da3434c2142ce8d578232a52b5b6459f03a8fcd357a684"
+  },
+  "mutable_old_paths": [
+    "AGENTS.md",
+    "README.md",
+    "scripts/run_task.py",
+    "workflow/state.json",
+    "workflow/budget_ledger.csv"
+  ],
+  "thread_environment": {
+    "OMP_NUM_THREADS": "2",
+    "OMP_THREAD_LIMIT": "2",
+    "OPENBLAS_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "VECLIB_MAXIMUM_THREADS": "2",
+    "NUMEXPR_NUM_THREADS": "2",
+    "BLIS_NUM_THREADS": "2"
+  },
+  "source_acceptance_record": "workflow/inbox/Q1_2B_review_fit_proposal/Q1_2B_T001_REVIEW_RECORD.json",
+  "primary_role": "FULL_N128 fixed before all fits",
+  "freeze_before": [
+    "source_coefficient_comparison",
+    "analytic_feature_predictions",
+    "fixed_source_predictions"
+  ],
+  "raw_svd_policy": "One full unscaled-library SVD per grid, in primary fit order 128,64,32. Ablations report returned scaled condition numbers only; no extra raw SVD.",
+  "prediction_storage": "One float64 array for each distinct prediction; pooled/case records link by slices. Written directly to final outbox path to avoid duplicating large arrays.",
+  "numerical_inputs": "Phi_FD and real(Y_K) only; all NPZ fields may be read for hash verification, with Phi_diag numerical use deferred until after freeze."
+}

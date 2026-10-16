@@ -1,0 +1,19 @@
+{
+  "task_id": "Q1_2B_T002",
+  "attempt_id": "controls-01",
+  "command_id": "e3fefea3a36b4d7688ff2595494013a4",
+  "command": "C:\\Users\\goose\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -B -c \"import os,time; names=['OMP_NUM_THREADS', 'OMP_THREAD_LIMIT', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'VECLIB_MAXIMUM_THREADS', 'NUMEXPR_NUM_THREADS', 'BLIS_NUM_THREADS']; assert os.environ['QGEOM_TASK_ID']=='Q1_2B_T002'; assert all(os.environ[n]=='2' for n in names); print('CP2_CAPS_OK',flush=True); time.sleep(30)\"",
+  "start_utc": "2026-10-15T17:11:52.550307+00:00",
+  "end_utc": "2026-10-15T17:11:53.558355+00:00",
+  "elapsed_seconds": "1.004051600",
+  "status": "CONTROL_VERIFIED",
+  "repair_cycle": 0,
+  "threads": 2,
+  "workers": 1,
+  "peak_memory_bytes": 11137024,
+  "task_cumulative_seconds": "1.004051600",
+  "project_cumulative_seconds": "79.989941900",
+  "ai_usage_value": "",
+  "ai_usage_unit": "",
+  "notes": "{\"timeout_seconds\": 1.0, \"output\": \"workflow/work/Q1_2B_T002/controls-01-e3fefea3\", \"returncode\": 0, \"error\": null, \"repair_reason\": null, \"memory_method\": \"Windows PeakWorkingSetSize; memory target advisory\"}"
+}

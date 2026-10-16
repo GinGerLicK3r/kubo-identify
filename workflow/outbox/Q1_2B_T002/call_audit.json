@@ -1,0 +1,98 @@
+{
+  "lstsq_calls": [
+    {
+      "shape": [
+        49152,
+        3
+      ],
+      "label_shape": [
+        49152
+      ],
+      "rcond": 1e-12
+    },
+    {
+      "shape": [
+        12288,
+        3
+      ],
+      "label_shape": [
+        12288
+      ],
+      "rcond": 1e-12
+    },
+    {
+      "shape": [
+        3072,
+        3
+      ],
+      "label_shape": [
+        3072
+      ],
+      "rcond": 1e-12
+    },
+    {
+      "shape": [
+        49152,
+        2
+      ],
+      "label_shape": [
+        49152
+      ],
+      "rcond": 1e-12
+    },
+    {
+      "shape": [
+        49152,
+        2
+      ],
+      "label_shape": [
+        49152
+      ],
+      "rcond": 1e-12
+    },
+    {
+      "shape": [
+        49152,
+        2
+      ],
+      "label_shape": [
+        49152
+      ],
+      "rcond": 1e-12
+    }
+  ],
+  "unscaled_svd_calls": [
+    {
+      "shape": [
+        49152,
+        3
+      ],
+      "compute_uv": false
+    },
+    {
+      "shape": [
+        12288,
+        3
+      ],
+      "compute_uv": false
+    },
+    {
+      "shape": [
+        3072,
+        3
+      ],
+      "compute_uv": false
+    }
+  ],
+  "forbidden_calls": [],
+  "physics_import_attempts": [],
+  "guarded_entry_points": [
+    "eigh",
+    "eig",
+    "eigvalsh",
+    "eigvals",
+    "inv",
+    "pinv",
+    "solve"
+  ]
+}

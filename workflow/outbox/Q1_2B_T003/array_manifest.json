@@ -1,0 +1,687 @@
+{
+  "grid_schema": "k[j]=-pi+2*pi*j/N, j=0,...,N-1; axis0=kx, axis1=ky; meshgrid indexing=ij; C-order arrays",
+  "arrays": [
+    {
+      "case_id": "Tmix",
+      "N": 64,
+      "path": "workflow/outbox/Q1_2B_T003/arrays/Tmix_N64.npz",
+      "bytes": 258331,
+      "sha256": "bf9344c4176fe9afedd247d01741178f4e14f0c10667905010946e80e044ed48",
+      "fields": {
+        "Y_K": {
+          "shape": [
+            64,
+            64
+          ],
+          "dtype": "complex128",
+          "sha256": "98f9f428551e7614f66fcf4af93e2579ec6b666ceb2d9897bec2777b46a84415"
+        },
+        "gap": {
+          "shape": [
+            64,
+            64
+          ],
+          "dtype": "float64",
+          "sha256": "9629d8efc5a9430cc25f21e28479e07e20e8c6456a5b702f2e9a8329e94fa9b7"
+        },
+        "Sx": {
+          "shape": [
+            64,
+            64
+          ],
+          "dtype": "float64",
+          "sha256": "8acc5157cc2295daf309acd74783f2dad326361a08c7764138e363138539ecfe"
+        },
+        "Sy": {
+          "shape": [
+            64,
+            64
+          ],
+          "dtype": "float64",
+          "sha256": "7df16a27f50b5a0002794cc7ea848b25d7569579e5c75c6d350cd6e7ff2d7d93"
+        },
+        "Phi_FD": {
+          "shape": [
+            64,
+            64,
+            3
+          ],
+          "dtype": "float64",
+          "sha256": "ee4686ed192360dad2c7109c09293ae0c25577a74c3ec0d7fd54336cbfa6c35e"
+        },
+        "Phi_diag": {
+          "shape": [
+            64,
+            64,
+            3
+          ],
+          "dtype": "float64",
+          "sha256": "3fc0fcf307090b1bc136f868174249fba5bc036451b9842ebce32d1f94e4e438"
+        },
+        "Y_dq_0.01": {
+          "shape": [
+            64,
+            64
+          ],
+          "dtype": "complex128",
+          "sha256": "93c7dec1eeac7d753a37b5b4f4016268ad83692fa373657eec5aabfd1e881c6c"
+        },
+        "Y_dq_0.005": {
+          "shape": [
+            64,
+            64
+          ],
+          "dtype": "complex128",
+          "sha256": "d1ef4243f0fe157266e63493f6f564357cb8c799cdad54571dcdc55a2cf853cf"
+        }
+      }
+    },
+    {
+      "case_id": "Tmix",
+      "N": 128,
+      "path": "workflow/outbox/Q1_2B_T003/arrays/Tmix_N128.npz",
+      "bytes": 791743,
+      "sha256": "fdfae4e2d6cabd2f4b32603594ecf9f2c5d6eed23e7eb3282f99a7b9dd343c0c",
+      "fields": {
+        "Y_K": {
+          "shape": [
+            128,
+            128
+          ],
+          "dtype": "complex128",
+          "sha256": "87be3fceb7e6b8ee00c61873d6a97a8ac99b8b2a2edfe97e055cfdcf69ec9bb9"
+        },
+        "gap": {
+          "shape": [
+            128,
+            128
+          ],
+          "dtype": "float64",
+          "sha256": "cade195c6fb2d343da97683325bf3be227101736d8eb14f5311e44d1c2ecdd07"
+        },
+        "Sx": {
+          "shape": [
+            128,
+            128
+          ],
+          "dtype": "float64",
+          "sha256": "dbe81616a8e5afcfe9acad6f893e21120c6e0d245893ced0172d668111d69300"
+        },
+        "Sy": {
+          "shape": [
+            128,
+            128
+          ],
+          "dtype": "float64",
+          "sha256": "0907163ea0719b78a8d5e2bc4c0c8fd06a21f1fea1a5253ce65fc8c3e7143133"
+        },
+        "Phi_FD": {
+          "shape": [
+            128,
+            128,
+            3
+          ],
+          "dtype": "float64",
+          "sha256": "aa4eabd1ead9e6d8ad02623783a4dd0f7c82202b2278118e0bd12b654ecca611"
+        },
+        "Phi_diag": {
+          "shape": [
+            128,
+            128,
+            3
+          ],
+          "dtype": "float64",
+          "sha256": "c36c935fd95f15680521977b25046276698bfc443508ead919d0dd6d18078e42"
+        }
+      }
+    },
+    {
+      "case_id": "Tani",
+      "N": 64,
+      "path": "workflow/outbox/Q1_2B_T003/arrays/Tani_N64.npz",
+      "bytes": 261203,
+      "sha256": "617e3138baadfedd9e5f69136de7c64308726b8e12f1497758029525361388f9",
+      "fields": {
+        "Y_K": {
+          "shape": [
+            64,
+            64
+          ],
+          "dtype": "complex128",
+          "sha256": "dd1352bc479203c57c4ad75e8455807a65f2035f81eeaff765421c47de1443d6"
+        },
+        "gap": {
+          "shape": [
+            64,
+            64
+          ],
+          "dtype": "float64",
+          "sha256": "21f7b3cac950c5ad849d8cb4000db82750e715117b4e8f78f9aafd24a642e8a1"
+        },
+        "Sx": {
+          "shape": [
+            64,
+            64
+          ],
+          "dtype": "float64",
+          "sha256": "7e93eba0082db1840d772239b1edc29fcd1ce9a8ec8045c6d5b625200a36ea09"
+        },
+        "Sy": {
+          "shape": [
+            64,
+            64
+          ],
+          "dtype": "float64",
+          "sha256": "7812e369e18bf6c351272a0b298c631d6266a59eb8794de9896cd9f4d81b6468"
+        },
+        "Phi_FD": {
+          "shape": [
+            64,
+            64,
+            3
+          ],
+          "dtype": "float64",
+          "sha256": "3b0694aabf416cd41e6a616e7e60da261868409e981d9fe4cc4d9cd2133d6d08"
+        },
+        "Phi_diag": {
+          "shape": [
+            64,
+            64,
+            3
+          ],
+          "dtype": "float64",
+          "sha256": "402b29d2e44e647b2d1b13e647a2d754bb4672ff8eca3d335e8f1057fa77d99e"
+        },
+        "Y_dq_0.01": {
+          "shape": [
+            64,
+            64
+          ],
+          "dtype": "complex128",
+          "sha256": "09311a218d56e7a34b7c545e7ab44e02f386a4fe6871f02593529fd01a37ad2d"
+        },
+        "Y_dq_0.005": {
+          "shape": [
+            64,
+            64
+          ],
+          "dtype": "complex128",
+          "sha256": "b79b4897a1b71f07e19e004109a142b5cf4a5ec2eb664d6fb37a04f81ec0bd9c"
+        }
+      }
+    },
+    {
+      "case_id": "Tani",
+      "N": 128,
+      "path": "workflow/outbox/Q1_2B_T003/arrays/Tani_N128.npz",
+      "bytes": 804430,
+      "sha256": "f713da1bc84e6b28a931beff32f59993c5ae52aa630db0be734ee65a47737524",
+      "fields": {
+        "Y_K": {
+          "shape": [
+            128,
+            128
+          ],
+          "dtype": "complex128",
+          "sha256": "c50110557be8779e47a7d2f87f712ec477596b0106114440c37a7b554c508b4b"
+        },
+        "gap": {
+          "shape": [
+            128,
+            128
+          ],
+          "dtype": "float64",
+          "sha256": "60b1126524c94185a5865b8628fc31f6f7f7356a1425fc76df0e435f99927bd2"
+        },
+        "Sx": {
+          "shape": [
+            128,
+            128
+          ],
+          "dtype": "float64",
+          "sha256": "63623151a25a2e2747b39dfed0fce5af6d756696f554ef25182394d4a1ade055"
+        },
+        "Sy": {
+          "shape": [
+            128,
+            128
+          ],
+          "dtype": "float64",
+          "sha256": "83c0307436e53f306652796ba548ba96bf6a1abf2bd49b4bca08ef3eb08f3287"
+        },
+        "Phi_FD": {
+          "shape": [
+            128,
+            128,
+            3
+          ],
+          "dtype": "float64",
+          "sha256": "e8e304873529abb5ab7ddbaddcaadb8ae26700d1f6dafa08f8ed00373c75d9b1"
+        },
+        "Phi_diag": {
+          "shape": [
+            128,
+            128,
+            3
+          ],
+          "dtype": "float64",
+          "sha256": "25424121af7bda665c8605a500ec829d94f30ffc52f7f8dcd60ed20d42f6c567"
+        }
+      }
+    },
+    {
+      "case_id": "Tcoupled",
+      "N": 64,
+      "path": "workflow/outbox/Q1_2B_T003/arrays/Tcoupled_N64.npz",
+      "bytes": 313676,
+      "sha256": "37b9cdc79c44aa94fd6d9a66fad48d8a34657ff08388673844373656ea1a82a6",
+      "fields": {
+        "Y_K": {
+          "shape": [
+            64,
+            64
+          ],
+          "dtype": "complex128",
+          "sha256": "4b9677c2eba193490e323856feca9cde82b99adf3d1d1d816b6ca3158cdf3113"
+        },
+        "gap": {
+          "shape": [
+            64,
+            64
+          ],
+          "dtype": "float64",
+          "sha256": "6427dab022852903b5008aed34a5101fdf0fbe4f3e066437376109c7078e567e"
+        },
+        "Sx": {
+          "shape": [
+            64,
+            64
+          ],
+          "dtype": "float64",
+          "sha256": "e610c679cd3e81150d7507434c5fdc46f89e7ae8ee36fcb577327be651824e3e"
+        },
+        "Sy": {
+          "shape": [
+            64,
+            64
+          ],
+          "dtype": "float64",
+          "sha256": "94a1b3674c521f3d721824d16cee257f4001c5cc420cd6c1288a99b89772c15f"
+        },
+        "Phi_FD": {
+          "shape": [
+            64,
+            64,
+            3
+          ],
+          "dtype": "float64",
+          "sha256": "87cb859815aada6e5e74648ba47d9978306bf20562cf3ae0422e7be29f980f76"
+        },
+        "Phi_diag": {
+          "shape": [
+            64,
+            64,
+            3
+          ],
+          "dtype": "float64",
+          "sha256": "ff179caff7a44f4bf113a8bd6a15dd1e02f3988b28a47d728b14b8787bc54794"
+        },
+        "Y_dq_0.01": {
+          "shape": [
+            64,
+            64
+          ],
+          "dtype": "complex128",
+          "sha256": "ec5076feba0291b4762ea52c269e98752aa699be5870cec3e53bcca973666984"
+        },
+        "Y_dq_0.005": {
+          "shape": [
+            64,
+            64
+          ],
+          "dtype": "complex128",
+          "sha256": "5fc64589f6df9d54f96fbfa7c8f23ee524c461aa49beadcb54e652aeb3515f29"
+        }
+      }
+    },
+    {
+      "case_id": "Tcoupled",
+      "N": 128,
+      "path": "workflow/outbox/Q1_2B_T003/arrays/Tcoupled_N128.npz",
+      "bytes": 1052212,
+      "sha256": "3abff1920c852204e01937fe1d1274d8eaf331c4c898e2fe3f198b2e34fb9600",
+      "fields": {
+        "Y_K": {
+          "shape": [
+            128,
+            128
+          ],
+          "dtype": "complex128",
+          "sha256": "c988e5f2f43884888736bf44deeaa4faa586d9d07b9542b365132c359c7fa957"
+        },
+        "gap": {
+          "shape": [
+            128,
+            128
+          ],
+          "dtype": "float64",
+          "sha256": "bb1f7095c34ade06b458c79b7788bbe3d49b3bd17306f6f05fde06cd41fa4a1c"
+        },
+        "Sx": {
+          "shape": [
+            128,
+            128
+          ],
+          "dtype": "float64",
+          "sha256": "41696ddf91b478fdb990a1575e4948184e5f4fadba0ee61ab74a5fb0d9b2c418"
+        },
+        "Sy": {
+          "shape": [
+            128,
+            128
+          ],
+          "dtype": "float64",
+          "sha256": "4f1f744c4dd0a175ff247d3c4d66fffd66c0d951362522da9147cb96b2442b72"
+        },
+        "Phi_FD": {
+          "shape": [
+            128,
+            128,
+            3
+          ],
+          "dtype": "float64",
+          "sha256": "1a334389e8dc1178b5fb459c4c03da80f35d5fcbd2d8de568797cb083f14e4c7"
+        },
+        "Phi_diag": {
+          "shape": [
+            128,
+            128,
+            3
+          ],
+          "dtype": "float64",
+          "sha256": "bd703dcca2256a84b47bbe85968ebe9ac041ef7b0bea5ccca682bcfd188c4c52"
+        }
+      }
+    }
+  ],
+  "witnesses": [
+    {
+      "case_id": "Tmix",
+      "path": "workflow/outbox/Q1_2B_T003/arrays/Tmix_witnesses.npz",
+      "sha256": "3c17e4f7ab18de8cbdd007ea6d5ff53ca378012f8a56c7cb8e4b518353cb4d65",
+      "fields": {
+        "H": {
+          "shape": [
+            4,
+            2,
+            2
+          ],
+          "dtype": "complex128",
+          "sha256": "b28d7577b8f041bf5797358bc1aa2e8cbfdbc41289fbb4a8e3e5af1eef07734d"
+        },
+        "Jx": {
+          "shape": [
+            4,
+            2,
+            2
+          ],
+          "dtype": "complex128",
+          "sha256": "64437265b9512f3a6bd198c92c1630d06a38cb53c6329ced8217cbef6db7f1e5"
+        },
+        "Jy": {
+          "shape": [
+            4,
+            2,
+            2
+          ],
+          "dtype": "complex128",
+          "sha256": "8ba38f134912dd1d29d634809845a7064d5c0f2490a62bc72ab73f58bafbf38d"
+        },
+        "Hxx": {
+          "shape": [
+            4,
+            2,
+            2
+          ],
+          "dtype": "complex128",
+          "sha256": "d304987bfd6fdb3991dd075f1a63e715d8913adba9cf70c0825344dbcff44e6d"
+        },
+        "Hxy": {
+          "shape": [
+            4,
+            2,
+            2
+          ],
+          "dtype": "complex128",
+          "sha256": "7147cdfe74504331c9634151ddbe8324b166c2c7992b04827a9e680da070538d"
+        },
+        "energies": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "3c913457b2b24a3e377eb02f41de0d7cbbabe0959273cb29593566b597549875"
+        },
+        "vectors": {
+          "shape": [
+            4,
+            2,
+            2
+          ],
+          "dtype": "complex128",
+          "sha256": "8cb4bcb045f725f72b1cd32b0297d06eef95ec3eb55c0ef47add33533e6e5442"
+        },
+        "Y_K": {
+          "shape": [
+            4
+          ],
+          "dtype": "complex128",
+          "sha256": "c1e68d2cfb6beb115807c8ef6fb7398547d435ab05792f7fcbdd793e097bd366"
+        },
+        "indices": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "int64",
+          "sha256": "52723d2cf6427bcc7b951581b475c60c0fa4cbdaa10e224fbf70a7ab3f9d9cd2"
+        }
+      }
+    },
+    {
+      "case_id": "Tani",
+      "path": "workflow/outbox/Q1_2B_T003/arrays/Tani_witnesses.npz",
+      "sha256": "21ce87549197fa29b4dc015d96e593fdc8ffc67817baa6360f530daf4c375bc3",
+      "fields": {
+        "H": {
+          "shape": [
+            4,
+            2,
+            2
+          ],
+          "dtype": "complex128",
+          "sha256": "d01a059356fd6ee6a71cc79048ac0504b110a9a5b63556297a167501ecab1151"
+        },
+        "Jx": {
+          "shape": [
+            4,
+            2,
+            2
+          ],
+          "dtype": "complex128",
+          "sha256": "94c6ff02bb832c0737f15948e77f48a639061a8e19b16cb1ab9e984d3661b7c1"
+        },
+        "Jy": {
+          "shape": [
+            4,
+            2,
+            2
+          ],
+          "dtype": "complex128",
+          "sha256": "92df0289efb2020a4fecad5c261bdbc41031119feca77ced145e2cb6bb72654a"
+        },
+        "Hxx": {
+          "shape": [
+            4,
+            2,
+            2
+          ],
+          "dtype": "complex128",
+          "sha256": "7a895c00bfff3b07e01f4c7a3d731a083a9f744322d7e01a23e8c0b4c8449397"
+        },
+        "Hxy": {
+          "shape": [
+            4,
+            2,
+            2
+          ],
+          "dtype": "complex128",
+          "sha256": "7147cdfe74504331c9634151ddbe8324b166c2c7992b04827a9e680da070538d"
+        },
+        "energies": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "68719550f52c5a3e2696e072edf86ac93d023d0f7b2bf43aa4c61122009c4443"
+        },
+        "vectors": {
+          "shape": [
+            4,
+            2,
+            2
+          ],
+          "dtype": "complex128",
+          "sha256": "1f589058a16689803894104146b4cda345c890185df288fec7b01dfd870a3d39"
+        },
+        "Y_K": {
+          "shape": [
+            4
+          ],
+          "dtype": "complex128",
+          "sha256": "2e6a5f35d5b1c7fa743ea442e9249b78ffdc325edfc749835ec569d45d499b2d"
+        },
+        "indices": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "int64",
+          "sha256": "52723d2cf6427bcc7b951581b475c60c0fa4cbdaa10e224fbf70a7ab3f9d9cd2"
+        }
+      }
+    },
+    {
+      "case_id": "Tcoupled",
+      "path": "workflow/outbox/Q1_2B_T003/arrays/Tcoupled_witnesses.npz",
+      "sha256": "def92218cc2537fe3e1e23a02e8455ccec810618feb28334cb0706ba412c0678",
+      "fields": {
+        "H": {
+          "shape": [
+            4,
+            2,
+            2
+          ],
+          "dtype": "complex128",
+          "sha256": "00cb69f12ce0b9da0ea1d8c503883cc0710cc76f763ae91a08cf77c63410ebcc"
+        },
+        "Jx": {
+          "shape": [
+            4,
+            2,
+            2
+          ],
+          "dtype": "complex128",
+          "sha256": "dab5d53365ba5ce04702438b0c5299d62929eb8412d35aee68b585b7227670f8"
+        },
+        "Jy": {
+          "shape": [
+            4,
+            2,
+            2
+          ],
+          "dtype": "complex128",
+          "sha256": "191e3a6f694f25518a15ffce34e0a6e5f30280d547b2bb2f28fa9cbc2a52c045"
+        },
+        "Hxx": {
+          "shape": [
+            4,
+            2,
+            2
+          ],
+          "dtype": "complex128",
+          "sha256": "66e5ebc651b4d035aee6211e1a675c006d075ec9fa8942032e397b89b51a97f1"
+        },
+        "Hxy": {
+          "shape": [
+            4,
+            2,
+            2
+          ],
+          "dtype": "complex128",
+          "sha256": "c2d57e358c0e62da99b910faf860eddcf6e8a0691a99eb41b78533086ea2613b"
+        },
+        "energies": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "94fd686569af0d6063ac95925072d8ab776c9f23761be0e960f8368697681c74"
+        },
+        "vectors": {
+          "shape": [
+            4,
+            2,
+            2
+          ],
+          "dtype": "complex128",
+          "sha256": "eca461b81addb6f8504a2863e317cb224f6520059a68143ee0c7a58013bfab46"
+        },
+        "Y_K": {
+          "shape": [
+            4
+          ],
+          "dtype": "complex128",
+          "sha256": "60025a329daf63a1cce910a04ba58800a1c92184943f45d65575c76b177e180c"
+        },
+        "indices": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "int64",
+          "sha256": "52723d2cf6427bcc7b951581b475c60c0fa4cbdaa10e224fbf70a7ab3f9d9cd2"
+        }
+      }
+    }
+  ],
+  "prediction_mapping": {
+    "primary_FD": {
+      "feature": "Phi_FD",
+      "coefficients": "original FULL_N128 beta"
+    },
+    "primary_diag": {
+      "feature": "Phi_diag",
+      "coefficients": "original FULL_N128 beta"
+    },
+    "source_FD": {
+      "feature": "Phi_FD",
+      "coefficients": [
+        1,
+        -1,
+        -1
+      ]
+    },
+    "source_diag": {
+      "feature": "Phi_diag",
+      "coefficients": [
+        1,
+        -1,
+        -1
+      ]
+    }
+  }
+}

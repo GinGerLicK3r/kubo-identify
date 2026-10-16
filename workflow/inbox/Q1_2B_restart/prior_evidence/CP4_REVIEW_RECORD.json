@@ -1,0 +1,78 @@
+{
+  "review_date": "2026-10-14",
+  "actor": "online_scientific_advisor",
+  "task_reviewed": "CP4_T001",
+  "task_version": "1.0",
+  "decision": "ACCEPT CHECKPOINT",
+  "checkpoint": 4,
+  "scope": "Restricted ordinary held-out evaluation on four reserved geometry groups with two seen-scale siblings each; fixed predictors on N64 and N128; constant-scaling controls and one periodic-derivative integral-ambiguity demonstration.",
+  "basis_archive_sha256": "a158a8026a45934be536d1a99962bf8795d04724ab6373b4e99e4183d2724724",
+  "basis_state_version": 11,
+  "executed_source_digest": "4ac03daf8389fc225018386786a61145fda75d13cf0cfb4ece6d0524bb4828a2",
+  "evaluation_plan_sha256": "854ab8a6ed33f39cfa685afe81a791cd8390e38d99c2c567906bc7cbfd131bbe",
+  "frozen_selection_sha256": "c77e1043a3ac40ba01666b01e86f2a4db97c742dee4103392eb07c6797ba5994",
+  "accepted_facts": {
+    "primary_fit_id": "REFIT_2",
+    "primary_beta": [
+      0,
+      0,
+      1.0048489926797093,
+      0
+    ],
+    "primary_test_equal_H_error_N64": 0.0019343027217519422,
+    "primary_test_worst_H_error_N64": 0.0024375755670190727,
+    "primary_test_equal_H_error_N128": 0.003771490804876316,
+    "primary_test_worst_H_error_N128": 0.0038463975295041195,
+    "generalization_goal_met": true,
+    "geometry_groups": 4,
+    "hamiltonians": 8,
+    "model_grid_evaluations": 16,
+    "new_fits": 0,
+    "numerical_quality_passed": true,
+    "null_direction_nontrivial": true,
+    "null_integral_largest_normalized_change": 7.718605886252166e-17
+  },
+  "scientific_milestone": "Restricted known-formula benchmark through Checkpoints 1-4 supported; not every original suggested experiment or final document deliverable complete.",
+  "deferred": [
+    "Momentum-dependent OOD scaling",
+    "Changed-training-set/seed stability",
+    "Broader geometry/tensor libraries",
+    "Continuum coefficient extrapolation",
+    "Neural coefficient learning",
+    "Nonlinear response",
+    "Literature novelty audit",
+    "Consolidated full figure/report package"
+  ],
+  "test_exposure": {
+    "status": "EXPOSED",
+    "model_ids": [
+      "G04_S075",
+      "G04_S105",
+      "G10_S075",
+      "G10_S105",
+      "G14_S075",
+      "G14_S105",
+      "G18_S075",
+      "G18_S105"
+    ],
+    "log_sha256": "54ac9a3e60f20a53ebb5a270ec6ffc95e9d73a8744107e9b37e52bf438e1126c",
+    "fresh_for_retuned_models": false,
+    "preserve_historical_freeze_manifest": true
+  },
+  "budget": {
+    "task_consumed_seconds": "13.015709500",
+    "project_consumed_seconds": "69.827745500",
+    "project_ceiling_seconds": 600,
+    "project_remaining_seconds": "530.172254500",
+    "reset_authorized": false,
+    "new_numerical_time_authorized": 0,
+    "ai_usage": "unavailable"
+  },
+  "review_computation": "Static source inspection, file/input/hash/exposure/ledger checks, reconstruction of saved predictions and spectral residuals, arithmetic derivative and mean checks on one saved density array; no solver, fit or local test-suite execution.",
+  "local_state_modified_online": false,
+  "state_instruction": "Append this scoped acceptance to the latest matching live history; preserve all earlier decisions and newer work. Do not overwrite live state, original manifests or ledger. Mark CP4_T001 complete/accepted only if it corresponds to this evidence. Clear active task only if it is this completed task; preserve any newer task. No new task should be authorized.",
+  "next_numerical_task": null,
+  "checkpoint_5_authorized": false,
+  "new_execution_authorized_by_review": false,
+  "next_action": "Record-only incorporation of this acceptance when Wen forwards the handoff; preserve evidence and stop. Review/consolidate the benchmark before a separate extension decision."
+}

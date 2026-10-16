@@ -1,0 +1,296 @@
+{
+  "path": "workflow/outbox/Q1_2B_T002/predictions.npz",
+  "sha256": "a209d4efb02cf1949f3caa067f4694e3e4c015fff764bc93c8b379dc7d5340bb",
+  "bytes": 2290826,
+  "arrays": {
+    "own__FULL_N128": {
+      "N": 128,
+      "category": "own_grid_calibration",
+      "fit_id": "FULL_N128",
+      "feature_field": "Phi_FD",
+      "shape": [
+        49152
+      ],
+      "dtype": "float64",
+      "sha256": "0c5a72a9745aeb8609b15728b976362933bd0ef616436399d9f452d13b6bf726",
+      "case_order": [
+        "C0",
+        "CX",
+        "CY"
+      ],
+      "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+    },
+    "own__FULL_N64": {
+      "N": 64,
+      "category": "own_grid_calibration",
+      "fit_id": "FULL_N64",
+      "feature_field": "Phi_FD",
+      "shape": [
+        12288
+      ],
+      "dtype": "float64",
+      "sha256": "4177d18e80ac5f2e4a63e4429abf013c00a249635bc449d8c118217c6bc743ba",
+      "case_order": [
+        "C0",
+        "CX",
+        "CY"
+      ],
+      "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+    },
+    "own__FULL_N32": {
+      "N": 32,
+      "category": "own_grid_calibration",
+      "fit_id": "FULL_N32",
+      "feature_field": "Phi_FD",
+      "shape": [
+        3072
+      ],
+      "dtype": "float64",
+      "sha256": "9cece797e757aebd046b442808f1146488974ea8974f09a5485005949abba1d6",
+      "case_order": [
+        "C0",
+        "CX",
+        "CY"
+      ],
+      "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+    },
+    "own__DROP_PHI1_N128": {
+      "N": 128,
+      "category": "own_grid_calibration",
+      "fit_id": "DROP_PHI1_N128",
+      "feature_field": "Phi_FD",
+      "shape": [
+        49152
+      ],
+      "dtype": "float64",
+      "sha256": "221eb793df115eb271250f0a9a1d0c57562ac875155cb42966fd392351ddc09d",
+      "case_order": [
+        "C0",
+        "CX",
+        "CY"
+      ],
+      "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+    },
+    "own__DROP_PHI2_N128": {
+      "N": 128,
+      "category": "own_grid_calibration",
+      "fit_id": "DROP_PHI2_N128",
+      "feature_field": "Phi_FD",
+      "shape": [
+        49152
+      ],
+      "dtype": "float64",
+      "sha256": "965e176687241660985c8c890c99b3f0e44f4b9b9daeca5f76ac2d4a4230e80a",
+      "case_order": [
+        "C0",
+        "CX",
+        "CY"
+      ],
+      "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+    },
+    "own__DROP_PHI3_N128": {
+      "N": 128,
+      "category": "own_grid_calibration",
+      "fit_id": "DROP_PHI3_N128",
+      "feature_field": "Phi_FD",
+      "shape": [
+        49152
+      ],
+      "dtype": "float64",
+      "sha256": "15bf953fd0b4fca8323cdb051831b9b137e29b983fcad78de0124c299b34a11c",
+      "case_order": [
+        "C0",
+        "CX",
+        "CY"
+      ],
+      "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+    },
+    "cross__FULL_N128__N32": {
+      "N": 32,
+      "category": "cross_resolution_calibration",
+      "fit_id": "FULL_N128",
+      "feature_field": "Phi_FD",
+      "shape": [
+        3072
+      ],
+      "dtype": "float64",
+      "sha256": "962210e17e2fc346eeaaf06c9ac014f27cc2e35fe2ab0a77f2c942a3226137b2",
+      "case_order": [
+        "C0",
+        "CX",
+        "CY"
+      ],
+      "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+    },
+    "cross__FULL_N128__N64": {
+      "N": 64,
+      "category": "cross_resolution_calibration",
+      "fit_id": "FULL_N128",
+      "feature_field": "Phi_FD",
+      "shape": [
+        12288
+      ],
+      "dtype": "float64",
+      "sha256": "591b40acc3c8ab737bc309ab4cd5690b5869e03c110fde7f6b1ed253d864d3b2",
+      "case_order": [
+        "C0",
+        "CX",
+        "CY"
+      ],
+      "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+    },
+    "diag__FULL_N32": {
+      "N": 32,
+      "category": "fixed_fit_analytic_diagnostic",
+      "fit_id": "FULL_N32",
+      "feature_field": "Phi_diag",
+      "shape": [
+        3072
+      ],
+      "dtype": "float64",
+      "sha256": "0fb77a4a7b947390815ff6b3468267478bc38316d9b95d383da6bd3432bd27cd",
+      "case_order": [
+        "C0",
+        "CX",
+        "CY"
+      ],
+      "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+    },
+    "source_fd__N32": {
+      "N": 32,
+      "category": "unfitted_source_numeric",
+      "fit_id": "SOURCE",
+      "feature_field": "Phi_FD",
+      "shape": [
+        3072
+      ],
+      "dtype": "float64",
+      "sha256": "931e64e1d80b98caf8b06fb77b322ae597069d524ed4d96a4e1dbda6b00bbbdc",
+      "case_order": [
+        "C0",
+        "CX",
+        "CY"
+      ],
+      "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+    },
+    "source_diag__N32": {
+      "N": 32,
+      "category": "unfitted_source_analytic",
+      "fit_id": "SOURCE",
+      "feature_field": "Phi_diag",
+      "shape": [
+        3072
+      ],
+      "dtype": "float64",
+      "sha256": "063a0c084ed066bcfce0ec6d9c668ac42703443d0b774a043d952eccfe2c52bf",
+      "case_order": [
+        "C0",
+        "CX",
+        "CY"
+      ],
+      "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+    },
+    "diag__FULL_N64": {
+      "N": 64,
+      "category": "fixed_fit_analytic_diagnostic",
+      "fit_id": "FULL_N64",
+      "feature_field": "Phi_diag",
+      "shape": [
+        12288
+      ],
+      "dtype": "float64",
+      "sha256": "533218fe2a2646898b3f50e133db15ec12ec36615753eed9536e304d1682c656",
+      "case_order": [
+        "C0",
+        "CX",
+        "CY"
+      ],
+      "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+    },
+    "source_fd__N64": {
+      "N": 64,
+      "category": "unfitted_source_numeric",
+      "fit_id": "SOURCE",
+      "feature_field": "Phi_FD",
+      "shape": [
+        12288
+      ],
+      "dtype": "float64",
+      "sha256": "089f6d1409b7e9e7e7259a7aabe00298ad20e18abff032f80ca36ff62ad96f15",
+      "case_order": [
+        "C0",
+        "CX",
+        "CY"
+      ],
+      "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+    },
+    "source_diag__N64": {
+      "N": 64,
+      "category": "unfitted_source_analytic",
+      "fit_id": "SOURCE",
+      "feature_field": "Phi_diag",
+      "shape": [
+        12288
+      ],
+      "dtype": "float64",
+      "sha256": "0cdebdfb42b96bf526e21e0dcc06a48b7b45fd258bee2da96b19f1d0b065923a",
+      "case_order": [
+        "C0",
+        "CX",
+        "CY"
+      ],
+      "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+    },
+    "diag__FULL_N128": {
+      "N": 128,
+      "category": "fixed_fit_analytic_diagnostic",
+      "fit_id": "FULL_N128",
+      "feature_field": "Phi_diag",
+      "shape": [
+        49152
+      ],
+      "dtype": "float64",
+      "sha256": "afe4480ecbd1f28f9f07695a30e305f05f3007437bd729757a52ee474effb6e0",
+      "case_order": [
+        "C0",
+        "CX",
+        "CY"
+      ],
+      "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+    },
+    "source_fd__N128": {
+      "N": 128,
+      "category": "unfitted_source_numeric",
+      "fit_id": "SOURCE",
+      "feature_field": "Phi_FD",
+      "shape": [
+        49152
+      ],
+      "dtype": "float64",
+      "sha256": "d364d8a292b4d45b0a76df32fa55afa8a8c220f086ed332fc3b1867b9d9827f6",
+      "case_order": [
+        "C0",
+        "CX",
+        "CY"
+      ],
+      "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+    },
+    "source_diag__N128": {
+      "N": 128,
+      "category": "unfitted_source_analytic",
+      "fit_id": "SOURCE",
+      "feature_field": "Phi_diag",
+      "shape": [
+        49152
+      ],
+      "dtype": "float64",
+      "sha256": "95bb8dc564eda44000ef9c5acbfd539deeb31057ae6bac1ea5f0015b683f16b2",
+      "case_order": [
+        "C0",
+        "CX",
+        "CY"
+      ],
+      "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+    }
+  }
+}

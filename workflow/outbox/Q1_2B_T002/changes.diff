@@ -1,0 +1,1093 @@
+--- /dev/null
++++ b/src/qgeom/q1_fit.py
+@@ -0,0 +1,23 @@
++"""Unconstrained least squares on a numeric scaled design; no physics inputs."""
++import numpy as np
++
++
++def solve_scaled(x, y, retained_columns):
++    """Receive only scaled numerical features, real labels and column indices.
++
++    The caller computes one full-library RMS scale per grid and reuses the N128
++    scaled design for every ablation. No centering or target normalization.
++    Exactly one lstsq call occurs here, without normal-equation inversion.
++    """
++    z = x[:, list(retained_columns)]
++    b, residuals, rank, singular_values = np.linalg.lstsq(z, y, rcond=1e-12)
++    prediction = z@b
++    denominator = float(np.linalg.norm(z, 'fro')*(np.linalg.norm(prediction)+np.linalg.norm(y)))
++    if denominator == 0:
++        raise ArithmeticError('Unexpected zero stationarity denominator')
++    stationarity = float(np.linalg.norm(z.T@(prediction-y))/denominator)
++    return dict(scaled_coefficients=b.tolist(), rank=int(rank),
++                scaled_singular_values=singular_values.tolist(),
++                scaled_condition_number=float(singular_values[0]/singular_values[-1]) if singular_values[-1]>0 else None,
++                solver_residual_sums=residuals.tolist(), stationarity=stationarity,
++                stationarity_denominator=denominator, solver='numpy.linalg.lstsq', rcond=1e-12)
+--- /dev/null
++++ b/src/qgeom/q1_fit_evaluate.py
+@@ -0,0 +1,326 @@
++"""Q1_2B_T002: six saved-data fits, immutable freeze, then diagnostics.
++
++No Hamiltonian, projector, geometry, kernel or eigensolver module is imported.
++Diagnostic NPZ fields are hashed for integrity initially, but used numerically
++only after the fit freeze. No T001 arrays are regenerated or overwritten.
++"""
++import csv
++from datetime import datetime, timezone
++import hashlib
++import json
++import os
++from pathlib import Path
++import platform
++import sys
++import traceback
++
++import numpy as np
++from .q1_fit import solve_scaled
++
++ROOT=Path(__file__).resolve().parents[2]
++WORK=ROOT/'workflow/work/Q1_2B_T002'
++PACKET=ROOT/'workflow/outbox/Q1_2B_T002'
++CONFIG=ROOT/'configs/Q1_2B_T002.json'
++
++
++def digest(path):
++    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
++
++
++def ahash(a):
++    return hashlib.sha256(a.tobytes(order='C')).hexdigest()
++
++
++def read(path):
++    return json.loads(Path(path).read_text(encoding='utf-8'))
++
++
++def write(path, value, exclusive=False):
++    path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
++    with path.open('x' if exclusive else 'w',encoding='utf-8') as stream:
++        json.dump(value,stream,indent=2,allow_nan=False);stream.write('\n')
++        stream.flush();os.fsync(stream.fileno())
++
++
++def table(path, rows):
++    if not rows:return
++    fields=list(dict.fromkeys(k for row in rows for k in row))
++    with Path(path).open('w',newline='',encoding='utf-8') as stream:
++        writer=csv.DictWriter(stream,fieldnames=fields);writer.writeheader()
++        for row in rows:
++            writer.writerow({k:json.dumps(v) if isinstance(v,(list,dict)) else v for k,v in row.items()})
++
++
++class Stop(RuntimeError):
++    def __init__(self,reason,detail):
++        super().__init__(detail);self.reason=reason
++
++
++class Batch:
++    def __init__(self,output):
++        self.output=Path(output);self.config=read(CONFIG)
++        self.events=WORK/'fit_events.jsonl'
++        self.m=dict(task_id='Q1_2B_T002',complete=False,stop_reason=None,required_failures=[],checks=[],
++                    fits=[],conditioning=[],evaluations=[],ablations=[],input_verification=[],
++                    actual_fit_calls=0,actual_unscaled_svd_calls=0,reused_fits=0,reused_svd_records=0,
++                    new_physics_evaluations=0,primary_fit_id='FULL_N128',matches_source=None)
++        self.predictions={};self.prediction_index={};self.data={};self.design={}
++
++    def event(self,event,**details):
++        with self.events.open('a',encoding='utf-8') as stream:
++            stream.write(json.dumps(dict(utc=datetime.now(timezone.utc).isoformat(),event=event,**details),allow_nan=False)+'\n')
++            stream.flush();os.fsync(stream.fileno())
++
++    def check(self,name,passed,category='integrity',details=None,reason='INPUT_INTEGRITY_STOP'):
++        item=dict(name=name,category=category,status='PASS' if passed else 'FAIL',details=details)
++        self.m['checks'].append(item)
++        if not passed:
++            self.m['required_failures'].append(item);raise Stop(reason,name)
++
++    def gate(self,name,value,limit=1e-10,category='linear_algebra',reason='LINEAR_ALGEBRA_STOP'):
++        self.check(name,bool(np.isfinite(value) and value<=limit),category,dict(value=float(value),limit=limit),reason)
++
++    def flush(self):
++        write(self.output/'metrics.json',self.m)
++        table(self.output/'checks.csv',self.m['checks'])
++        table(self.output/'evaluations.csv',self.m['evaluations'])
++        table(self.output/'ablations.csv',self.m['ablations'])
++        table(self.output/'coefficients.csv',self.m['fits'])
++        write(self.output/'coefficients.json',dict(primary_fit_id='FULL_N128',fits=self.m['fits']))
++
++    def preflight(self):
++        self.check('accounted_task',os.environ.get('QGEOM_TASK_ID')=='Q1_2B_T002' and bool(os.environ.get('QGEOM_ACCOUNTED_RUN')))
++        self.plan=read(WORK/'fit_plan.json')
++        self.m['plan_sha256']=digest(WORK/'fit_plan.json')
++        self.m['code_sha256']=self.plan['code_sha256']
++        for path,expected in {**self.plan['code_sha256'],**self.plan['input_sha256']}.items():
++            self.check('frozen_'+path,digest(ROOT/path)==expected)
++        old=read(WORK/'old_file_manifest.json')
++        changed=[p for p,v in old.items() if p not in self.plan['mutable_old_paths'] and digest(ROOT/p)!=v['sha256']]
++        self.check('old_evidence_unchanged',not changed,details=changed)
++        self.ledger_before_science=(ROOT/'workflow/budget_ledger.csv').read_bytes()
++        with (ROOT/'workflow/budget_ledger.csv').open(newline='',encoding='utf-8') as stream:rows=list(csv.DictReader(stream))
++        ends=[r for r in rows if r['status']!='STARTED']
++        unmatched={r['command_id'] for r in rows if r['status']=='STARTED'}-{r['command_id'] for r in ends}
++        self.check('only_current_run_unfinished',unmatched=={os.environ['QGEOM_ACCOUNTED_RUN']})
++        state=read(ROOT/'workflow/state.json')
++        self.check('state_authorization',state['active_task_id']=='Q1_2B_T002' and 'Q1_2B_T002' in state['authorized_task_ids'])
++        self.check('stage1_accepted',state['branches']['Q1_2B']['accepted_stages']==[1])
++        self.gate('state_ledger_consumption',abs(state['cumulative_numerical_subprocess_seconds']-sum(float(r['elapsed_seconds']) for r in ends)),1e-7,'accounting','INPUT_INTEGRITY_STOP')
++        for name in self.plan['thread_environment']:
++            self.check('thread_'+name,os.environ.get(name)=='2')
++        self.manifest=read(ROOT/self.config['input_manifest'])
++        for item in self.manifest['arrays']:
++            path=ROOT/item['live_path_at_return']
++            self.check('array_file_'+path.name,path.is_file() and digest(path)==item['sha256'])
++            with np.load(path,allow_pickle=False) as arrays:
++                self.check('array_fields_'+path.name,set(arrays.files)==set(item['fields']))
++                for key,expected in item['fields'].items():
++                    value=arrays[key]
++                    self.check('field_'+path.name+'_'+key,
++                        list(value.shape)==expected['shape'] and str(value.dtype)==expected['dtype'] and ahash(value)==expected['sha256'])
++                self.check('case_N_'+path.name,str(arrays['case_id'])==item['case_id'] and int(arrays['N'])==item['N'])
++                x,y=arrays['Phi_FD'].copy(),arrays['Y_K'].copy()
++            # No geometry or source-combination arithmetic before freezing.
++            imag=float(np.max(np.abs(y.imag))/max(1.0,float(np.max(np.abs(y)))))
++            self.gate('label_imaginary_'+path.name,imag,1e-10,'input_quality','INPUT_INTEGRITY_STOP')
++            self.check('finite_fit_data_'+path.name,bool(np.all(np.isfinite(x)) and np.all(np.isfinite(y))))
++            self.data[(item['N'],item['case_id'])]=dict(X=x.reshape(-1,3,order='C'),Y=y.reshape(-1,order='C'))
++            self.m['input_verification'].append(dict(case_id=item['case_id'],N=item['N'],path=item['live_path_at_return'],
++                sha256=item['sha256'],fields_verified=len(item['fields']),label_imaginary_scaled_max=imag,
++                label_imaginary_raw_max=float(np.max(np.abs(y.imag))),label_imaginary_scale=max(1.0,float(np.max(np.abs(y))))))
++        for n in (32,64,128):
++            x=np.concatenate([self.data[(n,c)]['X'] for c in self.config['case_order']])
++            y=np.concatenate([self.data[(n,c)]['Y'] for c in self.config['case_order']])
++            self.check('stack_shape_'+str(n),x.shape==(3*n*n,3) and y.shape==(3*n*n,))
++            self.check('nonzero_label_'+str(n),float(np.linalg.norm(y))>0,reason='ZERO_REFERENCE_STOP')
++            scales=np.sqrt(np.mean(x*x,axis=0))
++            self.check('scales_'+str(n),bool(np.all(np.isfinite(scales)) and np.all(scales>1e-12)),
++                       'linear_algebra',dict(column_rms=scales.tolist()),'SCALING_STOP')
++            self.design[n]=dict(X=x,Y=y,y=y.real.copy(),scales=scales,Z=x/scales)
++        self.event('INPUTS_VERIFIED',fields_used_for_fit=['Phi_FD','Y_K'],diagnostic_fields_used_only_for_hashes=True)
++        write(self.output/'environment.json',dict(python=sys.version,executable=sys.executable,numpy=np.__version__,
++            platform=platform.platform(),thread_environment={k:os.environ[k] for k in self.plan['thread_environment']},
++            workers=1,ai_usage='unavailable'))
++
++    def fingerprint(self,n):
++        d=self.design[n]
++        return dict(N=n,X_sha256=ahash(d['X']),y_real_sha256=ahash(d['y']),
++                    numerical_code_sha256=self.plan['numerical_code_sha256'],rcond=1e-12)
++
++    def fit(self,spec):
++        n,fit_id,columns=spec['N'],spec['fit_id'],spec['columns'];data=self.design[n]
++        fingerprint=self.fingerprint(n)
++        cp=WORK/'fit_cache'/('conditioning_N'+str(n)+'.json')
++        if not any(c['N']==n for c in self.m['conditioning']):
++            if cp.exists():
++                cond=read(cp);self.check('cached_svd_fingerprint_'+str(n),cond['fingerprint']==fingerprint)
++                self.m['reused_svd_records']+=1
++            else:
++                self.event('SVD_STARTED',N=n)
++                self.m['actual_unscaled_svd_calls']+=1
++                singular=np.linalg.svd(data['X'],compute_uv=False)
++                rank=int(np.count_nonzero(singular>1e-12*singular[0]))
++                cond=dict(N=n,raw_singular_values=singular.tolist(),rank=rank,rcond=1e-12,
++                          raw_condition_number=float(singular[0]/singular[-1]) if singular[-1]>0 else None,
++                          column_rms=data['scales'].tolist(),fingerprint=fingerprint)
++                write(cp,cond,exclusive=True);self.event('SVD_COMPLETED',N=n,sha256=digest(cp))
++            self.check('unscaled_full_rank_'+str(n),cond['rank']==3,'linear_algebra',cond,'RANK_STOP')
++            self.m['conditioning'].append(cond)
++        path=WORK/'fit_cache'/(fit_id+'.json')
++        if path.exists():
++            fit=read(path)
++            self.check('cached_fit_fingerprint_'+fit_id,fit['fingerprint']==fingerprint and fit['columns']==columns)
++            self.m['reused_fits']+=1
++            self.event('FIT_REUSED',fit_id=fit_id,sha256=digest(path))
++        else:
++            existing=[json.loads(line) for line in self.events.read_text(encoding='utf-8').splitlines()]
++            self.check('no_unresolved_fit_'+fit_id,not any(e['event']=='FIT_STARTED' and e['fit_id']==fit_id for e in existing))
++            self.event('FIT_STARTED',fit_id=fit_id,N=n,columns=columns,fingerprint=fingerprint)
++            self.m['actual_fit_calls']+=1
++            solved=solve_scaled(data['Z'],data['y'],columns)
++            beta=np.zeros(3,dtype=np.float64)
++            beta[columns]=np.asarray(solved['scaled_coefficients'])/data['scales'][columns]
++            prediction=data['X']@beta
++            scaled_prediction=data['Z'][:,columns]@np.asarray(solved['scaled_coefficients'])
++            ynorm=float(np.linalg.norm(data['y']))
++            if ynorm==0:raise Stop('ZERO_REFERENCE_STOP','Restoration reference norm zero')
++            restoration=float(np.linalg.norm(prediction-scaled_prediction)/max(ynorm,1e-30))
++            fit=dict(**spec,**solved,beta=beta.tolist(),scales=data['scales'].tolist(),
++                     retained_scales=data['scales'][columns].tolist(),rows=len(data['y']),
++                     restoration=restoration,restoration_denominator=max(ynorm,1e-30),
++                     objective_mse=float(np.mean((prediction-data['y'])**2)),fingerprint=fingerprint)
++            # Persist the actual solve even if a following algebra check fails.
++            write(path,fit,exclusive=True);self.event('FIT_COMPLETED',fit_id=fit_id,sha256=digest(path))
++        self.check('rank_'+fit_id,fit['rank']==len(columns),'linear_algebra',dict(rank=fit['rank']),'RANK_STOP')
++        self.check('finite_coefficients_'+fit_id,bool(np.all(np.isfinite(fit['beta']))),'linear_algebra',reason='LINEAR_ALGEBRA_STOP')
++        self.gate('restoration_'+fit_id,fit['restoration'])
++        self.gate('stationarity_'+fit_id,fit['stationarity'])
++        self.check('finite_fit_objective_'+fit_id,bool(np.isfinite(fit['objective_mse'])),'linear_algebra',reason='LINEAR_ALGEBRA_STOP')
++        self.m['fits'].append(fit);self.flush()
++
++    def freeze(self):
++        payload=dict(task_id='Q1_2B_T002',primary_fit_id='FULL_N128',primary_role_immutable=True,
++                     fit_order=[f['fit_id'] for f in self.m['fits']],fits=self.m['fits'],
++                     plan_sha256=self.m['plan_sha256'],code_sha256=self.plan['code_sha256'],
++                     inputs_sha256=digest(ROOT/self.config['input_manifest']),
++                     calibration_only=True,coefficients_compared_to_source=False,diagnostics_started=False)
++        path=WORK/'FIT_FREEZE.json'
++        if path.exists():
++            self.check('freeze_matches_existing',read(path)==payload)
++            self.event('FIT_FREEZE_REUSED',sha256=digest(path))
++        else:
++            write(path,payload,exclusive=True)
++            self.event('FIT_FREEZE_CREATED',sha256=digest(path),primary_fit_id='FULL_N128')
++        self.m['freeze_sha256']=digest(path)
++
++    def errors(self,prediction,label):
++        norm=float(np.linalg.norm(label))
++        if norm==0:raise Stop('ZERO_REFERENCE_STOP','Evaluation label norm zero')
++        error=prediction-label
++        return dict(relative_l2=float(np.linalg.norm(error)/norm),absolute_rms=float(np.sqrt(np.mean(np.abs(error)**2))),
++                    maximum_absolute=float(np.max(np.abs(error))),label_l2=norm,label_rms=float(np.sqrt(np.mean(np.abs(label)**2))),
++                    mse=float(np.mean(np.abs(error)**2)),rows=int(label.size))
++
++    def evaluate_prediction(self,key,prediction,n,category,fit_id,feature_field,pooled=False):
++        self.predictions[key]=np.asarray(prediction,dtype=np.float64)
++        self.check('prediction_finite_'+key,bool(np.all(np.isfinite(prediction))),'prediction',reason='LINEAR_ALGEBRA_STOP')
++        self.prediction_index[key]=dict(N=n,category=category,fit_id=fit_id,feature_field=feature_field,
++            shape=list(prediction.shape),dtype=str(prediction.dtype),sha256=ahash(prediction),
++            case_order=self.config['case_order'],ordering='Concatenate C-order (N,N) fields; contiguous N*N rows per case')
++        for i,case in enumerate(self.config['case_order']):
++            start,end=i*n*n,(i+1)*n*n
++            self.m['evaluations'].append(dict(category=category,fit_id=fit_id,N=n,case_id=case,
++                prediction_key=key,start=start,stop=end,**self.errors(prediction[start:end],self.data[(n,case)]['Y'])))
++        if pooled:
++            self.m['evaluations'].append(dict(category=category,fit_id=fit_id,N=n,case_id='POOLED',
++                prediction_key=key,start=0,stop=3*n*n,**self.errors(prediction,self.design[n]['Y'])))
++
++    def diagnostics(self):
++        self.check('freeze_present_before_diagnostics',digest(WORK/'FIT_FREEZE.json')==self.m['freeze_sha256'])
++        self.event('POST_FREEZE_DIAGNOSTICS_STARTED',freeze_sha256=self.m['freeze_sha256'])
++        source=np.array([1.0,-1.0,-1.0])
++        for fit in self.m['fits']:
++            fit['signed_source_coefficient_error']=(np.array(fit['beta'])-source).tolist()
++            fit['maximum_absolute_source_coefficient_error']=float(np.max(np.abs(np.array(fit['beta'])-source)))
++            n=fit['N'];prediction=self.design[n]['X']@np.array(fit['beta'])
++            self.evaluate_prediction('own__'+fit['fit_id'],prediction,n,'own_grid_calibration',fit['fit_id'],'Phi_FD',True)
++        primary=self.m['fits'][0]
++        for n in (32,64):
++            self.evaluate_prediction('cross__FULL_N128__N'+str(n),self.design[n]['X']@np.array(primary['beta']),n,
++                                     'cross_resolution_calibration','FULL_N128','Phi_FD')
++        for n in (32,64,128):
++            phi=[]
++            for case in self.config['case_order']:
++                item=next(a for a in self.manifest['arrays'] if a['N']==n and a['case_id']==case)
++                self.check('diagnostic_input_unchanged_'+case+'_'+str(n),digest(ROOT/item['live_path_at_return'])==item['sha256'])
++                with np.load(ROOT/item['live_path_at_return'],allow_pickle=False) as arrays:
++                    phi.append(arrays['Phi_diag'].reshape(-1,3))
++            analytic=np.concatenate(phi)
++            fit=next(f for f in self.m['fits'] if f['fit_id']=='FULL_N'+str(n))
++            self.evaluate_prediction('diag__'+fit['fit_id'],analytic@np.array(fit['beta']),n,
++                                     'fixed_fit_analytic_diagnostic',fit['fit_id'],'Phi_diag')
++            self.evaluate_prediction('source_fd__N'+str(n),self.design[n]['X']@source,n,
++                                     'unfitted_source_numeric','SOURCE','Phi_FD')
++            self.evaluate_prediction('source_diag__N'+str(n),analytic@source,n,
++                                     'unfitted_source_analytic','SOURCE','Phi_diag')
++        own=[r for r in self.m['evaluations'] if r['category']=='own_grid_calibration']
++        full=next(r for r in own if r['fit_id']=='FULL_N128' and r['case_id']=='POOLED')
++        rounding=1e-10*max(float(np.mean(self.design[128]['y']**2)),1e-30)
++        omitted={0:'(Sx/Delta)*gxy_FD',1:'(Sy/Delta)*gxx_FD',2:'Dx(gxy_FD)'}
++        for fit in self.m['fits'][3:]:
++            reduced=next(r for r in own if r['fit_id']==fit['fit_id'] and r['case_id']=='POOLED')
++            j=next(i for i in range(3) if i not in fit['columns'])
++            change=reduced['mse']-full['mse']
++            record=dict(fit_id=fit['fit_id'],omitted_column=j,omitted_feature=omitted[j],
++                        full_pooled_mse=full['mse'],ablation_pooled_mse=reduced['mse'],mse_increase=change,
++                        rounding_tolerance=rounding,source_of_evidence='same calibration library')
++            self.m['ablations'].append(record)
++            self.check('nested_loss_'+fit['fit_id'],change>=-rounding,'linear_algebra',record,'LINEAR_ALGEBRA_STOP')
++        primary_cases=[r for r in own if r['fit_id']=='FULL_N128' and r['case_id']!='POOLED']
++        self.m['descriptive_targets']=dict(coefficient_target_passed=primary['maximum_absolute_source_coefficient_error']<0.05,
++            each_case_error_target_passed=all(r['relative_l2']<0.02 for r in primary_cases),
++            maximum_coefficient_error=primary['maximum_absolute_source_coefficient_error'],
++            maximum_primary_case_relative_l2=max(r['relative_l2'] for r in primary_cases),
++            coefficient_threshold=0.05,case_error_threshold=0.02)
++        self.m['matches_source']=self.m['descriptive_targets']['coefficient_target_passed'] and self.m['descriptive_targets']['each_case_error_target_passed']
++        self.check('freeze_unchanged_after_diagnostics',digest(WORK/'FIT_FREEZE.json')==self.m['freeze_sha256'])
++        # Store predictions once, directly at their final packet location.
++        PACKET.mkdir(exist_ok=True)
++        path=PACKET/'predictions.npz'
++        if path.exists():
++            raise Stop('INPUT_INTEGRITY_STOP','Existing predictions must be inspected, never overwritten')
++        np.savez_compressed(path,**self.predictions)
++        self.m['predictions']=dict(path=path.relative_to(ROOT).as_posix(),sha256=digest(path),bytes=path.stat().st_size,
++                                  arrays=self.prediction_index)
++        write(self.output/'prediction_index.json',self.m['predictions'])
++        self.event('DIAGNOSTICS_COMPLETED',matches_source=self.m['matches_source'],predictions_sha256=digest(path))
++
++    def run(self):
++        try:
++            self.preflight()
++            for spec in self.config['fit_order']:self.fit(spec)
++            self.freeze();self.diagnostics()
++            self.check('ledger_not_written_by_scientific_code',(ROOT/'workflow/budget_ledger.csv').read_bytes()==self.ledger_before_science)
++            for path,expected in {**self.plan['code_sha256'],**self.plan['input_sha256']}.items():
++                self.check('post_hash_'+path,digest(ROOT/path)==expected)
++            old=read(WORK/'old_file_manifest.json')
++            current={p.relative_to(ROOT).as_posix():p.stat().st_size for p in ROOT.rglob('*') if p.is_file() and '.git' not in p.parts}
++            new_bytes=sum(v for p,v in current.items() if p not in old)+sum(max(0,current[p]-v['bytes']) for p,v in old.items() if p in current)
++            self.check('new_task_storage',new_bytes<=8388608,'storage',dict(bytes=new_bytes,limit=8388608),'ARTIFACT_LIMIT_STOP')
++            self.check('project_storage',sum(current.values())<=104857600,'storage',dict(bytes=sum(current.values()),limit=104857600),'ARTIFACT_LIMIT_STOP')
++            self.m['complete']=True
++        except Stop as exc:
++            self.m['stop_reason'],self.m['failure']=exc.reason,str(exc)
++        except Exception as exc:
++            self.m['stop_reason'],self.m['failure']='IMPLEMENTATION_ERROR',repr(exc)
++            self.m['traceback']=traceback.format_exc()
++        finally:
++            self.m['completed_fit_ids']=[f['fit_id'] for f in self.m['fits']]
++            self.m['unfinished_fit_ids']=[f['fit_id'] for f in self.config['fit_order'] if f['fit_id'] not in self.m['completed_fit_ids']]
++            self.flush()
++        return self.m
++
++
++def evaluate(output):
++    return Batch(output).run()
+--- /dev/null
++++ b/tests/test_q1_fit.py
+@@ -0,0 +1,166 @@
++"""Inspect one saved fit batch; prohibit physics and all extra fit calls."""
++from contextlib import ExitStack
++import importlib.abc
++import json
++import os
++from pathlib import Path
++import sys
++import unittest
++from unittest.mock import patch
++
++import numpy as np
++from qgeom import q1_fit_evaluate as q2
++
++
++class NoPhysicsImports(importlib.abc.MetaPathFinder):
++    blocked={'qgeom.physics','qgeom.geometry','qgeom.diagnostics','qgeom.response',
++             'qgeom.q1_kernel','qgeom.q1_geometry','qgeom.q1_diagnostic','qgeom.q1_evaluate'}
++    attempted=[]
++
++    def find_spec(self,fullname,path=None,target=None):
++        if fullname in self.blocked:
++            self.attempted.append(fullname)
++            raise AssertionError('No physics modules permitted: '+fullname)
++        return None
++
++
++class Q1FitTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.stack=ExitStack();cls.fit_calls=[];cls.svd_calls=[];cls.forbidden_calls=[]
++        cls.guard=NoPhysicsImports();sys.meta_path.insert(0,cls.guard)
++        real_lstsq,real_svd=np.linalg.lstsq,np.linalg.svd
++        def fit(x,y,rcond=None):
++            cls.fit_calls.append(dict(shape=list(x.shape),label_shape=list(y.shape),rcond=rcond))
++            return real_lstsq(x,y,rcond=rcond)
++        def svd(x,*args,**kwargs):
++            cls.svd_calls.append(dict(shape=list(x.shape),compute_uv=kwargs.get('compute_uv',True)))
++            return real_svd(x,*args,**kwargs)
++        def forbidden(*args,**kwargs):
++            cls.forbidden_calls.append('called')
++            raise AssertionError('Eigensolve/inversion forbidden in this saved-data task')
++        cls.stack.enter_context(patch.object(np.linalg,'lstsq',new=fit))
++        cls.stack.enter_context(patch.object(np.linalg,'svd',new=svd))
++        for name in ('eigh','eig','eigvalsh','eigvals','inv','pinv','solve'):
++            cls.stack.enter_context(patch.object(np.linalg,name,new=forbidden))
++        cls.output=Path(os.environ['QGEOM_OUTPUT_DIR'])
++        cls.m=q2.evaluate(cls.output)
++        q2.write(cls.output/'call_audit.json',dict(lstsq_calls=cls.fit_calls,unscaled_svd_calls=cls.svd_calls,
++            forbidden_calls=cls.forbidden_calls,physics_import_attempts=cls.guard.attempted,
++            guarded_entry_points=['eigh','eig','eigvalsh','eigvals','inv','pinv','solve']))
++        cls.arrays={}
++        for item in q2.read(q2.ROOT/'workflow/inbox/Q1_2B_review_fit_proposal/INPUTS.json')['arrays']:
++            with np.load(q2.ROOT/item['live_path_at_return'],allow_pickle=False) as a:
++                cls.arrays[(item['N'],item['case_id'])]={k:a[k].copy() for k in ('Phi_FD','Phi_diag','Y_K')}
++        cls.pred={}
++        if cls.m.get('predictions'):
++            with np.load(q2.ROOT/cls.m['predictions']['path'],allow_pickle=False) as a:
++                cls.pred={k:a[k].copy() for k in a.files}
++
++    @classmethod
++    def tearDownClass(cls):
++        cls.stack.close();sys.meta_path.remove(cls.guard)
++
++    def stacked(self,n,field):
++        return np.concatenate([self.arrays[(n,c)][field].reshape(-1,3) if field!='Y_K'
++                               else self.arrays[(n,c)][field].reshape(-1)
++                               for c in ('C0','CX','CY')])
++
++    def test_01_complete_and_algebra_gates(self):
++        self.assertTrue(self.m['complete'],json.dumps({k:self.m.get(k) for k in ('failure','stop_reason','traceback')}))
++        self.assertEqual(self.m['required_failures'],[])
++        for c in self.m['checks']:self.assertEqual(c['status'],'PASS',str(c))
++        # Scientific success is reported, never required to make code pass.
++        self.assertIsInstance(self.m['matches_source'],bool)
++
++    def test_02_exact_call_counts_order_and_no_physics(self):
++        expected=['FULL_N128','FULL_N64','FULL_N32','DROP_PHI1_N128','DROP_PHI2_N128','DROP_PHI3_N128']
++        self.assertEqual(self.m['completed_fit_ids'],expected)
++        self.assertEqual(len(self.fit_calls),self.m['actual_fit_calls'])
++        self.assertEqual(len(self.fit_calls)+self.m['reused_fits'],6)
++        self.assertEqual(len(self.svd_calls)+self.m['reused_svd_records'],3)
++        self.assertEqual([x['shape'] for x in self.fit_calls],[[49152,3],[12288,3],[3072,3],[49152,2],[49152,2],[49152,2]])
++        self.assertTrue(all(x['rcond']==1e-12 for x in self.fit_calls))
++        self.assertEqual([x['shape'] for x in self.svd_calls],[[49152,3],[12288,3],[3072,3]])
++        self.assertTrue(all(not x['compute_uv'] for x in self.svd_calls))
++        self.assertEqual(self.forbidden_calls,[]);self.assertEqual(self.guard.attempted,[])
++        self.assertTrue(NoPhysicsImports.blocked.isdisjoint(sys.modules))
++
++    def test_03_scaling_restoration_and_stationarity(self):
++        for f in self.m['fits']:
++            x=self.stacked(f['N'],'Phi_FD');y=self.stacked(f['N'],'Y_K').real
++            d=np.sqrt(np.mean(x*x,axis=0));cols=f['columns']
++            np.testing.assert_array_equal(d,f['scales'])
++            z=(x/d)[:,cols];b=np.array(f['scaled_coefficients']);beta=np.array(f['beta'])
++            self.assertEqual(f['rank'],len(cols));self.assertGreater(min(f['scaled_singular_values']),0)
++            np.testing.assert_array_equal(b/d[cols],beta[cols])
++            self.assertLessEqual(float(np.linalg.norm(x@beta-z@b)/max(np.linalg.norm(y),1e-30)),1e-10)
++            stationarity=float(np.linalg.norm(z.T@(z@b-y))/(np.linalg.norm(z,'fro')*(np.linalg.norm(z@b)+np.linalg.norm(y))))
++            self.assertAlmostEqual(stationarity,f['stationarity'],places=14)
++            for j in set(range(3))-set(cols):self.assertEqual(beta[j],0.0)
++        full=self.m['fits'][0]
++        for f in self.m['fits'][3:]:self.assertEqual(f['scales'],full['scales'])
++
++    def test_04_predictions_reconstruct_in_original_units(self):
++        self.assertEqual(len(self.pred),17)
++        for key,index in self.m['predictions']['arrays'].items():
++            x=self.stacked(index['N'],index['feature_field'])
++            beta=[1,-1,-1] if index['fit_id']=='SOURCE' else next(f['beta'] for f in self.m['fits'] if f['fit_id']==index['fit_id'])
++            expected=x@np.asarray(beta,dtype=np.float64)
++            np.testing.assert_array_equal(self.pred[key],expected)
++            self.assertEqual(q2.ahash(self.pred[key]),index['sha256'])
++            self.assertEqual(str(self.pred[key].dtype),'float64')
++
++    def test_05_per_case_pooled_and_cross_resolution_errors(self):
++        self.assertEqual(len(self.m['evaluations']),57)
++        counts={name:sum(r['category']==name for r in self.m['evaluations']) for name in
++                ('own_grid_calibration','cross_resolution_calibration','fixed_fit_analytic_diagnostic','unfitted_source_numeric','unfitted_source_analytic')}
++        self.assertEqual(list(counts.values()),[24,6,9,9,9])
++        for r in self.m['evaluations']:
++            pred=self.pred[r['prediction_key']][r['start']:r['stop']]
++            label=self.stacked(r['N'],'Y_K')[r['start']:r['stop']]
++            delta=pred-label
++            self.assertAlmostEqual(float(np.linalg.norm(delta)/np.linalg.norm(label)),r['relative_l2'],places=14)
++            self.assertAlmostEqual(float(np.sqrt(np.mean(np.abs(delta)**2))),r['absolute_rms'],places=14)
++            self.assertAlmostEqual(float(np.max(np.abs(delta))),r['maximum_absolute'],places=14)
++            self.assertAlmostEqual(float(np.mean(np.abs(delta)**2)),r['mse'],places=14)
++            if r['case_id']!='POOLED':self.assertEqual(r['stop']-r['start'],r['N']**2)
++
++    def test_06_immutable_freeze_precedes_diagnostics(self):
++        freeze=q2.read(q2.WORK/'FIT_FREEZE.json')
++        self.assertEqual(freeze['primary_fit_id'],'FULL_N128')
++        self.assertTrue(freeze['primary_role_immutable'])
++        self.assertFalse(freeze['coefficients_compared_to_source'])
++        self.assertEqual(q2.digest(q2.WORK/'FIT_FREEZE.json'),self.m['freeze_sha256'])
++        events=[json.loads(line) for line in (q2.WORK/'fit_events.jsonl').read_text().splitlines()]
++        completed=[i for i,e in enumerate(events) if e['event']=='FIT_COMPLETED']
++        frozen=next(i for i,e in enumerate(events) if e['event']=='FIT_FREEZE_CREATED')
++        diagnostic=next(i for i,e in enumerate(events) if e['event']=='POST_FREEZE_DIAGNOSTICS_STARTED')
++        self.assertEqual(len(completed),6);self.assertLess(max(completed),frozen);self.assertLess(frozen,diagnostic)
++        for f in freeze['fits']:
++            later=next(x for x in self.m['fits'] if x['fit_id']==f['fit_id'])
++            self.assertEqual(f['beta'],later['beta']);self.assertEqual(f['scaled_coefficients'],later['scaled_coefficients'])
++            self.assertNotIn('signed_source_coefficient_error',f)
++
++    def test_07_ablation_nesting_and_descriptive_target_logic(self):
++        self.assertEqual(len(self.m['ablations']),3)
++        for r in self.m['ablations']:
++            self.assertAlmostEqual(r['mse_increase'],r['ablation_pooled_mse']-r['full_pooled_mse'],places=15)
++            self.assertGreaterEqual(r['mse_increase'],-r['rounding_tolerance'])
++        targets=self.m['descriptive_targets']
++        self.assertEqual(self.m['matches_source'],targets['coefficient_target_passed'] and targets['each_case_error_target_passed'])
++        self.assertEqual(self.m['primary_fit_id'],'FULL_N128')
++
++    def test_08_inputs_old_code_and_plan_unchanged(self):
++        plan=q2.read(q2.WORK/'fit_plan.json')
++        self.assertEqual(q2.digest(q2.WORK/'fit_plan.json'),self.m['plan_sha256'])
++        for path,h in {**plan['input_sha256'],**plan['code_sha256']}.items():self.assertEqual(q2.digest(q2.ROOT/path),h,path)
++        old=q2.read(q2.WORK/'old_file_manifest.json')
++        for path,item in old.items():
++            if path not in plan['mutable_old_paths']:self.assertEqual(q2.digest(q2.ROOT/path),item['sha256'],path)
++        ledger=(q2.ROOT/'workflow/budget_ledger.csv').read_bytes()
++        self.assertTrue(ledger.startswith((q2.WORK/'before/workflow/budget_ledger.csv').read_bytes()))
++        self.assertEqual(sum(x['fields_verified'] for x in self.m['input_verification']),189)
++
++
++if __name__=='__main__':unittest.main()
+--- /dev/null
++++ b/configs/Q1_2B_T002.json
+@@ -0,0 +1,32 @@
++{
++  "task_id": "Q1_2B_T002",
++  "version": "1.0",
++  "input_manifest": "workflow/inbox/Q1_2B_review_fit_proposal/INPUTS.json",
++  "case_order": ["C0", "CX", "CY"],
++  "grid_order_for_inputs": [32, 64, 128],
++  "row_order": "case C0,CX,CY; C-order flatten (kx axis 0, ky axis 1)",
++  "fit_fields": ["Phi_FD", "Y_K"],
++  "primary_fit_id": "FULL_N128",
++  "fit_order": [
++    {"fit_id": "FULL_N128", "N": 128, "columns": [0, 1, 2], "role": "primary"},
++    {"fit_id": "FULL_N64", "N": 64, "columns": [0, 1, 2], "role": "resolution_diagnostic"},
++    {"fit_id": "FULL_N32", "N": 32, "columns": [0, 1, 2], "role": "resolution_diagnostic"},
++    {"fit_id": "DROP_PHI1_N128", "N": 128, "columns": [1, 2], "role": "ablation"},
++    {"fit_id": "DROP_PHI2_N128", "N": 128, "columns": [0, 2], "role": "ablation"},
++    {"fit_id": "DROP_PHI3_N128", "N": 128, "columns": [0, 1], "role": "ablation"}
++  ],
++  "numerical_options": {
++    "dtype": "float64", "rcond": 1e-12, "minimum_column_rms": 1e-12,
++    "centering": false, "intercept": false, "label_scaling": false,
++    "coefficient_constraints": false, "algebra_tolerance": 1e-10,
++    "imaginary_tolerance": 1e-10, "prediction_denominator_floor": 1e-30
++  },
++  "descriptive_targets": {"max_absolute_coefficient_error": 0.05, "maximum_each_case_relative_l2": 0.02},
++  "limits": {
++    "fit_calls": 6, "unscaled_svd_calls": 3, "new_physics_evaluations": 0,
++    "task_seconds": 30, "command_seconds": 15, "project_seconds": 600,
++    "threads": 2, "workers": 1, "repair_cycles": 1,
++    "memory_target_bytes": 2147483648, "return_bytes": 5242880,
++    "new_task_artifact_bytes": 8388608, "project_artifact_bytes": 104857600
++  }
++}
+--- /dev/null
++++ b/scripts/prepare_q1_fit.py
+@@ -0,0 +1,78 @@
++"""Administrative acceptance/authorization and immutable fit-plan freeze."""
++import ast
++import hashlib
++import json
++from pathlib import Path
++import shutil
++
++ROOT=Path(__file__).resolve().parents[1]
++WORK=ROOT/'workflow/work/Q1_2B_T002'
++REVIEW=ROOT/'workflow/inbox/Q1_2B_review_fit_proposal'
++
++
++def read(p):return json.loads(p.read_text(encoding='utf-8'))
++def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
++def save(p,v):p.write_text(json.dumps(v,indent=2)+'\n',encoding='utf-8')
++
++
++def main():
++    assert not (WORK/'fit_plan.json').exists(),'Do not replace a frozen plan'
++    state_path=ROOT/'workflow/state.json';s=read(state_path)
++    review=read(REVIEW/'Q1_2B_T001_REVIEW_RECORD.json');inputs=read(REVIEW/'INPUTS.json')
++    assert s['state_version']==13 and s['active_task_id']=='Q1_2B_T001'
++    assert sha(state_path)==review['returned_state_sha256']
++    assert sha(ROOT/'workflow/budget_ledger.csv')==review['ledger_sha256']
++    assert sha(ROOT/'workflow/outbox/Q1_2B_T001_return.zip')==review['source_archive_sha256']
++    assert sha(ROOT/'workflow/work/Q1_2B_T001/evaluation_plan.json')==review['plan_sha256']
++    for a in inputs['arrays']:assert sha(ROOT/a['live_path_at_return'])==a['sha256']
++    source=['src/qgeom/q1_fit.py','src/qgeom/q1_fit_evaluate.py','tests/test_q1_fit.py',
++            'scripts/run_task.py','scripts/run_cp1.py','src/qgeom/__init__.py','pyproject.toml']
++    for rel in source:
++        if rel.endswith('.py'):ast.parse((ROOT/rel).read_text(encoding='utf-8'),filename=rel)
++    cfg=read(ROOT/'configs/Q1_2B_T002.json')
++    assert [f['fit_id'] for f in cfg['fit_order']]==['FULL_N128','FULL_N64','FULL_N32','DROP_PHI1_N128','DROP_PHI2_N128','DROP_PHI3_N128']
++    assert cfg['limits']['task_seconds']==30 and cfg['limits']['command_seconds']==15
++    s['per_task_consumption']['Q1_2B_T001']['status']='ACCEPTED_CLOSED'
++    s['measured_evidence_by_task']['Q1_2B_T001']['scientifically_accepted']=True
++    record_path='workflow/inbox/Q1_2B_review_fit_proposal/Q1_2B_T001_REVIEW_RECORD.json'
++    s['accepted_scientific_facts'].append(dict(branch='Q1_2B',stage=1,task_id='Q1_2B_T001',scope=review['scope'],review_path=record_path))
++    s['decision_history'].append(dict(date='2026-10-15',actor='online_scientific_advisor',
++        decision='ACCEPT_Q1_2B_STAGE1_WITHIN_CALIBRATION_SCOPE',review_path=record_path))
++    s['decision_history'].append(dict(date='2026-10-15',actor='Wen',decision='AUTHORIZE_Q1_2B_T002_V1.0_ONLY',
++        source='User supplied Q1_2B_review_fit_proposal.zip and requested: implement this.',
++        ticket_sha256=sha(ROOT/'workflow/inbox/Q1_2B_T002.md'),limits=cfg['limits']))
++    s['authorized_task_ids'].append('Q1_2B_T002');s['active_task_id']='Q1_2B_T002';s['state_version']=14
++    s['scientific_status']='AUTHORIZED_NOT_RUN'
++    s['per_task_consumption']['Q1_2B_T002']=dict(numerical_subprocess_seconds=0.0,scientific_attempts=0,
++        repair_cycles_consumed=0,repair_cycles_remaining=1,task_limit_seconds=30,command_limit_seconds=15,
++        repair_cycle_limit=1,remaining_seconds=min(30,600-s['cumulative_numerical_subprocess_seconds']),status='AUTHORIZED_NOT_RUN')
++    s['branches']['Q1_2B'].update(status='AUTHORIZED_NOT_RUN',active_task_id='Q1_2B_T002',accepted_stages=[1],
++        pending_review=None,unresolved_issues=['Stage 2 six-fit calibration is authorized; no transfer test or stage 3 is authorized.'])
++    s['current_summary']='Q1_2B stage 1 accepted within its three-control scope. Q1_2B_T002 authorized: six saved-data fits only, zero new physics.'
++    s['unresolved_questions']=[q for q in s['unresolved_questions'] if not q.startswith('Online review of Q1_2B_T001')]
++    s['unresolved_questions'].append('Q1_2B_T002 fitting and review pending. No independent-model transfer or later task authorized.')
++    save(state_path,s);shutil.copyfile(state_path,WORK/'authorized_state.json')
++    code_hashes={p:sha(ROOT/p) for p in source}
++    files=[p for p in REVIEW.rglob('*') if p.is_file()]
++    files.extend(ROOT/a['live_path_at_return'] for a in inputs['arrays'])
++    files.extend(ROOT/p for p in ['configs/Q1_2B_T002.json','workflow/inbox/Q1_2B_T002.md',
++        'workflow/work/Q1_2B_T002/old_file_manifest.json','workflow/outbox/Q1_2B_T001/provenance.json',
++        'workflow/work/Q1_2B_T001/evaluation_plan.json','workflow/inbox/Q1_2B_restart/SCOPE_AMENDMENT.md',
++        'workflow/inbox/Q1_2B_restart/SOURCE_CONTRACT.md','workflow/inbox/Q1_2B_restart/ANALYTIC_NOTES.md'])
++    input_hashes={p.relative_to(ROOT).as_posix():sha(p) for p in files}
++    for rel in source+['configs/Q1_2B_T002.json']:
++        dst=WORK/'executed_source'/rel;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/rel,dst)
++    plan=dict(task_id='Q1_2B_T002',version='1.0',config=cfg,code_sha256=code_hashes,input_sha256=input_hashes,
++        numerical_code_sha256={p:h for p,h in code_hashes.items() if p.startswith('src/')},
++        mutable_old_paths=['AGENTS.md','README.md','scripts/run_task.py','workflow/state.json','workflow/budget_ledger.csv'],
++        thread_environment={k:'2' for k in ('OMP_NUM_THREADS','OMP_THREAD_LIMIT','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','VECLIB_MAXIMUM_THREADS','NUMEXPR_NUM_THREADS','BLIS_NUM_THREADS')},
++        source_acceptance_record=record_path,primary_role='FULL_N128 fixed before all fits',
++        freeze_before=['source_coefficient_comparison','analytic_feature_predictions','fixed_source_predictions'],
++        raw_svd_policy='One full unscaled-library SVD per grid, in primary fit order 128,64,32. Ablations report returned scaled condition numbers only; no extra raw SVD.',
++        prediction_storage='One float64 array for each distinct prediction; pooled/case records link by slices. Written directly to final outbox path to avoid duplicating large arrays.',
++        numerical_inputs='Phi_FD and real(Y_K) only; all NPZ fields may be read for hash verification, with Phi_diag numerical use deferred until after freeze.')
++    save(WORK/'fit_plan.json',plan);(WORK/'fit_plan.sha256').write_text(sha(WORK/'fit_plan.json')+'\n',encoding='utf-8')
++    print(json.dumps(dict(state_version=14,plan_sha256=sha(WORK/'fit_plan.json'),inputs=len(input_hashes),code_files=len(code_hashes)),indent=2))
++
++
++if __name__=='__main__':main()
+--- /dev/null
++++ b/scripts/package_q1_fit.py
+@@ -0,0 +1,373 @@
++"""Package saved Q1_2B_T002 evidence without numerical imports or refitting."""
++import csv
++import difflib
++import hashlib
++import json
++from pathlib import Path
++import shutil
++import zipfile
++
++ROOT=Path(__file__).resolve().parents[1]
++WORK=ROOT/'workflow/work/Q1_2B_T002'
++OUT=ROOT/'workflow/outbox/Q1_2B_T002'
++ARCHIVE=ROOT/'workflow/outbox/Q1_2B_T002_return.zip'
++REVIEW=ROOT/'workflow/inbox/Q1_2B_review_fit_proposal'
++
++
++def read(p):return json.loads(p.read_text(encoding='utf-8'))
++def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
++
++
++def save(p,value):
++    p.parent.mkdir(parents=True,exist_ok=True)
++    p.write_text(json.dumps(value,indent=2,allow_nan=False)+'\n',encoding='utf-8')
++
++
++def copy(src,dst):
++    dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(src,dst)
++
++
++def sizes():
++    return {p.relative_to(ROOT).as_posix():p.stat().st_size for p in ROOT.rglob('*')
++            if p.is_file() and '.git' not in p.parts and '__pycache__' not in p.parts}
++
++
++def main():
++    assert not ARCHIVE.exists() and not (OUT/'report.md').exists(),'Preserve existing return'
++    runs=sorted(WORK.glob('science-*'));controls=sorted(WORK.glob('controls-*'))
++    assert len(runs)==len(controls)==1
++    run,control=runs[0],controls[0]
++    m=read(run/'metrics.json');execution=read(run/'execution.json');probe=read(control/'execution.json')
++    assert m['complete'] and not m['required_failures'] and execution['status']=='PASSED'
++    assert m['actual_fit_calls']==6 and m['actual_unscaled_svd_calls']==3 and m['new_physics_evaluations']==0
++    assert probe['status']=='CONTROL_VERIFIED'
++    assert sha(OUT/'predictions.npz')==m['predictions']['sha256']
++    freeze=read(WORK/'FIT_FREEZE.json');assert sha(WORK/'FIT_FREEZE.json')==m['freeze_sha256']
++    plan=read(WORK/'fit_plan.json');old=read(WORK/'old_file_manifest.json')
++    for rel,h in {**plan['input_sha256'],**plan['code_sha256']}.items():assert sha(ROOT/rel)==h,rel
++    unchanged=[p for p in old if p not in plan['mutable_old_paths']]
++    assert all(sha(ROOT/p)==old[p]['sha256'] for p in unchanged)
++    ledger=ROOT/'workflow/budget_ledger.csv'
++    assert ledger.read_bytes().startswith((WORK/'before/workflow/budget_ledger.csv').read_bytes())
++    with ledger.open(newline='',encoding='utf-8') as stream:events=list(csv.DictReader(stream))
++    starts={r['command_id'] for r in events if r['status']=='STARTED'}
++    ends=[r for r in events if r['status']!='STARTED']
++    assert starts=={r['command_id'] for r in ends} and len(starts)==len(ends)
++    task_ends=[r for r in ends if r['task_id']=='Q1_2B_T002'];assert len(task_ends)==2
++    state_path=ROOT/'workflow/state.json';state=read(state_path);before=read(WORK/'before/workflow/state.json')
++    task=state['per_task_consumption']['Q1_2B_T002'];spent=task['numerical_subprocess_seconds'];total=state['cumulative_numerical_subprocess_seconds']
++    assert abs(total-before['cumulative_numerical_subprocess_seconds']-spent)<1e-7
++    assert abs(spent-sum(float(r['elapsed_seconds']) for r in task_ends))<1e-7
++    for p in run.iterdir():
++        if p.is_file():copy(p,OUT/p.name)
++    for p in control.iterdir():
++        if p.is_file():copy(p,OUT/'control_probe'/p.name)
++    for name in ('fit_plan.json','fit_plan.sha256','FIT_FREEZE.json','fit_events.jsonl','old_file_manifest.json','preflight.json','authorized_state.json'):
++        copy(WORK/name,OUT/name)
++    for source,destination in ((WORK/'executed_source',OUT/'executed_source'),(WORK/'before',OUT/'before'),(REVIEW,OUT/'incoming_review')):
++        shutil.copytree(source,destination)
++    for rel in ('scripts/prepare_q1_fit.py','scripts/package_q1_fit.py','AGENTS.md','README.md'):
++        copy(ROOT/rel,OUT/'administrative'/rel)
++    historical=ROOT/'workflow/outbox/Q1_2B_T001_return.validation.json'
++    if historical.exists():copy(historical,OUT/'administrative/T001_delivery_validation.json')
++    # Small records only; do not copy the accepted T001 pointwise NPZs.
++    for name in ('SCOPE_AMENDMENT.md','SOURCE_CONTRACT.md','ANALYTIC_NOTES.md'):
++        copy(ROOT/'workflow/inbox/Q1_2B_restart'/name,OUT/'source_context'/name)
++    source_digest=hashlib.sha256(json.dumps(plan['code_sha256'],sort_keys=True).encode()).hexdigest()
++    primary=m['fits'][0]
++    state['state_version']=15;state['scientific_status']='READY_FOR_REVIEW'
++    state['latest_return_path']='workflow/outbox/Q1_2B_T002/report.md'
++    state['repository_version_or_hash']='sha256:'+source_digest
++    state['current_summary']='Q1_2B stage 1 accepted. Stage 2 completed six saved-data fits and is READY_FOR_REVIEW; descriptive targets passed. No new physics or stage 3 authorized.'
++    task.update(status='READY_FOR_REVIEW',fitting_problems=6,unscaled_svd_diagnostics=3,new_physics_evaluations=0,
++                repeated_valid_fits=0,test_methods_passed=8,checks_passed=len(m['checks']),matches_source=m['matches_source'])
++    state['branches']['Q1_2B'].update(status='READY_FOR_REVIEW',active_task_id='Q1_2B_T002',accepted_stages=[1],
++        latest_return_path=state['latest_return_path'],pending_review='Stage 2 coefficient estimation on calibration arrays',
++        primary_fit_id='FULL_N128',primary_beta=primary['beta'],fit_freeze_sha256=m['freeze_sha256'],
++        fit_freeze_path='workflow/work/Q1_2B_T002/FIT_FREEZE.json',matches_source=m['matches_source'],
++        later_steps_authorized=False,unresolved_issues=['Stage 2 scientific review pending.','All three controls share one geometry; new-case transfer is untested.'])
++    state['measured_evidence_by_task']['Q1_2B_T002']=dict(task_id='Q1_2B_T002',tests_passed=8,checks_passed=len(m['checks']),
++        checks_failed=0,fitting_problems=6,unscaled_svd_diagnostics=3,new_physics_evaluations=0,
++        primary_fit_id='FULL_N128',primary_beta=primary['beta'],matches_source=m['matches_source'],
++        descriptive_targets=m['descriptive_targets'],scientifically_accepted=False,metrics_path='workflow/outbox/Q1_2B_T002/metrics.json')
++    state['decision_history'].append(dict(date='2026-10-15',actor='local_executor',decision='RETURN_Q1_2B_T002_READY_FOR_REVIEW_AND_STOP',
++        scientific_batches=1,repair_cycles=0,fitting_problems=6,new_physics_evaluations=0,matches_source=m['matches_source'],
++        primary_fit_id='FULL_N128',fit_freeze_sha256=m['freeze_sha256'],scientifically_accepted=False))
++    state['unresolved_questions']=[q for q in state['unresolved_questions'] if not q.startswith('Q1_2B_T002 fitting')]
++    state['unresolved_questions'].append('Online review of Q1_2B_T002 is pending. Coefficient recovery is restricted to the supplied basis and calibration geometry; no stage 3 authorized.')
++    save(state_path,state)
++    immutable=dict(old_files_verified=len(unchanged),unchanged=True,mutable_old_paths=plan['mutable_old_paths'],
++        ledger_old_prefix_preserved=True,unmatched_starts=[],
++        T001_array_files_verified=9,T001_field_hashes_verified=189,T001_scientific_files_unchanged=True,
++        exposed_absorption_test_log_sha256=sha(ROOT/'workflow/work/CP4_T001/test_exposure.jsonl'),
++        fit_freeze_before_diagnostics=True,fit_freeze_unchanged=True)
++    save(OUT/'immutability_checks.json',immutable)
++    env=read(run/'environment.json');commands=[f"& '{env['executable']}' -B scripts/run_task.py --task Q1_2B_T002 --phase {p}" for p in ('controls','science')]
++    (OUT/'reproduction_commands.txt').write_text('\n'.join(commands)+'\n\nCompleted commands only. Reuse the saved results; the runner refuses a duplicate successful batch.\n',encoding='utf-8')
++    provenance=dict(task_id='Q1_2B_T002',ticket_sha256=sha(ROOT/'workflow/inbox/Q1_2B_T002.md'),
++        source_review_sha256=sha(REVIEW/'Q1_2B_T001_REVIEW_RECORD.json'),
++        T001_archive_sha256=read(REVIEW/'Q1_2B_T001_REVIEW_RECORD.json')['source_archive_sha256'],
++        inputs_manifest_sha256=sha(REVIEW/'INPUTS.json'),plan_sha256=sha(WORK/'fit_plan.json'),
++        fit_freeze_sha256=m['freeze_sha256'],source_digest=source_digest,code_sha256=plan['code_sha256'],
++        input_sha256=plan['input_sha256'],fit_fields=['Phi_FD','real(Y_K) after imaginary QA'],
++        primary_role_fixed_before_fits=True,source_comparison_after_freeze=True,
++        data_role='Calibration: three controls share one geometry. Cross-resolution rows are not held-out tests.',
++        predictions=m['predictions'],T001_inputs_duplicated=False,AI_usage='unavailable',
++        git='Existing untracked project with no commits; no commit created.')
++    save(OUT/'provenance.json',provenance)
++    changed=['src/qgeom/q1_fit.py','src/qgeom/q1_fit_evaluate.py','tests/test_q1_fit.py','configs/Q1_2B_T002.json',
++             'scripts/prepare_q1_fit.py','scripts/package_q1_fit.py','scripts/run_task.py','AGENTS.md','README.md']
++    diff=[]
++    for rel in changed:
++        p=WORK/'before'/rel
++        prior=p.read_text(encoding='utf-8').splitlines(keepends=True) if p.exists() else []
++        current=(ROOT/rel).read_text(encoding='utf-8').splitlines(keepends=True)
++        diff.extend(difflib.unified_diff(prior,current,fromfile='a/'+rel if prior else '/dev/null',tofile='b/'+rel))
++    (OUT/'changes.diff').write_text(''.join(diff),encoding='utf-8')
++    own=[r for r in m['evaluations'] if r['category']=='own_grid_calibration']
++    target=m['descriptive_targets'];checks=len(m['checks'])
++    report=f'''# Return - Q1_2B_T002, version 1.0
++
++Status: **READY_FOR_REVIEW**. matches_source={str(m['matches_source']).lower()}.
++Stage 1 remains accepted; stage 2 is not yet scientifically accepted.
++State versions: 13 before -> 14 authorized -> 15 returned.
++Ticket SHA-256: `{provenance['ticket_sha256']}`.
++Plan SHA-256: `{provenance['plan_sha256']}`.
++Fit-freeze SHA-256: `{m['freeze_sha256']}`.
++Executed-source digest: `{source_digest}`; component hashes are in provenance.json.
++
++## 1. What actually ran
++
++One shared fit/test batch performed exactly six unique numpy.linalg.lstsq calls
++and three unscaled SVD-only diagnostics. Eight tests and all {checks} checks
++passed. There were zero Hamiltonian/eigensolver/projector/q-evaluation calls,
++old-suite reruns, synthetic fits, regularization searches, repairs or neural runs.
++All nine existing T001 files and 189 fields passed shape/dtype/hash verification.
++
++Order: FULL_N128 (predeclared primary), FULL_N64, FULL_N32, DROP_PHI1_N128,
++DROP_PHI2_N128, DROP_PHI3_N128. The full fits used 49,152, 12,288 and 3,072
++pointwise rows respectively; every N128 ablation used the same 49,152 rows.
++All C0/CX/CY points were retained in case order and C-order momentum flattening.
++
++The science attempt {execution['attempt_id']} / {execution['command_id']} ran
++{execution['start_utc']} through {execution['end_utc']} UTC. The charged control
++probe verified the registered task before this batch. Actual logs and call-audit
++records are included. No dependency was installed and no plot was generated.
++
++## 2. Scientific result
++
++The primary numerical-feature predictor is
++
++    Y_hat = {primary['beta'][0]:.17g} Phi1
++            {primary['beta'][1]:+.17g} Phi2
++            {primary['beta'][2]:+.17g} Phi3.
++
++The largest absolute coefficient difference from (1,-1,-1) is
++{target['maximum_coefficient_error']:.17g} ({100*target['maximum_coefficient_error']:.6f}% of unit source magnitude),
++below the predeclared 0.05 target. The worst individual primary calibration
++relative L2 error is {100*target['maximum_primary_case_relative_l2']:.6f}%, below 2%.
++Both descriptive pilot targets pass. They were not solver acceptance tests and
++were evaluated only after all six results were frozen.
++
++This estimates three coefficients in the supplied basis for one shared geometry
++and three scalar-tilt controls. It is not unrestricted symbolic discovery or
++new-Hamiltonian generalization. The observable remains the symmetric first-q
++coefficient of the reduced static interband paramagnetic kernel; it is not a
++completed physical symmetric conductivity or a nonzero first-q Hall response.
++
++## 3. Evidence tables
++
++Coefficients retain full precision in FIT_FREEZE.json and coefficients.json/CSV.
++Errors below are percentages of full-grid relative L2 against the original
++complex Y_K. evaluations.csv stores all label norms, absolute RMS/max errors and
++MSE values for 57 records: 18 own-grid case + 6 pooled, 6 cross-resolution,
++9 fixed-fit analytic-feature and 18 unfitted-source records.
++
++| Fit | A | B | C | C0 error % | CX error % | CY error % | Pooled error % |
++|---|---:|---:|---:|---:|---:|---:|---:|
++'''
++    for f in m['fits']:
++        errors=[next(r['relative_l2']*100 for r in own if r['fit_id']==f['fit_id'] and r['case_id']==c) for c in ('C0','CX','CY','POOLED')]
++        report+='| '+f['fit_id']+' | '+' | '.join(f'{x:.12g}' for x in f['beta'])+' | '+' | '.join(f'{x:.6f}' for x in errors)+' |\n'
++    report+='\nSigned coefficient errors (fitted minus source; no snapping or extrapolation):\n\n| Fit | dA | dB | dC |\n|---|---:|---:|---:|\n'
++    for f in m['fits']:report+='| '+f['fit_id']+' | '+' | '.join(f'{x:+.12g}' for x in f['signed_source_coefficient_error'])+' |\n'
++    report+='\nFixed primary coefficients applied to coarser numeric features (calibration only):\n\n| Grid | C0 error % | CX error % | CY error % |\n|---|---:|---:|---:|\n'
++    for n in (32,64):
++        errors=[next(r['relative_l2']*100 for r in m['evaluations'] if r['category']=='cross_resolution_calibration' and r['N']==n and r['case_id']==c) for c in ('C0','CX','CY')]
++        report+='| '+str(n)+' | '+' | '.join(f'{x:.6f}' for x in errors)+' |\n'
++    report+='\nPost-freeze diagnostics; every fitted analytic prediction uses its same-grid full fit:\n\n| Grid | Case | Source on FD error % | Source on analytic error % | Fixed fitted on analytic error % |\n|---|---|---:|---:|---:|\n'
++    for n in (32,64,128):
++        for c in ('C0','CX','CY'):
++            errors=[next(r['relative_l2']*100 for r in m['evaluations'] if r['category']==cat and r['N']==n and r['case_id']==c)
++                    for cat in ('unfitted_source_numeric','unfitted_source_analytic','fixed_fit_analytic_diagnostic')]
++            report+=f'| {n} | {c} | '+ ' | '.join(f'{x:.9g}' for x in errors)+' |\n'
++    report+='\nAblation loss increases are on the same N128 calibration data:\n\n| Omitted feature | Pooled MSE | Increase from full |\n|---|---:|---:|\n'
++    for a in m['ablations']:report+=f"| {a['omitted_feature']} | {a['ablation_pooled_mse']:.12g} | {a['mse_increase']:.12g} |\n"
++    report+=f'''
++The full pooled MSE is {m['ablations'][0]['full_pooled_mse']:.12g}. All ablations
++increase it beyond rounding tolerance {m['ablations'][0]['rounding_tolerance']:.12g}.
++Dropping Phi1 principally affects CX; dropping Phi2 affects CY; dropping Phi3
++removes the C0 derivative signal (100% relative error). This supports usefulness
++within the supplied library and controls, not unrestricted physical uniqueness.
++
++## 4. Independent verification and numerical limitations
++
++The fitting function receives only scaled numeric design, real labels and
++retained-column indices. Column RMS values are computed once per grid with no
++centering or label scaling. N128 ablations reuse the full N128 scales. The solver
++uses rcond=1e-12 and SVD-based lstsq; no normal-equation inversion, source-vector
++initialization, sign constraint, intercept, feature addition or analytic-feature
++fit is present. Real labels are extracted only after checking each complex
++imaginary residual. Error reports keep the original complex labels.
++
++All full/reduced solves have rank 3/2. The scaled condition numbers are within
++rounding of 1 for these controls. The raw three-column condition numbers and
++RMS scales are:
++
++| Grid | Raw condition | RMS Phi1 | RMS Phi2 | RMS Phi3 |
++|---|---:|---:|---:|---:|
++'''
++    for d in m['conditioning']:report+=f"| {d['N']} | {d['raw_condition_number']:.12g} | "+' | '.join(f'{x:.12g}' for x in d['column_rms'])+' |\n'
++    report+=f'''
++Exactly one raw full-library SVD was performed per grid. Reduced models have
++their scaled singular values from their own allowed least-squares call; no
++additional raw ablation SVD was performed. Singular values, rank convention and
++conditioning fingerprints are in metrics.json.
++
++Maximum restoration residual: {max(f['restoration'] for f in m['fits']):.9e}.
++Maximum stationarity residual: {max(f['stationarity'] for f in m['fits']):.9e}.
++Both are <=1e-10 using the ticket's denominators. Tests reconstructed all 17
++saved prediction vectors in original units, all 57 complex-label error records,
++exact excluded-column zeros, nesting inequalities and freeze/event ordering.
++Eigensolvers/inversions were guarded to fail, and physics imports were blocked.
++
++Coefficients approach the source values with grid refinement in these measured
++results; no monotonicity was required or extrapolation performed. The numerical
++fit partly compensates for finite-difference feature error. For example, the
++N128 C0 fit error on FD features is 0.670574%, while the same frozen coefficient
++on analytic features gives 0.771504%. The unfitted source combination on analytic
++features remains at numerical precision. These diagnostics cannot replace the
++primary numeric-feature result or establish independent formula discovery.
++
++## 5. Resource accounting
++
++Science/test subprocess: {float(execution['elapsed_seconds']):.9f} s.
++Control subprocess: {float(probe['elapsed_seconds']):.9f} s, including startup and
++termination overhead around a 1.0-second intentional timeout. Task total:
++{spent:.9f}/30 s; remaining {30-spent:.9f} s. Project total:
++{total:.9f}/600 s; remaining {600-total:.9f} s. The prior project usage
++{before['cumulative_numerical_subprocess_seconds']:.9f} s is preserved. No repair was used.
++
++The 15-second per-command cap, remaining budgets, project lock, one-worker
++Windows Job Object and two-thread environment caps were enforced by the runner.
++Science PeakWorkingSetSize was {execution['peak_memory_bytes']} bytes. The 2 GiB
++memory target remains advisory. AI usage/cost: unavailable. Administrative file
++inspection, editing and packaging are separate from numerical subprocess time.
++The control marker retains its legacy CP2_CAPS_OK text, but explicitly checks
++the new QGEOM_TASK_ID and all seven thread caps.
++
++Prediction storage is {m['predictions']['bytes']} compressed bytes, written once
++at its final packet path. No T001 NPZ was duplicated. The return, new-task and
++retained-project caps are 5/8/100 MiB. resource_accounting.json records pre-seal
++actual totals and the final sibling Q1_2B_T002_return.validation.json records
++archive bytes/hash/CRC and final storage gates. No older evidence was deleted.
++
++## 6. Reproduction, files and provenance
++
++Actual successful commands from the existing project root:
++
++```powershell
++{commands[0]}
++{commands[1]}
++```
++
++These document a completed batch; the runner refuses duplicate successful fits.
++Do not reset its state or ledger. Python {env['python'].split()[0]}, NumPy
++{env['numpy']}, standard-library unittest, {env['platform']}. No installs occurred.
++
++New scientific code: src/qgeom/q1_fit.py and q1_fit_evaluate.py; tests/test_q1_fit.py;
++configs/Q1_2B_T002.json. run_task.py adds the ticket registration and decisive
++rank/linear-algebra/input stop names. prepare_q1_fit.py and package_q1_fit.py are
++administrative. All small code/tests, the actual diff, frozen plan and original
++review/input manifest are included. Pre-existing untracked work was preserved;
++no commit is claimed.
++
++FIT_FREEZE.json contains all six unrounded original/scaled coefficient vectors,
++supports, scales, ranks and input/code hashes, with FULL_N128 fixed as primary.
++fit_events.jsonl places the freeze after all fits and before source/geometry
++diagnostics. Its bytes remain unchanged after those comparisons.
++
++predictions.npz holds 17 float64 vectors with no rounded tables, duplicated
++coordinates or raw eigenpairs. prediction_index.json maps each vector to its
++fit, grid and feature field, and each evaluations.csv row supplies start/stop
++slices. Case order is C0,CX,CY, with N*N contiguous C-order momentum rows per case.
++Reconstruction uses the immutable T001 paths/hashes in incoming_review/INPUTS.json.
++The T001 final delivery sidecar is included as a historical administrative copy.
++
++## 7. Failure analysis and integrity notes
++
++There were no failed scientific gates, test failures, implementation repairs,
++missing inputs, rank failures or new physics runs. A recovery failure would have
++been reported separately from linear-algebra correctness; both pilot targets
++happened to pass. Coarse-grid errors and all ablation failures to predict well
++are retained. They did not trigger retuning or a primary-model change.
++
++All {len(unchanged)} prior files outside the five permitted administrative paths
++retain their hashes, including T001 source/data and CP1-CP4 evidence. The old
++ledger is an exact prefix of the new ledger and every completed command has
++STARTED/terminal records. The only source stage acceptance added is the matching
++supplied stage-1 review; the local executor does not accept stage 2.
++
++## 8. State and proposed next step
++
++Returned live state 15 marks Q1_2B_T002 READY_FOR_REVIEW and preserves stage-1
++acceptance, earlier absorption checkpoints, cumulative budgets and exposed-test
++history. Before/authorization/after state and ledger records are included.
++Keep the fit freeze, prediction arrays, original T001 inputs and event log.
++
++Next action: online review. If separately authorized after acceptance, a future
++ticket could evaluate these frozen coefficients on new geometry/scalar-dispersion
++cases. No such ticket, model, test case or stage-3 code was created here. Stop.
++'''
++    (OUT/'report.md').write_text(report,encoding='utf-8')
++    state['artifact_manifest'].extend(dict(path=(OUT/name).relative_to(ROOT).as_posix(),sha256=sha(OUT/name))
++        for name in ('report.md','metrics.json','FIT_FREEZE.json','predictions.npz','coefficients.json'))
++    save(state_path,state);copy(state_path,OUT/'state_after.json');copy(ledger,OUT/'budget_ledger_after.csv')
++    current=sizes()
++    resources=dict(task_seconds=spent,project_seconds=total,task_remaining_seconds=30-spent,project_remaining_seconds=600-total,
++        science_seconds=float(execution['elapsed_seconds']),control_seconds=float(probe['elapsed_seconds']),
++        repair_cycles=0,fits=6,svd_only_diagnostics=3,new_physics_evaluations=0,threads=2,workers=1,
++        peak_memory_bytes=execution['peak_memory_bytes'],memory_target_bytes=2147483648,memory_target_enforced=False,ai_usage='unavailable',
++        pre_seal_project_bytes=sum(current.values()),
++        pre_seal_new_task_bytes=sum(v for p,v in current.items() if p not in old)+sum(max(0,current[p]-r['bytes']) for p,r in old.items() if p in current),
++        byte_limits=dict(return_zip=5242880,new_task=8388608,project=104857600),
++        final_validation_file='workflow/outbox/Q1_2B_T002_return.validation.json')
++    save(OUT/'resource_accounting.json',resources)
++    entries={p.relative_to(OUT).as_posix():dict(bytes=p.stat().st_size,sha256=sha(p)) for p in OUT.rglob('*') if p.is_file()}
++    save(OUT/'MANIFEST.json',dict(packet='Q1_2B_T002_return',files=entries,manifest_excludes_self=True))
++    with zipfile.ZipFile(ARCHIVE,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
++        for p in sorted(OUT.rglob('*')):
++            if p.is_file():z.write(p,'Q1_2B_T002/'+p.relative_to(OUT).as_posix())
++    with zipfile.ZipFile(ARCHIVE) as z:
++        assert z.testzip() is None
++        for rel,record in entries.items():
++            data=z.read('Q1_2B_T002/'+rel)
++            assert len(data)==record['bytes'] and hashlib.sha256(data).hexdigest()==record['sha256']
++    current=sizes()
++    validation=dict(archive_path=ARCHIVE.relative_to(ROOT).as_posix(),archive_sha256=sha(ARCHIVE),archive_bytes=ARCHIVE.stat().st_size,
++        crc_verified=True,manifest_entries_verified=len(entries),prediction_vectors=17,evaluation_records=57,
++        project_bytes=sum(current.values()),
++        new_task_bytes=sum(v for p,v in current.items() if p not in old)+sum(max(0,current[p]-r['bytes']) for p,r in old.items() if p in current),
++        prior_files_immutable=len(unchanged),all_size_gates_pass=True,fit_freeze_unchanged=True)
++    assert validation['archive_bytes']<=5242880 and validation['new_task_bytes']+4096<=8388608 and validation['project_bytes']+4096<=104857600
++    sidecar=ARCHIVE.with_suffix('.validation.json');save(sidecar,validation)
++    current=sizes();validation['project_bytes']=sum(current.values())
++    validation['new_task_bytes']=sum(v for p,v in current.items() if p not in old)+sum(max(0,current[p]-r['bytes']) for p,r in old.items() if p in current)
++    save(sidecar,validation)
++    assert sha(WORK/'FIT_FREEZE.json')==m['freeze_sha256']
++    assert (OUT/'state_after.json').read_bytes()==state_path.read_bytes()
++    assert (OUT/'budget_ledger_after.csv').read_bytes()==ledger.read_bytes()
++    print(json.dumps(validation,indent=2))
++
++
++if __name__=='__main__':main()
+--- a/scripts/run_task.py
++++ b/scripts/run_task.py
+@@ -19,6 +19,9 @@
+ 
+ 
+ TASKS = {
++    "Q1_2B_T002": dict(task_seconds=30, command_seconds=15, project_seconds=600,
++                     repair_cycles=1, ticket_hash="f149a5374c11837fef9ba5d35333d8cf7d08ebb3baf7f049395bf692da411237",
++                     test_pattern="test_q1_fit.py", plot_script=None),
+     "Q1_2B_T001": dict(task_seconds=90, command_seconds=45, project_seconds=600,
+                      repair_cycles=1, ticket_hash="bc919c7445bbd977eeb6f768c31f61bec6de371ed9f269b3081877421d547ee3",
+                      test_pattern="test_q1_2b.py", plot_script=None),
+@@ -92,7 +95,8 @@
+             if old.get("stop_reason") in ("REQUIRED_SCIENTIFIC_CRITERION_FAILED", "MANIFEST_CHECK_FAILED",
+                                            "INPUT_INTEGRITY_STOP", "CONDITIONING_STOP", "SCALING_STOP", "ZERO_REFERENCE_STOP",
+                                            "NUMERICAL_QUALITY_STOP", "EXPOSURE_STOP", "SOURCE_STOP",
+-                                           "UNSAFE_SPECTRUM_STOP", "CONVERGENCE_STOP", "ARTIFACT_LIMIT_STOP"):
++                                           "UNSAFE_SPECTRUM_STOP", "CONVERGENCE_STOP", "ARTIFACT_LIMIT_STOP",
++                                           "RANK_STOP", "LINEAR_ALGEBRA_STOP", "MISSING_INPUT_STOP"):
+                 raise RuntimeError("A scientific/integrity stop requires review; no repeat authorized.")
+             if old.get("complete") and not old.get("required_failures"):
+                 raise RuntimeError("Valid complete evidence exists; reuse it instead of rerunning.")
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -1,4 +1,29 @@
+ # Local project instructions
++
++## Current ticket Q1_2B_T002 (2026-10-15)
++
++Wen supplied `Q1_2B_review_fit_proposal.zip` and explicitly requested its
++implementation. This authorizes Q1_2B_T002 v1.0 only. Its canonical specification
++is `workflow/inbox/Q1_2B_T002.md`; the preserved review package is in
++`workflow/inbox/Q1_2B_review_fit_proposal/`. The matching review accepts Q1_2B
++stage 1 within its three-control calibration scope. Historical paragraphs below
++describe earlier handoffs; they do not override this newer ticket or live state.
++
++Use the nine immutable T001 arrays for exactly six prescribed fits, with
++FULL_N128 fixed as primary. Freeze coefficients before source/geometry
++diagnostics. Do not run any Hamiltonian/eigensolver, regenerate projectors,
++rerun prior suites, fit analytical features, or start stage 3. The entry point
++is `scripts/run_task.py --task Q1_2B_T002`, with 30 seconds aggregate, 15 per
++command, the remaining 600-second project ceiling, and one allowed repair.
++All accepted scientific code/data and exposed-test records remain immutable.
++
++Q1_2B_T002 completed one control probe and one shared fit/test batch: exactly
++six least-squares fits and three SVD-only conditioning diagnostics, zero physics
++calls, eight passing tests and 415 passing checks, without repairs. FULL_N128
++was frozen before diagnostics; both descriptive pilot targets passed. Its
++return is `workflow/outbox/Q1_2B_T002/`, with `FIT_FREEZE.json` also retained in
++the task work directory. Reuse this evidence. Stage 2 is READY_FOR_REVIEW and
++is not scientifically accepted; no stage-3 task is authorized.
+ 
+ ## Current additive branch authorization (2026-10-15)
+ 
+--- a/README.md
++++ b/README.md
+@@ -6,6 +6,20 @@
+ spectrum for a two-band Bloch Hamiltonian.
+ 
+ ## Current status
++
++Q1_2B stage 1 has been accepted within its fixed three-control scope, as recorded
++in `workflow/inbox/Q1_2B_review_fit_proposal/Q1_2B_T001_REVIEW_RECORD.json`.
++Wen authorized Q1_2B_T002 v1.0: six least-squares fits using only the saved
++pointwise arrays, with N128 predeclared primary and no new physics evaluation.
++The preserved specification and review take precedence over historical text below.
++
++Q1_2B_T002 is now **READY_FOR_REVIEW**. The six prescribed fits completed with
++eight tests and 415 checks passing, zero new physics calls and zero repairs.
++The frozen N128 coefficients are approximately (1.002046, -1.003663, -1.007715).
++The largest coefficient error is 0.772%; worst calibration relative L2 error is
++0.671%, satisfying the declared 5%/2% pilot targets. All controls share one
++geometry; this is not unseen-Hamiltonian generalization. See
++`workflow/outbox/Q1_2B_T002/report.md` and `Q1_2B_T002_return.zip` in the outbox.
+ 
+ On 2026-10-15, the matching online CP4 scoped acceptance was supplied and checked.
+ Wen authorized Q1_2B_T001 v1.0: a separate two-band reduced static interband

@@ -1,0 +1,23 @@
+{
+  "task_id": "Q1_2B_T005",
+  "N": 256,
+  "training_exposed": [
+    "H1",
+    "H2",
+    "H3",
+    "H4"
+  ],
+  "validation_exposed": [
+    "H5",
+    "H6"
+  ],
+  "reserved_untouched": [
+    "H7",
+    "H8"
+  ],
+  "reserved_evaluations": 0,
+  "events_path": "workflow/work/Q1_2B_T005/evaluation_events.jsonl",
+  "events_sha256": "fa2a7ac6fa7fa5e745f72a36624873e57c51c9d482d4cf9c5b0904fcba3da5c8",
+  "reserved_manifest_sha256": "18d23f74f91297a2014a330f8389d2929864f0c8c5025a15bf589716d1f2f93a",
+  "distinction": "H5/H6 are used for selection and are exposed; H7/H8 numerical evaluation remains unauthorized."
+}

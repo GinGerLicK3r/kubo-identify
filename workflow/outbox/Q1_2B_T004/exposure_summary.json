@@ -1,0 +1,39 @@
+{
+  "task_id": "Q1_2B_T004",
+  "N": 256,
+  "case_ids": [
+    "C0",
+    "CX",
+    "CY",
+    "Tmix",
+    "Tani",
+    "Tcoupled"
+  ],
+  "status": "EXPOSED",
+  "transfer_case_ids": [
+    "Tmix",
+    "Tani",
+    "Tcoupled"
+  ],
+  "transfer_role": "Previously exposed in T003; refinement diagnostics only",
+  "event_log": "workflow/work/Q1_2B_T004/evaluation_events.jsonl",
+  "event_log_sha256": "068106afe6522a12406e03c34b2eb7df4e8248d4198dd457974306829a3fb5fd",
+  "prior_T003_exposure": {
+    "task_id": "Q1_2B_T003",
+    "status": "EXPOSED",
+    "case_ids": [
+      "Tmix",
+      "Tani",
+      "Tcoupled"
+    ],
+    "grids": [
+      64,
+      128
+    ],
+    "events_path": "workflow/work/Q1_2B_T003/exposure_events.jsonl",
+    "events_sha256": "3916bba7b43549b45c7adc740f5ebffb9969ce6111e86daeed16874223ee26e6",
+    "prior_outcomes_found": false,
+    "selection": "Advisor selected after calibration and before computation; not a random sample",
+    "future_use": "All three outcomes are exposed for future model development; retuning cannot reuse them as fresh tests."
+  }
+}

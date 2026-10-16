@@ -1,0 +1,3971 @@
+[
+  {
+    "case_id": "C0",
+    "N": 32,
+    "q": 0.0,
+    "storage": "retained_npz",
+    "path": "workflow/work/Q1_2B_T001/cache/C0_N32_base_raw.npz",
+    "file_sha256": "342de29bf84bf4327ef0708e9d168336b290507a1ac19dc0a1ba75329b0ab666",
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          32,
+          32,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "d4937d3aaff49cb911c837e1d56e4e0813d0ab1827b97acf0dc230b03e25cc94"
+      },
+      "vectors": {
+        "shape": [
+          32,
+          32,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "8ae1cf73aaa7b7b282c4286f5c5d945731008f85b2265abe37242fbbb7dd402b"
+      },
+      "Fxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "9a7103dee4e999fc781a075b7e66a1447582b35f58ca1465af8f135117b092a5"
+      },
+      "Fyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "a947ed4075bc9a07370ca5227c3aeed50a64ad46812b643c3b693b9eaee56baa"
+      },
+      "Gxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "757c0694f59df41863c3942d4fa9f36cf40fa4604e862d29d4ce7d649300bd38"
+      },
+      "Gyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "1ed9e8241746a30c63519046d9171726d32f22bdc1cecbaa01660ed05b76fb51"
+      }
+    },
+    "explanation": "Base eigenpairs and ordered F/G retained locally."
+  },
+  {
+    "case_id": "C0",
+    "N": 32,
+    "q": 0.02,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          32,
+          32,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "467793edd343ebacf2b03ce36bd010b9a2e896933e1cf0989f049f7e4e4b43c2"
+      },
+      "vectors": {
+        "shape": [
+          32,
+          32,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "92915e4d8f3e20fd916e35903935836702978f67bec94ae4e2dd9dfba42c46f3"
+      },
+      "Fxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "ed70d86e67a260c7f5d050c24155b7c64e3c988afd1316c702997a0adfbdd609"
+      },
+      "Fyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "c2e54425ce3c918ca2d2debb2043007f5ddcb892760fae6aa54ce5eab6dfa4c1"
+      },
+      "Gxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "773263e42a1518ff7fb67f2477ae986e0dcdc9586a31e19873fba44f6ebca913"
+      },
+      "Gyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "f6a3b410c2a9db4ca3afdcbeb2ee5678a431b2f16ae6f6af02bfb62a1b9c6dec"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "C0",
+    "N": 32,
+    "q": -0.02,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          32,
+          32,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "3f38ea406b8b813ed5b9e460557926d929164cfc1e14ce582fc863b080dd3924"
+      },
+      "vectors": {
+        "shape": [
+          32,
+          32,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "9aefdc3bb84dd34c7bdaa096e62ad71b9bdeea7de677ccce507ef6a5528d5a5e"
+      },
+      "Fxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "7fac652aa863a76718ca75dd5f7449731656b9b55a7e33836f8c50ab55775947"
+      },
+      "Fyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "b86e9d6eff595d2453c7ca28eaab013ef2cc3ec4be40ce334bf65ecae4c42978"
+      },
+      "Gxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "ecb05eefee61d4e2e6f67937cbb7e66ac0208a9db176d81591132c80adf834dc"
+      },
+      "Gyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "e5d32f0ee07997057344693ebcae688a390f857f0cb0193062e3ed45425f5128"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "C0",
+    "N": 32,
+    "q": 0.01,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          32,
+          32,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "8ad0252bd43982eb20954d598e76abd7210d52b06b957f31ffcc26dae25f4019"
+      },
+      "vectors": {
+        "shape": [
+          32,
+          32,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "96f43b8abc13f41dfc681e5e7a451a3cc31c2fbcab5c68ee901aabb072812eb4"
+      },
+      "Fxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "86ff23b72501764fa0288c3b7ffbf1e7b62f82c05a6a83efed3769d13b8148d3"
+      },
+      "Fyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "ed378a4a1d8fa7f6b9d0616b4a39198c235c576854b98ef331b01c83bbb0ff42"
+      },
+      "Gxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "fe68ec8d07d374a6d1ebe1d0eeb71f377b90a492c0907d7b8c91902d1a65656d"
+      },
+      "Gyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "af8cd2c708cec647c0b8604dd3da7fdf13328d8f65d5f7319e1b538df109e7e1"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "C0",
+    "N": 32,
+    "q": -0.01,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          32,
+          32,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "b5ef5eb79015a9b28c95452c3c1dda6e158c0e61c10565752b8bfe6747abd7a5"
+      },
+      "vectors": {
+        "shape": [
+          32,
+          32,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "81011aa09947ac11c4c220f96ef1503ed80e80afef783b480b66c9f1677457d2"
+      },
+      "Fxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "d37230871649a71b3211cfcc0e201b29b93b8dd3f0c4989da34866ed36bb7734"
+      },
+      "Fyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "7d01f0fcf72a852f79f58fead82b92aa278c7c57583c54cf2d327092b36c73b1"
+      },
+      "Gxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "6fd4fe5dd567ee1ee19592ed9abb1d82ec8427a61e0c012de6e3acd20c487e0f"
+      },
+      "Gyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "e879d876810f0b7eedc189add8d76024062fe1f0c54428b6db50a7fd9bc1cb0a"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "C0",
+    "N": 32,
+    "q": 0.005,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          32,
+          32,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "cde9371af4a8a602bec8fb4b997c5bdfe6f43a1af1420d270e8ef9e1835723f9"
+      },
+      "vectors": {
+        "shape": [
+          32,
+          32,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "bae1495da6a3265d83e40a5fae0984c40bdffe7543845827163c29b2969b8621"
+      },
+      "Fxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "129d8524056215c161674f179eb7b4cef473aa90f169303889a1623d9a7da21a"
+      },
+      "Fyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "e645dc1f9643f6a9760b48a5b1523ce4cc2bb3a9db621fb13d7f83297eb1f5ea"
+      },
+      "Gxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "112c5c13dbbeca9633b657eb9379dcaa3e59724f8928cabe4bcfcb522904d841"
+      },
+      "Gyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "a881d4b74df7850c87b0fa80efb689dd7e1b1356402165319c7ae76276395601"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "C0",
+    "N": 32,
+    "q": -0.005,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          32,
+          32,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "1eaf0e1a6c7589c24191a2ffa2790fa4fccf48393c0cf608d848e35a02f9afb1"
+      },
+      "vectors": {
+        "shape": [
+          32,
+          32,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "940bec0bd202d1f27c245494c8ebedc0e1dded553db7fe76ec3374ac5a66113d"
+      },
+      "Fxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "5cf20692e5a59cd31cc587e577d2bbd6b0a345115183db0d0dc9dc1c74292170"
+      },
+      "Fyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "0451ce790751285257457d7fe9032bec9af4e887ce998685a1e1d8c02640ca30"
+      },
+      "Gxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "4502acabe85d69b619df1005f1ed06b7e28f728b12f90cb9e77b9e200016f1e7"
+      },
+      "Gyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "d9dfbcdb52a08ce8cf3f1c6a69e3e75cfefc61e098ee2c98f333f75932b57fc1"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "CX",
+    "N": 32,
+    "q": 0.0,
+    "storage": "retained_npz",
+    "path": "workflow/work/Q1_2B_T001/cache/CX_N32_base_raw.npz",
+    "file_sha256": "cf70df03e7555e67dfd65cc25f7ffe48cb3589bfbcf049231e25ce59c24ef334",
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          32,
+          32,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "b4e554a74b47929a9467ad39d404def516c2ce92f191af7669c0fe33f80fc023"
+      },
+      "vectors": {
+        "shape": [
+          32,
+          32,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "340db53f2d97accf118b474b788996bfbaae312f95ed792b69e80dc3352b96e5"
+      },
+      "Fxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "d7a2483c3e57b280630b9a4168dc75a9a90ec928beee181018327984e91142a2"
+      },
+      "Fyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "1dd9c59ace46b5d6d012f06085d197c1d70106176c59c5e27488416617170cb0"
+      },
+      "Gxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "ac28375251fe7362c722960f73ea7a4b299199916198ff63fe498733a8c717a2"
+      },
+      "Gyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "3f8f628b137944d4857bc712cad319899703648bc31fc51d19ed55ca5c23877e"
+      }
+    },
+    "explanation": "Base eigenpairs and ordered F/G retained locally."
+  },
+  {
+    "case_id": "CX",
+    "N": 32,
+    "q": 0.02,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          32,
+          32,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "6b64897eb4f47af3d7dac690c1ebb415552082e15e3b8f02b679624201a9f9e2"
+      },
+      "vectors": {
+        "shape": [
+          32,
+          32,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "39351f96071ccefa92decf3e6ac41773208028c6583a2c74520dea01f4052acf"
+      },
+      "Fxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "3bd6364114d1bb3d5261b6469638c70de2135da73c5b2603304cd3471f9297a3"
+      },
+      "Fyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "2b16f3977d7dc1112044710d71e8845626434da78ad74770f3e166f516de3d44"
+      },
+      "Gxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "eb404b5100b7c48ae98dad3ec9d0742cb320234c2a7d80387b0b2151503f1112"
+      },
+      "Gyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "9bd2b628d933dbf779ac25ccc43ed1ba0ee1be65cdbc33f8a691e823be16b19e"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "CX",
+    "N": 32,
+    "q": -0.02,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          32,
+          32,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "f7ee0e9e0f52efeaff8013404448a64d881d2f465b9d0a62f03cad998986ac56"
+      },
+      "vectors": {
+        "shape": [
+          32,
+          32,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "bb1e0277a36130c3b8a1004d0f1a9ebbed49bc749dab1616d7230aec0fb7e22f"
+      },
+      "Fxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "bfb87578c4c508fb6f54fa63dfa7b8e589325e969aa9c3b654dfbe36a7fd2e96"
+      },
+      "Fyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "916b25eb1239b55e4e156ea196df2a728621109db0299e96cc723a642dc6a8af"
+      },
+      "Gxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "bc0d308773f1bafe697dcb3c3a42107b5eb4782881e503b4a056134fafe2f0fa"
+      },
+      "Gyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "04da2037b8695572335caa85937530f920ec610a204f6987eaaf2d79463b3e30"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "CX",
+    "N": 32,
+    "q": 0.01,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          32,
+          32,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "5fc0f3c623363f33ea2f8d3da18457329e6cac4fc0e4ce6c09657f99ec5a9676"
+      },
+      "vectors": {
+        "shape": [
+          32,
+          32,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "b1992098eacfac72e225c18ff46fc6fb5a28e033e1b6184476c484e48ab72497"
+      },
+      "Fxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "af89c24b872a1731ddb187468e6140ef022003ed56708546ecc856b61756f92b"
+      },
+      "Fyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "4ef67ba44c8ca17f8c0aa6a91eaf3ba9f73acff8ef67ade9f97584b3fd847cef"
+      },
+      "Gxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "e5f3e4626f41655b342063b40d377df8e5e41b448e6a53759bf5bc9ff957eeed"
+      },
+      "Gyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "ed8a55ca0e19699a54c3ee24ef2c8c9032bb4d66ee15a3def914589f4226dc1a"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "CX",
+    "N": 32,
+    "q": -0.01,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          32,
+          32,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "1118b890c6d17722c35067b02abfeb4bd15411894b68b9a6442b58e01a8dc0d5"
+      },
+      "vectors": {
+        "shape": [
+          32,
+          32,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "04ad349e583749547d7bb9e08eccc76c2f31855d2d75295ec928eed6a80858d1"
+      },
+      "Fxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "0b009b9681b9e94c46d879b9c7b9436b82f3d6f781babce0c3868b23e6aa3b54"
+      },
+      "Fyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "4fd9a266cb4a52892bea637dc8b8bca8ca75af0c8ec62fc38d9e4453911f44f9"
+      },
+      "Gxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "1600b8b1193a274064ce2bcb86e07de98cadf5b950f64a0dc0cd3b2d7a5e266e"
+      },
+      "Gyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "300a98db019e0c30fcd48adf6a112803a93dcee739530e63f398acfcc20a640c"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "CX",
+    "N": 32,
+    "q": 0.005,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          32,
+          32,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "b8367e68677a8252d33f2c91735f3e7ea5d070e1d8ffdc1d05b42f838f2122f6"
+      },
+      "vectors": {
+        "shape": [
+          32,
+          32,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "8c1b91efd41b31d21e7533212394b35af0e9d35b4cac8cb4806b0508332f01ed"
+      },
+      "Fxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "ebeb0f8236a55cb8457f4d27c0de5a927f2a0841910ad287426d568f5321823d"
+      },
+      "Fyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "52ba1a74823e9828068afadc7c741316002522433746be5c3dbf3abc2b799ae9"
+      },
+      "Gxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "3cd6609f04a7c17cd73cc5d214d1e5010150268c4fbf7a80d0844e270f3d8c46"
+      },
+      "Gyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "dd85865e75d89689d2159d556143399138eba249f827112625508c02ab0e12f1"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "CX",
+    "N": 32,
+    "q": -0.005,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          32,
+          32,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "2060aec9e09d0ad422b5402f7471591090021ce31c3f989fef02cc162cc1e279"
+      },
+      "vectors": {
+        "shape": [
+          32,
+          32,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "d9f3d3077b359b9401283cbdb16a69a5d5d3cc007152ee60113bf6cf57222a26"
+      },
+      "Fxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "fee3e6fcf08eccc7f4b376fa31e642812b9ace790a76e1263d5f073de994833b"
+      },
+      "Fyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "97952771474ff7b0b1585e6398c88fb86611e08497961a1c08af5904d6d685a1"
+      },
+      "Gxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "149d35b48fb429f9d9292fc43bdb038b66fdf8d15bd7486c79ebde0026daf51c"
+      },
+      "Gyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "209e935796a05d2994ce591fcc0921dabfd202be6a3d7c23e527b35ee835606d"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "CY",
+    "N": 32,
+    "q": 0.0,
+    "storage": "retained_npz",
+    "path": "workflow/work/Q1_2B_T001/cache/CY_N32_base_raw.npz",
+    "file_sha256": "35c3762f85059465dbb782092d1ce72bd15a7526c659e0c07fe390b57aaf96db",
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          32,
+          32,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "17a3a7374a7a381438d00e4dd3064f768424d9dd653727d759a8165f804811d8"
+      },
+      "vectors": {
+        "shape": [
+          32,
+          32,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "0ea5e4dd30550e997caf2f09f7cb7fde17ee9532cb15d10c9daab6a2cfd49624"
+      },
+      "Fxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "00beb81ce65c66f4f79e038906a528f64085ae9a94570f9f472ca169f798d202"
+      },
+      "Fyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "8106ef503de81c599966d39a56eb9a88bc72496011c58089a55dc5ee99c38e7f"
+      },
+      "Gxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "8b5cfaab5b6ef0a53ce6a8ebce94b964620545259fc114f016d7a249982fd33a"
+      },
+      "Gyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "316b9414e2fec8aaf4a21850a899713d73499b0666bda09db3f81ba24e56ca11"
+      }
+    },
+    "explanation": "Base eigenpairs and ordered F/G retained locally."
+  },
+  {
+    "case_id": "CY",
+    "N": 32,
+    "q": 0.02,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          32,
+          32,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "2bf9df72eca43a261e789820d35fead2f8bd21767bfd66f1a1e2eb21c1dafff9"
+      },
+      "vectors": {
+        "shape": [
+          32,
+          32,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "78d11e72b0740d0414042c63797d3888623b4328fa69048e63a371ddc4566c41"
+      },
+      "Fxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "28646d6d5b544350f6f7786e28f54a0b2890b2f515be86380071aa899f464ac5"
+      },
+      "Fyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "61d126b835c2df12ef324e9ce516ac08069d3b73faa0df35f709a1eb3e79f6af"
+      },
+      "Gxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "3b51a6feb157f7851ec80638f2f8a8c543d6c4b21e96de1106eb39a8a3eb4a6c"
+      },
+      "Gyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "4838eb01a6303a6b0bf10df5d1ec1f4d5ea891a2f9ea9c1019508ce94e962c6e"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "CY",
+    "N": 32,
+    "q": -0.02,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          32,
+          32,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "07667fffe0035c9fce81efceae5db3197522619f05ff3f6964559a984ebc654e"
+      },
+      "vectors": {
+        "shape": [
+          32,
+          32,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "63c53fc6d55e817da671bd65abf508bdffd93f170559c219210e4c4a921bd7f8"
+      },
+      "Fxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "b2efa3871fe99fe9e6fdcdd869626aeac158dcf777ad0f14548676b051b8647d"
+      },
+      "Fyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "a79d95d923b96d07f817c77890443198143f8a472bb2303d97e56cf817b14f00"
+      },
+      "Gxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "a9afda4e227bbbecd57e7e9ac700f884f7b50be43cdd6b46bcabe9865c43c646"
+      },
+      "Gyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "46ea6bab1594f6a7e935cca3c5f5683c69bf80db1881f7438e39a2df91748873"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "CY",
+    "N": 32,
+    "q": 0.01,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          32,
+          32,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "419d94775eb9f6b2925c63caeb50eaf01f3ac448562c022022a0fd514c8cab50"
+      },
+      "vectors": {
+        "shape": [
+          32,
+          32,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "3584d17bb3d2360cc2acbd40d2ff420aebae47976adcbc58985dbcf73214dd22"
+      },
+      "Fxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "8047329e36e17cdc60e46fc527271430bbab7a91e7c3d4b35fb45954aa652414"
+      },
+      "Fyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "0d549207b359879e0a7500b0e7707d3eb6fa7e7a30e74f867b8e2af1e5107466"
+      },
+      "Gxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "dcbb04eb69f4bd98f242ebf4ee0a10c0e5b5097ba2aab17e018c37c83b02910e"
+      },
+      "Gyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "83e5dcdac43d0e78c9678e33fa6f987b65245562a3e75e051ad2bf30ec880ab1"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "CY",
+    "N": 32,
+    "q": -0.01,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          32,
+          32,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "507e5f620d77c8609b96825f45b3a9f0798ecdaee76d733f6dc8f90916b29fb8"
+      },
+      "vectors": {
+        "shape": [
+          32,
+          32,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "8a71202558c4c510ab306abe5d5b58e1a6349af0f5714df323c4990d0eade8c9"
+      },
+      "Fxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "f709d8dbb28c52f6030ce3779cc35d4239f20b05141ddb4afc51f957bf40a888"
+      },
+      "Fyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "0ae8aaf47388691adf67e56d6055ab60f4a75f36ee68065d2e10940749e1ea0a"
+      },
+      "Gxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "88c86e2de5975bc6d7f5612e0b420f9ee7ae50f7a5cda88a4c9660952d1a959c"
+      },
+      "Gyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "bcf2b0d481873e4495e176056bfd46f72c64fccd5187c4eb17eae8535546d452"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "CY",
+    "N": 32,
+    "q": 0.005,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          32,
+          32,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "ab78585e169fc2d9e3e20999e0f0faf5649161c11ad52dc1c6ac1fbdc1feca76"
+      },
+      "vectors": {
+        "shape": [
+          32,
+          32,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "a5ffce37a440840777de04c877e437a29c8f1bde1ec473e5f603ea39e7c3dff2"
+      },
+      "Fxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "ea7fb8b0112ad07f54ed8ecedb36988c88b6d42b1fb5ceceed727b385cf6f1ed"
+      },
+      "Fyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "55e715b7dbf2b990858b1a6effa31bff258c67e36c501f64af9df67f1d42869f"
+      },
+      "Gxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "b4e30f0e259b74cdb8710b750d54699b30cae1efcaa4c51d83f7a5114eaf5364"
+      },
+      "Gyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "41864087c2a9580cfbfbfdf5cd91c91371a7fedadcbd3f2d5570e2727ff79b47"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "CY",
+    "N": 32,
+    "q": -0.005,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          32,
+          32,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "f3820ec45db2686fc17b8f00c96b7cc02f182063fab2ef45c52a954e3d55814d"
+      },
+      "vectors": {
+        "shape": [
+          32,
+          32,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "11f2f56ab4165afac48561671bfa2b8bb8b5c9c29225e40603b85d9f65f1a33e"
+      },
+      "Fxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "7995d348e15e9cfc9d20e5cf1c25f387e2edce8953fc96b299349482ae76255c"
+      },
+      "Fyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "4c12b54280791b98d398e347a202809cf80e8931ba6ea4686ae549b41791be73"
+      },
+      "Gxy": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "cd38eb109329f7dfae2ba6ab2c68fb5a7d2622773051b0e7a864947e7d0d9527"
+      },
+      "Gyx": {
+        "shape": [
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "sha256": "5ef5c16f7ce6aeb340396b782ee434bd2579986731596924226e4f0fec84e3cd"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "C0",
+    "N": 64,
+    "q": 0.0,
+    "storage": "retained_npz",
+    "path": "workflow/work/Q1_2B_T001/cache/C0_N64_base_raw.npz",
+    "file_sha256": "2cbf623de9c07606d724034b250b91a66c92336a85e6dd94a7b8cdc4774e1453",
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          64,
+          64,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "2a1300482c254be570adf12393c6c121c976f8bc845b20773b1a69a100bbfdcf"
+      },
+      "vectors": {
+        "shape": [
+          64,
+          64,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "ce0fa6f12bc53cde5fc2e1205f6621613979a6a7472ea4069c2400d083d6326e"
+      },
+      "Fxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "d34882ec61303999c931dc65b1625120abb19fdca9b27f028ef2379f9647db8d"
+      },
+      "Fyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "cd3f54bbdd3f822e3afe0f65552fcafb0ccb7c7518c8881bb01afb4eeaa98f69"
+      },
+      "Gxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "4a0ed2c15ac7c5280d6203fc3cb21e4aa47459c036294a2fdcdfac237ab485e4"
+      },
+      "Gyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "6437f208223211f0601df13d8bbc5f2be5a08d988fbce6530b413f3c518ea020"
+      }
+    },
+    "explanation": "Base eigenpairs and ordered F/G retained locally."
+  },
+  {
+    "case_id": "C0",
+    "N": 64,
+    "q": 0.02,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          64,
+          64,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "31f62ed26165c852a046ae040b19dced96d057dab87aa2ed92f7ef9c69489f4d"
+      },
+      "vectors": {
+        "shape": [
+          64,
+          64,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "e4669b1de4e68ebcf9e1a48903326dbcc605212bdaf7d60154041c4de4a3dffb"
+      },
+      "Fxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "c0d7b553680b27e25a228ff852298b85c24780381c4f6d8b846d5efde8894e04"
+      },
+      "Fyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "d8c7d810c073578a79b98d46faf419934767a844925c25ec7b7c32f61190e34a"
+      },
+      "Gxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "ee6647288670fc282c62c708b81afaa9475e2d295c6bf7ad14ce4985357938a6"
+      },
+      "Gyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "69e07e5fe95b6388d615e9d5997f2dfdd9b870ccd476c176ab0406f2a1e4ee01"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "C0",
+    "N": 64,
+    "q": -0.02,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          64,
+          64,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "4c09922235b1cfae8f270699009f09511076fa37e4bc4802fd4b941b233226e5"
+      },
+      "vectors": {
+        "shape": [
+          64,
+          64,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "72a86085b4973c272010b74b5ef6f872eb76b11d567f30486ca36a54143b83ff"
+      },
+      "Fxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "e8b8d39ef9c1334b6bedbb0e54304400dd3071f751720d92695e0a7bf546f471"
+      },
+      "Fyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "eb2bf0b3733f109d874d1bcd36d4b79a2b928ef5c82054474efd1a468e7cef06"
+      },
+      "Gxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "ed05408244f786c07e0f9ec1d90be9e4aaf71bac3f4515560f2a41e41dba6995"
+      },
+      "Gyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "bbe133c8bd8b06bd65bdfcbc6273cd360adf43ade0028f5ad0da926a6dff31c2"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "C0",
+    "N": 64,
+    "q": 0.01,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          64,
+          64,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "aad950a341a0d76f8ddaae964417288fa822289082a2fba0ac5d9a95b421e4e6"
+      },
+      "vectors": {
+        "shape": [
+          64,
+          64,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "888d0077923cd8cecdeb3d0b68612f0b722badcbac31aee94a7509f852677b08"
+      },
+      "Fxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "7160d524cdf730fe4d955f8cee3fa3eca5a0a0fe0cc7ddc8c42d2da55c500fb0"
+      },
+      "Fyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "8f2b006d1e123bacfa20f3cf0654005b3230a10773a3815ee114b8a109c5698d"
+      },
+      "Gxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "9d3848be95db94a5785ee4bb21a747980d46c60f1d10d9d55fc6e25583cdcf05"
+      },
+      "Gyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "4df2277854ba496c336a013dad6ff51a49c9009edb0fe059e77d630fcf0450c3"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "C0",
+    "N": 64,
+    "q": -0.01,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          64,
+          64,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "21ef45d84a2d9d2dd55ea114ed3985ca22d69df483ae226b60f4cb45ec81ce23"
+      },
+      "vectors": {
+        "shape": [
+          64,
+          64,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "3af9d9c39a877b179deb5705785694505792b4a358b829ea2b81dbae880fd5aa"
+      },
+      "Fxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "ad5505f19a3b3b1de9049f8db4617b732a76d1b871a34c827831088f7049f369"
+      },
+      "Fyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "a32f3dcb4bfcd1cbb3f1658665d00d09452b2f5161bf8ee991e8422d289bd00f"
+      },
+      "Gxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "25b8f7a5b63dee320944d4d7397bcbc21ecfbf80bd4c903458b0059ea83e8d3d"
+      },
+      "Gyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "18594b4e4ea54808624ae547df91b94f9c8192aaaedbdd89ac80446ad981809e"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "C0",
+    "N": 64,
+    "q": 0.005,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          64,
+          64,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "15314e3aadb465179f736b5b3508db0e5fdd1e6f865fc05e8de0cf0b611d2da3"
+      },
+      "vectors": {
+        "shape": [
+          64,
+          64,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "c5af73701eb7c0703c90f722834e6ce229bed1fcdeefc553862a3bf441c50a37"
+      },
+      "Fxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "65a7898e3855048f6eff4d352d1dab71b01618645969de62dbba0599b32baaa6"
+      },
+      "Fyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "d5ee0e78ec002e6280e51169971a1635296ba72b22e5c90ed4d496815f47e141"
+      },
+      "Gxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "bc7a67b63021d7c7dd1c040363d01882b0f4b80b48ea203fc0d7fb8da14d822a"
+      },
+      "Gyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "b2d69f35daf033302a2e59e54eed5231a0b7a0f75d37a9b6e17ece6960676a2d"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "C0",
+    "N": 64,
+    "q": -0.005,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          64,
+          64,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "e9d28df951a739c268a61ce13691ddbba49cd515ace348cd85cc4c482b99168b"
+      },
+      "vectors": {
+        "shape": [
+          64,
+          64,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "eb7025500ea25d230c06ba78d6120ff7ebb9cec6423f461af1a8646ec9439fd5"
+      },
+      "Fxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "750685949056fc5b7eb7cca7cc3fd5dfc0729b5fb453ce23ff1fbd54c460151c"
+      },
+      "Fyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "3d116a38cea574dd375e973ca554c59398c5300c96727e45a85aa4314271ce71"
+      },
+      "Gxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "d48c86daca26bcdf080387f5ce6fc92fd907cb1cd1bd7af25abaf97b553fee21"
+      },
+      "Gyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "0af0da4cc8d15bc39770ee3876631c3c063c98bc4c0599e9f40492ec6c65a6af"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "CX",
+    "N": 64,
+    "q": 0.0,
+    "storage": "retained_npz",
+    "path": "workflow/work/Q1_2B_T001/cache/CX_N64_base_raw.npz",
+    "file_sha256": "04818ea8da595141a999e9d0f218c1dab91286762861dcf91219ef896b6ff2d4",
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          64,
+          64,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "2131e0ff3260524b1c658fd55471a74954255f00ba387281adca259ca63efe54"
+      },
+      "vectors": {
+        "shape": [
+          64,
+          64,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "c089077ca6df3f7b166ad7e2123027cf5221c1fcc03cbbbdf5d70266c641a485"
+      },
+      "Fxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "d4bc69e1b1b7a82bc7a9397e97934d539ff9abfb05afa12251f12005b3ac26f1"
+      },
+      "Fyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "1079b8162a2f1352a71c7c69d5a6b86ca31d57db1c157bae46d6ce94564b3e2c"
+      },
+      "Gxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "d9a92e60496c3a09eabdba731813170d65d48b52f7e7dc7d0d4fd8870c04883c"
+      },
+      "Gyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "6ec61a15e9dc710c72b206646b0195a3e34dd23ba3e3e17b1bca8bab4c0fdf9d"
+      }
+    },
+    "explanation": "Base eigenpairs and ordered F/G retained locally."
+  },
+  {
+    "case_id": "CX",
+    "N": 64,
+    "q": 0.02,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          64,
+          64,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "20e59aea0b319a36e8a7653fb714b3315c685bc3da3179c9e215e088fffdc64d"
+      },
+      "vectors": {
+        "shape": [
+          64,
+          64,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "deeee34bfefd51fd3ff7eaebdf79cb86f9901819aa605318ab8b14dd72fcf096"
+      },
+      "Fxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "30c89e60e8e49642911372867c5837caf4730afe9fefded67aff60b9fcf94b19"
+      },
+      "Fyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "581423ed125390173e3774f9034eef91560c3ac4de531086310e087ec1688a7c"
+      },
+      "Gxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "e988f2eaade58777f2a82c25fa6815812fa778076a66bdf6d03609d0b504997d"
+      },
+      "Gyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "0a4e2f8697117490590458f36bd139abae0b0a7fd227c89225ab813c5616eabc"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "CX",
+    "N": 64,
+    "q": -0.02,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          64,
+          64,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "94bdab9d9996f1df4751e0aa9a1e538cb78737cc06dc6bb176e4eb831f248ab4"
+      },
+      "vectors": {
+        "shape": [
+          64,
+          64,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "7e61eb5728dc68b585fd49a86dbaef0004d1f0884e5f1c5e516f5854241375b4"
+      },
+      "Fxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "d14c87f31409c9b90d056d3e9ba71c28f3ca369da9b8601d127ac382fb946565"
+      },
+      "Fyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "522d2e5dd7d9da4bf7b311e9236f3c6fdc87c7d98fbead0de985400ecb10ec42"
+      },
+      "Gxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "f36f8e256fd65fe6fd8a0025a214f71c73988cec8e46790613a63958a8f7d147"
+      },
+      "Gyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "997a61d64075c32cb123b2deaaaf3e72c13896661163e5cfe8e9dd911208f9ef"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "CX",
+    "N": 64,
+    "q": 0.01,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          64,
+          64,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "4404785c593eaec0fe9b0aed4324f1605632b3b6e1c8833ee698b6f5e7db3bb1"
+      },
+      "vectors": {
+        "shape": [
+          64,
+          64,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "6ebdc7a0c57a5c2351281848cc2edbc9413685b896382386d1d512c9a328f697"
+      },
+      "Fxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "0559d4d6e8cfb456931d781972498fdc9c406b5cb9f33b5e2db13b10280efd92"
+      },
+      "Fyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "7854cbc756d811dda80d05d43de447818cebda2bbb7d755196123fa8dc3d4e63"
+      },
+      "Gxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "87498f5ca83aab4fcf8218d68d51dfa2959845012dd171c349422f3c7bd2a1eb"
+      },
+      "Gyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "fa13586a324b958d6c4bae15313f745083f1e99aad6ac712d8a72d7a81d3a77a"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "CX",
+    "N": 64,
+    "q": -0.01,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          64,
+          64,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "da5090e4f31f123bf9dc86203306f03f4b41c44f8bf0a4895d4f911248a90a74"
+      },
+      "vectors": {
+        "shape": [
+          64,
+          64,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "82e0b02188d848936fbd6aa2c5024f41a0abb8cd422958a467e56002956c5611"
+      },
+      "Fxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "1c54b2ea20aca72aa8c51bef10f000dd2ecfd4d40c9bb02cf54b0b1a77d37b59"
+      },
+      "Fyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "a621f3ca3a60ea9328338e3a5bf9000308f66510172189e39f9da017e2d34cd1"
+      },
+      "Gxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "918725273648f3958c3389ed5f61bec45715b5b73ba3f1bcfa6551987c5836ab"
+      },
+      "Gyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "ac78c1a058df0be5dda0f61f98295ed44f73733778ed49b313489f411e2eae78"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "CX",
+    "N": 64,
+    "q": 0.005,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          64,
+          64,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "77501bc5c4abba0af48bebb1df8a30a02dd1f7a70d94673027366699917bc1e8"
+      },
+      "vectors": {
+        "shape": [
+          64,
+          64,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "7407d741e8542e9099c8e051e3ba3368af541e63ef9468bba96160e61b826e47"
+      },
+      "Fxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "9f42aa7de4de589e77fbf34caf45bc04d9cff23c4c223f697d3710ca81956679"
+      },
+      "Fyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "495d4c37693fbfd8a0ca05df995230bc84160873d3860683090c6fbbbd551014"
+      },
+      "Gxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "f4a97ab28cc738596988145a04915b4e2de54717b728be3b3ec0d32e7b275a47"
+      },
+      "Gyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "fc57e5f6f2bac598e04a1ac213baeb84401181fa697b5696a579a565e68a98ba"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "CX",
+    "N": 64,
+    "q": -0.005,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          64,
+          64,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "68e318947fd7e1487576ca939b8c27fa51f7f227d36e1490bcaff0340e8720b1"
+      },
+      "vectors": {
+        "shape": [
+          64,
+          64,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "5ecea0d283a3188b601d8c22900ffc4b7657832d9d57bf452525964852530230"
+      },
+      "Fxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "420013a71e2e5d77934381a1d7f3b8f634775f9d1f79a1188722f35cc6d6490b"
+      },
+      "Fyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "6517e2e0e9cf0ec87ec4fe30e5aac6fda4ccc54af3d926a9422b584c8100fe57"
+      },
+      "Gxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "cd258ca37f151b3923f4887d1f6f98e50a3500e773822117473137529504e227"
+      },
+      "Gyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "a9ff3de8108449eb431d89291f471eb31e58a73f1809f3af48b203670f853ec4"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "CY",
+    "N": 64,
+    "q": 0.0,
+    "storage": "retained_npz",
+    "path": "workflow/work/Q1_2B_T001/cache/CY_N64_base_raw.npz",
+    "file_sha256": "d0b5800dcfbdde08d5c7cc6d90ab7e3d14487d05b3aa3ad611862c271f4934ff",
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          64,
+          64,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "2ae1611c364d0b0d8ea4744971925ab7dc5a739279f85a35dc0a05c369b09bc6"
+      },
+      "vectors": {
+        "shape": [
+          64,
+          64,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "5647a66388101970919bdc64cd2aefbdec603d766e9881fd69c7d0ca5539f466"
+      },
+      "Fxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "65fcc8043f5425c8d197ab94c27904c6958d0bf8cbfd1cfc7ced253688d55215"
+      },
+      "Fyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "e839235785b86c6cc6a8a5622e4f6190a8a55286317b221e8c34db2a017c5071"
+      },
+      "Gxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "e4a63cc1ccf9dab9cc17d4d5e327235f80c07f9bb6a720b301a5fa3db245efe0"
+      },
+      "Gyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "3bebc503fc7a428e46a86dde82dd87efbcd80d7236b20ecf14226c8bf3c6c8ee"
+      }
+    },
+    "explanation": "Base eigenpairs and ordered F/G retained locally."
+  },
+  {
+    "case_id": "CY",
+    "N": 64,
+    "q": 0.02,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          64,
+          64,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "32049fabcd16b048e2798e26503114c0ce83496784f6bf72257684175ab17e36"
+      },
+      "vectors": {
+        "shape": [
+          64,
+          64,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "db6764a15696c0f3bb5f127af9eb6360fbe803c619e75e58a5abbc3bdd67ffc6"
+      },
+      "Fxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "60582c90aa9b7370bc3cb83982a14c8396c4691c5316037de3ec3b3397caa691"
+      },
+      "Fyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "d4537bb750f979f9f130d95dee38dda15232dc389ce3410ee40f588114242a0b"
+      },
+      "Gxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "e484e1189e01daeab8fe0e80dfa19b630782c77106d86481aa05e0de713301b2"
+      },
+      "Gyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "7d359bfd2a108315fbccc530ca5e20aafab439647e4e34e3dc585e0c6ad07d3f"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "CY",
+    "N": 64,
+    "q": -0.02,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          64,
+          64,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "26f6854b6d85cf0788763983a8000e89ac5fd563736d9a3ff35663ddac32a7a2"
+      },
+      "vectors": {
+        "shape": [
+          64,
+          64,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "ad49fcd5d34fc72279f3dfb584c2db031be8157c9f96bc2914ccc9dcbf12842a"
+      },
+      "Fxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "2bf32604f37f1f4493abe61ff840928d36db00d5331a03d2fc82193f2220c6b4"
+      },
+      "Fyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "0f258a4cef9090f373a051f554a6d057b85f512e7d83c54744a59522f3101ee7"
+      },
+      "Gxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "0efb8e7163e1a67f0e1de64c3dd268689e25f1bc7cb82ca93f91c5f7b492a8ef"
+      },
+      "Gyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "d57a9c855e64bd9cf14fa61043db0066d2f3575239d34d2d0e3abbef52926428"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "CY",
+    "N": 64,
+    "q": 0.01,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          64,
+          64,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "d0924649284a43d1e0e6ccdf315df02d695dffd2427806872b144bbd583eba43"
+      },
+      "vectors": {
+        "shape": [
+          64,
+          64,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "0230e4ed093a94d8457e126ce1a3e06a50fd9b520d249cfa3140d777125ac3a1"
+      },
+      "Fxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "1a367397ce88782f405eaa44f2b14dcd606f2709ec1bbcb6ac240f6c11caba69"
+      },
+      "Fyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "08ec9c24a640a683afad53185a1b90477ddbfbba7927b80bb4f56568b337ce73"
+      },
+      "Gxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "b77e51fb9a0c3285dd5d5ce54d1486041956c2f48f5e56937b57dbdd3f3391ce"
+      },
+      "Gyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "a3e9e1229e5cd4845e50c7db8a269c6c35ed82eb92a3d296538dc61c56f4f5cb"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "CY",
+    "N": 64,
+    "q": -0.01,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          64,
+          64,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "438417558963b4c032e6038c935fe5c770545764fdda333dfd69a66717202eaf"
+      },
+      "vectors": {
+        "shape": [
+          64,
+          64,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "156a852227d79c3ca2a6ee3be3f6670ba4fc070653ab8881dfd5caf3d6be5764"
+      },
+      "Fxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "012781dcb0c4dde7c061109a4d77b9ad00dfcecb5c72d069ff8004f0994301fb"
+      },
+      "Fyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "046511d85ab36f842d367def3fe64f1444242ad2a2fc799b0b2f512852a459b0"
+      },
+      "Gxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "ab2576291787a85e45de6723d58085a26aa002a7fac2aed8bab91627733df2aa"
+      },
+      "Gyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "d3b4b71186e1119b5210b2f1a583e1ef9a577d9bbead39ae2d38f1189360ab73"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "CY",
+    "N": 64,
+    "q": 0.005,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          64,
+          64,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "d18f59976b8a45d2e7c68470202987553c0d934daff781e7d40d6856ae282147"
+      },
+      "vectors": {
+        "shape": [
+          64,
+          64,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "7c8a95312841214db2f19c7394498a14977f4a394d0ac0e47ef26250f0e64a1e"
+      },
+      "Fxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "5b40347570f8154ccd16b8d09b504ced2187c44b6de7e1a6fef2aa842904f7a0"
+      },
+      "Fyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "369894efd5842b12e5a2b2846631c8a4075ee44a4e41ef6fc953db28791eecdf"
+      },
+      "Gxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "85c30fd0365f44a8f899fe3a465993e59008bf602a4e9f33b7402f1ebb42e7da"
+      },
+      "Gyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "04d82882f800e32e3580b640ae4b51c1c65ec78d067cf47c8a0f48191c6d0cc2"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "CY",
+    "N": 64,
+    "q": -0.005,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          64,
+          64,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "f5b75b236621fe06892ce21ae10f9cee68405e5130c0ae021bbdc75a79cd5fab"
+      },
+      "vectors": {
+        "shape": [
+          64,
+          64,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "17c96961e374bc8259430ec4dcf73eb731221203a8690c10f4563a07f9c5c3ee"
+      },
+      "Fxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "b3a927a346f03dd8f61b4acd665f7429e22f1491dd3db5478a65a961d207a67c"
+      },
+      "Fyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "b7c5af61f97c8839c13819c7346140986d2465f54f532c667675862ffc078468"
+      },
+      "Gxy": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "7d661ec1ead8dff138b3803d2161b0d0f7c04dfe8efabd622a47e4259e45511f"
+      },
+      "Gyx": {
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "complex128",
+        "sha256": "4cb262532af0bd408475c4c57725724c9382e072f4a09750146f9abaf8ad6818"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "C0",
+    "N": 128,
+    "q": 0.0,
+    "storage": "retained_npz",
+    "path": "workflow/work/Q1_2B_T001/cache/C0_N128_base_raw.npz",
+    "file_sha256": "9428e4d351eaf236455c910b344dbacb11fb488d54fcca793a11782dc5cf86c9",
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          128,
+          128,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "a057517859550708e8a7dbc96dd577bd3f962dda9f471e1f637d661aef740d4e"
+      },
+      "vectors": {
+        "shape": [
+          128,
+          128,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "f5c8c9f79e4b34e01ca8aced0145073ab9460d7b5c5386d065754a3da5d8780e"
+      },
+      "Fxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "fdea82a17cc1f58989cc128231453af9fd3e8f622236c0bfbe88071cd6d151a0"
+      },
+      "Fyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "8a3041cb53e60d2ac67d2ca0f2723a0f0a16d2f71be38b586cd7f42d0b8b9dd9"
+      },
+      "Gxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "a7fb00b39a64d36707e368608160339e09b0c306b3ad68ed225a8ec676f00235"
+      },
+      "Gyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "a9b3a1b6ec3f91775d5f1513c53e0270c3d64ca757b43d61d9b9fcc7810f8134"
+      }
+    },
+    "explanation": "Base eigenpairs and ordered F/G retained locally."
+  },
+  {
+    "case_id": "C0",
+    "N": 128,
+    "q": 0.02,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          128,
+          128,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "c9d770bb1241aca26de0a253400eab7410a10700969198474f4931cd9174921e"
+      },
+      "vectors": {
+        "shape": [
+          128,
+          128,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "b6f0ca8266cbc9d33ac04f1442587673746384ed50fd142c2233b8619ca8f49e"
+      },
+      "Fxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "6410b2c44018dc6f48222466d3a05a916045637fb7c6348f67553b4a2cafe557"
+      },
+      "Fyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "8ed91c45081c5b40d5525da57e77917f10a57e4f04581dd309d0e013c7ff8863"
+      },
+      "Gxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "d0b4333899b8a21f26bc94ed19e455dc19cea60ed9bb298848aa26d4f1402008"
+      },
+      "Gyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "22a1e4d0e76b917100a9323a3482cfb6fdef19f3c6663f335c2f431f0ccdbc3d"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "C0",
+    "N": 128,
+    "q": -0.02,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          128,
+          128,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "8f9443388c8d2bef77e1c0af0aced4fe336e6a1b205422c2055a7d481160d934"
+      },
+      "vectors": {
+        "shape": [
+          128,
+          128,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "7ab0021c29b4f832eb6a356a0ce285a027cee79744c99eeb5afd0c8e40f2959c"
+      },
+      "Fxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "8b9116b5e9cc44878079d7dc2ec9f69d88e8531fcf2681b3a7ac67830653e9c8"
+      },
+      "Fyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "2f423145437ed8e9d9878cf521a64574be5923ff29aa60438affdaf278bb5b0d"
+      },
+      "Gxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "ea09f6ac524cf4c52acddf99368ce9ffc728bc4e5c32860ac8ec2134ce0ca1b8"
+      },
+      "Gyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "863f0317bb581d0f64009176c8e282287014ab48fc5a75fdb3ea0ecc3fdbadae"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "C0",
+    "N": 128,
+    "q": 0.01,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          128,
+          128,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "71a8ac8d559d141becace89ddb6c5717e870595ffeb8d79c8215c51ace51cc5b"
+      },
+      "vectors": {
+        "shape": [
+          128,
+          128,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "e8fb853657ffe2a307c343be7275636db3cbf3c950fc9a1a846324af63461f6c"
+      },
+      "Fxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "2ed3890527675d472cd66eb71573511b0cccfa4c64aacc7e2fcd6683f769a49a"
+      },
+      "Fyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "8d4a7b71c513b294ab5212c0cafe7e94a8520e1a55c08e57b91c891cb9d3b251"
+      },
+      "Gxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "e04be5ef3a21364b74fbeac97e6d2a37510868b8f9b64194154fa4d0b85ef13b"
+      },
+      "Gyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "7d3732b401e0eb0b3bc87c476bced0a483649bef38f665419a628152683e33d8"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "C0",
+    "N": 128,
+    "q": -0.01,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          128,
+          128,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "6a31b1173ee2d77b327f66d2e5d689f73f39ecf410094a71cd898ed8a8b28ba4"
+      },
+      "vectors": {
+        "shape": [
+          128,
+          128,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "c6297feeb5df8fb492464df850f66be335bcdd80d4d30677bed7244b5ded3595"
+      },
+      "Fxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "2062ccee461e094518cb070db56ee4503e657550fd12052bba8bb6dd09e2040a"
+      },
+      "Fyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "3ed1a35846382ed2ea930d40e2a682f5d79f8bafb89e31494e1c4b59165da482"
+      },
+      "Gxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "b714399c6ab44ab43164aefab5157767df485dc4753b02b5dcbd0c4ccfc0a987"
+      },
+      "Gyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "3f5ec48dae3492a203cab180bd338090bde4da7b5cca267531c4ea0ffad52304"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "C0",
+    "N": 128,
+    "q": 0.005,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          128,
+          128,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "1e8674d52a83d00d1035e345d55e7b042494fc1f513733176a422e6da28215bb"
+      },
+      "vectors": {
+        "shape": [
+          128,
+          128,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "e19a003c6c4bb68fba96cd5e91eafbd2ef466f6443b2b9a365396a253ef1a148"
+      },
+      "Fxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "585c7f5d54b25c6b2c9fed86cfd5018ba288d11a24b59311eaf528412fe046ec"
+      },
+      "Fyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "2a6683e20ac85ef8367bddef2a523edb46489d8be0ada746179e1e5a275bdaad"
+      },
+      "Gxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "0f863ff1f3dec426eb8951c4b10401dd1b46324265d920144af63f3d83034cdf"
+      },
+      "Gyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "9b6f85d2b0e0d1f91ea226eb7703702fa5eaf42b26572194d3c381e46676cfc9"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "C0",
+    "N": 128,
+    "q": -0.005,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          128,
+          128,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "b33f0d04446b944ca71f23896bb542ed4db6ea2092193ff9a9f0ce69ba107a68"
+      },
+      "vectors": {
+        "shape": [
+          128,
+          128,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "dc1cf185321a9ba75fe7c0a12aff42b651e8b3ce0872cc3d688a9f07d283c9b1"
+      },
+      "Fxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "7d1550fe6a850cef45f9e11ba9be8405e34cdb5bea2038d6e6d5dba247cee201"
+      },
+      "Fyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "5dbadf5ad8507dd541ed2bfb30e251ab1ca351d7cfe59863231b43aa7b2d94c5"
+      },
+      "Gxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "7afbbde9959ed3e296125d9517115d4c0f80208b13b44deb161ec59cb50fa4ef"
+      },
+      "Gyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "93faebbc406e7c7d3a94e654b30152d95c618690b8d93a450b928b380d1dc667"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "CX",
+    "N": 128,
+    "q": 0.0,
+    "storage": "retained_npz",
+    "path": "workflow/work/Q1_2B_T001/cache/CX_N128_base_raw.npz",
+    "file_sha256": "7cf60b7bba414a6468256d1bbead37a79a3d613a64a371ef40f646c35c9ef121",
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          128,
+          128,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "bf1995852f7267bbb7423f0417cc2409c6a930eb12f84de8330bef8b1d532af1"
+      },
+      "vectors": {
+        "shape": [
+          128,
+          128,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "b736566901e0bc5724858d92685af9813c61413cbf8447e23d3efd4be331cc3d"
+      },
+      "Fxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "ef5288f048d1c40d985645b9efbbea514b9b9d02bcf8ade0302692371539e157"
+      },
+      "Fyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "3859cc6441c5d799bc7f8359adce55f429c99465b06829421b1a24e35bd430b8"
+      },
+      "Gxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "b185b643f81ab4a16425ab948d4aa034ce311139be821d28058295cad7b413fd"
+      },
+      "Gyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "57d83a7e8b1756fa269264e7bae52c2fdd40bb353178b51785902480b93fd051"
+      }
+    },
+    "explanation": "Base eigenpairs and ordered F/G retained locally."
+  },
+  {
+    "case_id": "CX",
+    "N": 128,
+    "q": 0.02,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          128,
+          128,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "62915ae17981f14888930163d4b15a698e7f217dd659b62c915058defe56dd0c"
+      },
+      "vectors": {
+        "shape": [
+          128,
+          128,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "dea28958c2bac129049f3c8bd0226404bbb8f78ce3bab5a19d0533effd284863"
+      },
+      "Fxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "097b23ed871feacd00214a9cce13ddfd63e5764bda84986e2d3a3fe7945324c1"
+      },
+      "Fyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "db3162f2e670678a6bb9449a230821eb14975993bb5b9ca620343b4c9ff73a93"
+      },
+      "Gxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "496e3e85ffc45b667bc2b963b0f9e56997f5761305f456a6b0a631baa21f6db6"
+      },
+      "Gyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "cd9a106866585ee140f0c2fe3eec3ca5c20dfffc26c313e00ae2425014cb33c5"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "CX",
+    "N": 128,
+    "q": -0.02,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          128,
+          128,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "b742b16151e9de53bd1b8eccfb4f38c1dc7c2267c73e520d71f973e8bbbabdef"
+      },
+      "vectors": {
+        "shape": [
+          128,
+          128,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "82cda85e57443fdb8de08e69750d17583e050fd6f0bf0d7663cd7faf8faac677"
+      },
+      "Fxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "f8b3d78cec52bbd0070c7e2011d077cf70f8ae1da6c55dda53d6232b98de6e42"
+      },
+      "Fyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "9b5b4236eb0cd4486e48da008460255447ec069e4a241a792f245e05e611df7c"
+      },
+      "Gxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "369c4d74603cd96d8088da1fa3bb68f13e61fc25276f6207581f4c7eff8f0b92"
+      },
+      "Gyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "1b2e5b7fdde3ba55e6e1a19ee995590f9dad8fec0e20581c8f4d67a216f04b86"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "CX",
+    "N": 128,
+    "q": 0.01,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          128,
+          128,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "cde5cbb59d87a441dfd0e3247a5ae70cfcf657f92256ae81c43a8c1f34389e23"
+      },
+      "vectors": {
+        "shape": [
+          128,
+          128,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "ccb6b702a437fb4caf86593d194c8e53d92748fb5f9eb04a6c620e04c88251a5"
+      },
+      "Fxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "80685b36e5feb4ab6a186a28962dcb4ba9c332c802aa23822fb44efa1db6f240"
+      },
+      "Fyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "495e411f329af5ce972760bee0fa2e7e557b405432888026f647eb3426de3d4d"
+      },
+      "Gxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "c931e09018ba3a02bdeeafcb07b97e30e9be0dda98a710bc8f6f94be5f708169"
+      },
+      "Gyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "23dfe5adf2d046455206828d79b5ea1c1bb208756bc40af4313115d3efbb7363"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "CX",
+    "N": 128,
+    "q": -0.01,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          128,
+          128,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "f29c9f14b1837288c1cf85edbcb58219e1f2bfd02c805f18172fbb43300309a0"
+      },
+      "vectors": {
+        "shape": [
+          128,
+          128,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "d996877280a162ab73e28e7ff3952aa7c3b79f2dd01e9e1dc884dad69380c8d7"
+      },
+      "Fxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "a25d569d6888260c7a13313fb1cbbeb013d9a9c1129d6665cdf2e64f379cc35d"
+      },
+      "Fyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "aa458f9a71b8dae9d8289d087c71e0cccb181b77e6abbdc3bc28487ff6271eb2"
+      },
+      "Gxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "99c055d199aa1b8a4f6d0dc990e038d7397f920b4beb6401d6939cf237ba3edd"
+      },
+      "Gyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "29e2ebe9b6d53ca75cd19d5cdc368168825d1697c5ad67a5110a57b6eb5d22a5"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "CX",
+    "N": 128,
+    "q": 0.005,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          128,
+          128,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "b02992ccfefc089d239379e01349b4bbeb578a282b2c5e97aad68621ab6620bd"
+      },
+      "vectors": {
+        "shape": [
+          128,
+          128,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "fe7bcc98a7839a6bf40baa19aad891a40f74beecd0e7c54e12c5b02c1e025185"
+      },
+      "Fxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "0db5f6ac215a6264d5db50c75594671a9027718fd04a26d965fa5f6bd0cd7408"
+      },
+      "Fyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "87b7d5612f049c164418a64faefc5103f8735be4b6a5df420904b51e90e183b8"
+      },
+      "Gxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "6b38b59fb28868de4bc328194ac754bb1a13cb947a0e955b5802f9c3b036955c"
+      },
+      "Gyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "ad6108587364fdf61f9f952714cd30fcdb17b9f4dccf215059d26796bf53599e"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "CX",
+    "N": 128,
+    "q": -0.005,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          128,
+          128,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "e8bb96985caf4329298813a8a524a58a46e1adbfaa72e2c1bf2e3c2a5697b99c"
+      },
+      "vectors": {
+        "shape": [
+          128,
+          128,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "04669df4c44e2ddbc5f42c03521e689d9f0f4ab8efb0b3b05c4a9109117f70d1"
+      },
+      "Fxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "674c8f75427eaa535750713d5c19500ccc2ac187e8a262f2882daf6afe391167"
+      },
+      "Fyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "db4f1b8f47c27e85092f8592ae069a2d89081f861932b140003243eef3428ef9"
+      },
+      "Gxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "fde90112d863d20b1622bc0cc749f233f1b1ace7bfca151dfdb06ce66ea5df4d"
+      },
+      "Gyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "22425fe37633df62c48cdd2c3c867dbef470a4cee08b287bf959308a9a5e2aa2"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "CY",
+    "N": 128,
+    "q": 0.0,
+    "storage": "retained_npz",
+    "path": "workflow/work/Q1_2B_T001/cache/CY_N128_base_raw.npz",
+    "file_sha256": "24acd33584b2a9dd90e85b9b5b31534d6cfa3ad9b78c683a03472eebba350319",
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          128,
+          128,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "52e845910b598d278a933d9256a2fbd2fdc4d0dc270688dd289b6070c0c773b4"
+      },
+      "vectors": {
+        "shape": [
+          128,
+          128,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "4464176aa7e1c2bdc8813d91a954f2c0f5d1396c41a26787cfb779a922983257"
+      },
+      "Fxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "cd8d841bab6a192e038797f88fe8cbe60ed516c27da20f6d93f1ab0b69511a30"
+      },
+      "Fyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "08fb00bf760ba5ef5367b9767b2f853f304a4ba250fc980e83ecdfb18d5803ac"
+      },
+      "Gxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "77b9c362946a488a1492169e49196106519876c036c9e78a696c240eff7248bb"
+      },
+      "Gyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "ed76176c1ee17993bc961493694b8c87d582b48cc17881943e9853eab35fdd4d"
+      }
+    },
+    "explanation": "Base eigenpairs and ordered F/G retained locally."
+  },
+  {
+    "case_id": "CY",
+    "N": 128,
+    "q": 0.02,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          128,
+          128,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "045e4d3fdda154df97f5890e5363dd9ca06ed7967f9b9d91b4c3e641f87a2e06"
+      },
+      "vectors": {
+        "shape": [
+          128,
+          128,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "947c918e390fdf764bd3ce6852476905361988cfac10fec32679fc9cdcb0d0d6"
+      },
+      "Fxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "a1bba17c670caf5e4da23ce9b95e9b6af8ac9094ece6f7e86eea153397bbd713"
+      },
+      "Fyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "d6bad4368209f66d8b5146914f6a224c62ff70a12da26a0a7869f891e191ede6"
+      },
+      "Gxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "6c330af8336fca5e1aa3249bbb9570c9b4930ebf2e9f0b5a1c779dc7b79e59e4"
+      },
+      "Gyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "8447a6ad4f1fe78c1e5adbc9a2d9e31c730a2c606355493a63ab91f811eeb6a6"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "CY",
+    "N": 128,
+    "q": -0.02,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          128,
+          128,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "d2cd52b6a79bfd5cb92f5b01dd83a74a43a759dc01b5577f408a5afe936c9532"
+      },
+      "vectors": {
+        "shape": [
+          128,
+          128,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "bd4a59e26e5b0b3ed5b80a100ce3a754c32ab5a5e206a6a2296bf67a675be31b"
+      },
+      "Fxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "8a2b0bd9dd46a138ba20b2c76aa165235086226dcc43a829743ec5a6d234306e"
+      },
+      "Fyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "22f7f2ab80cd543bec82f3de43b77f86b6157d11359fd8eba15ee61a41953091"
+      },
+      "Gxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "f0fb8dc1ee9808bee3ae1dbbc6e8291480029f9220dd1c8ee45d8a70841da753"
+      },
+      "Gyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "5ea4d252a30aa6f7bdb0c1f5affc96c438966d6384ce5a56676c0eb80ef17c89"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "CY",
+    "N": 128,
+    "q": 0.01,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          128,
+          128,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "e28c277f0db2b171abf645b749fc1fd23dec5c42a61b35c5ffc2d35c25e8539a"
+      },
+      "vectors": {
+        "shape": [
+          128,
+          128,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "ce432585743e237cb2aa4e574a1a4e5b477f12ff3ac237220f01406bced6c201"
+      },
+      "Fxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "44f834ac3859a0de3789f325783e5cd6cb45544045c47199115c7d52e0a47c41"
+      },
+      "Fyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "81039cd70b3cb82c55dd1acbf8d77ea3fff6247019e376b112a15c6646d68a9c"
+      },
+      "Gxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "651c50e8acbc4acb7bbd15a3fcc98f3992810e3a62f87fdb354fce95520a1406"
+      },
+      "Gyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "61ffb91c6c3a5c8781a2fb9dea422f4210a8d5fee6764ff3f5b56bd4e8746cef"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "CY",
+    "N": 128,
+    "q": -0.01,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          128,
+          128,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "a5925f280fa3457e59f90118663b3ec91fdb63ef8f2e8eec6a0c83d85d0eb02c"
+      },
+      "vectors": {
+        "shape": [
+          128,
+          128,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "55fa730b5ec360e548a581daabce5d87bfabd058862a71ec786d2b6f58c3226f"
+      },
+      "Fxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "e837beb4502466e7d42d33e6c56e4d9a0656d3ee2d27d042607647bcacb93b9d"
+      },
+      "Fyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "c0c6943acce9fcea484f8f15fe34b9f19a0e2e71c067395a71ebe8a5d98de960"
+      },
+      "Gxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "7a8e0d51477ceb6c3d6ad98382ebe8e4505facbeb8735fcae3dc6e872d822743"
+      },
+      "Gyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "2481c3c50f58500fa8ff6bf9995cac4b64c1a7b37f2de98486c12895a46956f7"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "CY",
+    "N": 128,
+    "q": 0.005,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          128,
+          128,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "133208492d192cf2537a4f7b97fdc861ac17f1533527ec318bba1b194c68d376"
+      },
+      "vectors": {
+        "shape": [
+          128,
+          128,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "693b5d9eae253631c099c5d0e8284c53d4c773c16bf42e45873c4dbb610510a3"
+      },
+      "Fxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "383900322fd8ab2c6ab9513e73b601a5004291c6adabd5b0c3a7eda19f6382aa"
+      },
+      "Fyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "d71851c2dd1fc61b3e6970914cd91daaf16d1e1b0912b5f5465fafa75b34dde6"
+      },
+      "Gxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "6034129b3de2f23f59a9dab02cc44e9e7bfbbf271b2f91f7b5c37625c453f5a8"
+      },
+      "Gyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "8f063004396bc645c5aad9a25d739321499bc33000eca5d55506739856a53cbe"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  },
+  {
+    "case_id": "CY",
+    "N": 128,
+    "q": -0.005,
+    "storage": "streamed_not_retained",
+    "path": null,
+    "file_sha256": null,
+    "array_byte_order": "C",
+    "arrays": {
+      "energies": {
+        "shape": [
+          128,
+          128,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "390e87b5ecb7d6b45373e9b51c1ee3cf5233f74ae1292c14b2af6ccce00dd10b"
+      },
+      "vectors": {
+        "shape": [
+          128,
+          128,
+          2,
+          2
+        ],
+        "dtype": "complex128",
+        "sha256": "df8845de70557976548df65ae0809c468e6fdcf9c2f7a1d31b368c71e1e13fe0"
+      },
+      "Fxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "b3438d2acb874144a3c9db4c2295d6c39d4a5f746606e984b06dda2771c427b5"
+      },
+      "Fyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "e8e469c56926adda3f33ab78c17222a2e5059a560af368049fa922864560c648"
+      },
+      "Gxy": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "c9c025f40f2d355ac8ca0ec46490fdc5374366533704051e9713070d830fff28"
+      },
+      "Gyx": {
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "complex128",
+        "sha256": "968e9908e558e7c7c650eb07a5812e14577ae3ead69045c107913c6788049809"
+      }
+    },
+    "explanation": "Shifted eigenpairs and F/G were consumed and released; hashes describe actual in-memory arrays."
+  }
+]

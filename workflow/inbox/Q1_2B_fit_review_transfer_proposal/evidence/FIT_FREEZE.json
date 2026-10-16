@@ -1,0 +1,371 @@
+{
+  "task_id": "Q1_2B_T002",
+  "primary_fit_id": "FULL_N128",
+  "primary_role_immutable": true,
+  "fit_order": [
+    "FULL_N128",
+    "FULL_N64",
+    "FULL_N32",
+    "DROP_PHI1_N128",
+    "DROP_PHI2_N128",
+    "DROP_PHI3_N128"
+  ],
+  "fits": [
+    {
+      "fit_id": "FULL_N128",
+      "N": 128,
+      "columns": [
+        0,
+        1,
+        2
+      ],
+      "role": "primary",
+      "scaled_coefficients": [
+        0.0006204928572355846,
+        -0.003576132234329194,
+        -0.01867122961799568
+      ],
+      "rank": 3,
+      "scaled_singular_values": [
+        221.7025033688172,
+        221.7025033688171,
+        221.70250336881665
+      ],
+      "scaled_condition_number": 1.0000000000000024,
+      "solver_residual_sums": [
+        0.000772262095968429
+      ],
+      "stationarity": 4.768424660285846e-17,
+      "stationarity_denominator": 3238.6494317727957,
+      "solver": "numpy.linalg.lstsq",
+      "rcond": 1e-12,
+      "beta": [
+        1.0020463772245827,
+        -1.0036633666786445,
+        -1.0077150395439753
+      ],
+      "scales": [
+        0.000619225687891008,
+        0.0035630793680987353,
+        0.018528283180575564
+      ],
+      "retained_scales": [
+        0.000619225687891008,
+        0.0035630793680987353,
+        0.018528283180575564
+      ],
+      "rows": 49152,
+      "restoration": 1.3246852332536473e-16,
+      "restoration_denominator": 4.217037230384758,
+      "objective_mse": 1.5711712564462054e-08,
+      "fingerprint": {
+        "N": 128,
+        "X_sha256": "3c3c2a2ae97d447d511c48c5c776e564b2bb9c264ca989beca2277fd37d96a75",
+        "y_real_sha256": "1e2ddc6e8355d01ab3bb6527c447371034d799bdb6ed6b4652a7f25fb137e675",
+        "numerical_code_sha256": {
+          "src/qgeom/q1_fit.py": "4b0b66ba3038573aa3e3b8e32f0c1da9e7980a08bf4004c97ece8ab9b50bb845",
+          "src/qgeom/q1_fit_evaluate.py": "021cd47c508112af921f812819a35722904e7f389478ea5fd713bbca564b944a",
+          "src/qgeom/__init__.py": "e80098a4f0a14aa741da3434c2142ce8d578232a52b5b6459f03a8fcd357a684"
+        },
+        "rcond": 1e-12
+      }
+    },
+    {
+      "fit_id": "FULL_N64",
+      "N": 64,
+      "columns": [
+        0,
+        1,
+        2
+      ],
+      "role": "resolution_diagnostic",
+      "scaled_coefficients": [
+        0.0006204816950626838,
+        -0.003576062170626823,
+        -0.018665105556241898
+      ],
+      "rank": 3,
+      "scaled_singular_values": [
+        110.85125168440888,
+        110.85125168440841,
+        110.85125168440796
+      ],
+      "scaled_condition_number": 1.0000000000000084,
+      "solver_residual_sums": [
+        0.0030090448408509256
+      ],
+      "stationarity": 5.510179423251634e-16,
+      "stationarity_denominator": 809.5341244498824,
+      "solver": "numpy.linalg.lstsq",
+      "rcond": 1e-12,
+      "beta": [
+        1.0082359281177304,
+        -1.0146416023739038,
+        -1.0306178734252809
+      ],
+      "scales": [
+        0.0006154131962159466,
+        0.0035244584513981075,
+        0.018110597572122453
+      ],
+      "retained_scales": [
+        0.0006154131962159466,
+        0.0035244584513981075,
+        0.018110597572122453
+      ],
+      "rows": 12288,
+      "restoration": 9.536487236790373e-17,
+      "restoration_denominator": 2.1085186151924113,
+      "objective_mse": 2.448766960327926e-07,
+      "fingerprint": {
+        "N": 64,
+        "X_sha256": "86917b408e0826d7847e3155933c5f1ef5e3656b906de917a59370094088b635",
+        "y_real_sha256": "5d205408d09bb2686acf2cf753b4f1cb01fe93a61abc98cb5527e0c1441e55c2",
+        "numerical_code_sha256": {
+          "src/qgeom/q1_fit.py": "4b0b66ba3038573aa3e3b8e32f0c1da9e7980a08bf4004c97ece8ab9b50bb845",
+          "src/qgeom/q1_fit_evaluate.py": "021cd47c508112af921f812819a35722904e7f389478ea5fd713bbca564b944a",
+          "src/qgeom/__init__.py": "e80098a4f0a14aa741da3434c2142ce8d578232a52b5b6459f03a8fcd357a684"
+        },
+        "rcond": 1e-12
+      }
+    },
+    {
+      "fit_id": "FULL_N32",
+      "N": 32,
+      "columns": [
+        0,
+        1,
+        2
+      ],
+      "role": "resolution_diagnostic",
+      "scaled_coefficients": [
+        0.0006203014275272762,
+        -0.00357500906768176,
+        -0.018576887821734486
+      ],
+      "rank": 3,
+      "scaled_singular_values": [
+        55.42562584220401,
+        55.425625842204006,
+        55.425625842204
+      ],
+      "scaled_condition_number": 1.0000000000000002,
+      "solver_residual_sums": [
+        0.010880042489488165
+      ],
+      "stationarity": 2.076962100242405e-16,
+      "stationarity_denominator": 201.92222703058425,
+      "solver": "numpy.linalg.lstsq",
+      "rcond": 1e-12,
+      "beta": [
+        1.0337046425907088,
+        -1.0583932701934298,
+        -1.118799905321411
+      ],
+      "scales": [
+        0.0006000760777978649,
+        0.003377770029686979,
+        0.01660429870737045
+      ],
+      "retained_scales": [
+        0.0006000760777978649,
+        0.003377770029686979,
+        0.01660429870737045
+      ],
+      "rows": 3072,
+      "restoration": 1.1798745172419184e-16,
+      "restoration_denominator": 1.0542646181991584,
+      "objective_mse": 3.5416804978802466e-06,
+      "fingerprint": {
+        "N": 32,
+        "X_sha256": "3dd8b5a27b07b032d24ececcb32327a3c48c0269edd2b1385989d2d3caab992d",
+        "y_real_sha256": "a823241ce585612e376712b9dea25f5cfd204941f3b1285298e44a888a4bdbc0",
+        "numerical_code_sha256": {
+          "src/qgeom/q1_fit.py": "4b0b66ba3038573aa3e3b8e32f0c1da9e7980a08bf4004c97ece8ab9b50bb845",
+          "src/qgeom/q1_fit_evaluate.py": "021cd47c508112af921f812819a35722904e7f389478ea5fd713bbca564b944a",
+          "src/qgeom/__init__.py": "e80098a4f0a14aa741da3434c2142ce8d578232a52b5b6459f03a8fcd357a684"
+        },
+        "rcond": 1e-12
+      }
+    },
+    {
+      "fit_id": "DROP_PHI1_N128",
+      "N": 128,
+      "columns": [
+        1,
+        2
+      ],
+      "role": "ablation",
+      "scaled_coefficients": [
+        -0.0035761322343291985,
+        -0.018671229617995656
+      ],
+      "rank": 2,
+      "scaled_singular_values": [
+        221.70250336881728,
+        221.70250336881662
+      ],
+      "scaled_condition_number": 1.0000000000000029,
+      "solver_residual_sums": [
+        0.01969634173476112
+      ],
+      "stationarity": 4.847342710676257e-16,
+      "stationarity_denominator": 2643.6424872195225,
+      "solver": "numpy.linalg.lstsq",
+      "rcond": 1e-12,
+      "beta": [
+        0.0,
+        -1.0036633666786459,
+        -1.0077150395439742
+      ],
+      "scales": [
+        0.000619225687891008,
+        0.0035630793680987353,
+        0.018528283180575564
+      ],
+      "retained_scales": [
+        0.0035630793680987353,
+        0.018528283180575564
+      ],
+      "rows": 49152,
+      "restoration": 1.445752913165551e-16,
+      "restoration_denominator": 4.217037230384758,
+      "objective_mse": 4.0072309844484515e-07,
+      "fingerprint": {
+        "N": 128,
+        "X_sha256": "3c3c2a2ae97d447d511c48c5c776e564b2bb9c264ca989beca2277fd37d96a75",
+        "y_real_sha256": "1e2ddc6e8355d01ab3bb6527c447371034d799bdb6ed6b4652a7f25fb137e675",
+        "numerical_code_sha256": {
+          "src/qgeom/q1_fit.py": "4b0b66ba3038573aa3e3b8e32f0c1da9e7980a08bf4004c97ece8ab9b50bb845",
+          "src/qgeom/q1_fit_evaluate.py": "021cd47c508112af921f812819a35722904e7f389478ea5fd713bbca564b944a",
+          "src/qgeom/__init__.py": "e80098a4f0a14aa741da3434c2142ce8d578232a52b5b6459f03a8fcd357a684"
+        },
+        "rcond": 1e-12
+      }
+    },
+    {
+      "fit_id": "DROP_PHI2_N128",
+      "N": 128,
+      "columns": [
+        0,
+        2
+      ],
+      "role": "ablation",
+      "scaled_coefficients": [
+        0.0006204928572355846,
+        -0.018671229617995652
+      ],
+      "rank": 2,
+      "scaled_singular_values": [
+        221.7025033688173,
+        221.70250336881722
+      ],
+      "scaled_condition_number": 1.0000000000000004,
+      "solver_residual_sums": [
+        0.6293635139161065
+      ],
+      "stationarity": 5.534173460692028e-16,
+      "stationarity_denominator": 2620.7677108122202,
+      "solver": "numpy.linalg.lstsq",
+      "rcond": 1e-12,
+      "beta": [
+        1.0020463772245827,
+        0.0,
+        -1.007715039543974
+      ],
+      "scales": [
+        0.000619225687891008,
+        0.0035630793680987353,
+        0.018528283180575564
+      ],
+      "retained_scales": [
+        0.000619225687891008,
+        0.018528283180575564
+      ],
+      "rows": 49152,
+      "restoration": 1.1331355822932536e-16,
+      "restoration_denominator": 4.217037230384758,
+      "objective_mse": 1.280443346997284e-05,
+      "fingerprint": {
+        "N": 128,
+        "X_sha256": "3c3c2a2ae97d447d511c48c5c776e564b2bb9c264ca989beca2277fd37d96a75",
+        "y_real_sha256": "1e2ddc6e8355d01ab3bb6527c447371034d799bdb6ed6b4652a7f25fb137e675",
+        "numerical_code_sha256": {
+          "src/qgeom/q1_fit.py": "4b0b66ba3038573aa3e3b8e32f0c1da9e7980a08bf4004c97ece8ab9b50bb845",
+          "src/qgeom/q1_fit_evaluate.py": "021cd47c508112af921f812819a35722904e7f389478ea5fd713bbca564b944a",
+          "src/qgeom/__init__.py": "e80098a4f0a14aa741da3434c2142ce8d578232a52b5b6459f03a8fcd357a684"
+        },
+        "rcond": 1e-12
+      }
+    },
+    {
+      "fit_id": "DROP_PHI3_N128",
+      "N": 128,
+      "columns": [
+        0,
+        1
+      ],
+      "role": "ablation",
+      "scaled_coefficients": [
+        0.0006204928572355846,
+        -0.0035761322343291968
+      ],
+      "rank": 2,
+      "scaled_singular_values": [
+        221.7025033688172,
+        221.70250336881665
+      ],
+      "scaled_condition_number": 1.0000000000000024,
+      "solver_residual_sums": [
+        17.135887670992247
+      ],
+      "stationarity": 5.731215142419555e-17,
+      "stationarity_denominator": 1574.4835980983353,
+      "solver": "numpy.linalg.lstsq",
+      "rcond": 1e-12,
+      "beta": [
+        1.0020463772245827,
+        -1.0036633666786452,
+        0.0
+      ],
+      "scales": [
+        0.000619225687891008,
+        0.0035630793680987353,
+        0.018528283180575564
+      ],
+      "retained_scales": [
+        0.000619225687891008,
+        0.0035630793680987353
+      ],
+      "rows": 49152,
+      "restoration": 2.2790147794079427e-17,
+      "restoration_denominator": 4.217037230384758,
+      "objective_mse": 0.00034863052716048627,
+      "fingerprint": {
+        "N": 128,
+        "X_sha256": "3c3c2a2ae97d447d511c48c5c776e564b2bb9c264ca989beca2277fd37d96a75",
+        "y_real_sha256": "1e2ddc6e8355d01ab3bb6527c447371034d799bdb6ed6b4652a7f25fb137e675",
+        "numerical_code_sha256": {
+          "src/qgeom/q1_fit.py": "4b0b66ba3038573aa3e3b8e32f0c1da9e7980a08bf4004c97ece8ab9b50bb845",
+          "src/qgeom/q1_fit_evaluate.py": "021cd47c508112af921f812819a35722904e7f389478ea5fd713bbca564b944a",
+          "src/qgeom/__init__.py": "e80098a4f0a14aa741da3434c2142ce8d578232a52b5b6459f03a8fcd357a684"
+        },
+        "rcond": 1e-12
+      }
+    }
+  ],
+  "plan_sha256": "9563aa3f6d5ee04c4a447b0569ed5a0841bc548de4f475e094cd7c77c03daccf",
+  "code_sha256": {
+    "src/qgeom/q1_fit.py": "4b0b66ba3038573aa3e3b8e32f0c1da9e7980a08bf4004c97ece8ab9b50bb845",
+    "src/qgeom/q1_fit_evaluate.py": "021cd47c508112af921f812819a35722904e7f389478ea5fd713bbca564b944a",
+    "tests/test_q1_fit.py": "8bc94d04c3e8cc12a72b8933cf1d73d5a2a2e2e7905eb7ca1fa33a97a2e7bf24",
+    "scripts/run_task.py": "224cf09cac9b7fa71b0752872207fc310e9e874fcfb8fbd79216be3088e41023",
+    "scripts/run_cp1.py": "a7d526d63f1a1bb1410e67770e6f2dae2d6c13cac22e507d11a4a673845bda22",
+    "src/qgeom/__init__.py": "e80098a4f0a14aa741da3434c2142ce8d578232a52b5b6459f03a8fcd357a684",
+    "pyproject.toml": "c0b2a210b2b4399999ea32fccda13b244484b17abc01229650239c3d67dc3f5c"
+  },
+  "inputs_sha256": "77fedba35e6711a175e27bfadccfa50d03d6af1889c20de0d0fe5bcd9e5c09d5",
+  "calibration_only": true,
+  "coefficients_compared_to_source": false,
+  "diagnostics_started": false
+}

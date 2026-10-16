@@ -1,0 +1,40 @@
+{
+  "review_date": "2026-10-15",
+  "reviewed_task": "Q1_2B_T002",
+  "task_version": "1.0",
+  "decision": "ACCEPT CHECKPOINT",
+  "accepted_scope": "Q1_2B stage 2: unconstrained coefficient estimation on the fixed pointwise calibration library; no new-geometry acceptance.",
+  "reviewed_archive_sha256": "edaddacca7ea86d4b4aead809e3340e5309c1509f548c4063a554ed57e277f2d",
+  "source_task_ticket_sha256": "f149a5374c11837fef9ba5d35333d8cf7d08ebb3baf7f049395bf692da411237",
+  "fit_freeze_sha256": "1c0a0ba0a4f07bb5892c70d42520bb15c8e09055520c16a8153b82df24ff9fd8",
+  "primary_fit_id": "FULL_N128",
+  "primary_beta": [
+    1.0020463772245827,
+    -1.0036633666786445,
+    -1.0077150395439753
+  ],
+  "stage1_acceptance_preserved": true,
+  "stage2_accepted": true,
+  "stage3_status": "PROPOSED; not executed or accepted",
+  "last_returned_state_version": 15,
+  "last_reviewed_project_subprocess_seconds": 81.581286,
+  "last_reviewed_task_subprocess_seconds": 2.5953957,
+  "accepted_evidence": {
+    "maximum_primary_coefficient_error": 0.007715039543975344,
+    "maximum_primary_case_relative_l2": 0.006705743912534625,
+    "primary_pooled_relative_l2": 0.006589840824400712,
+    "full_design_rank": 3,
+    "fits": 6,
+    "new_physics_evaluations_in_T002": 0
+  },
+  "remaining_questions": [
+    "Frozen-model behavior for combined terms and changed band geometry.",
+    "Continuum-exact coefficient recovery is not established; discretization offsets retained.",
+    "No unrestricted basis discovery or complete physical symmetric conductivity claim."
+  ],
+  "next_proposed_task": "Q1_2B_T003",
+  "next_task_version": "1.0",
+  "next_task_sha256": "5e0808188faf3e4f81d566a6fb629a327ee9a2ec7b7ce22875af99b69a98a8a0",
+  "execution_authorization": "Only Wen forwarding HANDOFF.txt authorizes Q1_2B_T003; review alone starts nothing.",
+  "state_handling": "Append acceptance only if matching hashes; preserve newer live state, all prior exposed tests and cumulative budgets."
+}

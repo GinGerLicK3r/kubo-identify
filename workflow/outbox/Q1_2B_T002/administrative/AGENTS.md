@@ -1,0 +1,139 @@
+# Local project instructions
+
+## Current ticket Q1_2B_T002 (2026-10-15)
+
+Wen supplied `Q1_2B_review_fit_proposal.zip` and explicitly requested its
+implementation. This authorizes Q1_2B_T002 v1.0 only. Its canonical specification
+is `workflow/inbox/Q1_2B_T002.md`; the preserved review package is in
+`workflow/inbox/Q1_2B_review_fit_proposal/`. The matching review accepts Q1_2B
+stage 1 within its three-control calibration scope. Historical paragraphs below
+describe earlier handoffs; they do not override this newer ticket or live state.
+
+Use the nine immutable T001 arrays for exactly six prescribed fits, with
+FULL_N128 fixed as primary. Freeze coefficients before source/geometry
+diagnostics. Do not run any Hamiltonian/eigensolver, regenerate projectors,
+rerun prior suites, fit analytical features, or start stage 3. The entry point
+is `scripts/run_task.py --task Q1_2B_T002`, with 30 seconds aggregate, 15 per
+command, the remaining 600-second project ceiling, and one allowed repair.
+All accepted scientific code/data and exposed-test records remain immutable.
+
+Q1_2B_T002 completed one control probe and one shared fit/test batch: exactly
+six least-squares fits and three SVD-only conditioning diagnostics, zero physics
+calls, eight passing tests and 415 passing checks, without repairs. FULL_N128
+was frozen before diagnostics; both descriptive pilot targets passed. Its
+return is `workflow/outbox/Q1_2B_T002/`, with `FIT_FREEZE.json` also retained in
+the task work directory. Reuse this evidence. Stage 2 is READY_FOR_REVIEW and
+is not scientifically accepted; no stage-3 task is authorized.
+
+## Current additive branch authorization (2026-10-15)
+
+Wen explicitly authorized implementation and execution of Q1_2B_T001 v1.0 only.
+The frozen supplied package is `workflow/inbox/Q1_2B_restart/`; the canonical
+ticket is `workflow/inbox/Q1_2B_T001.md`. Its `SCOPE_AMENDMENT.md` supersedes only
+the old absorption-observable restriction for this new two-band reduced static
+interband paramagnetic q^1 branch. Preserve the original charter/addendum and
+all old scientific modules. The nontrivial channel is symmetric xy/yx; the
+Hall-linear channel is a zero control. No fitting or later ticket is authorized.
+
+The matching historical CP4 scoped acceptance is supplied in
+`workflow/inbox/Q1_2B_restart/prior_evidence/CP4_REVIEW_RECORD.json`; its hashes
+were checked against the local CP4 return, frozen selection and exposure record.
+The historical paragraphs below describe previous handoffs; live state governs.
+Use `scripts/run_task.py --task Q1_2B_T001` for the single charged control probe
+and science batch, with 90 task seconds, 45 per command, and the remaining
+600-second cumulative project ceiling. Preserve the lock, ledger and budgets.
+Stop after returning this ticket for online review.
+
+Q1_2B_T001 subsequently completed one control probe and one science batch:
+63 eigensolves, nine case/grid blocks, 64,512 base rows, eight tests and 2,207
+passing checks; zero fits, repairs or old-suite reruns. Its return is
+`workflow/outbox/Q1_2B_T001/`. Reuse this valid evidence; do not rerun it.
+The branch is READY_FOR_REVIEW, not scientifically accepted. No later work is
+authorized. See live state and the append-only ledger for consumed time.
+
+## Role and sources
+
+Act as Wen's local coding executor for the CMU 10-749 quantum-geometric
+formula-discovery project. Read `workflow/LOCAL_AGENT_ADDENDUM.md` and follow its
+local execution rules. Read `workflow/PROJECT_CHARTER.md` and
+`workflow/source/ORIGINAL_PROJECT_BRIEF.txt` for scientific context.
+`workflow/ONLINE_ADVISOR.md` describes the separate scientific advisor's role.
+
+Before editing or running, inspect Git status, current code, applicable
+instructions, `workflow/state.json`, `workflow/budget_ledger.csv`, and previous
+returns. Preserve existing work and cumulative budgets.
+
+## Authorization and execution
+
+Implement and execute one ticket explicitly authorized by Wen at a time. A
+ticket in the inbox or a milestone in the brief is not execution authorization.
+Record authorization and check remaining limits before numerical work. Follow
+current user instructions; do not ask again for authorization already given.
+
+The initial folder setup did not authorize CP1_T001. Its proposed specification
+is `workflow/inbox/CP1_T001.md`. Once authorized, follow its exact scope, resource
+limits, stopping rules, and required return. Use `scripts/run_cp1.py` for the
+CP1 timeout, worker/thread limits, and persistent accounting. Inspect the live
+state before running it: CP1_T001 was explicitly authorized after folder setup,
+and its completed return is in `workflow/outbox/CP1_T001/`. Reuse valid evidence;
+do not rerun completed checks without a new instruction. The later CP1 review
+and Wen's instruction authorized CP2_T001 v1.0; that integration pilot was
+accepted by the online advisor within its tested scope. The review is preserved
+in `workflow/reviews/CP2_review_dataset_proposal/`.
+
+For CP2, the task-aware entry point is `scripts/run_task.py --task CP2_T001`,
+which preserves task/project consumption and uses a project-wide execution lock.
+Its `controls`, `science`, and `plots` phases have already run. The unchanged
+`scripts/run_cp1.py` remains the historical CP1 entry point and provides shared
+Windows process-control helpers.
+
+Wen subsequently authorized CP2_T002 v1.0 only. Its entry point is
+`scripts/run_task.py --task CP2_T002`; the single control probe and science batch
+are complete. The frozen manifest and local caches are in
+`workflow/work/CP2_T002/`, and its return is in `workflow/outbox/CP2_T002/`.
+The fixed 32 train/validation Hamiltonians and eight N=128 refinements passed
+local checks. The advisor subsequently accepted Checkpoint 2 within this
+restricted four-energy-weight dataset scope, as recorded in
+`workflow/reviews/CP2_dataset_review_CP3_proposal/`. Broader tensor/curvature
+features, parameter coverage and final-test outcomes remain deferred.
+
+Wen's next-step instruction authorized the supplied CP3_T001 v1.0 only.
+`scripts/run_task.py --task CP3_T001` completed one control probe and one saved-data
+fitting batch, without repairs. Its return is `workflow/outbox/CP3_T001/`.
+OLS, nine Ridge fits, 25 LASSO problems and only the reached-support refits are
+complete. Model selection was frozen before analytical/refinement diagnostics.
+Checkpoint 3 was subsequently accepted within the restricted four-energy-weight
+training/validation scope in `workflow/reviews/CP3_review_CP4_proposal/`.
+
+Wen's instruction to proceed on CP4 authorized only CP4_T001 v1.0. Its single
+control probe and science batch completed through `scripts/run_task.py --task
+CP4_T001`: 16 reserved model/grid solves, zero fits, eight passing tests and 633
+passing checks. The return is `workflow/outbox/CP4_T001/`. The frozen primary
+model met the N=64 held-out goal; the N=128 and integral-null diagnostics are
+saved without changing any coefficients. All eight reserved Hamiltonians are
+now exposed and cannot be fresh tests for a retuned model. Preserve the immutable
+evaluation plan and append-only exposure record in `workflow/work/CP4_T001/`.
+CP4_T001 is READY_FOR_REVIEW; Checkpoint 4 is not accepted. Reuse these results.
+No refitting, new cases, CP5 or other task is authorized. Prior test batches must
+not be rerun to check later changes.
+
+Use one coding agent, without subagents, research-code model/API calls, or cloud
+jobs. Dependency installation requires explicit authorization. Do not change
+scientific definitions, tolerances, or budgets silently. Do not create future
+research modules or start later checkpoints ahead of their tickets.
+
+## Paths and evidence
+
+- Python source: `src/qgeom/`; scientific tests: `tests/`; configurations: `configs/`.
+- Canonical task specifications: `workflow/inbox/<TASK_ID>.md`.
+- Local task artifacts: `workflow/work/<TASK_ID>/` (ignored by Git).
+- Compact review packets: `workflow/outbox/<TASK_ID>/` (tracked when added).
+- Persistent record: `workflow/state.json` and append-only `workflow/budget_ledger.csv`.
+- Curated scientific outputs: `results/`; large raw data: `data/` (ignored by Git).
+
+Keep the copied source brief, original ticket, templates, and kit manifest intact;
+create versioned follow-ups rather than rewriting historical specifications.
+The initial kit manifest covers the supplied kit files, not new project files.
+Do not replace live state or ledger with templates. Return actual evidence using
+the supplied return template, update state and ledger, and stop after the ticket.
+Local passing tests do not constitute scientific checkpoint acceptance.

@@ -1,0 +1,77 @@
+{
+  "task_id": "Q1_2B_T001",
+  "ticket_sha256": "bc919c7445bbd977eeb6f768c31f61bec6de371ed9f269b3081877421d547ee3",
+  "manuscript_sha256": "a73c7222c0b8c1c33162d97ba730330aefc56e3f1730c34b470434f653831dbb",
+  "plan_sha256": "2d05e4432678adb0342f0584042e34dbf482fed8ce6b684e289c1a58d9415f89",
+  "source_digest": "3b53e193e90a999578ca281c32367410da46dfe24a2435a241cca62eaf7aeb3c",
+  "code_sha256": {
+    "src/qgeom/q1_diagnostic.py": "5634e2f3dddf293626b3d89f862afb80817b4e15bf426b7d120f4d2a190fc1e6",
+    "src/qgeom/q1_evaluate.py": "d1a27a80d4c2661fb5649f69f9276044a1ab4388d77686d3b103c8cd8997d7e0",
+    "src/qgeom/q1_geometry.py": "97594d6dcf48e326d3406fecdb0d693be93b513345d9b6affe41c850de0afe3d",
+    "src/qgeom/q1_kernel.py": "32e22a850e563d36ee5daa16c49017099f89adb374120cddbebdee8501273539",
+    "tests/test_q1_2b.py": "36b9777326581cf49de211c271030c8d2cc6a07a945b23e9649bf8e10551fe59",
+    "scripts/run_task.py": "111f9c1858da84082719b66951602980e5d980a81b5c628d70915c19bb7d4f16",
+    "src/qgeom/physics.py": "1fefd5358dbefc26dbc95e492a93e0289677235a26691f65c67eb52ea96fa235",
+    "src/qgeom/geometry.py": "ac92ffff55bf9f83172dd628dcfbf7ab93160cce05ad68edf2cee995db39dd82",
+    "src/qgeom/__init__.py": "e80098a4f0a14aa741da3434c2142ce8d578232a52b5b6459f03a8fcd357a684",
+    "scripts/run_cp1.py": "a7d526d63f1a1bb1410e67770e6f2dae2d6c13cac22e507d11a4a673845bda22",
+    "pyproject.toml": "c0b2a210b2b4399999ea32fccda13b244484b17abc01229650239c3d67dc3f5c"
+  },
+  "input_sha256": {
+    "workflow/inbox/Q1_2B_restart/ANALYTIC_NOTES.md": "20241331bf3386bcd9dc5c97bdc72000660704052f7267b92b704799d80dfb87",
+    "workflow/inbox/Q1_2B_restart/HANDOFF.txt": "778843b34ed1623a9d229270f732e016d5d3715268a7fa164181b7988f4a8f7b",
+    "workflow/inbox/Q1_2B_restart/MANIFEST.json": "fe75d7acdaabd4fea72b8b393bcb3c7692e80d7e9692fee846ad00ba1cf3004a",
+    "workflow/inbox/Q1_2B_restart/prior_evidence/CP4_budget_ledger_snapshot.csv": "0e70ff47b3f5739ed3ded0d9d2c178c4bfd4a46360b3740a748b00e8fe6ba2c7",
+    "workflow/inbox/Q1_2B_restart/prior_evidence/CP4_resource_accounting.json": "dfc636bc507d2ee5060b60ec283c11ff5d685e57d1ba0187b8f9abaae29e684c",
+    "workflow/inbox/Q1_2B_restart/prior_evidence/CP4_returned_state_snapshot.json": "89b2d9d6e3bdb7a9f48acf84935689a5ad1307594dc77022946e1a9b0695361e",
+    "workflow/inbox/Q1_2B_restart/prior_evidence/CP4_REVIEW_RECORD.json": "58484355cdb9ba31bb6386bb8334b57721d45074de404d540572a4d55bc0ce1f",
+    "workflow/inbox/Q1_2B_restart/Q1_2B_T001.md": "bc919c7445bbd977eeb6f768c31f61bec6de371ed9f269b3081877421d547ee3",
+    "workflow/inbox/Q1_2B_restart/Q1_2B_T001_config.json": "bc59332376b9ec2a47e16445e1cddcb74a1fd0807506da8134424e1c2bede20a",
+    "workflow/inbox/Q1_2B_restart/README.md": "25a065f0a100e0ea2e5ffe7107e3a7cd641698e14c4beea2516c098487117eea",
+    "workflow/inbox/Q1_2B_restart/RESTART_RECORD.json": "22f68c8070028519c99e459b42e20919d6cb06c72581c1e11601e7e375322468",
+    "workflow/inbox/Q1_2B_restart/SCOPE_AMENDMENT.md": "c337d5d59389692424f29b1b114fdcae792731f74cf9bebcd13f5213945a97ac",
+    "workflow/inbox/Q1_2B_restart/source/Non_uniform_Hall_conductivity_and_hydrodynamics.pdf": "a73c7222c0b8c1c33162d97ba730330aefc56e3f1730c34b470434f653831dbb",
+    "workflow/inbox/Q1_2B_restart/SOURCE_CONTRACT.md": "ccf7f132f2940e4704e52c536b5ed68363beb48027e620b4f06335901b01fd51",
+    "configs/Q1_2B_T001.json": "bc59332376b9ec2a47e16445e1cddcb74a1fd0807506da8134424e1c2bede20a",
+    "workflow/inbox/Q1_2B_T001.md": "bc919c7445bbd977eeb6f768c31f61bec6de371ed9f269b3081877421d547ee3",
+    "workflow/work/Q1_2B_T001/old_file_manifest.json": "5a00257583bcd796ac1cc3fa9315efc195a6d80dcdbabf556ab29fa005601cd7"
+  },
+  "calculation_sha256": "ce3632bd41e3fdfba466237a39d67ecb584a299f6daff5a6485f08d0e877eed3",
+  "old_project_git_status": "Existing main branch with no commits; all project files untracked before work; preserved.",
+  "source_inspection": {
+    "pages": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "method": "Poppler PNG rendering, visual inspection",
+    "equations": [
+      "3",
+      "4",
+      "Table I",
+      "12",
+      "14",
+      "15 q0 and no q1",
+      "16-17 only order of correction"
+    ],
+    "result": "Transcription matches the fixed reduced local kernel; currents at midpoint, occupied state anchored at k.",
+    "administrative_issues": "System MiKTeX pdftotext could not initialize under sandbox; bundled Poppler rendering succeeded. Initial temp previews were ephemeral; rerendered inside project. No scientific execution involved."
+  },
+  "array_order": "C order; axis 0=kx, axis 1=ky; all N ascending then C0,CX,CY",
+  "field_producers": {
+    "Y_K": "q1_kernel.direct_derivative: numerical eigenpairs, currents and Hessians",
+    "KA0": "q1_kernel.kernel: direct ordered amplitudes, anchored occupied state",
+    "Phi_FD": "q1_geometry: centered periodic projector differences; spectral sums from direct eigenvector currents",
+    "Phi_diag": "q1_diagnostic: analytic normalized d, combined only with spectral factors",
+    "Y_delta": "literal shifted-eigenpair kernel; no geometric substitution"
+  },
+  "raw_cache_policy": "Retain base eigenpairs/F/G, stream shifted eigenpairs/F/G with byte hashes and explicit missing-file status.",
+  "retained_base_caches": 9,
+  "streamed_shifted_caches": 54,
+  "raw_caches_in_packet": false,
+  "pointwise_arrays_in_packet": 9,
+  "coefficients_fitted": null,
+  "later_steps_authorized": false
+}

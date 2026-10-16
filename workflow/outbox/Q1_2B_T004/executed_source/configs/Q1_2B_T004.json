@@ -1,0 +1,23 @@
+{
+  "task_id":"Q1_2B_T004","version":"1.0","N":256,
+  "calibration":[
+    {"case_id":"C0","tx":1.0,"ty":1.0,"tz":1.0,"m":3.0,"a":0.0,"b":0.0,"c":0.0},
+    {"case_id":"CX","tx":1.0,"ty":1.0,"tz":1.0,"m":3.0,"a":0.25,"b":0.0,"c":0.0},
+    {"case_id":"CY","tx":1.0,"ty":1.0,"tz":1.0,"m":3.0,"a":0.0,"b":0.25,"c":0.0}
+  ],
+  "transfer_case_ids":["Tmix","Tani","Tcoupled"],
+  "transfer_config":"configs/Q1_2B_T003.json",
+  "historical_freeze":"workflow/work/Q1_2B_T002/FIT_FREEZE.json",
+  "historical_freeze_sha256":"1c0a0ba0a4f07bb5892c70d42520bb15c8e09055520c16a8153b82df24ff9fd8",
+  "fit_id":"FULL_N256","fit_rows":196608,"rcond":1e-12,
+  "scaling":"Per-column RMS on stacked N256 C0,CX,CY numerical features only, no centering, no target scaling; original-unit beta=scaled_beta/scales",
+  "fit_order":"C0,CX,CY physics; one OLS; freeze beta256; freeze p and beta_inf; source comparisons; Tmix,Tani,Tcoupled physics/predictions; final convergence summary",
+  "grid_schema":"k[j]=-pi+2*pi*j/256, j=0,...,255; axis0=kx, axis1=ky; indexing=ij; C-order arrays; N256[::2,::2] matches N128",
+  "witness_indices":[[128,128],[192,128],[128,192],[192,192]],
+  "units":{"e":1,"hbar":1,"a_lattice":1,"mu":0,"temperature":0},
+  "richardson_denominator_safety":1e-12,
+  "criteria":{"algebra":1e-10,"source_analytic_relative_l2":1e-10,"coefficient_max_deviation":0.003,"calibration_relative_l2":0.005,"transfer_relative_l2":0.005,"source_fd_improves_over_N128":true},
+  "limits":{"task_seconds":60,"command_seconds":30,"project_seconds":600,"repair_cycles":1,"workers":1,"threads":2,"base_solves":6,"shifted_solves":0,"matrix_samples":393216,"lstsq_calls":1,"raw_svd_diagnostics":1,"memory_advisory_bytes":2147483648,"archive_bytes":4194304,"incremental_bytes":6291456,"project_bytes":104857600},
+  "storage":"Process in RAM; retain no full N256 arrays; save original-unit sufficient statistics, scalar QA/prediction metrics, field hashes/shapes/dtypes and four fixed witnesses per case",
+  "exposure":"Tmix,Tani,Tcoupled already EXPOSED by T003. N256 outcomes are diagnostics only, never used to refit or select coefficients."
+}

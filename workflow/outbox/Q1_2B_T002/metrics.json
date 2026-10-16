@@ -1,0 +1,4537 @@
+{
+  "task_id": "Q1_2B_T002",
+  "complete": true,
+  "stop_reason": null,
+  "required_failures": [],
+  "checks": [
+    {
+      "name": "accounted_task",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_src/qgeom/q1_fit.py",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_src/qgeom/q1_fit_evaluate.py",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_tests/test_q1_fit.py",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_scripts/run_task.py",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_scripts/run_cp1.py",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_src/qgeom/__init__.py",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_pyproject.toml",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_workflow/inbox/Q1_2B_review_fit_proposal/audit_saved_return.py",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_workflow/inbox/Q1_2B_review_fit_proposal/HANDOFF.txt",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_workflow/inbox/Q1_2B_review_fit_proposal/INPUTS.json",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_workflow/inbox/Q1_2B_review_fit_proposal/MANIFEST.json",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_workflow/inbox/Q1_2B_review_fit_proposal/Q1_2B_T001_REVIEW.md",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_workflow/inbox/Q1_2B_review_fit_proposal/Q1_2B_T001_REVIEW_AUDIT.json",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_workflow/inbox/Q1_2B_review_fit_proposal/Q1_2B_T001_REVIEW_RECORD.json",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_workflow/inbox/Q1_2B_review_fit_proposal/Q1_2B_T002.md",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_workflow/inbox/Q1_2B_review_fit_proposal/README.md",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_workflow/inbox/Q1_2B_review_fit_proposal/recalculated_array_checks.csv",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_workflow/inbox/Q1_2B_review_fit_proposal/recalculated_grid_convergence.csv",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_workflow/inbox/Q1_2B_review_fit_proposal/recalculated_quality.csv",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_workflow/inbox/Q1_2B_review_fit_proposal/recalculated_q_convergence.csv",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_workflow/inbox/Q1_2B_review_fit_proposal/reconstructed_witnesses.csv",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_workflow/inbox/Q1_2B_review_fit_proposal/evidence/budget_ledger_snapshot.csv",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_workflow/inbox/Q1_2B_review_fit_proposal/evidence/local_report.md",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_workflow/inbox/Q1_2B_review_fit_proposal/evidence/provenance.json",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_workflow/inbox/Q1_2B_review_fit_proposal/evidence/resource_accounting.json",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_workflow/inbox/Q1_2B_review_fit_proposal/evidence/returned_state_snapshot.json",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_workflow/work/Q1_2B_T001/cache/C0_N32.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_workflow/work/Q1_2B_T001/cache/CX_N32.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_workflow/work/Q1_2B_T001/cache/CY_N32.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_workflow/work/Q1_2B_T001/cache/C0_N64.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_workflow/work/Q1_2B_T001/cache/CX_N64.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_workflow/work/Q1_2B_T001/cache/CY_N64.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_workflow/work/Q1_2B_T001/cache/C0_N128.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_workflow/work/Q1_2B_T001/cache/CX_N128.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_workflow/work/Q1_2B_T001/cache/CY_N128.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_configs/Q1_2B_T002.json",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_workflow/inbox/Q1_2B_T002.md",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_workflow/work/Q1_2B_T002/old_file_manifest.json",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_workflow/outbox/Q1_2B_T001/provenance.json",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_workflow/work/Q1_2B_T001/evaluation_plan.json",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_workflow/inbox/Q1_2B_restart/SCOPE_AMENDMENT.md",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_workflow/inbox/Q1_2B_restart/SOURCE_CONTRACT.md",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "frozen_workflow/inbox/Q1_2B_restart/ANALYTIC_NOTES.md",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "old_evidence_unchanged",
+      "category": "integrity",
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "name": "only_current_run_unfinished",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "state_authorization",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "stage1_accepted",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "state_ledger_consumption",
+      "category": "accounting",
+      "status": "PASS",
+      "details": {
+        "value": 3.5925040720030665e-11,
+        "limit": 1e-07
+      }
+    },
+    {
+      "name": "thread_OMP_NUM_THREADS",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "thread_OMP_THREAD_LIMIT",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "thread_OPENBLAS_NUM_THREADS",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "thread_MKL_NUM_THREADS",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "thread_VECLIB_MAXIMUM_THREADS",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "thread_NUMEXPR_NUM_THREADS",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "thread_BLIS_NUM_THREADS",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "array_file_C0_N32.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "array_fields_C0_N32.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N32.npz_kx",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N32.npz_ky",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N32.npz_case_id",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N32.npz_N",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N32.npz_gap",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N32.npz_Sx",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N32.npz_Sy",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N32.npz_Y_K",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N32.npz_Phi_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N32.npz_Phi_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N32.npz_Omega_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N32.npz_Omega_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N32.npz_gxx_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N32.npz_gxy_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N32.npz_gxx_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N32.npz_gxy_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N32.npz_Y_src_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N32.npz_Y_src_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N32.npz_KA0",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N32.npz_Y_delta",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N32.npz_positive_q_steps",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "case_N_C0_N32.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "label_imaginary_C0_N32.npz",
+      "category": "input_quality",
+      "status": "PASS",
+      "details": {
+        "value": 5.551115123125783e-17,
+        "limit": 1e-10
+      }
+    },
+    {
+      "name": "finite_fit_data_C0_N32.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "array_file_CX_N32.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "array_fields_CX_N32.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N32.npz_kx",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N32.npz_ky",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N32.npz_case_id",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N32.npz_N",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N32.npz_gap",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N32.npz_Sx",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N32.npz_Sy",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N32.npz_Y_K",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N32.npz_Phi_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N32.npz_Phi_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N32.npz_Omega_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N32.npz_Omega_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N32.npz_gxx_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N32.npz_gxy_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N32.npz_gxx_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N32.npz_gxy_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N32.npz_Y_src_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N32.npz_Y_src_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N32.npz_KA0",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N32.npz_Y_delta",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N32.npz_positive_q_steps",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "case_N_CX_N32.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "label_imaginary_CX_N32.npz",
+      "category": "input_quality",
+      "status": "PASS",
+      "details": {
+        "value": 2.7755575615628914e-17,
+        "limit": 1e-10
+      }
+    },
+    {
+      "name": "finite_fit_data_CX_N32.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "array_file_CY_N32.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "array_fields_CY_N32.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N32.npz_kx",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N32.npz_ky",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N32.npz_case_id",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N32.npz_N",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N32.npz_gap",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N32.npz_Sx",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N32.npz_Sy",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N32.npz_Y_K",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N32.npz_Phi_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N32.npz_Phi_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N32.npz_Omega_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N32.npz_Omega_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N32.npz_gxx_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N32.npz_gxy_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N32.npz_gxx_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N32.npz_gxy_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N32.npz_Y_src_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N32.npz_Y_src_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N32.npz_KA0",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N32.npz_Y_delta",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N32.npz_positive_q_steps",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "case_N_CY_N32.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "label_imaginary_CY_N32.npz",
+      "category": "input_quality",
+      "status": "PASS",
+      "details": {
+        "value": 2.7755575615628914e-17,
+        "limit": 1e-10
+      }
+    },
+    {
+      "name": "finite_fit_data_CY_N32.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "array_file_C0_N64.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "array_fields_C0_N64.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N64.npz_kx",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N64.npz_ky",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N64.npz_case_id",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N64.npz_N",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N64.npz_gap",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N64.npz_Sx",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N64.npz_Sy",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N64.npz_Y_K",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N64.npz_Phi_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N64.npz_Phi_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N64.npz_Omega_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N64.npz_Omega_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N64.npz_gxx_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N64.npz_gxy_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N64.npz_gxx_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N64.npz_gxy_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N64.npz_Y_src_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N64.npz_Y_src_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N64.npz_KA0",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N64.npz_Y_delta",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N64.npz_positive_q_steps",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "case_N_C0_N64.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "label_imaginary_C0_N64.npz",
+      "category": "input_quality",
+      "status": "PASS",
+      "details": {
+        "value": 5.551115123125783e-17,
+        "limit": 1e-10
+      }
+    },
+    {
+      "name": "finite_fit_data_C0_N64.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "array_file_CX_N64.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "array_fields_CX_N64.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N64.npz_kx",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N64.npz_ky",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N64.npz_case_id",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N64.npz_N",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N64.npz_gap",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N64.npz_Sx",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N64.npz_Sy",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N64.npz_Y_K",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N64.npz_Phi_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N64.npz_Phi_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N64.npz_Omega_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N64.npz_Omega_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N64.npz_gxx_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N64.npz_gxy_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N64.npz_gxx_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N64.npz_gxy_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N64.npz_Y_src_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N64.npz_Y_src_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N64.npz_KA0",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N64.npz_Y_delta",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N64.npz_positive_q_steps",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "case_N_CX_N64.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "label_imaginary_CX_N64.npz",
+      "category": "input_quality",
+      "status": "PASS",
+      "details": {
+        "value": 5.551115123125783e-17,
+        "limit": 1e-10
+      }
+    },
+    {
+      "name": "finite_fit_data_CX_N64.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "array_file_CY_N64.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "array_fields_CY_N64.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N64.npz_kx",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N64.npz_ky",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N64.npz_case_id",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N64.npz_N",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N64.npz_gap",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N64.npz_Sx",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N64.npz_Sy",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N64.npz_Y_K",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N64.npz_Phi_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N64.npz_Phi_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N64.npz_Omega_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N64.npz_Omega_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N64.npz_gxx_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N64.npz_gxy_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N64.npz_gxx_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N64.npz_gxy_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N64.npz_Y_src_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N64.npz_Y_src_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N64.npz_KA0",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N64.npz_Y_delta",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N64.npz_positive_q_steps",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "case_N_CY_N64.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "label_imaginary_CY_N64.npz",
+      "category": "input_quality",
+      "status": "PASS",
+      "details": {
+        "value": 5.551115123125783e-17,
+        "limit": 1e-10
+      }
+    },
+    {
+      "name": "finite_fit_data_CY_N64.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "array_file_C0_N128.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "array_fields_C0_N128.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N128.npz_kx",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N128.npz_ky",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N128.npz_case_id",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N128.npz_N",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N128.npz_gap",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N128.npz_Sx",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N128.npz_Sy",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N128.npz_Y_K",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N128.npz_Phi_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N128.npz_Phi_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N128.npz_Omega_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N128.npz_Omega_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N128.npz_gxx_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N128.npz_gxy_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N128.npz_gxx_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N128.npz_gxy_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N128.npz_Y_src_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N128.npz_Y_src_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N128.npz_KA0",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N128.npz_Y_delta",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_C0_N128.npz_positive_q_steps",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "case_N_C0_N128.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "label_imaginary_C0_N128.npz",
+      "category": "input_quality",
+      "status": "PASS",
+      "details": {
+        "value": 5.551115123125783e-17,
+        "limit": 1e-10
+      }
+    },
+    {
+      "name": "finite_fit_data_C0_N128.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "array_file_CX_N128.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "array_fields_CX_N128.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N128.npz_kx",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N128.npz_ky",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N128.npz_case_id",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N128.npz_N",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N128.npz_gap",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N128.npz_Sx",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N128.npz_Sy",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N128.npz_Y_K",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N128.npz_Phi_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N128.npz_Phi_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N128.npz_Omega_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N128.npz_Omega_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N128.npz_gxx_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N128.npz_gxy_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N128.npz_gxx_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N128.npz_gxy_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N128.npz_Y_src_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N128.npz_Y_src_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N128.npz_KA0",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N128.npz_Y_delta",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CX_N128.npz_positive_q_steps",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "case_N_CX_N128.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "label_imaginary_CX_N128.npz",
+      "category": "input_quality",
+      "status": "PASS",
+      "details": {
+        "value": 5.551115123125783e-17,
+        "limit": 1e-10
+      }
+    },
+    {
+      "name": "finite_fit_data_CX_N128.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "array_file_CY_N128.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "array_fields_CY_N128.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N128.npz_kx",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N128.npz_ky",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N128.npz_case_id",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N128.npz_N",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N128.npz_gap",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N128.npz_Sx",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N128.npz_Sy",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N128.npz_Y_K",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N128.npz_Phi_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N128.npz_Phi_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N128.npz_Omega_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N128.npz_Omega_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N128.npz_gxx_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N128.npz_gxy_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N128.npz_gxx_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N128.npz_gxy_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N128.npz_Y_src_FD",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N128.npz_Y_src_diag",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N128.npz_KA0",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N128.npz_Y_delta",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "field_CY_N128.npz_positive_q_steps",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "case_N_CY_N128.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "label_imaginary_CY_N128.npz",
+      "category": "input_quality",
+      "status": "PASS",
+      "details": {
+        "value": 5.551115123125783e-17,
+        "limit": 1e-10
+      }
+    },
+    {
+      "name": "finite_fit_data_CY_N128.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "stack_shape_32",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "nonzero_label_32",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "scales_32",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": {
+        "column_rms": [
+          0.0006000760777978649,
+          0.003377770029686979,
+          0.01660429870737045
+        ]
+      }
+    },
+    {
+      "name": "stack_shape_64",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "nonzero_label_64",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "scales_64",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": {
+        "column_rms": [
+          0.0006154131962159466,
+          0.0035244584513981075,
+          0.018110597572122453
+        ]
+      }
+    },
+    {
+      "name": "stack_shape_128",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "nonzero_label_128",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "scales_128",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": {
+        "column_rms": [
+          0.000619225687891008,
+          0.0035630793680987353,
+          0.018528283180575564
+        ]
+      }
+    },
+    {
+      "name": "unscaled_full_rank_128",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": {
+        "N": 128,
+        "raw_singular_values": [
+          4.1077667642599405,
+          0.7899436156092714,
+          0.1372838851557142
+        ],
+        "rank": 3,
+        "rcond": 1e-12,
+        "raw_condition_number": 29.92169663322616,
+        "column_rms": [
+          0.000619225687891008,
+          0.0035630793680987353,
+          0.018528283180575564
+        ],
+        "fingerprint": {
+          "N": 128,
+          "X_sha256": "3c3c2a2ae97d447d511c48c5c776e564b2bb9c264ca989beca2277fd37d96a75",
+          "y_real_sha256": "1e2ddc6e8355d01ab3bb6527c447371034d799bdb6ed6b4652a7f25fb137e675",
+          "numerical_code_sha256": {
+            "src/qgeom/q1_fit.py": "4b0b66ba3038573aa3e3b8e32f0c1da9e7980a08bf4004c97ece8ab9b50bb845",
+            "src/qgeom/q1_fit_evaluate.py": "021cd47c508112af921f812819a35722904e7f389478ea5fd713bbca564b944a",
+            "src/qgeom/__init__.py": "e80098a4f0a14aa741da3434c2142ce8d578232a52b5b6459f03a8fcd357a684"
+          },
+          "rcond": 1e-12
+        }
+      }
+    },
+    {
+      "name": "no_unresolved_fit_FULL_N128",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "rank_FULL_N128",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": {
+        "rank": 3
+      }
+    },
+    {
+      "name": "finite_coefficients_FULL_N128",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "restoration_FULL_N128",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": {
+        "value": 1.3246852332536473e-16,
+        "limit": 1e-10
+      }
+    },
+    {
+      "name": "stationarity_FULL_N128",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": {
+        "value": 4.768424660285846e-17,
+        "limit": 1e-10
+      }
+    },
+    {
+      "name": "finite_fit_objective_FULL_N128",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "unscaled_full_rank_64",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": {
+        "N": 64,
+        "raw_singular_values": [
+          2.0075824096223887,
+          0.3906906308471699,
+          0.06821932310364011
+        ],
+        "rank": 3,
+        "rcond": 1e-12,
+        "raw_condition_number": 29.428354288599884,
+        "column_rms": [
+          0.0006154131962159466,
+          0.0035244584513981075,
+          0.018110597572122453
+        ],
+        "fingerprint": {
+          "N": 64,
+          "X_sha256": "86917b408e0826d7847e3155933c5f1ef5e3656b906de917a59370094088b635",
+          "y_real_sha256": "5d205408d09bb2686acf2cf753b4f1cb01fe93a61abc98cb5527e0c1441e55c2",
+          "numerical_code_sha256": {
+            "src/qgeom/q1_fit.py": "4b0b66ba3038573aa3e3b8e32f0c1da9e7980a08bf4004c97ece8ab9b50bb845",
+            "src/qgeom/q1_fit_evaluate.py": "021cd47c508112af921f812819a35722904e7f389478ea5fd713bbca564b944a",
+            "src/qgeom/__init__.py": "e80098a4f0a14aa741da3434c2142ce8d578232a52b5b6459f03a8fcd357a684"
+          },
+          "rcond": 1e-12
+        }
+      }
+    },
+    {
+      "name": "no_unresolved_fit_FULL_N64",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "rank_FULL_N64",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": {
+        "rank": 3
+      }
+    },
+    {
+      "name": "finite_coefficients_FULL_N64",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "restoration_FULL_N64",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": {
+        "value": 9.536487236790373e-17,
+        "limit": 1e-10
+      }
+    },
+    {
+      "name": "stationarity_FULL_N64",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": {
+        "value": 5.510179423251634e-16,
+        "limit": 1e-10
+      }
+    },
+    {
+      "name": "finite_fit_objective_FULL_N64",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "unscaled_full_rank_32",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": {
+        "N": 32,
+        "raw_singular_values": [
+          0.9203036475269063,
+          0.1872150178464409,
+          0.03325959216488173
+        ],
+        "rank": 3,
+        "rcond": 1e-12,
+        "raw_condition_number": 27.670322683590815,
+        "column_rms": [
+          0.0006000760777978649,
+          0.003377770029686979,
+          0.01660429870737045
+        ],
+        "fingerprint": {
+          "N": 32,
+          "X_sha256": "3dd8b5a27b07b032d24ececcb32327a3c48c0269edd2b1385989d2d3caab992d",
+          "y_real_sha256": "a823241ce585612e376712b9dea25f5cfd204941f3b1285298e44a888a4bdbc0",
+          "numerical_code_sha256": {
+            "src/qgeom/q1_fit.py": "4b0b66ba3038573aa3e3b8e32f0c1da9e7980a08bf4004c97ece8ab9b50bb845",
+            "src/qgeom/q1_fit_evaluate.py": "021cd47c508112af921f812819a35722904e7f389478ea5fd713bbca564b944a",
+            "src/qgeom/__init__.py": "e80098a4f0a14aa741da3434c2142ce8d578232a52b5b6459f03a8fcd357a684"
+          },
+          "rcond": 1e-12
+        }
+      }
+    },
+    {
+      "name": "no_unresolved_fit_FULL_N32",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "rank_FULL_N32",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": {
+        "rank": 3
+      }
+    },
+    {
+      "name": "finite_coefficients_FULL_N32",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "restoration_FULL_N32",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": {
+        "value": 1.1798745172419184e-16,
+        "limit": 1e-10
+      }
+    },
+    {
+      "name": "stationarity_FULL_N32",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": {
+        "value": 2.076962100242405e-16,
+        "limit": 1e-10
+      }
+    },
+    {
+      "name": "finite_fit_objective_FULL_N32",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "no_unresolved_fit_DROP_PHI1_N128",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "rank_DROP_PHI1_N128",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": {
+        "rank": 2
+      }
+    },
+    {
+      "name": "finite_coefficients_DROP_PHI1_N128",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "restoration_DROP_PHI1_N128",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": {
+        "value": 1.445752913165551e-16,
+        "limit": 1e-10
+      }
+    },
+    {
+      "name": "stationarity_DROP_PHI1_N128",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": {
+        "value": 4.847342710676257e-16,
+        "limit": 1e-10
+      }
+    },
+    {
+      "name": "finite_fit_objective_DROP_PHI1_N128",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "no_unresolved_fit_DROP_PHI2_N128",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "rank_DROP_PHI2_N128",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": {
+        "rank": 2
+      }
+    },
+    {
+      "name": "finite_coefficients_DROP_PHI2_N128",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "restoration_DROP_PHI2_N128",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": {
+        "value": 1.1331355822932536e-16,
+        "limit": 1e-10
+      }
+    },
+    {
+      "name": "stationarity_DROP_PHI2_N128",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": {
+        "value": 5.534173460692028e-16,
+        "limit": 1e-10
+      }
+    },
+    {
+      "name": "finite_fit_objective_DROP_PHI2_N128",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "no_unresolved_fit_DROP_PHI3_N128",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "rank_DROP_PHI3_N128",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": {
+        "rank": 2
+      }
+    },
+    {
+      "name": "finite_coefficients_DROP_PHI3_N128",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "restoration_DROP_PHI3_N128",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": {
+        "value": 2.2790147794079427e-17,
+        "limit": 1e-10
+      }
+    },
+    {
+      "name": "stationarity_DROP_PHI3_N128",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": {
+        "value": 5.731215142419555e-17,
+        "limit": 1e-10
+      }
+    },
+    {
+      "name": "finite_fit_objective_DROP_PHI3_N128",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "freeze_present_before_diagnostics",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "prediction_finite_own__FULL_N128",
+      "category": "prediction",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "prediction_finite_own__FULL_N64",
+      "category": "prediction",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "prediction_finite_own__FULL_N32",
+      "category": "prediction",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "prediction_finite_own__DROP_PHI1_N128",
+      "category": "prediction",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "prediction_finite_own__DROP_PHI2_N128",
+      "category": "prediction",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "prediction_finite_own__DROP_PHI3_N128",
+      "category": "prediction",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "prediction_finite_cross__FULL_N128__N32",
+      "category": "prediction",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "prediction_finite_cross__FULL_N128__N64",
+      "category": "prediction",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "diagnostic_input_unchanged_C0_32",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "diagnostic_input_unchanged_CX_32",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "diagnostic_input_unchanged_CY_32",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "prediction_finite_diag__FULL_N32",
+      "category": "prediction",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "prediction_finite_source_fd__N32",
+      "category": "prediction",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "prediction_finite_source_diag__N32",
+      "category": "prediction",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "diagnostic_input_unchanged_C0_64",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "diagnostic_input_unchanged_CX_64",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "diagnostic_input_unchanged_CY_64",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "prediction_finite_diag__FULL_N64",
+      "category": "prediction",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "prediction_finite_source_fd__N64",
+      "category": "prediction",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "prediction_finite_source_diag__N64",
+      "category": "prediction",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "diagnostic_input_unchanged_C0_128",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "diagnostic_input_unchanged_CX_128",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "diagnostic_input_unchanged_CY_128",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "prediction_finite_diag__FULL_N128",
+      "category": "prediction",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "prediction_finite_source_fd__N128",
+      "category": "prediction",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "prediction_finite_source_diag__N128",
+      "category": "prediction",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "nested_loss_DROP_PHI1_N128",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": {
+        "fit_id": "DROP_PHI1_N128",
+        "omitted_column": 0,
+        "omitted_feature": "(Sx/Delta)*gxy_FD",
+        "full_pooled_mse": 1.5711712564462054e-08,
+        "ablation_pooled_mse": 4.0072309844484515e-07,
+        "mse_increase": 3.850113858803831e-07,
+        "rounding_tolerance": 3.618042603037751e-14,
+        "source_of_evidence": "same calibration library"
+      }
+    },
+    {
+      "name": "nested_loss_DROP_PHI2_N128",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": {
+        "fit_id": "DROP_PHI2_N128",
+        "omitted_column": 1,
+        "omitted_feature": "(Sy/Delta)*gxx_FD",
+        "full_pooled_mse": 1.5711712564462054e-08,
+        "ablation_pooled_mse": 1.280443346997284e-05,
+        "mse_increase": 1.2788721757408378e-05,
+        "rounding_tolerance": 3.618042603037751e-14,
+        "source_of_evidence": "same calibration library"
+      }
+    },
+    {
+      "name": "nested_loss_DROP_PHI3_N128",
+      "category": "linear_algebra",
+      "status": "PASS",
+      "details": {
+        "fit_id": "DROP_PHI3_N128",
+        "omitted_column": 2,
+        "omitted_feature": "Dx(gxy_FD)",
+        "full_pooled_mse": 1.5711712564462054e-08,
+        "ablation_pooled_mse": 0.00034863052716048627,
+        "mse_increase": 0.0003486148154479218,
+        "rounding_tolerance": 3.618042603037751e-14,
+        "source_of_evidence": "same calibration library"
+      }
+    },
+    {
+      "name": "freeze_unchanged_after_diagnostics",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "ledger_not_written_by_scientific_code",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_src/qgeom/q1_fit.py",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_src/qgeom/q1_fit_evaluate.py",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_tests/test_q1_fit.py",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_scripts/run_task.py",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_scripts/run_cp1.py",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_src/qgeom/__init__.py",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_pyproject.toml",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_workflow/inbox/Q1_2B_review_fit_proposal/audit_saved_return.py",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_workflow/inbox/Q1_2B_review_fit_proposal/HANDOFF.txt",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_workflow/inbox/Q1_2B_review_fit_proposal/INPUTS.json",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_workflow/inbox/Q1_2B_review_fit_proposal/MANIFEST.json",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_workflow/inbox/Q1_2B_review_fit_proposal/Q1_2B_T001_REVIEW.md",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_workflow/inbox/Q1_2B_review_fit_proposal/Q1_2B_T001_REVIEW_AUDIT.json",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_workflow/inbox/Q1_2B_review_fit_proposal/Q1_2B_T001_REVIEW_RECORD.json",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_workflow/inbox/Q1_2B_review_fit_proposal/Q1_2B_T002.md",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_workflow/inbox/Q1_2B_review_fit_proposal/README.md",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_workflow/inbox/Q1_2B_review_fit_proposal/recalculated_array_checks.csv",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_workflow/inbox/Q1_2B_review_fit_proposal/recalculated_grid_convergence.csv",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_workflow/inbox/Q1_2B_review_fit_proposal/recalculated_quality.csv",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_workflow/inbox/Q1_2B_review_fit_proposal/recalculated_q_convergence.csv",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_workflow/inbox/Q1_2B_review_fit_proposal/reconstructed_witnesses.csv",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_workflow/inbox/Q1_2B_review_fit_proposal/evidence/budget_ledger_snapshot.csv",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_workflow/inbox/Q1_2B_review_fit_proposal/evidence/local_report.md",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_workflow/inbox/Q1_2B_review_fit_proposal/evidence/provenance.json",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_workflow/inbox/Q1_2B_review_fit_proposal/evidence/resource_accounting.json",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_workflow/inbox/Q1_2B_review_fit_proposal/evidence/returned_state_snapshot.json",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_workflow/work/Q1_2B_T001/cache/C0_N32.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_workflow/work/Q1_2B_T001/cache/CX_N32.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_workflow/work/Q1_2B_T001/cache/CY_N32.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_workflow/work/Q1_2B_T001/cache/C0_N64.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_workflow/work/Q1_2B_T001/cache/CX_N64.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_workflow/work/Q1_2B_T001/cache/CY_N64.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_workflow/work/Q1_2B_T001/cache/C0_N128.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_workflow/work/Q1_2B_T001/cache/CX_N128.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_workflow/work/Q1_2B_T001/cache/CY_N128.npz",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_configs/Q1_2B_T002.json",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_workflow/inbox/Q1_2B_T002.md",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_workflow/work/Q1_2B_T002/old_file_manifest.json",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_workflow/outbox/Q1_2B_T001/provenance.json",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_workflow/work/Q1_2B_T001/evaluation_plan.json",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_workflow/inbox/Q1_2B_restart/SCOPE_AMENDMENT.md",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_workflow/inbox/Q1_2B_restart/SOURCE_CONTRACT.md",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "post_hash_workflow/inbox/Q1_2B_restart/ANALYTIC_NOTES.md",
+      "category": "integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "new_task_storage",
+      "category": "storage",
+      "status": "PASS",
+      "details": {
+        "bytes": 3023855,
+        "limit": 8388608
+      }
+    },
+    {
+      "name": "project_storage",
+      "category": "storage",
+      "status": "PASS",
+      "details": {
+        "bytes": 81642891,
+        "limit": 104857600
+      }
+    }
+  ],
+  "fits": [
+    {
+      "fit_id": "FULL_N128",
+      "N": 128,
+      "columns": [
+        0,
+        1,
+        2
+      ],
+      "role": "primary",
+      "scaled_coefficients": [
+        0.0006204928572355846,
+        -0.003576132234329194,
+        -0.01867122961799568
+      ],
+      "rank": 3,
+      "scaled_singular_values": [
+        221.7025033688172,
+        221.7025033688171,
+        221.70250336881665
+      ],
+      "scaled_condition_number": 1.0000000000000024,
+      "solver_residual_sums": [
+        0.000772262095968429
+      ],
+      "stationarity": 4.768424660285846e-17,
+      "stationarity_denominator": 3238.6494317727957,
+      "solver": "numpy.linalg.lstsq",
+      "rcond": 1e-12,
+      "beta": [
+        1.0020463772245827,
+        -1.0036633666786445,
+        -1.0077150395439753
+      ],
+      "scales": [
+        0.000619225687891008,
+        0.0035630793680987353,
+        0.018528283180575564
+      ],
+      "retained_scales": [
+        0.000619225687891008,
+        0.0035630793680987353,
+        0.018528283180575564
+      ],
+      "rows": 49152,
+      "restoration": 1.3246852332536473e-16,
+      "restoration_denominator": 4.217037230384758,
+      "objective_mse": 1.5711712564462054e-08,
+      "fingerprint": {
+        "N": 128,
+        "X_sha256": "3c3c2a2ae97d447d511c48c5c776e564b2bb9c264ca989beca2277fd37d96a75",
+        "y_real_sha256": "1e2ddc6e8355d01ab3bb6527c447371034d799bdb6ed6b4652a7f25fb137e675",
+        "numerical_code_sha256": {
+          "src/qgeom/q1_fit.py": "4b0b66ba3038573aa3e3b8e32f0c1da9e7980a08bf4004c97ece8ab9b50bb845",
+          "src/qgeom/q1_fit_evaluate.py": "021cd47c508112af921f812819a35722904e7f389478ea5fd713bbca564b944a",
+          "src/qgeom/__init__.py": "e80098a4f0a14aa741da3434c2142ce8d578232a52b5b6459f03a8fcd357a684"
+        },
+        "rcond": 1e-12
+      },
+      "signed_source_coefficient_error": [
+        0.002046377224582674,
+        -0.0036633666786445307,
+        -0.007715039543975344
+      ],
+      "maximum_absolute_source_coefficient_error": 0.007715039543975344
+    },
+    {
+      "fit_id": "FULL_N64",
+      "N": 64,
+      "columns": [
+        0,
+        1,
+        2
+      ],
+      "role": "resolution_diagnostic",
+      "scaled_coefficients": [
+        0.0006204816950626838,
+        -0.003576062170626823,
+        -0.018665105556241898
+      ],
+      "rank": 3,
+      "scaled_singular_values": [
+        110.85125168440888,
+        110.85125168440841,
+        110.85125168440796
+      ],
+      "scaled_condition_number": 1.0000000000000084,
+      "solver_residual_sums": [
+        0.0030090448408509256
+      ],
+      "stationarity": 5.510179423251634e-16,
+      "stationarity_denominator": 809.5341244498824,
+      "solver": "numpy.linalg.lstsq",
+      "rcond": 1e-12,
+      "beta": [
+        1.0082359281177304,
+        -1.0146416023739038,
+        -1.0306178734252809
+      ],
+      "scales": [
+        0.0006154131962159466,
+        0.0035244584513981075,
+        0.018110597572122453
+      ],
+      "retained_scales": [
+        0.0006154131962159466,
+        0.0035244584513981075,
+        0.018110597572122453
+      ],
+      "rows": 12288,
+      "restoration": 9.536487236790373e-17,
+      "restoration_denominator": 2.1085186151924113,
+      "objective_mse": 2.448766960327926e-07,
+      "fingerprint": {
+        "N": 64,
+        "X_sha256": "86917b408e0826d7847e3155933c5f1ef5e3656b906de917a59370094088b635",
+        "y_real_sha256": "5d205408d09bb2686acf2cf753b4f1cb01fe93a61abc98cb5527e0c1441e55c2",
+        "numerical_code_sha256": {
+          "src/qgeom/q1_fit.py": "4b0b66ba3038573aa3e3b8e32f0c1da9e7980a08bf4004c97ece8ab9b50bb845",
+          "src/qgeom/q1_fit_evaluate.py": "021cd47c508112af921f812819a35722904e7f389478ea5fd713bbca564b944a",
+          "src/qgeom/__init__.py": "e80098a4f0a14aa741da3434c2142ce8d578232a52b5b6459f03a8fcd357a684"
+        },
+        "rcond": 1e-12
+      },
+      "signed_source_coefficient_error": [
+        0.00823592811773044,
+        -0.014641602373903773,
+        -0.030617873425280884
+      ],
+      "maximum_absolute_source_coefficient_error": 0.030617873425280884
+    },
+    {
+      "fit_id": "FULL_N32",
+      "N": 32,
+      "columns": [
+        0,
+        1,
+        2
+      ],
+      "role": "resolution_diagnostic",
+      "scaled_coefficients": [
+        0.0006203014275272762,
+        -0.00357500906768176,
+        -0.018576887821734486
+      ],
+      "rank": 3,
+      "scaled_singular_values": [
+        55.42562584220401,
+        55.425625842204006,
+        55.425625842204
+      ],
+      "scaled_condition_number": 1.0000000000000002,
+      "solver_residual_sums": [
+        0.010880042489488165
+      ],
+      "stationarity": 2.076962100242405e-16,
+      "stationarity_denominator": 201.92222703058425,
+      "solver": "numpy.linalg.lstsq",
+      "rcond": 1e-12,
+      "beta": [
+        1.0337046425907088,
+        -1.0583932701934298,
+        -1.118799905321411
+      ],
+      "scales": [
+        0.0006000760777978649,
+        0.003377770029686979,
+        0.01660429870737045
+      ],
+      "retained_scales": [
+        0.0006000760777978649,
+        0.003377770029686979,
+        0.01660429870737045
+      ],
+      "rows": 3072,
+      "restoration": 1.1798745172419184e-16,
+      "restoration_denominator": 1.0542646181991584,
+      "objective_mse": 3.5416804978802466e-06,
+      "fingerprint": {
+        "N": 32,
+        "X_sha256": "3dd8b5a27b07b032d24ececcb32327a3c48c0269edd2b1385989d2d3caab992d",
+        "y_real_sha256": "a823241ce585612e376712b9dea25f5cfd204941f3b1285298e44a888a4bdbc0",
+        "numerical_code_sha256": {
+          "src/qgeom/q1_fit.py": "4b0b66ba3038573aa3e3b8e32f0c1da9e7980a08bf4004c97ece8ab9b50bb845",
+          "src/qgeom/q1_fit_evaluate.py": "021cd47c508112af921f812819a35722904e7f389478ea5fd713bbca564b944a",
+          "src/qgeom/__init__.py": "e80098a4f0a14aa741da3434c2142ce8d578232a52b5b6459f03a8fcd357a684"
+        },
+        "rcond": 1e-12
+      },
+      "signed_source_coefficient_error": [
+        0.03370464259070882,
+        -0.05839327019342977,
+        -0.11879990532141105
+      ],
+      "maximum_absolute_source_coefficient_error": 0.11879990532141105
+    },
+    {
+      "fit_id": "DROP_PHI1_N128",
+      "N": 128,
+      "columns": [
+        1,
+        2
+      ],
+      "role": "ablation",
+      "scaled_coefficients": [
+        -0.0035761322343291985,
+        -0.018671229617995656
+      ],
+      "rank": 2,
+      "scaled_singular_values": [
+        221.70250336881728,
+        221.70250336881662
+      ],
+      "scaled_condition_number": 1.0000000000000029,
+      "solver_residual_sums": [
+        0.01969634173476112
+      ],
+      "stationarity": 4.847342710676257e-16,
+      "stationarity_denominator": 2643.6424872195225,
+      "solver": "numpy.linalg.lstsq",
+      "rcond": 1e-12,
+      "beta": [
+        0.0,
+        -1.0036633666786459,
+        -1.0077150395439742
+      ],
+      "scales": [
+        0.000619225687891008,
+        0.0035630793680987353,
+        0.018528283180575564
+      ],
+      "retained_scales": [
+        0.0035630793680987353,
+        0.018528283180575564
+      ],
+      "rows": 49152,
+      "restoration": 1.445752913165551e-16,
+      "restoration_denominator": 4.217037230384758,
+      "objective_mse": 4.0072309844484515e-07,
+      "fingerprint": {
+        "N": 128,
+        "X_sha256": "3c3c2a2ae97d447d511c48c5c776e564b2bb9c264ca989beca2277fd37d96a75",
+        "y_real_sha256": "1e2ddc6e8355d01ab3bb6527c447371034d799bdb6ed6b4652a7f25fb137e675",
+        "numerical_code_sha256": {
+          "src/qgeom/q1_fit.py": "4b0b66ba3038573aa3e3b8e32f0c1da9e7980a08bf4004c97ece8ab9b50bb845",
+          "src/qgeom/q1_fit_evaluate.py": "021cd47c508112af921f812819a35722904e7f389478ea5fd713bbca564b944a",
+          "src/qgeom/__init__.py": "e80098a4f0a14aa741da3434c2142ce8d578232a52b5b6459f03a8fcd357a684"
+        },
+        "rcond": 1e-12
+      },
+      "signed_source_coefficient_error": [
+        -1.0,
+        -0.003663366678645863,
+        -0.007715039543974234
+      ],
+      "maximum_absolute_source_coefficient_error": 1.0
+    },
+    {
+      "fit_id": "DROP_PHI2_N128",
+      "N": 128,
+      "columns": [
+        0,
+        2
+      ],
+      "role": "ablation",
+      "scaled_coefficients": [
+        0.0006204928572355846,
+        -0.018671229617995652
+      ],
+      "rank": 2,
+      "scaled_singular_values": [
+        221.7025033688173,
+        221.70250336881722
+      ],
+      "scaled_condition_number": 1.0000000000000004,
+      "solver_residual_sums": [
+        0.6293635139161065
+      ],
+      "stationarity": 5.534173460692028e-16,
+      "stationarity_denominator": 2620.7677108122202,
+      "solver": "numpy.linalg.lstsq",
+      "rcond": 1e-12,
+      "beta": [
+        1.0020463772245827,
+        0.0,
+        -1.007715039543974
+      ],
+      "scales": [
+        0.000619225687891008,
+        0.0035630793680987353,
+        0.018528283180575564
+      ],
+      "retained_scales": [
+        0.000619225687891008,
+        0.018528283180575564
+      ],
+      "rows": 49152,
+      "restoration": 1.1331355822932536e-16,
+      "restoration_denominator": 4.217037230384758,
+      "objective_mse": 1.280443346997284e-05,
+      "fingerprint": {
+        "N": 128,
+        "X_sha256": "3c3c2a2ae97d447d511c48c5c776e564b2bb9c264ca989beca2277fd37d96a75",
+        "y_real_sha256": "1e2ddc6e8355d01ab3bb6527c447371034d799bdb6ed6b4652a7f25fb137e675",
+        "numerical_code_sha256": {
+          "src/qgeom/q1_fit.py": "4b0b66ba3038573aa3e3b8e32f0c1da9e7980a08bf4004c97ece8ab9b50bb845",
+          "src/qgeom/q1_fit_evaluate.py": "021cd47c508112af921f812819a35722904e7f389478ea5fd713bbca564b944a",
+          "src/qgeom/__init__.py": "e80098a4f0a14aa741da3434c2142ce8d578232a52b5b6459f03a8fcd357a684"
+        },
+        "rcond": 1e-12
+      },
+      "signed_source_coefficient_error": [
+        0.002046377224582674,
+        1.0,
+        -0.007715039543974012
+      ],
+      "maximum_absolute_source_coefficient_error": 1.0
+    },
+    {
+      "fit_id": "DROP_PHI3_N128",
+      "N": 128,
+      "columns": [
+        0,
+        1
+      ],
+      "role": "ablation",
+      "scaled_coefficients": [
+        0.0006204928572355846,
+        -0.0035761322343291968
+      ],
+      "rank": 2,
+      "scaled_singular_values": [
+        221.7025033688172,
+        221.70250336881665
+      ],
+      "scaled_condition_number": 1.0000000000000024,
+      "solver_residual_sums": [
+        17.135887670992247
+      ],
+      "stationarity": 5.731215142419555e-17,
+      "stationarity_denominator": 1574.4835980983353,
+      "solver": "numpy.linalg.lstsq",
+      "rcond": 1e-12,
+      "beta": [
+        1.0020463772245827,
+        -1.0036633666786452,
+        0.0
+      ],
+      "scales": [
+        0.000619225687891008,
+        0.0035630793680987353,
+        0.018528283180575564
+      ],
+      "retained_scales": [
+        0.000619225687891008,
+        0.0035630793680987353
+      ],
+      "rows": 49152,
+      "restoration": 2.2790147794079427e-17,
+      "restoration_denominator": 4.217037230384758,
+      "objective_mse": 0.00034863052716048627,
+      "fingerprint": {
+        "N": 128,
+        "X_sha256": "3c3c2a2ae97d447d511c48c5c776e564b2bb9c264ca989beca2277fd37d96a75",
+        "y_real_sha256": "1e2ddc6e8355d01ab3bb6527c447371034d799bdb6ed6b4652a7f25fb137e675",
+        "numerical_code_sha256": {
+          "src/qgeom/q1_fit.py": "4b0b66ba3038573aa3e3b8e32f0c1da9e7980a08bf4004c97ece8ab9b50bb845",
+          "src/qgeom/q1_fit_evaluate.py": "021cd47c508112af921f812819a35722904e7f389478ea5fd713bbca564b944a",
+          "src/qgeom/__init__.py": "e80098a4f0a14aa741da3434c2142ce8d578232a52b5b6459f03a8fcd357a684"
+        },
+        "rcond": 1e-12
+      },
+      "signed_source_coefficient_error": [
+        0.002046377224582674,
+        -0.003663366678645197,
+        1.0
+      ],
+      "maximum_absolute_source_coefficient_error": 1.0
+    }
+  ],
+  "conditioning": [
+    {
+      "N": 128,
+      "raw_singular_values": [
+        4.1077667642599405,
+        0.7899436156092714,
+        0.1372838851557142
+      ],
+      "rank": 3,
+      "rcond": 1e-12,
+      "raw_condition_number": 29.92169663322616,
+      "column_rms": [
+        0.000619225687891008,
+        0.0035630793680987353,
+        0.018528283180575564
+      ],
+      "fingerprint": {
+        "N": 128,
+        "X_sha256": "3c3c2a2ae97d447d511c48c5c776e564b2bb9c264ca989beca2277fd37d96a75",
+        "y_real_sha256": "1e2ddc6e8355d01ab3bb6527c447371034d799bdb6ed6b4652a7f25fb137e675",
+        "numerical_code_sha256": {
+          "src/qgeom/q1_fit.py": "4b0b66ba3038573aa3e3b8e32f0c1da9e7980a08bf4004c97ece8ab9b50bb845",
+          "src/qgeom/q1_fit_evaluate.py": "021cd47c508112af921f812819a35722904e7f389478ea5fd713bbca564b944a",
+          "src/qgeom/__init__.py": "e80098a4f0a14aa741da3434c2142ce8d578232a52b5b6459f03a8fcd357a684"
+        },
+        "rcond": 1e-12
+      }
+    },
+    {
+      "N": 64,
+      "raw_singular_values": [
+        2.0075824096223887,
+        0.3906906308471699,
+        0.06821932310364011
+      ],
+      "rank": 3,
+      "rcond": 1e-12,
+      "raw_condition_number": 29.428354288599884,
+      "column_rms": [
+        0.0006154131962159466,
+        0.0035244584513981075,
+        0.018110597572122453
+      ],
+      "fingerprint": {
+        "N": 64,
+        "X_sha256": "86917b408e0826d7847e3155933c5f1ef5e3656b906de917a59370094088b635",
+        "y_real_sha256": "5d205408d09bb2686acf2cf753b4f1cb01fe93a61abc98cb5527e0c1441e55c2",
+        "numerical_code_sha256": {
+          "src/qgeom/q1_fit.py": "4b0b66ba3038573aa3e3b8e32f0c1da9e7980a08bf4004c97ece8ab9b50bb845",
+          "src/qgeom/q1_fit_evaluate.py": "021cd47c508112af921f812819a35722904e7f389478ea5fd713bbca564b944a",
+          "src/qgeom/__init__.py": "e80098a4f0a14aa741da3434c2142ce8d578232a52b5b6459f03a8fcd357a684"
+        },
+        "rcond": 1e-12
+      }
+    },
+    {
+      "N": 32,
+      "raw_singular_values": [
+        0.9203036475269063,
+        0.1872150178464409,
+        0.03325959216488173
+      ],
+      "rank": 3,
+      "rcond": 1e-12,
+      "raw_condition_number": 27.670322683590815,
+      "column_rms": [
+        0.0006000760777978649,
+        0.003377770029686979,
+        0.01660429870737045
+      ],
+      "fingerprint": {
+        "N": 32,
+        "X_sha256": "3dd8b5a27b07b032d24ececcb32327a3c48c0269edd2b1385989d2d3caab992d",
+        "y_real_sha256": "a823241ce585612e376712b9dea25f5cfd204941f3b1285298e44a888a4bdbc0",
+        "numerical_code_sha256": {
+          "src/qgeom/q1_fit.py": "4b0b66ba3038573aa3e3b8e32f0c1da9e7980a08bf4004c97ece8ab9b50bb845",
+          "src/qgeom/q1_fit_evaluate.py": "021cd47c508112af921f812819a35722904e7f389478ea5fd713bbca564b944a",
+          "src/qgeom/__init__.py": "e80098a4f0a14aa741da3434c2142ce8d578232a52b5b6459f03a8fcd357a684"
+        },
+        "rcond": 1e-12
+      }
+    }
+  ],
+  "evaluations": [
+    {
+      "category": "own_grid_calibration",
+      "fit_id": "FULL_N128",
+      "N": 128,
+      "case_id": "C0",
+      "prediction_key": "own__FULL_N128",
+      "start": 0,
+      "stop": 16384,
+      "relative_l2": 0.006705743912534625,
+      "absolute_rms": 0.00012520729948046526,
+      "maximum_absolute": 0.0011213498948883793,
+      "label_l2": 2.389971126625067,
+      "label_rms": 0.01867164942675834,
+      "mse": 1.5676867843190918e-08,
+      "rows": 16384
+    },
+    {
+      "category": "own_grid_calibration",
+      "fit_id": "FULL_N128",
+      "N": 128,
+      "case_id": "CX",
+      "prediction_key": "own__FULL_N128",
+      "start": 16384,
+      "stop": 32768,
+      "relative_l2": 0.006695254293773709,
+      "absolute_rms": 0.00012521835553135142,
+      "maximum_absolute": 0.0011213498948867695,
+      "label_l2": 2.39392692267391,
+      "label_rms": 0.01870255408338992,
+      "mse": 1.567963656197593e-08,
+      "rows": 16384
+    },
+    {
+      "category": "own_grid_calibration",
+      "fit_id": "FULL_N128",
+      "N": 128,
+      "case_id": "CY",
+      "prediction_key": "own__FULL_N128",
+      "start": 32768,
+      "stop": 49152,
+      "relative_l2": 0.006385295894364359,
+      "absolute_rms": 0.00012561302993009647,
+      "maximum_absolute": 0.001198231599517402,
+      "label_l2": 2.518045850505245,
+      "label_rms": 0.01967223320707222,
+      "mse": 1.577863328821931e-08,
+      "rows": 16384
+    },
+    {
+      "category": "own_grid_calibration",
+      "fit_id": "FULL_N128",
+      "N": 128,
+      "case_id": "POOLED",
+      "prediction_key": "own__FULL_N128",
+      "start": 0,
+      "stop": 49152,
+      "relative_l2": 0.006589840824400712,
+      "absolute_rms": 0.00012534637036812056,
+      "maximum_absolute": 0.001198231599517402,
+      "label_l2": 4.217037230384756,
+      "label_rms": 0.019021152969885265,
+      "mse": 1.5711712564462054e-08,
+      "rows": 49152
+    },
+    {
+      "category": "own_grid_calibration",
+      "fit_id": "FULL_N64",
+      "N": 64,
+      "case_id": "C0",
+      "prediction_key": "own__FULL_N64",
+      "start": 0,
+      "stop": 4096,
+      "relative_l2": 0.026472987158973404,
+      "absolute_rms": 0.0004942943355114344,
+      "maximum_absolute": 0.004264839022822792,
+      "label_l2": 1.1949855633125523,
+      "label_rms": 0.018671649426758634,
+      "mse": 2.4432689011869056e-07,
+      "rows": 4096
+    },
+    {
+      "category": "own_grid_calibration",
+      "fit_id": "FULL_N64",
+      "N": 64,
+      "case_id": "CX",
+      "prediction_key": "own__FULL_N64",
+      "start": 4096,
+      "stop": 8192,
+      "relative_l2": 0.026431639633380518,
+      "absolute_rms": 0.0004943391697559791,
+      "maximum_absolute": 0.004264839022822736,
+      "label_l2": 1.1969634613369737,
+      "label_rms": 0.018702554083390215,
+      "mse": 2.4437121475503074e-07,
+      "rows": 4096
+    },
+    {
+      "category": "own_grid_calibration",
+      "fit_id": "FULL_N64",
+      "N": 64,
+      "case_id": "CY",
+      "prediction_key": "own__FULL_N64",
+      "start": 8192,
+      "stop": 12288,
+      "relative_l2": 0.025208896886171228,
+      "absolute_rms": 0.0004959152984378044,
+      "maximum_absolute": 0.00456826711956107,
+      "label_l2": 1.2590229252526408,
+      "label_rms": 0.019672233207072513,
+      "mse": 2.4593198322465656e-07,
+      "rows": 4096
+    },
+    {
+      "category": "own_grid_calibration",
+      "fit_id": "FULL_N64",
+      "N": 64,
+      "case_id": "POOLED",
+      "prediction_key": "own__FULL_N64",
+      "start": 0,
+      "stop": 12288,
+      "relative_l2": 0.026015782330450828,
+      "absolute_rms": 0.000494850175338751,
+      "maximum_absolute": 0.00456826711956107,
+      "label_l2": 2.1085186151924122,
+      "label_rms": 0.019021152969885557,
+      "mse": 2.448766960327926e-07,
+      "rows": 12288
+    },
+    {
+      "category": "own_grid_calibration",
+      "fit_id": "FULL_N32",
+      "N": 32,
+      "case_id": "C0",
+      "prediction_key": "own__FULL_N32",
+      "start": 0,
+      "stop": 1024,
+      "relative_l2": 0.10067180810974885,
+      "absolute_rms": 0.0018797184408176027,
+      "maximum_absolute": 0.015470421019881622,
+      "label_l2": 0.597495875315846,
+      "label_rms": 0.018671746103620192,
+      "mse": 3.5333414167497597e-06,
+      "rows": 1024
+    },
+    {
+      "category": "own_grid_calibration",
+      "fit_id": "FULL_N32",
+      "N": 32,
+      "case_id": "CX",
+      "prediction_key": "own__FULL_N32",
+      "start": 1024,
+      "stop": 2048,
+      "relative_l2": 0.10051552467247821,
+      "absolute_rms": 0.0018799067177409352,
+      "maximum_absolute": 0.015470421019881497,
+      "label_l2": 0.5984848128060493,
+      "label_rms": 0.018702650400189025,
+      "mse": 3.534049267407496e-06,
+      "rows": 1024
+    },
+    {
+      "category": "own_grid_calibration",
+      "fit_id": "FULL_N32",
+      "N": 32,
+      "case_id": "CY",
+      "prediction_key": "own__FULL_N32",
+      "start": 2048,
+      "stop": 3072,
+      "relative_l2": 0.0958795322892129,
+      "absolute_rms": 0.0018861735894353635,
+      "maximum_absolute": 0.016862052721476478,
+      "label_l2": 0.6295144899108176,
+      "label_rms": 0.01967232780971306,
+      "mse": 3.5576508094834835e-06,
+      "rows": 1024
+    },
+    {
+      "category": "own_grid_calibration",
+      "fit_id": "FULL_N32",
+      "N": 32,
+      "case_id": "POOLED",
+      "prediction_key": "own__FULL_N32",
+      "start": 0,
+      "stop": 3072,
+      "relative_l2": 0.09893857799752614,
+      "absolute_rms": 0.0018819353065077041,
+      "maximum_absolute": 0.016862052721476478,
+      "label_l2": 1.054264618199159,
+      "label_rms": 0.019021248784824446,
+      "mse": 3.5416804978802466e-06,
+      "rows": 3072
+    },
+    {
+      "category": "own_grid_calibration",
+      "fit_id": "DROP_PHI1_N128",
+      "N": 128,
+      "case_id": "C0",
+      "prediction_key": "own__DROP_PHI1_N128",
+      "start": 0,
+      "stop": 16384,
+      "relative_l2": 0.006705743912534627,
+      "absolute_rms": 0.00012520729948046526,
+      "maximum_absolute": 0.0011213498948885459,
+      "label_l2": 2.389971126625067,
+      "label_rms": 0.01867164942675834,
+      "mse": 1.5676867843190914e-08,
+      "rows": 16384
+    },
+    {
+      "category": "own_grid_calibration",
+      "fit_id": "DROP_PHI1_N128",
+      "N": 128,
+      "case_id": "CX",
+      "prediction_key": "own__DROP_PHI1_N128",
+      "start": 16384,
+      "stop": 32768,
+      "relative_l2": 0.05785280871227925,
+      "absolute_rms": 0.0010819952838174135,
+      "maximum_absolute": 0.007876347384458828,
+      "label_l2": 2.39392692267391,
+      "label_rms": 0.01870255408338992,
+      "mse": 1.1707137942031252e-06,
+      "rows": 16384
+    },
+    {
+      "category": "own_grid_calibration",
+      "fit_id": "DROP_PHI1_N128",
+      "N": 128,
+      "case_id": "CY",
+      "prediction_key": "own__DROP_PHI1_N128",
+      "start": 32768,
+      "stop": 49152,
+      "relative_l2": 0.006385295894364361,
+      "absolute_rms": 0.00012561302993009652,
+      "maximum_absolute": 0.0011982315995174853,
+      "label_l2": 2.518045850505245,
+      "label_rms": 0.01967223320707222,
+      "mse": 1.5778633288219326e-08,
+      "rows": 16384
+    },
+    {
+      "category": "own_grid_calibration",
+      "fit_id": "DROP_PHI1_N128",
+      "N": 128,
+      "case_id": "POOLED",
+      "prediction_key": "own__DROP_PHI1_N128",
+      "start": 0,
+      "stop": 49152,
+      "relative_l2": 0.03328015575238248,
+      "absolute_rms": 0.0006330269334276743,
+      "maximum_absolute": 0.007876347384458828,
+      "label_l2": 4.217037230384756,
+      "label_rms": 0.019021152969885265,
+      "mse": 4.0072309844484515e-07,
+      "rows": 49152
+    },
+    {
+      "category": "own_grid_calibration",
+      "fit_id": "DROP_PHI2_N128",
+      "N": 128,
+      "case_id": "C0",
+      "prediction_key": "own__DROP_PHI2_N128",
+      "start": 0,
+      "stop": 16384,
+      "relative_l2": 0.006705743912534636,
+      "absolute_rms": 0.00012520729948046537,
+      "maximum_absolute": 0.0011213498948885736,
+      "label_l2": 2.389971126625067,
+      "label_rms": 0.01867164942675834,
+      "mse": 1.5676867843190944e-08,
+      "rows": 16384
+    },
+    {
+      "category": "own_grid_calibration",
+      "fit_id": "DROP_PHI2_N128",
+      "N": 128,
+      "case_id": "CX",
+      "prediction_key": "own__DROP_PHI2_N128",
+      "start": 16384,
+      "stop": 32768,
+      "relative_l2": 0.006695254293773711,
+      "absolute_rms": 0.00012521835553135148,
+      "maximum_absolute": 0.0011213498948869638,
+      "label_l2": 2.39392692267391,
+      "label_rms": 0.01870255408338992,
+      "mse": 1.5679636561975942e-08,
+      "rows": 16384
+    },
+    {
+      "category": "own_grid_calibration",
+      "fit_id": "DROP_PHI2_N128",
+      "N": 128,
+      "case_id": "CY",
+      "prediction_key": "own__DROP_PHI2_N128",
+      "start": 32768,
+      "stop": 49152,
+      "relative_l2": 0.3149269441124342,
+      "absolute_rms": 0.006195316287770412,
+      "maximum_absolute": 0.06249999999999999,
+      "label_l2": 2.518045850505245,
+      "label_rms": 0.01967223320707222,
+      "mse": 3.838194390551335e-05,
+      "rows": 16384
+    },
+    {
+      "category": "own_grid_calibration",
+      "fit_id": "DROP_PHI2_N128",
+      "N": 128,
+      "case_id": "POOLED",
+      "prediction_key": "own__DROP_PHI2_N128",
+      "start": 0,
+      "stop": 49152,
+      "relative_l2": 0.18812362806226154,
+      "absolute_rms": 0.0035783283066220797,
+      "maximum_absolute": 0.06249999999999999,
+      "label_l2": 4.217037230384756,
+      "label_rms": 0.019021152969885265,
+      "mse": 1.280443346997284e-05,
+      "rows": 49152
+    },
+    {
+      "category": "own_grid_calibration",
+      "fit_id": "DROP_PHI3_N128",
+      "N": 128,
+      "case_id": "C0",
+      "prediction_key": "own__DROP_PHI3_N128",
+      "start": 0,
+      "stop": 16384,
+      "relative_l2": 1.0,
+      "absolute_rms": 0.01867164942675834,
+      "maximum_absolute": 0.16010570864481632,
+      "label_l2": 2.389971126625067,
+      "label_rms": 0.01867164942675834,
+      "mse": 0.00034863049231576503,
+      "rows": 16384
+    },
+    {
+      "category": "own_grid_calibration",
+      "fit_id": "DROP_PHI3_N128",
+      "N": 128,
+      "case_id": "CX",
+      "prediction_key": "own__DROP_PHI3_N128",
+      "start": 16384,
+      "stop": 32768,
+      "relative_l2": 0.9983475742216024,
+      "absolute_rms": 0.018671649500900656,
+      "maximum_absolute": 0.16010570864481635,
+      "label_l2": 2.39392692267391,
+      "label_rms": 0.01870255408338992,
+      "mse": 0.00034863049508448377,
+      "rows": 16384
+    },
+    {
+      "category": "own_grid_calibration",
+      "fit_id": "DROP_PHI3_N128",
+      "N": 128,
+      "case_id": "CY",
+      "prediction_key": "own__DROP_PHI3_N128",
+      "start": 32768,
+      "stop": 49152,
+      "relative_l2": 0.9491373935714796,
+      "absolute_rms": 0.018671652151890844,
+      "maximum_absolute": 0.1601434146584485,
+      "label_l2": 2.518045850505245,
+      "label_rms": 0.01967223320707222,
+      "mse": 0.00034863059408120995,
+      "rows": 16384
+    },
+    {
+      "category": "own_grid_calibration",
+      "fit_id": "DROP_PHI3_N128",
+      "N": 128,
+      "case_id": "POOLED",
+      "prediction_key": "own__DROP_PHI3_N128",
+      "start": 0,
+      "stop": 49152,
+      "relative_l2": 0.9816255822878558,
+      "absolute_rms": 0.01867165035984999,
+      "maximum_absolute": 0.1601434146584485,
+      "label_l2": 4.217037230384756,
+      "label_rms": 0.019021152969885265,
+      "mse": 0.00034863052716048627,
+      "rows": 49152
+    },
+    {
+      "category": "cross_resolution_calibration",
+      "fit_id": "FULL_N128",
+      "N": 32,
+      "case_id": "C0",
+      "prediction_key": "cross__FULL_N128__N32",
+      "start": 0,
+      "stop": 1024,
+      "relative_l2": 0.14104349141281525,
+      "absolute_rms": 0.002633528261228221,
+      "maximum_absolute": 0.02772425241066459,
+      "label_l2": 0.597495875315846,
+      "label_rms": 0.018671746103620192,
+      "mse": 6.935471102687737e-06,
+      "rows": 1024
+    },
+    {
+      "category": "cross_resolution_calibration",
+      "fit_id": "FULL_N128",
+      "N": 32,
+      "case_id": "CX",
+      "prediction_key": "cross__FULL_N128__N32",
+      "start": 1024,
+      "stop": 2048,
+      "relative_l2": 0.14082860641291436,
+      "absolute_rms": 0.0026338681920865577,
+      "maximum_absolute": 0.027724252410664674,
+      "label_l2": 0.5984848128060493,
+      "label_rms": 0.018702650400189025,
+      "mse": 6.937261653285312e-06,
+      "rows": 1024
+    },
+    {
+      "category": "cross_resolution_calibration",
+      "fit_id": "FULL_N128",
+      "N": 32,
+      "case_id": "CY",
+      "prediction_key": "cross__FULL_N128__N32",
+      "start": 2048,
+      "stop": 3072,
+      "relative_l2": 0.13508822789294228,
+      "absolute_rms": 0.002657499902343182,
+      "maximum_absolute": 0.030458135172166223,
+      "label_l2": 0.6295144899108176,
+      "label_rms": 0.01967232780971306,
+      "mse": 7.062305730954022e-06,
+      "rows": 1024
+    },
+    {
+      "category": "cross_resolution_calibration",
+      "fit_id": "FULL_N128",
+      "N": 64,
+      "case_id": "C0",
+      "prediction_key": "cross__FULL_N128__N64",
+      "start": 0,
+      "stop": 4096,
+      "relative_l2": 0.034558781352852605,
+      "absolute_rms": 0.0006452694500364668,
+      "maximum_absolute": 0.007589821811024938,
+      "label_l2": 1.1949855633125523,
+      "label_rms": 0.018671649426758634,
+      "mse": 4.163726631503643e-07,
+      "rows": 4096
+    },
+    {
+      "category": "cross_resolution_calibration",
+      "fit_id": "FULL_N128",
+      "N": 64,
+      "case_id": "CX",
+      "prediction_key": "cross__FULL_N128__N64",
+      "start": 4096,
+      "stop": 8192,
+      "relative_l2": 0.03450531506515448,
+      "absolute_rms": 0.0006453375211704706,
+      "maximum_absolute": 0.0075898218110249105,
+      "label_l2": 1.1969634613369737,
+      "label_rms": 0.018702554083390215,
+      "mse": 4.1646051623044747e-07,
+      "rows": 4096
+    },
+    {
+      "category": "cross_resolution_calibration",
+      "fit_id": "FULL_N128",
+      "N": 64,
+      "case_id": "CY",
+      "prediction_key": "cross__FULL_N128__N64",
+      "start": 8192,
+      "stop": 12288,
+      "relative_l2": 0.03304028487933604,
+      "absolute_rms": 0.00064997618937441,
+      "maximum_absolute": 0.00834719874040718,
+      "label_l2": 1.2590229252526408,
+      "label_rms": 0.019672233207072513,
+      "mse": 4.2246904675367883e-07,
+      "rows": 4096
+    },
+    {
+      "category": "fixed_fit_analytic_diagnostic",
+      "fit_id": "FULL_N32",
+      "N": 32,
+      "case_id": "C0",
+      "prediction_key": "diag__FULL_N32",
+      "start": 0,
+      "stop": 1024,
+      "relative_l2": 0.11879990532141119,
+      "absolute_rms": 0.0022182016692955074,
+      "maximum_absolute": 0.019020543028421655,
+      "label_l2": 0.597495875315846,
+      "label_rms": 0.018671746103620192,
+      "mse": 4.920418645665376e-06,
+      "rows": 1024
+    },
+    {
+      "category": "fixed_fit_analytic_diagnostic",
+      "fit_id": "FULL_N32",
+      "N": 32,
+      "case_id": "CX",
+      "prediction_key": "diag__FULL_N32",
+      "start": 1024,
+      "stop": 2048,
+      "relative_l2": 0.11861941294424284,
+      "absolute_rms": 0.002218497410971832,
+      "maximum_absolute": 0.019020543028421655,
+      "label_l2": 0.5984848128060493,
+      "label_rms": 0.018702650400189025,
+      "mse": 4.921730762488722e-06,
+      "rows": 1024
+    },
+    {
+      "category": "fixed_fit_analytic_diagnostic",
+      "fit_id": "FULL_N32",
+      "N": 32,
+      "case_id": "CY",
+      "prediction_key": "diag__FULL_N32",
+      "start": 2048,
+      "stop": 3072,
+      "relative_l2": 0.11424658316475794,
+      "absolute_rms": 0.0022474962351567624,
+      "maximum_absolute": 0.02128362919345053,
+      "label_l2": 0.6295144899108176,
+      "label_rms": 0.01967232780971306,
+      "mse": 5.051239327043821e-06,
+      "rows": 1024
+    },
+    {
+      "category": "unfitted_source_numeric",
+      "fit_id": "SOURCE",
+      "N": 32,
+      "case_id": "C0",
+      "prediction_key": "source_fd__N32",
+      "start": 0,
+      "stop": 1024,
+      "relative_l2": 0.14593087539218907,
+      "absolute_rms": 0.00272478425400199,
+      "maximum_absolute": 0.02873776131909339,
+      "label_l2": 0.597495875315846,
+      "label_rms": 0.018671746103620192,
+      "mse": 7.424449230857183e-06,
+      "rows": 1024
+    },
+    {
+      "category": "unfitted_source_numeric",
+      "fit_id": "SOURCE",
+      "N": 32,
+      "case_id": "CX",
+      "prediction_key": "source_fd__N32",
+      "start": 1024,
+      "stop": 2048,
+      "relative_l2": 0.1457087233517116,
+      "absolute_rms": 0.002725139313104924,
+      "maximum_absolute": 0.028737761319093502,
+      "label_l2": 0.5984848128060493,
+      "label_rms": 0.018702650400189025,
+      "mse": 7.426384275829977e-06,
+      "rows": 1024
+    },
+    {
+      "category": "unfitted_source_numeric",
+      "fit_id": "SOURCE",
+      "N": 32,
+      "case_id": "CY",
+      "prediction_key": "source_fd__N32",
+      "start": 2048,
+      "stop": 3072,
+      "relative_l2": 0.1398177008567736,
+      "absolute_rms": 0.0027505396448548472,
+      "maximum_absolute": 0.03143845761020439,
+      "label_l2": 0.6295144899108176,
+      "label_rms": 0.01967232780971306,
+      "mse": 7.565468337918229e-06,
+      "rows": 1024
+    },
+    {
+      "category": "unfitted_source_analytic",
+      "fit_id": "SOURCE",
+      "N": 32,
+      "case_id": "C0",
+      "prediction_key": "source_diag__N32",
+      "start": 0,
+      "stop": 1024,
+      "relative_l2": 6.679298171277574e-16,
+      "absolute_rms": 1.2471415960446948e-17,
+      "maximum_absolute": 1.3877787807814457e-16,
+      "label_l2": 0.597495875315846,
+      "label_rms": 0.018671746103620192,
+      "mse": 1.5553621605849088e-34,
+      "rows": 1024
+    },
+    {
+      "category": "unfitted_source_analytic",
+      "fit_id": "SOURCE",
+      "N": 32,
+      "case_id": "CX",
+      "prediction_key": "source_diag__N32",
+      "start": 1024,
+      "stop": 2048,
+      "relative_l2": 6.387929060996396e-16,
+      "absolute_rms": 1.1947120400902344e-17,
+      "maximum_absolute": 1.3882123939089718e-16,
+      "label_l2": 0.5984848128060493,
+      "label_rms": 0.018702650400189025,
+      "mse": 1.4273368587365698e-34,
+      "rows": 1024
+    },
+    {
+      "category": "unfitted_source_analytic",
+      "fit_id": "SOURCE",
+      "N": 32,
+      "case_id": "CY",
+      "prediction_key": "source_diag__N32",
+      "start": 2048,
+      "stop": 3072,
+      "relative_l2": 6.582074093712232e-16,
+      "absolute_rms": 1.2948471923932696e-17,
+      "maximum_absolute": 1.6653345369377348e-16,
+      "label_l2": 0.6295144899108176,
+      "label_rms": 0.01967232780971306,
+      "mse": 1.6766292516487327e-34,
+      "rows": 1024
+    },
+    {
+      "category": "fixed_fit_analytic_diagnostic",
+      "fit_id": "FULL_N64",
+      "N": 64,
+      "case_id": "C0",
+      "prediction_key": "diag__FULL_N64",
+      "start": 0,
+      "stop": 4096,
+      "relative_l2": 0.030617873425281047,
+      "absolute_rms": 0.000571686198789717,
+      "maximum_absolute": 0.004902096321951932,
+      "label_l2": 1.1949855633125523,
+      "label_rms": 0.018671649426758634,
+      "mse": 3.268251098866358e-07,
+      "rows": 4096
+    },
+    {
+      "category": "fixed_fit_analytic_diagnostic",
+      "fit_id": "FULL_N64",
+      "N": 64,
+      "case_id": "CX",
+      "prediction_key": "diag__FULL_N64",
+      "start": 4096,
+      "stop": 8192,
+      "relative_l2": 0.030570943125943623,
+      "absolute_rms": 0.0005717547171932066,
+      "maximum_absolute": 0.004902096321951932,
+      "label_l2": 1.1969634613369737,
+      "label_rms": 0.018702554083390215,
+      "mse": 3.269034566326837e-07,
+      "rows": 4096
+    },
+    {
+      "category": "fixed_fit_analytic_diagnostic",
+      "fit_id": "FULL_N64",
+      "N": 64,
+      "case_id": "CY",
+      "prediction_key": "diag__FULL_N64",
+      "start": 8192,
+      "stop": 12288,
+      "relative_l2": 0.029423958946584918,
+      "absolute_rms": 0.0005788349822725463,
+      "maximum_absolute": 0.005469545407376819,
+      "label_l2": 1.2590229252526408,
+      "label_rms": 0.019672233207072513,
+      "mse": 3.35049936702459e-07,
+      "rows": 4096
+    },
+    {
+      "category": "unfitted_source_numeric",
+      "fit_id": "SOURCE",
+      "N": 64,
+      "case_id": "C0",
+      "prediction_key": "source_fd__N64",
+      "start": 0,
+      "stop": 4096,
+      "relative_l2": 0.039784190197844245,
+      "absolute_rms": 0.000742836452101635,
+      "maximum_absolute": 0.008709874195239109,
+      "label_l2": 1.1949855633125523,
+      "label_rms": 0.018671649426758634,
+      "mse": 5.518059945709447e-07,
+      "rows": 4096
+    },
+    {
+      "category": "unfitted_source_numeric",
+      "fit_id": "SOURCE",
+      "N": 64,
+      "case_id": "CX",
+      "prediction_key": "source_fd__N64",
+      "start": 4096,
+      "stop": 8192,
+      "relative_l2": 0.03972281827684483,
+      "absolute_rms": 0.0007429181571673711,
+      "maximum_absolute": 0.008709874195239053,
+      "label_l2": 1.1969634613369737,
+      "label_rms": 0.018702554083390215,
+      "mse": 5.519273882489628e-07,
+      "rows": 4096
+    },
+    {
+      "category": "unfitted_source_numeric",
+      "fit_id": "SOURCE",
+      "N": 64,
+      "case_id": "CY",
+      "prediction_key": "source_fd__N64",
+      "start": 8192,
+      "stop": 12288,
+      "relative_l2": 0.038087503639535183,
+      "absolute_rms": 0.0007492662538721596,
+      "maximum_absolute": 0.009636488560004514,
+      "label_l2": 1.2590229252526408,
+      "label_rms": 0.019672233207072513,
+      "mse": 5.613999191916195e-07,
+      "rows": 4096
+    },
+    {
+      "category": "unfitted_source_analytic",
+      "fit_id": "SOURCE",
+      "N": 64,
+      "case_id": "C0",
+      "prediction_key": "source_diag__N64",
+      "start": 0,
+      "stop": 4096,
+      "relative_l2": 6.792839807738785e-16,
+      "absolute_rms": 1.268335235022291e-17,
+      "maximum_absolute": 1.6711069443220836e-16,
+      "label_l2": 1.1949855633125523,
+      "label_rms": 0.018671649426758634,
+      "mse": 1.6086742683990499e-34,
+      "rows": 4096
+    },
+    {
+      "category": "unfitted_source_analytic",
+      "fit_id": "SOURCE",
+      "N": 64,
+      "case_id": "CX",
+      "prediction_key": "source_diag__N64",
+      "start": 4096,
+      "stop": 8192,
+      "relative_l2": 6.990771464189119e-16,
+      "absolute_rms": 1.30745281393618e-17,
+      "maximum_absolute": 1.8054463245622663e-16,
+      "label_l2": 1.1969634613369737,
+      "label_rms": 0.018702554083390215,
+      "mse": 1.7094328606696353e-34,
+      "rows": 4096
+    },
+    {
+      "category": "unfitted_source_analytic",
+      "fit_id": "SOURCE",
+      "N": 64,
+      "case_id": "CY",
+      "prediction_key": "source_diag__N64",
+      "start": 8192,
+      "stop": 12288,
+      "relative_l2": 6.782203975218892e-16,
+      "absolute_rms": 1.3342109825844029e-17,
+      "maximum_absolute": 2.498001805406602e-16,
+      "label_l2": 1.2590229252526408,
+      "label_rms": 0.019672233207072513,
+      "mse": 1.7801189460488377e-34,
+      "rows": 4096
+    },
+    {
+      "category": "fixed_fit_analytic_diagnostic",
+      "fit_id": "FULL_N128",
+      "N": 128,
+      "case_id": "C0",
+      "prediction_key": "diag__FULL_N128",
+      "start": 0,
+      "stop": 16384,
+      "relative_l2": 0.007715039543975395,
+      "absolute_rms": 0.00014405251367868608,
+      "maximum_absolute": 0.001235221873410991,
+      "label_l2": 2.389971126625067,
+      "label_rms": 0.01867164942675834,
+      "mse": 2.0751126697148037e-08,
+      "rows": 16384
+    },
+    {
+      "category": "fixed_fit_analytic_diagnostic",
+      "fit_id": "FULL_N128",
+      "N": 128,
+      "case_id": "CX",
+      "prediction_key": "diag__FULL_N128",
+      "start": 16384,
+      "stop": 32768,
+      "relative_l2": 0.007703188598359836,
+      "absolute_rms": 0.00014406930137537754,
+      "maximum_absolute": 0.001235221873410991,
+      "label_l2": 2.39392692267391,
+      "label_rms": 0.01870255408338992,
+      "mse": 2.0755963598789364e-08,
+      "rows": 16384
+    },
+    {
+      "category": "fixed_fit_analytic_diagnostic",
+      "fit_id": "FULL_N128",
+      "N": 128,
+      "case_id": "CY",
+      "prediction_key": "diag__FULL_N128",
+      "start": 32768,
+      "stop": 49152,
+      "relative_l2": 0.0074129208167044245,
+      "absolute_rms": 0.00014582870705176973,
+      "maximum_absolute": 0.0013878997739650567,
+      "label_l2": 2.518045850505245,
+      "label_rms": 0.01967223320707222,
+      "mse": 2.1266011800390873e-08,
+      "rows": 16384
+    },
+    {
+      "category": "unfitted_source_numeric",
+      "fit_id": "SOURCE",
+      "N": 128,
+      "case_id": "C0",
+      "prediction_key": "source_fd__N128",
+      "start": 0,
+      "stop": 16384,
+      "relative_l2": 0.01017734221333547,
+      "absolute_rms": 0.00019002776590354857,
+      "maximum_absolute": 0.002253174545516906,
+      "label_l2": 2.389971126625067,
+      "label_rms": 0.01867164942675834,
+      "mse": 3.611055181429386e-08,
+      "rows": 16384
+    },
+    {
+      "category": "unfitted_source_numeric",
+      "fit_id": "SOURCE",
+      "N": 128,
+      "case_id": "CX",
+      "prediction_key": "source_fd__N128",
+      "start": 16384,
+      "stop": 32768,
+      "relative_l2": 0.01016159204328145,
+      "absolute_rms": 0.00019004772476281613,
+      "maximum_absolute": 0.002253174545515463,
+      "label_l2": 2.39392692267391,
+      "label_rms": 0.01870255408338992,
+      "mse": 3.611813768752312e-08,
+      "rows": 16384
+    },
+    {
+      "category": "unfitted_source_numeric",
+      "fit_id": "SOURCE",
+      "N": 128,
+      "case_id": "CY",
+      "prediction_key": "source_fd__N128",
+      "start": 32768,
+      "stop": 49152,
+      "relative_l2": 0.009741325794379307,
+      "absolute_rms": 0.00019163363277309786,
+      "maximum_absolute": 0.0024878865171364117,
+      "label_l2": 2.518045850505245,
+      "label_rms": 0.01967223320707222,
+      "mse": 3.6723449209814526e-08,
+      "rows": 16384
+    },
+    {
+      "category": "unfitted_source_analytic",
+      "fit_id": "SOURCE",
+      "N": 128,
+      "case_id": "C0",
+      "prediction_key": "source_diag__N128",
+      "start": 0,
+      "stop": 16384,
+      "relative_l2": 6.645196223389569e-16,
+      "absolute_rms": 1.2407677425514849e-17,
+      "maximum_absolute": 1.9432000404524038e-16,
+      "label_l2": 2.389971126625067,
+      "label_rms": 0.01867164942675834,
+      "mse": 1.5395045909563079e-34,
+      "rows": 16384
+    },
+    {
+      "category": "unfitted_source_analytic",
+      "fit_id": "SOURCE",
+      "N": 128,
+      "case_id": "CX",
+      "prediction_key": "source_diag__N128",
+      "start": 16384,
+      "stop": 32768,
+      "relative_l2": 7.213137099734756e-16,
+      "absolute_rms": 1.3490408671869561e-17,
+      "maximum_absolute": 2.498001805406602e-16,
+      "label_l2": 2.39392692267391,
+      "label_rms": 0.01870255408338992,
+      "mse": 1.8199112613405348e-34,
+      "rows": 16384
+    },
+    {
+      "category": "unfitted_source_analytic",
+      "fit_id": "SOURCE",
+      "N": 128,
+      "case_id": "CY",
+      "prediction_key": "source_diag__N128",
+      "start": 32768,
+      "stop": 49152,
+      "relative_l2": 7.337698121440717e-16,
+      "absolute_rms": 1.4434890864807757e-17,
+      "maximum_absolute": 3.8882579728510553e-16,
+      "label_l2": 2.518045850505245,
+      "label_rms": 0.01967223320707222,
+      "mse": 2.0836607427891047e-34,
+      "rows": 16384
+    }
+  ],
+  "ablations": [
+    {
+      "fit_id": "DROP_PHI1_N128",
+      "omitted_column": 0,
+      "omitted_feature": "(Sx/Delta)*gxy_FD",
+      "full_pooled_mse": 1.5711712564462054e-08,
+      "ablation_pooled_mse": 4.0072309844484515e-07,
+      "mse_increase": 3.850113858803831e-07,
+      "rounding_tolerance": 3.618042603037751e-14,
+      "source_of_evidence": "same calibration library"
+    },
+    {
+      "fit_id": "DROP_PHI2_N128",
+      "omitted_column": 1,
+      "omitted_feature": "(Sy/Delta)*gxx_FD",
+      "full_pooled_mse": 1.5711712564462054e-08,
+      "ablation_pooled_mse": 1.280443346997284e-05,
+      "mse_increase": 1.2788721757408378e-05,
+      "rounding_tolerance": 3.618042603037751e-14,
+      "source_of_evidence": "same calibration library"
+    },
+    {
+      "fit_id": "DROP_PHI3_N128",
+      "omitted_column": 2,
+      "omitted_feature": "Dx(gxy_FD)",
+      "full_pooled_mse": 1.5711712564462054e-08,
+      "ablation_pooled_mse": 0.00034863052716048627,
+      "mse_increase": 0.0003486148154479218,
+      "rounding_tolerance": 3.618042603037751e-14,
+      "source_of_evidence": "same calibration library"
+    }
+  ],
+  "input_verification": [
+    {
+      "case_id": "C0",
+      "N": 32,
+      "path": "workflow/work/Q1_2B_T001/cache/C0_N32.npz",
+      "sha256": "a8c382bdc258747ad06d5c93984c91972135cd929be6da464e3efd0b273fe35b",
+      "fields_verified": 21,
+      "label_imaginary_scaled_max": 5.551115123125783e-17,
+      "label_imaginary_raw_max": 5.551115123125783e-17,
+      "label_imaginary_scale": 1.0
+    },
+    {
+      "case_id": "CX",
+      "N": 32,
+      "path": "workflow/work/Q1_2B_T001/cache/CX_N32.npz",
+      "sha256": "56660f165bede796340b636a7888353888d6d441f71ceefa3b7db9d10f58c04f",
+      "fields_verified": 21,
+      "label_imaginary_scaled_max": 2.7755575615628914e-17,
+      "label_imaginary_raw_max": 2.7755575615628914e-17,
+      "label_imaginary_scale": 1.0
+    },
+    {
+      "case_id": "CY",
+      "N": 32,
+      "path": "workflow/work/Q1_2B_T001/cache/CY_N32.npz",
+      "sha256": "6c3ab9c3773a866d6738ae7dcfdace35ebe587b481dbfc314e7fbe9b7707b4c6",
+      "fields_verified": 21,
+      "label_imaginary_scaled_max": 2.7755575615628914e-17,
+      "label_imaginary_raw_max": 2.7755575615628914e-17,
+      "label_imaginary_scale": 1.0
+    },
+    {
+      "case_id": "C0",
+      "N": 64,
+      "path": "workflow/work/Q1_2B_T001/cache/C0_N64.npz",
+      "sha256": "b6e0fef446188bf1ba04e59c4210fc478375af2e38e63f0d3cbe2669791630d4",
+      "fields_verified": 21,
+      "label_imaginary_scaled_max": 5.551115123125783e-17,
+      "label_imaginary_raw_max": 5.551115123125783e-17,
+      "label_imaginary_scale": 1.0
+    },
+    {
+      "case_id": "CX",
+      "N": 64,
+      "path": "workflow/work/Q1_2B_T001/cache/CX_N64.npz",
+      "sha256": "2b70bf4f43b88cf1e7eda0bd390e543857cf637b56c6bfdfc49de790a55608c0",
+      "fields_verified": 21,
+      "label_imaginary_scaled_max": 5.551115123125783e-17,
+      "label_imaginary_raw_max": 5.551115123125783e-17,
+      "label_imaginary_scale": 1.0
+    },
+    {
+      "case_id": "CY",
+      "N": 64,
+      "path": "workflow/work/Q1_2B_T001/cache/CY_N64.npz",
+      "sha256": "4e5768b0b95ad3db6a4498529de9b154016cc7793dedadaae7384643b0a0c19c",
+      "fields_verified": 21,
+      "label_imaginary_scaled_max": 5.551115123125783e-17,
+      "label_imaginary_raw_max": 5.551115123125783e-17,
+      "label_imaginary_scale": 1.0
+    },
+    {
+      "case_id": "C0",
+      "N": 128,
+      "path": "workflow/work/Q1_2B_T001/cache/C0_N128.npz",
+      "sha256": "95bd76b5263e6ebe4b014ce66e1f2de6485713b697f82c71a7b781c2b6ed47fb",
+      "fields_verified": 21,
+      "label_imaginary_scaled_max": 5.551115123125783e-17,
+      "label_imaginary_raw_max": 5.551115123125783e-17,
+      "label_imaginary_scale": 1.0
+    },
+    {
+      "case_id": "CX",
+      "N": 128,
+      "path": "workflow/work/Q1_2B_T001/cache/CX_N128.npz",
+      "sha256": "29ce31a898d1f5b969721e96cad5d769f6922d3ef4901b5fd186e88a30e9c8b7",
+      "fields_verified": 21,
+      "label_imaginary_scaled_max": 5.551115123125783e-17,
+      "label_imaginary_raw_max": 5.551115123125783e-17,
+      "label_imaginary_scale": 1.0
+    },
+    {
+      "case_id": "CY",
+      "N": 128,
+      "path": "workflow/work/Q1_2B_T001/cache/CY_N128.npz",
+      "sha256": "a97c62913bcce6edc1a7e41d36d0ec917db598fcfebae20bf1c83d8f2f8e5463",
+      "fields_verified": 21,
+      "label_imaginary_scaled_max": 5.551115123125783e-17,
+      "label_imaginary_raw_max": 5.551115123125783e-17,
+      "label_imaginary_scale": 1.0
+    }
+  ],
+  "actual_fit_calls": 6,
+  "actual_unscaled_svd_calls": 3,
+  "reused_fits": 0,
+  "reused_svd_records": 0,
+  "new_physics_evaluations": 0,
+  "primary_fit_id": "FULL_N128",
+  "matches_source": true,
+  "plan_sha256": "9563aa3f6d5ee04c4a447b0569ed5a0841bc548de4f475e094cd7c77c03daccf",
+  "code_sha256": {
+    "src/qgeom/q1_fit.py": "4b0b66ba3038573aa3e3b8e32f0c1da9e7980a08bf4004c97ece8ab9b50bb845",
+    "src/qgeom/q1_fit_evaluate.py": "021cd47c508112af921f812819a35722904e7f389478ea5fd713bbca564b944a",
+    "tests/test_q1_fit.py": "8bc94d04c3e8cc12a72b8933cf1d73d5a2a2e2e7905eb7ca1fa33a97a2e7bf24",
+    "scripts/run_task.py": "224cf09cac9b7fa71b0752872207fc310e9e874fcfb8fbd79216be3088e41023",
+    "scripts/run_cp1.py": "a7d526d63f1a1bb1410e67770e6f2dae2d6c13cac22e507d11a4a673845bda22",
+    "src/qgeom/__init__.py": "e80098a4f0a14aa741da3434c2142ce8d578232a52b5b6459f03a8fcd357a684",
+    "pyproject.toml": "c0b2a210b2b4399999ea32fccda13b244484b17abc01229650239c3d67dc3f5c"
+  },
+  "freeze_sha256": "1c0a0ba0a4f07bb5892c70d42520bb15c8e09055520c16a8153b82df24ff9fd8",
+  "descriptive_targets": {
+    "coefficient_target_passed": true,
+    "each_case_error_target_passed": true,
+    "maximum_coefficient_error": 0.007715039543975344,
+    "maximum_primary_case_relative_l2": 0.006705743912534625,
+    "coefficient_threshold": 0.05,
+    "case_error_threshold": 0.02
+  },
+  "predictions": {
+    "path": "workflow/outbox/Q1_2B_T002/predictions.npz",
+    "sha256": "a209d4efb02cf1949f3caa067f4694e3e4c015fff764bc93c8b379dc7d5340bb",
+    "bytes": 2290826,
+    "arrays": {
+      "own__FULL_N128": {
+        "N": 128,
+        "category": "own_grid_calibration",
+        "fit_id": "FULL_N128",
+        "feature_field": "Phi_FD",
+        "shape": [
+          49152
+        ],
+        "dtype": "float64",
+        "sha256": "0c5a72a9745aeb8609b15728b976362933bd0ef616436399d9f452d13b6bf726",
+        "case_order": [
+          "C0",
+          "CX",
+          "CY"
+        ],
+        "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+      },
+      "own__FULL_N64": {
+        "N": 64,
+        "category": "own_grid_calibration",
+        "fit_id": "FULL_N64",
+        "feature_field": "Phi_FD",
+        "shape": [
+          12288
+        ],
+        "dtype": "float64",
+        "sha256": "4177d18e80ac5f2e4a63e4429abf013c00a249635bc449d8c118217c6bc743ba",
+        "case_order": [
+          "C0",
+          "CX",
+          "CY"
+        ],
+        "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+      },
+      "own__FULL_N32": {
+        "N": 32,
+        "category": "own_grid_calibration",
+        "fit_id": "FULL_N32",
+        "feature_field": "Phi_FD",
+        "shape": [
+          3072
+        ],
+        "dtype": "float64",
+        "sha256": "9cece797e757aebd046b442808f1146488974ea8974f09a5485005949abba1d6",
+        "case_order": [
+          "C0",
+          "CX",
+          "CY"
+        ],
+        "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+      },
+      "own__DROP_PHI1_N128": {
+        "N": 128,
+        "category": "own_grid_calibration",
+        "fit_id": "DROP_PHI1_N128",
+        "feature_field": "Phi_FD",
+        "shape": [
+          49152
+        ],
+        "dtype": "float64",
+        "sha256": "221eb793df115eb271250f0a9a1d0c57562ac875155cb42966fd392351ddc09d",
+        "case_order": [
+          "C0",
+          "CX",
+          "CY"
+        ],
+        "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+      },
+      "own__DROP_PHI2_N128": {
+        "N": 128,
+        "category": "own_grid_calibration",
+        "fit_id": "DROP_PHI2_N128",
+        "feature_field": "Phi_FD",
+        "shape": [
+          49152
+        ],
+        "dtype": "float64",
+        "sha256": "965e176687241660985c8c890c99b3f0e44f4b9b9daeca5f76ac2d4a4230e80a",
+        "case_order": [
+          "C0",
+          "CX",
+          "CY"
+        ],
+        "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+      },
+      "own__DROP_PHI3_N128": {
+        "N": 128,
+        "category": "own_grid_calibration",
+        "fit_id": "DROP_PHI3_N128",
+        "feature_field": "Phi_FD",
+        "shape": [
+          49152
+        ],
+        "dtype": "float64",
+        "sha256": "15bf953fd0b4fca8323cdb051831b9b137e29b983fcad78de0124c299b34a11c",
+        "case_order": [
+          "C0",
+          "CX",
+          "CY"
+        ],
+        "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+      },
+      "cross__FULL_N128__N32": {
+        "N": 32,
+        "category": "cross_resolution_calibration",
+        "fit_id": "FULL_N128",
+        "feature_field": "Phi_FD",
+        "shape": [
+          3072
+        ],
+        "dtype": "float64",
+        "sha256": "962210e17e2fc346eeaaf06c9ac014f27cc2e35fe2ab0a77f2c942a3226137b2",
+        "case_order": [
+          "C0",
+          "CX",
+          "CY"
+        ],
+        "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+      },
+      "cross__FULL_N128__N64": {
+        "N": 64,
+        "category": "cross_resolution_calibration",
+        "fit_id": "FULL_N128",
+        "feature_field": "Phi_FD",
+        "shape": [
+          12288
+        ],
+        "dtype": "float64",
+        "sha256": "591b40acc3c8ab737bc309ab4cd5690b5869e03c110fde7f6b1ed253d864d3b2",
+        "case_order": [
+          "C0",
+          "CX",
+          "CY"
+        ],
+        "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+      },
+      "diag__FULL_N32": {
+        "N": 32,
+        "category": "fixed_fit_analytic_diagnostic",
+        "fit_id": "FULL_N32",
+        "feature_field": "Phi_diag",
+        "shape": [
+          3072
+        ],
+        "dtype": "float64",
+        "sha256": "0fb77a4a7b947390815ff6b3468267478bc38316d9b95d383da6bd3432bd27cd",
+        "case_order": [
+          "C0",
+          "CX",
+          "CY"
+        ],
+        "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+      },
+      "source_fd__N32": {
+        "N": 32,
+        "category": "unfitted_source_numeric",
+        "fit_id": "SOURCE",
+        "feature_field": "Phi_FD",
+        "shape": [
+          3072
+        ],
+        "dtype": "float64",
+        "sha256": "931e64e1d80b98caf8b06fb77b322ae597069d524ed4d96a4e1dbda6b00bbbdc",
+        "case_order": [
+          "C0",
+          "CX",
+          "CY"
+        ],
+        "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+      },
+      "source_diag__N32": {
+        "N": 32,
+        "category": "unfitted_source_analytic",
+        "fit_id": "SOURCE",
+        "feature_field": "Phi_diag",
+        "shape": [
+          3072
+        ],
+        "dtype": "float64",
+        "sha256": "063a0c084ed066bcfce0ec6d9c668ac42703443d0b774a043d952eccfe2c52bf",
+        "case_order": [
+          "C0",
+          "CX",
+          "CY"
+        ],
+        "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+      },
+      "diag__FULL_N64": {
+        "N": 64,
+        "category": "fixed_fit_analytic_diagnostic",
+        "fit_id": "FULL_N64",
+        "feature_field": "Phi_diag",
+        "shape": [
+          12288
+        ],
+        "dtype": "float64",
+        "sha256": "533218fe2a2646898b3f50e133db15ec12ec36615753eed9536e304d1682c656",
+        "case_order": [
+          "C0",
+          "CX",
+          "CY"
+        ],
+        "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+      },
+      "source_fd__N64": {
+        "N": 64,
+        "category": "unfitted_source_numeric",
+        "fit_id": "SOURCE",
+        "feature_field": "Phi_FD",
+        "shape": [
+          12288
+        ],
+        "dtype": "float64",
+        "sha256": "089f6d1409b7e9e7e7259a7aabe00298ad20e18abff032f80ca36ff62ad96f15",
+        "case_order": [
+          "C0",
+          "CX",
+          "CY"
+        ],
+        "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+      },
+      "source_diag__N64": {
+        "N": 64,
+        "category": "unfitted_source_analytic",
+        "fit_id": "SOURCE",
+        "feature_field": "Phi_diag",
+        "shape": [
+          12288
+        ],
+        "dtype": "float64",
+        "sha256": "0cdebdfb42b96bf526e21e0dcc06a48b7b45fd258bee2da96b19f1d0b065923a",
+        "case_order": [
+          "C0",
+          "CX",
+          "CY"
+        ],
+        "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+      },
+      "diag__FULL_N128": {
+        "N": 128,
+        "category": "fixed_fit_analytic_diagnostic",
+        "fit_id": "FULL_N128",
+        "feature_field": "Phi_diag",
+        "shape": [
+          49152
+        ],
+        "dtype": "float64",
+        "sha256": "afe4480ecbd1f28f9f07695a30e305f05f3007437bd729757a52ee474effb6e0",
+        "case_order": [
+          "C0",
+          "CX",
+          "CY"
+        ],
+        "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+      },
+      "source_fd__N128": {
+        "N": 128,
+        "category": "unfitted_source_numeric",
+        "fit_id": "SOURCE",
+        "feature_field": "Phi_FD",
+        "shape": [
+          49152
+        ],
+        "dtype": "float64",
+        "sha256": "d364d8a292b4d45b0a76df32fa55afa8a8c220f086ed332fc3b1867b9d9827f6",
+        "case_order": [
+          "C0",
+          "CX",
+          "CY"
+        ],
+        "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+      },
+      "source_diag__N128": {
+        "N": 128,
+        "category": "unfitted_source_analytic",
+        "fit_id": "SOURCE",
+        "feature_field": "Phi_diag",
+        "shape": [
+          49152
+        ],
+        "dtype": "float64",
+        "sha256": "95bb8dc564eda44000ef9c5acbfd539deeb31057ae6bac1ea5f0015b683f16b2",
+        "case_order": [
+          "C0",
+          "CX",
+          "CY"
+        ],
+        "ordering": "Concatenate C-order (N,N) fields; contiguous N*N rows per case"
+      }
+    }
+  },
+  "completed_fit_ids": [
+    "FULL_N128",
+    "FULL_N64",
+    "FULL_N32",
+    "DROP_PHI1_N128",
+    "DROP_PHI2_N128",
+    "DROP_PHI3_N128"
+  ],
+  "unfinished_fit_ids": []
+}

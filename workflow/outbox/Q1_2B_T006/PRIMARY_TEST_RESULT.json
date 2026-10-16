@@ -1,0 +1,60 @@
+{
+  "task_id": "Q1_2B_T006",
+  "numerical_quality": true,
+  "frozen_prediction_success": true,
+  "aggregate_relative_l2": 0.0009097062737850954,
+  "rule": {
+    "per_case_relative_l2_limit": 0.01,
+    "success": "Both H7 and H8 strictly below limit",
+    "aggregate": "sqrt(mean(per-case relative_l2 squared))",
+    "all_grid_points": true
+  },
+  "cases": [
+    {
+      "case_id": "H7",
+      "path": "workflow/outbox/Q1_2B_T006/PRIMARY_H7.json",
+      "sha256": "d49182cfc5246064325381145266a948b3aa98b92abbba6dd6b30538c41c30a7",
+      "error": {
+        "relative_l2": 0.0008006531001735377,
+        "mse": 1.0423321604790199e-11,
+        "absolute_rms": 3.228516935806625e-06,
+        "max_abs": 8.446411125444947e-06,
+        "label_l2": 1.0322826894535928,
+        "label_rms": 0.004032354255678099,
+        "mean_residual": [
+          6.784147858007245e-09,
+          -3.588752168129721e-21
+        ],
+        "integrated_residual": [
+          6.784147858007245e-09,
+          -3.588752168129721e-21
+        ],
+        "absolute_integrated_residual": 6.784147858007245e-09
+      }
+    },
+    {
+      "case_id": "H8",
+      "path": "workflow/outbox/Q1_2B_T006/PRIMARY_H8.json",
+      "sha256": "0fb837c410f4b1cd2ebf1e00522c36bb0aefb4f017b7848080df030deaf7a972",
+      "error": {
+        "relative_l2": 0.0010070181837039632,
+        "mse": 9.30957667135706e-11,
+        "absolute_rms": 9.64861475620053e-06,
+        "max_abs": 5.6974213170263126e-05,
+        "label_l2": 2.4528309593200603,
+        "label_rms": 0.00958137093484398,
+        "mean_residual": [
+          6.650805946211881e-09,
+          -3.2335653367434255e-21
+        ],
+        "integrated_residual": [
+          6.650805946211881e-09,
+          -3.2335653367434255e-21
+        ],
+        "absolute_integrated_residual": 6.650805946211881e-09
+      }
+    }
+  ],
+  "coefficient_record_sha256": "eb4cd7ed34a0650eb89da247fc28be8a3be78a3b7f3702860ea7d1d74f5b18c6",
+  "source_diagnostics_performed": false
+}

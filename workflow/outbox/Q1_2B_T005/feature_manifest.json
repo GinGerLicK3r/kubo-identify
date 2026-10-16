@@ -1,0 +1,65 @@
+{
+  "E0": 1,
+  "columns": [
+    {
+      "index": 0,
+      "name": "Mx_m1",
+      "definition": "(E0/gap)*((Sx/E0)*gxy_FD)"
+    },
+    {
+      "index": 1,
+      "name": "Mx_0",
+      "definition": "(1)*((Sx/E0)*gxy_FD)"
+    },
+    {
+      "index": 2,
+      "name": "Mx_p1",
+      "definition": "(gap/E0)*((Sx/E0)*gxy_FD)"
+    },
+    {
+      "index": 3,
+      "name": "My_m1",
+      "definition": "(E0/gap)*((Sy/E0)*gxx_FD)"
+    },
+    {
+      "index": 4,
+      "name": "My_0",
+      "definition": "(1)*((Sy/E0)*gxx_FD)"
+    },
+    {
+      "index": 5,
+      "name": "My_p1",
+      "definition": "(gap/E0)*((Sy/E0)*gxx_FD)"
+    },
+    {
+      "index": 6,
+      "name": "Dx_m1",
+      "definition": "(E0/gap)*(Dx(gxy_FD))"
+    },
+    {
+      "index": 7,
+      "name": "Dx_0",
+      "definition": "(1)*(Dx(gxy_FD))"
+    },
+    {
+      "index": 8,
+      "name": "Dx_p1",
+      "definition": "(gap/E0)*(Dx(gxy_FD))"
+    },
+    {
+      "index": 9,
+      "name": "Dy_m1",
+      "definition": "(E0/gap)*(Dy(gxx_FD))"
+    },
+    {
+      "index": 10,
+      "name": "Dy_0",
+      "definition": "(1)*(Dy(gxx_FD))"
+    },
+    {
+      "index": 11,
+      "name": "Dy_p1",
+      "definition": "(gap/E0)*(Dy(gxx_FD))"
+    }
+  ]
+}

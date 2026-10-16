@@ -1,0 +1,33 @@
+{
+  "source_metrics_path": "workflow/outbox/Q1_2B_T003/metrics.json",
+  "source_metrics_sha256": "c702b21143f8ccece90ff8075e0dcfd7a310b50e16bab909c41f703f0f5d4b2e",
+  "historical_inputs": [
+    {
+      "case_id": "Tmix",
+      "path": "workflow/outbox/Q1_2B_T003/arrays/Tmix_N128.npz",
+      "source_fd_errors": {
+        "64": 0.038646421210005666,
+        "128": 0.009884973759945525
+      },
+      "sha256": "fdfae4e2d6cabd2f4b32603594ecf9f2c5d6eed23e7eb3282f99a7b9dd343c0c"
+    },
+    {
+      "case_id": "Tani",
+      "path": "workflow/outbox/Q1_2B_T003/arrays/Tani_N128.npz",
+      "source_fd_errors": {
+        "64": 0.02291780640215951,
+        "128": 0.005799451681182842
+      },
+      "sha256": "f713da1bc84e6b28a931beff32f59993c5ae52aa630db0be734ee65a47737524"
+    },
+    {
+      "case_id": "Tcoupled",
+      "path": "workflow/outbox/Q1_2B_T003/arrays/Tcoupled_N128.npz",
+      "source_fd_errors": {
+        "64": 0.03199340341093418,
+        "128": 0.008145528535514032
+      },
+      "sha256": "3abff1920c852204e01937fe1d1274d8eaf331c4c898e2fe3f198b2e34fb9600"
+    }
+  ]
+}

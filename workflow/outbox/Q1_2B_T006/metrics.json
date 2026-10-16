@@ -1,0 +1,2784 @@
+{
+  "task_id": "Q1_2B_T006",
+  "complete": true,
+  "stop_reason": null,
+  "required_failures": [],
+  "checks": [
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "safe_gap",
+      "value": -3.2600000000000002,
+      "limit": 0.0,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "min_gap": 3.7600000000000002,
+        "occupied_min": -5.38464558310079,
+        "occupied_max": -1.8217758067599212,
+        "empty_min": 1.8217758067599212,
+        "empty_max": 5.38464558310079,
+        "min_mu_margin": 1.8217758067599212,
+        "analytic_gap_bound": 3.0400000000000005,
+        "analytic_mu_margin": 1.1600000000000001
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "safe_filling",
+      "value": -1.8217758067599212,
+      "limit": 0.0,
+      "strict": true,
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "gap_bound",
+      "value": -0.7199999999999998,
+      "limit": 1e-12,
+      "strict": false,
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "mu_bound",
+      "value": -0.6617758067599211,
+      "limit": 1e-12,
+      "strict": false,
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "H_hermitian",
+      "value": 0.0,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 0.0,
+        "mse": 0.0,
+        "absolute_rms": 0.0,
+        "max_abs": 0.0,
+        "label_l2": 1338.4712186670283,
+        "label_rms": 2.6142015989590397,
+        "mean_residual": [
+          0.0,
+          0.0
+        ],
+        "integrated_residual": [
+          0.0,
+          0.0
+        ],
+        "absolute_integrated_residual": 0.0,
+        "denominator": 5.383802797426689,
+        "normalized_max": 0.0
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "Jx_hermitian",
+      "value": 0.0,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 0.0,
+        "mse": 0.0,
+        "absolute_rms": 0.0,
+        "max_abs": 0.0,
+        "label_l2": 366.74177945797294,
+        "label_rms": 0.7162925380038522,
+        "mean_residual": [
+          0.0,
+          0.0
+        ],
+        "integrated_residual": [
+          0.0,
+          0.0
+        ],
+        "absolute_integrated_residual": 0.0,
+        "denominator": 1.285651585772755,
+        "normalized_max": 0.0
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "Jy_hermitian",
+      "value": 0.0,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 0.0,
+        "mse": 0.0,
+        "absolute_rms": 0.0,
+        "max_abs": 0.0,
+        "label_l2": 322.45839669637985,
+        "label_rms": 0.6298015560476172,
+        "mean_residual": [
+          0.0,
+          0.0
+        ],
+        "integrated_residual": [
+          0.0,
+          0.0
+        ],
+        "absolute_integrated_residual": 0.0,
+        "denominator": 1.112849168252684,
+        "normalized_max": 0.0
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "Hxx_hermitian",
+      "value": 0.0,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 0.0,
+        "mse": 0.0,
+        "absolute_rms": 0.0,
+        "max_abs": 0.0,
+        "label_l2": 366.7417794579734,
+        "label_rms": 0.7162925380038522,
+        "mean_residual": [
+          0.0,
+          0.0
+        ],
+        "integrated_residual": [
+          0.0,
+          0.0
+        ],
+        "absolute_integrated_residual": 0.0,
+        "denominator": 1.285651585772755,
+        "normalized_max": 0.0
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "Hxy_hermitian",
+      "value": 0.0,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 0.0,
+        "mse": 0.0,
+        "absolute_rms": 0.0,
+        "max_abs": 0.0,
+        "label_l2": 84.01325609688233,
+        "label_rms": 0.16408839081421936,
+        "mean_residual": [
+          0.0,
+          0.0
+        ],
+        "integrated_residual": [
+          0.0,
+          0.0
+        ],
+        "absolute_integrated_residual": 0.0,
+        "denominator": 1.0,
+        "normalized_max": 0.0
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "eigenpair",
+      "value": 1.5050669090243124e-15,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 2.7112018342445596e-16,
+        "mse": 5.023447307876878e-31,
+        "absolute_rms": 7.0876281701828e-16,
+        "max_abs": 8.10386761735711e-15,
+        "label_l2": 1338.4712186670267,
+        "label_rms": 2.6142015989590397,
+        "mean_residual": [
+          3.0724585811456265e-19,
+          -4.340028960689973e-19
+        ],
+        "integrated_residual": [
+          3.0724585811456265e-19,
+          -4.340028960689973e-19
+        ],
+        "absolute_integrated_residual": 5.31750440643758e-19,
+        "denominator": 5.384390267812474,
+        "normalized_max": 1.5050669090243124e-15
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "orthonormal",
+      "value": 1.332267629550186e-15,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 6.606069107934471e-14,
+        "mse": 3.3294791457219055e-32,
+        "absolute_rms": 1.8246860403154033e-16,
+        "max_abs": 1.3322676295501878e-15,
+        "label_l2": 1.4142135623730951,
+        "label_rms": 0.7071067811865476,
+        "mean_residual": [
+          -7.329434372395049e-19,
+          0.0
+        ],
+        "integrated_residual": [
+          -7.329434372395049e-19,
+          0.0
+        ],
+        "absolute_integrated_residual": 7.329434372395049e-19,
+        "denominator": 1.0000000000000013,
+        "normalized_max": 1.332267629550186e-15
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "reconstructed_H",
+      "value": 2.4759591368905583e-15,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 4.3740462649916593e-16,
+        "mse": 1.3075096311115304e-30,
+        "absolute_rms": 1.1434638739862009e-15,
+        "max_abs": 1.3330075727505561e-14,
+        "label_l2": 1338.4712186670283,
+        "label_rms": 2.6142015989590397,
+        "mean_residual": [
+          -4.129837736981428e-18,
+          4.767025197283877e-19
+        ],
+        "integrated_residual": [
+          -4.129837736981428e-18,
+          4.767025197283877e-19
+        ],
+        "absolute_integrated_residual": 4.157259316678631e-18,
+        "denominator": 5.38380279742669,
+        "normalized_max": 2.4759591368905583e-15
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "P_idempotent",
+      "value": 1.3323103989594367e-15,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 3.168915439336512e-16,
+        "mse": 2.5105062654163164e-32,
+        "absolute_rms": 1.5844577196682517e-16,
+        "max_abs": 1.3323103989594367e-15,
+        "label_l2": 255.99999999999932,
+        "label_rms": 0.5,
+        "mean_residual": [
+          8.017820673875039e-19,
+          -5.03637577963588e-21
+        ],
+        "integrated_residual": [
+          8.017820673875039e-19,
+          -5.03637577963588e-21
+        ],
+        "absolute_integrated_residual": 8.017978851713027e-19,
+        "denominator": 1.0,
+        "normalized_max": 1.3323103989594367e-15
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "P_trace",
+      "value": 1.443325561020131e-15,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 8.138406672834002e-14,
+        "mse": 1.0106454951847687e-31,
+        "absolute_rms": 3.179065106575782e-16,
+        "max_abs": 1.443325561020133e-15,
+        "label_l2": 1.0,
+        "label_rms": 1.0,
+        "mean_residual": [
+          1.2976544751935881e-18,
+          -2.6845488815363906e-20
+        ],
+        "integrated_residual": [
+          1.2976544751935881e-18,
+          -2.6845488815363906e-20
+        ],
+        "absolute_integrated_residual": 1.297932131222462e-18,
+        "denominator": 1.0000000000000013,
+        "normalized_max": 1.443325561020131e-15
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "P_hermitian",
+      "value": 5.551049632729557e-17,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 2.867958055171385e-17,
+        "mse": 2.0562958515556067e-34,
+        "absolute_rms": 1.433979027585692e-17,
+        "max_abs": 5.551049632729557e-17,
+        "label_l2": 255.99999999999932,
+        "label_rms": 0.5,
+        "mean_residual": [
+          0.0,
+          -1.3422744407681948e-20
+        ],
+        "integrated_residual": [
+          0.0,
+          -1.3422744407681948e-20
+        ],
+        "absolute_integrated_residual": 1.3422744407681948e-20,
+        "denominator": 1.0,
+        "normalized_max": 5.551049632729557e-17
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "Q_idempotent",
+      "value": 5.551115123125783e-16,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 1.6913880293773104e-16,
+        "mse": 7.151983664802119e-33,
+        "absolute_rms": 8.456940146886531e-17,
+        "max_abs": 5.551115123125783e-16,
+        "label_l2": 255.99999999999935,
+        "label_rms": 0.5,
+        "mean_residual": [
+          2.328339813343365e-19,
+          -9.277764998179117e-23
+        ],
+        "integrated_residual": [
+          2.328339813343365e-19,
+          -9.277764998179117e-23
+        ],
+        "absolute_integrated_residual": 2.3283399981894933e-19,
+        "denominator": 1.0,
+        "normalized_max": 5.551115123125783e-16
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "Q_trace",
+      "value": 4.440924580016835e-16,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 4.283505793309858e-14,
+        "mse": 2.7997469911680776e-32,
+        "absolute_rms": 1.6732444505116632e-16,
+        "max_abs": 4.440924580016837e-16,
+        "label_l2": 1.0,
+        "label_rms": 1.0,
+        "mean_residual": [
+          -2.6105555434377536e-18,
+          3.7111059992716545e-22
+        ],
+        "integrated_residual": [
+          -2.6105555434377536e-18,
+          3.7111059992716545e-22
+        ],
+        "absolute_integrated_residual": 2.6105555698158703e-18,
+        "denominator": 1.0000000000000004,
+        "normalized_max": 4.440924580016835e-16
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "Q_hermitian",
+      "value": 3.469127769654743e-18,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 9.027527501906136e-19,
+        "mse": 2.0374063199417717e-37,
+        "absolute_rms": 4.513763750953047e-19,
+        "max_abs": 3.469127769654743e-18,
+        "label_l2": 255.99999999999935,
+        "label_rms": 0.5,
+        "mean_residual": [
+          0.0,
+          1.855552999635827e-22
+        ],
+        "integrated_residual": [
+          0.0,
+          1.855552999635827e-22
+        ],
+        "absolute_integrated_residual": 1.855552999635827e-22,
+        "denominator": 1.0,
+        "normalized_max": 3.469127769654743e-18
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "completeness",
+      "value": 1.4433322954304596e-15,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 6.585004617990731e-14,
+        "mse": 3.308279862896672e-32,
+        "absolute_rms": 1.8188677420023348e-16,
+        "max_abs": 1.4433322954304616e-15,
+        "label_l2": 1.4142135623730951,
+        "label_rms": 0.7071067811865476,
+        "mean_residual": [
+          -3.093235858346166e-19,
+          -6.6185945538591866e-21
+        ],
+        "integrated_residual": [
+          -3.093235858346166e-19,
+          -6.6185945538591866e-21
+        ],
+        "absolute_integrated_residual": 3.0939438674199275e-19,
+        "denominator": 1.0000000000000013,
+        "normalized_max": 1.4433322954304596e-15
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "orthogonal_projectors",
+      "value": 2.1137916893877237e-16,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": null,
+        "mse": 4.3833605115440315e-34,
+        "absolute_rms": 2.0936476569719252e-17,
+        "max_abs": 2.1137916893877237e-16,
+        "label_l2": 0.0,
+        "label_rms": 0.0,
+        "mean_residual": [
+          -5.1791290292856354e-21,
+          8.640531765241918e-21
+        ],
+        "integrated_residual": [
+          -5.1791290292856354e-21,
+          8.640531765241918e-21
+        ],
+        "absolute_integrated_residual": 1.007383574851922e-20,
+        "denominator": 1.0,
+        "normalized_max": 2.1137916893877237e-16
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "Y_K_imaginary",
+      "value": 1.0408340855860843e-17,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "max_abs_imaginary": 1.0408340855860843e-17,
+        "denominator": 1.0
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "Sx_imaginary",
+      "value": 1.2663481374630692e-16,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "max_abs_imaginary": 1.2663481374630692e-16,
+        "denominator": 1.0
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "Sy_imaginary",
+      "value": 1.3877787807814457e-16,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "max_abs_imaginary": 1.3877787807814457e-16,
+        "denominator": 1.0
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "Sx_formula",
+      "value": 1.3877812202341897e-15,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 1.1340560232258186e-15,
+        "mse": 4.758507336114609e-32,
+        "absolute_rms": 2.1814003154200305e-16,
+        "max_abs": 1.3877812202341897e-15,
+        "label_l2": 49.24258319787865,
+        "label_rms": 0.19235384061671346,
+        "mean_residual": [
+          1.2860177576638969e-19,
+          4.761432576639942e-20
+        ],
+        "integrated_residual": [
+          1.2860177576638969e-19,
+          4.761432576639942e-20
+        ],
+        "absolute_integrated_residual": 1.3713329555019663e-19,
+        "denominator": 1.0,
+        "normalized_max": 1.3877812202341897e-15
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "Sy_formula",
+      "value": 1.2213241756093729e-15,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 8.018827067298273e-16,
+        "mse": 4.539692079987625e-32,
+        "absolute_rms": 2.1306553170298629e-16,
+        "max_abs": 1.2213241756093729e-15,
+        "label_l2": 68.02089090860251,
+        "label_rms": 0.26570660511172844,
+        "mean_residual": [
+          2.226371750022246e-19,
+          -1.0652903321121765e-19
+        ],
+        "integrated_residual": [
+          2.226371750022246e-19,
+          -1.0652903321121765e-19
+        ],
+        "absolute_integrated_residual": 2.468111557646613e-19,
+        "denominator": 1.0,
+        "normalized_max": 1.2213241756093729e-15
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "Fxy_trace",
+      "value": 8.529958836498883e-16,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 2.057015852452187e-16,
+        "mse": 1.0265180392579096e-32,
+        "absolute_rms": 1.013172265341837e-16,
+        "max_abs": 1.1123893155135927e-15,
+        "label_l2": 126.09144436991599,
+        "label_rms": 0.4925447045699842,
+        "mean_residual": [
+          -2.825831517671401e-19,
+          4.0847219732217587e-19
+        ],
+        "integrated_residual": [
+          -2.825831517671401e-19,
+          4.0847219732217587e-19
+        ],
+        "absolute_integrated_residual": 4.966918296568378e-19,
+        "denominator": 1.304096932746949,
+        "normalized_max": 8.529958836498883e-16
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "Fyx_trace",
+      "value": 5.375959922266942e-16,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 2.1256466156054377e-16,
+        "mse": 1.0961587117084238e-32,
+        "absolute_rms": 1.0469759843035674e-16,
+        "max_abs": 7.010772845198845e-16,
+        "label_l2": 126.09144436991599,
+        "label_rms": 0.4925447045699842,
+        "mean_residual": [
+          6.822209098976462e-20,
+          -2.6041169504954e-19
+        ],
+        "integrated_residual": [
+          6.822209098976462e-20,
+          -2.6041169504954e-19
+        ],
+        "absolute_integrated_residual": 2.6919974854666997e-19,
+        "denominator": 1.304096932746949,
+        "normalized_max": 5.375959922266942e-16
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "F_conjugacy",
+      "value": 6.822359214871653e-16,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 2.010281943129656e-16,
+        "mse": 9.804044006783334e-33,
+        "absolute_rms": 9.901537257811705e-17,
+        "max_abs": 8.897017726212005e-16,
+        "label_l2": 126.09144436991599,
+        "label_rms": 0.4925447045699842,
+        "mean_residual": [
+          2.6863105275435557e-19,
+          2.0886446176283196e-20
+        ],
+        "integrated_residual": [
+          2.6863105275435557e-19,
+          2.0886446176283196e-20
+        ],
+        "absolute_integrated_residual": 2.694418047330223e-19,
+        "denominator": 1.304096932746949,
+        "normalized_max": 6.822359214871653e-16
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "Qx_hermitian",
+      "value": 1.1188630228279524e-16,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 1.3068152746652487e-16,
+        "mse": 1.1789179476413854e-34,
+        "absolute_rms": 1.0857798799210573e-17,
+        "max_abs": 1.1188630228279524e-16,
+        "label_l2": 42.5400061735569,
+        "label_rms": 0.08308594955772848,
+        "mean_residual": [
+          0.0,
+          9.879364334521122e-22
+        ],
+        "integrated_residual": [
+          0.0,
+          9.879364334521122e-22
+        ],
+        "absolute_integrated_residual": 9.879364334521122e-22,
+        "denominator": 1.0,
+        "normalized_max": 1.1188630228279524e-16
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "projector_tangent",
+      "value": 1.1295700899707568e-16,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 1.8279874279716645e-16,
+        "mse": 2.3067556037624282e-34,
+        "absolute_rms": 1.5188007123261526e-17,
+        "max_abs": 1.1295700899707568e-16,
+        "label_l2": 42.5400061735569,
+        "label_rms": 0.08308594955772848,
+        "mean_residual": [
+          -3.6556581549881894e-20,
+          -4.0432574901488894e-22
+        ],
+        "integrated_residual": [
+          -3.6556581549881894e-20,
+          -4.0432574901488894e-22
+        ],
+        "absolute_integrated_residual": 3.6558817457960557e-20,
+        "denominator": 1.0,
+        "normalized_max": 1.1295700899707568e-16
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "symmetric_kernel_label",
+      "value": 0.0,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 0.0,
+        "mse": 0.0,
+        "absolute_rms": 0.0,
+        "max_abs": 0.0,
+        "label_l2": 1.0322826894535928,
+        "label_rms": 0.004032354255678099,
+        "mean_residual": [
+          0.0,
+          0.0
+        ],
+        "integrated_residual": [
+          0.0,
+          0.0
+        ],
+        "absolute_integrated_residual": 0.0,
+        "denominator": 1.0,
+        "normalized_max": 0.0
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "antisymmetric_q1_control",
+      "value": 0.0,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": null,
+        "mse": 0.0,
+        "absolute_rms": 0.0,
+        "max_abs": 0.0,
+        "label_l2": 0.0,
+        "label_rms": 0.0,
+        "mean_residual": [
+          0.0,
+          0.0
+        ],
+        "integrated_residual": [
+          0.0,
+          0.0
+        ],
+        "absolute_integrated_residual": 0.0,
+        "denominator": 1.0,
+        "normalized_max": 0.0
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "gxx_imaginary",
+      "value": 4.597017211338539e-17,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "max_abs_imaginary": 4.597017211338539e-17,
+        "denominator": 1.0
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "gxy_imaginary",
+      "value": 2.6020852139652106e-17,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "max_abs_imaginary": 2.6020852139652106e-17,
+        "denominator": 1.0
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "dgxy_imaginary",
+      "value": 8.128084185962321e-16,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "max_abs_imaginary": 8.128084185962321e-16,
+        "denominator": 1.0
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "dygxx_imaginary",
+      "value": 1.3959101101978769e-15,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "max_abs_imaginary": 1.3959101101978769e-15,
+        "denominator": 1.0
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "Omega_imaginary",
+      "value": 5.480641981914225e-17,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "max_abs_imaginary": 5.480641981914225e-17,
+        "denominator": 1.0
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "all_12_features_finite",
+      "value": 0.0,
+      "limit": 0.0,
+      "strict": false,
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "label_nonzero",
+      "value": -1.0322826894535928,
+      "limit": 0.0,
+      "strict": true,
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "safe_gap",
+      "value": -3.1330000000000005,
+      "limit": 0.0,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "min_gap": 3.6330000000000005,
+        "occupied_min": -5.5970771563753585,
+        "occupied_max": -1.792026000044103,
+        "empty_min": 1.7920260000441028,
+        "empty_max": 5.59707715637536,
+        "min_mu_margin": 1.7920260000441028,
+        "analytic_gap_bound": 3.6330000000000005,
+        "analytic_mu_margin": 1.4665000000000004
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "safe_filling",
+      "value": -1.7920260000441028,
+      "limit": 0.0,
+      "strict": true,
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "gap_bound",
+      "value": 0.0,
+      "limit": 1e-12,
+      "strict": false,
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "mu_bound",
+      "value": -0.3255260000441025,
+      "limit": 1e-12,
+      "strict": false,
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "H_hermitian",
+      "value": 0.0,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 0.0,
+        "mse": 0.0,
+        "absolute_rms": 0.0,
+        "max_abs": 0.0,
+        "label_l2": 1524.5477331720374,
+        "label_rms": 2.977632291351637,
+        "mean_residual": [
+          0.0,
+          0.0
+        ],
+        "integrated_residual": [
+          0.0,
+          0.0
+        ],
+        "absolute_integrated_residual": 0.0,
+        "denominator": 5.596823217174896,
+        "normalized_max": 0.0
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "Jx_hermitian",
+      "value": 0.0,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 0.0,
+        "mse": 0.0,
+        "absolute_rms": 0.0,
+        "max_abs": 0.0,
+        "label_l2": 383.11214692306487,
+        "label_rms": 0.7482659119591109,
+        "mean_residual": [
+          0.0,
+          0.0
+        ],
+        "integrated_residual": [
+          0.0,
+          0.0
+        ],
+        "absolute_integrated_residual": 0.0,
+        "denominator": 1.3704134951545657,
+        "normalized_max": 0.0
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "Jy_hermitian",
+      "value": 0.0,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 0.0,
+        "mse": 0.0,
+        "absolute_rms": 0.0,
+        "max_abs": 0.0,
+        "label_l2": 390.92905791204726,
+        "label_rms": 0.7635333162344653,
+        "mean_residual": [
+          0.0,
+          0.0
+        ],
+        "integrated_residual": [
+          0.0,
+          0.0
+        ],
+        "absolute_integrated_residual": 0.0,
+        "denominator": 1.42510183846629,
+        "normalized_max": 0.0
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "Hxx_hermitian",
+      "value": 0.0,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 0.0,
+        "mse": 0.0,
+        "absolute_rms": 0.0,
+        "max_abs": 0.0,
+        "label_l2": 383.1121469230646,
+        "label_rms": 0.7482659119591109,
+        "mean_residual": [
+          0.0,
+          0.0
+        ],
+        "integrated_residual": [
+          0.0,
+          0.0
+        ],
+        "absolute_integrated_residual": 0.0,
+        "denominator": 1.3704134951545657,
+        "normalized_max": 0.0
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "Hxy_hermitian",
+      "value": 0.0,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 0.0,
+        "mse": 0.0,
+        "absolute_rms": 0.0,
+        "max_abs": 0.0,
+        "label_l2": 86.50233939032925,
+        "label_rms": 0.1689498816217401,
+        "mean_residual": [
+          0.0,
+          0.0
+        ],
+        "integrated_residual": [
+          0.0,
+          0.0
+        ],
+        "absolute_integrated_residual": 0.0,
+        "denominator": 1.0,
+        "normalized_max": 0.0
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "eigenpair",
+      "value": 1.3424151305908066e-15,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 2.5155450711560355e-16,
+        "mse": 5.610561628428182e-31,
+        "absolute_rms": 7.490368234224659e-16,
+        "max_abs": 7.513511730867176e-15,
+        "label_l2": 1524.5477331720372,
+        "label_rms": 2.977632291351637,
+        "mean_residual": [
+          1.0087285375926967e-19,
+          1.1068210462120773e-20
+        ],
+        "integrated_residual": [
+          1.0087285375926967e-19,
+          1.1068210462120773e-20
+        ],
+        "absolute_integrated_residual": 1.0147826323096393e-19,
+        "denominator": 5.59701061143465,
+        "normalized_max": 1.3424151305908066e-15
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "orthonormal",
+      "value": 1.2212453270876708e-15,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 6.22033035954673e-14,
+        "mse": 2.9520042253035574e-32,
+        "absolute_rms": 1.7181397572093946e-16,
+        "max_abs": 1.2212453270876722e-15,
+        "label_l2": 1.4142135623730951,
+        "label_rms": 0.7071067811865476,
+        "mean_residual": [
+          -1.97850266511959e-18,
+          0.0
+        ],
+        "integrated_residual": [
+          -1.97850266511959e-18,
+          0.0
+        ],
+        "absolute_integrated_residual": 1.97850266511959e-18,
+        "denominator": 1.000000000000001,
+        "normalized_max": 1.2212453270876708e-15
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "reconstructed_H",
+      "value": 2.0633945105825045e-15,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 3.993455972835979e-16,
+        "mse": 1.4139691453924791e-30,
+        "absolute_rms": 1.189104345880747e-15,
+        "max_abs": 1.15484543030194e-14,
+        "label_l2": 1524.5477331720374,
+        "label_rms": 2.977632291351637,
+        "mean_residual": [
+          -2.0997711398240613e-18,
+          -7.088162367755179e-20
+        ],
+        "integrated_residual": [
+          -2.0997711398240613e-18,
+          -7.088162367755179e-20
+        ],
+        "absolute_integrated_residual": 2.1009671687613788e-18,
+        "denominator": 5.5968232171749,
+        "normalized_max": 2.0633945105825045e-15
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "P_idempotent",
+      "value": 1.2213197556199077e-15,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 2.9284280607898987e-16,
+        "mse": 2.1439227268054188e-32,
+        "absolute_rms": 1.4642140303949484e-16,
+        "max_abs": 1.2213197556199077e-15,
+        "label_l2": 255.99999999999983,
+        "label_rms": 0.5,
+        "mean_residual": [
+          1.839815538493099e-19,
+          2.2461604155384948e-20
+        ],
+        "integrated_residual": [
+          1.839815538493099e-19,
+          2.2461604155384948e-20
+        ],
+        "absolute_integrated_residual": 1.8534760807207556e-19,
+        "denominator": 1.0,
+        "normalized_max": 1.2213197556199077e-15
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "P_trace",
+      "value": 1.2215414194223653e-15,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 7.52252658622234e-14,
+        "mse": 8.634705542056571e-32,
+        "absolute_rms": 2.9384869477431017e-16,
+        "max_abs": 1.2215414194223667e-15,
+        "label_l2": 1.0,
+        "label_rms": 1.0,
+        "mean_residual": [
+          -2.0210206121487606e-18,
+          9.381184759616266e-20
+        ],
+        "integrated_residual": [
+          -2.0210206121487606e-18,
+          9.381184759616266e-20
+        ],
+        "absolute_integrated_residual": 2.0231967223875085e-18,
+        "denominator": 1.000000000000001,
+        "normalized_max": 1.2215414194223653e-15
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "P_hermitian",
+      "value": 5.5507386072092086e-17,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 2.864518671213756e-17,
+        "mse": 2.051366804433049e-34,
+        "absolute_rms": 1.4322593356068757e-17,
+        "max_abs": 5.5507386072092086e-17,
+        "label_l2": 255.99999999999983,
+        "label_rms": 0.5,
+        "mean_residual": [
+          0.0,
+          4.690592379808131e-20
+        ],
+        "integrated_residual": [
+          0.0,
+          4.690592379808131e-20
+        ],
+        "absolute_integrated_residual": 4.690592379808131e-20,
+        "denominator": 1.0,
+        "normalized_max": 5.5507386072092086e-17
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "Q_idempotent",
+      "value": 5.551115123125783e-16,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 1.6952792602973677e-16,
+        "mse": 7.184929425985963e-33,
+        "absolute_rms": 8.476396301486831e-17,
+        "max_abs": 5.551115123125783e-16,
+        "label_l2": 255.9999999999998,
+        "label_rms": 0.5,
+        "mean_residual": [
+          -2.4355883357165824e-19,
+          7.224503113261452e-22
+        ],
+        "integrated_residual": [
+          -2.4355883357165824e-19,
+          7.224503113261452e-22
+        ],
+        "absolute_integrated_residual": 2.4355990504440394e-19,
+        "denominator": 1.0,
+        "normalized_max": 5.551115123125783e-16
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "Q_trace",
+      "value": 4.440925729405138e-16,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 4.278357504002005e-14,
+        "mse": 2.7930210772781784e-32,
+        "absolute_rms": 1.6712334000007833e-16,
+        "max_abs": 4.44092572940514e-16,
+        "label_l2": 1.0,
+        "label_rms": 1.0,
+        "mean_residual": [
+          -5.073727354053259e-18,
+          -2.8898012453045748e-21
+        ],
+        "integrated_residual": [
+          -5.073727354053259e-18,
+          -2.8898012453045748e-21
+        ],
+        "absolute_integrated_residual": 5.07372817701338e-18,
+        "denominator": 1.0000000000000004,
+        "normalized_max": 4.440925729405138e-16
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "Q_hermitian",
+      "value": 3.469261525889213e-18,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 1.0524602569228955e-18,
+        "mse": 2.7691814810055104e-37,
+        "absolute_rms": 5.26230128461447e-19,
+        "max_abs": 3.469261525889213e-18,
+        "label_l2": 255.9999999999998,
+        "label_rms": 0.5,
+        "mean_residual": [
+          0.0,
+          -1.4449006226522876e-21
+        ],
+        "integrated_residual": [
+          0.0,
+          -1.4449006226522876e-21
+        ],
+        "absolute_integrated_residual": 1.4449006226522876e-21,
+        "denominator": 1.0,
+        "normalized_max": 3.469261525889213e-18
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "completeness",
+      "value": 1.2215466766795725e-15,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 6.195575810660884e-14,
+        "mse": 2.9285552692906394e-32,
+        "absolute_rms": 1.7113022144818956e-16,
+        "max_abs": 1.221546676679574e-15,
+        "label_l2": 1.4142135623730951,
+        "label_rms": 0.7071067811865476,
+        "mean_residual": [
+          -1.7907646005857567e-18,
+          2.273051158771452e-20
+        ],
+        "integrated_residual": [
+          -1.7907646005857567e-18,
+          2.273051158771452e-20
+        ],
+        "absolute_integrated_residual": 1.7909088561029856e-18,
+        "denominator": 1.000000000000001,
+        "normalized_max": 1.2215466766795725e-15
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "orthogonal_projectors",
+      "value": 1.9545817144469569e-16,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": null,
+        "mse": 4.0154149663620655e-34,
+        "absolute_rms": 2.0038500358964154e-17,
+        "max_abs": 1.9545817144469569e-16,
+        "label_l2": 0.0,
+        "label_rms": 0.0,
+        "mean_residual": [
+          1.2754581526080202e-20,
+          -2.371998558166296e-21
+        ],
+        "integrated_residual": [
+          1.2754581526080202e-20,
+          -2.371998558166296e-21
+        ],
+        "absolute_integrated_residual": 1.297326971373714e-20,
+        "denominator": 1.0,
+        "normalized_max": 1.9545817144469569e-16
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "Y_K_imaginary",
+      "value": 4.163336342344337e-17,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "max_abs_imaginary": 4.163336342344337e-17,
+        "denominator": 1.0
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "Sx_imaginary",
+      "value": 1.6653345369377348e-16,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "max_abs_imaginary": 1.6653345369377348e-16,
+        "denominator": 1.0
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "Sy_imaginary",
+      "value": 1.3877787807814457e-16,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "max_abs_imaginary": 1.3877787807814457e-16,
+        "denominator": 1.0
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "Sx_formula",
+      "value": 1.748792624800058e-15,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 1.0444381766860567e-15,
+        "mse": 6.828727916794784e-32,
+        "absolute_rms": 2.613183483185745e-16,
+        "max_abs": 1.748792624800058e-15,
+        "label_l2": 64.05117953636763,
+        "label_rms": 0.25019992006393604,
+        "mean_residual": [
+          8.54608861878505e-19,
+          5.3047117552059547e-20
+        ],
+        "integrated_residual": [
+          8.54608861878505e-19,
+          5.3047117552059547e-20
+        ],
+        "absolute_integrated_residual": 8.562536443612113e-19,
+        "denominator": 1.0,
+        "normalized_max": 1.748792624800058e-15
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "Sy_formula",
+      "value": 9.43715081225932e-16,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 7.770977514252348e-16,
+        "mse": 2.9469388665183606e-32,
+        "absolute_rms": 1.7166650420272328e-16,
+        "max_abs": 9.43715081225932e-16,
+        "label_l2": 56.552248407998775,
+        "label_rms": 0.22090722034374521,
+        "mean_residual": [
+          -3.929574192633689e-19,
+          4.9428567917930977e-20
+        ],
+        "integrated_residual": [
+          -3.929574192633689e-19,
+          4.9428567917930977e-20
+        ],
+        "absolute_integrated_residual": 3.9605393153022053e-19,
+        "denominator": 1.0,
+        "normalized_max": 9.43715081225932e-16
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "Fxy_trace",
+      "value": 7.116025845556126e-16,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 2.100298701223137e-16,
+        "mse": 1.733598414310692e-32,
+        "absolute_rms": 1.316661845088059e-16,
+        "max_abs": 1.1188630228279524e-15,
+        "label_l2": 160.4845216283991,
+        "label_rms": 0.6268926626109338,
+        "mean_residual": [
+          1.42585823544325e-19,
+          -4.656952402418416e-19
+        ],
+        "integrated_residual": [
+          1.42585823544325e-19,
+          -4.656952402418416e-19
+        ],
+        "absolute_integrated_residual": 4.870346741862636e-19,
+        "denominator": 1.5723144450447284,
+        "normalized_max": 7.116025845556126e-16
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "Fyx_trace",
+      "value": 7.0762634377302615e-16,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 2.2131415289250145e-16,
+        "mse": 1.9248848251699314e-32,
+        "absolute_rms": 1.3874021858026358e-16,
+        "max_abs": 1.1126111220085157e-15,
+        "label_l2": 160.4845216283991,
+        "label_rms": 0.6268926626109338,
+        "mean_residual": [
+          2.82222295840501e-19,
+          1.2053731203826184e-18
+        ],
+        "integrated_residual": [
+          2.82222295840501e-19,
+          1.2053731203826184e-18
+        ],
+        "absolute_integrated_residual": 1.2379716408748682e-18,
+        "denominator": 1.5723144450447284,
+        "normalized_max": 7.0762634377302615e-16
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "F_conjugacy",
+      "value": 7.095745781232002e-16,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 2.0654634456210818e-16,
+        "mse": 1.676568877501595e-32,
+        "absolute_rms": 1.2948238789509541e-16,
+        "max_abs": 1.1156743590196268e-15,
+        "label_l2": 160.4845216283991,
+        "label_rms": 0.6268926626109338,
+        "mean_residual": [
+          2.3348290452488433e-19,
+          3.5668829344504964e-19
+        ],
+        "integrated_residual": [
+          2.3348290452488433e-19,
+          3.5668829344504964e-19
+        ],
+        "absolute_integrated_residual": 4.2631069114686543e-19,
+        "denominator": 1.5723144450447284,
+        "normalized_max": 7.095745781232002e-16
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "Qx_hermitian",
+      "value": 1.6711069443220836e-16,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 1.297820904354884e-16,
+        "mse": 8.682766670364991e-35,
+        "absolute_rms": 9.318136439420164e-18,
+        "max_abs": 1.6711069443220836e-16,
+        "label_l2": 36.76074133938087,
+        "label_rms": 0.07179832292847835,
+        "mean_residual": [
+          0.0,
+          1.1850902431503735e-20
+        ],
+        "integrated_residual": [
+          0.0,
+          1.1850902431503735e-20
+        ],
+        "absolute_integrated_residual": 1.1850902431503735e-20,
+        "denominator": 1.0,
+        "normalized_max": 1.6711069443220836e-16
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "projector_tangent",
+      "value": 1.1443916996305594e-16,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 1.8351778097326434e-16,
+        "mse": 1.736140621629541e-34,
+        "absolute_rms": 1.3176268901436176e-17,
+        "max_abs": 1.1443916996305594e-16,
+        "label_l2": 36.76074133938087,
+        "label_rms": 0.07179832292847835,
+        "mean_residual": [
+          -1.0152478796352012e-21,
+          -3.768797488370054e-21
+        ],
+        "integrated_residual": [
+          -1.0152478796352012e-21,
+          -3.768797488370054e-21
+        ],
+        "absolute_integrated_residual": 3.90314780215254e-21,
+        "denominator": 1.0,
+        "normalized_max": 1.1443916996305594e-16
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "symmetric_kernel_label",
+      "value": 0.0,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 0.0,
+        "mse": 0.0,
+        "absolute_rms": 0.0,
+        "max_abs": 0.0,
+        "label_l2": 2.4528309593200603,
+        "label_rms": 0.00958137093484398,
+        "mean_residual": [
+          0.0,
+          0.0
+        ],
+        "integrated_residual": [
+          0.0,
+          0.0
+        ],
+        "absolute_integrated_residual": 0.0,
+        "denominator": 1.0,
+        "normalized_max": 0.0
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "antisymmetric_q1_control",
+      "value": 0.0,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": null,
+        "mse": 0.0,
+        "absolute_rms": 0.0,
+        "max_abs": 0.0,
+        "label_l2": 0.0,
+        "label_rms": 0.0,
+        "mean_residual": [
+          0.0,
+          0.0
+        ],
+        "integrated_residual": [
+          0.0,
+          0.0
+        ],
+        "absolute_integrated_residual": 0.0,
+        "denominator": 1.0,
+        "normalized_max": 0.0
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "gxx_imaginary",
+      "value": 5.231275482242559e-17,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "max_abs_imaginary": 5.231275482242559e-17,
+        "denominator": 1.0
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "gxy_imaginary",
+      "value": 5.204170427930421e-17,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "max_abs_imaginary": 5.204170427930421e-17,
+        "denominator": 1.0
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "dgxy_imaginary",
+      "value": 2.049690794720933e-15,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "max_abs_imaginary": 2.049690794720933e-15,
+        "denominator": 1.0
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "dygxx_imaginary",
+      "value": 1.6013209333757289e-15,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "max_abs_imaginary": 1.6013209333757289e-15,
+        "denominator": 1.0
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "Omega_imaginary",
+      "value": 1.218643241873707e-16,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "max_abs_imaginary": 1.218643241873707e-16,
+        "denominator": 1.0
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "all_12_features_finite",
+      "value": 0.0,
+      "limit": 0.0,
+      "strict": false,
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "label_nonzero",
+      "value": -2.4528309593200603,
+      "limit": 0.0,
+      "strict": true,
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "eigenvalues_analytic",
+      "value": 1.3195719658691605e-15,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 2.540642917265968e-16,
+        "mse": 8.822575989362171e-31,
+        "absolute_rms": 9.392856854739229e-16,
+        "max_abs": 7.105427357601002e-15,
+        "label_l2": 1338.4712186670286,
+        "label_rms": 3.697039356025305,
+        "mean_residual": [
+          -5.253298338871171e-18,
+          0.0
+        ],
+        "integrated_residual": [
+          -5.253298338871171e-18,
+          0.0
+        ],
+        "absolute_integrated_residual": 5.253298338871171e-18,
+        "denominator": 5.38464558310079,
+        "normalized_max": 1.3195719658691605e-15
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "gap_scalar_independent",
+      "value": 8.254446279740941e-16,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 1.795661589390499e-16,
+        "mse": 1.759800431090608e-30,
+        "absolute_rms": 1.3265746986470865e-15,
+        "max_abs": 8.881784197001252e-15,
+        "label_l2": 1891.2423413195888,
+        "label_rms": 7.387665395779645,
+        "mean_residual": [
+          9.608741753652783e-18,
+          0.0
+        ],
+        "integrated_residual": [
+          9.608741753652783e-18,
+          0.0
+        ],
+        "absolute_integrated_residual": 9.608741753652783e-18,
+        "denominator": 10.76,
+        "normalized_max": 8.254446279740941e-16
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "gxx_relative",
+      "value": 0.00039621454537355105,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 0.00039621454537355105,
+        "mse": 5.7666727783231916e-11,
+        "absolute_rms": 7.593861190674472e-06,
+        "max_abs": 3.644871639026104e-05,
+        "label_l2": 4.906504537787312,
+        "label_rms": 0.01916603335073169,
+        "mean_residual": [
+          -3.6822300779838853e-06,
+          -2.7427992408744275e-21
+        ],
+        "integrated_residual": [
+          -3.6822300779838853e-06,
+          -2.7427992408744275e-21
+        ],
+        "absolute_integrated_residual": 3.6822300779838853e-06,
+        "criterion": "relative L2",
+        "near_zero": false
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "gxy_relative",
+      "value": 0.0002697358888812652,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 0.0002697358888812652,
+        "mse": 5.078149622325189e-13,
+        "absolute_rms": 7.126113683014879e-07,
+        "max_abs": 2.54939885791991e-06,
+        "label_l2": 0.6763227208726532,
+        "label_rms": 0.0026418856284088016,
+        "mean_residual": [
+          6.28651635400641e-08,
+          3.02061156545077e-21
+        ],
+        "integrated_residual": [
+          6.28651635400641e-08,
+          3.02061156545077e-21
+        ],
+        "absolute_integrated_residual": 6.28651635400641e-08,
+        "criterion": "relative L2",
+        "near_zero": false
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "dgxy_relative",
+      "value": 0.0011642661960044487,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 0.0011642661960044487,
+        "mse": 1.9315039917824347e-11,
+        "absolute_rms": 4.394887930064241e-06,
+        "max_abs": 2.1395043987218823e-05,
+        "label_l2": 0.9663522946535372,
+        "label_rms": 0.0037748136509903794,
+        "mean_residual": [
+          1.503483481376383e-20,
+          8.726870060504662e-35
+        ],
+        "integrated_residual": [
+          1.503483481376383e-20,
+          8.726870060504662e-35
+        ],
+        "absolute_integrated_residual": 1.503483481376383e-20,
+        "criterion": "relative L2",
+        "near_zero": false
+      }
+    },
+    {
+      "case_id": "H7",
+      "N": 256,
+      "name": "dygxx_relative",
+      "value": 0.000807700482733574,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 0.000807700482733574,
+        "mse": 1.6889091794280284e-11,
+        "absolute_rms": 4.109634021939215e-06,
+        "max_abs": 2.5726546279306733e-05,
+        "label_l2": 1.3025451044127574,
+        "label_rms": 0.005088066814112333,
+        "mean_residual": [
+          2.4435432282699283e-20,
+          -1.963545763613549e-34
+        ],
+        "integrated_residual": [
+          2.4435432282699283e-20,
+          -1.963545763613549e-34
+        ],
+        "absolute_integrated_residual": 2.4435432282699283e-20,
+        "criterion": "relative L2",
+        "near_zero": false
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "eigenvalues_analytic",
+      "value": 1.428175019562844e-15,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 2.3431203266580716e-16,
+        "mse": 9.735568345713632e-31,
+        "absolute_rms": 9.866898370670304e-16,
+        "max_abs": 7.993605777301127e-15,
+        "label_l2": 1524.547733172038,
+        "label_rms": 4.21100797018956,
+        "mean_residual": [
+          -1.1418004128987969e-18,
+          0.0
+        ],
+        "integrated_residual": [
+          -1.1418004128987969e-18,
+          0.0
+        ],
+        "absolute_integrated_residual": 1.1418004128987969e-18,
+        "denominator": 5.59707715637536,
+        "normalized_max": 1.428175019562844e-15
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "gap_scalar_independent",
+      "value": 7.935123914054544e-16,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 1.6664871283535467e-16,
+        "mse": 1.9675691516379955e-30,
+        "absolute_rms": 1.4027006635907731e-15,
+        "max_abs": 8.881784197001252e-15,
+        "label_l2": 2154.780338651715,
+        "label_rms": 8.417110697858263,
+        "mean_residual": [
+          1.072682524402846e-17,
+          0.0
+        ],
+        "integrated_residual": [
+          1.072682524402846e-17,
+          0.0
+        ],
+        "absolute_integrated_residual": 1.072682524402846e-17,
+        "denominator": 11.193000000000001,
+        "normalized_max": 7.935123914054544e-16
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "gxx_relative",
+      "value": 0.0005389802163897211,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 0.0005389802163897211,
+        "mse": 7.519347018640803e-11,
+        "absolute_rms": 8.671416849996777e-06,
+        "max_abs": 7.974231914112395e-05,
+        "label_l2": 4.118671977366315,
+        "label_rms": 0.016088562411587168,
+        "mean_residual": [
+          -3.0196755689674124e-06,
+          -6.209936269964855e-22
+        ],
+        "integrated_residual": [
+          -3.0196755689674124e-06,
+          -6.209936269964855e-22
+        ],
+        "absolute_integrated_residual": 3.0196755689674124e-06,
+        "criterion": "relative L2",
+        "near_zero": false
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "gxy_relative",
+      "value": 0.0003548015546647923,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 0.0003548015546647923,
+        "mse": 3.237709900122113e-12,
+        "absolute_rms": 1.7993637486962199e-06,
+        "max_abs": 1.2754088562657445e-05,
+        "label_l2": 1.2982950993589386,
+        "label_rms": 0.005071465231870854,
+        "mean_residual": [
+          -7.704103940263975e-10,
+          -1.2054347970370419e-21
+        ],
+        "integrated_residual": [
+          -7.704103940263975e-10,
+          -1.2054347970370419e-21
+        ],
+        "absolute_integrated_residual": 7.704103940263975e-10,
+        "criterion": "relative L2",
+        "near_zero": false
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "dgxy_relative",
+      "value": 0.0015606103407279047,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 0.0015606103407279047,
+        "mse": 2.1881485407462373e-10,
+        "absolute_rms": 1.4792391763153913e-05,
+        "max_abs": 0.0001388698124143023,
+        "label_l2": 2.426520055993689,
+        "label_rms": 0.009478593968725345,
+        "mean_residual": [
+          -1.768181277393352e-20,
+          6.921310737641629e-35
+        ],
+        "integrated_residual": [
+          -1.768181277393352e-20,
+          6.921310737641629e-35
+        ],
+        "absolute_integrated_residual": 1.768181277393352e-20,
+        "criterion": "relative L2",
+        "near_zero": false
+      }
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "name": "dygxx_relative",
+      "value": 0.0013149084989759932,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS",
+      "details": {
+        "relative_l2": 0.0013149084989759932,
+        "mse": 2.1512313992222825e-10,
+        "absolute_rms": 1.4667076734040368e-05,
+        "max_abs": 0.00014382494575539834,
+        "label_l2": 2.8555383487432207,
+        "label_rms": 0.011154446674778204,
+        "mean_residual": [
+          4.623975813323224e-20,
+          6.949522602061364e-35
+        ],
+        "integrated_residual": [
+          4.623975813323224e-20,
+          6.949522602061364e-35
+        ],
+        "absolute_integrated_residual": 4.623975813323224e-20,
+        "criterion": "relative L2",
+        "near_zero": false
+      }
+    },
+    {
+      "name": "exact_eigh",
+      "value": 0.0,
+      "limit": 0.0,
+      "strict": false,
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "exact_model",
+      "value": 0.0,
+      "limit": 0.0,
+      "strict": false,
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "exact_samples",
+      "value": 0.0,
+      "limit": 0.0,
+      "strict": false,
+      "status": "PASS",
+      "details": null
+    }
+  ],
+  "blocks": [
+    {
+      "case_id": "H7",
+      "N": 256,
+      "spectrum": {
+        "min_gap": 3.7600000000000002,
+        "occupied_min": -5.38464558310079,
+        "occupied_max": -1.8217758067599212,
+        "empty_min": 1.8217758067599212,
+        "empty_max": 5.38464558310079,
+        "min_mu_margin": 1.8217758067599212,
+        "analytic_gap_bound": 3.0400000000000005,
+        "analytic_mu_margin": 1.1600000000000001
+      },
+      "geometry_errors": {
+        "gxx": {
+          "relative_l2": 0.00039621454537355105,
+          "mse": 5.7666727783231916e-11,
+          "absolute_rms": 7.593861190674472e-06,
+          "max_abs": 3.644871639026104e-05,
+          "label_l2": 4.906504537787312,
+          "label_rms": 0.01916603335073169,
+          "mean_residual": [
+            -3.6822300779838853e-06,
+            -2.7427992408744275e-21
+          ],
+          "integrated_residual": [
+            -3.6822300779838853e-06,
+            -2.7427992408744275e-21
+          ],
+          "absolute_integrated_residual": 3.6822300779838853e-06,
+          "criterion": "relative L2",
+          "near_zero": false
+        },
+        "gxy": {
+          "relative_l2": 0.0002697358888812652,
+          "mse": 5.078149622325189e-13,
+          "absolute_rms": 7.126113683014879e-07,
+          "max_abs": 2.54939885791991e-06,
+          "label_l2": 0.6763227208726532,
+          "label_rms": 0.0026418856284088016,
+          "mean_residual": [
+            6.28651635400641e-08,
+            3.02061156545077e-21
+          ],
+          "integrated_residual": [
+            6.28651635400641e-08,
+            3.02061156545077e-21
+          ],
+          "absolute_integrated_residual": 6.28651635400641e-08,
+          "criterion": "relative L2",
+          "near_zero": false
+        },
+        "dgxy": {
+          "relative_l2": 0.0011642661960044487,
+          "mse": 1.9315039917824347e-11,
+          "absolute_rms": 4.394887930064241e-06,
+          "max_abs": 2.1395043987218823e-05,
+          "label_l2": 0.9663522946535372,
+          "label_rms": 0.0037748136509903794,
+          "mean_residual": [
+            1.503483481376383e-20,
+            8.726870060504662e-35
+          ],
+          "integrated_residual": [
+            1.503483481376383e-20,
+            8.726870060504662e-35
+          ],
+          "absolute_integrated_residual": 1.503483481376383e-20,
+          "criterion": "relative L2",
+          "near_zero": false
+        },
+        "dygxx": {
+          "relative_l2": 0.000807700482733574,
+          "mse": 1.6889091794280284e-11,
+          "absolute_rms": 4.109634021939215e-06,
+          "max_abs": 2.5726546279306733e-05,
+          "label_l2": 1.3025451044127574,
+          "label_rms": 0.005088066814112333,
+          "mean_residual": [
+            2.4435432282699283e-20,
+            -1.963545763613549e-34
+          ],
+          "integrated_residual": [
+            2.4435432282699283e-20,
+            -1.963545763613549e-34
+          ],
+          "absolute_integrated_residual": 2.4435432282699283e-20,
+          "criterion": "relative L2",
+          "near_zero": false
+        }
+      },
+      "numerical_quality": true
+    },
+    {
+      "case_id": "H8",
+      "N": 256,
+      "spectrum": {
+        "min_gap": 3.6330000000000005,
+        "occupied_min": -5.5970771563753585,
+        "occupied_max": -1.792026000044103,
+        "empty_min": 1.7920260000441028,
+        "empty_max": 5.59707715637536,
+        "min_mu_margin": 1.7920260000441028,
+        "analytic_gap_bound": 3.6330000000000005,
+        "analytic_mu_margin": 1.4665000000000004
+      },
+      "geometry_errors": {
+        "gxx": {
+          "relative_l2": 0.0005389802163897211,
+          "mse": 7.519347018640803e-11,
+          "absolute_rms": 8.671416849996777e-06,
+          "max_abs": 7.974231914112395e-05,
+          "label_l2": 4.118671977366315,
+          "label_rms": 0.016088562411587168,
+          "mean_residual": [
+            -3.0196755689674124e-06,
+            -6.209936269964855e-22
+          ],
+          "integrated_residual": [
+            -3.0196755689674124e-06,
+            -6.209936269964855e-22
+          ],
+          "absolute_integrated_residual": 3.0196755689674124e-06,
+          "criterion": "relative L2",
+          "near_zero": false
+        },
+        "gxy": {
+          "relative_l2": 0.0003548015546647923,
+          "mse": 3.237709900122113e-12,
+          "absolute_rms": 1.7993637486962199e-06,
+          "max_abs": 1.2754088562657445e-05,
+          "label_l2": 1.2982950993589386,
+          "label_rms": 0.005071465231870854,
+          "mean_residual": [
+            -7.704103940263975e-10,
+            -1.2054347970370419e-21
+          ],
+          "integrated_residual": [
+            -7.704103940263975e-10,
+            -1.2054347970370419e-21
+          ],
+          "absolute_integrated_residual": 7.704103940263975e-10,
+          "criterion": "relative L2",
+          "near_zero": false
+        },
+        "dgxy": {
+          "relative_l2": 0.0015606103407279047,
+          "mse": 2.1881485407462373e-10,
+          "absolute_rms": 1.4792391763153913e-05,
+          "max_abs": 0.0001388698124143023,
+          "label_l2": 2.426520055993689,
+          "label_rms": 0.009478593968725345,
+          "mean_residual": [
+            -1.768181277393352e-20,
+            6.921310737641629e-35
+          ],
+          "integrated_residual": [
+            -1.768181277393352e-20,
+            6.921310737641629e-35
+          ],
+          "absolute_integrated_residual": 1.768181277393352e-20,
+          "criterion": "relative L2",
+          "near_zero": false
+        },
+        "dygxx": {
+          "relative_l2": 0.0013149084989759932,
+          "mse": 2.1512313992222825e-10,
+          "absolute_rms": 1.4667076734040368e-05,
+          "max_abs": 0.00014382494575539834,
+          "label_l2": 2.8555383487432207,
+          "label_rms": 0.011154446674778204,
+          "mean_residual": [
+            4.623975813323224e-20,
+            6.949522602061364e-35
+          ],
+          "integrated_residual": [
+            4.623975813323224e-20,
+            6.949522602061364e-35
+          ],
+          "absolute_integrated_residual": 4.623975813323224e-20,
+          "criterion": "relative L2",
+          "near_zero": false
+        }
+      },
+      "numerical_quality": true
+    }
+  ],
+  "solver_calls": 2,
+  "model_evaluations": 2,
+  "matrix_samples": 131072,
+  "shifted_solves": 0,
+  "fits": 0,
+  "svds": 0,
+  "optimizations": 0,
+  "arrays": [
+    {
+      "case_id": "H7",
+      "storage": "transient RAM only",
+      "fields": {
+        "Y_K": {
+          "shape": [
+            256,
+            256
+          ],
+          "dtype": "complex128",
+          "sha256": "75224f34b472bdc36701c2be739f7e270e080c41357fb713d61dcdb0492993d5"
+        },
+        "X_FD": {
+          "shape": [
+            256,
+            256,
+            12
+          ],
+          "dtype": "float64",
+          "sha256": "e0d0ffd9d75e80f499f597b9b1ccd4e7389cb347fa1ffbb3cfe23de4770aa13a"
+        },
+        "prediction": {
+          "shape": [
+            256,
+            256
+          ],
+          "dtype": "float64",
+          "sha256": "17da88194af40f8b5431eb3adf2c2b945eea3f63ad84784f7c9607a03ac7e690"
+        },
+        "gap": {
+          "shape": [
+            256,
+            256
+          ],
+          "dtype": "float64",
+          "sha256": "3c5995c6531d5e68a8fd405853e790f87c24620d3c6a7cc2f811f2dba97a71b4"
+        },
+        "Sx": {
+          "shape": [
+            256,
+            256
+          ],
+          "dtype": "complex128",
+          "sha256": "b8e37c40e9acd190e9bea144596a89268aa61c6d28f7f1590cd80414e527584a"
+        },
+        "Sy": {
+          "shape": [
+            256,
+            256
+          ],
+          "dtype": "complex128",
+          "sha256": "93ee320ffb2071420e7e93709236b5e96dd32b310d9da869a9171ee77f46000c"
+        }
+      }
+    },
+    {
+      "case_id": "H8",
+      "storage": "transient RAM only",
+      "fields": {
+        "Y_K": {
+          "shape": [
+            256,
+            256
+          ],
+          "dtype": "complex128",
+          "sha256": "0892fb92957cf62e2789eb527373ad7104496b1755433c4a75905d09b8b7f0de"
+        },
+        "X_FD": {
+          "shape": [
+            256,
+            256,
+            12
+          ],
+          "dtype": "float64",
+          "sha256": "f5282d522d3436fefcfeaec341892d0c4bd8eff71452955ea221f94953069515"
+        },
+        "prediction": {
+          "shape": [
+            256,
+            256
+          ],
+          "dtype": "float64",
+          "sha256": "dd06c5a22f49653274cd962a9b8cddce1493abdb7296005e9a3dc942da0bfd07"
+        },
+        "gap": {
+          "shape": [
+            256,
+            256
+          ],
+          "dtype": "float64",
+          "sha256": "930c50bc012336d7e4b0dd1df1d3ec33966d6d83e19d103d1a48118c5537706a"
+        },
+        "Sx": {
+          "shape": [
+            256,
+            256
+          ],
+          "dtype": "complex128",
+          "sha256": "74d31a57ebbf422ba2cff8057b8879a410f0bcb558993e22e44837723f64510c"
+        },
+        "Sy": {
+          "shape": [
+            256,
+            256
+          ],
+          "dtype": "complex128",
+          "sha256": "830c5cae32a9d0b9cb1be5c695d78e896e714c94958d4a8741d5a3f4b54938a2"
+        }
+      }
+    }
+  ],
+  "witnesses": [
+    {
+      "case_id": "H7",
+      "path": "workflow/outbox/Q1_2B_T006/witnesses/H7_N256.npz",
+      "sha256": "92ae9d8bbf39b4086b4e3c3ad6682a1f3e3c5ecfc2af355da6c1cdd9e747de89",
+      "fields": {
+        "k": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "16ed1ee0d61ec9be0d2122822c06f02fa07ddf50fca1e1841e7aa10331e845ad"
+        },
+        "grid_indices": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "int64",
+          "sha256": "824c72ed1b49a5d236f25a069e5ffee77eb71f6bd728f786e1cd80b039b30d45"
+        },
+        "Y_K": {
+          "shape": [
+            4
+          ],
+          "dtype": "complex128",
+          "sha256": "0ef595974f665cad21b197706b2030c667e1bc9d1256e1441153881e589c59dd"
+        },
+        "X_FD": {
+          "shape": [
+            4,
+            12
+          ],
+          "dtype": "float64",
+          "sha256": "86faed284057ed31c6985fb045aae6cd6bdf3b6e4d2d466d9401b7de82fca061"
+        },
+        "selected_features": {
+          "shape": [
+            4,
+            3
+          ],
+          "dtype": "float64",
+          "sha256": "8e9917f875adc570ce42566568ecf4a31b51ad7be76ac6f271ebf0e049be4f7a"
+        },
+        "prediction": {
+          "shape": [
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "79788d9664ddd3a6d7dcf2ba525f5f6a272235227efe28ef36d7730af0726109"
+        }
+      }
+    },
+    {
+      "case_id": "H8",
+      "path": "workflow/outbox/Q1_2B_T006/witnesses/H8_N256.npz",
+      "sha256": "747f9f31bae38a520185cff5c149bf48e241a2a1e6f5676a76bf4e7bbe8799dd",
+      "fields": {
+        "k": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "16ed1ee0d61ec9be0d2122822c06f02fa07ddf50fca1e1841e7aa10331e845ad"
+        },
+        "grid_indices": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "int64",
+          "sha256": "824c72ed1b49a5d236f25a069e5ffee77eb71f6bd728f786e1cd80b039b30d45"
+        },
+        "Y_K": {
+          "shape": [
+            4
+          ],
+          "dtype": "complex128",
+          "sha256": "f07c43552b759e281f84c9385527fa240ffe92bb6239008a438ab94110d8b616"
+        },
+        "X_FD": {
+          "shape": [
+            4,
+            12
+          ],
+          "dtype": "float64",
+          "sha256": "c45af5152e7bc29a7aab6805caacd557cf534443678679d777c01efa663a31b0"
+        },
+        "selected_features": {
+          "shape": [
+            4,
+            3
+          ],
+          "dtype": "float64",
+          "sha256": "90e74c56fe5daccacdf6bf7c0f5221f65192e82f8fb5b9b6556490a2145961d5"
+        },
+        "prediction": {
+          "shape": [
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "ea09ceb4b545545090a3f28da0ccdc3c7f98201ad16d5527cc3c4ba4d04aae82"
+        }
+      }
+    }
+  ],
+  "primary_records": [
+    {
+      "case_id": "H7",
+      "path": "workflow/outbox/Q1_2B_T006/PRIMARY_H7.json",
+      "sha256": "d49182cfc5246064325381145266a948b3aa98b92abbba6dd6b30538c41c30a7",
+      "error": {
+        "relative_l2": 0.0008006531001735377,
+        "mse": 1.0423321604790199e-11,
+        "absolute_rms": 3.228516935806625e-06,
+        "max_abs": 8.446411125444947e-06,
+        "label_l2": 1.0322826894535928,
+        "label_rms": 0.004032354255678099,
+        "mean_residual": [
+          6.784147858007245e-09,
+          -3.588752168129721e-21
+        ],
+        "integrated_residual": [
+          6.784147858007245e-09,
+          -3.588752168129721e-21
+        ],
+        "absolute_integrated_residual": 6.784147858007245e-09
+      }
+    },
+    {
+      "case_id": "H8",
+      "path": "workflow/outbox/Q1_2B_T006/PRIMARY_H8.json",
+      "sha256": "0fb837c410f4b1cd2ebf1e00522c36bb0aefb4f017b7848080df030deaf7a972",
+      "error": {
+        "relative_l2": 0.0010070181837039632,
+        "mse": 9.30957667135706e-11,
+        "absolute_rms": 9.64861475620053e-06,
+        "max_abs": 5.6974213170263126e-05,
+        "label_l2": 2.4528309593200603,
+        "label_rms": 0.00958137093484398,
+        "mean_residual": [
+          6.650805946211881e-09,
+          -3.2335653367434255e-21
+        ],
+        "integrated_residual": [
+          6.650805946211881e-09,
+          -3.2335653367434255e-21
+        ],
+        "absolute_integrated_residual": 6.650805946211881e-09
+      }
+    }
+  ],
+  "source_diagnostics": [
+    {
+      "case_id": "H7",
+      "analytic": {
+        "relative_l2": 7.251122637180568e-16,
+        "mse": 8.549246895461417e-36,
+        "absolute_rms": 2.9239095224478847e-18,
+        "max_abs": 3.2985414520983506e-17,
+        "label_l2": 1.0322826894535928,
+        "label_rms": 0.004032354255678099,
+        "mean_residual": [
+          -1.1553522421212238e-20,
+          -3.588752168129721e-21
+        ],
+        "integrated_residual": [
+          -1.1553522421212238e-20,
+          -3.588752168129721e-21
+        ],
+        "absolute_integrated_residual": 1.2098058623668083e-20
+      },
+      "numerical_FD": {
+        "relative_l2": 0.001101705465662865,
+        "mse": 1.973551058469106e-11,
+        "absolute_rms": 4.442466722969465e-06,
+        "max_abs": 2.4748546860884485e-05,
+        "label_l2": 1.0322826894535928,
+        "label_rms": 0.004032354255678099,
+        "mean_residual": [
+          -7.623316540377852e-08,
+          -3.588752168129721e-21
+        ],
+        "integrated_residual": [
+          -7.623316540377852e-08,
+          -3.588752168129721e-21
+        ],
+        "absolute_integrated_residual": 7.623316540377852e-08
+      },
+      "full_OLS": {
+        "relative_l2": 0.0005805998157899874,
+        "mse": 5.4811431682413625e-12,
+        "absolute_rms": 2.341184138046677e-06,
+        "max_abs": 9.624253926048335e-06,
+        "label_l2": 1.0322826894535928,
+        "label_rms": 0.004032354255678099,
+        "mean_residual": [
+          7.814255704148571e-08,
+          -3.588752168129721e-21
+        ],
+        "integrated_residual": [
+          7.814255704148571e-08,
+          -3.588752168129721e-21
+        ],
+        "absolute_integrated_residual": 7.814255704148571e-08
+      },
+      "selected_Ridge": {
+        "relative_l2": 0.0005806397958016522,
+        "mse": 5.481898055537843e-12,
+        "absolute_rms": 2.3413453516168524e-06,
+        "max_abs": 9.624628254042283e-06,
+        "label_l2": 1.0322826894535928,
+        "label_rms": 0.004032354255678099,
+        "mean_residual": [
+          7.814334846132753e-08,
+          -3.588752168129721e-21
+        ],
+        "integrated_residual": [
+          7.814334846132753e-08,
+          -3.588752168129721e-21
+        ],
+        "absolute_integrated_residual": 7.814334846132753e-08
+      }
+    },
+    {
+      "case_id": "H8",
+      "analytic": {
+        "relative_l2": 6.410903241482118e-16,
+        "mse": 3.7730603527971165e-35,
+        "absolute_rms": 6.1425241984033865e-18,
+        "max_abs": 9.720644932127638e-17,
+        "label_l2": 2.4528309593200603,
+        "label_rms": 0.00958137093484398,
+        "mean_residual": [
+          -9.67052007374343e-21,
+          -3.2335653367434255e-21
+        ],
+        "integrated_residual": [
+          -9.67052007374343e-21,
+          -3.2335653367434255e-21
+        ],
+        "absolute_integrated_residual": 1.0196808485191004e-20
+      },
+      "numerical_FD": {
+        "relative_l2": 0.0015467876835509329,
+        "mse": 2.1964267196730886e-10,
+        "absolute_rms": 1.4820346553549579e-05,
+        "max_abs": 0.0001458724143612311,
+        "label_l2": 2.4528309593200603,
+        "label_rms": 0.00958137093484398,
+        "mean_residual": [
+          1.6383479234253083e-07,
+          -3.2335653367434255e-21
+        ],
+        "integrated_residual": [
+          1.6383479234253083e-07,
+          -3.2335653367434255e-21
+        ],
+        "absolute_integrated_residual": 1.6383479234253083e-07
+      },
+      "full_OLS": {
+        "relative_l2": 0.0011271668616778766,
+        "mse": 1.166357622740055e-10,
+        "absolute_rms": 1.0799803807199718e-05,
+        "max_abs": 8.64563522896683e-05,
+        "label_l2": 2.4528309593200603,
+        "label_rms": 0.00958137093484398,
+        "mean_residual": [
+          7.193896098801971e-09,
+          -3.2335653367434255e-21
+        ],
+        "integrated_residual": [
+          7.193896098801971e-09,
+          -3.2335653367434255e-21
+        ],
+        "absolute_integrated_residual": 7.193896098801971e-09
+      },
+      "selected_Ridge": {
+        "relative_l2": 0.0011274547932928326,
+        "mse": 1.1669535844187134e-10,
+        "absolute_rms": 1.080256258680649e-05,
+        "max_abs": 8.647917998957921e-05,
+        "label_l2": 2.4528309593200603,
+        "label_rms": 0.00958137093484398,
+        "mean_residual": [
+          7.175852325443588e-09,
+          -3.2335653367434255e-21
+        ],
+        "integrated_residual": [
+          7.175852325443588e-09,
+          -3.2335653367434255e-21
+        ],
+        "absolute_integrated_residual": 7.175852325443588e-09
+      }
+    }
+  ],
+  "exposed_cases": [
+    "H7",
+    "H8"
+  ],
+  "numerical_quality": true,
+  "frozen_prediction_success": true,
+  "primary_aggregate_relative_l2": 0.0009097062737850954,
+  "versions": {
+    "python": "3.13.1",
+    "numpy": "2.2.2",
+    "platform": "Windows-11-10.0.26100-SP0"
+  },
+  "plan_sha256": "cc5ad850be24ebf093d44c0428db55547108b5babf709f7999c9cd44645da60f",
+  "selection_sha256": "8c04c93c1523cf8f651d6ea887e4efd66116d21ff2bf04a6a8b368fd8ceab4b4",
+  "reserved_sha256": "18d23f74f91297a2014a330f8389d2929864f0c8c5025a15bf589716d1f2f93a",
+  "grid_schema": "k[j]=-pi+2*pi*j/256; j=0,...,255; axis0=x, axis1=y; indexing=ij; C-order",
+  "normalizations": {
+    "algebra": "max(abs(a-b))/max(1,max(abs(a)),max(abs(b)))",
+    "imaginary": "max(abs(Im a))/max(1,max(abs(a)))",
+    "relative_l2": "norm(pred-complex Y_K)/norm(complex Y_K), all grid points",
+    "integration": "arithmetic mean, dkx*dky/(2*pi)^2; absolute diagnostic only"
+  },
+  "coefficient_record_sha256": "eb4cd7ed34a0650eb89da247fc28be8a3be78a3b7f3702860ea7d1d74f5b18c6",
+  "primary_test_result_sha256": "6300cd056842b2eb2106eda79f7d23c45b45b0bb7f070350905b3df78b015fad",
+  "source_comparison": {
+    "source_beta": [
+      1.0,
+      0.0,
+      0.0,
+      -1.0,
+      0.0,
+      0.0,
+      0.0,
+      -1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "source_support": [
+      0,
+      3,
+      7
+    ],
+    "selected_support": [
+      0,
+      3,
+      7
+    ],
+    "coefficient_deviations": [
+      0.0006995085712064864,
+      0.0,
+      0.0,
+      -0.00045014287890210447,
+      0.0,
+      0.0,
+      0.0,
+      -0.0014363221717796915,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "post_test_only": true
+  }
+}

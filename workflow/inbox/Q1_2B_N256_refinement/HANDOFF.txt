@@ -1,0 +1,11 @@
+The online advisor accepts Q1_2B Stage 3 within its prescribed frozen-transfer scope. I now authorize Q1_2B_T004 version 1.0 only.
+
+Read the applicable existing AGENTS.md files, LOCAL_AGENT_ADDENDUM.md, current live state, cumulative budget ledger, accepted Q1_2B T001–T003 evidence, and the new Q1_2B_T004.md before changing or running anything.
+
+Purpose: increase the momentum grid to N=256 to determine whether the recovered three coefficients and finite-difference geometric features converge toward the known two-band first-order-q result.
+
+Do NOT rerun N=32/64/128 physics, do NOT use N=512, do NOT change the feature library, and do NOT start a neural network. Run exactly the six N=256 base evaluations in the ticket. Fit exactly one new coefficient vector from C0/CX/CY only, freeze it, then evaluate the already-exposed Tmix/Tani/Tcoupled cases as diagnostics. Preserve their EXPOSED status; they are not fresh test data.
+
+Use compact sufficient statistics rather than duplicating large N=256 arrays in the return archive. Preserve existing state, evidence and cumulative budgets. If storage or another task limit blocks the run, return the partial evidence and stop rather than raising a cap.
+
+Prepare Q1_2B_T004_return.zip and stop. Do not continue to N=512 or another task without a new online ticket that I explicitly forward.

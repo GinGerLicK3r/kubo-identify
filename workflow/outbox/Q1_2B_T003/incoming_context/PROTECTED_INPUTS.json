@@ -1,0 +1,34 @@
+{
+  "task_id": "Q1_2B_T003",
+  "source_T002_archive_sha256": "edaddacca7ea86d4b4aead809e3340e5309c1509f548c4063a554ed57e277f2d",
+  "source_T001_archive_sha256": "322e9399792ff59a13c05b9ebeeff7f80044e6b19da5d93abe899e0363623f48",
+  "primary_freeze": {
+    "expected_live_path": "workflow/work/Q1_2B_T002/FIT_FREEZE.json",
+    "sha256": "1c0a0ba0a4f07bb5892c70d42520bb15c8e09055520c16a8153b82df24ff9fd8",
+    "role": "FULL_N128",
+    "beta": [
+      1.0020463772245827,
+      -1.0036633666786445,
+      -1.0077150395439753
+    ]
+  },
+  "source_manuscript_sha256": "a73c7222c0b8c1c33162d97ba730330aefc56e3f1730c34b470434f653831dbb",
+  "source_locations": "Resolve actual live source path from existing Q1_2B_restart SOURCE_CONTRACT; do not guess or redownload.",
+  "protected_scientific_code_sha256": {
+    "configs/Q1_2B_T001.json": "bc59332376b9ec2a47e16445e1cddcb74a1fd0807506da8134424e1c2bede20a",
+    "src/qgeom/__init__.py": "e80098a4f0a14aa741da3434c2142ce8d578232a52b5b6459f03a8fcd357a684",
+    "src/qgeom/geometry.py": "ac92ffff55bf9f83172dd628dcfbf7ab93160cce05ad68edf2cee995db39dd82",
+    "src/qgeom/physics.py": "1fefd5358dbefc26dbc95e492a93e0289677235a26691f65c67eb52ea96fa235",
+    "src/qgeom/q1_diagnostic.py": "5634e2f3dddf293626b3d89f862afb80817b4e15bf426b7d120f4d2a190fc1e6",
+    "src/qgeom/q1_evaluate.py": "d1a27a80d4c2661fb5649f69f9276044a1ab4388d77686d3b103c8cd8997d7e0",
+    "src/qgeom/q1_geometry.py": "97594d6dcf48e326d3406fecdb0d693be93b513345d9b6affe41c850de0afe3d",
+    "src/qgeom/q1_kernel.py": "32e22a850e563d36ee5daa16c49017099f89adb374120cddbebdee8501273539",
+    "tests/test_q1_2b.py": "36b9777326581cf49de211c271030c8d2cc6a07a945b23e9649bf8e10551fe59",
+    "src/qgeom/q1_fit.py": "4b0b66ba3038573aa3e3b8e32f0c1da9e7980a08bf4004c97ece8ab9b50bb845",
+    "src/qgeom/q1_fit_evaluate.py": "021cd47c508112af921f812819a35722904e7f389478ea5fd713bbca564b944a",
+    "tests/test_q1_fit.py": "8bc94d04c3e8cc12a72b8933cf1d73d5a2a2e2e7905eb7ca1fa33a97a2e7bf24"
+  },
+  "returned_state_snapshot_sha256": "aebcdfcc6a080fcb4f36cac3907302a38cd9148fe5c3013daa25b52ce7e5d166",
+  "returned_ledger_snapshot_sha256": "959379f8954a90ffce81492f87766959ca04ccd067bedcaf72f80b6712b44209",
+  "scope_notes": "Newer live state/budgets take precedence. Hash conflicts require review, not reset or replacement. Only new task-specific code and runner registration authorized."
+}

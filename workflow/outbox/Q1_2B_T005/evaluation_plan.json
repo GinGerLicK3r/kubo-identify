@@ -1,0 +1,374 @@
+{
+  "task_id": "Q1_2B_T005",
+  "frozen_utc": "2026-10-15T21:26:15.831118+00:00",
+  "config": {
+    "task_id": "Q1_2B_T005",
+    "version": "1.0",
+    "N": 256,
+    "E0": 1,
+    "models": [
+      {
+        "case_id": "H1",
+        "s": 0.85,
+        "tx": 0.9,
+        "ty": 1.1,
+        "u": 0.15,
+        "v": -0.1,
+        "m": 3.35,
+        "zx": 0.9,
+        "zy": 0.75,
+        "zm": 0.2,
+        "a": 0.16,
+        "b": -0.11,
+        "c": 0.08
+      },
+      {
+        "case_id": "H2",
+        "s": 1.1,
+        "tx": 1.15,
+        "ty": 0.85,
+        "u": -0.18,
+        "v": 0.12,
+        "m": 3.5,
+        "zx": 0.8,
+        "zy": 1.0,
+        "zm": -0.25,
+        "a": -0.12,
+        "b": 0.15,
+        "c": 0.1
+      },
+      {
+        "case_id": "H3",
+        "s": 0.95,
+        "tx": 0.8,
+        "ty": 1.2,
+        "u": 0.2,
+        "v": 0.18,
+        "m": 3.8,
+        "zx": 1.0,
+        "zy": 0.7,
+        "zm": 0.3,
+        "a": 0.1,
+        "b": 0.14,
+        "c": -0.09
+      },
+      {
+        "case_id": "H4",
+        "s": 1.2,
+        "tx": 1.05,
+        "ty": 0.95,
+        "u": -0.12,
+        "v": -0.16,
+        "m": 3.2,
+        "zx": 0.75,
+        "zy": 0.8,
+        "zm": 0.15,
+        "a": 0.14,
+        "b": 0.09,
+        "c": 0.11
+      },
+      {
+        "case_id": "H5",
+        "s": 0.9,
+        "tx": 1.2,
+        "ty": 0.9,
+        "u": 0.1,
+        "v": 0.22,
+        "m": 3.6,
+        "zx": 0.95,
+        "zy": 0.85,
+        "zm": -0.2,
+        "a": 0.13,
+        "b": -0.16,
+        "c": 0.07
+      },
+      {
+        "case_id": "H6",
+        "s": 1.15,
+        "tx": 0.85,
+        "ty": 1.15,
+        "u": -0.22,
+        "v": 0.08,
+        "m": 3.9,
+        "zx": 0.7,
+        "zy": 1.05,
+        "zm": 0.25,
+        "a": -0.15,
+        "b": 0.12,
+        "c": 0.09
+      }
+    ],
+    "splits": {
+      "training": [
+        "H1",
+        "H2",
+        "H3",
+        "H4"
+      ],
+      "validation": [
+        "H5",
+        "H6"
+      ],
+      "reserved_ids": [
+        "H7",
+        "H8"
+      ]
+    },
+    "features": [
+      {
+        "index": 0,
+        "name": "Mx_m1",
+        "definition": "(E0/gap)*((Sx/E0)*gxy_FD)"
+      },
+      {
+        "index": 1,
+        "name": "Mx_0",
+        "definition": "(1)*((Sx/E0)*gxy_FD)"
+      },
+      {
+        "index": 2,
+        "name": "Mx_p1",
+        "definition": "(gap/E0)*((Sx/E0)*gxy_FD)"
+      },
+      {
+        "index": 3,
+        "name": "My_m1",
+        "definition": "(E0/gap)*((Sy/E0)*gxx_FD)"
+      },
+      {
+        "index": 4,
+        "name": "My_0",
+        "definition": "(1)*((Sy/E0)*gxx_FD)"
+      },
+      {
+        "index": 5,
+        "name": "My_p1",
+        "definition": "(gap/E0)*((Sy/E0)*gxx_FD)"
+      },
+      {
+        "index": 6,
+        "name": "Dx_m1",
+        "definition": "(E0/gap)*(Dx(gxy_FD))"
+      },
+      {
+        "index": 7,
+        "name": "Dx_0",
+        "definition": "(1)*(Dx(gxy_FD))"
+      },
+      {
+        "index": 8,
+        "name": "Dx_p1",
+        "definition": "(gap/E0)*(Dx(gxy_FD))"
+      },
+      {
+        "index": 9,
+        "name": "Dy_m1",
+        "definition": "(E0/gap)*(Dy(gxx_FD))"
+      },
+      {
+        "index": 10,
+        "name": "Dy_0",
+        "definition": "(1)*(Dy(gxx_FD))"
+      },
+      {
+        "index": 11,
+        "name": "Dy_p1",
+        "definition": "(gap/E0)*(Dy(gxx_FD))"
+      }
+    ],
+    "grid_schema": "k[j]=-pi+2*pi*j/256; j=0,...,255; axis0=x, axis1=y; indexing=ij; C-order",
+    "units": {
+      "e": 1,
+      "hbar": 1,
+      "a_lattice": 1,
+      "mu": 0,
+      "temperature": 0
+    },
+    "witness_indices": [
+      [
+        128,
+        128
+      ],
+      [
+        192,
+        128
+      ],
+      [
+        128,
+        192
+      ],
+      [
+        192,
+        192
+      ]
+    ],
+    "tolerances": {
+      "algebra": 1e-10,
+      "geometry_relative": 0.0075,
+      "geometry_near_zero_analytic_rms": 1e-12,
+      "geometry_absolute_rms": 1e-10,
+      "geometry_absolute_max": 1e-10,
+      "source_analytic": 1e-10,
+      "rank_rcond": 1e-12,
+      "scaled_condition_limit": 1000000.0,
+      "stationarity": 1e-10
+    },
+    "scaling": "training-only per-column RMS, no centering, no target scaling, no intercept",
+    "ridge": {
+      "objective": "||y-Z b||^2/(2M)+lambda*||b||^2/2",
+      "lambda_ref": "trace(Z.T@Z/M)/12, training-only dimensionless curvature",
+      "relative_penalties": [
+        1e-08,
+        1e-07,
+        1e-06,
+        1e-05,
+        0.0001,
+        0.001,
+        0.01,
+        0.1,
+        1.0,
+        10.0,
+        100.0
+      ]
+    },
+    "lasso": {
+      "objective": "||y-Z b||^2/(2M)+lambda*||b||_1",
+      "lambda_rule": "max(abs(Z.T@y))/M * 10**(-5*r/30), r=0,...,30",
+      "count": 31,
+      "kkt_normalized_tolerance": 1e-09,
+      "kkt_denominator": "max(lambda_max,lambda,1e-30)",
+      "max_sweeps": 20000,
+      "polish_every": 5,
+      "algorithm": "deterministic cyclic Gram coordinate descent, warm starts descending lambda, same-orthant active-set acceleration with objective decrease; exact nonzero support, no threshold pruning"
+    },
+    "selection": {
+      "per_validation_relative_l2_limit": 0.01,
+      "tie_tolerance": 1e-12,
+      "rule": "minimum cardinality; minimum equal-Hamiltonian validation RMS; aggregate tie within 1e-12 prefers support first reached at larger lambda"
+    },
+    "limits": {
+      "task_seconds": 120,
+      "command_seconds": 45,
+      "project_seconds": 600,
+      "repair_cycles": 1,
+      "workers": 1,
+      "threads": 2,
+      "base_solves": 6,
+      "matrix_samples": 393216,
+      "shifted_solves": 0,
+      "full_ols": 1,
+      "ridge_fits": 11,
+      "lasso_problems": 31,
+      "memory_advisory_bytes": 2147483648,
+      "archive_bytes": 6291456,
+      "incremental_bytes": 10485760,
+      "project_bytes": 125829120
+    },
+    "storage": "Full arrays transient RAM only; sufficient statistics, scalar metrics and four witnesses per evaluated case persist",
+    "source_policy": "No source mapping passed to fitter/selector; post-source module imported only after selection file is persisted and hashed"
+  },
+  "code_sha256": {
+    "src/qgeom/q1_discovery_model.py": "bfccb957bcd9efde8120c98dc0b175ef81c2d8ba289aed9993416ca00470e9d0",
+    "src/qgeom/q1_discovery_geometry.py": "8aa522da1c2a56b56cec872eef81c9a4c5919f304e5e417530c99ee216f00ff0",
+    "src/qgeom/q1_discovery_fit.py": "0bc859386c90eeeab296f018d253531ff7cce9926d3e946c9efb5a205d726933",
+    "src/qgeom/q1_discovery_post.py": "a4f248479f43ed953236bc288876d901e39924d21d241efbb0ea939e0e910cba",
+    "src/qgeom/q1_discovery.py": "2c0cf482a01b6e6ea042c6a4603d33add2ae8e41e3b8d1cfa0be62aa2b6a34e9",
+    "src/qgeom/q1_kernel.py": "32e22a850e563d36ee5daa16c49017099f89adb374120cddbebdee8501273539",
+    "src/qgeom/q1_geometry.py": "97594d6dcf48e326d3406fecdb0d693be93b513345d9b6affe41c850de0afe3d",
+    "src/qgeom/q1_transfer.py": "4ce007031db50f55037571bf6e9c2d3aa006599cfafa135660c7e97bb0f791ce",
+    "src/qgeom/q1_transfer_model.py": "f705f5f46775433b46f86eaa6bb4602d7cb3ad877fcc4891e8a7ae674ed67a97",
+    "src/qgeom/q1_transfer_diagnostic.py": "2f2ebbcf1d896d542648cb774198c1361b151770f715d07906062b737eae1424",
+    "src/qgeom/geometry.py": "ac92ffff55bf9f83172dd628dcfbf7ab93160cce05ad68edf2cee995db39dd82",
+    "src/qgeom/physics.py": "1fefd5358dbefc26dbc95e492a93e0289677235a26691f65c67eb52ea96fa235",
+    "src/qgeom/__init__.py": "e80098a4f0a14aa741da3434c2142ce8d578232a52b5b6459f03a8fcd357a684",
+    "tests/test_q1_discovery.py": "fa7cebf3d8f8e835101135da64eeffdd370eddea9432bfb5f1b73e2eb0fb70cb",
+    "scripts/run_task.py": "1985abb4fa22fd66cec20bef29a42b191407d6a2999959cdf66b052f270b8406",
+    "scripts/run_cp1.py": "a7d526d63f1a1bb1410e67770e6f2dae2d6c13cac22e507d11a4a673845bda22",
+    "pyproject.toml": "c0b2a210b2b4399999ea32fccda13b244484b17abc01229650239c3d67dc3f5c"
+  },
+  "input_sha256": {
+    "configs/Q1_2B_T005.json": "78b37be1649c58f1ba95438884d6da3f88ee11ed81c8e9d25b635c38a5179731",
+    "workflow/inbox/Q1_2B_T005.md": "d9e2886769521c11ce7e762244c39788842500e7643a0a56a00ef8f40ca90477",
+    "workflow/work/Q1_2B_T005/old_file_manifest.json": "65ab0b35c4d014a71c91861c410c4c922c0201c2d054a229df10b136d206c0b7",
+    "workflow/work/Q1_2B_T005/incoming_manifest.json": "13c2af2c43053c7ce112109cad1068bc7e353b09aba85ce8163769994de7636c",
+    "workflow/work/Q1_2B_T005/reserved_test_manifest.json": "18d23f74f91297a2014a330f8389d2929864f0c8c5025a15bf589716d1f2f93a",
+    "workflow/work/Q1_2B_T005/feature_manifest.json": "908f1d62016ec5bdd6beef2109bef35e8d496c1fa3abd1ab795521e85fe346f5",
+    "workflow/work/Q1_2B_T005/hamiltonian_split_manifest.json": "1f5b474d4b6b9afe859b85e4607f8ade06bf3a08718998aa20fbb3d28a3d9fba",
+    "workflow/inbox/Q1_2B_feature_discovery/ANALYTIC_FEATURE_LIBRARY.md": "edf92e125a0672fa7f324da3e967073fd242f9c10e4ef98c73e7316953f69069",
+    "workflow/inbox/Q1_2B_feature_discovery/HANDOFF.txt": "c39bda77ddc20d4296381f4c276fe81453a1f43c640cc779b5daafb3b04dfc59",
+    "workflow/inbox/Q1_2B_feature_discovery/Q1_2B_T004_ACCEPTANCE.md": "2cccf2e52baa2d71a36979af80a7eff95fd20892c4afd83d6e55b2661164540d",
+    "workflow/inbox/Q1_2B_feature_discovery/Q1_2B_T005.md": "d9e2886769521c11ce7e762244c39788842500e7643a0a56a00ef8f40ca90477",
+    "workflow/inbox/Q1_2B_feature_discovery/prior_evidence/Q1_2B_T004_FIT_FREEZE_N256.json": "484d96f2fafc5102abd423dbcd927e1bd84bb4035b4744d1dc2865d39a21205f",
+    "workflow/inbox/Q1_2B_feature_discovery/prior_evidence/Q1_2B_T004_resource_accounting.json": "62a1d4d152d32108c60fb1eef39397a42e7ad248bd0f32c0c57ddefacdaf74fe",
+    "workflow/inbox/Q1_2B_restart/SOURCE_CONTRACT.md": "ccf7f132f2940e4704e52c536b5ed68363beb48027e620b4f06335901b01fd51",
+    "workflow/inbox/Q1_2B_restart/SCOPE_AMENDMENT.md": "c337d5d59389692424f29b1b114fdcae792731f74cf9bebcd13f5213945a97ac",
+    "workflow/inbox/Q1_2B_restart/ANALYTIC_NOTES.md": "20241331bf3386bcd9dc5c97bdc72000660704052f7267b92b704799d80dfb87",
+    "workflow/inbox/Q1_2B_restart/source/Non_uniform_Hall_conductivity_and_hydrodynamics.pdf": "a73c7222c0b8c1c33162d97ba730330aefc56e3f1730c34b470434f653831dbb"
+  },
+  "protected_scientific_files": {
+    "configs/.gitkeep": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "configs/CP1_T001.json": "6401c17a71cb0093735c4c52f059ef17b807716acf2a6efde2f393f04ae263aa",
+    "configs/CP2_T001.json": "e2d03690d5f324d0903692397c2975ead785341b2281dc1eabc20555b71877a3",
+    "configs/CP2_T002.json": "9be689141f02cd7e7e31a2b46d53d91b6d1d8407a5c113a6a52ed05bf34409f3",
+    "configs/CP3_T001.json": "f4e56c0ad0900a325db45f7b782f210ab42833fd182031122ef4086a90bb1565",
+    "configs/CP4_T001.json": "71e8a030f2a3c0b311a776adc6525c2a4969db825730dddd54d490bc1e2b4dc4",
+    "configs/Q1_2B_T001.json": "bc59332376b9ec2a47e16445e1cddcb74a1fd0807506da8134424e1c2bede20a",
+    "configs/Q1_2B_T002.json": "b2145e9ba89a8685311d2ac43a812b5cbea6943fa7bf0d3fc65d22ee48fc1a0f",
+    "configs/Q1_2B_T003.json": "f2de7c83e2ea53130f1fbb5fde18cc8df8b0aea3a9e425cbce07caf464847921",
+    "configs/Q1_2B_T004.json": "f95e63dac2fb07b8eaedd21bc3b89d8a323b7127397cd3592a02a1a8221d5d08",
+    "tests/.gitkeep": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "tests/test_cp1.py": "7deb1b470ba4b7f7eb79be8b33e13321d8530efe9fbb783cdb8c044adad35c12",
+    "tests/test_cp2.py": "60cd70eccdaa5f394531f339dd1e6b43fe45110e0d734f97c8c06105614eb53c",
+    "tests/test_cp2_dataset.py": "3fbce6f834291d0054cf08baa0d39e98c0b2ecefa69e8f3042684559b0efe7c4",
+    "tests/test_cp3.py": "d73b85b1d7cfed1a33ebcd5223a993df4fdca02e814784e7131c54afe01bc36c",
+    "tests/test_cp4.py": "9eafdc5d6ba5b17c1edf90dcc444940ec59257c887b7da9cc827b14d8a69b32b",
+    "tests/test_q1_2b.py": "36b9777326581cf49de211c271030c8d2cc6a07a945b23e9649bf8e10551fe59",
+    "tests/test_q1_fit.py": "8bc94d04c3e8cc12a72b8933cf1d73d5a2a2e2e7905eb7ca1fa33a97a2e7bf24",
+    "tests/test_q1_refinement.py": "b2567562cce8dbd85cd26e00be34444068aa07b72414f26a789bf97807408065",
+    "tests/test_q1_transfer.py": "4929cbcf090c26f43435f652f35618f7a14493610bc49da1283417de16dd3b69",
+    "src/qgeom/cp1.py": "aeca3ccb250f7876c8487ba5cb94e98e4533d798db7f4b919cc1b284a071db1e",
+    "src/qgeom/cp2.py": "450574584a237c8b78d5efda1d46b66fb8673f5d25140d43253cbd94427bed06",
+    "src/qgeom/cp2_dataset.py": "03cc338bb383cd113bb84423797cc616d5467e405378c4840a2572168f7e1da3",
+    "src/qgeom/cp3.py": "d75528ca7af026be5fbf03330475c6318ad6c1f6da7bed4ebc219257ac498a1e",
+    "src/qgeom/cp4.py": "b362d0ad72109f56236f70774fbc5a589f1f4778e15d2b799d1b889554895fa7",
+    "src/qgeom/diagnostics.py": "6b3dafa04461551b88262888dbcf5b6b9e00e9acf58d112dd8d8958f7c971b46",
+    "src/qgeom/features.py": "79bf68317409895355256361b82b11338275dcb0b6c010267b838cafcb3d4b8e",
+    "src/qgeom/fitting.py": "96e6a93ea642d09a017903c3936b97959be888117999c028384f8ef849450975",
+    "src/qgeom/geometry.py": "ac92ffff55bf9f83172dd628dcfbf7ab93160cce05ad68edf2cee995db39dd82",
+    "src/qgeom/physics.py": "1fefd5358dbefc26dbc95e492a93e0289677235a26691f65c67eb52ea96fa235",
+    "src/qgeom/q1_diagnostic.py": "5634e2f3dddf293626b3d89f862afb80817b4e15bf426b7d120f4d2a190fc1e6",
+    "src/qgeom/q1_evaluate.py": "d1a27a80d4c2661fb5649f69f9276044a1ab4388d77686d3b103c8cd8997d7e0",
+    "src/qgeom/q1_fit.py": "4b0b66ba3038573aa3e3b8e32f0c1da9e7980a08bf4004c97ece8ab9b50bb845",
+    "src/qgeom/q1_fit_evaluate.py": "021cd47c508112af921f812819a35722904e7f389478ea5fd713bbca564b944a",
+    "src/qgeom/q1_geometry.py": "97594d6dcf48e326d3406fecdb0d693be93b513345d9b6affe41c850de0afe3d",
+    "src/qgeom/q1_kernel.py": "32e22a850e563d36ee5daa16c49017099f89adb374120cddbebdee8501273539",
+    "src/qgeom/q1_refinement.py": "49b32e83d980694efbd7690c04f771b62fc39071f6098cd3c5d3924782989caa",
+    "src/qgeom/q1_transfer.py": "4ce007031db50f55037571bf6e9c2d3aa006599cfafa135660c7e97bb0f791ce",
+    "src/qgeom/q1_transfer_diagnostic.py": "2f2ebbcf1d896d542648cb774198c1361b151770f715d07906062b737eae1424",
+    "src/qgeom/q1_transfer_model.py": "f705f5f46775433b46f86eaa6bb4602d7cb3ad877fcc4891e8a7ae674ed67a97",
+    "src/qgeom/response.py": "2ff31b635b7c84ceac14c0bcd95a552f255b0a59e887675b75066fed7553f61b",
+    "src/qgeom/sampling.py": "30d3653c7e52fb8aa285de9d55659e37270cbf4b141793c9767a3706b38e8a8e",
+    "src/qgeom/__init__.py": "e80098a4f0a14aa741da3434c2142ce8d578232a52b5b6459f03a8fcd357a684"
+  },
+  "mutable_old_paths": [
+    "AGENTS.md",
+    "README.md",
+    "scripts/run_task.py",
+    "workflow/state.json",
+    "workflow/budget_ledger.csv"
+  ],
+  "baseline_project_bytes": 97345032,
+  "preflight_bytes": 97789613,
+  "reserved_manifest_sha256": "18d23f74f91297a2014a330f8389d2929864f0c8c5025a15bf589716d1f2f93a",
+  "prior_attempt_search": "No Q1_2B_T005 or T005 selection-freeze records in src, tests, configs, work or outbox before extraction.",
+  "source_awareness": "Source expression is supplied context; blindness means algorithmic selection excludes source information, not that the implementer never saw the manuscript.",
+  "thread_environment": {
+    "OMP_NUM_THREADS": "2",
+    "OMP_THREAD_LIMIT": "2",
+    "OPENBLAS_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "VECLIB_MAXIMUM_THREADS": "2",
+    "NUMEXPR_NUM_THREADS": "2",
+    "BLIS_NUM_THREADS": "2"
+  }
+}

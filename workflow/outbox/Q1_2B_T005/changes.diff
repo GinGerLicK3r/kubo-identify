@@ -1,0 +1,1326 @@
+--- /dev/null
++++ b/src/qgeom/q1_discovery_model.py
+@@ -0,0 +1,24 @@
++"""T005 explicit Hamiltonian/current matrices, restricted to H1-H6."""
++import numpy as np
++
++ALLOWED=('H1','H2','H3','H4','H5','H6')
++
++
++def matrix(scalar,dx,dy,dz):
++    h=np.empty(scalar.shape+(2,2),dtype=np.complex128)
++    h[...,0,0],h[...,1,1]=scalar+dz,scalar-dz
++    h[...,0,1],h[...,1,0]=dx-1j*dy,dx+1j*dy
++    return h
++
++
++def matrices(x,y,p):
++    assert p['case_id'] in ALLOWED,'Reserved/unprescribed case forbidden'
++    s,tx,ty,u,v,m,zx,zy,zm,a,b,c=(p[k] for k in ('s','tx','ty','u','v','m','zx','zy','zm','a','b','c'))
++    sx,sy,sp,sm=np.sin(x),np.sin(y),np.sin(x+y),np.sin(x-y)
++    cx,cy,cp,cm=np.cos(x),np.cos(y),np.cos(x+y),np.cos(x-y)
++    return dict(
++        H=matrix(a*sx+b*sy+c*sp,s*(tx*sx+u*sp),s*(ty*sy+v*sm),s*(m+zx*cx+zy*cy+zm*cp)),
++        Jx=matrix(a*cx+c*cp,s*(tx*cx+u*cp),s*v*cm,s*(-zx*sx-zm*sp)),
++        Jy=matrix(b*cy+c*cp,s*u*cp,s*(ty*cy-v*cm),s*(-zy*sy-zm*sp)),
++        Hxx=matrix(-a*sx-c*sp,s*(-tx*sx-u*sp),-s*v*sm,s*(-zx*cx-zm*cp)),
++        Hxy=matrix(-c*sp,-s*u*sp,s*v*sm,-s*zm*cp))
+--- /dev/null
++++ b/src/qgeom/q1_discovery_geometry.py
+@@ -0,0 +1,34 @@
++"""Independent normalized-d diagnostic and fixed numerical 12-column assembly."""
++import numpy as np
++from .q1_geometry import difference
++from .q1_discovery_model import ALLOWED
++
++
++def analytic(x,y,p):
++    assert p['case_id'] in ALLOWED
++    s,tx,ty,u,v,m,zx,zy,zm=(p[k] for k in ('s','tx','ty','u','v','m','zx','zy','zm'))
++    d=s*np.stack((tx*np.sin(x)+u*np.sin(x+y),ty*np.sin(y)+v*np.sin(x-y),m+zx*np.cos(x)+zy*np.cos(y)+zm*np.cos(x+y)),axis=-1)
++    dx=s*np.stack((tx*np.cos(x)+u*np.cos(x+y),v*np.cos(x-y),-zx*np.sin(x)-zm*np.sin(x+y)),axis=-1)
++    dy=s*np.stack((u*np.cos(x+y),ty*np.cos(y)-v*np.cos(x-y),-zy*np.sin(y)-zm*np.sin(x+y)),axis=-1)
++    dxx=s*np.stack((-tx*np.sin(x)-u*np.sin(x+y),-v*np.sin(x-y),-zx*np.cos(x)-zm*np.cos(x+y)),axis=-1)
++    dxy=s*np.stack((-u*np.sin(x+y),v*np.sin(x-y),-zm*np.cos(x+y)),axis=-1)
++    dot=lambda a,b:np.sum(a*b,axis=-1,keepdims=True)
++    r=np.sqrt(dot(d,d));rx,ry=dot(d,dx)/r,dot(d,dy)/r
++    rxx=(dot(dx,dx)+dot(d,dxx)-rx*rx)/r;rxy=(dot(dx,dy)+dot(d,dxy)-rx*ry)/r
++    nx,ny=dx/r-d*rx/r**2,dy/r-d*ry/r**2
++    nxx=dxx/r-(2*dx*rx+d*rxx)/r**2+2*d*rx*rx/r**3
++    nxy=dxy/r-(dx*ry+dy*rx+d*rxy)/r**2+2*d*rx*ry/r**3
++    return dict(gxx=(dot(nx,nx)/4)[...,0],gxy=(dot(nx,ny)/4)[...,0],
++        dgxy=((dot(nxx,ny)+dot(nx,nxy))/4)[...,0],dygxx=(dot(nx,nxy)/2)[...,0],radius=r[...,0])
++
++
++def add_dy(fd,h,case_id):
++    assert case_id in ALLOWED
++    return dict(fd,dygxx=difference(fd['gxx'],h,1))
++
++
++def features(g,gap,sx,sy,case_id):
++    assert case_id in ALLOWED
++    # E0=1; ordering is block-major and weight-minor, fixed before outcomes.
++    blocks=(sx*g['gxy'].real,sy*g['gxx'].real,g['dgxy'].real,g['dygxx'].real)
++    return np.stack([v*w for v in blocks for w in (1/gap,np.ones_like(gap),gap)],axis=-1)
+--- /dev/null
++++ b/src/qgeom/q1_discovery_fit.py
+@@ -0,0 +1,61 @@
++"""Source-agnostic 12-column regression; no Hamiltonian or geometry imports."""
++import numpy as np
++
++
++def kkt(g,v,b,lam):
++    grad=g@b-v;active=b!=0
++    residual=np.where(active,np.abs(grad+lam*np.sign(b)),np.maximum(np.abs(grad)-lam,0))
++    return float(residual.max())
++
++
++def lasso(g,v,lam,start,tol,max_sweeps,polish_every):
++    """Cyclic Gram coordinate descent with same-orthant active-set acceleration.
++
++    Each acceleration solves the current fixed-sign quadratic, accepts only
++    objective decrease, and crosses at most to the first zero. Global KKT is
++    required; the active set never uses feature names or source information.
++    """
++    b=start.copy();denom=max(float(np.max(np.abs(v))),lam,1e-30);polishes=0
++    objective=lambda q:float(0.5*q@g@q-v@q+lam*np.abs(q).sum())
++    for sweep in range(max_sweeps+1):
++        residual=kkt(g,v,b,lam)
++        if residual/denom<=tol:
++            return dict(scaled_coefficients=b.tolist(),support=np.flatnonzero(b!=0).tolist(),
++                sweeps=sweep,active_set_solves=polishes,kkt_absolute=residual,kkt_denominator=denom,
++                kkt_normalized=residual/denom,converged=True)
++        if sweep==max_sweeps:break
++        for j in range(len(b)):
++            rho=v[j]-g[j]@b+g[j,j]*b[j]
++            b[j]=np.sign(rho)*max(abs(rho)-lam,0)/g[j,j]
++        if (sweep+1)%polish_every==0:
++            ids=np.flatnonzero(b!=0)
++            if len(ids):
++                candidate=np.zeros_like(b)
++                candidate[ids]=np.linalg.solve(g[np.ix_(ids,ids)],v[ids]-lam*np.sign(b[ids]));polishes+=1
++                crossing=ids[candidate[ids]*b[ids]<=0]
++                if len(crossing):
++                    ratios=b[crossing]/(b[crossing]-candidate[crossing]);t=float(ratios.min())
++                    candidate=b+t*(candidate-b)
++                    candidate[crossing[np.abs(ratios-t)<=1e-14]]=0
++                if objective(candidate)<=objective(b)+1e-15*max(1,abs(objective(b))):b=candidate
++    return dict(scaled_coefficients=b.tolist(),support=np.flatnonzero(b!=0).tolist(),sweeps=max_sweeps,
++        active_set_solves=polishes,kkt_absolute=residual,kkt_denominator=denom,kkt_normalized=residual/denom,converged=False)
++
++
++def regress(z,y,columns):
++    design=z[:,columns];b,residual,rank,sv=np.linalg.lstsq(design,y,rcond=1e-12)
++    full=np.zeros(z.shape[1]);full[columns]=b;pred=design@b
++    denom=float(np.linalg.norm(design,'fro')*(np.linalg.norm(pred)+np.linalg.norm(y)))
++    return dict(scaled_coefficients=full.tolist(),support=list(columns),rank=int(rank),singular_values=sv.tolist(),
++        condition_number=float(sv[0]/sv[-1]) if sv[-1]>0 else None,
++        stationarity=float(np.linalg.norm(design.T@(pred-y))/max(denom,1e-30)),stationarity_denominator=denom,
++        residual_sums=residual.tolist(),rcond=1e-12)
++
++
++def select(refits,tie_tolerance):
++    acceptable=[r for r in refits if r['acceptable']]
++    if not acceptable:return None
++    size=min(len(r['support']) for r in acceptable);candidates=[r for r in acceptable if len(r['support'])==size]
++    best=min(r['validation_aggregate'] for r in candidates)
++    tied=[r for r in candidates if r['validation_aggregate']<=best+tie_tolerance]
++    return max(tied,key=lambda r:r['first_lambda'])
+--- /dev/null
++++ b/src/qgeom/q1_discovery_post.py
+@@ -0,0 +1,7 @@
++"""Source mapping used only after the immutable model-selection record exists."""
++import numpy as np
++
++
++def source_vector():
++    b=np.zeros(12,dtype=np.float64);b[[0,3,7]]=[1.,-1.,-1.]
++    return b
+--- /dev/null
++++ b/src/qgeom/q1_discovery.py
+@@ -0,0 +1,224 @@
++"""One bounded feature-identification batch; H7/H8 never enter numerical paths."""
++import json
++import os
++from pathlib import Path
++import platform
++import sys
++import traceback
++from datetime import datetime,timezone
++import numpy as np
++from . import q1_kernel as kernel,q1_geometry as geometry
++from . import q1_discovery_model as model,q1_discovery_geometry as expanded,q1_discovery_fit as fitting
++from .q1_transfer import Evaluation as QA,Stop,error,metadata,read,write,sha
++from .physics import periodic_grid
++
++ROOT=Path(__file__).resolve().parents[2];WORK=ROOT/'workflow/work/Q1_2B_T005';OUT=ROOT/'workflow/outbox/Q1_2B_T005'
++
++
++def sufficient(x,y):
++    x=x.reshape(-1,12);y=y.ravel();g=x.T@x
++    return dict(rows=len(y),G=g.tolist(),v=(x.T@y.real).tolist(),t=float(y.real@y.real),
++        imaginary_label_energy=float(y.imag@y.imag),feature_norms=np.sqrt(np.diag(g)).tolist(),feature_means=x.mean(axis=0).tolist(),
++        label_l2=float(np.linalg.norm(y)),label_mean=[float(y.real.mean()),float(y.imag.mean())])
++
++
++class Evaluation:
++    check=QA.check;compare=QA.compare;imaginary=QA.imaginary
++
++    def __init__(self,output):
++        self.output=Path(output);self.plan=read(WORK/'evaluation_plan.json');self.cfg=self.plan['config'];self.context={};self.data={}
++        self.stats=dict(per_model={},training=None)
++        self.m=dict(task_id='Q1_2B_T005',complete=False,stop_reason=None,required_failures=[],checks=[],blocks=[],
++            solver_calls=0,matrix_samples=0,full_ols_calls=0,ridge_calls=0,lasso_problems=0,support_ols_calls=0,
++            lasso=[],refits=[],ridge=[],source_diagnostics=[],source_module_imported_before_freeze=False,
++            arrays=[],witnesses=[],reserved_evaluations=0,exposed_ids=[],selection_status=None,
++            versions=dict(python=platform.python_version(),numpy=np.__version__,platform=platform.platform()),
++            numerical_quality=False,validation_success=None,source_support_matches=None,
++            plan_sha256=sha(WORK/'evaluation_plan.json'),reserved_manifest_sha256=self.plan['reserved_manifest_sha256'])
++
++    def event(self,name,**kw):
++        with (WORK/'evaluation_events.jsonl').open('a',encoding='utf-8') as f:
++            f.write(json.dumps(dict(utc=datetime.now(timezone.utc).isoformat(),event=name,**self.context,**kw))+'\n');f.flush();os.fsync(f.fileno())
++
++    def flush(self):
++        write(self.output/'metrics.json',self.m)
++        if OUT.exists():write(OUT/'sufficient_statistics.json',self.stats)
++
++    def initialize(self):
++        assert os.environ.get('QGEOM_TASK_ID')=='Q1_2B_T005' and os.environ.get('QGEOM_ACCOUNTED_RUN')
++        assert not OUT.exists() and not (WORK/'evaluation_events.jsonl').exists()
++        assert sha(WORK/'evaluation_plan.json')==(WORK/'evaluation_plan.sha256').read_text().strip()
++        assert sha(WORK/'reserved_test_manifest.json')==self.plan['reserved_manifest_sha256']
++        for k,v in self.plan['thread_environment'].items():assert os.environ.get(k)==v
++        for group in ('code_sha256','input_sha256','protected_scientific_files'):
++            for rel,h in self.plan[group].items():
++                if sha(ROOT/rel)!=h:raise Stop('INPUT_INTEGRITY_STOP',rel)
++        assert tuple(p['case_id'] for p in self.cfg['models'])==model.ALLOWED
++        assert 'qgeom.q1_discovery_post' not in sys.modules
++        OUT.mkdir();(OUT/'witnesses').mkdir()
++        self.event('PLAN_AND_RESERVED_MANIFEST_FROZEN',plan_sha256=self.m['plan_sha256'],reserved_manifest_sha256=self.plan['reserved_manifest_sha256'])
++
++    def compute(self,p):
++        cid=p['case_id'];assert cid in model.ALLOWED;self.context=dict(case_id=cid,N=256)
++        self.event('FIRST_CASE_EVALUATION',role='training' if cid in self.cfg['splits']['training'] else 'validation')
++        self.m['exposed_ids'].append(cid);x,y=periodic_grid(256)
++        base=model.matrices(x,y,p);self.event('EIGHSOLVE_START')
++        base['energies'],base['vectors']=np.linalg.eigh(base['H']);self.m['solver_calls']+=1;self.m['matrix_samples']+=256**2
++        e,u=base['energies'],base['vectors'];gap=e[...,1]-e[...,0]
++        rmin=p['s']*(p['m']-abs(p['zx'])-abs(p['zy'])-abs(p['zm']));d0max=sum(abs(p[k]) for k in ('a','b','c'))
++        sp=dict(min_gap=float(gap.min()),occupied_min=float(e[...,0].min()),occupied_max=float(e[...,0].max()),
++            empty_min=float(e[...,1].min()),empty_max=float(e[...,1].max()),
++            min_mu_margin=min(float(-e[...,0].max()),float(e[...,1].min())),analytic_gap_bound=2*rmin,analytic_mu_margin=rmin-d0max)
++        self.check('safe_gap',0.5-sp['min_gap'],0,details=sp,reason='UNSAFE_SPECTRUM_STOP')
++        self.check('safe_filling',-sp['min_mu_margin'],0,strict=True,reason='UNSAFE_SPECTRUM_STOP')
++        self.check('gap_bound',sp['analytic_gap_bound']-sp['min_gap'],1e-12,reason='UNSAFE_SPECTRUM_STOP')
++        self.check('mu_bound',sp['analytic_mu_margin']-sp['min_mu_margin'],1e-12,reason='UNSAFE_SPECTRUM_STOP')
++        for k in ('H','Jx','Jy','Hxx','Hxy'):self.compare(k+'_hermitian',base[k],kernel.dagger(base[k]))
++        self.compare('eigenpair',base['H']@u,u*e[...,None,:]);self.compare('orthonormal',kernel.dagger(u)@u,np.eye(2))
++        pp,qq=(kernel.projector(u[..., :,b]) for b in (0,1))
++        for name,mat in (('P',pp),('Q',qq)):
++            self.compare(name+'_idempotent',mat@mat,mat);self.compare(name+'_trace',kernel.trace(mat),1);self.compare(name+'_hermitian',mat,kernel.dagger(mat))
++        self.compare('completeness',pp+qq,np.eye(2));self.compare('orthogonal_projectors',pp@qq,0)
++        direct=kernel.direct_derivative(base);ss=kernel.spectral_sums(base)
++        self.imaginary('Y_K',direct['Y_K'])
++        for k in ('Sx','Sy'):self.imaginary(k,ss[k])
++        self.compare('Sx_formula',ss['Sx'],2*(p['a']*np.cos(x)+p['c']*np.cos(x+y)))
++        self.compare('Sy_formula',ss['Sy'],2*(p['b']*np.cos(y)+p['c']*np.cos(x+y)))
++        self.compare('Fxy_trace',direct['Fxy'],direct['Txy']);self.compare('Fyx_trace',direct['Fyx'],direct['Tyx'])
++        self.compare('F_conjugacy',direct['Fyx'],direct['Fxy'].conj())
++        fd=expanded.add_dy(geometry.evaluate(u,2*np.pi/256),2*np.pi/256,cid)
++        for k in ('gxx','gxy','dgxy','dygxx','Omega'):self.imaginary(k,fd[k])
++        diagnostic=expanded.analytic(x,y,p)
++        scalar=p['a']*np.sin(x)+p['b']*np.sin(y)+p['c']*np.sin(x+y)
++        self.compare('eigenvalues_analytic',e,np.stack((scalar-diagnostic['radius'],scalar+diagnostic['radius']),axis=-1))
++        self.compare('gap_scalar_independent',gap,2*diagnostic['radius'])
++        ge={}
++        for k in ('gxx','gxy','dgxy','dygxx'):
++            err=error(fd[k],diagnostic[k]);near=err['label_rms']<=self.cfg['tolerances']['geometry_near_zero_analytic_rms']
++            ge[k]=dict(**err,criterion='absolute RMS and max' if near else 'relative L2',near_zero=near)
++            if near:
++                self.check(k+'_absolute_rms',err['absolute_rms'],1e-10,details=ge[k]);self.check(k+'_absolute_max',err['max_abs'],1e-10)
++            else:self.check(k+'_relative',err['relative_l2'],0.0075,strict=True,details=ge[k])
++        design=expanded.features(fd,gap,ss['Sx'].real,ss['Sy'].real,cid)
++        adiag=expanded.features(diagnostic,gap,ss['Sx'].real,ss['Sy'].real,cid)
++        label=direct['Y_K'];self.check('label_nonzero',-float(np.linalg.norm(label.ravel())),0,strict=True,reason='ZERO_REFERENCE_STOP')
++        arrays=dict(Y_K=label,X_FD=design,X_analytic=adiag,gap=gap,Sx=ss['Sx'].real,Sy=ss['Sy'].real)
++        self.m['arrays'].append(dict(case_id=cid,storage='transient RAM only',fields=metadata(arrays)))
++        ids=tuple(np.asarray(self.cfg['witness_indices']).T);wit={k:v[ids] for k,v in arrays.items()};wit.update(kx=x[ids],ky=y[ids])
++        wp=OUT/'witnesses'/f'{cid}.npz';np.savez_compressed(wp,**wit)
++        self.m['witnesses'].append(dict(case_id=cid,path=wp.relative_to(ROOT).as_posix(),sha256=sha(wp),fields=metadata(wit)))
++        self.data[cid]=dict(X=design.reshape(-1,12),Y=label.ravel(),A=adiag.reshape(-1,12))
++        self.stats['per_model'][cid]=sufficient(design,label)
++        self.m['blocks'].append(dict(case_id=cid,N=256,spectrum=sp,geometry_errors=ge,numerical_quality=True))
++        self.event('CASE_COMPLETE',numerical_quality=True);self.flush()
++
++    def evaluations(self,beta):
++        return {cid:error(d['X']@beta,d['Y']) for cid,d in self.data.items()}
++
++    def augment_fit(self,fit):
++        beta=np.asarray(fit['scaled_coefficients'])/self.scales;fit['beta']=beta.tolist()
++        fit['errors']=self.evaluations(beta)
++        fit['validation_aggregate']=float(np.sqrt(np.mean([fit['errors'][c]['relative_l2']**2 for c in ('H5','H6')])))
++        fit['acceptable']=all(fit['errors'][c]['relative_l2']<0.01 for c in ('H5','H6'))
++        return fit
++
++    def learn(self):
++        self.context={};training=self.cfg['splits']['training']
++        x=np.concatenate([self.data[c]['X'] for c in training]);ycomplex=np.concatenate([self.data[c]['Y'] for c in training]);y=ycomplex.real
++        st=sufficient(x,ycomplex);self.stats['training']=st;self.scales=np.sqrt(np.mean(x*x,axis=0))
++        self.check('scales_nonzero',-float(self.scales.min()),0,strict=True,reason='SCALING_STOP')
++        self.stats['training_scaling']=dict(scales=self.scales.tolist(),method=self.cfg['scaling'],rows=len(y),case_ids=training)
++        z=x/self.scales;g=z.T@z/len(y);v=z.T@y/len(y);t=float(y@y/len(y))
++        self.stats['scaled_training']=dict(G_over_M=g.tolist(),v_over_M=v.tolist(),t_over_M=t)
++        self.event('FULL_OLS_START',rows=len(y));full=fitting.regress(z,y,list(range(12)));self.m['full_ols_calls']+=1
++        self.check('training_rank',abs(full['rank']-12),0,reason='RANK_STOP')
++        self.check('training_condition',full['condition_number'],1e6,reason='CONDITIONING_STOP')
++        self.check('OLS_stationarity',full['stationarity'],1e-10)
++        self.m['full_ols']=self.augment_fit(full)
++        rawgram=np.asarray(st['G']);means=np.asarray(st['feature_means']);cov=rawgram/len(y)-np.outer(means,means)
++        pearson=cov/np.sqrt(np.outer(np.diag(cov),np.diag(cov)))
++        self.m['identifiability']=dict(rank=full['rank'],scaled_singular_values=full['singular_values'],scaled_condition_number=full['condition_number'],
++            original_feature_norms=st['feature_norms'],training_scales=self.scales.tolist(),
++            maximum_absolute_RMS_gram_offdiagonal=float(np.max(np.abs(g-np.diag(np.diag(g))))),
++            maximum_absolute_Pearson_correlation=float(np.max(np.abs(pearson-np.eye(12)))),scaled_gram=g.tolist(),Pearson=pearson.tolist())
++        lambda_ref=float(np.trace(g)/12);self.m['ridge_lambda_ref']=lambda_ref
++        for ratio in self.cfg['ridge']['relative_penalties']:
++            lam=ratio*lambda_ref;coef=np.linalg.solve(g+lam*np.eye(12),v);self.m['ridge_calls']+=1
++            stat=float(np.max(np.abs((g+lam*np.eye(12))@coef-v))/max(1.,float(np.max(np.abs(v)))))
++            self.check('ridge_stationarity_'+str(ratio),stat,1e-10)
++            rec=self.augment_fit(dict(relative_lambda=ratio,lambda_value=lam,scaled_coefficients=coef.tolist(),stationarity=stat,
++                objective=float(0.5*(t-2*v@coef+coef@g@coef)+0.5*lam*(coef@coef))))
++            self.m['ridge'].append(rec)
++        self.m['selected_ridge_index']=min(range(11),key=lambda i:self.m['ridge'][i]['validation_aggregate'])
++        lam_max=float(np.max(np.abs(v)));self.check('lambda_max_nonzero',-lam_max,0,strict=True,reason='ZERO_REFERENCE_STOP')
++        self.m['lambda_max']=lam_max;warm=np.zeros(12);seen={}
++        for i in range(31):
++            lam=lam_max*10**(-5*i/30);settings=self.cfg['lasso']
++            rec=fitting.lasso(g,v,lam,warm,settings['kkt_normalized_tolerance'],settings['max_sweeps'],settings['polish_every'])
++            self.m['lasso_problems']+=1;warm=np.asarray(rec['scaled_coefficients'])
++            rec.update(path_index=i,lambda_value=lam,beta=(warm/self.scales).tolist(),
++                unpenalized_half_mse=float(0.5*(t-2*v@warm+warm@g@warm)),
++                penalty=float(lam*np.abs(warm).sum()),objective=float(0.5*(t-2*v@warm+warm@g@warm)+lam*np.abs(warm).sum()))
++            self.m['lasso'].append(rec);self.flush()
++            self.check('lasso_KKT_'+str(i),rec['kkt_normalized'],settings['kkt_normalized_tolerance'],reason='SPARSE_SOLVER_STOP')
++            support=tuple(rec['support'])
++            if support and support not in seen:seen[support]=dict(first_lambda=lam,first_path_index=i)
++        for support,first in seen.items():
++            if support==tuple(range(12)):
++                refit=json.loads(json.dumps(self.m['full_ols']));refit['reused_full_OLS']=True
++            else:
++                refit=fitting.regress(z,y,list(support));self.m['support_ols_calls']+=1
++                self.check('support_rank_'+str(list(support)),abs(refit['rank']-len(support)),0,reason='RANK_STOP')
++                self.check('support_stationarity_'+str(list(support)),refit['stationarity'],1e-10)
++                refit=self.augment_fit(refit);refit['reused_full_OLS']=False
++            refit.update(first,refit_id='support_'+str(len(self.m['refits'])))
++            self.m['refits'].append(refit)
++        for rec in self.m['lasso']:
++            rec['refit_id']=next((r['refit_id'] for r in self.m['refits'] if r['support']==rec['support']),None)
++        chosen=fitting.select(self.m['refits'],self.cfg['selection']['tie_tolerance'])
++        self.m['selection_status']='SELECTED' if chosen is not None else 'NO_ACCEPTABLE_SUPPORT'
++        selection=dict(task_id='Q1_2B_T005',status=self.m['selection_status'],selected=chosen,
++            scales=self.scales.tolist(),split_manifest_sha256=sha(WORK/'hamiltonian_split_manifest.json'),
++            feature_manifest_sha256=sha(WORK/'feature_manifest.json'),reserved_manifest_sha256=self.plan['reserved_manifest_sha256'],
++            config_sha256=sha(ROOT/'configs/Q1_2B_T005.json'),plan_sha256=self.m['plan_sha256'],
++            splits=self.cfg['splits'],features=self.cfg['features'],E0=1,lambda_max=lam_max,
++            lasso_path=self.m['lasso'],support_refits=self.m['refits'],full_OLS=self.m['full_ols'],
++            ridge_path=self.m['ridge'],selected_ridge_index=self.m['selected_ridge_index'],ridge_objective=self.cfg['ridge'],
++            selection_rule=self.cfg['selection'],source_comparisons_performed=False)
++        freeze=OUT/'SELECTION_FREEZE.json';assert not freeze.exists();write(freeze,selection)
++        self.m['selection_freeze_sha256']=sha(freeze);self.m['selected']=chosen
++        self.event('SELECTION_FROZEN',sha256=sha(freeze),status=self.m['selection_status'],support=chosen['support'] if chosen else None)
++        self.flush()
++
++    def post_source(self):
++        assert 'qgeom.q1_discovery_post' not in sys.modules
++        assert sha(OUT/'SELECTION_FREEZE.json')==self.m['selection_freeze_sha256']
++        self.event('SOURCE_COMPARISON_START_AFTER_FREEZE')
++        from .q1_discovery_post import source_vector
++        source=source_vector();chosen=self.m['selected'];src_support=np.flatnonzero(source).tolist()
++        self.m['source_comparison']=dict(source_support=src_support,source_beta=source.tolist(),
++            selected_support=chosen['support'] if chosen else None,
++            support_matches=chosen['support']==src_support if chosen else False,
++            coefficient_deviations=(np.asarray(chosen['beta'])-source).tolist() if chosen else None)
++        for cid,d in self.data.items():
++            self.context=dict(case_id=cid,N=256)
++            analytic=error(d['A']@source,d['Y']);fd=error(d['X']@source,d['Y'])
++            self.m['source_diagnostics'].append(dict(case_id=cid,analytic=analytic,numerical_FD=fd,
++                selected=chosen['errors'][cid] if chosen else None,full_OLS=self.m['full_ols']['errors'][cid],
++                selected_Ridge=self.m['ridge'][self.m['selected_ridge_index']]['errors'][cid]))
++            self.check('source_analytic_after_freeze',analytic['relative_l2'],1e-10,details=analytic,reason='SOURCE_STOP')
++        assert sha(OUT/'SELECTION_FREEZE.json')==self.m['selection_freeze_sha256']
++        self.m['source_support_matches']=self.m['source_comparison']['support_matches']
++
++    def run(self):
++        try:
++            self.initialize()
++            for p in self.cfg['models']:self.compute(p)
++            self.learn();self.post_source();self.context={}
++            for name,value,target in [('solves',self.m['solver_calls'],6),('samples',self.m['matrix_samples'],393216),('full_ols',self.m['full_ols_calls'],1),('ridge',self.m['ridge_calls'],11),('lasso',self.m['lasso_problems'],31)]:
++                self.check('exact_'+name,abs(value-target),0)
++            self.m.update(complete=True,numerical_quality=True,validation_success=self.m['selected'] is not None)
++            self.event('BATCH_COMPLETE',status=self.m['selection_status'],reserved_evaluations=0)
++        except BaseException as exc:
++            self.m.update(stop_reason=getattr(exc,'reason','IMPLEMENTATION_ERROR'),exception=repr(exc),traceback=traceback.format_exc());self.flush();raise
++        self.flush();return self.m
+--- /dev/null
++++ b/tests/test_q1_discovery.py
+@@ -0,0 +1,103 @@
++"""Single authorized science batch; audits reuse its sufficient statistics."""
++from contextlib import ExitStack
++import json
++import os
++from pathlib import Path
++import unittest
++from unittest.mock import patch
++assert os.environ.get('QGEOM_TASK_ID')=='Q1_2B_T005' and os.environ.get('QGEOM_ACCOUNTED_RUN'),'Use accounted runner'
++import numpy as np
++from qgeom import q1_discovery as q,q1_discovery_fit as fit
++
++
++class DiscoveryTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.output=Path(os.environ['QGEOM_OUTPUT_DIR']);calls=[];cases=[]
++        orig={k:getattr(np.linalg,k) for k in ('eigh','lstsq','solve')};matrix=q.model.matrices;analytic=q.expanded.analytic;features=q.expanded.features
++        def wrap(name):
++            def call(a,*args,**kw):
++                if name=='eigh':assert a.shape==(256,256,2,2) and sum(c['name']=='eigh' for c in calls)<6
++                if name=='lstsq':assert a.shape[0]==262144 and 1<=a.shape[1]<=12
++                calls.append(dict(name=name,shape=list(a.shape)));return orig[name](a,*args,**kw)
++            return call
++        def model_guard(x,y,p):
++            assert p['case_id'] in ('H1','H2','H3','H4','H5','H6');cases.append(dict(path='matrices',case_id=p['case_id']));return matrix(x,y,p)
++        def diag_guard(x,y,p):
++            assert p['case_id'] in q.model.ALLOWED;cases.append(dict(path='analytic_geometry',case_id=p['case_id']));return analytic(x,y,p)
++        def feature_guard(g,gap,sx,sy,cid):
++            assert cid in q.model.ALLOWED;cases.append(dict(path='features',case_id=cid));return features(g,gap,sx,sy,cid)
++        def forbidden(*a,**kw):raise AssertionError('Unprescribed decomposition')
++        try:
++            with ExitStack() as stack:
++                for k in orig:stack.enter_context(patch.object(np.linalg,k,wrap(k)))
++                for k in ('eig','eigvals','eigvalsh','inv','pinv','svd'):stack.enter_context(patch.object(np.linalg,k,forbidden))
++                stack.enter_context(patch.object(q.model,'matrices',model_guard));stack.enter_context(patch.object(q.expanded,'analytic',diag_guard));stack.enter_context(patch.object(q.expanded,'features',feature_guard))
++                cls.m=q.Evaluation(cls.output).run()
++        finally:q.write(cls.output/'call_audit.json',dict(calls=calls,numerical_case_access=cases,counts={k:sum(c['name']==k for c in calls) for k in orig},reserved_evaluations=0))
++        cls.calls=calls
++
++    def test_01_complete_numerical_QA(self):
++        self.assertTrue(self.m['complete']);self.assertTrue(self.m['numerical_quality']);self.assertFalse(self.m['required_failures'])
++        self.assertTrue(all(c['status']=='PASS' for c in self.m['checks']))
++
++    def test_02_scope_calls_and_reserved_integrity(self):
++        self.assertEqual(sum(c['name']=='eigh' for c in self.calls),6)
++        self.assertEqual(sum(c['name']=='lstsq' for c in self.calls),1+self.m['support_ols_calls'])
++        self.assertEqual(self.m['ridge_calls'],11);self.assertEqual(self.m['lasso_problems'],31)
++        self.assertEqual(self.m['exposed_ids'],list(q.model.ALLOWED))
++        self.assertEqual(q.sha(q.WORK/'reserved_test_manifest.json'),self.m['reserved_manifest_sha256'])
++
++    def test_03_lasso_KKT_and_objectives(self):
++        st=q.read(q.OUT/'sufficient_statistics.json')['scaled_training'];g=np.asarray(st['G_over_M']);v=np.asarray(st['v_over_M']);t=st['t_over_M']
++        for i,rec in enumerate(self.m['lasso']):
++            b=np.asarray(rec['scaled_coefficients']);lam=rec['lambda_value']
++            self.assertEqual(lam,self.m['lambda_max']*10**(-5*i/30))
++            self.assertLessEqual(fit.kkt(g,v,b,lam)/rec['kkt_denominator'],1e-9)
++            self.assertAlmostEqual(0.5*(t-2*v@b+b@g@b)+lam*np.abs(b).sum(),rec['objective'],places=15)
++            self.assertEqual(np.flatnonzero(b!=0).tolist(),rec['support'])
++
++    def test_04_statistics_reconstruct_every_model_L2(self):
++        st=q.read(q.OUT/'sufficient_statistics.json');records=[self.m['full_ols']]+self.m['ridge']+self.m['refits']
++        for rec in records:
++            beta=np.asarray(rec['beta'])
++            for cid,s in st['per_model'].items():
++                rss=s['t']-2*beta@np.asarray(s['v'])+beta@np.asarray(s['G'])@beta+s['imaginary_label_energy']
++                measured=rec['errors'][cid]['mse']*s['rows']
++                self.assertLessEqual(abs(rss-measured),5e-11*max(1,s['t']))
++        g=np.asarray(st['scaled_training']['G_over_M']);v=np.asarray(st['scaled_training']['v_over_M'])
++        for rec in [self.m['full_ols']]+self.m['refits']:
++            b=np.asarray(rec['scaled_coefficients']);ids=rec['support']
++            self.assertLessEqual(float(np.max(np.abs((g@b-v)[ids]))),1e-10)
++        for rec in self.m['ridge']:
++            b=np.asarray(rec['scaled_coefficients'])
++            self.assertLessEqual(float(np.max(np.abs((g+rec['lambda_value']*np.eye(12))@b-v))),1e-10)
++
++    def test_05_selection_and_deduplication(self):
++        supports=[tuple(r['support']) for r in self.m['refits']];self.assertEqual(len(supports),len(set(supports)))
++        reached=set(tuple(r['support']) for r in self.m['lasso'] if r['support']);self.assertEqual(reached,set(supports))
++        self.assertEqual(fit.select(self.m['refits'],1e-12),self.m['selected'])
++        self.assertEqual(self.m['selected_ridge_index'],min(range(11),key=lambda i:self.m['ridge'][i]['validation_aggregate']))
++
++    def test_06_source_follows_selection_freeze(self):
++        events=[json.loads(s) for s in (q.WORK/'evaluation_events.jsonl').read_text().splitlines()];types=[e['event'] for e in events]
++        self.assertLess(types.index('SELECTION_FROZEN'),types.index('SOURCE_COMPARISON_START_AFTER_FREEZE'))
++        self.assertEqual(types[0],'PLAN_AND_RESERVED_MANIFEST_FROZEN')
++        self.assertEqual(q.sha(q.OUT/'SELECTION_FREEZE.json'),self.m['selection_freeze_sha256'])
++
++    def test_07_witnesses_and_no_full_persistent_arrays(self):
++        self.assertEqual(len(self.m['witnesses']),6)
++        for w in self.m['witnesses']:
++            self.assertEqual(q.sha(q.ROOT/w['path']),w['sha256'])
++            with np.load(q.ROOT/w['path'],allow_pickle=False) as z:a={k:z[k] for k in z.files}
++            self.assertEqual(q.metadata(a),w['fields']);self.assertEqual(a['X_FD'].shape,(4,12))
++        self.assertEqual(len(list(q.OUT.rglob('*.npz'))),6)
++
++    def test_08_preserve_prior_evidence(self):
++        plan=q.read(q.WORK/'evaluation_plan.json');old=q.read(q.WORK/'old_file_manifest.json')
++        for rel,info in old['files'].items():
++            if rel not in plan['mutable_old_paths']:self.assertEqual(q.sha(q.ROOT/rel),info['sha256'],rel)
++        for rel,h in plan['code_sha256'].items():self.assertEqual(q.sha(q.ROOT/rel),h,rel)
++
++
++if __name__=='__main__':unittest.main()
+--- /dev/null
++++ b/configs/Q1_2B_T005.json
+@@ -0,0 +1,266 @@
++{
++  "task_id": "Q1_2B_T005",
++  "version": "1.0",
++  "N": 256,
++  "E0": 1,
++  "models": [
++    {
++      "case_id": "H1",
++      "s": 0.85,
++      "tx": 0.9,
++      "ty": 1.1,
++      "u": 0.15,
++      "v": -0.1,
++      "m": 3.35,
++      "zx": 0.9,
++      "zy": 0.75,
++      "zm": 0.2,
++      "a": 0.16,
++      "b": -0.11,
++      "c": 0.08
++    },
++    {
++      "case_id": "H2",
++      "s": 1.1,
++      "tx": 1.15,
++      "ty": 0.85,
++      "u": -0.18,
++      "v": 0.12,
++      "m": 3.5,
++      "zx": 0.8,
++      "zy": 1.0,
++      "zm": -0.25,
++      "a": -0.12,
++      "b": 0.15,
++      "c": 0.1
++    },
++    {
++      "case_id": "H3",
++      "s": 0.95,
++      "tx": 0.8,
++      "ty": 1.2,
++      "u": 0.2,
++      "v": 0.18,
++      "m": 3.8,
++      "zx": 1.0,
++      "zy": 0.7,
++      "zm": 0.3,
++      "a": 0.1,
++      "b": 0.14,
++      "c": -0.09
++    },
++    {
++      "case_id": "H4",
++      "s": 1.2,
++      "tx": 1.05,
++      "ty": 0.95,
++      "u": -0.12,
++      "v": -0.16,
++      "m": 3.2,
++      "zx": 0.75,
++      "zy": 0.8,
++      "zm": 0.15,
++      "a": 0.14,
++      "b": 0.09,
++      "c": 0.11
++    },
++    {
++      "case_id": "H5",
++      "s": 0.9,
++      "tx": 1.2,
++      "ty": 0.9,
++      "u": 0.1,
++      "v": 0.22,
++      "m": 3.6,
++      "zx": 0.95,
++      "zy": 0.85,
++      "zm": -0.2,
++      "a": 0.13,
++      "b": -0.16,
++      "c": 0.07
++    },
++    {
++      "case_id": "H6",
++      "s": 1.15,
++      "tx": 0.85,
++      "ty": 1.15,
++      "u": -0.22,
++      "v": 0.08,
++      "m": 3.9,
++      "zx": 0.7,
++      "zy": 1.05,
++      "zm": 0.25,
++      "a": -0.15,
++      "b": 0.12,
++      "c": 0.09
++    }
++  ],
++  "splits": {
++    "training": [
++      "H1",
++      "H2",
++      "H3",
++      "H4"
++    ],
++    "validation": [
++      "H5",
++      "H6"
++    ],
++    "reserved_ids": [
++      "H7",
++      "H8"
++    ]
++  },
++  "features": [
++    {
++      "index": 0,
++      "name": "Mx_m1",
++      "definition": "(E0/gap)*((Sx/E0)*gxy_FD)"
++    },
++    {
++      "index": 1,
++      "name": "Mx_0",
++      "definition": "(1)*((Sx/E0)*gxy_FD)"
++    },
++    {
++      "index": 2,
++      "name": "Mx_p1",
++      "definition": "(gap/E0)*((Sx/E0)*gxy_FD)"
++    },
++    {
++      "index": 3,
++      "name": "My_m1",
++      "definition": "(E0/gap)*((Sy/E0)*gxx_FD)"
++    },
++    {
++      "index": 4,
++      "name": "My_0",
++      "definition": "(1)*((Sy/E0)*gxx_FD)"
++    },
++    {
++      "index": 5,
++      "name": "My_p1",
++      "definition": "(gap/E0)*((Sy/E0)*gxx_FD)"
++    },
++    {
++      "index": 6,
++      "name": "Dx_m1",
++      "definition": "(E0/gap)*(Dx(gxy_FD))"
++    },
++    {
++      "index": 7,
++      "name": "Dx_0",
++      "definition": "(1)*(Dx(gxy_FD))"
++    },
++    {
++      "index": 8,
++      "name": "Dx_p1",
++      "definition": "(gap/E0)*(Dx(gxy_FD))"
++    },
++    {
++      "index": 9,
++      "name": "Dy_m1",
++      "definition": "(E0/gap)*(Dy(gxx_FD))"
++    },
++    {
++      "index": 10,
++      "name": "Dy_0",
++      "definition": "(1)*(Dy(gxx_FD))"
++    },
++    {
++      "index": 11,
++      "name": "Dy_p1",
++      "definition": "(gap/E0)*(Dy(gxx_FD))"
++    }
++  ],
++  "grid_schema": "k[j]=-pi+2*pi*j/256; j=0,...,255; axis0=x, axis1=y; indexing=ij; C-order",
++  "units": {
++    "e": 1,
++    "hbar": 1,
++    "a_lattice": 1,
++    "mu": 0,
++    "temperature": 0
++  },
++  "witness_indices": [
++    [
++      128,
++      128
++    ],
++    [
++      192,
++      128
++    ],
++    [
++      128,
++      192
++    ],
++    [
++      192,
++      192
++    ]
++  ],
++  "tolerances": {
++    "algebra": 1e-10,
++    "geometry_relative": 0.0075,
++    "geometry_near_zero_analytic_rms": 1e-12,
++    "geometry_absolute_rms": 1e-10,
++    "geometry_absolute_max": 1e-10,
++    "source_analytic": 1e-10,
++    "rank_rcond": 1e-12,
++    "scaled_condition_limit": 1000000.0,
++    "stationarity": 1e-10
++  },
++  "scaling": "training-only per-column RMS, no centering, no target scaling, no intercept",
++  "ridge": {
++    "objective": "||y-Z b||^2/(2M)+lambda*||b||^2/2",
++    "lambda_ref": "trace(Z.T@Z/M)/12, training-only dimensionless curvature",
++    "relative_penalties": [
++      1e-08,
++      1e-07,
++      1e-06,
++      1e-05,
++      0.0001,
++      0.001,
++      0.01,
++      0.1,
++      1.0,
++      10.0,
++      100.0
++    ]
++  },
++  "lasso": {
++    "objective": "||y-Z b||^2/(2M)+lambda*||b||_1",
++    "lambda_rule": "max(abs(Z.T@y))/M * 10**(-5*r/30), r=0,...,30",
++    "count": 31,
++    "kkt_normalized_tolerance": 1e-09,
++    "kkt_denominator": "max(lambda_max,lambda,1e-30)",
++    "max_sweeps": 20000,
++    "polish_every": 5,
++    "algorithm": "deterministic cyclic Gram coordinate descent, warm starts descending lambda, same-orthant active-set acceleration with objective decrease; exact nonzero support, no threshold pruning"
++  },
++  "selection": {
++    "per_validation_relative_l2_limit": 0.01,
++    "tie_tolerance": 1e-12,
++    "rule": "minimum cardinality; minimum equal-Hamiltonian validation RMS; aggregate tie within 1e-12 prefers support first reached at larger lambda"
++  },
++  "limits": {
++    "task_seconds": 120,
++    "command_seconds": 45,
++    "project_seconds": 600,
++    "repair_cycles": 1,
++    "workers": 1,
++    "threads": 2,
++    "base_solves": 6,
++    "matrix_samples": 393216,
++    "shifted_solves": 0,
++    "full_ols": 1,
++    "ridge_fits": 11,
++    "lasso_problems": 31,
++    "memory_advisory_bytes": 2147483648,
++    "archive_bytes": 6291456,
++    "incremental_bytes": 10485760,
++    "project_bytes": 125829120
++  },
++  "storage": "Full arrays transient RAM only; sufficient statistics, scalar metrics and four witnesses per evaluated case persist",
++  "source_policy": "No source mapping passed to fitter/selector; post-source module imported only after selection file is persisted and hashed"
++}
+--- /dev/null
++++ b/scripts/prepare_q1_discovery.py
+@@ -0,0 +1,116 @@
++"""Administrative T005 configuration, reserved manifest and execution freeze."""
++import ast
++import csv
++import hashlib
++import json
++from pathlib import Path
++import shutil
++from datetime import datetime,timezone
++
++ROOT=Path(__file__).resolve().parents[1];WORK=ROOT/'workflow/work/Q1_2B_T005';REVIEW=ROOT/'workflow/inbox/Q1_2B_feature_discovery'
++def read(p):return json.loads(p.read_text(encoding='utf-8'))
++def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
++def save(p,v):p.write_text(json.dumps(v,indent=2)+'\n',encoding='utf-8')
++
++
++def main():
++    assert not (WORK/'evaluation_plan.json').exists(),'Never replace a frozen plan'
++    state=read(ROOT/'workflow/state.json');old=read(WORK/'old_file_manifest.json')
++    assert state['state_version']==19 and state['active_task_id']=='Q1_2B_T004'
++    prior_hash='cd90648adfc158b06a6f9f2da29c0eae87c10eac771e32543a536adbd49ab588'
++    assert prior_hash in (REVIEW/'Q1_2B_T004_ACCEPTANCE.md').read_text(encoding='utf-8')
++    assert sha(ROOT/'workflow/outbox/Q1_2B_T004_return.zip')==prior_hash
++    for name in ('state.json','budget_ledger.csv'):
++        assert (ROOT/'workflow'/name).read_bytes()==(ROOT/'workflow/outbox/Q1_2B_T004'/name.replace('.json','_after.json').replace('.csv','_after.csv')).read_bytes()
++    for stem,filename in [('FIT_FREEZE_N256','FIT_FREEZE_N256.json'),('resource_accounting','resource_accounting.json')]:
++        assert sha(REVIEW/f'prior_evidence/Q1_2B_T004_{stem}.json')==sha(ROOT/'workflow/outbox/Q1_2B_T004'/filename)
++    packet=ROOT/'workflow/outbox/Q1_2B_T004'
++    for rel,meta in read(packet/'MANIFEST.json')['files'].items():assert sha(packet/rel)==meta['sha256'],rel
++    with (ROOT/'workflow/budget_ledger.csv').open(newline='',encoding='utf-8') as f:rows=list(csv.DictReader(f))
++    assert not any(r['task_id']=='Q1_2B_T005' for r in rows)
++    assert {r['command_id'] for r in rows if r['status']=='STARTED'}=={r['command_id'] for r in rows if r['status']!='STARTED'}
++    assert not state['unreconciled_runs'] and not list(WORK.glob('science-*'))
++    names=['s','tx','ty','u','v','m','zx','zy','zm','a','b','c']
++    table=[
++        [.85,.90,1.10,.15,-.10,3.35,.90,.75,.20,.16,-.11,.08],
++        [1.10,1.15,.85,-.18,.12,3.50,.80,1.00,-.25,-.12,.15,.10],
++        [.95,.80,1.20,.20,.18,3.80,1.00,.70,.30,.10,.14,-.09],
++        [1.20,1.05,.95,-.12,-.16,3.20,.75,.80,.15,.14,.09,.11],
++        [.90,1.20,.90,.10,.22,3.60,.95,.85,-.20,.13,-.16,.07],
++        [1.15,.85,1.15,-.22,.08,3.90,.70,1.05,.25,-.15,.12,.09],
++        [1.00,1.10,.80,.17,-.20,3.45,.85,.90,.18,.11,.17,-.08],
++        [1.05,.90,1.20,-.14,.15,3.75,1.05,.75,-.22,-.13,-.10,.12]]
++    models=[dict(case_id=f'H{i+1}',**dict(zip(names,row))) for i,row in enumerate(table)]
++    # Only the manifest-writing administrative path sees reserved parameters.
++    reserved=dict(task_id='Q1_2B_T005',status='RESERVED_UNTOUCHED',models=models[6:],
++        prohibited_paths=['solver','cache lookup','feature construction','source diagnostic','fitting'],
++        authorization='Separate later ticket required; zero H7/H8 evaluation in T005')
++    save(WORK/'reserved_test_manifest.json',reserved)
++    (WORK/'reserved_test_manifest.sha256').write_text(sha(WORK/'reserved_test_manifest.json')+'\n',encoding='utf-8')
++    features=[dict(index=3*i+j,name=block+'_'+suffix,definition=f'({weight})*({base})')
++        for i,(block,base) in enumerate([('Mx','(Sx/E0)*gxy_FD'),('My','(Sy/E0)*gxx_FD'),('Dx','Dx(gxy_FD)'),('Dy','Dy(gxx_FD)')])
++        for j,(suffix,weight) in enumerate([('m1','E0/gap'),('0','1'),('p1','gap/E0')])]
++    cfg=dict(task_id='Q1_2B_T005',version='1.0',N=256,E0=1,models=models[:6],
++        splits=dict(training=['H1','H2','H3','H4'],validation=['H5','H6'],reserved_ids=['H7','H8']),
++        features=features,grid_schema='k[j]=-pi+2*pi*j/256; j=0,...,255; axis0=x, axis1=y; indexing=ij; C-order',
++        units=dict(e=1,hbar=1,a_lattice=1,mu=0,temperature=0),witness_indices=[[128,128],[192,128],[128,192],[192,192]],
++        tolerances=dict(algebra=1e-10,geometry_relative=0.0075,geometry_near_zero_analytic_rms=1e-12,
++            geometry_absolute_rms=1e-10,geometry_absolute_max=1e-10,source_analytic=1e-10,
++            rank_rcond=1e-12,scaled_condition_limit=1e6,stationarity=1e-10),
++        scaling='training-only per-column RMS, no centering, no target scaling, no intercept',
++        ridge=dict(objective='||y-Z b||^2/(2M)+lambda*||b||^2/2',lambda_ref='trace(Z.T@Z/M)/12, training-only dimensionless curvature',relative_penalties=[10.**k for k in range(-8,3)]),
++        lasso=dict(objective='||y-Z b||^2/(2M)+lambda*||b||_1',lambda_rule='max(abs(Z.T@y))/M * 10**(-5*r/30), r=0,...,30',count=31,
++            kkt_normalized_tolerance=1e-9,kkt_denominator='max(lambda_max,lambda,1e-30)',max_sweeps=20000,polish_every=5,
++            algorithm='deterministic cyclic Gram coordinate descent, warm starts descending lambda, same-orthant active-set acceleration with objective decrease; exact nonzero support, no threshold pruning'),
++        selection=dict(per_validation_relative_l2_limit=0.01,tie_tolerance=1e-12,
++            rule='minimum cardinality; minimum equal-Hamiltonian validation RMS; aggregate tie within 1e-12 prefers support first reached at larger lambda'),
++        limits=dict(task_seconds=120,command_seconds=45,project_seconds=600,repair_cycles=1,workers=1,threads=2,
++            base_solves=6,matrix_samples=393216,shifted_solves=0,full_ols=1,ridge_fits=11,lasso_problems=31,
++            memory_advisory_bytes=2147483648,archive_bytes=6291456,incremental_bytes=10485760,project_bytes=125829120),
++        storage='Full arrays transient RAM only; sufficient statistics, scalar metrics and four witnesses per evaluated case persist',
++        source_policy='No source mapping passed to fitter/selector; post-source module imported only after selection file is persisted and hashed')
++    cfgpath=ROOT/'configs/Q1_2B_T005.json';assert not cfgpath.exists();save(cfgpath,cfg)
++    save(WORK/'feature_manifest.json',dict(E0=1,columns=features))
++    save(WORK/'hamiltonian_split_manifest.json',dict(models=models[:6],splits=cfg['splits'],reserved_manifest_sha256=sha(WORK/'reserved_test_manifest.json')))
++    mutable=['AGENTS.md','README.md','scripts/run_task.py','workflow/state.json','workflow/budget_ledger.csv']
++    for rel,meta in old['files'].items():
++        if rel not in mutable:assert sha(ROOT/rel)==meta['sha256'],rel
++    paths=['src/qgeom/'+n+'.py' for n in ('q1_discovery_model','q1_discovery_geometry','q1_discovery_fit','q1_discovery_post','q1_discovery','q1_kernel','q1_geometry','q1_transfer','q1_transfer_model','q1_transfer_diagnostic','geometry','physics','__init__')]
++    paths+=['tests/test_q1_discovery.py','scripts/run_task.py','scripts/run_cp1.py','pyproject.toml']
++    for rel in paths:
++        if rel.endswith('.py'):ast.parse((ROOT/rel).read_text(encoding='utf-8'),filename=rel)
++    inputs=['configs/Q1_2B_T005.json','workflow/inbox/Q1_2B_T005.md','workflow/work/Q1_2B_T005/old_file_manifest.json',
++        'workflow/work/Q1_2B_T005/incoming_manifest.json','workflow/work/Q1_2B_T005/reserved_test_manifest.json',
++        'workflow/work/Q1_2B_T005/feature_manifest.json','workflow/work/Q1_2B_T005/hamiltonian_split_manifest.json']
++    inputs += [p.relative_to(ROOT).as_posix() for p in REVIEW.rglob('*') if p.is_file()]
++    inputs += ['workflow/inbox/Q1_2B_restart/'+n for n in ('SOURCE_CONTRACT.md','SCOPE_AMENDMENT.md','ANALYTIC_NOTES.md','source/Non_uniform_Hall_conductivity_and_hydrodynamics.pdf')]
++    current=sum(p.stat().st_size for p in ROOT.rglob('*') if p.is_file() and '.git' not in p.parts and '__pycache__' not in p.parts)
++    assert current+5*1024**2<cfg['limits']['project_bytes']
++    plan=dict(task_id='Q1_2B_T005',frozen_utc=datetime.now(timezone.utc).isoformat(),config=cfg,
++        code_sha256={p:sha(ROOT/p) for p in paths},input_sha256={p:sha(ROOT/p) for p in inputs},
++        protected_scientific_files={p:v['sha256'] for p,v in old['files'].items() if p.startswith(('src/','tests/','configs/'))},
++        mutable_old_paths=mutable,baseline_project_bytes=old['total_bytes'],preflight_bytes=current,
++        reserved_manifest_sha256=sha(WORK/'reserved_test_manifest.json'),prior_attempt_search=old['prior_attempt_search'],
++        source_awareness='Source expression is supplied context; blindness means algorithmic selection excludes source information, not that the implementer never saw the manuscript.',
++        thread_environment={k:'2' for k in ('OMP_NUM_THREADS','OMP_THREAD_LIMIT','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','VECLIB_MAXIMUM_THREADS','NUMEXPR_NUM_THREADS','BLIS_NUM_THREADS')})
++    save(WORK/'evaluation_plan.json',plan);(WORK/'evaluation_plan.sha256').write_text(sha(WORK/'evaluation_plan.json')+'\n',encoding='utf-8')
++    for rel in paths+['configs/Q1_2B_T005.json']:
++        dst=WORK/'executed_source'/rel;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/rel,dst)
++    acceptance='workflow/inbox/Q1_2B_feature_discovery/Q1_2B_T004_ACCEPTANCE.md'
++    state['per_task_consumption']['Q1_2B_T004']['status']='ACCEPTED_CLOSED';state['measured_evidence_by_task']['Q1_2B_T004']['scientifically_accepted']=True
++    state['accepted_scientific_facts'].append(dict(branch='Q1_2B',stage=4,task_id='Q1_2B_T004',scope='N256 coefficient-recovery/refinement on the prescribed calibration and exposed transfer cases.',review_path=acceptance))
++    state['decision_history'].append(dict(date='2026-10-15',actor='online_scientific_advisor',decision='ACCEPT_Q1_2B_T004_REFINEMENT_SCOPE',review_path=acceptance))
++    state['decision_history'].append(dict(date='2026-10-15',actor='Wen',decision='AUTHORIZE_Q1_2B_T005_V1.0_ONLY',source='User supplied Q1_2B_feature_discovery.zip and requested: implement this.',ticket_sha256=sha(ROOT/'workflow/inbox/Q1_2B_T005.md'),limits=cfg['limits']))
++    state['authorized_task_ids'].append('Q1_2B_T005');state.update(state_version=20,active_task_id='Q1_2B_T005',scientific_status='AUTHORIZED_NOT_RUN')
++    state['per_task_consumption']['Q1_2B_T005']=dict(numerical_subprocess_seconds=0.,scientific_attempts=0,repair_cycles_consumed=0,repair_cycles_remaining=1,task_limit_seconds=120,command_limit_seconds=45,repair_cycle_limit=1,remaining_seconds=min(120,600-state['cumulative_numerical_subprocess_seconds']),status='AUTHORIZED_NOT_RUN')
++    state['branches']['Q1_2B'].update(status='AUTHORIZED_NOT_RUN',active_task_id='Q1_2B_T005',accepted_stages=[1,2,3,4],pending_review=None,
++        reserved_test_manifest_path='workflow/work/Q1_2B_T005/reserved_test_manifest.json',reserved_test_manifest_sha256=sha(WORK/'reserved_test_manifest.json'),reserved_test_status='UNTOUCHED',
++        unresolved_issues=['T005 fixed-library sparse identification authorized on H1-H6 only; H7/H8 reserved, no final test authorized.'])
++    state['current_summary']='T004 accepted within N256 refinement scope. T005 authorized: fixed 12-column identification, H1-H4 train/H5-H6 validation; H7/H8 untouched.'
++    state['unresolved_questions']=[q for q in state['unresolved_questions'] if not q.startswith('Online review of Q1_2B_T004')]
++    state['unresolved_questions'].append('Q1_2B_T005 selection pending; reserved H7/H8 evaluation and later work not authorized.')
++    save(ROOT/'workflow/state.json',state);shutil.copyfile(ROOT/'workflow/state.json',WORK/'authorized_state.json')
++    print(json.dumps(dict(state_version=20,plan_sha256=sha(WORK/'evaluation_plan.json'),reserved_manifest_sha256=sha(WORK/'reserved_test_manifest.json'),storage_headroom=cfg['limits']['project_bytes']-current),indent=2))
++
++
++if __name__=='__main__':main()
+--- /dev/null
++++ b/scripts/package_q1_discovery.py
+@@ -0,0 +1,395 @@
++"""Package compact saved T005 evidence, with no numerical imports or refits."""
++import csv
++import difflib
++import hashlib
++import json
++from pathlib import Path
++import shutil
++import zipfile
++
++ROOT=Path(__file__).resolve().parents[1];WORK=ROOT/'workflow/work/Q1_2B_T005';OUT=ROOT/'workflow/outbox/Q1_2B_T005'
++REVIEW=ROOT/'workflow/inbox/Q1_2B_feature_discovery';ARCHIVE=ROOT/'workflow/outbox/Q1_2B_T005_return.zip'
++def read(p):return json.loads(p.read_text(encoding='utf-8'))
++def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
++def save(p,v):p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(v,indent=2,allow_nan=False)+'\n',encoding='utf-8')
++def copy(a,b):b.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(a,b)
++def sizes():return {p.relative_to(ROOT).as_posix():p.stat().st_size for p in ROOT.rglob('*') if p.is_file() and '.git' not in p.parts and '__pycache__' not in p.parts}
++def table(head,rows):return '| '+' | '.join(head)+' |\n| '+' | '.join('---' for _ in head)+' |\n'+''.join('| '+' | '.join(str(x) for x in row)+' |\n' for row in rows)
++def csvfile(path,rows):
++    with path.open('w',newline='',encoding='utf-8') as f:
++        wr=csv.DictWriter(f,fieldnames=list(rows[0]));wr.writeheader()
++        for row in rows:wr.writerow({k:json.dumps(v) if isinstance(v,(list,dict)) else v for k,v in row.items()})
++
++
++def main():
++    assert not ARCHIVE.exists() and not (OUT/'report.md').exists()
++    runs=sorted(WORK.glob('science-*'));controls=sorted(WORK.glob('controls-*'));assert len(runs)==len(controls)==1
++    run,control=runs[0],controls[0];m=read(run/'metrics.json');ex=read(run/'execution.json');probe=read(control/'execution.json')
++    assert m['complete'] and m['numerical_quality'] and not m['required_failures'] and ex['status']=='PASSED'
++    assert probe['status']=='CONTROL_VERIFIED';assert 'Ran 8 tests' in (run/'test_output.txt').read_text()
++    assert (run/'test_output.txt').read_text().strip().endswith('OK')
++    plan=read(WORK/'evaluation_plan.json');cfg=plan['config'];old=read(WORK/'old_file_manifest.json')
++    for rel,h in {**plan['input_sha256'],**plan['code_sha256'],**plan['protected_scientific_files']}.items():assert sha(ROOT/rel)==h,rel
++    unchanged=[p for p in old['files'] if p not in plan['mutable_old_paths']]
++    for p in unchanged:assert sha(ROOT/p)==old['files'][p]['sha256'],p
++    assert sha(OUT/'SELECTION_FREEZE.json')==m['selection_freeze_sha256']
++    assert sha(WORK/'reserved_test_manifest.json')==m['reserved_manifest_sha256']
++    for w in m['witnesses']:assert sha(ROOT/w['path'])==w['sha256']
++    ledger=ROOT/'workflow/budget_ledger.csv';assert ledger.read_bytes().startswith((WORK/'before/workflow/budget_ledger.csv').read_bytes())
++    with ledger.open(newline='',encoding='utf-8') as f:events=list(csv.DictReader(f))
++    starts={r['command_id'] for r in events if r['status']=='STARTED'};ends=[r for r in events if r['status']!='STARTED']
++    assert starts=={r['command_id'] for r in ends} and len(starts)==len(ends)
++    task_ends=[r for r in ends if r['task_id']=='Q1_2B_T005'];assert len(task_ends)==2
++    state=read(ROOT/'workflow/state.json');before=read(WORK/'before/workflow/state.json');task=state['per_task_consumption']['Q1_2B_T005']
++    spent=task['numerical_subprocess_seconds'];total=state['cumulative_numerical_subprocess_seconds']
++    assert abs(total-before['cumulative_numerical_subprocess_seconds']-spent)<1e-7
++    assert abs(spent-sum(float(r['elapsed_seconds']) for r in task_ends))<1e-7
++    selected=m['selected'];assert selected is not None,'This successful-return builder expects the measured positive result'
++    names=[f['name'] for f in cfg['features']];selected_names=[names[i] for i in selected['support']]
++    digest=hashlib.sha256(json.dumps(plan['code_sha256'],sort_keys=True).encode()).hexdigest()
++    exposure=dict(task_id='Q1_2B_T005',N=256,training_exposed=cfg['splits']['training'],validation_exposed=cfg['splits']['validation'],
++        reserved_untouched=cfg['splits']['reserved_ids'],reserved_evaluations=0,
++        events_path='workflow/work/Q1_2B_T005/evaluation_events.jsonl',events_sha256=sha(WORK/'evaluation_events.jsonl'),
++        reserved_manifest_sha256=m['reserved_manifest_sha256'],
++        distinction='H5/H6 are used for selection and are exposed; H7/H8 numerical evaluation remains unauthorized.')
++    flags=dict(numerical_quality=m['numerical_quality'],validation_success=m['validation_success'],source_support_matches=m['source_support_matches'])
++    task.update(status='READY_FOR_REVIEW',base_solves=6,matrix_samples=393216,shifted_solves=0,
++        full_OLS_fits=1,Ridge_fits=11,LASSO_problems=31,support_OLS_fits=m['support_ols_calls'],
++        test_methods_passed=8,checks_passed=len(m['checks']),reserved_evaluations=0,**flags)
++    state.update(state_version=21,scientific_status='READY_FOR_REVIEW',latest_return_path='workflow/outbox/Q1_2B_T005/report.md',
++        repository_version_or_hash='sha256:'+digest,
++        current_summary='T005 fixed-library sparse identification completed. The three-term selected support passed H5/H6 validation; source support matched only in post-freeze comparison. READY_FOR_REVIEW; H7/H8 remain reserved and untouched.')
++    state['branches']['Q1_2B'].update(status='READY_FOR_REVIEW',active_task_id='Q1_2B_T005',accepted_stages=[1,2,3,4],
++        latest_return_path=state['latest_return_path'],pending_review='Fixed 12-column sparse identification on H1-H4 training and H5-H6 validation',
++        feature_discovery=dict(selection_status=m['selection_status'],selected_support=selected['support'],selected_names=selected_names,
++            beta=selected['beta'],freeze_path='workflow/outbox/Q1_2B_T005/SELECTION_FREEZE.json',freeze_sha256=m['selection_freeze_sha256'],exposure=exposure,**flags),
++        reserved_test_status='UNTOUCHED',later_steps_authorized=False,
++        unresolved_issues=['T005 online review pending.','H5/H6 are selection validation, not untouched final-test evidence.','H7/H8 remain untouched; no evaluation authorized.','Support selection is restricted to this prescribed library and reached LASSO path.'])
++    state['measured_evidence_by_task']['Q1_2B_T005']=dict(task_id='Q1_2B_T005',scientifically_accepted=False,tests_passed=8,checks_passed=len(m['checks']),
++        base_solves=6,full_OLS_fits=1,Ridge_fits=11,LASSO_problems=31,support_OLS_fits=m['support_ols_calls'],
++        selected_support=selected['support'],selected_names=selected_names,beta=selected['beta'],
++        validation_errors={c:selected['errors'][c]['relative_l2'] for c in ('H5','H6')},exposure=exposure,
++        metrics_path='workflow/outbox/Q1_2B_T005/metrics.json',**flags)
++    state['decision_history'].append(dict(date='2026-10-15',actor='local_executor',decision='RETURN_Q1_2B_T005_READY_FOR_REVIEW_AND_STOP',
++        scientific_batches=1,repairs=0,reserved_evaluations=0,scientifically_accepted=False,**flags))
++    state['unresolved_questions']=[q for q in state['unresolved_questions'] if not q.startswith('Q1_2B_T005 selection')]
++    state['unresolved_questions'].append('Online review of Q1_2B_T005 pending. H7/H8 remain untouched; any final test needs a separate user-authorized ticket.')
++    save(ROOT/'workflow/state.json',state)
++    completion=('\n\nQ1_2B_T005 completed one control and one shared science/test batch: six N256\n'
++        'H1-H6 base solves, one full OLS, eleven Ridge fits, 31 LASSO problems and\n'
++        'seven distinct-support OLS refits. Eight tests and 306 checks passed with\n'
++        'zero repairs. The smallest validation-acceptable support was [0,3,7],\n'
++        'frozen before its match to the source support was inspected. H1-H4 are\n'
++        'training-exposed and H5-H6 validation-exposed. H7/H8 remain UNTOUCHED,\n'
++        'with zero numerical evaluation. T005 is READY_FOR_REVIEW, not accepted.\n'
++        'Reuse `workflow/outbox/Q1_2B_T005/` and its ZIP; no reserved final test,\n'
++        'new learning, neural work or later task is authorized.\n')
++    for filename in ('AGENTS.md','README.md'):
++        with (ROOT/filename).open('a',encoding='utf-8') as f:f.write(completion)
++    for p in run.iterdir():
++        if p.is_file():copy(p,OUT/p.name)
++    for p in control.iterdir():
++        if p.is_file():copy(p,OUT/'control_probe'/p.name)
++    for name in ('evaluation_plan.json','evaluation_plan.sha256','evaluation_events.jsonl','reserved_test_manifest.json',
++        'reserved_test_manifest.sha256','feature_manifest.json','hamiltonian_split_manifest.json','old_file_manifest.json','incoming_manifest.json','authorized_state.json'):
++        copy(WORK/name,OUT/name)
++    for a,b in ((WORK/'executed_source',OUT/'executed_source'),(WORK/'before',OUT/'before'),(REVIEW,OUT/'incoming_context')):shutil.copytree(a,b)
++    for name in ('SCOPE_AMENDMENT.md','SOURCE_CONTRACT.md','ANALYTIC_NOTES.md'):copy(ROOT/'workflow/inbox/Q1_2B_restart'/name,OUT/'source_context'/name)
++    for rel in ('scripts/prepare_q1_discovery.py','scripts/package_q1_discovery.py','AGENTS.md','README.md'):copy(ROOT/rel,OUT/'administrative'/rel)
++    copy(ROOT/'workflow/state.json',OUT/'state_after.json');copy(ledger,OUT/'budget_ledger_after.csv')
++    save(OUT/'array_manifest.json',dict(grid_schema=cfg['grid_schema'],full_arrays=m['arrays'],witnesses=m['witnesses'],full_arrays_persisted=False))
++    save(OUT/'exposure_summary.json',exposure)
++    save(OUT/'immutability_checks.json',dict(old_files_verified=len(unchanged),all_unchanged=True,mutable_old_paths=plan['mutable_old_paths'],
++        protected_scientific_files=plan['protected_scientific_files'],ledger_prefix_preserved=True,unmatched_starts=[],
++        reserved_manifest_unchanged=True,prior_transfer_exposure_sha256=sha(ROOT/'workflow/work/Q1_2B_T003/exposure_events.jsonl')))
++    provenance=dict(task_id='Q1_2B_T005',ticket_sha256=sha(ROOT/'workflow/inbox/Q1_2B_T005.md'),source_digest=digest,
++        source_pdf_sha256=sha(ROOT/'workflow/inbox/Q1_2B_restart/source/Non_uniform_Hall_conductivity_and_hydrodynamics.pdf'),
++        plan_sha256=m['plan_sha256'],selection_freeze_sha256=m['selection_freeze_sha256'],reserved_manifest_sha256=m['reserved_manifest_sha256'],
++        code_sha256=plan['code_sha256'],input_sha256=plan['input_sha256'],
++        source_awareness=plan['source_awareness'],git='Pre-existing untracked project, no commits; snapshots and exact small-source diff supplied.',AI_usage='unavailable')
++    save(OUT/'provenance.json',provenance)
++    changed=['src/qgeom/'+s+'.py' for s in ('q1_discovery_model','q1_discovery_geometry','q1_discovery_fit','q1_discovery_post','q1_discovery')]
++    changed+=['tests/test_q1_discovery.py','configs/Q1_2B_T005.json','scripts/prepare_q1_discovery.py','scripts/package_q1_discovery.py','scripts/run_task.py','AGENTS.md','README.md']
++    diffs=[]
++    for rel in changed:
++        p=WORK/'before'/rel;prior=p.read_text(encoding='utf-8').splitlines(keepends=True) if p.exists() else []
++        diffs.extend(difflib.unified_diff(prior,(ROOT/rel).read_text(encoding='utf-8').splitlines(keepends=True),fromfile='a/'+rel if prior else '/dev/null',tofile='b/'+rel))
++    (OUT/'changes.diff').write_text(''.join(diffs),encoding='utf-8')
++    csvfile(OUT/'lasso_path.csv',m['lasso']);csvfile(OUT/'support_refits.csv',m['refits']);csvfile(OUT/'ridge_path.csv',m['ridge'])
++    save(OUT/'full_OLS.json',m['full_ols']);save(OUT/'identifiability.json',m['identifiability'])
++    models=[('full_OLS',m['full_ols'])]+[(f'Ridge_{i}',r) for i,r in enumerate(m['ridge'])]+[(r['refit_id'],r) for r in m['refits']]
++    csvfile(OUT/'model_errors.csv',[dict(model=name,case_id=cid,**v) for name,r in models for cid,v in r['errors'].items()])
++    csvfile(OUT/'source_diagnostics.csv',[dict(case_id=d['case_id'],predictor=k,**d[k]) for d in m['source_diagnostics'] for k in ('analytic','numerical_FD','selected','full_OLS','selected_Ridge')])
++    csvfile(OUT/'geometry_errors.csv',[dict(case_id=b['case_id'],block=k,**v) for b in m['blocks'] for k,v in b['geometry_errors'].items()])
++    csvfile(OUT/'checks.csv',[dict(case_id=c.get('case_id',''),N=c.get('N',''),**{k:v for k,v in c.items() if k not in ('case_id','N')}) for c in m['checks']])
++    exe=read(run/'command.json')['argv'][0];commands=[f"& '{exe}' -B scripts/run_task.py --task Q1_2B_T005 --phase {phase}" for phase in ('controls','science')]
++    (OUT/'reproduction_commands.txt').write_text('\n'.join(commands)+'\n\nActual completed commands. Reuse valid evidence; duplicate successful batches are refused.\n',encoding='utf-8')
++    peak=max(int(r['peak_memory_bytes']) for r in task_ends)
++    resource=dict(task_seconds=spent,project_seconds=total,task_remaining_seconds=120-spent,project_remaining_seconds=600-total,
++        control_seconds=float(probe['elapsed_seconds']),science_seconds=float(ex['elapsed_seconds']),repairs=0,
++        base_solves=6,matrix_samples=393216,shifted_solves=0,reserved_evaluations=0,full_OLS=1,Ridge=11,LASSO=31,support_OLS=m['support_ols_calls'],
++        lasso_active_set_acceleration_solves=sum(r['active_set_solves'] for r in m['lasso']),workers=1,threads=2,
++        peak_memory_bytes=peak,memory_target_bytes=2147483648,memory_cap_enforced=False,AI_usage='unavailable',
++        baseline_project_bytes=old['total_bytes'],limits=cfg['limits'],storage_cap_authority='T005 explicitly sets whole-project target to 120 MiB; prior evidence retained.',
++        final_storage_sidecar='workflow/outbox/Q1_2B_T005_return.validation.json')
++    save(OUT/'resource_accounting.json',resource)
++    support_table=table(['support indices','column names','first path r','H5 R','H6 R','aggregate R','acceptable'],[
++        [str(r['support']),', '.join(names[i] for i in r['support']),r['first_path_index'],f"{r['errors']['H5']['relative_l2']:.9g}",f"{r['errors']['H6']['relative_l2']:.9g}",f"{r['validation_aggregate']:.9g}",str(r['acceptable'])] for r in m['refits']])
++    errors_table=table(['case / split','selected R','full OLS R','chosen Ridge R','source FD R','source analytic R'],[
++        [d['case_id']+(' / train' if d['case_id'] in cfg['splits']['training'] else ' / validation')]+[f"{100*d[k]['relative_l2']:.6f}%" if k!='analytic' else f"{d[k]['relative_l2']:.3e}" for k in ('selected','full_OLS','selected_Ridge','numerical_FD','analytic')] for d in m['source_diagnostics']])
++    geometry_table=table(['case','gxx R','gxy R','Dx(gxy) R','Dy(gxx) R','min gap','mu margin'],[
++        [b['case_id']]+[f"{b['geometry_errors'][k]['relative_l2']:.9g}" for k in ('gxx','gxy','dgxy','dygxx')]+[f"{b['spectrum']['min_gap']:.12g}",f"{b['spectrum']['min_mu_margin']:.12g}"] for b in m['blocks']])
++    coefficient_table=table(['index','feature','selected coefficient','source coefficient (post-freeze)'],[
++        [i,names[i],f"{selected['beta'][i]:.17g}",m['source_comparison']['source_beta'][i]] for i in range(12)])
++    ridge=m['ridge'][m['selected_ridge_index']]
++    report=f'''# Return - Q1_2B_T005, version 1.0
++
++Status: **READY_FOR_REVIEW**. numerical_quality=true; validation_success=true;
++source_support_matches=true. H7/H8 remain UNTOUCHED (zero numerical evaluations).
++T001-T004 retain their scoped acceptance. T005 is not scientifically accepted.
++State versions: 19 before -> 20 authorized -> 21 returned.
++Ticket SHA-256: `{provenance['ticket_sha256']}`.
++Plan SHA-256: `{m['plan_sha256']}`.
++Selection-freeze SHA-256: `{m['selection_freeze_sha256']}`.
++Reserved H7/H8 manifest SHA-256: `{m['reserved_manifest_sha256']}`.
++Executed-source digest: `{digest}`; components in provenance.json.
++
++## 1. What actually ran — MEASURED
++
++One control probe and one shared science/test batch evaluated exactly H1-H6 on
++N256: six batched eigensolves, 393,216 two-by-two samples, no shifted-q solves.
++H1-H4 supplied 262,144 training rows; H5-H6 supplied 131,072 validation rows.
++The fixed library had 12 columns. There was one full OLS, 11 fixed Ridge fits,
++31 fixed LASSO problems and seven deduplicated nonempty-support OLS refits.
++Eight tests and all {len(m['checks'])} evaluator checks passed; zero repairs,
++old-suite reruns, dependency installations or additional cases occurred.
++
++Science attempt {ex['attempt_id']} / {ex['command_id']} ran
++{ex['start_utc']} through {ex['end_utc']} UTC. Call guards recorded all model,
++analytic-geometry and feature-constructor case IDs. H7/H8 parameters were frozen
++administratively before H1; neither case entered a solver, cache, feature,
++diagnostic or fit. Previous exposed calibration/transfer cases were not reused.
++
++## 2. Scientific result — SOURCE / DERIVED / MEASURED
++
++**MEASURED:** among supports reached by the prescribed LASSO path, the minimum
++validation-acceptable cardinality is three: Mx_m1, My_m1, Dx_0 (indices 0,3,7).
++Its unpenalized training refit, in original feature units, is
++
++    Y_hat = 1.0006995085712065 Mx_m1
++            -1.000450142878902 My_m1
++            -1.0014363221717797 Dx_0.
++
++H5 relative L2 is 0.108976%, H6 is 0.079907%, each below the fixed 1% criterion.
++Equal-Hamiltonian aggregate R is {selected['validation_aggregate']:.12g}.
++The three-term support first appeared at path index {selected['first_path_index']},
++lambda={selected['first_lambda']:.12g}. A four-term refit has slightly smaller
++aggregate validation error, but the predeclared minimum-cardinality rule selects
++the three-term result. No source comparison or coefficient snapping was used to
++make that choice. Smaller reached supports failed validation and are retained.
++
++**SOURCE:** the supplied manuscript's reduced static interband paramagnetic
++kernel has first-q symmetric expression (Sx/gap)gxy-(Sy/gap)gxx-Dx(gxy), in units
++e=hbar=a=1. This is the post-selection reference, not a label generator. It does
++not include the omitted symmetric diamagnetic contribution or restore the full
++derivative removed before Eq. (12); it is not a nonzero first-q Hall law.
++
++**DERIVED:** the four component blocks with three fixed energy weights span the
++prescribed 12-column candidate library for this experiment. The symmetry filter,
++Hamiltonians and library are supplied experimental design, not learned discoveries.
++
++**MEASURED interpretation:** the frozen support matches the source support and
++its three original-unit coefficients differ by approximately 0.000700, 0.000450
++and 0.001436. This supports feature identification within this fixed library,
++six Hamiltonians and reached regularization path. It does not prove uniqueness
++over all supports/bases, arbitrary tensor discovery or publication novelty.
++H5/H6 were used for selection, so these are validation results, not final tests.
++
++## 3. Evidence tables
++
++All reached nonempty supports, deduplicated before validation comparison (R is
++a fraction, not percent; both H5 and H6 must be <0.01):
++
++{support_table}
++Selected, baseline and post-freeze source comparisons:
++
++{errors_table}
++Full original-unit selected vector, with source comparison only after freeze:
++
++{coefficient_table}
++model_errors.csv and source_diagnostics.csv retain full-grid relative L2, MSE,
++absolute RMS/max errors, label norms/RMS, signed complex mean and absolute
++integrated residuals for every fitted model/case. The BZ measure is
++dkx*dky/(2*pi)^2, so the integral is the arithmetic mean. No relative integrated
++error is formed near zeros and no sign is clipped. These are not per-point
++percentage bounds or independent-Hamiltonian claims for each momentum row.
++
++Numerical geometric errors (relative L2) and measured spectral safety:
++
++{geometry_table}
++Each geometry ratio is below 0.0075. Analytical RMS<=1e-12 was predeclared as
++near-zero; in that branch both absolute RMS and max error must be <=1e-10.
++No near-zero branch was needed. All observed gaps exceed 0.5, mu=0 stays inside
++the gap, and derived model-specific lower bounds were verified. Full band extrema,
++absolute geometry errors, complex residuals and check denominators are saved.
++
++## 4. Independent verification and selection protocol
++
++The new Hamiltonian/current constructor explicitly implements dH/dkx,dH/dky,
++d2H/dkx2,d2H/dkx dky. Numerical eigenvectors feed the unchanged accepted direct
++Kubo derivative and spectral sums. The accepted projector-centered-difference
++routine constructs gxx,gxy,Dx(gxy); Dy(gxx) uses its same periodic difference
++operator. The normalized-d analytic diagnostic extends the accepted derivative
++formula to mixed harmonics, independently of labels. All prior scientific code
++remains byte-identical. Source coefficients are absent from the fitting module;
++the source-mapping module was imported only after SELECTION_FREEZE.json was
++written and hashed. The frozen record includes split/features/scales, all path
++coefficients/supports, validation comparisons, baselines and the selected model.
++
++The source expression was available in the supplied context. Thus “blind” here
++means source information is excluded from algorithmic training/selection, not
++that the implementer was unaware of the manuscript. Analytical geometry was
++used for QA before selection, never as a fitted feature or label replacement.
++
++The pooled scaled design has rank 12 and condition number
++{m['identifiability']['scaled_condition_number']:.12g}, below 1e6. All 12 singular
++values, column norms, RMS scales and matrices are in identifiability.json.
++Maximum absolute Pearson column correlation is
++{m['identifiability']['maximum_absolute_Pearson_correlation']:.12g}; the uncentered
++RMS-Gram off-diagonal maximum is separately reported. Correlation is substantial,
++so full rank is not a proof of robust identification under arbitrary changes.
++
++Training-only RMS scaling has no centering, intercept, target scaling or sign
++constraint. OLS/refits use lstsq(rcond=1e-12), with stationarity <=1e-10.
++Ridge minimizes ||y-Zb||^2/(2M)+lambda*||b||^2/2, with training-only
++lambda_ref=trace(Z^T Z/M)/12={m['ridge_lambda_ref']:.17g}. Its fixed relative
++penalties are 1e-8 through 1e2. The lowest validation aggregate selected relative
++lambda={ridge['relative_lambda']:.9g}; this remains a secondary baseline.
++
++LASSO minimizes ||y-Zb||^2/(2M)+lambda*||b||_1. lambda_max=
++{m['lambda_max']:.17g}, from training only. Exactly lambda_max*10^(-5r/30),
++r=0,...,30 was evaluated. Deterministic cyclic coordinate descent on the Gram
++matrix used warm starts and fixed-sign active-set acceleration, with objective
++decrease required. This is one solver per prescribed penalty, not an adaptive
++penalty extension. Exact nonzero supports were retained without coefficient
++threshold pruning. Each solution passes global KKT normalized by
++max(lambda_max,lambda,1e-30) at tolerance 1e-9. Maximum observed normalized KKT
++residual is {max(r['kkt_normalized'] for r in m['lasso']):.9e}. All path records,
++iterations, acceleration counts, objectives, coefficients and support/refit IDs
++are supplied. There were {sum(r['active_set_solves'] for r in m['lasso'])}
++small linear solves internal to LASSO acceleration; these are not extra OLS refits.
++
++Selection uses only H5/H6 errors: minimum acceptable cardinality, then minimum
++equal-Hamiltonian aggregate, then first occurrence at larger lambda for ties
++within 1e-12. The unchanged source comparison occurred afterward. Largest
++analytic-source relative L2 residual across H1-H6 is
++{max(d['analytic']['relative_l2'] for d in m['source_diagnostics']):.9e}.
++
++For each H1-H6, sufficient_statistics.json includes original-unit G=X^T X,
++v=X^T Re(y), t=Re(y)^T Re(y), imaginary-label energy, row count, feature norms
++and means. Training pooling/scales and scaled Gram/vector are also included.
++For any supplied beta, RSS=t-2 beta^T v+beta^T G beta+||Im(y)||^2. These records
++reconstruct every fitted Hamiltonian-level L2 objective without physics. Tests
++verified this identity against direct full-grid errors and recomputed all LASSO
++KKT/objectives plus baseline/refit stationarity. Near-perfect residuals from
++Gram subtraction can suffer cancellation; scalar full-grid values are retained.
++Statistics alone cannot reconstruct full-grid maximum errors, which are measured
++records. Four fixed point witnesses per H1-H6 contain k, complex Y_K and all
++12 numerical/analytical feature columns. Full-array hashes/shapes/dtypes document
++transient arrays, but full arrays were not retained or copied into the packet.
++
++## 5. Resource accounting
++
++Task numerical/test/control time: {spent:.9f} s of 120 s, including
++{float(probe['elapsed_seconds']):.9f} s control and {float(ex['elapsed_seconds']):.9f} s science/tests.
++Retained project time: {total:.9f} s of 600 s. One initial batch, zero repairs.
++One CPU worker, at most two numerical threads configured before imports.
++The runner enforces 45 s science-command and remaining aggregate ceilings,
++project locking, STARTED/terminal records, Windows Job Object containment and
++duplicate-success refusal. The 1 s control timeout's measured overhead is charged.
++
++Measured peak worker memory: {peak:,} bytes. The 2 GiB target is advisory, not
++an enforced memory cap. AI usage/cost is unavailable. Numerical subprocess time
++does not include editing, artifact packaging or AI interaction duration.
++
++Baseline project size: {old['total_bytes']:,} bytes. T005 explicitly sets a
++120 MiB whole-project target, 10 MiB incremental target and 6 MiB ZIP target.
++All final sizes are verified after sealing; exact sizes and ZIP SHA are in the
++adjacent Q1_2B_T005_return.validation.json sidecar. No old evidence was deleted.
++
++## 6. Reproduction and changes
++
++Actual completed commands, from the project root:
++
++```powershell
++{commands[0]}
++{commands[1]}
++```
++
++Python {m['versions']['python']}, NumPy {m['versions']['numpy']}, {m['versions']['platform']}.
++No other numerical dependency was required or installed. Reuse valid evidence;
++do not rerun this completed batch. New task-specific model/geometry/fitter/post-
++comparison/evaluator modules and tests, configuration, runner registration and
++administrative preparation/packaging are supplied with snapshots and changes.diff.
++The pre-existing project is untracked with no Git commits; exact hashes document
++the executed code. All {len(unchanged)} immutable prior files were verified
++unchanged. Original scientific modules and prior exposure records are preserved.
++
++## 7. Failure analysis and integrity notes
++
++No numerical or implementation failures, repairs, rejected Hamiltonians or
++resource overruns occurred. One- and two-column reached supports failed the
++validation rule; they were not omitted. The 31-penalty path reached seven distinct
++nonempty supports. This is not an exhaustive search over all 4095 nonempty
++12-column supports. The selected support should not be called globally unique.
++
++The matching T004 archive hash was checked before scoped acceptance was added.
++Plan and H7/H8 reserved-manifest hashes precede all science; selection hash
++precedes source comparison. H1-H4 training and H5-H6 validation outcomes are now
++exposed for subsequent development. H7/H8 remain untouched. Event logs and hashes
++document local chronology, not activity outside this project.
++
++## 8. State and one proposed next task — PROPOSED
++
++State version 21 is READY_FOR_REVIEW; T005 awaits online scientific acceptance.
++Retain the frozen selection, complete path/refit/baseline records, sufficient
++statistics, witnesses, reserved manifest, code and ledger. Remaining authorized
++task time is {120-spent:.9f} s and project time is {600-total:.9f} s; balances
++do not authorize more work. Before/after state and append-only ledger are included,
++with all starts reconciled.
++
++Proposed next task only: after online review and a separately forwarded ticket,
++evaluate this frozen selected model on reserved H7/H8 without refitting, to obtain
++the untouched final-test evidence that T005 does not provide. This proposal was
++not implemented or executed. No new model, neural work, q^2 study or literature
++research has been started. Stop after this return.
++'''
++    (OUT/'report.md').write_text(report,encoding='utf-8')
++    current=sizes();resource.update(pre_seal_project_bytes=sum(current.values()),pre_seal_incremental_bytes=sum(current.values())-old['total_bytes']);save(OUT/'resource_accounting.json',resource)
++    files={p.relative_to(OUT).as_posix():dict(bytes=p.stat().st_size,sha256=sha(p)) for p in sorted(OUT.rglob('*')) if p.is_file()}
++    save(OUT/'MANIFEST.json',dict(task_id='Q1_2B_T005',files=files,manifest_excludes_itself=True))
++    with zipfile.ZipFile(ARCHIVE,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
++        for p in sorted(OUT.rglob('*')):
++            if p.is_file():z.write(p,'Q1_2B_T005/'+p.relative_to(OUT).as_posix())
++    assert ARCHIVE.stat().st_size<=cfg['limits']['archive_bytes']
++    with zipfile.ZipFile(ARCHIVE) as z:
++        assert z.testzip() is None
++        for rel,meta in files.items():
++            data=z.read('Q1_2B_T005/'+rel);assert len(data)==meta['bytes'] and hashlib.sha256(data).hexdigest()==meta['sha256'],rel
++        assert z.read('Q1_2B_T005/state_after.json')==(ROOT/'workflow/state.json').read_bytes()
++        assert z.read('Q1_2B_T005/budget_ledger_after.csv')==ledger.read_bytes()
++    assert not list((ROOT/'workflow/work').rglob('runner.lock'))
++    for p in unchanged:assert sha(ROOT/p)==old['files'][p]['sha256'],p
++    validation=dict(task_id='Q1_2B_T005',status='READY_FOR_REVIEW',archive_sha256=sha(ARCHIVE),archive_bytes=ARCHIVE.stat().st_size,
++        manifested_payloads=len(files),all_hashes_and_sizes_valid=True,crc_valid=True,live_state_ledger_match=True,
++        old_ledger_prefix_preserved=True,unchanged_old_files=len(unchanged),runner_lock_absent=True,reserved_evaluations=0,
++        reserved_manifest_sha256=sha(WORK/'reserved_test_manifest.json'),limits=cfg['limits'],**flags)
++    sidecar=ARCHIVE.with_suffix('.validation.json');save(sidecar,validation)
++    for _ in range(3):
++        current=sizes();validation.update(final_project_bytes=sum(current.values()),incremental_task_bytes=sum(current.values())-old['total_bytes']);save(sidecar,validation)
++    assert sum(sizes().values())==validation['final_project_bytes']
++    assert validation['final_project_bytes']<=cfg['limits']['project_bytes'] and validation['incremental_task_bytes']<=cfg['limits']['incremental_bytes']
++    print(json.dumps(validation,indent=2))
++
++
++if __name__=='__main__':main()
+--- a/scripts/run_task.py
++++ b/scripts/run_task.py
+@@ -19,6 +19,9 @@
+ 
+ 
+ TASKS = {
++    "Q1_2B_T005": dict(task_seconds=120, command_seconds=45, project_seconds=600,
++                     repair_cycles=1, ticket_hash="d9e2886769521c11ce7e762244c39788842500e7643a0a56a00ef8f40ca90477",
++                     test_pattern="test_q1_discovery.py", plot_script=None),
+     "Q1_2B_T004": dict(task_seconds=60, command_seconds=30, project_seconds=600,
+                      repair_cycles=1, ticket_hash="4a8b538dbcf04c911c07a03bde2213b69b9652ba530ca6a76040860e1fc1c685",
+                      test_pattern="test_q1_refinement.py", plot_script=None),
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -1,4 +1,22 @@
+ # Local project instructions
++
++## Current ticket Q1_2B_T005 (2026-10-15)
++
++Wen supplied `Q1_2B_feature_discovery.zip` and requested implementation. This
++authorizes Q1_2B_T005 v1.0 only, canonical `workflow/inbox/Q1_2B_T005.md`.
++The matching T004 acceptance applies only to its N256 refinement scope.
++Evaluate H1-H6 at N256 only: H1-H4 training, H5-H6 validation. Freeze H7/H8
++parameters before science and never pass them to a numerical path in T005.
++Use the supplied 12 columns, one full OLS, 11 fixed Ridge penalties, 31 fixed
++LASSO penalties and deduplicated support OLS refits. Freeze selection before
++source-support or coefficient comparison; a negative result is valid.
++Preserve all old evidence and exposed cases. Run through `scripts/run_task.py
++--task Q1_2B_T005`: 120 aggregate task seconds, 45 per command, remaining
++600 project seconds; one diagnosed implementation repair. This ticket explicitly
++sets 120 MiB project storage, 10 MiB incremental and 6 MiB return ZIP targets.
++No dependency installation, subagents, reserved-test evaluation, new library,
++neural work or later task. Return the compact packet and stop. Historical
++paragraphs below do not override this current authorization.
+ 
+ ## Current ticket Q1_2B_T004 (2026-10-15)
+ 
+@@ -190,3 +208,14 @@
+ the stage-3 EXPOSED record and historical FULL_N128 freeze unchanged.
+ Reuse `workflow/outbox/Q1_2B_T004/` and its return ZIP. No rerun, N512 or
+ later work is authorized.
++
++
++Q1_2B_T005 completed one control and one shared science/test batch: six N256
++H1-H6 base solves, one full OLS, eleven Ridge fits, 31 LASSO problems and
++seven distinct-support OLS refits. Eight tests and 306 checks passed with
++zero repairs. The smallest validation-acceptable support was [0,3,7],
++frozen before its match to the source support was inspected. H1-H4 are
++training-exposed and H5-H6 validation-exposed. H7/H8 remain UNTOUCHED,
++with zero numerical evaluation. T005 is READY_FOR_REVIEW, not accepted.
++Reuse `workflow/outbox/Q1_2B_T005/` and its ZIP; no reserved final test,
++new learning, neural work or later task is authorized.
+--- a/README.md
++++ b/README.md
+@@ -254,3 +254,14 @@
+ the stage-3 EXPOSED record and historical FULL_N128 freeze unchanged.
+ Reuse `workflow/outbox/Q1_2B_T004/` and its return ZIP. No rerun, N512 or
+ later work is authorized.
++
++
++Q1_2B_T005 completed one control and one shared science/test batch: six N256
++H1-H6 base solves, one full OLS, eleven Ridge fits, 31 LASSO problems and
++seven distinct-support OLS refits. Eight tests and 306 checks passed with
++zero repairs. The smallest validation-acceptable support was [0,3,7],
++frozen before its match to the source support was inspected. H1-H4 are
++training-exposed and H5-H6 validation-exposed. H7/H8 remain UNTOUCHED,
++with zero numerical evaluation. T005 is READY_FOR_REVIEW, not accepted.
++Reuse `workflow/outbox/Q1_2B_T005/` and its ZIP; no reserved final test,
++new learning, neural work or later task is authorized.

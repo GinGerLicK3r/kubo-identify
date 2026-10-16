@@ -1,0 +1,15 @@
+{
+  "task_id": "Q1_2B_T006",
+  "N": 256,
+  "case_ids": [
+    "H7",
+    "H8"
+  ],
+  "status": "EXPOSED",
+  "event_log": "workflow/work/Q1_2B_T006/exposure_events.jsonl",
+  "event_log_sha256": "9dfee107a127c2a664e5285a8e3cf96e785cbb6516922be69969499aa2e659f1",
+  "selection_sha256": "8c04c93c1523cf8f651d6ea887e4efd66116d21ff2bf04a6a8b368fd8ceab4b4",
+  "reserved_manifest_sha256": "18d23f74f91297a2014a330f8389d2929864f0c8c5025a15bf589716d1f2f93a",
+  "future_use": "Both H7/H8 are exposed forever after FINAL_TEST_EXPOSURE_START, even if a run is partial or fails.",
+  "historical_manifest_note": "The unchanged T005 RESERVED_UNTOUCHED manifest is a pre-test snapshot. This event record and live state govern current exposure."
+}

@@ -1,7 +1,13 @@
-* text=auto eol=lf
-*.npz binary
+# Preserve exact bytes across platforms: frozen scientific manifests hash files.
+* -text
+* whitespace=cr-at-eol
+# Historical packets are immutable, including their original whitespace.
+workflow/outbox/** -whitespace
+workflow/inbox/** -whitespace
+
 *.png binary
+*.jpg binary
+*.pdf binary
+*.npz binary
+*.npy binary
 *.zip binary
-*.whl binary
-# Preserve historical evidence bytes exactly so its checksums remain valid.
-evidence/** -text -whitespace
