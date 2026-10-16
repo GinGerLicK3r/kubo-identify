@@ -7,8 +7,9 @@ two-band Q1 workflow. The old `v0.1.0` tag belongs to the retired generic demo;
 current project identity and instructions are in this tree's README.md and AGENTS.md.
 
 The cleanup and revised supplement are published on `feature/two-band-workflow`.
-Updating the remote default branch is pending explicit approval after automatic
-approval review rejected the initial direct push to `main`.
+On 2026-10-16 the user explicitly chose to keep this work on the review branch.
+Remote `main` remains unchanged; no default-branch update is pending or authorized.
+Select the review branch on GitHub to see the current two-band project.
 
 Run `git status -sb`, review `git diff`, and run the portable evidence checks
 before committing. Stage only intended paths. Do not force-push or rewrite old
