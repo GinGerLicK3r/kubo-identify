@@ -1,0 +1,310 @@
+{
+  "spectral_names": [
+    "x",
+    "y"
+  ],
+  "coefficient_names": [
+    "first",
+    "second",
+    "interaction",
+    "constant"
+  ],
+  "components": {
+    "first": {
+      "dependency": [
+        "x"
+      ],
+      "dependency_class": "FIRST",
+      "lambda_s": 0.0,
+      "theta": [
+        0.32538686003263434,
+        0.25117274764864383,
+        0.22380426975334938,
+        0.5459307935284796,
+        1.0028013031239402,
+        1.2917664313580186
+      ],
+      "spline": {
+        "domains": [
+          [
+            -1,
+            1
+          ]
+        ],
+        "warp": "asinh",
+        "warp_scale": 0.18,
+        "degree": 3,
+        "n_basis": [
+          6
+        ],
+        "knots": [
+          [
+            -2.41594892831346,
+            -2.41594892831346,
+            -2.41594892831346,
+            -2.41594892831346,
+            -0.80531630943782,
+            0.8053163094378202,
+            2.41594892831346,
+            2.41594892831346,
+            2.41594892831346,
+            2.41594892831346
+          ]
+        ]
+      },
+      "training_rms": 0.7254430619659338,
+      "epsilon_C": 7.254430619659338e-09,
+      "selection": {
+        "coefficient": "first",
+        "lambda_s": 0.0,
+        "relative_l2": 7.953110315116706e-16,
+        "absolute_rms": 5.423415463813309e-16,
+        "target_norm": 5.826359776144255,
+        "epsilon_C": 7.254430619659338e-09,
+        "near_zero": false,
+        "training_relative_l2": 7.644378339821352e-16,
+        "training_absolute_rms": 5.545561229666064e-16,
+        "kkt_normalized": 6.310641276644756e-16,
+        "rank": 6,
+        "design_rows": 240,
+        "design_columns": 6,
+        "svd_cutoff": 5.3290705182007514e-14,
+        "retained_condition": 4.687684329641998,
+        "dependency_class": "FIRST",
+        "dependency": [
+          "x"
+        ],
+        "raw_coordinate_count": 1,
+        "parameter_count": 6,
+        "reused": false,
+        "eligible": true,
+        "exclusion_reason": null
+      }
+    },
+    "second": {
+      "dependency": [
+        "y"
+      ],
+      "dependency_class": "SECOND",
+      "lambda_s": 0.0,
+      "theta": [
+        1.0587111692955353,
+        0.5622150464225613,
+        -0.1713634560247638,
+        -0.4934899797998922,
+        -0.1894135090527364,
+        0.09233159797015149
+      ],
+      "spline": {
+        "domains": [
+          [
+            -1,
+            1
+          ]
+        ],
+        "warp": "asinh",
+        "warp_scale": 0.18,
+        "degree": 3,
+        "n_basis": [
+          6
+        ],
+        "knots": [
+          [
+            -2.41594892831346,
+            -2.41594892831346,
+            -2.41594892831346,
+            -2.41594892831346,
+            -0.80531630943782,
+            0.8053163094378202,
+            2.41594892831346,
+            2.41594892831346,
+            2.41594892831346,
+            2.41594892831346
+          ]
+        ]
+      },
+      "training_rms": 0.48427107652179235,
+      "epsilon_C": 4.842710765217923e-09,
+      "selection": {
+        "coefficient": "second",
+        "lambda_s": 0.0,
+        "relative_l2": 1.1136760521539286e-15,
+        "absolute_rms": 4.699882920085123e-16,
+        "target_norm": 3.605699987361404,
+        "epsilon_C": 4.842710765217923e-09,
+        "near_zero": false,
+        "training_relative_l2": 9.162281544818508e-16,
+        "training_absolute_rms": 4.43702794710501e-16,
+        "kkt_normalized": 9.291122273024487e-16,
+        "rank": 6,
+        "design_rows": 240,
+        "design_columns": 6,
+        "svd_cutoff": 5.3290705182007514e-14,
+        "retained_condition": 4.70537754820054,
+        "dependency_class": "SECOND",
+        "dependency": [
+          "y"
+        ],
+        "raw_coordinate_count": 1,
+        "parameter_count": 6,
+        "reused": false,
+        "eligible": true,
+        "exclusion_reason": null
+      }
+    },
+    "interaction": {
+      "dependency": [
+        "x",
+        "y"
+      ],
+      "dependency_class": "FULL_2D",
+      "lambda_s": 0.0,
+      "theta": [
+        4.969447379375163,
+        3.9317924061806835,
+        1.8564824597917313,
+        -1.2564824597917292,
+        -3.3317924061806794,
+        -4.369447379375163,
+        3.931792406180687,
+        3.1247274270294185,
+        1.5105974687269008,
+        -0.9105974687269004,
+        -2.5247274270294233,
+        -3.3317924061806843,
+        1.8564824597917298,
+        1.5105974687269024,
+        0.8188274865972311,
+        -0.21882748659723106,
+        -0.9105974687269026,
+        -1.2564824597917208,
+        -1.256482459791727,
+        -0.9105974687268998,
+        -0.21882748659723583,
+        0.8188274865972363,
+        1.510597468726888,
+        1.8564824597917213,
+        -3.3317924061806816,
+        -2.524727427029423,
+        -0.9105974687268997,
+        1.5105974687268888,
+        3.1247274270294225,
+        3.9317924061806804,
+        -4.369447379375162,
+        -3.3317924061806865,
+        -1.256482459791718,
+        1.8564824597917153,
+        3.931792406180682,
+        4.969447379375163
+      ],
+      "spline": {
+        "domains": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "warp": "asinh",
+        "warp_scale": 0.18,
+        "degree": 3,
+        "n_basis": [
+          6,
+          6
+        ],
+        "knots": [
+          [
+            -2.41594892831346,
+            -2.41594892831346,
+            -2.41594892831346,
+            -2.41594892831346,
+            -0.80531630943782,
+            0.8053163094378202,
+            2.41594892831346,
+            2.41594892831346,
+            2.41594892831346,
+            2.41594892831346
+          ],
+          [
+            -2.41594892831346,
+            -2.41594892831346,
+            -2.41594892831346,
+            -2.41594892831346,
+            -0.80531630943782,
+            0.8053163094378202,
+            2.41594892831346,
+            2.41594892831346,
+            2.41594892831346,
+            2.41594892831346
+          ]
+        ]
+      },
+      "training_rms": 2.5157356185931112,
+      "epsilon_C": 2.5157356185931113e-08,
+      "selection": {
+        "coefficient": "interaction",
+        "lambda_s": 0.0,
+        "relative_l2": 1.0338933326616282e-15,
+        "absolute_rms": 2.4515585463980952e-15,
+        "target_norm": 20.259464628103718,
+        "epsilon_C": 2.5157356185931113e-08,
+        "near_zero": false,
+        "training_relative_l2": 9.006006343431612e-16,
+        "training_absolute_rms": 2.2656730939446412e-15,
+        "kkt_normalized": 7.708637074757398e-16,
+        "rank": 36,
+        "design_rows": 240,
+        "design_columns": 36,
+        "svd_cutoff": 5.3290705182007514e-14,
+        "retained_condition": 22.05732459774901,
+        "dependency_class": "FULL_2D",
+        "dependency": [
+          "x",
+          "y"
+        ],
+        "raw_coordinate_count": 2,
+        "parameter_count": 36,
+        "reused": false,
+        "eligible": true,
+        "exclusion_reason": null
+      }
+    },
+    "constant": {
+      "dependency": [],
+      "dependency_class": "CONST",
+      "lambda_s": null,
+      "theta": [
+        1.6999999999999929
+      ],
+      "spline": null,
+      "training_rms": 1.6999999999999968,
+      "epsilon_C": 1.699999999999997e-08,
+      "selection": {
+        "coefficient": "constant",
+        "lambda_s": null,
+        "relative_l2": 4.179663151530004e-15,
+        "absolute_rms": 7.105427357601002e-15,
+        "target_norm": 14.52480636703979,
+        "epsilon_C": 1.699999999999997e-08,
+        "near_zero": false,
+        "training_relative_l2": 4.179663151530009e-15,
+        "training_absolute_rms": 7.105427357601002e-15,
+        "kkt_normalized": 1.5543122344752188e-15,
+        "retained_condition": 1.0,
+        "rank": 1,
+        "design_columns": 1,
+        "design_rows": 240,
+        "dependency_class": "CONST",
+        "dependency": [],
+        "raw_coordinate_count": 0,
+        "parameter_count": 1,
+        "reused": false,
+        "eligible": true,
+        "exclusion_reason": null
+      }
+    }
+  }
+}

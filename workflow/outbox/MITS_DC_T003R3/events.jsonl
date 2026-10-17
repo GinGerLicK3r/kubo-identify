@@ -1,0 +1,11 @@
+{"utc": "2026-10-17T20:35:49.281076+00:00", "event": "SOURCE_CONFIGURATION_FROZEN", "stage": "preflight", "sha256": "4357e9470a9babf9c203e012f46ec24fb7a2967cf554a2ce19219b3ce94926d0"}
+{"utc": "2026-10-17T20:35:49.464986+00:00", "event": "ALL_CONTINUOUS_POINTS_FROZEN", "stage": "preflight", "sha256": "fedcbeff09bf79354e085b58f3b49e5fb8756094d6f686a27ee3320a76baea06", "points": 826}
+{"utc": "2026-10-17T20:35:49.477077+00:00", "event": "SPECTRUM_ONLY_DOMAIN_CHECK_START", "stage": "preflight", "model": "M9"}
+{"utc": "2026-10-17T20:35:49.551316+00:00", "event": "SPECTRUM_ONLY_DOMAIN_CHECK_START", "stage": "preflight", "model": "M10"}
+{"utc": "2026-10-17T20:36:01.779481+00:00", "event": "LOCAL_TOMOGRAPHY_START", "stage": "tomography", "roles": ["train", "validation"], "points": 634, "new_points": 634, "manifest_sha256": "fedcbeff09bf79354e085b58f3b49e5fb8756094d6f686a27ee3320a76baea06"}
+{"utc": "2026-10-17T20:36:14.090373+00:00", "event": "CONTINUOUS_SELECTION_FROZEN", "stage": "fit", "sha256": "b3677902494ba4abe28513f45157697df2234d327c50e81ed1ec88305c887441"}
+{"utc": "2026-10-17T20:36:23.592751+00:00", "event": "CONTINUOUS_SPECTRAL_FINAL_EXPOSURE_START", "stage": "spectral_test", "selection_freeze_sha256": "b3677902494ba4abe28513f45157697df2234d327c50e81ed1ec88305c887441"}
+{"utc": "2026-10-17T20:36:23.738160+00:00", "event": "LOCAL_TOMOGRAPHY_START", "stage": "spectral_test", "roles": ["spectral_final"], "points": 192, "new_points": 192, "manifest_sha256": "fedcbeff09bf79354e085b58f3b49e5fb8756094d6f686a27ee3320a76baea06"}
+{"utc": "2026-10-17T20:36:24.207441+00:00", "event": "CONTINUOUS_COEFFICIENT_FROZEN", "stage": "spectral_test", "sha256": "28371a067d129ce58d27638e9620dbbf7ece199224098a0ed675a6153d489285"}
+{"utc": "2026-10-17T20:36:37.224331+00:00", "event": "FINAL_TEST_EXPOSURE_START", "stage": "test_m9", "model": "M9", "freeze_sha256": "28371a067d129ce58d27638e9620dbbf7ece199224098a0ed675a6153d489285"}
+{"utc": "2026-10-17T20:36:52.573264+00:00", "event": "FINAL_TEST_EXPOSURE_START", "stage": "test_m10", "model": "M10", "freeze_sha256": "28371a067d129ce58d27638e9620dbbf7ece199224098a0ed675a6153d489285"}

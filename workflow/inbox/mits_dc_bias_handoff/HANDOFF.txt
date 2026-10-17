@@ -1,0 +1,7 @@
+Forward `TASK_MITS_DC_T002_GEOMETRY_BACKEND.md` to the local Codex/verifier.
+
+Goal: determine whether the extra `Ipm_D1_gxx` term selected in MITS_DC_T001 is a finite-difference compensation artifact by replacing projector finite differences with a general spectral-projector derivative metric backend, while reusing the same raw Kubo labels and exactly the same 18-term library/regression protocol.
+
+Do not use Mitscherling's final geometric formula locally. Do not manually delete the D1 term. Let the backend-change experiment decide.
+
+Expected return: `MITS_DC_T002_return.zip`.

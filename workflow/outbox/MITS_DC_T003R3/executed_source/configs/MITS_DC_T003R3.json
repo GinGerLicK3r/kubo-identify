@@ -1,0 +1,276 @@
+{
+  "task_id": "MITS_DC_T003R3",
+  "temperature": 0.15,
+  "gamma": 0.18,
+  "quadrature": {
+    "order": 160,
+    "interval": [
+      -4,
+      4
+    ]
+  },
+  "dependencies": {
+    "C_plus": [
+      "xi_plus"
+    ],
+    "C_minus": [
+      "xi_minus"
+    ],
+    "C_g": [
+      "xi_plus",
+      "xi_minus"
+    ]
+  },
+  "domains": {
+    "xi_plus": [
+      -1.5,
+      8.0
+    ],
+    "xi_minus": [
+      -8.2,
+      1.0
+    ],
+    "min_gap": 1.0
+  },
+  "warp": {
+    "kind": "asinh",
+    "scale": 0.18
+  },
+  "sampling": {
+    "univariate": {
+      "train": 49,
+      "validation": 48,
+      "spectral_final": 48
+    },
+    "cg_2d": {
+      "train_sobol": 320,
+      "train_boundary_anchors": 24,
+      "validation": 96,
+      "spectral_final": 96
+    },
+    "sobol_seed": 20261017
+  },
+  "target_transforms": [
+    "IDENTITY",
+    "LOG_POSITIVE"
+  ],
+  "basis": {
+    "degree": 3,
+    "univariate_n_basis": 24,
+    "full_2d_n_basis": [
+      20,
+      20
+    ]
+  },
+  "lambda_s": [
+    0,
+    1e-10,
+    1e-09,
+    1e-08,
+    1e-07,
+    1e-06,
+    1e-05,
+    0.0001
+  ],
+  "validation": {
+    "relative_l2_max": 0.005,
+    "stabilized_pointwise_q95_max": 0.02,
+    "relative_floor_fraction_train_rms": 1e-06,
+    "max_condition": 100000.0
+  },
+  "spectral_final": {
+    "relative_l2_max": 0.01,
+    "stabilized_pointwise_q95_max": 0.03
+  },
+  "final_models": [
+    {
+      "id": "M9",
+      "cx": 0.31,
+      "cy": 0.16,
+      "ax": 1.12,
+      "ay": 0.84,
+      "m": 3.85,
+      "bx": 1.08,
+      "by": 0.88
+    },
+    {
+      "id": "M10",
+      "cx": -0.22,
+      "cy": -0.29,
+      "ax": 0.94,
+      "ay": 1.09,
+      "m": 3.7,
+      "bx": 0.9,
+      "by": 1.1
+    }
+  ],
+  "mus": [
+    -1.5,
+    -0.8,
+    0.0,
+    0.8,
+    1.7
+  ],
+  "final_response": {
+    "each_block_relative_l2_max": 0.01,
+    "equal_block_rms_max": 0.005
+  },
+  "limits": {
+    "task_seconds": 75,
+    "per_command_seconds": 30,
+    "project_seconds": 600,
+    "threads": 2,
+    "workers": 1,
+    "repair_cycles": 2
+  },
+  "spectral_names": [
+    "xi_plus",
+    "xi_minus"
+  ],
+  "coefficient_names": [
+    "C_plus",
+    "C_minus",
+    "C_g"
+  ],
+  "structures": [
+    "vpx2",
+    "vmx2",
+    "gxx"
+  ],
+  "jet_templates": [
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      -1,
+      0.6,
+      0.8
+    ],
+    [
+      1.1,
+      0.2,
+      0.1,
+      0.1
+    ],
+    [
+      -0.3,
+      0.9,
+      0.2,
+      -0.1
+    ],
+    [
+      0.2,
+      -0.1,
+      0.6,
+      0.8
+    ],
+    [
+      -0.8,
+      1.2,
+      0.7,
+      -0.4
+    ]
+  ],
+  "jet_subsets": [
+    [
+      0,
+      1,
+      2,
+      3
+    ],
+    [
+      4,
+      5,
+      6,
+      7
+    ]
+  ],
+  "tomography": {
+    "jets_per_point": 8,
+    "max_condition": 30,
+    "target_condition": 10,
+    "reconstruction_relative_l2_max": 1e-10,
+    "subset_coefficient_relative_discrepancy_max": 1e-08
+  },
+  "tomography_near_zero_norm": 1e-12,
+  "solver": {
+    "method": "augmented-design SVD least squares; lambda=0 minimum Euclidean norm",
+    "svd_cutoff": "machine epsilon times max(design shape)",
+    "objective": "||B theta - C/train_RMS||^2/(2 M) + lambda_s ||D theta||^2/2; restore physical scale",
+    "kkt": "||B.T(B theta-y)/M + lambda_s R theta|| / max(||B.T y/M||,1e-30)",
+    "tolerance": 1e-10,
+    "extra_ridge": 0,
+    "centering": false
+  },
+  "grid_N": 64,
+  "sampler_details": {
+    "line_fixed_coordinates": {
+      "C_plus": {
+        "xi_minus": -2.6
+      },
+      "C_minus": {
+        "xi_plus": 2.2
+      }
+    },
+    "quarter_points": "interval i uses fraction 1/4 for even i, 3/4 for odd i",
+    "sobol_draw_power": 12,
+    "sobol_allocation": "Scrambled scipy Sobol(seed=20261017); first 512 gap-valid rows in stream order: 320 train,96 validation,96 spectral_final",
+    "boundary_margin": 1e-06,
+    "boundary_rule": "6 per edge, uniform in warped coordinate: left includes both valid-segment endpoints; top includes both; right uses first 6 of 7 nodes; bottom uses interior 6 of 8 nodes; corners unique"
+  },
+  "phases": [
+    "preflight",
+    "tomography",
+    "fit",
+    "spectral_test",
+    "test_m9",
+    "test_m10"
+  ],
+  "nearest_support": "Euclidean nearest distance in warped coordinates normalized by fixed-domain widths; diagnostic only, no new threshold",
+  "quantile_method": "numpy quantile method=linear",
+  "eligibility": "finite metrics and predictions; retained augmented-design condition<=1e5; LOG_POSITIVE training values finite/strictly positive and predictions strictly positive",
+  "selection_order": [
+    "passing relative_L2<0.005 and pointwise_q95<0.02",
+    "minimum q95",
+    "minimum relative_L2",
+    "larger lambda",
+    "IDENTITY for exact tie"
+  ],
+  "target_scaling": "IDENTITY: existing training RMS; LOG_POSITIVE: log(C)-mean(log(C)), existing transformed-target RMS; undo scaling before exp",
+  "coverage_constraints": [
+    {
+      "weights": {
+        "xi_plus": 1.0,
+        "xi_minus": -1.0
+      },
+      "lower_exclusive": 1.0
+    }
+  ],
+  "final_check_timing": "All ten fixed frozen blocks retained; aggregate final check after M10; no refits or selection after exposure",
+  "optional_M7_M8_diagnostics": false,
+  "sample_outputs": {
+    "univariate_nodes": 201,
+    "surface_shape": [
+      81,
+      81
+    ],
+    "spacing": "uniform warped",
+    "physical_surface_only": true
+  }
+}

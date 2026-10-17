@@ -1,0 +1,48 @@
+--- before/AGENTS.md
++++ after/AGENTS.md
+@@ -69,3 +69,16 @@
+ NN002 F7/F8 are now exposed geometry families. Do not reuse them as fresh tests,
+ repeat training, or spend the unused task allowance without a new request.
+ This task did not run symbolic regression or promote any scientific checkpoint.
++
++## Matched-spectrum identifiability pilot
++
++On 2026-10-17 Wen authorized the proposed matched-spectrum/different-geometry
++pilot, Q1_2B_ID001. It completed within its 180-second calculation cap and awaits
++review. Read workflow/state.json and docs/ISOSPECTRAL_IDENTIFIABILITY.md.
++Eight diverse textures reduced the median scaled condition number from 772.8
++for narrow controls to 4.66. Direct pointwise coefficient recovery transferred
++to four new geometry families with 0.06527% aggregate response error and passed
++the fixed coefficient goals. This is a coefficient table at sampled spectra,
++not a new neural model or symbolic discovery. N128/N256 coefficient errors
++decrease by approximately fourfold. I09-I12 are now exposed; preserve all
++prior returns and the ledger. No further task, training, or rerun is authorized.
+--- before/README.md
++++ after/README.md
+@@ -65,6 +65,14 @@
+ results, the corrected static-test audit, and the cumulative 300-second task
+ accounting. This is a separate pilot; the sparse-model supplement is unchanged.
+ 
++The later [matched-spectrum identifiability pilot](docs/ISOSPECTRAL_IDENTIFIABILITY.md)
++separates the spectral inputs from eigenstate geometry. Direct coefficient
++recovery gives 0.06527% aggregate response error on four new geometry families;
++its median geometric condition number is 4.66 versus 772.8 for narrow controls.
++It returns sampled coefficient tables, not another trained neural network.
++See the [ID001 report](workflow/outbox/Q1_2B_ID001/report.md) for refinement,
++limitations, and the preserved cumulative budget.
++
+ ```powershell
+ Set-Location "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery"
+ $qgeomPython = "C:\Users\goose\AppData\Local\Programs\Python\Python313\python.exe"
+--- before/scripts/run_task.py
++++ after/scripts/run_task.py
+@@ -19,6 +19,9 @@
+ 
+ 
+ TASKS = {
++    'Q1_2B_ID001': dict(task_seconds=180, command_seconds=165, project_seconds=600,
++                     repair_cycles=1, ticket_hash="57105d0a60a347f73f0367f92fc0e64a9f1ee72ff547848fa9ec4840219f25b8",
++                     test_pattern="test_q1_identifiability.py", plot_script=None),
+     'Q1_2B_NN002': dict(task_seconds=300, command_seconds=295, project_seconds=600,
+                      repair_cycles=1, ticket_hash="789288ef4bfff1b1b5a481e0acc2aecf9d9e560d0786801bee8691a2e1380746",
+                      test_pattern="test_q1_function.py", plot_script=None),

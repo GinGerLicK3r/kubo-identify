@@ -1,0 +1,375 @@
+{
+  "datasets": [
+    {
+      "case_id": "H1",
+      "role": "training",
+      "path": "workflow/work/Q1_2B_NN001/cache/H1/arrays.npz",
+      "sha256": "5f1c7daa2ceb24e755526e72b949ed89cef25f446c5bec0ea9ef0a3a965af146",
+      "bytes": 3798798,
+      "metadata_path": "workflow/work/Q1_2B_NN001/cache/H1/metadata.json",
+      "metadata_sha256": "a1fffd65dffb116c6e178a665b68ca5a49495b748689d302db3a5192e20c13c6",
+      "arrays": {
+        "raw": {
+          "shape": [
+            65536,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "geometry": {
+          "shape": [
+            65536,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "label": {
+          "shape": [
+            65536
+          ],
+          "dtype": "complex128"
+        }
+      }
+    },
+    {
+      "case_id": "H2",
+      "role": "training",
+      "path": "workflow/work/Q1_2B_NN001/cache/H2/arrays.npz",
+      "sha256": "65786a77ce4afa90d3d454ed0fd949730486c068553d138c4aee0ef109b3f4c1",
+      "bytes": 3801177,
+      "metadata_path": "workflow/work/Q1_2B_NN001/cache/H2/metadata.json",
+      "metadata_sha256": "2d8c3d2772484fb860296ac75bd498de0654d1b7b5f73df94e945ee80610eae9",
+      "arrays": {
+        "raw": {
+          "shape": [
+            65536,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "geometry": {
+          "shape": [
+            65536,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "label": {
+          "shape": [
+            65536
+          ],
+          "dtype": "complex128"
+        }
+      }
+    },
+    {
+      "case_id": "H3",
+      "role": "training",
+      "path": "workflow/work/Q1_2B_NN001/cache/H3/arrays.npz",
+      "sha256": "006f071dd748f39dc541a8e7da83f8ef9deddbe1d4c81b896fdeb1c56b941fb0",
+      "bytes": 3800392,
+      "metadata_path": "workflow/work/Q1_2B_NN001/cache/H3/metadata.json",
+      "metadata_sha256": "aa3e70f94d17dbb0939498dbde2dd252d82b21a2e4f7bf4bd0d9d3d0980e007b",
+      "arrays": {
+        "raw": {
+          "shape": [
+            65536,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "geometry": {
+          "shape": [
+            65536,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "label": {
+          "shape": [
+            65536
+          ],
+          "dtype": "complex128"
+        }
+      }
+    },
+    {
+      "case_id": "H4",
+      "role": "training",
+      "path": "workflow/work/Q1_2B_NN001/cache/H4/arrays.npz",
+      "sha256": "4ca7340976bbda00ae1521a582439b6d34ab5f4bc954c20165ffad955f5eb3ce",
+      "bytes": 3799244,
+      "metadata_path": "workflow/work/Q1_2B_NN001/cache/H4/metadata.json",
+      "metadata_sha256": "26251458f235e7a6932fecc9bf845d0a66b899b942447b32873a393a0fa5d706",
+      "arrays": {
+        "raw": {
+          "shape": [
+            65536,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "geometry": {
+          "shape": [
+            65536,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "label": {
+          "shape": [
+            65536
+          ],
+          "dtype": "complex128"
+        }
+      }
+    },
+    {
+      "case_id": "H5",
+      "role": "validation",
+      "path": "workflow/work/Q1_2B_NN001/cache/H5/arrays.npz",
+      "sha256": "3e632189570a94a6afe30184124fa7d7fb97c7c67bf9eb3d17931df23383a330",
+      "bytes": 3804681,
+      "metadata_path": "workflow/work/Q1_2B_NN001/cache/H5/metadata.json",
+      "metadata_sha256": "ecd65c53cd7f5d3ef054e96e2f01f0f78fe26c32448022ca3eafec95b3f55346",
+      "arrays": {
+        "raw": {
+          "shape": [
+            65536,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "geometry": {
+          "shape": [
+            65536,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "label": {
+          "shape": [
+            65536
+          ],
+          "dtype": "complex128"
+        }
+      }
+    },
+    {
+      "case_id": "H6",
+      "role": "validation",
+      "path": "workflow/work/Q1_2B_NN001/cache/H6/arrays.npz",
+      "sha256": "4357f5bf838682bc0d5552b352a4388c8837f8ec6387302ef37559f6a361ac84",
+      "bytes": 3796446,
+      "metadata_path": "workflow/work/Q1_2B_NN001/cache/H6/metadata.json",
+      "metadata_sha256": "7e149cf1095cfe0576ce3aa6725f7d3af045ac7893c40b98f9ff380e91107c1a",
+      "arrays": {
+        "raw": {
+          "shape": [
+            65536,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "geometry": {
+          "shape": [
+            65536,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "label": {
+          "shape": [
+            65536
+          ],
+          "dtype": "complex128"
+        }
+      }
+    },
+    {
+      "case_id": "NN_H9",
+      "role": "fresh_test",
+      "path": "workflow/work/Q1_2B_NN001/cache/NN_H9/arrays.npz",
+      "sha256": "147f19ca80ba652346e1bb15106a7b1a3c7d87f0588f68ba7dc0cf32e4b546e3",
+      "bytes": 3797357,
+      "metadata_path": "workflow/work/Q1_2B_NN001/cache/NN_H9/metadata.json",
+      "metadata_sha256": "f4c5dcb6bc17293ab69e01fa917f4f69ab936fe6e20ae937fdc349d74c0b6ff0",
+      "arrays": {
+        "raw": {
+          "shape": [
+            65536,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "geometry": {
+          "shape": [
+            65536,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "label": {
+          "shape": [
+            65536
+          ],
+          "dtype": "complex128"
+        }
+      }
+    },
+    {
+      "case_id": "NN_H10",
+      "role": "fresh_test",
+      "path": "workflow/work/Q1_2B_NN001/cache/NN_H10/arrays.npz",
+      "sha256": "5f7c1d14fc1d456210419b444ee712f3bc6e9a542f2a0aceda0bf3101a7bf4cb",
+      "bytes": 3799999,
+      "metadata_path": "workflow/work/Q1_2B_NN001/cache/NN_H10/metadata.json",
+      "metadata_sha256": "c0535d7f4a223a57361a2297be6014598198d183705881949e52fb93a12bc779",
+      "arrays": {
+        "raw": {
+          "shape": [
+            65536,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "geometry": {
+          "shape": [
+            65536,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "label": {
+          "shape": [
+            65536
+          ],
+          "dtype": "complex128"
+        }
+      }
+    }
+  ],
+  "full_prediction_vectors": [
+    {
+      "path": "workflow/work/Q1_2B_NN001/science-01-6dcfb7de/predictions_H1.npz",
+      "sha256": "0a42e9fd9dd258142550106a248cc42f21f14ca4339ef1e9f64534f7a15ce652",
+      "bytes": 1505936,
+      "fields": [
+        "neural",
+        "distilled",
+        "source_FD"
+      ],
+      "shape_per_field": [
+        65536
+      ],
+      "dtype": "float64",
+      "retained_locally": true
+    },
+    {
+      "path": "workflow/work/Q1_2B_NN001/science-01-6dcfb7de/predictions_H2.npz",
+      "sha256": "ede1a90f377f8dc6bec20b02effaf229375a451c9a294541207df5e3eb0f98cf",
+      "bytes": 1504588,
+      "fields": [
+        "neural",
+        "distilled",
+        "source_FD"
+      ],
+      "shape_per_field": [
+        65536
+      ],
+      "dtype": "float64",
+      "retained_locally": true
+    },
+    {
+      "path": "workflow/work/Q1_2B_NN001/science-01-6dcfb7de/predictions_H3.npz",
+      "sha256": "1ab1db5ad5e23d6ef7dc1262f720e0d735bf5e51676019a08b78fcdb397c1c13",
+      "bytes": 1505269,
+      "fields": [
+        "neural",
+        "distilled",
+        "source_FD"
+      ],
+      "shape_per_field": [
+        65536
+      ],
+      "dtype": "float64",
+      "retained_locally": true
+    },
+    {
+      "path": "workflow/work/Q1_2B_NN001/science-01-6dcfb7de/predictions_H4.npz",
+      "sha256": "de23d614573cb166f57f5b9a17c196724636bcf6e41c8a94071d9ad11395e4f6",
+      "bytes": 1505238,
+      "fields": [
+        "neural",
+        "distilled",
+        "source_FD"
+      ],
+      "shape_per_field": [
+        65536
+      ],
+      "dtype": "float64",
+      "retained_locally": true
+    },
+    {
+      "path": "workflow/work/Q1_2B_NN001/science-01-6dcfb7de/predictions_H5.npz",
+      "sha256": "6f8c037249f6fb269adcc158b1fdf1f1d7e372f837abb5a3cd7b4e81b788c5b8",
+      "bytes": 1507066,
+      "fields": [
+        "neural",
+        "distilled",
+        "source_FD"
+      ],
+      "shape_per_field": [
+        65536
+      ],
+      "dtype": "float64",
+      "retained_locally": true
+    },
+    {
+      "path": "workflow/work/Q1_2B_NN001/science-01-6dcfb7de/predictions_H6.npz",
+      "sha256": "03da817ac0809b8b6032b3c36f6fbc91af9af8bee9fcc8c0e23c28753f70afed",
+      "bytes": 1505499,
+      "fields": [
+        "neural",
+        "distilled",
+        "source_FD"
+      ],
+      "shape_per_field": [
+        65536
+      ],
+      "dtype": "float64",
+      "retained_locally": true
+    },
+    {
+      "path": "workflow/work/Q1_2B_NN001/science-01-6dcfb7de/predictions_NN_H10.npz",
+      "sha256": "291ee41368257e5ffbe33063e0695158b06f9fe080593903f64981077167f2ce",
+      "bytes": 1505065,
+      "fields": [
+        "neural",
+        "distilled",
+        "source_FD"
+      ],
+      "shape_per_field": [
+        65536
+      ],
+      "dtype": "float64",
+      "retained_locally": true
+    },
+    {
+      "path": "workflow/work/Q1_2B_NN001/science-01-6dcfb7de/predictions_NN_H9.npz",
+      "sha256": "9512d74c82d7fb7349912f80c9133b6200d6c92349a845f2192e0377b4476b4d",
+      "bytes": 1504900,
+      "fields": [
+        "neural",
+        "distilled",
+        "source_FD"
+      ],
+      "shape_per_field": [
+        65536
+      ],
+      "dtype": "float64",
+      "retained_locally": true
+    }
+  ],
+  "policy": "Full caches and prediction vectors stay local; coefficients, errors, plots, exact weights and code are in the compact packet."
+}

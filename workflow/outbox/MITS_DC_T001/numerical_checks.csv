@@ -1,0 +1,559 @@
+stage,context,name,value,limit,status
+preflight,{},dependency_direction_qgeom.kubo,0.0,0.0,PASS
+preflight,{},dependency_direction_qgeom.dc_features,0.0,0.0,PASS
+preflight,{},dependency_direction_qgeom.spectral,0.0,0.0,PASS
+preflight,"{""model"": ""M1"", ""scope"": ""spectrum_only_safety""}",gap_bound_attained_at_origin,0.0,1e-10,PASS
+preflight,"{""model"": ""M1"", ""scope"": ""spectrum_only_safety""}",safe_direct_gap,-1.2000000000000002,0.0,PASS
+preflight,"{""model"": ""M2"", ""scope"": ""spectrum_only_safety""}",gap_bound_attained_at_origin,0.0,1e-10,PASS
+preflight,"{""model"": ""M2"", ""scope"": ""spectrum_only_safety""}",safe_direct_gap,-1.7000000000000006,0.0,PASS
+preflight,"{""model"": ""M3"", ""scope"": ""spectrum_only_safety""}",gap_bound_attained_at_origin,0.0,1e-10,PASS
+preflight,"{""model"": ""M3"", ""scope"": ""spectrum_only_safety""}",safe_direct_gap,-1.8999999999999995,0.0,PASS
+preflight,"{""model"": ""M4"", ""scope"": ""spectrum_only_safety""}",gap_bound_attained_at_origin,0.0,1e-10,PASS
+preflight,"{""model"": ""M4"", ""scope"": ""spectrum_only_safety""}",safe_direct_gap,-1.5000000000000009,0.0,PASS
+preflight,"{""model"": ""M5"", ""scope"": ""spectrum_only_safety""}",gap_bound_attained_at_origin,0.0,1e-10,PASS
+preflight,"{""model"": ""M5"", ""scope"": ""spectrum_only_safety""}",safe_direct_gap,-2.3,0.0,PASS
+preflight,"{""model"": ""M6"", ""scope"": ""spectrum_only_safety""}",gap_bound_attained_at_origin,0.0,1e-10,PASS
+preflight,"{""model"": ""M6"", ""scope"": ""spectrum_only_safety""}",safe_direct_gap,-1.7999999999999998,0.0,PASS
+preflight,"{""model"": ""M1"", ""N"": 32}",H_hermitian,0.0,1e-10,PASS
+preflight,"{""model"": ""M1"", ""N"": 32}",vx_hermitian,0.0,1e-10,PASS
+preflight,"{""model"": ""M1"", ""N"": 32}",vy_hermitian,0.0,1e-10,PASS
+preflight,"{""model"": ""M1"", ""N"": 32}",minimum_gap,-1.2000000000000002,0.0,PASS
+preflight,"{""model"": ""M1"", ""N"": 32}",gxx_FD_relative,0.04436834583039822,0.08,PASS
+preflight,"{""model"": ""M1"", ""N"": 32}",gyy_FD_relative,0.04184060399444627,0.08,PASS
+preflight,"{""model"": ""M1"", ""N"": 32}",gxy_FD_relative,0.028345619536445963,0.08,PASS
+preflight,"{""model"": ""M1"", ""N"": 64}",H_hermitian,0.0,1e-10,PASS
+preflight,"{""model"": ""M1"", ""N"": 64}",vx_hermitian,0.0,1e-10,PASS
+preflight,"{""model"": ""M1"", ""N"": 64}",vy_hermitian,0.0,1e-10,PASS
+preflight,"{""model"": ""M1"", ""N"": 64}",minimum_gap,-1.2000000000000002,0.0,PASS
+preflight,"{""model"": ""M1"", ""N"": 64}",gxx_FD_relative,0.011465070734784824,0.02,PASS
+preflight,"{""model"": ""M1"", ""N"": 64}",gyy_FD_relative,0.01077280654268364,0.02,PASS
+preflight,"{""model"": ""M1"", ""N"": 64}",gxy_FD_relative,0.007091059770354146,0.02,PASS
+preflight,"{""model"": ""M1"", ""N"": 64}",gxx_N32_N64_ratio,0.25840654007275893,0.35,PASS
+preflight,"{""model"": ""M1"", ""N"": 64}",gyy_N32_N64_ratio,0.25747253897466615,0.35,PASS
+preflight,"{""model"": ""M1"", ""N"": 64}",gxy_N32_N64_ratio,0.25016421889232904,0.35,PASS
+preflight,"{""model"": ""M1"", ""N"": 64}",gauge_gxx,1.1102230246251565e-16,1e-10,PASS
+preflight,"{""model"": ""M1"", ""N"": 64}",gauge_gyy,8.326672684688674e-17,1e-10,PASS
+preflight,"{""model"": ""M1"", ""N"": 64}",gauge_gxy,4.5102810375396984e-17,1e-10,PASS
+preflight,"{""model"": ""M2"", ""N"": 32}",H_hermitian,0.0,1e-10,PASS
+preflight,"{""model"": ""M2"", ""N"": 32}",vx_hermitian,0.0,1e-10,PASS
+preflight,"{""model"": ""M2"", ""N"": 32}",vy_hermitian,0.0,1e-10,PASS
+preflight,"{""model"": ""M2"", ""N"": 32}",minimum_gap,-1.7000000000000006,0.0,PASS
+preflight,"{""model"": ""M2"", ""N"": 32}",gxx_FD_relative,0.034052079059438176,0.08,PASS
+preflight,"{""model"": ""M2"", ""N"": 32}",gyy_FD_relative,0.03714058993953655,0.08,PASS
+preflight,"{""model"": ""M2"", ""N"": 32}",gxy_FD_relative,0.023873718166059512,0.08,PASS
+preflight,"{""model"": ""M2"", ""N"": 64}",H_hermitian,0.0,1e-10,PASS
+preflight,"{""model"": ""M2"", ""N"": 64}",vx_hermitian,0.0,1e-10,PASS
+preflight,"{""model"": ""M2"", ""N"": 64}",vy_hermitian,0.0,1e-10,PASS
+preflight,"{""model"": ""M2"", ""N"": 64}",minimum_gap,-1.7000000000000006,0.0,PASS
+preflight,"{""model"": ""M2"", ""N"": 64}",gxx_FD_relative,0.008703814407385478,0.02,PASS
+preflight,"{""model"": ""M2"", ""N"": 64}",gyy_FD_relative,0.009546226942382113,0.02,PASS
+preflight,"{""model"": ""M2"", ""N"": 64}",gxy_FD_relative,0.005977771790711084,0.02,PASS
+preflight,"{""model"": ""M2"", ""N"": 64}",gxx_N32_N64_ratio,0.2556030247725227,0.35,PASS
+preflight,"{""model"": ""M2"", ""N"": 64}",gyy_N32_N64_ratio,0.2570294913980366,0.35,PASS
+preflight,"{""model"": ""M2"", ""N"": 64}",gxy_N32_N64_ratio,0.25039131940534876,0.35,PASS
+preflight,"{""model"": ""M2"", ""N"": 64}",gauge_gxx,4.85722573273506e-17,1e-10,PASS
+preflight,"{""model"": ""M2"", ""N"": 64}",gauge_gyy,1.249000902703301e-16,1e-10,PASS
+preflight,"{""model"": ""M2"", ""N"": 64}",gauge_gxy,3.8163916471489756e-17,1e-10,PASS
+preflight,"{""model"": ""M2"", ""N"": 64}",vertex_finite_difference,2.5370869442578094e-11,1e-08,PASS
+preflight,"{""model"": ""M2"", ""N"": 64}",inverse_vs_numpy_1,1.3395152325914164e-16,1e-10,PASS
+preflight,"{""model"": ""M2"", ""N"": 64}",inverse_vs_numpy_-1,1.6943676381916347e-16,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U-1.5"", ""order"": 64, ""scope"": ""quadrature_subset""}",green_inverse_residual,1.3322676295501878e-15,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U-1.5"", ""order"": 64, ""scope"": ""quadrature_subset""}",spectral_Hermitian,0.0,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U-1.5"", ""order"": 64, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0005401942410348803,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U-1.5"", ""order"": 64, ""scope"": ""quadrature_subset""}",label_imaginary,3.6928113916294565e-18,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U-1.5"", ""order"": 64, ""scope"": ""quadrature_subset""}",label_nonnegative,-4.2725472477206897e-05,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U-1.5"", ""order"": 96, ""scope"": ""quadrature_subset""}",green_inverse_residual,1.4043333874306805e-15,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U-1.5"", ""order"": 96, ""scope"": ""quadrature_subset""}",spectral_Hermitian,1.766974823035287e-17,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U-1.5"", ""order"": 96, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0005400329747436428,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U-1.5"", ""order"": 96, ""scope"": ""quadrature_subset""}",label_imaginary,2.86398967044083e-18,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U-1.5"", ""order"": 96, ""scope"": ""quadrature_subset""}",label_nonnegative,-4.272611806820411e-05,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U-1.5"", ""order"": 160, ""scope"": ""quadrature_subset""}",green_inverse_residual,1.4043333874306805e-15,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U-1.5"", ""order"": 160, ""scope"": ""quadrature_subset""}",spectral_Hermitian,3.533949646070574e-17,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U-1.5"", ""order"": 160, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0005399498457935581,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U-1.5"", ""order"": 160, ""scope"": ""quadrature_subset""}",label_imaginary,9.038007956226994e-18,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U-1.5"", ""order"": 160, ""scope"": ""quadrature_subset""}",label_nonnegative,-4.272611859034466e-05,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U-1.5"", ""order"": 256, ""scope"": ""quadrature_subset""}",green_inverse_residual,1.536616449156637e-15,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U-1.5"", ""order"": 256, ""scope"": ""quadrature_subset""}",spectral_Hermitian,0.0,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U-1.5"", ""order"": 256, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0005399212118216423,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U-1.5"", ""order"": 256, ""scope"": ""quadrature_subset""}",label_imaginary,1.6745323059341254e-19,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U-1.5"", ""order"": 256, ""scope"": ""quadrature_subset""}",label_nonnegative,-4.272611859034504e-05,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U0.0"", ""order"": 64, ""scope"": ""quadrature_subset""}",green_inverse_residual,1.7763568394002505e-15,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U0.0"", ""order"": 64, ""scope"": ""quadrature_subset""}",spectral_Hermitian,0.0,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U0.0"", ""order"": 64, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0007075092886867779,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U0.0"", ""order"": 64, ""scope"": ""quadrature_subset""}",label_imaginary,1.4786569501856004e-21,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U0.0"", ""order"": 64, ""scope"": ""quadrature_subset""}",label_nonnegative,-3.593713640390815e-05,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U0.0"", ""order"": 96, ""scope"": ""quadrature_subset""}",green_inverse_residual,1.4055842504812851e-15,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U0.0"", ""order"": 96, ""scope"": ""quadrature_subset""}",spectral_Hermitian,2.168404344971009e-18,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U0.0"", ""order"": 96, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0007072675855398503,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U0.0"", ""order"": 96, ""scope"": ""quadrature_subset""}",label_imaginary,2.776008189738843e-21,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U0.0"", ""order"": 96, ""scope"": ""quadrature_subset""}",label_nonnegative,-3.5937687464244736e-05,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U0.0"", ""order"": 160, ""scope"": ""quadrature_subset""}",green_inverse_residual,1.7798229048217483e-15,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U0.0"", ""order"": 160, ""scope"": ""quadrature_subset""}",spectral_Hermitian,1.766974823035287e-17,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U0.0"", ""order"": 160, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0007071429993997791,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U0.0"", ""order"": 160, ""scope"": ""quadrature_subset""}",label_imaginary,4.565112378529657e-20,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U0.0"", ""order"": 160, ""scope"": ""quadrature_subset""}",label_nonnegative,-3.593768791015956e-05,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U0.0"", ""order"": 256, ""scope"": ""quadrature_subset""}",green_inverse_residual,1.7790111516265277e-15,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U0.0"", ""order"": 256, ""scope"": ""quadrature_subset""}",spectral_Hermitian,1.766974823035287e-17,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U0.0"", ""order"": 256, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0007071000863577426,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U0.0"", ""order"": 256, ""scope"": ""quadrature_subset""}",label_imaginary,4.148225621457262e-20,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U0.0"", ""order"": 256, ""scope"": ""quadrature_subset""}",label_nonnegative,-3.593768791015989e-05,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U1.7"", ""order"": 64, ""scope"": ""quadrature_subset""}",green_inverse_residual,1.1322097734007353e-15,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U1.7"", ""order"": 64, ""scope"": ""quadrature_subset""}",spectral_Hermitian,2.222614453595284e-18,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U1.7"", ""order"": 64, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0005005619275084833,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U1.7"", ""order"": 64, ""scope"": ""quadrature_subset""}",label_imaginary,1.2896613573568398e-17,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U1.7"", ""order"": 64, ""scope"": ""quadrature_subset""}",label_nonnegative,-4.830330252242842e-05,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U1.7"", ""order"": 96, ""scope"": ""quadrature_subset""}",green_inverse_residual,1.790180836524724e-15,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U1.7"", ""order"": 96, ""scope"": ""quadrature_subset""}",spectral_Hermitian,1.1045309632196076e-18,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U1.7"", ""order"": 96, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0005004180761737087,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U1.7"", ""order"": 96, ""scope"": ""quadrature_subset""}",label_imaginary,1.8643305833235803e-17,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U1.7"", ""order"": 96, ""scope"": ""quadrature_subset""}",label_nonnegative,-4.830402330322089e-05,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U1.7"", ""order"": 160, ""scope"": ""quadrature_subset""}",green_inverse_residual,1.3788683915077173e-15,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U1.7"", ""order"": 160, ""scope"": ""quadrature_subset""}",spectral_Hermitian,0.0,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U1.7"", ""order"": 160, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0005003439232807022,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U1.7"", ""order"": 160, ""scope"": ""quadrature_subset""}",label_imaginary,1.824286494288374e-17,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U1.7"", ""order"": 160, ""scope"": ""quadrature_subset""}",label_nonnegative,-4.830402388597451e-05,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U1.7"", ""order"": 256, ""scope"": ""quadrature_subset""}",green_inverse_residual,1.3788683915077173e-15,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U1.7"", ""order"": 256, ""scope"": ""quadrature_subset""}",spectral_Hermitian,1.766974823035287e-17,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U1.7"", ""order"": 256, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0005003183809856732,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U1.7"", ""order"": 256, ""scope"": ""quadrature_subset""}",label_imaginary,2.1746029542265862e-17,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.18_U1.7"", ""order"": 256, ""scope"": ""quadrature_subset""}",label_nonnegative,-4.830402388597495e-05,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U-1.5"", ""order"": 64, ""scope"": ""quadrature_subset""}",green_inverse_residual,5.214799211354908e-16,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U-1.5"", ""order"": 64, ""scope"": ""quadrature_subset""}",spectral_Hermitian,0.0,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U-1.5"", ""order"": 64, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0011989892216446862,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U-1.5"", ""order"": 64, ""scope"": ""quadrature_subset""}",label_imaginary,1.043071241170539e-17,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U-1.5"", ""order"": 64, ""scope"": ""quadrature_subset""}",label_nonnegative,-0.00020808561558428894,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U-1.5"", ""order"": 96, ""scope"": ""quadrature_subset""}",green_inverse_residual,6.866350197783356e-16,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U-1.5"", ""order"": 96, ""scope"": ""quadrature_subset""}",spectral_Hermitian,0.0,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U-1.5"", ""order"": 96, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0011986317126885249,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U-1.5"", ""order"": 96, ""scope"": ""quadrature_subset""}",label_imaginary,8.739567944494679e-19,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U-1.5"", ""order"": 96, ""scope"": ""quadrature_subset""}",label_nonnegative,-0.00020808876312701727,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U-1.5"", ""order"": 160, ""scope"": ""quadrature_subset""}",green_inverse_residual,7.077671781985373e-16,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U-1.5"", ""order"": 160, ""scope"": ""quadrature_subset""}",spectral_Hermitian,2.2161262143062877e-17,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U-1.5"", ""order"": 160, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0011984474251967026,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U-1.5"", ""order"": 160, ""scope"": ""quadrature_subset""}",label_imaginary,4.469554120612566e-18,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U-1.5"", ""order"": 160, ""scope"": ""quadrature_subset""}",label_nonnegative,-0.00020808876567277525,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U-1.5"", ""order"": 256, ""scope"": ""quadrature_subset""}",green_inverse_residual,7.021666937153402e-16,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U-1.5"", ""order"": 256, ""scope"": ""quadrature_subset""}",spectral_Hermitian,3.533949646070574e-17,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U-1.5"", ""order"": 256, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0011983839468997504,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U-1.5"", ""order"": 256, ""scope"": ""quadrature_subset""}",label_imaginary,1.0721255688567806e-19,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U-1.5"", ""order"": 256, ""scope"": ""quadrature_subset""}",label_nonnegative,-0.00020808876567277715,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U0.0"", ""order"": 64, ""scope"": ""quadrature_subset""}",green_inverse_residual,8.005932084973443e-16,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U0.0"", ""order"": 64, ""scope"": ""quadrature_subset""}",spectral_Hermitian,0.0,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U0.0"", ""order"": 64, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0015697694540355855,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U0.0"", ""order"": 64, ""scope"": ""quadrature_subset""}",label_imaginary,8.552288753618544e-21,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U0.0"", ""order"": 64, ""scope"": ""quadrature_subset""}",label_nonnegative,-0.00017557826781451996,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U0.0"", ""order"": 96, ""scope"": ""quadrature_subset""}",green_inverse_residual,9.586729210015212e-16,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U0.0"", ""order"": 96, ""scope"": ""quadrature_subset""}",spectral_Hermitian,0.0,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U0.0"", ""order"": 96, ""scope"": ""quadrature_subset""}",spectral_positive,-0.001569234024273447,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U0.0"", ""order"": 96, ""scope"": ""quadrature_subset""}",label_imaginary,1.0742192108785656e-20,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U0.0"", ""order"": 96, ""scope"": ""quadrature_subset""}",label_nonnegative,-0.0001755809610841415,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U0.0"", ""order"": 160, ""scope"": ""quadrature_subset""}",green_inverse_residual,8.326672684688674e-16,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U0.0"", ""order"": 160, ""scope"": ""quadrature_subset""}",spectral_Hermitian,0.0,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U0.0"", ""order"": 160, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0015689580362173439,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U0.0"", ""order"": 160, ""scope"": ""quadrature_subset""}",label_imaginary,1.2115816531860284e-20,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U0.0"", ""order"": 160, ""scope"": ""quadrature_subset""}",label_nonnegative,-0.00017558096326354672,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U0.0"", ""order"": 256, ""scope"": ""quadrature_subset""}",green_inverse_residual,9.485749680535094e-16,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U0.0"", ""order"": 256, ""scope"": ""quadrature_subset""}",spectral_Hermitian,0.0,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U0.0"", ""order"": 256, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0015688629735445825,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U0.0"", ""order"": 256, ""scope"": ""quadrature_subset""}",label_imaginary,1.1306505186895285e-20,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U0.0"", ""order"": 256, ""scope"": ""quadrature_subset""}",label_nonnegative,-0.0001755809632635484,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U1.7"", ""order"": 64, ""scope"": ""quadrature_subset""}",green_inverse_residual,8.082545620880531e-16,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U1.7"", ""order"": 64, ""scope"": ""quadrature_subset""}",spectral_Hermitian,0.0,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U1.7"", ""order"": 64, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0011111211926714548,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U1.7"", ""order"": 64, ""scope"": ""quadrature_subset""}",label_imaginary,2.654254655775402e-18,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U1.7"", ""order"": 64, ""scope"": ""quadrature_subset""}",label_nonnegative,-0.0002346199667294447,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U1.7"", ""order"": 96, ""scope"": ""quadrature_subset""}",green_inverse_residual,7.021666937153402e-16,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U1.7"", ""order"": 96, ""scope"": ""quadrature_subset""}",spectral_Hermitian,0.0,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U1.7"", ""order"": 96, ""scope"": ""quadrature_subset""}",spectral_positive,-0.001110802234463748,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U1.7"", ""order"": 96, ""scope"": ""quadrature_subset""}",label_imaginary,2.064898364911182e-18,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U1.7"", ""order"": 96, ""scope"": ""quadrature_subset""}",label_nonnegative,-0.00023462347409554404,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U1.7"", ""order"": 160, ""scope"": ""quadrature_subset""}",green_inverse_residual,7.021666937153402e-16,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U1.7"", ""order"": 160, ""scope"": ""quadrature_subset""}",spectral_Hermitian,0.0,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U1.7"", ""order"": 160, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0011106378169047637,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U1.7"", ""order"": 160, ""scope"": ""quadrature_subset""}",label_imaginary,4.863458170499861e-18,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U1.7"", ""order"": 160, ""scope"": ""quadrature_subset""}",label_nonnegative,-0.00023462347693117475,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U1.7"", ""order"": 256, ""scope"": ""quadrature_subset""}",green_inverse_residual,6.684427777288334e-16,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U1.7"", ""order"": 256, ""scope"": ""quadrature_subset""}",spectral_Hermitian,0.0,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U1.7"", ""order"": 256, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0011105811825300183,1e-11,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U1.7"", ""order"": 256, ""scope"": ""quadrature_subset""}",label_imaginary,6.678135228590037e-18,1e-10,PASS
+preflight,"{""model"": ""M1"", ""condition"": ""G0.4_U1.7"", ""order"": 256, ""scope"": ""quadrature_subset""}",label_nonnegative,-0.00023462347693117692,1e-11,PASS
+preflight,"{""model"": ""M4"", ""N"": 64}",H_hermitian,0.0,1e-10,PASS
+preflight,"{""model"": ""M4"", ""N"": 64}",vx_hermitian,0.0,1e-10,PASS
+preflight,"{""model"": ""M4"", ""N"": 64}",vy_hermitian,0.0,1e-10,PASS
+preflight,"{""model"": ""M4"", ""N"": 64}",minimum_gap,-1.5000000000000009,0.0,PASS
+preflight,"{""model"": ""M4"", ""N"": 64}",gxx_FD_relative,0.009469859102252644,0.02,PASS
+preflight,"{""model"": ""M4"", ""N"": 64}",gyy_FD_relative,0.010213541097767582,0.02,PASS
+preflight,"{""model"": ""M4"", ""N"": 64}",gxy_FD_relative,0.006416997598071556,0.02,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U-1.5"", ""order"": 64, ""scope"": ""quadrature_subset""}",green_inverse_residual,1.8610729195778454e-15,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U-1.5"", ""order"": 64, ""scope"": ""quadrature_subset""}",spectral_Hermitian,1.0842021724855044e-18,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U-1.5"", ""order"": 64, ""scope"": ""quadrature_subset""}",spectral_positive,-0.00047622538053421204,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U-1.5"", ""order"": 64, ""scope"": ""quadrature_subset""}",label_imaginary,6.081286670209869e-20,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U-1.5"", ""order"": 64, ""scope"": ""quadrature_subset""}",label_nonnegative,-4.054951384160666e-05,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U-1.5"", ""order"": 96, ""scope"": ""quadrature_subset""}",green_inverse_residual,1.4043333874306805e-15,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U-1.5"", ""order"": 96, ""scope"": ""quadrature_subset""}",spectral_Hermitian,4.391018798566293e-18,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U-1.5"", ""order"": 96, ""scope"": ""quadrature_subset""}",spectral_positive,-0.000476091889753609,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U-1.5"", ""order"": 96, ""scope"": ""quadrature_subset""}",label_imaginary,6.801856015400427e-20,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U-1.5"", ""order"": 96, ""scope"": ""quadrature_subset""}",label_nonnegative,-4.0550114272830385e-05,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U-1.5"", ""order"": 160, ""scope"": ""quadrature_subset""}",green_inverse_residual,1.831026719408895e-15,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U-1.5"", ""order"": 160, ""scope"": ""quadrature_subset""}",spectral_Hermitian,0.0,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U-1.5"", ""order"": 160, ""scope"": ""quadrature_subset""}",spectral_positive,-0.00047602307699540214,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U-1.5"", ""order"": 160, ""scope"": ""quadrature_subset""}",label_imaginary,1.228676150116253e-19,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U-1.5"", ""order"": 160, ""scope"": ""quadrature_subset""}",label_nonnegative,-4.0550114758512714e-05,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U-1.5"", ""order"": 256, ""scope"": ""quadrature_subset""}",green_inverse_residual,1.790180836524724e-15,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U-1.5"", ""order"": 256, ""scope"": ""quadrature_subset""}",spectral_Hermitian,1.111307226797642e-18,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U-1.5"", ""order"": 256, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0004759993740465346,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U-1.5"", ""order"": 256, ""scope"": ""quadrature_subset""}",label_imaginary,1.5136174993030032e-20,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U-1.5"", ""order"": 256, ""scope"": ""quadrature_subset""}",label_nonnegative,-4.055011475851303e-05,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U0.0"", ""order"": 64, ""scope"": ""quadrature_subset""}",green_inverse_residual,1.7763568394002505e-15,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U0.0"", ""order"": 64, ""scope"": ""quadrature_subset""}",spectral_Hermitian,4.336808689942018e-18,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U0.0"", ""order"": 64, ""scope"": ""quadrature_subset""}",spectral_positive,-0.000639029212919473,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U0.0"", ""order"": 64, ""scope"": ""quadrature_subset""}",label_imaginary,4.846414951483526e-20,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U0.0"", ""order"": 64, ""scope"": ""quadrature_subset""}",label_nonnegative,-2.8563166555817726e-05,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U0.0"", ""order"": 96, ""scope"": ""quadrature_subset""}",green_inverse_residual,1.897149936107019e-15,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U0.0"", ""order"": 96, ""scope"": ""quadrature_subset""}",spectral_Hermitian,4.4181238528784306e-18,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U0.0"", ""order"": 96, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0006388217315601019,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U0.0"", ""order"": 96, ""scope"": ""quadrature_subset""}",label_imaginary,4.744338557330169e-21,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U0.0"", ""order"": 96, ""scope"": ""quadrature_subset""}",label_nonnegative,-2.856360402062777e-05,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U0.0"", ""order"": 160, ""scope"": ""quadrature_subset""}",green_inverse_residual,1.790180836524724e-15,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U0.0"", ""order"": 160, ""scope"": ""quadrature_subset""}",spectral_Hermitian,0.0,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U0.0"", ""order"": 160, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0006387147830166917,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U0.0"", ""order"": 160, ""scope"": ""quadrature_subset""}",label_imaginary,7.156741944561653e-21,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U0.0"", ""order"": 160, ""scope"": ""quadrature_subset""}",label_nonnegative,-2.8563604374606965e-05,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U0.0"", ""order"": 256, ""scope"": ""quadrature_subset""}",green_inverse_residual,1.897149936107019e-15,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U0.0"", ""order"": 256, ""scope"": ""quadrature_subset""}",spectral_Hermitian,1.766974823035287e-17,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U0.0"", ""order"": 256, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0006386779448278035,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U0.0"", ""order"": 256, ""scope"": ""quadrature_subset""}",label_imaginary,5.741466458993658e-20,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U0.0"", ""order"": 256, ""scope"": ""quadrature_subset""}",label_nonnegative,-2.8563604374607232e-05,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U1.7"", ""order"": 64, ""scope"": ""quadrature_subset""}",green_inverse_residual,1.7763568394002505e-15,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U1.7"", ""order"": 64, ""scope"": ""quadrature_subset""}",spectral_Hermitian,2.222614453595284e-18,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U1.7"", ""order"": 64, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0005584765631361233,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U1.7"", ""order"": 64, ""scope"": ""quadrature_subset""}",label_imaginary,4.510891959187145e-17,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U1.7"", ""order"": 64, ""scope"": ""quadrature_subset""}",label_nonnegative,-3.1463399267628955e-05,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U1.7"", ""order"": 96, ""scope"": ""quadrature_subset""}",green_inverse_residual,1.933400483361165e-15,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U1.7"", ""order"": 96, ""scope"": ""quadrature_subset""}",spectral_Hermitian,2.222614453595284e-18,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U1.7"", ""order"": 96, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0005583070426357084,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U1.7"", ""order"": 96, ""scope"": ""quadrature_subset""}",label_imaginary,6.756255006394076e-17,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U1.7"", ""order"": 96, ""scope"": ""quadrature_subset""}",label_nonnegative,-3.146387736899013e-05,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U1.7"", ""order"": 160, ""scope"": ""quadrature_subset""}",green_inverse_residual,1.5543122344752192e-15,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U1.7"", ""order"": 160, ""scope"": ""quadrature_subset""}",spectral_Hermitian,0.0,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U1.7"", ""order"": 160, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0005582196593338917,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U1.7"", ""order"": 160, ""scope"": ""quadrature_subset""}",label_imaginary,2.47236503215488e-17,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U1.7"", ""order"": 160, ""scope"": ""quadrature_subset""}",label_nonnegative,-3.146387775574419e-05,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U1.7"", ""order"": 256, ""scope"": ""quadrature_subset""}",green_inverse_residual,1.7763568394002505e-15,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U1.7"", ""order"": 256, ""scope"": ""quadrature_subset""}",spectral_Hermitian,1.766974823035287e-17,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U1.7"", ""order"": 256, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0005581895600184072,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U1.7"", ""order"": 256, ""scope"": ""quadrature_subset""}",label_imaginary,2.097377084875582e-17,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.18_U1.7"", ""order"": 256, ""scope"": ""quadrature_subset""}",label_nonnegative,-3.146387775574446e-05,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U-1.5"", ""order"": 64, ""scope"": ""quadrature_subset""}",green_inverse_residual,9.155133597044475e-16,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U-1.5"", ""order"": 64, ""scope"": ""quadrature_subset""}",spectral_Hermitian,0.0,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U-1.5"", ""order"": 64, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0010571574307485093,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U-1.5"", ""order"": 64, ""scope"": ""quadrature_subset""}",label_imaginary,3.1765896516204784e-19,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U-1.5"", ""order"": 64, ""scope"": ""quadrature_subset""}",label_nonnegative,-0.00019665995260612038,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U-1.5"", ""order"": 96, ""scope"": ""quadrature_subset""}",green_inverse_residual,8.899114524108741e-16,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U-1.5"", ""order"": 96, ""scope"": ""quadrature_subset""}",spectral_Hermitian,1.766974823035287e-17,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U-1.5"", ""order"": 96, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0010568614127117598,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U-1.5"", ""order"": 96, ""scope"": ""quadrature_subset""}",label_imaginary,2.8777500790370834e-19,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U-1.5"", ""order"": 96, ""scope"": ""quadrature_subset""}",label_nonnegative,-0.00019666287159535967,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U-1.5"", ""order"": 160, ""scope"": ""quadrature_subset""}",green_inverse_residual,7.021666937153402e-16,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U-1.5"", ""order"": 160, ""scope"": ""quadrature_subset""}",spectral_Hermitian,5.55653613398821e-19,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U-1.5"", ""order"": 160, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0010567088192018348,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U-1.5"", ""order"": 160, ""scope"": ""quadrature_subset""}",label_imaginary,6.514185697348044e-20,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U-1.5"", ""order"": 160, ""scope"": ""quadrature_subset""}",label_nonnegative,-0.00019666287395472156,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U-1.5"", ""order"": 256, ""scope"": ""quadrature_subset""}",green_inverse_residual,9.155133597044475e-16,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U-1.5"", ""order"": 256, ""scope"": ""quadrature_subset""}",spectral_Hermitian,1.766974823035287e-17,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U-1.5"", ""order"": 256, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0010566562574821359,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U-1.5"", ""order"": 256, ""scope"": ""quadrature_subset""}",label_imaginary,1.7405715014423332e-19,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U-1.5"", ""order"": 256, ""scope"": ""quadrature_subset""}",label_nonnegative,-0.00019666287395472327,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U0.0"", ""order"": 64, ""scope"": ""quadrature_subset""}",green_inverse_residual,9.485749680535094e-16,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U0.0"", ""order"": 64, ""scope"": ""quadrature_subset""}",spectral_Hermitian,0.0,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U0.0"", ""order"": 64, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0014180468331839169,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U0.0"", ""order"": 64, ""scope"": ""quadrature_subset""}",label_imaginary,9.886564220415917e-20,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U0.0"", ""order"": 64, ""scope"": ""quadrature_subset""}",label_nonnegative,-0.0001395320510276519,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U0.0"", ""order"": 96, ""scope"": ""quadrature_subset""}",green_inverse_residual,9.155133597044475e-16,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U0.0"", ""order"": 96, ""scope"": ""quadrature_subset""}",spectral_Hermitian,0.0,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U0.0"", ""order"": 96, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0014175870728250217,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U0.0"", ""order"": 96, ""scope"": ""quadrature_subset""}",label_imaginary,3.8020719198408377e-20,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U0.0"", ""order"": 96, ""scope"": ""quadrature_subset""}",label_nonnegative,-0.00013953418892517913,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U0.0"", ""order"": 160, ""scope"": ""quadrature_subset""}",green_inverse_residual,9.155133597044475e-16,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U0.0"", ""order"": 160, ""scope"": ""quadrature_subset""}",spectral_Hermitian,1.111307226797642e-18,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U0.0"", ""order"": 160, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0014173500841372366,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U0.0"", ""order"": 160, ""scope"": ""quadrature_subset""}",label_imaginary,3.1289860268828717e-20,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U0.0"", ""order"": 160, ""scope"": ""quadrature_subset""}",label_nonnegative,-0.0001395341906551057,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U0.0"", ""order"": 256, ""scope"": ""quadrature_subset""}",green_inverse_residual,9.226380847435024e-16,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U0.0"", ""order"": 256, ""scope"": ""quadrature_subset""}",spectral_Hermitian,2.222614453595284e-18,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U0.0"", ""order"": 256, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0014172684538825697,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U0.0"", ""order"": 256, ""scope"": ""quadrature_subset""}",label_imaginary,1.5311402386557485e-20,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U0.0"", ""order"": 256, ""scope"": ""quadrature_subset""}",label_nonnegative,-0.00013953419065510707,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U1.7"", ""order"": 64, ""scope"": ""quadrature_subset""}",green_inverse_residual,7.021666937153402e-16,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U1.7"", ""order"": 64, ""scope"": ""quadrature_subset""}",spectral_Hermitian,1.766974823035287e-17,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U1.7"", ""order"": 64, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0012395173798031012,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U1.7"", ""order"": 64, ""scope"": ""quadrature_subset""}",label_imaginary,3.499435626988529e-17,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U1.7"", ""order"": 64, ""scope"": ""quadrature_subset""}",label_nonnegative,-0.00015343989355257225,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U1.7"", ""order"": 96, ""scope"": ""quadrature_subset""}",green_inverse_residual,6.661338147750939e-16,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U1.7"", ""order"": 96, ""scope"": ""quadrature_subset""}",spectral_Hermitian,2.222614453595284e-18,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U1.7"", ""order"": 96, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0012391416027646152,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U1.7"", ""order"": 96, ""scope"": ""quadrature_subset""}",label_imaginary,6.450148762324227e-18,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U1.7"", ""order"": 96, ""scope"": ""quadrature_subset""}",label_nonnegative,-0.000153442226923506,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U1.7"", ""order"": 160, ""scope"": ""quadrature_subset""}",green_inverse_residual,9.155133597044475e-16,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U1.7"", ""order"": 160, ""scope"": ""quadrature_subset""}",spectral_Hermitian,2.222614453595284e-18,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U1.7"", ""order"": 160, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0012389478996013281,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U1.7"", ""order"": 160, ""scope"": ""quadrature_subset""}",label_imaginary,1.8086001109562286e-17,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U1.7"", ""order"": 160, ""scope"": ""quadrature_subset""}",label_nonnegative,-0.0001534422288111062,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U1.7"", ""order"": 256, ""scope"": ""quadrature_subset""}",green_inverse_residual,6.280369834735101e-16,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U1.7"", ""order"": 256, ""scope"": ""quadrature_subset""}",spectral_Hermitian,0.0,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U1.7"", ""order"": 256, ""scope"": ""quadrature_subset""}",spectral_positive,-0.0012388811782251263,1e-11,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U1.7"", ""order"": 256, ""scope"": ""quadrature_subset""}",label_imaginary,3.2636265834113455e-18,1e-10,PASS
+preflight,"{""model"": ""M4"", ""condition"": ""G0.4_U1.7"", ""order"": 256, ""scope"": ""quadrature_subset""}",label_nonnegative,-0.00015344222881110765,1e-11,PASS
+data,{},dependency_direction_qgeom.kubo,0.0,0.0,PASS
+data,{},dependency_direction_qgeom.dc_features,0.0,0.0,PASS
+data,{},dependency_direction_qgeom.spectral,0.0,0.0,PASS
+data,"{""model"": ""M1"", ""N"": 64, ""condition"": ""G0.18_U-1.5""}",green_inverse_residual,2.318213734067276e-15,1e-10,PASS
+data,"{""model"": ""M1"", ""N"": 64, ""condition"": ""G0.18_U-1.5""}",spectral_Hermitian,7.067899292141149e-17,1e-10,PASS
+data,"{""model"": ""M1"", ""N"": 64, ""condition"": ""G0.18_U-1.5""}",spectral_positive,-0.0005399498457935581,1e-11,PASS
+data,"{""model"": ""M1"", ""N"": 64, ""condition"": ""G0.18_U-1.5""}",label_imaginary,9.142906664298374e-17,1e-10,PASS
+data,"{""model"": ""M1"", ""N"": 64, ""condition"": ""G0.18_U-1.5""}",label_nonnegative,-4.272611859034466e-05,1e-11,PASS
+data,"{""model"": ""M1"", ""N"": 64, ""condition"": ""G0.18_U0.0""}",green_inverse_residual,2.4732071290884353e-15,1e-10,PASS
+data,"{""model"": ""M1"", ""N"": 64, ""condition"": ""G0.18_U0.0""}",spectral_Hermitian,7.067899292141149e-17,1e-10,PASS
+data,"{""model"": ""M1"", ""N"": 64, ""condition"": ""G0.18_U0.0""}",spectral_positive,-0.0007071429993997791,1e-11,PASS
+data,"{""model"": ""M1"", ""N"": 64, ""condition"": ""G0.18_U0.0""}",label_imaginary,2.7345736654066423e-19,1e-10,PASS
+data,"{""model"": ""M1"", ""N"": 64, ""condition"": ""G0.18_U0.0""}",label_nonnegative,-3.593768791015956e-05,1e-11,PASS
+data,"{""model"": ""M1"", ""N"": 64, ""condition"": ""G0.18_U1.7""}",green_inverse_residual,2.220446049250313e-15,1e-10,PASS
+data,"{""model"": ""M1"", ""N"": 64, ""condition"": ""G0.18_U1.7""}",spectral_Hermitian,7.067899292141149e-17,1e-10,PASS
+data,"{""model"": ""M1"", ""N"": 64, ""condition"": ""G0.18_U1.7""}",spectral_positive,-0.0005003439232807022,1e-11,PASS
+data,"{""model"": ""M1"", ""N"": 64, ""condition"": ""G0.18_U1.7""}",label_imaginary,5.374406382515574e-17,1e-10,PASS
+data,"{""model"": ""M1"", ""N"": 64, ""condition"": ""G0.18_U1.7""}",label_nonnegative,-4.830402388597451e-05,1e-11,PASS
+data,"{""model"": ""M1"", ""N"": 64, ""condition"": ""G0.4_U-1.5""}",green_inverse_residual,1.0623534945633305e-15,1e-10,PASS
+data,"{""model"": ""M1"", ""N"": 64, ""condition"": ""G0.4_U-1.5""}",spectral_Hermitian,3.533949646070574e-17,1e-10,PASS
+data,"{""model"": ""M1"", ""N"": 64, ""condition"": ""G0.4_U-1.5""}",spectral_positive,-0.0011984474251967026,1e-11,PASS
+data,"{""model"": ""M1"", ""N"": 64, ""condition"": ""G0.4_U-1.5""}",label_imaginary,1.730247309810049e-17,1e-10,PASS
+data,"{""model"": ""M1"", ""N"": 64, ""condition"": ""G0.4_U-1.5""}",label_nonnegative,-0.00020808876567277525,1e-11,PASS
+data,"{""model"": ""M1"", ""N"": 64, ""condition"": ""G0.4_U0.0""}",green_inverse_residual,1.047382306668854e-15,1e-10,PASS
+data,"{""model"": ""M1"", ""N"": 64, ""condition"": ""G0.4_U0.0""}",spectral_Hermitian,3.533949646070574e-17,1e-10,PASS
+data,"{""model"": ""M1"", ""N"": 64, ""condition"": ""G0.4_U0.0""}",spectral_positive,-0.0015689580362173439,1e-11,PASS
+data,"{""model"": ""M1"", ""N"": 64, ""condition"": ""G0.4_U0.0""}",label_imaginary,8.523477052628146e-19,1e-10,PASS
+data,"{""model"": ""M1"", ""N"": 64, ""condition"": ""G0.4_U0.0""}",label_nonnegative,-0.00017558096326354672,1e-11,PASS
+data,"{""model"": ""M1"", ""N"": 64, ""condition"": ""G0.4_U1.7""}",green_inverse_residual,1.1102230246251565e-15,1e-10,PASS
+data,"{""model"": ""M1"", ""N"": 64, ""condition"": ""G0.4_U1.7""}",spectral_Hermitian,3.533949646070574e-17,1e-10,PASS
+data,"{""model"": ""M1"", ""N"": 64, ""condition"": ""G0.4_U1.7""}",spectral_positive,-0.0011106378169047637,1e-11,PASS
+data,"{""model"": ""M1"", ""N"": 64, ""condition"": ""G0.4_U1.7""}",label_imaginary,1.2075553041427476e-17,1e-10,PASS
+data,"{""model"": ""M1"", ""N"": 64, ""condition"": ""G0.4_U1.7""}",label_nonnegative,-0.00023462347693117475,1e-11,PASS
+data,"{""model"": ""M2"", ""N"": 64, ""condition"": ""G0.18_U-1.5""}",green_inverse_residual,2.7465400791133423e-15,1e-10,PASS
+data,"{""model"": ""M2"", ""N"": 64, ""condition"": ""G0.18_U-1.5""}",spectral_Hermitian,7.067899292141149e-17,1e-10,PASS
+data,"{""model"": ""M2"", ""N"": 64, ""condition"": ""G0.18_U-1.5""}",spectral_positive,-0.0005245640529649709,1e-11,PASS
+data,"{""model"": ""M2"", ""N"": 64, ""condition"": ""G0.18_U-1.5""}",label_imaginary,3.6460505476515097e-17,1e-10,PASS
+data,"{""model"": ""M2"", ""N"": 64, ""condition"": ""G0.18_U-1.5""}",label_nonnegative,-2.3971686390786034e-05,1e-11,PASS
+data,"{""model"": ""M2"", ""N"": 64, ""condition"": ""G0.18_U0.0""}",green_inverse_residual,2.7465400791133423e-15,1e-10,PASS
+data,"{""model"": ""M2"", ""N"": 64, ""condition"": ""G0.18_U0.0""}",spectral_Hermitian,7.067899292141149e-17,1e-10,PASS
+data,"{""model"": ""M2"", ""N"": 64, ""condition"": ""G0.18_U0.0""}",spectral_positive,-0.0006841558018020125,1e-11,PASS
+data,"{""model"": ""M2"", ""N"": 64, ""condition"": ""G0.18_U0.0""}",label_imaginary,3.6376123041967176e-19,1e-10,PASS
+data,"{""model"": ""M2"", ""N"": 64, ""condition"": ""G0.18_U0.0""}",label_nonnegative,-2.0381435716024855e-05,1e-11,PASS
+data,"{""model"": ""M2"", ""N"": 64, ""condition"": ""G0.18_U1.7""}",green_inverse_residual,2.0380985511143445e-15,1e-10,PASS
+data,"{""model"": ""M2"", ""N"": 64, ""condition"": ""G0.18_U1.7""}",spectral_Hermitian,7.067899292141149e-17,1e-10,PASS
+data,"{""model"": ""M2"", ""N"": 64, ""condition"": ""G0.18_U1.7""}",spectral_positive,-0.0004866083746017519,1e-11,PASS
+data,"{""model"": ""M2"", ""N"": 64, ""condition"": ""G0.18_U1.7""}",label_imaginary,4.7180350878394333e-17,1e-10,PASS
+data,"{""model"": ""M2"", ""N"": 64, ""condition"": ""G0.18_U1.7""}",label_nonnegative,-2.6878767672607214e-05,1e-11,PASS
+data,"{""model"": ""M2"", ""N"": 64, ""condition"": ""G0.4_U-1.5""}",green_inverse_residual,1.1102230246251565e-15,1e-10,PASS
+data,"{""model"": ""M2"", ""N"": 64, ""condition"": ""G0.4_U-1.5""}",spectral_Hermitian,3.533949646070574e-17,1e-10,PASS
+data,"{""model"": ""M2"", ""N"": 64, ""condition"": ""G0.4_U-1.5""}",spectral_positive,-0.001164337686857142,1e-11,PASS
+data,"{""model"": ""M2"", ""N"": 64, ""condition"": ""G0.4_U-1.5""}",label_imaginary,8.071492368460258e-18,1e-10,PASS
+data,"{""model"": ""M2"", ""N"": 64, ""condition"": ""G0.4_U-1.5""}",label_nonnegative,-0.00011686896960156345,1e-11,PASS
+data,"{""model"": ""M2"", ""N"": 64, ""condition"": ""G0.4_U0.0""}",green_inverse_residual,1.3322676295501878e-15,1e-10,PASS
+data,"{""model"": ""M2"", ""N"": 64, ""condition"": ""G0.4_U0.0""}",spectral_Hermitian,3.533949646070574e-17,1e-10,PASS
+data,"{""model"": ""M2"", ""N"": 64, ""condition"": ""G0.4_U0.0""}",spectral_positive,-0.001518033286312545,1e-11,PASS
+data,"{""model"": ""M2"", ""N"": 64, ""condition"": ""G0.4_U0.0""}",label_imaginary,4.896312633354863e-19,1e-10,PASS
+data,"{""model"": ""M2"", ""N"": 64, ""condition"": ""G0.4_U0.0""}",label_nonnegative,-9.96405002894619e-05,1e-11,PASS
+data,"{""model"": ""M2"", ""N"": 64, ""condition"": ""G0.4_U1.7""}",green_inverse_residual,9.930136612989092e-16,1e-10,PASS
+data,"{""model"": ""M2"", ""N"": 64, ""condition"": ""G0.4_U1.7""}",spectral_Hermitian,3.533949646070574e-17,1e-10,PASS
+data,"{""model"": ""M2"", ""N"": 64, ""condition"": ""G0.4_U1.7""}",spectral_positive,-0.0010801813549400352,1e-11,PASS
+data,"{""model"": ""M2"", ""N"": 64, ""condition"": ""G0.4_U1.7""}",label_imaginary,1.95355974133259e-17,1e-10,PASS
+data,"{""model"": ""M2"", ""N"": 64, ""condition"": ""G0.4_U1.7""}",label_nonnegative,-0.00013073956675962344,1e-11,PASS
+data,"{""model"": ""M3"", ""N"": 64}",H_hermitian,0.0,1e-10,PASS
+data,"{""model"": ""M3"", ""N"": 64}",vx_hermitian,0.0,1e-10,PASS
+data,"{""model"": ""M3"", ""N"": 64}",vy_hermitian,0.0,1e-10,PASS
+data,"{""model"": ""M3"", ""N"": 64}",minimum_gap,-1.8999999999999995,0.0,PASS
+data,"{""model"": ""M3"", ""N"": 64}",gxx_FD_relative,0.008863829823381875,0.02,PASS
+data,"{""model"": ""M3"", ""N"": 64}",gyy_FD_relative,0.008290719158567144,0.02,PASS
+data,"{""model"": ""M3"", ""N"": 64}",gxy_FD_relative,0.005881646826973868,0.02,PASS
+data,"{""model"": ""M3"", ""N"": 64, ""condition"": ""G0.18_U-1.5""}",green_inverse_residual,2.220446049250313e-15,1e-10,PASS
+data,"{""model"": ""M3"", ""N"": 64, ""condition"": ""G0.18_U-1.5""}",spectral_Hermitian,7.067899292141149e-17,1e-10,PASS
+data,"{""model"": ""M3"", ""N"": 64, ""condition"": ""G0.18_U-1.5""}",spectral_positive,-0.0005296187673236585,1e-11,PASS
+data,"{""model"": ""M3"", ""N"": 64, ""condition"": ""G0.18_U-1.5""}",label_imaginary,7.425162993212023e-17,1e-10,PASS
+data,"{""model"": ""M3"", ""N"": 64, ""condition"": ""G0.18_U-1.5""}",label_nonnegative,-3.309431139651871e-05,1e-11,PASS
+data,"{""model"": ""M3"", ""N"": 64, ""condition"": ""G0.18_U0.0""}",green_inverse_residual,2.0420753325565277e-15,1e-10,PASS
+data,"{""model"": ""M3"", ""N"": 64, ""condition"": ""G0.18_U0.0""}",spectral_Hermitian,7.067899292141149e-17,1e-10,PASS
+data,"{""model"": ""M3"", ""N"": 64, ""condition"": ""G0.18_U0.0""}",spectral_positive,-0.0005964358979381607,1e-11,PASS
+data,"{""model"": ""M3"", ""N"": 64, ""condition"": ""G0.18_U0.0""}",label_imaginary,1.7517756238536012e-19,1e-10,PASS
+data,"{""model"": ""M3"", ""N"": 64, ""condition"": ""G0.18_U0.0""}",label_nonnegative,-2.861635032888148e-05,1e-11,PASS
+data,"{""model"": ""M3"", ""N"": 64, ""condition"": ""G0.18_U1.7""}",green_inverse_residual,2.2508129017558575e-15,1e-10,PASS
+data,"{""model"": ""M3"", ""N"": 64, ""condition"": ""G0.18_U1.7""}",spectral_Hermitian,2.8271597168564594e-16,1e-10,PASS
+data,"{""model"": ""M3"", ""N"": 64, ""condition"": ""G0.18_U1.7""}",spectral_positive,-0.00043316611009196204,1e-11,PASS
+data,"{""model"": ""M3"", ""N"": 64, ""condition"": ""G0.18_U1.7""}",label_imaginary,7.346138197863118e-18,1e-10,PASS
+data,"{""model"": ""M3"", ""N"": 64, ""condition"": ""G0.18_U1.7""}",label_nonnegative,-3.7983103654961634e-05,1e-11,PASS
+data,"{""model"": ""M3"", ""N"": 64, ""condition"": ""G0.4_U-1.5""}",green_inverse_residual,1.1551122306821434e-15,1e-10,PASS
+data,"{""model"": ""M3"", ""N"": 64, ""condition"": ""G0.4_U-1.5""}",spectral_Hermitian,3.533949646070574e-17,1e-10,PASS
+data,"{""model"": ""M3"", ""N"": 64, ""condition"": ""G0.4_U-1.5""}",spectral_positive,-0.001175544060703415,1e-11,PASS
+data,"{""model"": ""M3"", ""N"": 64, ""condition"": ""G0.4_U-1.5""}",label_imaginary,1.1302306873130608e-17,1e-10,PASS
+data,"{""model"": ""M3"", ""N"": 64, ""condition"": ""G0.4_U-1.5""}",label_nonnegative,-0.00016178587788438008,1e-11,PASS
+data,"{""model"": ""M3"", ""N"": 64, ""condition"": ""G0.4_U0.0""}",green_inverse_residual,1.1102230246251565e-15,1e-10,PASS
+data,"{""model"": ""M3"", ""N"": 64, ""condition"": ""G0.4_U0.0""}",spectral_Hermitian,3.533949646070574e-17,1e-10,PASS
+data,"{""model"": ""M3"", ""N"": 64, ""condition"": ""G0.4_U0.0""}",spectral_positive,-0.0013236549133428532,1e-11,PASS
+data,"{""model"": ""M3"", ""N"": 64, ""condition"": ""G0.4_U0.0""}",label_imaginary,5.095594104933838e-19,1e-10,PASS
+data,"{""model"": ""M3"", ""N"": 64, ""condition"": ""G0.4_U0.0""}",label_nonnegative,-0.00013992390404716907,1e-11,PASS
+data,"{""model"": ""M3"", ""N"": 64, ""condition"": ""G0.4_U1.7""}",green_inverse_residual,1.0681389886409907e-15,1e-10,PASS
+data,"{""model"": ""M3"", ""N"": 64, ""condition"": ""G0.4_U1.7""}",spectral_Hermitian,3.533949646070574e-17,1e-10,PASS
+data,"{""model"": ""M3"", ""N"": 64, ""condition"": ""G0.4_U1.7""}",spectral_positive,-0.0009616636596876393,1e-11,PASS
+data,"{""model"": ""M3"", ""N"": 64, ""condition"": ""G0.4_U1.7""}",label_imaginary,3.0949676968149655e-18,1e-10,PASS
+data,"{""model"": ""M3"", ""N"": 64, ""condition"": ""G0.4_U1.7""}",label_nonnegative,-0.00018393774226156464,1e-11,PASS
+data,"{""model"": ""M4"", ""N"": 64, ""condition"": ""G0.18_U-1.5""}",green_inverse_residual,2.3603665272841412e-15,1e-10,PASS
+data,"{""model"": ""M4"", ""N"": 64, ""condition"": ""G0.18_U-1.5""}",spectral_Hermitian,1.4135798584282297e-16,1e-10,PASS
+data,"{""model"": ""M4"", ""N"": 64, ""condition"": ""G0.18_U-1.5""}",spectral_positive,-0.00047602307699540214,1e-11,PASS
+data,"{""model"": ""M4"", ""N"": 64, ""condition"": ""G0.18_U-1.5""}",label_imaginary,7.33386519358536e-18,1e-10,PASS
+data,"{""model"": ""M4"", ""N"": 64, ""condition"": ""G0.18_U-1.5""}",label_nonnegative,-4.0550114758512714e-05,1e-11,PASS
+data,"{""model"": ""M4"", ""N"": 64, ""condition"": ""G0.18_U0.0""}",green_inverse_residual,2.6697343572326224e-15,1e-10,PASS
+data,"{""model"": ""M4"", ""N"": 64, ""condition"": ""G0.18_U0.0""}",spectral_Hermitian,7.067899292141149e-17,1e-10,PASS
+data,"{""model"": ""M4"", ""N"": 64, ""condition"": ""G0.18_U0.0""}",spectral_positive,-0.0006387147830166917,1e-11,PASS
+data,"{""model"": ""M4"", ""N"": 64, ""condition"": ""G0.18_U0.0""}",label_imaginary,5.126034787066279e-19,1e-10,PASS
+data,"{""model"": ""M4"", ""N"": 64, ""condition"": ""G0.18_U0.0""}",label_nonnegative,-2.8563604374606965e-05,1e-11,PASS
+data,"{""model"": ""M4"", ""N"": 64, ""condition"": ""G0.18_U1.7""}",green_inverse_residual,2.220446049250313e-15,1e-10,PASS
+data,"{""model"": ""M4"", ""N"": 64, ""condition"": ""G0.18_U1.7""}",spectral_Hermitian,7.067899292141149e-17,1e-10,PASS
+data,"{""model"": ""M4"", ""N"": 64, ""condition"": ""G0.18_U1.7""}",spectral_positive,-0.0005582196593338917,1e-11,PASS
+data,"{""model"": ""M4"", ""N"": 64, ""condition"": ""G0.18_U1.7""}",label_imaginary,8.883662779695251e-17,1e-10,PASS
+data,"{""model"": ""M4"", ""N"": 64, ""condition"": ""G0.18_U1.7""}",label_nonnegative,-3.146387775574419e-05,1e-11,PASS
+data,"{""model"": ""M4"", ""N"": 64, ""condition"": ""G0.4_U-1.5""}",green_inverse_residual,1.053868426296683e-15,1e-10,PASS
+data,"{""model"": ""M4"", ""N"": 64, ""condition"": ""G0.4_U-1.5""}",spectral_Hermitian,3.533949646070574e-17,1e-10,PASS
+data,"{""model"": ""M4"", ""N"": 64, ""condition"": ""G0.4_U-1.5""}",spectral_positive,-0.0010567088192018348,1e-11,PASS
+data,"{""model"": ""M4"", ""N"": 64, ""condition"": ""G0.4_U-1.5""}",label_imaginary,2.7761997274028337e-18,1e-10,PASS
+data,"{""model"": ""M4"", ""N"": 64, ""condition"": ""G0.4_U-1.5""}",label_nonnegative,-0.00019666287395472156,1e-11,PASS
+data,"{""model"": ""M4"", ""N"": 64, ""condition"": ""G0.4_U0.0""}",green_inverse_residual,1.3368855554576669e-15,1e-10,PASS
+data,"{""model"": ""M4"", ""N"": 64, ""condition"": ""G0.4_U0.0""}",spectral_Hermitian,3.533949646070574e-17,1e-10,PASS
+data,"{""model"": ""M4"", ""N"": 64, ""condition"": ""G0.4_U0.0""}",spectral_positive,-0.0014173500841372366,1e-11,PASS
+data,"{""model"": ""M4"", ""N"": 64, ""condition"": ""G0.4_U0.0""}",label_imaginary,8.479913801907957e-19,1e-10,PASS
+data,"{""model"": ""M4"", ""N"": 64, ""condition"": ""G0.4_U0.0""}",label_nonnegative,-0.0001395341906551057,1e-11,PASS
+data,"{""model"": ""M4"", ""N"": 64, ""condition"": ""G0.4_U1.7""}",green_inverse_residual,1.0623534945633305e-15,1e-10,PASS
+data,"{""model"": ""M4"", ""N"": 64, ""condition"": ""G0.4_U1.7""}",spectral_Hermitian,5.300924469105861e-17,1e-10,PASS
+data,"{""model"": ""M4"", ""N"": 64, ""condition"": ""G0.4_U1.7""}",spectral_positive,-0.0012389478996013281,1e-11,PASS
+data,"{""model"": ""M4"", ""N"": 64, ""condition"": ""G0.4_U1.7""}",label_imaginary,3.027366656031348e-17,1e-10,PASS
+data,"{""model"": ""M4"", ""N"": 64, ""condition"": ""G0.4_U1.7""}",label_nonnegative,-0.0001534422288111062,1e-11,PASS
+fit,{},dependency_direction_qgeom.kubo,0.0,0.0,PASS
+fit,{},dependency_direction_qgeom.dc_features,0.0,0.0,PASS
+fit,{},dependency_direction_qgeom.spectral,0.0,0.0,PASS
+fit,"{""fit"": ""full_OLS""}",OLS_stationarity,1.1619777186603998e-15,1e-10,PASS
+fit,"{""fit"": ""refit_0""}",OLS_stationarity,1.5680273777120814e-16,1e-10,PASS
+fit,"{""fit"": ""refit_1""}",OLS_stationarity,2.0424165996341326e-15,1e-10,PASS
+fit,"{""fit"": ""refit_2""}",OLS_stationarity,1.9054144048715426e-15,1e-10,PASS
+fit,"{""fit"": ""refit_3""}",OLS_stationarity,1.370569984222863e-15,1e-10,PASS
+fit,"{""fit"": ""refit_4""}",OLS_stationarity,1.804747467995209e-15,1e-10,PASS
+fit,"{""fit"": ""refit_5""}",OLS_stationarity,1.5141602774736346e-15,1e-10,PASS
+fit,"{""fit"": ""refit_6""}",OLS_stationarity,1.185052802668907e-15,1e-10,PASS
+final,{},dependency_direction_qgeom.kubo,0.0,0.0,PASS
+final,{},dependency_direction_qgeom.dc_features,0.0,0.0,PASS
+final,{},dependency_direction_qgeom.spectral,0.0,0.0,PASS
+final,"{""model"": ""M1"", ""N"": 96}",H_hermitian,0.0,1e-10,PASS
+final,"{""model"": ""M1"", ""N"": 96}",vx_hermitian,0.0,1e-10,PASS
+final,"{""model"": ""M1"", ""N"": 96}",vy_hermitian,0.0,1e-10,PASS
+final,"{""model"": ""M1"", ""N"": 96}",minimum_gap,-1.2000000000000002,0.0,PASS
+final,"{""model"": ""M1"", ""N"": 96}",gxx_FD_relative,0.005127657385105365,0.008888888888888889,PASS
+final,"{""model"": ""M1"", ""N"": 96}",gyy_FD_relative,0.0048146556150982225,0.008888888888888889,PASS
+final,"{""model"": ""M1"", ""N"": 96}",gxy_FD_relative,0.003151416326537771,0.008888888888888889,PASS
+final,"{""model"": ""M1"", ""N"": 96, ""condition"": ""G0.18_U-1.5""}",green_inverse_residual,2.434909185329438e-15,1e-10,PASS
+final,"{""model"": ""M1"", ""N"": 96, ""condition"": ""G0.18_U-1.5""}",spectral_Hermitian,7.067899292141149e-17,1e-10,PASS
+final,"{""model"": ""M1"", ""N"": 96, ""condition"": ""G0.18_U-1.5""}",spectral_positive,-0.0005399498457935581,1e-11,PASS
+final,"{""model"": ""M1"", ""N"": 96, ""condition"": ""G0.18_U-1.5""}",label_imaginary,1.5749661835949306e-16,1e-10,PASS
+final,"{""model"": ""M1"", ""N"": 96, ""condition"": ""G0.18_U-1.5""}",label_nonnegative,-4.272611859034466e-05,1e-11,PASS
+final,"{""model"": ""M1"", ""N"": 96, ""condition"": ""G0.4_U0.0""}",green_inverse_residual,1.1102230246251565e-15,1e-10,PASS
+final,"{""model"": ""M1"", ""N"": 96, ""condition"": ""G0.4_U0.0""}",spectral_Hermitian,5.300924469105861e-17,1e-10,PASS
+final,"{""model"": ""M1"", ""N"": 96, ""condition"": ""G0.4_U0.0""}",spectral_positive,-0.0015689580362173439,1e-11,PASS
+final,"{""model"": ""M1"", ""N"": 96, ""condition"": ""G0.4_U0.0""}",label_imaginary,1.7778566331285755e-18,1e-10,PASS
+final,"{""model"": ""M1"", ""N"": 96, ""condition"": ""G0.4_U0.0""}",label_nonnegative,-0.00017558096326354672,1e-11,PASS
+final,"{""model"": ""M4"", ""N"": 96}",H_hermitian,0.0,1e-10,PASS
+final,"{""model"": ""M4"", ""N"": 96}",vx_hermitian,0.0,1e-10,PASS
+final,"{""model"": ""M4"", ""N"": 96}",vy_hermitian,0.0,1e-10,PASS
+final,"{""model"": ""M4"", ""N"": 96}",minimum_gap,-1.5000000000000009,0.0,PASS
+final,"{""model"": ""M4"", ""N"": 96}",gxx_FD_relative,0.004229218555160625,0.008888888888888889,PASS
+final,"{""model"": ""M4"", ""N"": 96}",gyy_FD_relative,0.004564384611135518,0.008888888888888889,PASS
+final,"{""model"": ""M4"", ""N"": 96}",gxy_FD_relative,0.00285165660201009,0.008888888888888889,PASS
+final,"{""model"": ""M4"", ""N"": 96, ""condition"": ""G0.18_U-1.5""}",green_inverse_residual,2.7465400791133423e-15,1e-10,PASS
+final,"{""model"": ""M4"", ""N"": 96, ""condition"": ""G0.18_U-1.5""}",spectral_Hermitian,7.067899292141149e-17,1e-10,PASS
+final,"{""model"": ""M4"", ""N"": 96, ""condition"": ""G0.18_U-1.5""}",spectral_positive,-0.00047602307699540214,1e-11,PASS
+final,"{""model"": ""M4"", ""N"": 96, ""condition"": ""G0.18_U-1.5""}",label_imaginary,1.0703249917768024e-17,1e-10,PASS
+final,"{""model"": ""M4"", ""N"": 96, ""condition"": ""G0.18_U-1.5""}",label_nonnegative,-4.0550114758512714e-05,1e-11,PASS
+final,"{""model"": ""M4"", ""N"": 96, ""condition"": ""G0.4_U0.0""}",green_inverse_residual,1.3506446028928517e-15,1e-10,PASS
+final,"{""model"": ""M4"", ""N"": 96, ""condition"": ""G0.4_U0.0""}",spectral_Hermitian,3.533949646070574e-17,1e-10,PASS
+final,"{""model"": ""M4"", ""N"": 96, ""condition"": ""G0.4_U0.0""}",spectral_positive,-0.0014173500841372366,1e-11,PASS
+final,"{""model"": ""M4"", ""N"": 96, ""condition"": ""G0.4_U0.0""}",label_imaginary,1.2841418347131295e-18,1e-10,PASS
+final,"{""model"": ""M4"", ""N"": 96, ""condition"": ""G0.4_U0.0""}",label_nonnegative,-0.0001395341906551057,1e-11,PASS
+final,"{""model"": ""M5"", ""N"": 64}",H_hermitian,0.0,1e-10,PASS
+final,"{""model"": ""M5"", ""N"": 64}",vx_hermitian,0.0,1e-10,PASS
+final,"{""model"": ""M5"", ""N"": 64}",vy_hermitian,0.0,1e-10,PASS
+final,"{""model"": ""M5"", ""N"": 64}",minimum_gap,-2.3,0.0,PASS
+final,"{""model"": ""M5"", ""N"": 64}",gxx_FD_relative,0.008700003287305639,0.02,PASS
+final,"{""model"": ""M5"", ""N"": 64}",gyy_FD_relative,0.006931351450327827,0.02,PASS
+final,"{""model"": ""M5"", ""N"": 64}",gxy_FD_relative,0.005419091319361487,0.02,PASS
+final,"{""model"": ""M5"", ""N"": 64, ""condition"": ""G0.18_U-1.5""}",green_inverse_residual,2.5096958634834955e-15,1e-10,PASS
+final,"{""model"": ""M5"", ""N"": 64, ""condition"": ""G0.18_U-1.5""}",spectral_Hermitian,7.067899292141149e-17,1e-10,PASS
+final,"{""model"": ""M5"", ""N"": 64, ""condition"": ""G0.18_U-1.5""}",spectral_positive,-0.0005316611278731731,1e-11,PASS
+final,"{""model"": ""M5"", ""N"": 64, ""condition"": ""G0.18_U-1.5""}",label_imaginary,6.421799075726931e-17,1e-10,PASS
+final,"{""model"": ""M5"", ""N"": 64, ""condition"": ""G0.18_U-1.5""}",label_nonnegative,-3.926413543231646e-05,1e-11,PASS
+final,"{""model"": ""M5"", ""N"": 64, ""condition"": ""G0.18_U0.0""}",green_inverse_residual,2.3914935841127266e-15,1e-10,PASS
+final,"{""model"": ""M5"", ""N"": 64, ""condition"": ""G0.18_U0.0""}",spectral_Hermitian,7.067899292141149e-17,1e-10,PASS
+final,"{""model"": ""M5"", ""N"": 64, ""condition"": ""G0.18_U0.0""}",spectral_positive,-0.0005940096022364477,1e-11,PASS
+final,"{""model"": ""M5"", ""N"": 64, ""condition"": ""G0.18_U0.0""}",label_imaginary,1.4443229559837185e-19,1e-10,PASS
+final,"{""model"": ""M5"", ""N"": 64, ""condition"": ""G0.18_U0.0""}",label_nonnegative,-3.6690236253276615e-05,1e-11,PASS
+final,"{""model"": ""M5"", ""N"": 64, ""condition"": ""G0.18_U1.7""}",green_inverse_residual,2.3914935841127266e-15,1e-10,PASS
+final,"{""model"": ""M5"", ""N"": 64, ""condition"": ""G0.18_U1.7""}",spectral_Hermitian,7.067899292141149e-17,1e-10,PASS
+final,"{""model"": ""M5"", ""N"": 64, ""condition"": ""G0.18_U1.7""}",spectral_positive,-0.0004316636750100328,1e-11,PASS
+final,"{""model"": ""M5"", ""N"": 64, ""condition"": ""G0.18_U1.7""}",label_imaginary,3.3022154000217512e-18,1e-10,PASS
+final,"{""model"": ""M5"", ""N"": 64, ""condition"": ""G0.18_U1.7""}",label_nonnegative,-5.2471686442263653e-05,1e-11,PASS
+final,"{""model"": ""M5"", ""N"": 64, ""condition"": ""G0.4_U-1.5""}",green_inverse_residual,1.1322097734007353e-15,1e-10,PASS
+final,"{""model"": ""M5"", ""N"": 64, ""condition"": ""G0.4_U-1.5""}",spectral_Hermitian,3.533949646070574e-17,1e-10,PASS
+final,"{""model"": ""M5"", ""N"": 64, ""condition"": ""G0.4_U-1.5""}",spectral_positive,-0.0011800719316975017,1e-11,PASS
+final,"{""model"": ""M5"", ""N"": 64, ""condition"": ""G0.4_U-1.5""}",label_imaginary,1.3239189259556e-17,1e-10,PASS
+final,"{""model"": ""M5"", ""N"": 64, ""condition"": ""G0.4_U-1.5""}",label_nonnegative,-0.00019195673886177975,1e-11,PASS
+final,"{""model"": ""M5"", ""N"": 64, ""condition"": ""G0.4_U0.0""}",green_inverse_residual,1.1801832636420706e-15,1e-10,PASS
+final,"{""model"": ""M5"", ""N"": 64, ""condition"": ""G0.4_U0.0""}",spectral_Hermitian,3.533949646070574e-17,1e-10,PASS
+final,"{""model"": ""M5"", ""N"": 64, ""condition"": ""G0.4_U0.0""}",spectral_positive,-0.0013182774112377171,1e-11,PASS
+final,"{""model"": ""M5"", ""N"": 64, ""condition"": ""G0.4_U0.0""}",label_imaginary,4.4623962533312e-19,1e-10,PASS
+final,"{""model"": ""M5"", ""N"": 64, ""condition"": ""G0.4_U0.0""}",label_nonnegative,-0.0001794500770094731,1e-11,PASS
+final,"{""model"": ""M5"", ""N"": 64, ""condition"": ""G0.4_U1.7""}",green_inverse_residual,1.2412670766236366e-15,1e-10,PASS
+final,"{""model"": ""M5"", ""N"": 64, ""condition"": ""G0.4_U1.7""}",spectral_Hermitian,3.533949646070574e-17,1e-10,PASS
+final,"{""model"": ""M5"", ""N"": 64, ""condition"": ""G0.4_U1.7""}",spectral_positive,-0.0009583313362418189,1e-11,PASS
+final,"{""model"": ""M5"", ""N"": 64, ""condition"": ""G0.4_U1.7""}",label_imaginary,2.1999910856613507e-18,1e-10,PASS
+final,"{""model"": ""M5"", ""N"": 64, ""condition"": ""G0.4_U1.7""}",label_nonnegative,-0.0002551912318313713,1e-11,PASS
+final,"{""model"": ""M6"", ""N"": 64}",H_hermitian,0.0,1e-10,PASS
+final,"{""model"": ""M6"", ""N"": 64}",vx_hermitian,0.0,1e-10,PASS
+final,"{""model"": ""M6"", ""N"": 64}",vy_hermitian,0.0,1e-10,PASS
+final,"{""model"": ""M6"", ""N"": 64}",minimum_gap,-1.7999999999999998,0.0,PASS
+final,"{""model"": ""M6"", ""N"": 64}",gxx_FD_relative,0.007651139756955066,0.02,PASS
+final,"{""model"": ""M6"", ""N"": 64}",gyy_FD_relative,0.010626080771295034,0.02,PASS
+final,"{""model"": ""M6"", ""N"": 64}",gxy_FD_relative,0.006000012801054413,0.02,PASS
+final,"{""model"": ""M6"", ""N"": 64, ""condition"": ""G0.18_U-1.5""}",green_inverse_residual,2.7012892057857034e-15,1e-10,PASS
+final,"{""model"": ""M6"", ""N"": 64, ""condition"": ""G0.18_U-1.5""}",spectral_Hermitian,7.067899292141149e-17,1e-10,PASS
+final,"{""model"": ""M6"", ""N"": 64, ""condition"": ""G0.18_U-1.5""}",spectral_positive,-0.0004848197913989716,1e-11,PASS
+final,"{""model"": ""M6"", ""N"": 64, ""condition"": ""G0.18_U-1.5""}",label_imaginary,8.22097282372111e-18,1e-10,PASS
+final,"{""model"": ""M6"", ""N"": 64, ""condition"": ""G0.18_U-1.5""}",label_nonnegative,-2.1494270580341432e-05,1e-11,PASS
+final,"{""model"": ""M6"", ""N"": 64, ""condition"": ""G0.18_U0.0""}",green_inverse_residual,2.886579864025407e-15,1e-10,PASS
+final,"{""model"": ""M6"", ""N"": 64, ""condition"": ""G0.18_U0.0""}",spectral_Hermitian,7.067899292141149e-17,1e-10,PASS
+final,"{""model"": ""M6"", ""N"": 64, ""condition"": ""G0.18_U0.0""}",spectral_positive,-0.00065241632201328,1e-11,PASS
+final,"{""model"": ""M6"", ""N"": 64, ""condition"": ""G0.18_U0.0""}",label_imaginary,1.916976635498355e-19,1e-10,PASS
+final,"{""model"": ""M6"", ""N"": 64, ""condition"": ""G0.18_U0.0""}",label_nonnegative,-1.7254779408259224e-05,1e-11,PASS
+final,"{""model"": ""M6"", ""N"": 64, ""condition"": ""G0.18_U1.7""}",green_inverse_residual,2.3972849129904254e-15,1e-10,PASS
+final,"{""model"": ""M6"", ""N"": 64, ""condition"": ""G0.18_U1.7""}",spectral_Hermitian,7.067899292141149e-17,1e-10,PASS
+final,"{""model"": ""M6"", ""N"": 64, ""condition"": ""G0.18_U1.7""}",spectral_positive,-0.0004975506813704178,1e-11,PASS
+final,"{""model"": ""M6"", ""N"": 64, ""condition"": ""G0.18_U1.7""}",label_imaginary,7.33822787113043e-17,1e-10,PASS
+final,"{""model"": ""M6"", ""N"": 64, ""condition"": ""G0.18_U1.7""}",label_nonnegative,-2.070510757961394e-05,1e-11,PASS
+final,"{""model"": ""M6"", ""N"": 64, ""condition"": ""G0.4_U-1.5""}",green_inverse_residual,1.3426356273935429e-15,1e-10,PASS
+final,"{""model"": ""M6"", ""N"": 64, ""condition"": ""G0.4_U-1.5""}",spectral_Hermitian,3.533949646070574e-17,1e-10,PASS
+final,"{""model"": ""M6"", ""N"": 64, ""condition"": ""G0.4_U-1.5""}",spectral_positive,-0.001076215310419515,1e-11,PASS
+final,"{""model"": ""M6"", ""N"": 64, ""condition"": ""G0.4_U-1.5""}",label_imaginary,2.7855634488692553e-18,1e-10,PASS
+final,"{""model"": ""M6"", ""N"": 64, ""condition"": ""G0.4_U-1.5""}",label_nonnegative,-0.00010475515523439767,1e-11,PASS
+final,"{""model"": ""M6"", ""N"": 64, ""condition"": ""G0.4_U0.0""}",green_inverse_residual,1.3506446028928517e-15,1e-10,PASS
+final,"{""model"": ""M6"", ""N"": 64, ""condition"": ""G0.4_U0.0""}",spectral_Hermitian,3.533949646070574e-17,1e-10,PASS
+final,"{""model"": ""M6"", ""N"": 64, ""condition"": ""G0.4_U0.0""}",spectral_positive,-0.001447710587212353,1e-11,PASS
+final,"{""model"": ""M6"", ""N"": 64, ""condition"": ""G0.4_U0.0""}",label_imaginary,3.947926519694427e-19,1e-10,PASS
+final,"{""model"": ""M6"", ""N"": 64, ""condition"": ""G0.4_U0.0""}",label_nonnegative,-8.440182645160409e-05,1e-11,PASS
+final,"{""model"": ""M6"", ""N"": 64, ""condition"": ""G0.4_U1.7""}",green_inverse_residual,1.3732700395566711e-15,1e-10,PASS
+final,"{""model"": ""M6"", ""N"": 64, ""condition"": ""G0.4_U1.7""}",spectral_Hermitian,3.533949646070574e-17,1e-10,PASS
+final,"{""model"": ""M6"", ""N"": 64, ""condition"": ""G0.4_U1.7""}",spectral_positive,-0.0011044443842899154,1e-11,PASS
+final,"{""model"": ""M6"", ""N"": 64, ""condition"": ""G0.4_U1.7""}",label_imaginary,2.3537142982196935e-17,1e-10,PASS
+final,"{""model"": ""M6"", ""N"": 64, ""condition"": ""G0.4_U1.7""}",label_nonnegative,-0.00010097918387477223,1e-11,PASS
+final,"{""model"": ""M6"", ""N"": 64, ""condition"": ""G0.4_U1.7""}",freeze_unchanged,0.0,0.0,PASS

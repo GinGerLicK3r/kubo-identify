@@ -1,0 +1,22 @@
+GROUP_PATH_POINT_COMPLETE {'index': 0, 'support': [], 'iterations': 0, 'kkt': 6.385087698670075e-17}
+GROUP_PATH_POINT_COMPLETE {'index': 1, 'support': [3], 'iterations': 39, 'kkt': 8.976911627656181e-09}
+GROUP_PATH_POINT_COMPLETE {'index': 2, 'support': [1, 3], 'iterations': 50, 'kkt': 1.245731391204746e-09}
+GROUP_PATH_POINT_COMPLETE {'index': 3, 'support': [1, 3], 'iterations': 100, 'kkt': 6.697692661155745e-16}
+GROUP_PATH_POINT_COMPLETE {'index': 4, 'support': [0, 1, 2, 3], 'iterations': 100, 'kkt': 1.0901261208587524e-09}
+GROUP_PATH_POINT_COMPLETE {'index': 5, 'support': [0, 1, 2, 3], 'iterations': 100, 'kkt': 3.4739267533306634e-09}
+test_01_stage_complete (test_mits_dc_smooth.SmoothTask.test_01_stage_complete) ... ok
+test_02_tensor_partition_and_domain (test_mits_dc_smooth.SmoothTask.test_02_tensor_partition_and_domain) ... skipped 'Generic tests already executed in preflight'
+test_03_roughness_and_legacy_utility_reuse (test_mits_dc_smooth.SmoothTask.test_03_roughness_and_legacy_utility_reuse) ... skipped 'Generic tests already executed in preflight'
+test_04_exact_synthetic_and_physical_scaling (test_mits_dc_smooth.SmoothTask.test_04_exact_synthetic_and_physical_scaling) ... skipped 'Generic tests already executed in preflight'
+test_05_zero_channel_group_sparsity_and_KKT (test_mits_dc_smooth.SmoothTask.test_05_zero_channel_group_sparsity_and_KKT) ... skipped 'Generic tests already executed in preflight'
+test_06_serialization_and_predict_roundtrip (test_mits_dc_smooth.SmoothTask.test_06_serialization_and_predict_roundtrip) ... skipped 'Generic tests already executed in preflight'
+test_07_reserved_gate_and_chronology (test_mits_dc_smooth.SmoothTask.test_07_reserved_gate_and_chronology) ... ok
+test_08_information_boundary (test_mits_dc_smooth.SmoothTask.test_08_information_boundary) ... ok
+test_09_numerical_geometry_and_labels (test_mits_dc_smooth.SmoothTask.test_09_numerical_geometry_and_labels) ... ok
+test_10_paths_scaling_and_freeze (test_mits_dc_smooth.SmoothTask.test_10_paths_scaling_and_freeze) ... ok
+test_11_preserved_evidence_and_resources (test_mits_dc_smooth.SmoothTask.test_11_preserved_evidence_and_resources) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 2.283s
+
+OK (skipped=5)

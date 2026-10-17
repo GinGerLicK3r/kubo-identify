@@ -1,0 +1,162 @@
+{
+  "task_id": "MITS_DC_T001",
+  "selected": {
+    "scaled_coefficients": [
+      0.15353768048536892,
+      0.27264067273091497,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      7.276452140475564e-05,
+      0.005981943702890485,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "support": [
+      0,
+      1,
+      9,
+      10
+    ],
+    "rank": 4,
+    "singular_values": [
+      393.8876733433919,
+      271.51106865102685,
+      254.785609130343,
+      33.62341101357561
+    ],
+    "condition_number": 11.714685139599842,
+    "stationarity": 1.5141602774736346e-15,
+    "stationarity_denominator": 92773.60970570195,
+    "residual_sums": [
+      3.5187248451769195e-05
+    ],
+    "rcond": 1e-12,
+    "beta": [
+      3.141439100800583,
+      3.141475193633402,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.22942610710924832,
+      6.271761857906144,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "validation_errors": {
+      "M4_G0.18_U-1.5": {
+        "relative_l2": 0.00022533526355943375,
+        "absolute_rms": 1.0082665952965066e-05,
+        "maximum_absolute": 9.856928208793608e-05,
+        "reference_rms": 0.04474517567156414
+      },
+      "M4_G0.18_U0.0": {
+        "relative_l2": 0.0005879776602876146,
+        "absolute_rms": 3.4450213267104397e-06,
+        "maximum_absolute": 3.40986842138364e-05,
+        "reference_rms": 0.005859102410498514
+      },
+      "M4_G0.18_U1.7": {
+        "relative_l2": 4.508249144185369e-05,
+        "absolute_rms": 4.655106337755337e-05,
+        "maximum_absolute": 0.0002868856865738678,
+        "reference_rms": 1.0325752168686995
+      },
+      "M4_G0.4_U-1.5": {
+        "relative_l2": 0.0007524338676182431,
+        "absolute_rms": 2.415151447344855e-05,
+        "maximum_absolute": 0.00019574011511996892,
+        "reference_rms": 0.03209785671915306
+      },
+      "M4_G0.4_U0.0": {
+        "relative_l2": 0.0012382617265837238,
+        "absolute_rms": 1.343030453082044e-05,
+        "maximum_absolute": 0.0001097853232857604,
+        "reference_rms": 0.01084609516913173
+      },
+      "M4_G0.4_U1.7": {
+        "relative_l2": 4.533663762113245e-05,
+        "absolute_rms": 1.8051789588618637e-05,
+        "maximum_absolute": 0.0001024018691369033,
+        "reference_rms": 0.3981722186694383
+      }
+    },
+    "training_error": {
+      "relative_l2": 6.944554911876146e-05,
+      "absolute_rms": 2.184622625566236e-05,
+      "maximum_absolute": 0.0003032414581686238,
+      "reference_rms": 0.31458065394950374
+    },
+    "validation_aggregate": 0.0006455011464496848,
+    "acceptable": true,
+    "first_lambda": 4.020515049712131e-05,
+    "first_path_index": 23
+  },
+  "formula": "(3.1414391008) * Ipp_vpx2 + (3.14147519363) * Imm_vmx2 + (0.229426107109) * Ipm_D1_gxx + (6.27176185791) * Ipm_D2_gxx",
+  "claim": "Empirically recovered from the supplied candidate library; not exact or proved",
+  "column_names": [
+    "Ipp_vpx2",
+    "Imm_vmx2",
+    "Imm_vpx2",
+    "Ipp_vmx2",
+    "Ipp_vpy2",
+    "Imm_vmy2",
+    "Ipm_Dm2_gxx",
+    "Ipm_Dm1_gxx",
+    "Ipm_D0_gxx",
+    "Ipm_D1_gxx",
+    "Ipm_D2_gxx",
+    "Ipm_D3_gxx",
+    "Ipm_D0_gyy",
+    "Ipm_D1_gyy",
+    "Ipm_D2_gyy",
+    "Ipm_D0_gxy",
+    "Ipm_D1_gxy",
+    "Ipm_D2_gxy"
+  ],
+  "scales": [
+    0.048874950479301175,
+    0.08678746637358649,
+    0.05589875680498428,
+    0.08052623728570839,
+    0.05888357919959962,
+    0.07352100100413786,
+    1.6012361459919293e-05,
+    4.1442022513363224e-05,
+    0.00011181812617145315,
+    0.0003171588548556358,
+    0.000953789993692073,
+    0.0030775410525117957,
+    0.00010804733665723543,
+    0.0003161200250742568,
+    0.000966885328469094,
+    1.8841352253899025e-05,
+    6.0162454557211584e-05,
+    0.0001998872422892
+  ],
+  "library_sha256": "b94708a2aa44312defd00890fe8478c0e4e783af9ce7a868d35650ad2466e0fa",
+  "split_sha256": "a35f5c6110c3c8ae16fb3d3b4b77f262cbbd71da8eead4f2b3b4acfee3486a00",
+  "config_sha256": "5ebb027b55d83daf0551001396592758641fb322c079c47081be1f3c29e88820",
+  "quadrature_sha256": "589cc0388ebe83244be25d4395ad415b40f3347e6cef1dec6087f638d4258fa1",
+  "source_manifest_sha256": "9e93bb48bb21fee5c90fd83604f4cde2f7b892856321cd01c5570c307bc6ac0a",
+  "source_answer_comparison": false,
+  "test_exposure_before_freeze": false
+}

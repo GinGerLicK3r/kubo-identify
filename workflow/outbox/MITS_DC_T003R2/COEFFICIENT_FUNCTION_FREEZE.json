@@ -1,0 +1,38 @@
+{
+  "task_id": "MITS_DC_T003R2",
+  "utc": "2026-10-17T20:13:34.400118+00:00",
+  "model_sha256": "1e0c05f20823819022a2a77aed85bf96a9211f2067fdace43454c58925f510c4",
+  "dependency_freeze_sha256": "481d39ab58909db79d3db13b63f567462d1c4ce63b174c898a65c838217b5e39",
+  "split_sha256": "ed2ee9a69fc51aac3ea510ed75122bdc53a8e622622db940e0826ca89278b5a2",
+  "spectral_tomography_sha256": "6811e854e383cd281946e952d1c5538d7fc1d7eeb06f9289e07273049142b407",
+  "spectral_errors": [
+    {
+      "relative_l2": 0.00047764728143483116,
+      "absolute_rms": 0.0009100325612645138,
+      "target_norm": 8.304747297980201,
+      "epsilon_C": 1.8291281088606196e-08,
+      "near_zero": false,
+      "coefficient": "C_plus",
+      "passed": true
+    },
+    {
+      "relative_l2": 0.00016962180755197511,
+      "absolute_rms": 0.0003892246030321284,
+      "target_norm": 10.002196860429738,
+      "epsilon_C": 1.484604060477994e-08,
+      "near_zero": false,
+      "coefficient": "C_minus",
+      "passed": true
+    },
+    {
+      "relative_l2": 0.003697677735807809,
+      "absolute_rms": 0.0010246494983409808,
+      "target_norm": 1.207878007476562,
+      "epsilon_C": 2.4112602986468404e-09,
+      "near_zero": false,
+      "coefficient": "C_g",
+      "passed": true
+    }
+  ],
+  "global_data_used": false
+}

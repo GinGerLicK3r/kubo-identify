@@ -1,0 +1,22 @@
+{"utc": "2026-10-17T15:45:41.524947+00:00", "event": "SOURCE_AND_MANIFESTS_FROZEN", "stage": "preflight", "source_sha256": "9e93bb48bb21fee5c90fd83604f4cde2f7b892856321cd01c5570c307bc6ac0a", "library_sha256": "b94708a2aa44312defd00890fe8478c0e4e783af9ce7a868d35650ad2466e0fa", "split_sha256": "a35f5c6110c3c8ae16fb3d3b4b77f262cbbd71da8eead4f2b3b4acfee3486a00"}
+{"utc": "2026-10-17T15:45:41.615443+00:00", "event": "PREFLIGHT_BEGIN", "stage": "preflight"}
+{"utc": "2026-10-17T15:45:41.694018+00:00", "event": "ALL_MINIMUM_GAPS_CHECKED_SPECTRUM_ONLY", "stage": "preflight"}
+{"utc": "2026-10-17T15:45:43.160039+00:00", "event": "QUADRATURE_FROZEN", "stage": "preflight", "order": 160}
+{"utc": "2026-10-17T15:45:43.186252+00:00", "event": "STAGE_COMPLETE", "stage": "preflight", "completed_stage": "preflight"}
+{"utc": "2026-10-17T15:45:55.717004+00:00", "event": "MODEL_RESPONSE_BEGIN", "stage": "data", "model": "M1", "N": 64, "role": "train"}
+{"utc": "2026-10-17T15:46:00.007475+00:00", "event": "MODEL_RESPONSE_BEGIN", "stage": "data", "model": "M2", "N": 64, "role": "train"}
+{"utc": "2026-10-17T15:46:04.087187+00:00", "event": "MODEL_RESPONSE_BEGIN", "stage": "data", "model": "M3", "N": 64, "role": "train"}
+{"utc": "2026-10-17T15:46:08.358317+00:00", "event": "MODEL_RESPONSE_BEGIN", "stage": "data", "model": "M4", "N": 64, "role": "validation"}
+{"utc": "2026-10-17T15:46:12.356732+00:00", "event": "TRAIN_VALIDATION_DATA_COMPLETE", "stage": "data", "blocks": 24}
+{"utc": "2026-10-17T15:46:12.361394+00:00", "event": "STAGE_COMPLETE", "stage": "data", "completed_stage": "data"}
+{"utc": "2026-10-17T15:46:28.526432+00:00", "event": "REGRESSION_BEGIN", "stage": "fit"}
+{"utc": "2026-10-17T15:46:28.954219+00:00", "event": "SELECTION_FROZEN", "stage": "fit", "sha256": "4e7e8070300e16775e6da7f931ad634212b2788f06004e09a1f4d5006d8f2246", "support": [0, 1, 9, 10]}
+{"utc": "2026-10-17T15:46:28.962791+00:00", "event": "STAGE_COMPLETE", "stage": "fit", "completed_stage": "fit"}
+{"utc": "2026-10-17T15:46:43.680947+00:00", "event": "MODEL_RESPONSE_BEGIN", "stage": "final", "model": "M1", "N": 96, "role": "train"}
+{"utc": "2026-10-17T15:46:46.965718+00:00", "event": "MODEL_RESPONSE_BEGIN", "stage": "final", "model": "M4", "N": 96, "role": "validation"}
+{"utc": "2026-10-17T15:46:49.962952+00:00", "event": "FINAL_TEST_EXPOSURE_START", "stage": "final", "model": "M5", "freeze_sha256": "4e7e8070300e16775e6da7f931ad634212b2788f06004e09a1f4d5006d8f2246"}
+{"utc": "2026-10-17T15:46:49.965425+00:00", "event": "MODEL_RESPONSE_BEGIN", "stage": "final", "model": "M5", "N": 64, "role": "final_test"}
+{"utc": "2026-10-17T15:46:53.942895+00:00", "event": "FINAL_TEST_EXPOSURE_START", "stage": "final", "model": "M6", "freeze_sha256": "4e7e8070300e16775e6da7f931ad634212b2788f06004e09a1f4d5006d8f2246"}
+{"utc": "2026-10-17T15:46:53.946216+00:00", "event": "MODEL_RESPONSE_BEGIN", "stage": "final", "model": "M6", "N": 64, "role": "final_test"}
+{"utc": "2026-10-17T15:46:58.291605+00:00", "event": "FINAL_TEST_COMPLETE", "stage": "final", "summary": {"equal_block_relative_l2": 0.0010882498644344905, "maximum_block_relative_l2": 0.0023409138995141763, "all_goals_met": true}}
+{"utc": "2026-10-17T15:46:58.318777+00:00", "event": "STAGE_COMPLETE", "stage": "final", "completed_stage": "final"}

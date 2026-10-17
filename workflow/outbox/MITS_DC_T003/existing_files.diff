@@ -1,0 +1,393 @@
+--- before/AGENTS.md
++++ after/AGENTS.md
+@@ -114,3 +114,19 @@
+ available and the historical T001 executor now requests it explicitly.
+ Preserve all prior returns, selection records and cumulative accounting.
+ No next experiment, continuum extrapolation, training, push or merge is authorized.
++
++## Smooth functional discovery implementation and negative result
++
++Wen subsequently authorized MITS_DC_T003 through mits_dc_smooth_coeff_handoff.zip.
++The generic spline/group-sparse functional-discovery layer is implemented;
++read docs/SMOOTH_COEFFICIENT_DISCOVERY.md and the T003 return. Preserve the
++LASSO baseline. Only raw xi_bar/gap and five prescribed structures enter the
++learner; no prior learned constants or paper spectral weights are model inputs.
++The fixed benchmark FAILED validation: the best support refit had 335.784%
++RMS relative error and 723.748% worst-block error, despite converged KKT and
++passing geometry/implementation checks. All seven smoothness fits, 17 group
++points and three support refits are preserved. No selected model or selection
++freeze exists. M7/M8 have no response/feature exposure; M5/M6 were not reevaluated.
++No coefficient-surface diagnostic grid was computed because it requires a
++valid freeze. Do not bypass the saved STOP or use the remaining allowance for
++retuning. No symbolic, neural, Hall, new task, push or merge is authorized.
+--- before/README.md
++++ after/README.md
+@@ -90,6 +90,15 @@
+ formula. M5/M6 are previously exposed diagnostics. The
+ [T002 return](workflow/outbox/MITS_DC_T002/report.md) preserves the full results.
+ 
++The new [smooth coefficient discovery layer](docs/SMOOTH_COEFFICIENT_DISCOVERY.md)
++learns generic spectral functions from raw coordinates with cubic splines and
++whole-channel sparsity. It is the primary functional-discovery method; the
++sparse energy-library workflow remains available as a baseline. Its fixed
++T003 benchmark failed validation (335.8% aggregate relative error), so no model
++was frozen and M7/M8 remain reserved. The
++[T003 report](workflow/outbox/MITS_DC_T003/report.md) preserves the failed fits,
++passing implementation checks, and unchanged experimental settings.
++
+ ```powershell
+ Set-Location "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery"
+ $qgeomPython = "C:\Users\goose\AppData\Local\Programs\Python\Python313\python.exe"
+--- before/pyproject.toml
++++ after/pyproject.toml
+@@ -14,6 +14,7 @@
+ qgeom = "qgeom.__main__:main"
+ 
+ [project.optional-dependencies]
++functional = ["scipy>=1.10"]
+ plots = ["matplotlib"]
+ neural = ["torch>=2.7", "matplotlib"]
+ 
+--- before/scripts/run_task.py
++++ after/scripts/run_task.py
+@@ -19,6 +19,9 @@
+ 
+ 
+ TASKS = {
++    'MITS_DC_T003': dict(task_seconds=120, command_seconds=35, project_seconds=600,
++                     repair_cycles=2, ticket_hash="089a81870d3b22f7e7db7484c4c0a67cb7d8b7742de71bfe0adc8238d166eb05",
++                     test_pattern="test_mits_dc_smooth.py", plot_script=None, stages=['preflight', 'data', 'fit', 'groups_0', 'groups_1', 'groups_2', 'freeze', 'diagnostics', 'test_m7', 'test_m8']),
+     'MITS_DC_T002': dict(task_seconds=90, command_seconds=30, project_seconds=600,
+                      repair_cycles=2, ticket_hash="aaf79f6e22674a2072133997a0ce818689a8978c9c6671a456885fdaf2ce3a35",
+                      test_pattern="test_mits_dc_bias.py", plot_script=None, stages=['preflight','data','fit','final']),
+@@ -226,7 +229,7 @@
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("--task", choices=list(TASKS), required=True)
+-    parser.add_argument("--phase", choices=["controls", "science", "plots", "audit", "preflight", "data", "fit", "final"], required=True)
++    parser.add_argument("--phase", choices=sorted(set(["controls", "science", "plots", "audit"] + [s for t in TASKS.values() for s in t.get("stages", [])])), required=True)
+     parser.add_argument("--repair-reason")
+     args = parser.parse_args()
+     work = ROOT / "workflow/work"
+--- before/src/qgeom/q1_function_model.py
++++ after/src/qgeom/q1_function_model.py
+@@ -9,10 +9,11 @@
+ from scipy import linalg
+ import torch
+ from torch import nn
++from .spline_basis import clamped_knots, single_surface_roughness
+ 
+ 
+ def knots(count,degree=3):
+-    return np.r_[np.full(degree+1,-1.),np.linspace(-1.,1.,count-degree+1)[1:-1],np.full(degree+1,1.)]
++    return clamped_knots(count,degree)
+ 
+ def numpy_basis(z,counts=(8,4,4)):
+     parts=[BSpline(knots(c),np.eye(c),3,extrapolate=True)(z[:,j]) for j,c in enumerate(counts)]
+@@ -86,11 +87,7 @@
+     return dict(z=z,g=g,y=y,rms=r,plus=np.concatenate(pi),minus=np.concatenate(mi),pair_rms=np.concatenate(pr),offset=offset)
+ 
+ def smoothness_matrix(counts):
+-    q=int(np.prod(counts));p=np.zeros((q,q))
+-    for axis,count in enumerate(counts):
+-        d=np.diff(np.eye(count),n=2,axis=0);operator=np.ones((1,1))
+-        for j,c in enumerate(counts):operator=np.kron(operator,d if j==axis else np.eye(c))
+-        p+=operator.T@operator
++    p=single_surface_roughness(counts)
+     return linalg.block_diag(p,p,p,p)
+ 
+ def fit_splines(train,cfg):
+--- before/workflow/state.json
++++ after/workflow/state.json
+@@ -1,9 +1,9 @@
+ {
+   "project": "CMU10749_quantum_geometric_formula_discovery",
+-  "state_version": 34,
++  "state_version": 36,
+   "created_date": "2026-10-14",
+-  "scientific_status": "READY_FOR_REVIEW",
+-  "active_task_id": "MITS_DC_T002",
++  "scientific_status": "FAILED",
++  "active_task_id": "MITS_DC_T003",
+   "proposed_next_task_id": null,
+   "authorized_task_ids": [
+     "CP1_T001",
+@@ -21,7 +21,8 @@
+     "Q1_2B_NN002",
+     "Q1_2B_ID001",
+     "MITS_DC_T001",
+-    "MITS_DC_T002"
++    "MITS_DC_T002",
++    "MITS_DC_T003"
+   ],
+   "accepted_checkpoints": [
+     1,
+@@ -29,10 +30,10 @@
+     3,
+     4
+   ],
+-  "latest_return_path": "workflow/outbox/MITS_DC_T002/report.md",
+-  "repository_version_or_hash": "sha256:a74c699483094bf2c4c28215c0655584f6583ceab3de3fd1c030fae2cc62dbf5",
++  "latest_return_path": "workflow/outbox/MITS_DC_T003/report.md",
++  "repository_version_or_hash": "sha256:8b757855b81f52a3805078d1b15d5824485b22c050f258b5446a5437dc3861d0",
+   "source_brief_sha256": "7f8194975b9cc940d9ae9512bc39a0ada2d2e04f939a33a8941ce7007efda671",
+-  "cumulative_numerical_subprocess_seconds": 402.23127570010377,
++  "cumulative_numerical_subprocess_seconds": 456.83118700007446,
+   "per_task_consumption": {
+     "CP1_T001": {
+       "numerical_subprocess_seconds": 15.985624800047436,
+@@ -328,6 +329,28 @@
+       "r_D1": 0.0,
+       "post_execution_reporting_corrections": 1,
+       "source_answer_comparison": false
++    },
++    "MITS_DC_T003": {
++      "numerical_subprocess_seconds": 54.599911300002304,
++      "scientific_attempts": 7,
++      "repair_cycles_consumed": 0,
++      "task_limit_seconds": 120,
++      "command_limit_seconds": 35,
++      "repair_cycle_limit": 2,
++      "remaining_seconds": 65.4000886999977,
++      "status": "FAILED",
++      "tests_passed": 45,
++      "tests_failed": 1,
++      "tests_skipped": 31,
++      "numerical_checks_passed": 105,
++      "new_raw_label_blocks": 8,
++      "cached_label_reuses": 12,
++      "smoothness_fits": 7,
++      "group_path_fits": 17,
++      "support_refits": 3,
++      "final_test_evaluations": 0,
++      "scientific_failure": "NO_ACCEPTABLE_VALIDATION_MODEL: preserve fixed path; no final exposure",
++      "source_answer_comparison": false
+     }
+   },
+   "unreconciled_runs": [],
+@@ -943,6 +966,24 @@
+       "numerical_seconds": 8.977694300011027,
+       "cumulative_seconds": 402.23127570010377,
+       "source_answer_comparison": false
++    },
++    {
++      "date": "2026-10-17",
++      "actor": "Wen",
++      "task_id": "MITS_DC_T003",
++      "decision": "AUTHORIZE_FORWARDED_SMOOTH_COEFFICIENT_TASK",
++      "archive_sha256": "54bdca35503fc22e3343c9c2d42cecea89c980d4e5b4e0a705d1787e0b632cab",
++      "ticket_sha256": "089a81870d3b22f7e7db7484c4c0a67cb7d8b7742de71bfe0adc8238d166eb05"
++    },
++    {
++      "date": "2026-10-17",
++      "actor": "local_executor",
++      "task_id": "MITS_DC_T003",
++      "decision": "RETURN_FAILED_FIXED_SMOOTH_VALIDATION_WITHOUT_FINAL_EXPOSURE",
++      "status": "FAILED",
++      "numerical_seconds": 54.599911300002304,
++      "cumulative_seconds": 456.83118700007446,
++      "parameters_retuned": false
+     }
+   ],
+   "artifact_manifest": [
+@@ -1236,23 +1277,23 @@
+     "budget_ledger": "workflow/budget_ledger.csv"
+   },
+   "last_execution": {
+-    "task_id": "MITS_DC_T002",
+-    "attempt_id": "final-01",
+-    "command_id": "15f0123e04bc4c528a9d717c1977c16e",
+-    "command": "C:\\Users\\goose\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -B -m unittest discover -s tests -p test_mits_dc_bias.py -v",
+-    "start_utc": "2026-10-17T18:41:14.858589+00:00",
+-    "end_utc": "2026-10-17T18:41:16.373829+00:00",
+-    "elapsed_seconds": "1.513031200",
+-    "status": "PASSED",
++    "task_id": "MITS_DC_T003",
++    "attempt_id": "freeze-01",
++    "command_id": "f4bdc7c9b0594d6f87f43a6601cdd25e",
++    "command": "C:\\Users\\goose\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -B -m unittest discover -s tests -p test_mits_dc_smooth.py -v",
++    "start_utc": "2026-10-17T19:23:25.372850+00:00",
++    "end_utc": "2026-10-17T19:23:28.942236+00:00",
++    "elapsed_seconds": "3.566207800",
++    "status": "FAILED",
+     "repair_cycle": 0,
+     "threads": 2,
+     "workers": 1,
+-    "peak_memory_bytes": 60379136,
+-    "task_cumulative_seconds": "8.977694300",
+-    "project_cumulative_seconds": "402.231275700",
++    "peak_memory_bytes": 105791488,
++    "task_cumulative_seconds": "54.599911300",
++    "project_cumulative_seconds": "456.831187000",
+     "ai_usage_value": "",
+     "ai_usage_unit": "",
+-    "notes": "{\"timeout_seconds\": 30, \"output\": \"workflow/work/MITS_DC_T002/final-01-15f0123e\", \"returncode\": 0, \"error\": null, \"repair_reason\": null, \"memory_method\": \"Windows PeakWorkingSetSize; memory target advisory\"}"
++    "notes": "{\"timeout_seconds\": 35, \"output\": \"workflow/work/MITS_DC_T003/freeze-01-f4bdc7c9\", \"returncode\": 1, \"error\": null, \"repair_reason\": null, \"memory_method\": \"Windows PeakWorkingSetSize; memory target advisory\"}"
+   },
+   "measured_local_evidence": {
+     "task_id": "Q1_2B_NN001",
+@@ -1285,7 +1326,7 @@
+     "setup_note": "Only workspace reading and project-folder preparation were requested on 2026-10-14. CP1_T001 remains proposed; no scientific implementation, numerical tests, or experiments have run."
+   },
+   "project_numerical_ceiling_seconds": 600,
+-  "current_summary": "MITS_DC_T002 complete: cached labels, spectral-projector metric, r_D1=0, category A compensation evidence. Five-term selection retains two roundoff-scale coefficients; M5/M6 previously exposed diagnostics only. Stop for review.",
++  "current_summary": "MITS_DC_T003 generic smooth functional-discovery layer implemented; fixed benchmark FAILED validation (best RMS relative 3.357839, worst 7.237479). KKT and geometry pass. No selection freeze or final exposure; M7/M8 remain reserved. Stop for review.",
+   "measured_evidence_by_task": {
+     "CP1_T001": {
+       "task_id": "CP1_T001",
+@@ -1655,6 +1696,11 @@
+     "MITS_DC_T002": {
+       "report": "workflow/outbox/MITS_DC_T002/report.md",
+       "status": "READY_FOR_REVIEW",
++      "scientifically_accepted": false
++    },
++    "MITS_DC_T003": {
++      "report": "workflow/outbox/MITS_DC_T003/report.md",
++      "status": "FAILED",
+       "scientifically_accepted": false
+     }
+   },
+@@ -2260,52 +2306,93 @@
+       }
+     },
+     "MITS_DC": {
+-      "task_id": "MITS_DC_T002",
+-      "status": "READY_FOR_REVIEW",
++      "task_id": "MITS_DC_T003",
++      "status": "FAILED",
+       "scientifically_accepted": false,
+       "prior_task_record": {
+-        "task_id": "MITS_DC_T001",
++        "task_id": "MITS_DC_T002",
+         "status": "READY_FOR_REVIEW",
+         "scientifically_accepted": false,
+-        "formula": "(3.1414391008) * Ipp_vpx2 + (3.14147519363) * Imm_vmx2 + (0.229426107109) * Ipm_D1_gxx + (6.27176185791) * Ipm_D2_gxx",
++        "prior_task_record": {
++          "task_id": "MITS_DC_T001",
++          "status": "READY_FOR_REVIEW",
++          "scientifically_accepted": false,
++          "formula": "(3.1414391008) * Ipp_vpx2 + (3.14147519363) * Imm_vmx2 + (0.229426107109) * Ipm_D1_gxx + (6.27176185791) * Ipm_D2_gxx",
++          "selected_support": [
++            0,
++            1,
++            9,
++            10
++          ],
++          "final_summary": {
++            "equal_block_relative_l2": 0.0010882498644344905,
++            "maximum_block_relative_l2": 0.0023409138995141763,
++            "all_goals_met": true
++          },
++          "final_test_exposed": [
++            "M5",
++            "M6"
++          ],
++          "source_answer_comparison": false,
++          "raw_matrix_labels": true,
++          "report": "workflow/outbox/MITS_DC_T001/report.md",
++          "limitation": "Fixed manual library and finite projector mesh; grid refinement changes frozen prediction errors"
++        },
++        "formula": "(3.14159265359) * Ipp_vpx2 + (3.14159265359) * Imm_vmx2 + (6.28318530718) * Ipm_D2_gxx + (9.38814135259e-14) * Ipm_D3_gxx + (8.52999713596e-14) * Ipm_D2_gyy",
+         "selected_support": [
+           0,
+           1,
+-          9,
+-          10
++          10,
++          11,
++          14
+         ],
+-        "final_summary": {
+-          "equal_block_relative_l2": 0.0010882498644344905,
+-          "maximum_block_relative_l2": 0.0023409138995141763,
+-          "all_goals_met": true
+-        },
+-        "final_test_exposed": [
++        "report_category": "A",
++        "r_D1": 0.0,
++        "metric_backend": "spectral_projector",
++        "previously_exposed_diagnostic_models": [
+           "M5",
+           "M6"
+         ],
+         "source_answer_comparison": false,
+-        "raw_matrix_labels": true,
+-        "report": "workflow/outbox/MITS_DC_T001/report.md",
+-        "limitation": "Fixed manual library and finite projector mesh; grid refinement changes frozen prediction errors"
++        "raw_labels_reused": true,
++        "report": "workflow/outbox/MITS_DC_T002/report.md"
+       },
+-      "formula": "(3.14159265359) * Ipp_vpx2 + (3.14159265359) * Imm_vmx2 + (6.28318530718) * Ipm_D2_gxx + (9.38814135259e-14) * Ipm_D3_gxx + (8.52999713596e-14) * Ipm_D2_gyy",
+-      "selected_support": [
+-        0,
+-        1,
+-        10,
+-        11,
+-        14
++      "functional_method": "smooth cubic coefficient surfaces with structural group sparsity",
++      "selected_model": null,
++      "validation_outcome": {
++        "task_id": "MITS_DC_T003",
++        "status": "FAILED",
++        "reason": "NO_ACCEPTABLE_VALIDATION_MODEL: preserve fixed path; no final exposure",
++        "selected_model": null,
++        "best_validation_candidate_channels": [
++          "vpx2",
++          "vmx2",
++          "gxx",
++          "gyy"
++        ],
++        "best_validation_relative_rms": 3.357839255825127,
++        "best_validation_worst_relative": 7.237479483637086,
++        "selected_smoothness": 1e-05,
++        "fresh_test_exposed": false,
++        "previously_exposed_diagnostics_evaluated": false,
++        "no_scientific_setting_changed": true,
++        "coefficient_surfaces_produced": false
++      },
++      "reserved_final_models": [
++        "M7",
++        "M8"
+       ],
+-      "report_category": "A",
+-      "r_D1": 0.0,
+-      "metric_backend": "spectral_projector",
+-      "previously_exposed_diagnostic_models": [
++      "previously_exposed_models": [
++        "M1",
++        "M2",
++        "M3",
++        "M4",
+         "M5",
+         "M6"
+       ],
++      "final_response_feature_exposure": false,
+       "source_answer_comparison": false,
+-      "raw_labels_reused": true,
+-      "report": "workflow/outbox/MITS_DC_T002/report.md"
++      "report": "workflow/outbox/MITS_DC_T003/report.md"
+     }
+   },
+   "project_identity": {
+--- before/workflow/budget_ledger.csv
++++ after/workflow/budget_ledger.csv
+@@ -81,3 +81,19 @@
+ MITS_DC_T002,fit-01,ec9f86ac2fa444d1ac468b9c7fa24e31,C:\Users\goose\AppData\Local\Programs\Python\Python313\python.exe -B -m unittest discover -s tests -p test_mits_dc_bias.py -v,2026-10-17T18:40:40.901152+00:00,2026-10-17T18:40:42.161056+00:00,1.256966100,PASSED,0,2,1,101773312,7.464663100,400.718244500,,,"{""timeout_seconds"": 30, ""output"": ""workflow/work/MITS_DC_T002/fit-01-ec9f86ac"", ""returncode"": 0, ""error"": null, ""repair_reason"": null, ""memory_method"": ""Windows PeakWorkingSetSize; memory target advisory""}"
+ MITS_DC_T002,final-01,15f0123e04bc4c528a9d717c1977c16e,C:\Users\goose\AppData\Local\Programs\Python\Python313\python.exe -B -m unittest discover -s tests -p test_mits_dc_bias.py -v,2026-10-17T18:41:14.858589+00:00,,0,STARTED,0,2,1,,7.4646631,400.71824450009274,,,"{""reserved_timeout_seconds"": 30, ""output"": ""workflow/work/MITS_DC_T002/final-01-15f0123e"", ""repair_reason"": null}"
+ MITS_DC_T002,final-01,15f0123e04bc4c528a9d717c1977c16e,C:\Users\goose\AppData\Local\Programs\Python\Python313\python.exe -B -m unittest discover -s tests -p test_mits_dc_bias.py -v,2026-10-17T18:41:14.858589+00:00,2026-10-17T18:41:16.373829+00:00,1.513031200,PASSED,0,2,1,60379136,8.977694300,402.231275700,,,"{""timeout_seconds"": 30, ""output"": ""workflow/work/MITS_DC_T002/final-01-15f0123e"", ""returncode"": 0, ""error"": null, ""repair_reason"": null, ""memory_method"": ""Windows PeakWorkingSetSize; memory target advisory""}"
++MITS_DC_T003,controls-01,a2730fdbf3414870bb25a340ab09714d,"C:\Users\goose\AppData\Local\Programs\Python\Python313\python.exe -B -c ""import os,time; names=['OMP_NUM_THREADS', 'OMP_THREAD_LIMIT', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'VECLIB_MAXIMUM_THREADS', 'NUMEXPR_NUM_THREADS', 'BLIS_NUM_THREADS']; assert os.environ['QGEOM_TASK_ID']=='MITS_DC_T003'; assert all(os.environ[n]=='2' for n in names); print('Q1_CAPS_OK',flush=True); time.sleep(30)""",2026-10-17T19:21:13.827415+00:00,,0,STARTED,0,2,1,,0,402.23127570010377,,,"{""reserved_timeout_seconds"": 1.0, ""output"": ""workflow/work/MITS_DC_T003/controls-01-a2730fdb"", ""repair_reason"": null}"
++MITS_DC_T003,controls-01,a2730fdbf3414870bb25a340ab09714d,"C:\Users\goose\AppData\Local\Programs\Python\Python313\python.exe -B -c ""import os,time; names=['OMP_NUM_THREADS', 'OMP_THREAD_LIMIT', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'VECLIB_MAXIMUM_THREADS', 'NUMEXPR_NUM_THREADS', 'BLIS_NUM_THREADS']; assert os.environ['QGEOM_TASK_ID']=='MITS_DC_T003'; assert all(os.environ[n]=='2' for n in names); print('Q1_CAPS_OK',flush=True); time.sleep(30)""",2026-10-17T19:21:13.827415+00:00,2026-10-17T19:21:14.839131+00:00,1.006625500,CONTROL_VERIFIED,0,2,1,12484608,1.006625500,403.237901200,,,"{""timeout_seconds"": 1.0, ""output"": ""workflow/work/MITS_DC_T003/controls-01-a2730fdb"", ""returncode"": 0, ""error"": null, ""repair_reason"": null, ""memory_method"": ""Windows PeakWorkingSetSize; memory target advisory""}"
++MITS_DC_T003,preflight-01,010a9fbdef3140a3a0efe5d9fae7827f,C:\Users\goose\AppData\Local\Programs\Python\Python313\python.exe -B -m unittest discover -s tests -p test_mits_dc_smooth.py -v,2026-10-17T19:21:20.899378+00:00,,0,STARTED,0,2,1,,1.0066255,403.23790120008755,,,"{""reserved_timeout_seconds"": 35, ""output"": ""workflow/work/MITS_DC_T003/preflight-01-010a9fbd"", ""repair_reason"": null}"
++MITS_DC_T003,preflight-01,010a9fbdef3140a3a0efe5d9fae7827f,C:\Users\goose\AppData\Local\Programs\Python\Python313\python.exe -B -m unittest discover -s tests -p test_mits_dc_smooth.py -v,2026-10-17T19:21:20.899378+00:00,2026-10-17T19:21:32.315416+00:00,11.413197800,PASSED,0,2,1,94654464,12.419823300,414.651099000,,,"{""timeout_seconds"": 35, ""output"": ""workflow/work/MITS_DC_T003/preflight-01-010a9fbd"", ""returncode"": 0, ""error"": null, ""repair_reason"": null, ""memory_method"": ""Windows PeakWorkingSetSize; memory target advisory""}"
++MITS_DC_T003,data-01,7a6e7949108e428e9a597b628849b172,C:\Users\goose\AppData\Local\Programs\Python\Python313\python.exe -B -m unittest discover -s tests -p test_mits_dc_smooth.py -v,2026-10-17T19:21:47.976258+00:00,,0,STARTED,0,2,1,,12.419823300000001,414.65109900008076,,,"{""reserved_timeout_seconds"": 35, ""output"": ""workflow/work/MITS_DC_T003/data-01-7a6e7949"", ""repair_reason"": null}"
++MITS_DC_T003,data-01,7a6e7949108e428e9a597b628849b172,C:\Users\goose\AppData\Local\Programs\Python\Python313\python.exe -B -m unittest discover -s tests -p test_mits_dc_smooth.py -v,2026-10-17T19:21:47.976258+00:00,2026-10-17T19:22:04.902581+00:00,16.919985300,PASSED,0,2,1,123973632,29.339808600,431.571084300,,,"{""timeout_seconds"": 35, ""output"": ""workflow/work/MITS_DC_T003/data-01-7a6e7949"", ""returncode"": 0, ""error"": null, ""repair_reason"": null, ""memory_method"": ""Windows PeakWorkingSetSize; memory target advisory""}"
++MITS_DC_T003,fit-01,00271a849a1847228c66195e1b63fed3,C:\Users\goose\AppData\Local\Programs\Python\Python313\python.exe -B -m unittest discover -s tests -p test_mits_dc_smooth.py -v,2026-10-17T19:22:25.679828+00:00,,0,STARTED,0,2,1,,29.33980860001729,431.57108430009805,,,"{""reserved_timeout_seconds"": 35, ""output"": ""workflow/work/MITS_DC_T003/fit-01-00271a84"", ""repair_reason"": null}"
++MITS_DC_T003,fit-01,00271a849a1847228c66195e1b63fed3,C:\Users\goose\AppData\Local\Programs\Python\Python313\python.exe -B -m unittest discover -s tests -p test_mits_dc_smooth.py -v,2026-10-17T19:22:25.679828+00:00,2026-10-17T19:22:31.507314+00:00,5.822103200,PASSED,0,2,1,333713408,35.161911800,437.393187500,,,"{""timeout_seconds"": 35, ""output"": ""workflow/work/MITS_DC_T003/fit-01-00271a84"", ""returncode"": 0, ""error"": null, ""repair_reason"": null, ""memory_method"": ""Windows PeakWorkingSetSize; memory target advisory""}"
++MITS_DC_T003,groups_0-01,2a58efd36ef54f0a9b165a35a62cad1c,C:\Users\goose\AppData\Local\Programs\Python\Python313\python.exe -B -m unittest discover -s tests -p test_mits_dc_smooth.py -v,2026-10-17T19:22:46.320302+00:00,,0,STARTED,0,2,1,,35.16191180003197,437.39318750011273,,,"{""reserved_timeout_seconds"": 35, ""output"": ""workflow/work/MITS_DC_T003/groups_0-01-2a58efd3"", ""repair_reason"": null}"
++MITS_DC_T003,groups_0-01,2a58efd36ef54f0a9b165a35a62cad1c,C:\Users\goose\AppData\Local\Programs\Python\Python313\python.exe -B -m unittest discover -s tests -p test_mits_dc_smooth.py -v,2026-10-17T19:22:46.320302+00:00,2026-10-17T19:22:51.682482+00:00,5.358343500,PASSED,0,2,1,104747008,40.520255300,442.751531000,,,"{""timeout_seconds"": 35, ""output"": ""workflow/work/MITS_DC_T003/groups_0-01-2a58efd3"", ""returncode"": 0, ""error"": null, ""repair_reason"": null, ""memory_method"": ""Windows PeakWorkingSetSize; memory target advisory""}"
++MITS_DC_T003,groups_1-01,f9f303fad7a24fb99093fc4ac6a8a075,C:\Users\goose\AppData\Local\Programs\Python\Python313\python.exe -B -m unittest discover -s tests -p test_mits_dc_smooth.py -v,2026-10-17T19:23:05.380483+00:00,,0,STARTED,0,2,1,,40.52025530000655,442.7515310000873,,,"{""reserved_timeout_seconds"": 35, ""output"": ""workflow/work/MITS_DC_T003/groups_1-01-f9f303fa"", ""repair_reason"": null}"
++MITS_DC_T003,groups_1-01,f9f303fad7a24fb99093fc4ac6a8a075,C:\Users\goose\AppData\Local\Programs\Python\Python313\python.exe -B -m unittest discover -s tests -p test_mits_dc_smooth.py -v,2026-10-17T19:23:05.380483+00:00,2026-10-17T19:23:10.789649+00:00,5.405896800,PASSED,0,2,1,105263104,45.926152100,448.157427800,,,"{""timeout_seconds"": 35, ""output"": ""workflow/work/MITS_DC_T003/groups_1-01-f9f303fa"", ""returncode"": 0, ""error"": null, ""repair_reason"": null, ""memory_method"": ""Windows PeakWorkingSetSize; memory target advisory""}"
++MITS_DC_T003,groups_2-01,b65469d787ab4058ae777d54e45b33d9,C:\Users\goose\AppData\Local\Programs\Python\Python313\python.exe -B -m unittest discover -s tests -p test_mits_dc_smooth.py -v,2026-10-17T19:23:16.064085+00:00,,0,STARTED,0,2,1,,45.9261521,448.1574278000754,,,"{""reserved_timeout_seconds"": 35, ""output"": ""workflow/work/MITS_DC_T003/groups_2-01-b65469d7"", ""repair_reason"": null}"
++MITS_DC_T003,groups_2-01,b65469d787ab4058ae777d54e45b33d9,C:\Users\goose\AppData\Local\Programs\Python\Python313\python.exe -B -m unittest discover -s tests -p test_mits_dc_smooth.py -v,2026-10-17T19:23:16.064085+00:00,2026-10-17T19:23:21.175135+00:00,5.107551400,PASSED,0,2,1,105902080,51.033703500,453.264979200,,,"{""timeout_seconds"": 35, ""output"": ""workflow/work/MITS_DC_T003/groups_2-01-b65469d7"", ""returncode"": 0, ""error"": null, ""repair_reason"": null, ""memory_method"": ""Windows PeakWorkingSetSize; memory target advisory""}"
++MITS_DC_T003,freeze-01,f4bdc7c9b0594d6f87f43a6601cdd25e,C:\Users\goose\AppData\Local\Programs\Python\Python313\python.exe -B -m unittest discover -s tests -p test_mits_dc_smooth.py -v,2026-10-17T19:23:25.372850+00:00,,0,STARTED,0,2,1,,51.0337035,453.26497920007216,,,"{""reserved_timeout_seconds"": 35, ""output"": ""workflow/work/MITS_DC_T003/freeze-01-f4bdc7c9"", ""repair_reason"": null}"
++MITS_DC_T003,freeze-01,f4bdc7c9b0594d6f87f43a6601cdd25e,C:\Users\goose\AppData\Local\Programs\Python\Python313\python.exe -B -m unittest discover -s tests -p test_mits_dc_smooth.py -v,2026-10-17T19:23:25.372850+00:00,2026-10-17T19:23:28.942236+00:00,3.566207800,FAILED,0,2,1,105791488,54.599911300,456.831187000,,,"{""timeout_seconds"": 35, ""output"": ""workflow/work/MITS_DC_T003/freeze-01-f4bdc7c9"", ""returncode"": 1, ""error"": null, ""repair_reason"": null, ""memory_method"": ""Windows PeakWorkingSetSize; memory target advisory""}"

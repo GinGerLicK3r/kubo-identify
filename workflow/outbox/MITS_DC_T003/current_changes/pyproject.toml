@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quantum-geometry-discovery"
+version = "0.2.0"
+description = "Two-band Kubo-to-geometry sparse coefficient identification"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[project.scripts]
+qgeom = "qgeom.__main__:main"
+
+[project.optional-dependencies]
+functional = ["scipy>=1.10"]
+plots = ["matplotlib"]
+neural = ["torch>=2.7", "matplotlib"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/test_evidence.py"]

@@ -1,0 +1,120 @@
+{
+  "tomography": {
+    "path": "tomography_train_validation.npz",
+    "sha256": "ca9c10ecd624b257bae81d93df8a9a999443c48e3ec25d4e5d3cc5dda8669a3d",
+    "arrays": {
+      "point_ids": [
+        178
+      ],
+      "spectral": [
+        178,
+        2
+      ],
+      "structures": [
+        178,
+        8,
+        3
+      ],
+      "labels": [
+        178,
+        8
+      ],
+      "coefficients": [
+        178,
+        3
+      ],
+      "subset_coefficients": [
+        178,
+        2,
+        3
+      ]
+    },
+    "coefficient_names": [
+      "C_plus",
+      "C_minus",
+      "C_g"
+    ],
+    "structure_names": [
+      "vpx2",
+      "vmx2",
+      "gxx"
+    ]
+  },
+  "point_csv": "Serialized saved coefficients without recalculation; reserved values blank",
+  "M4_verified_unused": [
+    {
+      "block": "M4_G0.18_U-1.5",
+      "mu": -1.5,
+      "path": "workflow/outbox/MITS_DC_T003/datasets/M4_G0.18_U-1.5.npz",
+      "sha256": "25217410920edfa8d7972c77d0d980ecf3d660746ad7b96e6b2a9665410f1627",
+      "qa": {
+        "inverse_residual_max": 2.3603665272841412e-15,
+        "spectral_hermitian_max": 1.4135798584282297e-16,
+        "spectral_min_eigenvalue": 0.00047602307699540214,
+        "label_imaginary_max": 7.33386519358536e-18,
+        "label_minimum": 4.0550114758512714e-05
+      },
+      "role": "exposed_diagnostic"
+    },
+    {
+      "block": "M4_G0.18_U-0.8",
+      "mu": -0.8,
+      "path": "workflow/outbox/MITS_DC_T003/datasets/M4_G0.18_U-0.8.npz",
+      "sha256": "9c28a3eec6062b76666b629c1196337b038e68c1d89208c64a18d5d962c256ca",
+      "qa": {
+        "inverse_residual_max": 2.5121479338940403e-15,
+        "spectral_hermitian_max": 7.067899292141149e-17,
+        "spectral_min_eigenvalue": 0.0005431081480776756,
+        "label_imaginary_max": 3.999969662423761e-19,
+        "label_minimum": 3.24606739239869e-05
+      },
+      "role": "exposed_diagnostic"
+    },
+    {
+      "block": "M4_G0.18_U0.0",
+      "mu": 0.0,
+      "path": "workflow/outbox/MITS_DC_T003/datasets/M4_G0.18_U0.0.npz",
+      "sha256": "fd5efc07acf83ed832ea0a7cf9901109fcf831d6b76088d814ce6a6e898628d4",
+      "qa": {
+        "inverse_residual_max": 2.6697343572326224e-15,
+        "spectral_hermitian_max": 7.067899292141149e-17,
+        "spectral_min_eigenvalue": 0.0006387147830166917,
+        "label_imaginary_max": 5.126034787066279e-19,
+        "label_minimum": 2.8563604374606965e-05
+      },
+      "role": "exposed_diagnostic"
+    },
+    {
+      "block": "M4_G0.18_U0.8",
+      "mu": 0.8,
+      "path": "workflow/outbox/MITS_DC_T003/datasets/M4_G0.18_U0.8.npz",
+      "sha256": "263029f9af00f3baffb24b830687f8e75faeda6f4bdbe34e3c076b59c786c60d",
+      "qa": {
+        "inverse_residual_max": 2.6737711109153337e-15,
+        "spectral_hermitian_max": 7.067899292141149e-17,
+        "spectral_min_eigenvalue": 0.000672351427057849,
+        "label_imaginary_max": 4.1421733549621206e-17,
+        "label_minimum": 2.8108154987709945e-05
+      },
+      "role": "exposed_diagnostic"
+    },
+    {
+      "block": "M4_G0.18_U1.7",
+      "mu": 1.7,
+      "path": "workflow/outbox/MITS_DC_T003/datasets/M4_G0.18_U1.7.npz",
+      "sha256": "0708853e06eecce366bba358a230297fc4b34c4fe6eb3676f1ce5cf8e9815ca8",
+      "qa": {
+        "inverse_residual_max": 2.220446049250313e-15,
+        "spectral_hermitian_max": 7.067899292141149e-17,
+        "spectral_min_eigenvalue": 0.0005582196593338917,
+        "label_imaginary_max": 8.883662779695251e-17,
+        "label_minimum": 3.146387775574419e-05
+      },
+      "role": "exposed_diagnostic"
+    }
+  ],
+  "M4_geometry_verified_unused": {
+    "path": "workflow/outbox/MITS_DC_T003/datasets/M4_geometry.npz",
+    "sha256": "94dffc45057a41469ed68e9eeaf05b5bea06bb60da357dc7356dc625d7a83c24"
+  }
+}

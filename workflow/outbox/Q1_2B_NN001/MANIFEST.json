@@ -1,0 +1,342 @@
+{
+  "task_id": "Q1_2B_NN001",
+  "manifest_excludes_itself": true,
+  "files": {
+    "administrative/package_q1_neural.py": {
+      "bytes": 26153,
+      "sha256": "0394e6ddc1c1e0ee4a18571ccc98f8c54eb9d7c44c861bad2da1460426ec079c"
+    },
+    "baseline_hashes.json": {
+      "bytes": 76973,
+      "sha256": "c074cd19d4e1778084f1e4f5c17c9b2711864ed6f48386b4a9693365eb2dcb47"
+    },
+    "before/AGENTS.md": {
+      "bytes": 2623,
+      "sha256": "b57e24b27acb17d0095e6595d9147254cee46844faf314370a1455c2c29806f8"
+    },
+    "before/pyproject.toml": {
+      "bytes": 548,
+      "sha256": "8c1318456cc17066589baa5cc1466100499bd730e451967515b6fd523a6c7e83"
+    },
+    "before/README.md": {
+      "bytes": 4561,
+      "sha256": "7c57b179ad006005e60b664dbbc83721c2d15504c47d9ced13015da06ac0a47f"
+    },
+    "before/scripts/run_task.py": {
+      "bytes": 13045,
+      "sha256": "b9ebd6293cc5f24357cd614ed59988ffd65ac346e1f4d8dfb85d5542f1a34cec"
+    },
+    "before/workflow/budget_ledger.csv": {
+      "bytes": 28437,
+      "sha256": "fdb36da1ebdfba5a9b1a84d551fc7dd3bfea7fb81c4e53fffbdda78fa2404915"
+    },
+    "before/workflow/state.json": {
+      "bytes": 56926,
+      "sha256": "813ff0428d6840f253231ad9d0e2ba8a827e07390dede6eb97672acd89bb4cf3"
+    },
+    "before/workspace_AGENTS.md": {
+      "bytes": 1020,
+      "sha256": "313516f8acc2929ab0f68d77729c238c80f481f775155e54d0796e312c8ee7cf"
+    },
+    "budget_ledger.csv": {
+      "bytes": 30850,
+      "sha256": "68c9b1f3a98c20431ed38f247388544aa96c31173bf6e940efb0b13b9cec78ec"
+    },
+    "cache_manifest.json": {
+      "bytes": 10122,
+      "sha256": "93724eefc4c43466bc7df9336798486c10cb12cdbff3eb3025a5ee7f1202ac64"
+    },
+    "cache_metadata/H1.json": {
+      "bytes": 11344,
+      "sha256": "a1fffd65dffb116c6e178a665b68ca5a49495b748689d302db3a5192e20c13c6"
+    },
+    "cache_metadata/H2.json": {
+      "bytes": 11375,
+      "sha256": "2d8c3d2772484fb860296ac75bd498de0654d1b7b5f73df94e945ee80610eae9"
+    },
+    "cache_metadata/H3.json": {
+      "bytes": 11372,
+      "sha256": "aa3e70f94d17dbb0939498dbde2dd252d82b21a2e4f7bf4bd0d9d3d0980e007b"
+    },
+    "cache_metadata/H4.json": {
+      "bytes": 11375,
+      "sha256": "26251458f235e7a6932fecc9bf845d0a66b899b942447b32873a393a0fa5d706"
+    },
+    "cache_metadata/H5.json": {
+      "bytes": 11339,
+      "sha256": "ecd65c53cd7f5d3ef054e96e2f01f0f78fe26c32448022ca3eafec95b3f55346"
+    },
+    "cache_metadata/H6.json": {
+      "bytes": 11374,
+      "sha256": "7e149cf1095cfe0576ce3aa6725f7d3af045ac7893c40b98f9ff380e91107c1a"
+    },
+    "cache_metadata/NN_H10.json": {
+      "bytes": 10959,
+      "sha256": "c0535d7f4a223a57361a2297be6014598198d183705881949e52fb93a12bc779"
+    },
+    "cache_metadata/NN_H9.json": {
+      "bytes": 10904,
+      "sha256": "f4c5dcb6bc17293ab69e01fa917f4f69ab936fe6e20ae937fdc349d74c0b6ff0"
+    },
+    "case_metrics.csv": {
+      "bytes": 3207,
+      "sha256": "20372c55c561deeb5691bb4bd40f416fc3a534c8d7a48ad5aa8cbdf9f1c37f96"
+    },
+    "changes.diff": {
+      "bytes": 98668,
+      "sha256": "395ffe36a9bc943ea05edb51f0eeddf7472fe4417b6b15fbcdc3fc671dc4f93d"
+    },
+    "coefficient_samples.csv": {
+      "bytes": 2326830,
+      "sha256": "f40ed29851065b8693d1bb927aeb91c465bc005a306dffaa98b26dcdb0223e4f"
+    },
+    "command.json": {
+      "bytes": 804,
+      "sha256": "617f677b90d38265c712945c90facd3eec1b458cdf62880935cebce00424ca5a"
+    },
+    "control_probe/command.json": {
+      "bytes": 1009,
+      "sha256": "891bf32a1ab97a926740b59f84fb01967af29f665306282efd8c37615dbe68aa"
+    },
+    "control_probe/execution.json": {
+      "bytes": 1187,
+      "sha256": "0ddd161840665a7f8b941628cd78ac45e588a9d46dcbf4ad2c196e00620dcf89"
+    },
+    "control_probe/test_output.txt": {
+      "bytes": 12,
+      "sha256": "0596cecdd28f7dfd479da3db5b4b3bde6bcb869b4e6fa34d9c16e73d52d3ab2b"
+    },
+    "evaluation_plan.json": {
+      "bytes": 70630,
+      "sha256": "a0c4413a33a534516e59575411d610c7df753525a423e8589532eda4271b25c2"
+    },
+    "evaluation_plan.sha256": {
+      "bytes": 66,
+      "sha256": "f7e1f9820d1c4b1ebeeb47636ea24976b4579e10323ea3310b33ea7cfa64634c"
+    },
+    "events.jsonl": {
+      "bytes": 7105,
+      "sha256": "dbb6864991098f0818f1e3f62e30d2aa2e810dca7c5a16200322a2d0f55e8e59"
+    },
+    "executed_source/configs/Q1_2B_NN001.json": {
+      "bytes": 3690,
+      "sha256": "ff5a568f0dba28905d6b8b4c16553edf0885789910e1152b132aa99d61690007"
+    },
+    "executed_source/scripts/prepare_q1_neural.py": {
+      "bytes": 5679,
+      "sha256": "0b14363109bfdbd36560699c1540829d958aadfa625815a239303bdc526fbc14"
+    },
+    "executed_source/scripts/run_support.py": {
+      "bytes": 5290,
+      "sha256": "6b0cdb55c6ade50e50fed29e04165c0dd4c46e01e50e7e1c2c1befac0a0528ff"
+    },
+    "executed_source/scripts/run_task.py": {
+      "bytes": 13324,
+      "sha256": "5d3ab5375b47467892ffbf51c281aefb49f31a7e01139684cab0bad287cab943"
+    },
+    "executed_source/src/qgeom/__init__.py": {
+      "bytes": 94,
+      "sha256": "2628445fbc5753e0382b639dde96e81f3871475ffa5c84cfc1bf54371efd91bf"
+    },
+    "executed_source/src/qgeom/__main__.py": {
+      "bytes": 764,
+      "sha256": "4a12456266ae43928b913533da40f02634ea6c8851e1051a929a9a212f14519d"
+    },
+    "executed_source/src/qgeom/evidence.py": {
+      "bytes": 6411,
+      "sha256": "2d71a0e8c5436bf26c75df5146d1975230d4211f214cf6289e81f2eff3938870"
+    },
+    "executed_source/src/qgeom/geometry.py": {
+      "bytes": 229,
+      "sha256": "9005bf3bf79209ef3ad1c425e7d66689632c8568a8e54032b109d540d684ee8f"
+    },
+    "executed_source/src/qgeom/physics.py": {
+      "bytes": 290,
+      "sha256": "12781c3bdb4c93eb43b9f1fc9e82c9df3981e90285f9698927b206d509e96648"
+    },
+    "executed_source/src/qgeom/q1_diagnostic.py": {
+      "bytes": 1000,
+      "sha256": "5634e2f3dddf293626b3d89f862afb80817b4e15bf426b7d120f4d2a190fc1e6"
+    },
+    "executed_source/src/qgeom/q1_discovery.py": {
+      "bytes": 17001,
+      "sha256": "2c0cf482a01b6e6ea042c6a4603d33add2ae8e41e3b8d1cfa0be62aa2b6a34e9"
+    },
+    "executed_source/src/qgeom/q1_discovery_fit.py": {
+      "bytes": 3220,
+      "sha256": "0bc859386c90eeeab296f018d253531ff7cce9926d3e946c9efb5a205d726933"
+    },
+    "executed_source/src/qgeom/q1_discovery_geometry.py": {
+      "bytes": 1735,
+      "sha256": "8aa522da1c2a56b56cec872eef81c9a4c5919f304e5e417530c99ee216f00ff0"
+    },
+    "executed_source/src/qgeom/q1_discovery_model.py": {
+      "bytes": 1008,
+      "sha256": "bfccb957bcd9efde8120c98dc0b175ef81c2d8ba289aed9993416ca00470e9d0"
+    },
+    "executed_source/src/qgeom/q1_discovery_post.py": {
+      "bytes": 197,
+      "sha256": "a4f248479f43ed953236bc288876d901e39924d21d241efbb0ea939e0e910cba"
+    },
+    "executed_source/src/qgeom/q1_evaluate.py": {
+      "bytes": 25426,
+      "sha256": "d1a27a80d4c2661fb5649f69f9276044a1ab4388d77686d3b103c8cd8997d7e0"
+    },
+    "executed_source/src/qgeom/q1_finaltest.py": {
+      "bytes": 16937,
+      "sha256": "0d6f4e6a068e87e42b022f39c932248cba25004076dbc3a545dda686b1b3e193"
+    },
+    "executed_source/src/qgeom/q1_fit.py": {
+      "bytes": 1298,
+      "sha256": "4b0b66ba3038573aa3e3b8e32f0c1da9e7980a08bf4004c97ece8ab9b50bb845"
+    },
+    "executed_source/src/qgeom/q1_fit_evaluate.py": {
+      "bytes": 21085,
+      "sha256": "021cd47c508112af921f812819a35722904e7f389478ea5fd713bbca564b944a"
+    },
+    "executed_source/src/qgeom/q1_geometry.py": {
+      "bytes": 817,
+      "sha256": "97594d6dcf48e326d3406fecdb0d693be93b513345d9b6affe41c850de0afe3d"
+    },
+    "executed_source/src/qgeom/q1_kernel.py": {
+      "bytes": 3022,
+      "sha256": "32e22a850e563d36ee5daa16c49017099f89adb374120cddbebdee8501273539"
+    },
+    "executed_source/src/qgeom/q1_neural.py": {
+      "bytes": 20518,
+      "sha256": "3a98d4f7c57966c537cbade171d3038bb5f1ad6362522a3cbb0c37c9d3541a26"
+    },
+    "executed_source/src/qgeom/q1_neural_data.py": {
+      "bytes": 5201,
+      "sha256": "23da9ff3d80eff8ddab84d3ca9e08352e6528dfd5c279755b6239475d0fa00e0"
+    },
+    "executed_source/src/qgeom/q1_neural_model.py": {
+      "bytes": 2057,
+      "sha256": "aa1c88f1aed635ff787fa664af7ef660cb5ef3e1d496714cfb5c07536c8fb6b2"
+    },
+    "executed_source/src/qgeom/q1_neural_post.py": {
+      "bytes": 5324,
+      "sha256": "9794a641a6da7283b2e83439f2414ab4934d99339e1c87d6d2219386a2eb26f0"
+    },
+    "executed_source/src/qgeom/q1_refinement.py": {
+      "bytes": 15306,
+      "sha256": "49b32e83d980694efbd7690c04f771b62fc39071f6098cd3c5d3924782989caa"
+    },
+    "executed_source/src/qgeom/q1_transfer.py": {
+      "bytes": 16361,
+      "sha256": "4ce007031db50f55037571bf6e9c2d3aa006599cfafa135660c7e97bb0f791ce"
+    },
+    "executed_source/src/qgeom/q1_transfer_diagnostic.py": {
+      "bytes": 1068,
+      "sha256": "2f2ebbcf1d896d542648cb774198c1361b151770f715d07906062b737eae1424"
+    },
+    "executed_source/src/qgeom/q1_transfer_model.py": {
+      "bytes": 986,
+      "sha256": "f705f5f46775433b46f86eaa6bb4602d7cb3ad877fcc4891e8a7ae674ed67a97"
+    },
+    "executed_source/tests/test_q1_neural.py": {
+      "bytes": 6891,
+      "sha256": "322aa44b8c2302adab7cdb8eb769e8ff6bfa359460dd3d6c2e3b9c59ac1b1cd9"
+    },
+    "executed_source/workflow/inbox/Q1_2B_NN001.md": {
+      "bytes": 6639,
+      "sha256": "16c5f4caa22c147c855b59a6a1b176a59ec66b20fc9cc162986d973bbaacda8d"
+    },
+    "execution.json": {
+      "bytes": 906,
+      "sha256": "d3f65ad75caf7c6c9580b016bbb0063004d067ffc2d877c18b4d835aac93eafa"
+    },
+    "git_status_after.txt": {
+      "bytes": 465,
+      "sha256": "7d4afd2b330d1e341baa9f1ecde9985d397b81c17a49c771835666176def4452"
+    },
+    "git_status_before.txt": {
+      "bytes": 67,
+      "sha256": "b7223006cf87e96a09ecffe74c6f9e1366e176d8df60872174037e3e931ab877"
+    },
+    "metrics.json": {
+      "bytes": 127620,
+      "sha256": "872d0cbeaacb27494707b78464472cf24cb89272dce2ac71c96a5399132887e1"
+    },
+    "MODEL_FREEZE.json": {
+      "bytes": 19761,
+      "sha256": "9b36a74f9684ccb18b04d34f96578e435d641530c31a02c36afaf7bda04a378d"
+    },
+    "neural_coefficients.png": {
+      "bytes": 240310,
+      "sha256": "42192681cd08e9d2f1296a902b78cfeebbff91d1db1ee992440d7fa133e4c97c"
+    },
+    "neural_response.png": {
+      "bytes": 65322,
+      "sha256": "5e35609d1523eded547bd358d17edae77c9818a754cb58606f28fae1b7dae111"
+    },
+    "neural_weights.npz": {
+      "bytes": 11501,
+      "sha256": "ff70f04c32a24a3a98c821c7c8762b9906ba185121b122116323426ecbc20404"
+    },
+    "prepared_plan.json": {
+      "bytes": 67422,
+      "sha256": "41d3f25f1aa09c00780fb14bd4c11370748b163df94f00e08775c0186b6d2fd8"
+    },
+    "project_context/AGENTS.md": {
+      "bytes": 3613,
+      "sha256": "aca39ef9429983d54cca8d547755b0d5c49b6941bdbbbeebce94927816214b52"
+    },
+    "project_context/docs/NEURAL_PILOT.md": {
+      "bytes": 7060,
+      "sha256": "126d9903ef765f1d70a9f25050015687473694c30c9809573ab512711325e1bb"
+    },
+    "project_context/pyproject.toml": {
+      "bytes": 587,
+      "sha256": "00e132cd6fdd3511c01c0d85e1e0211a5e686d5be14f4fa144af8c7fea071ce9"
+    },
+    "project_context/README.md": {
+      "bytes": 5268,
+      "sha256": "3a3fd2fb5a2007a7035fb4b365425e64bd8f09f7707c118fb4d5147adc521ade"
+    },
+    "project_context/workspace_AGENTS.md": {
+      "bytes": 1258,
+      "sha256": "b07f53e0cbc1e62977a3a12a3ecc25039a57cc21138cda2c173ba153f7879d3d"
+    },
+    "provenance.json": {
+      "bytes": 8200,
+      "sha256": "4d25aa7280a38b4c7c9aa52924aaaaf9432df77acaa9196f9be28ce0164208fb"
+    },
+    "report.md": {
+      "bytes": 12312,
+      "sha256": "ece5eac82b866f1d7c4504a262457b66a783f8e6aca47632ace72f43af5ce890"
+    },
+    "resource_accounting.json": {
+      "bytes": 2640,
+      "sha256": "fc2a0c09d2b5fa9c5b81bb85124afeebc92a7e3452f09c3ee125dedc6a8bf87d"
+    },
+    "source_manifest.json": {
+      "bytes": 3115,
+      "sha256": "1333573f7de1f21f41e7f412bacd8d78242b5ef95908e209043e9365cce2147b"
+    },
+    "state.json": {
+      "bytes": 63340,
+      "sha256": "dd3805386299ef57b58800fa70171ecead9cdd62425ae0544131f2d03d27bb1d"
+    },
+    "symbolic_candidates.csv": {
+      "bytes": 29174,
+      "sha256": "f218596ef42a5de2f95bb33bf4518cc78953c5b6bc388c97840f03d658ad30c8"
+    },
+    "SYMBOLIC_FREEZE.json": {
+      "bytes": 89692,
+      "sha256": "2926110365346827f39c5ac19513ddb02fd6f06725ff0c7836d02993c78e7716"
+    },
+    "test_output.txt": {
+      "bytes": 2141,
+      "sha256": "95d403b699303b2ab14e225dfdf6bf7c1bacde5a4f0fa051173e5f8c1f19b066"
+    },
+    "training_history.json": {
+      "bytes": 17466,
+      "sha256": "d6e7a0181f60fc34c0faade0b7a6b13998f057d49e22aad9dcef4c5d1e5e554e"
+    },
+    "training_scales.json": {
+      "bytes": 471,
+      "sha256": "7de9010f40c5e9f5548f18c6bcb69341e7573b89e93a45a78a7627a84247a3fb"
+    }
+  }
+}

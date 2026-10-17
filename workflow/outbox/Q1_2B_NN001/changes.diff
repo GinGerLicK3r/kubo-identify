@@ -1,0 +1,1682 @@
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -11,8 +11,11 @@
+ Generate labels through the independent matrix/Kubo path. Construct geometry
+ from numerical projector differences. Learn coefficients in the fixed 12-term
+ energy/geometric library using LASSO and least-squares refits, then test frozen
+-coefficients on separate Hamiltonians. There is no trained neural network.
+-The user chose on 2026-10-16 to document this existing sparse model.
++coefficients on separate Hamiltonians. This remains the preserved sparse baseline.
++After the documentation request, the user explicitly requested neural learning
++of energy dependence on 2026-10-16. Q1_2B_NN001 implements that separate pilot:
++raw (Delta,Sx,Sy) enter a 3-32-32-4 coefficient network multiplying numerical
++geometry, without prescribed inverse-gap features in the neural loss.
+ 
+ ## Current evidence and authorization
+ 
+@@ -22,10 +25,17 @@
+ none are fresh tests for a newly tuned model. Preserve frozen Q1 outbox packets,
+ selection/exposure records, and the cumulative historical ledger.
+ 
+-The 2026-10-16 user request authorizes repository cleanup, documentation,
+-read-only evidence verification, GitHub publication, and a revised PDF. It does
+-not authorize a new physics sweep, refitting completed trials, or neural training.
+-Implement new scientific experiments only after an explicit user request.
++The earlier 2026-10-16 request authorized cleanup and sparse-model documentation.
++The later explicit request superseded its no-neural restriction for Q1_2B_NN001.
++That pilot completed one initialization, 4000 Adam updates and a fixed L-BFGS
++phase. Eight tests and 370 numerical checks passed, but new-test neural response
++errors were 2.23% and 1.73%, failing its 1% goal. Post-hoc symbolic fitting ranks
++Sx/Delta and -Sy/Delta highest for the first two channels; coefficient-recovery
++errors remain too large to claim reliable formula discovery. The result is
++READY_FOR_REVIEW, with all negative findings preserved. NN_H9/NN_H10 are now
++exposed and cannot be fresh tests after retuning. Do not repeat the completed
++pilot, spend its remaining allowance, or start a new experiment without a new
++explicit request. No prior scientific acceptance was added by this local run.
+ Do not run tests/test_q1*.py casually: these are accounted historical experiments.
+ Use python -m qgeom verify and tests/test_evidence.py for portable, read-only checks.
+ 
+@@ -37,6 +47,8 @@
+ - workflow/outbox/Q1_2B*: immutable results and exact executed-source snapshots.
+ - workflow/work/Q1_2B*: local historical working files, ignored by Git.
+ - docs/: current physics and usage; output/pdf/: current paper.
++- docs/NEURAL_PILOT.md: the separate neural method, limitations and saved-model usage.
++- workflow/outbox/Q1_2B_NN001/: frozen neural weights, metrics, plots and provenance.
+ 
+ Old instruction copies inside immutable evidence describe past execution only;
+ they do not override these current instructions or authorize reruns. The generic
+--- a/README.md
++++ b/README.md
+@@ -4,6 +4,15 @@
+ the Nguyen-Kozii conductivity manuscript. It learns a sparse geometric expression
+ from independently calculated two-band Kubo data. The GitHub repository keeps
+ its existing name, `GinGerLicK3r/kubo-identify`; the Python package is `qgeom`.
++
++The preserved sparse baseline below now has a separate, explicitly requested
++[neural coefficient-function pilot](docs/NEURAL_PILOT.md). Its network receives
++raw Delta, Sx and Sy, and learns four coefficient functions without supplied
++inverse-gap features. The first frozen neural test errors are **2.23% and 1.73%**;
++the 1% target was not met. Post-training symbolic fitting suggests the expected
++Sx/Delta and -Sy/Delta structures but does not establish reliable coefficient
++recovery. See its [report](workflow/outbox/Q1_2B_NN001/report.md) and
++[return package](workflow/outbox/Q1_2B_NN001_return.zip).
+ 
+ ## Physics and learned expression
+ 
+@@ -16,7 +25,8 @@
+ Independent projector differences supply geometry; energy-dependent weights
+ combine with four metric/derivative blocks to form 12 candidate columns.
+ LASSO selects support, then ordinary least squares refits its coefficients.
+-There is **no neural network** in this completed experiment.
++There is no neural network in this completed **sparse baseline**. The later
++neural pilot and its distinct results are documented separately above.
+ 
+ The measured expression, frozen before the final test, is
+ 
+@@ -59,7 +69,7 @@
+ & $qgeomPython -m unittest discover -s tests -p test_evidence.py -v
+ ```
+ 
+-`summary` displays the saved model and split results. `verify` checks frozen
++`summary` displays the saved sparse model and split results. `verify` checks frozen
+ packet hashes, recomputes residuals from saved sufficient statistics, checks
+ saved witness predictions and retained source definitions, and reports current
+ exposure. Neither command solves Hamiltonians, fits coefficients, or alters
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -15,6 +15,7 @@
+ 
+ [project.optional-dependencies]
+ plots = ["matplotlib"]
++neural = ["torch>=2.7", "matplotlib"]
+ 
+ [tool.setuptools.packages.find]
+ where = ["src"]
+--- a/scripts/run_task.py
++++ b/scripts/run_task.py
+@@ -19,6 +19,9 @@
+ 
+ 
+ TASKS = {
++    'Q1_2B_NN001': dict(task_seconds=240, command_seconds=180, project_seconds=600,
++                     repair_cycles=1, ticket_hash="16c5f4caa22c147c855b59a6a1b176a59ec66b20fc9cc162986d973bbaacda8d",
++                     test_pattern="test_q1_neural.py", plot_script=None),
+     'Q1_2B_T006': dict(task_seconds=45, command_seconds=30, project_seconds=600,
+                      repair_cycles=1, ticket_hash="f6868b4eab23217a2441c95f3ddf476e7f8670aceefa7b21da7b1bb954f649cb",
+                      test_pattern="test_q1_finaltest.py", plot_script=None),
+--- /dev/null
++++ b/src/qgeom/q1_neural.py
+@@ -0,0 +1,292 @@
++"""Bounded single-initialization neural pilot with freeze-before-test protocol."""
++import copy
++import csv
++from datetime import datetime,timezone
++import hashlib
++import json
++import math
++import os
++from pathlib import Path
++import platform
++import sys
++import time
++import traceback
++
++import numpy as np
++import torch
++from . import q1_neural_data as data
++from .q1_neural_model import CoefficientNetwork,response,training_scales,original_coefficients,save_weights,load_weights
++
++ROOT=Path(__file__).resolve().parents[2];TASK='Q1_2B_NN001';WORK=ROOT/'workflow/work'/TASK
++def read(p):return json.loads(p.read_text(encoding='utf-8'))
++def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
++def write(p,value):
++    temp=p.with_suffix(p.suffix+'.tmp');temp.write_text(json.dumps(value,indent=2,allow_nan=False)+'\n',encoding='utf-8');os.replace(temp,p)
++def exclusive(p,value):
++    with p.open('x',encoding='utf-8') as f:
++        json.dump(value,f,indent=2,allow_nan=False);f.write('\n');f.flush();os.fsync(f.fileno())
++
++
++def spectral_error(pred,label):
++    diff=pred-label;den=float(np.linalg.norm(label))
++    return dict(relative_l2=float(np.linalg.norm(diff)/den) if den else None,absolute_l2=float(np.linalg.norm(diff)),
++                absolute_rms=float(np.sqrt(np.mean(np.abs(diff)**2))),maximum_absolute=float(np.max(np.abs(diff))),
++                reference_l2=den,mean_residual=[float(diff.real.mean()),float(diff.imag.mean())])
++
++
++class TrainingWindow(Exception):pass
++
++
++class Evaluation:
++    def __init__(self,output):
++        self.output=Path(output);self.plan=read(WORK/'prepared_plan.json');self.cfg=self.plan['config'];self.case=None
++        self.m=dict(task_id=TASK,complete=False,stop_reason=None,required_failures=[],checks=[],datasets=[],
++                    solver_calls=0,cache_reuses=0,adam_updates=0,lbfgs_closures=0,history=[],cases={},
++                    network_initializations_for_training=1,hyperparameter_trials=1,trained_neural_network=False,
++                    formula_used_in_loss=False,coefficient_targets_used=False,fresh_test_exposed=[],
++                    versions=dict(python=platform.python_version(),numpy=np.__version__,torch=torch.__version__,platform=platform.platform()))
++        self.arrays={}
++
++    def event(self,event,**extra):
++        with (WORK/'events.jsonl').open('a',encoding='utf-8') as f:
++            f.write(json.dumps(dict(utc=datetime.now(timezone.utc).isoformat(),task_id=TASK,
++                                   command_id=os.environ['QGEOM_ACCOUNTED_RUN'],event=event,case_id=self.case,**extra))+'\n')
++            f.flush();os.fsync(f.fileno())
++
++    def flush(self):write(self.output/'metrics.json',self.m)
++
++    def check(self,name,value,limit=1e-10,strict=False):
++        passed=bool(np.isfinite(value) and (value<limit if strict else value<=limit))
++        item=dict(case_id=self.case,name=name,value=float(value) if np.isfinite(value) else None,
++                  nonfinite=None if np.isfinite(value) else str(value),limit=limit,strict=strict,status='PASS' if passed else 'FAIL')
++        self.m['checks'].append(item)
++        if not passed:
++            self.m['required_failures'].append(item);raise RuntimeError('NUMERICAL_QUALITY_STOP: '+name)
++
++    def initialize(self):
++        assert os.environ.get('QGEOM_TASK_ID')==TASK and os.environ.get('QGEOM_ACCOUNTED_RUN')
++        state=read(ROOT/'workflow/state.json');assert state['active_task_id']==TASK and TASK in state['authorized_task_ids']
++        for p,h in self.plan['input_sha256'].items():assert sha(ROOT/p)==h,p
++        for p,h in self.plan['protected_sha256'].items():assert sha(ROOT/p)==h,p
++        assert sha(ROOT/f'configs/{TASK}.json')==self.plan['config_sha256']
++        assert sha(ROOT/f'workflow/inbox/{TASK}.md')==self.plan['ticket_sha256']
++        torch.set_num_threads(2);torch.set_num_interop_threads(1);torch.use_deterministic_algorithms(True)
++        self.m['threads']=dict(torch_intra=torch.get_num_threads(),torch_inter=torch.get_num_interop_threads(),
++            environment={k:os.environ.get(k) for k in ('OMP_NUM_THREADS','OMP_THREAD_LIMIT','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','VECLIB_MAXIMUM_THREADS','NUMEXPR_NUM_THREADS','BLIS_NUM_THREADS')})
++        assert all(v=='2' for v in self.m['threads']['environment'].values())
++        paths=[p.relative_to(ROOT).as_posix() for p in (ROOT/'src/qgeom').glob('*.py')]
++        paths += ['tests/test_q1_neural.py','scripts/run_task.py','scripts/run_support.py','scripts/prepare_q1_neural.py',f'configs/{TASK}.json',f'workflow/inbox/{TASK}.md']
++        self.plan['executed_source_sha256']={p:sha(ROOT/p) for p in sorted(paths)}
++        if (WORK/'evaluation_plan.json').exists():
++            saved=read(WORK/'evaluation_plan.json')
++            assert saved['config']==self.cfg and saved['input_sha256']==self.plan['input_sha256']
++            assert not (WORK/'MODEL_FREEZE.json').exists(),'A frozen neural model cannot be retrained in this pilot'
++            self.event('IMPLEMENTATION_REPAIR_PRESERVES_PLAN',current_source_sha256=self.plan['executed_source_sha256'])
++        else:
++            assert not (WORK/'events.jsonl').exists()
++            exclusive(WORK/'evaluation_plan.json',self.plan)
++            (WORK/'evaluation_plan.sha256').write_text(sha(WORK/'evaluation_plan.json')+'\n',encoding='utf-8')
++            self.event('PLAN_FROZEN_BEFORE_DATA',sha256=sha(WORK/'evaluation_plan.json'),new_test_ids=self.cfg['splits']['fresh_test'])
++        write(self.output/'source_manifest.json',self.plan['executed_source_sha256'])
++        # Tiny implementation checks occur before any new physical outcome.
++        torch.manual_seed(self.cfg['seed'])
++        z=torch.randn(2,3,dtype=torch.float64,requires_grad=True)
++        b=torch.randn(2,4,dtype=torch.float64);net=CoefficientNetwork()
++        assert torch.autograd.gradcheck(lambda a:response(net(a),b),(z,),eps=1e-6,atol=1e-5,rtol=1e-4)
++        self.check('head_autograd_gradcheck',0,0)
++        c=torch.randn(2,4,dtype=torch.float64,requires_grad=True)
++        response(c,b).sum().backward();self.check('head_gradient_equals_geometry',float(torch.max(torch.abs(c.grad-b))),1e-12)
++        assert self.cfg['inputs']==['Delta','Sx','Sy'] and self.cfg['widths']==[3,32,32,4]
++        assert set(self.cfg['splits']['fresh_test']).isdisjoint({f'H{i}' for i in range(1,9)})
++        self.check('input_and_split_contract',0,0);self.flush()
++
++    def dataset(self,p):
++        cid=p['case_id'];self.case=cid
++        role=next(k for k,v in self.cfg['splits'].items() if cid in v)
++        if role=='fresh_test':
++            assert (WORK/'MODEL_FREEZE.json').exists() and (WORK/'SYMBOLIC_FREEZE.json').exists()
++        producing=['src/qgeom/q1_neural_data.py','src/qgeom/q1_kernel.py','src/qgeom/q1_geometry.py','src/qgeom/geometry.py','src/qgeom/physics.py','src/qgeom/q1_discovery_model.py']
++        provenance=dict(parameters=p,N=256,producing_sha256={f:sha(ROOT/f) for f in producing})
++        directory=WORK/'cache'/cid;ap=directory/'arrays.npz';mp=directory/'metadata.json'
++        prior=[json.loads(line) for line in (WORK/'events.jsonl').read_text(encoding='utf-8').splitlines()]
++        accessed=any(e['event']=='IMMINENT_DATA_ACCESS' and e['case_id']==cid for e in prior)
++        if directory.exists():assert accessed and ap.exists() and mp.exists(),'Incomplete dataset; no automatic repeated solve'
++        else:assert not accessed,'Previous solve exposure without valid cache'
++        self.event('IMMINENT_DATA_ACCESS',role=role,source='task_cache' if directory.exists() else 'new_evaluation',
++                   historically_exposed=role!='fresh_test',model_freeze_sha256=sha(WORK/'MODEL_FREEZE.json') if role=='fresh_test' else None)
++        if role=='fresh_test':self.m['fresh_test_exposed'].append(cid)
++        start=len(self.m['checks'])
++        if directory.exists():
++            meta=read(mp);assert meta['provenance']==provenance and meta['passed'] and sha(ap)==meta['sha256']
++            with np.load(ap,allow_pickle=False) as f:arrays={k:f[k] for k in f.files}
++            qa=meta['quality'];self.m['checks'].extend(meta['checks']);self.m['cache_reuses']+=1
++        else:
++            self.m['solver_calls']+=1
++            arrays,qa=data.generate(p,self.check)
++            if role!='fresh_test':
++                # Stored witness values are independent audit evidence, not training targets.
++                oldcfg=read(ROOT/'configs/Q1_2B_T005.json');ij=np.asarray(oldcfg['witness_indices']);ids=ij[:,0]*256+ij[:,1]
++                with np.load(ROOT/f'workflow/outbox/Q1_2B_T005/witnesses/{cid}.npz',allow_pickle=False) as old:
++                    self.check('saved_witness_label_match',float(np.max(np.abs(arrays['label'][ids]-old['Y_K']))),1e-12)
++                    raw=arrays['raw'][ids];basis=arrays['geometry'][ids]
++                    self.check('saved_witness_raw_match',float(np.max(np.abs(raw-np.column_stack((old['gap'],old['Sx'],old['Sy']))))),1e-12)
++                    # Only this QA reconstructs the OLD library; it never reaches the NN.
++                    legacy=np.column_stack([block*weight for block in (raw[:,1]*basis[:,0],raw[:,2]*basis[:,1],basis[:,2],basis[:,3]) for weight in (1/raw[:,0],np.ones(len(ids)),raw[:,0])])
++                    self.check('saved_witness_geometry_match',float(np.max(np.abs(legacy-old['X_FD']))),1e-12)
++            directory.mkdir(parents=True)
++            np.savez_compressed(ap,**arrays)
++            meta=dict(provenance=provenance,quality=qa,checks=self.m['checks'][start:],passed=True,sha256=sha(ap),
++                      arrays={k:dict(shape=list(v.shape),dtype=str(v.dtype)) for k,v in arrays.items()})
++            exclusive(mp,meta)
++        self.arrays[cid]=arrays
++        self.m['datasets'].append(dict(case_id=cid,role=role,rows=len(arrays['label']),cache_path=ap.relative_to(ROOT).as_posix(),
++                                      sha256=sha(ap),metadata_path=mp.relative_to(ROOT).as_posix(),quality=qa,arrays=meta['arrays']))
++        self.event('DATA_ACCESS_COMPLETED',role=role);self.case=None;self.flush()
++
++    def validation(self,network,scales):
++        errors={}
++        for cid in self.cfg['splits']['validation']:
++            a=self.arrays[cid];c=original_coefficients(network,a['raw'],scales)
++            errors[cid]=spectral_error(np.sum(c*a['geometry'],axis=1),a['label'])
++        score=float(np.sqrt(np.mean([e['relative_l2']**2 for e in errors.values()])))
++        return score,errors
++
++    def train(self):
++        assert 'qgeom.q1_neural_post' not in sys.modules
++        training=[self.arrays[c] for c in self.cfg['splits']['training']]
++        raw=np.concatenate([a['raw'] for a in training]);basis=np.concatenate([a['geometry'] for a in training])
++        label=np.concatenate([a['label'].real for a in training])
++        scales=training_scales(raw,basis,label);self.scales=scales
++        for name in ('input_std','geometry_rms'):
++            self.check(name+'_positive',-float(min(scales[name])),0,strict=True)
++        self.check('target_scale_positive',-scales['target_rms'],0,strict=True)
++        write(self.output/'training_scales.json',dict(**scales,fitted_cases=self.cfg['splits']['training'],rows=len(raw)))
++        z=torch.from_numpy((raw-np.asarray(scales['input_mean']))/np.asarray(scales['input_std']))
++        g=torch.from_numpy(basis/np.asarray(scales['geometry_rms']));y=torch.from_numpy(label/scales['target_rms'])
++        torch.manual_seed(self.cfg['seed']);network=CoefficientNetwork()
++        rng=torch.Generator().manual_seed(self.cfg['seed'])
++        cfg=self.cfg['optimizer'];optimizer=torch.optim.Adam(network.parameters(),lr=cfg['learning_rate'])
++        best=float('inf');best_state=None;best_stage=None;best_update=0
++        started=time.perf_counter();wall=cfg['training_wall_seconds']
++        def validate(stage,update,loss):
++            nonlocal best,best_state,best_stage,best_update
++            score,errors=self.validation(network,scales)
++            row=dict(stage=stage,update=update,batch_normalized_mse=loss,validation_score=score,validation_errors=errors,
++                     training_elapsed_seconds=time.perf_counter()-started)
++            self.m['history'].append(row)
++            if score<best:
++                best=score;best_state=copy.deepcopy(network.state_dict());best_stage=stage;best_update=update
++                save_weights(WORK/'best_unfrozen_weights.npz',network)
++                write(WORK/'best_unfrozen_record.json',row)
++            self.flush()
++            print(f'{stage} update={update} validation_R={score:.7g} elapsed={row["training_elapsed_seconds"]:.2f}s',flush=True)
++        self.event('NEURAL_TRAINING_START',training_cases=self.cfg['splits']['training'],initializations=1)
++        validate('initial',0,None)
++        for step in range(1,cfg['adam_steps']+1):
++            if time.perf_counter()-started>=wall:
++                self.m['training_window_reached']=True;break
++            ids=torch.randint(len(y),(cfg['batch_size'],),generator=rng)
++            lr=cfg['final_learning_rate']+(cfg['learning_rate']-cfg['final_learning_rate'])*0.5*(1+math.cos(math.pi*(step-1)/cfg['adam_steps']))
++            for group in optimizer.param_groups:group['lr']=lr
++            optimizer.zero_grad(set_to_none=True)
++            loss=torch.mean((response(network(z[ids]),g[ids])-y[ids])**2)
++            if not torch.isfinite(loss):raise RuntimeError('Nonfinite neural training loss')
++            loss.backward();optimizer.step();self.m['adam_updates']=step
++            if step%cfg['validation_interval']==0 or step==cfg['adam_steps']:
++                validate('adam',step,float(loss.detach()))
++        # The fixed second phase starts from the best validation checkpoint.
++        network.load_state_dict(best_state)
++        count=cfg['lbfgs_rows']//len(training)
++        ids=np.concatenate([np.linspace(i*65536,(i+1)*65536-1,count,dtype=int) for i in range(len(training))])
++        zz,gg,yy=z[ids],g[ids],y[ids]
++        lbfgs=torch.optim.LBFGS(network.parameters(),lr=1.,max_iter=cfg['lbfgs_max_iter'],max_eval=cfg['lbfgs_max_eval'],
++                                history_size=cfg['lbfgs_history_size'],line_search_fn='strong_wolfe',tolerance_grad=1e-10,tolerance_change=1e-12)
++        def closure():
++            if time.perf_counter()-started>=wall:raise TrainingWindow()
++            lbfgs.zero_grad(set_to_none=True)
++            loss=torch.mean((response(network(zz),gg)-yy)**2)
++            if not torch.isfinite(loss):raise RuntimeError('Nonfinite L-BFGS loss')
++            loss.backward();self.m['lbfgs_closures']+=1
++            return loss
++        try:
++            lbfgs.step(closure);validate('lbfgs',self.m['adam_updates'],None)
++        except TrainingWindow:
++            self.m['training_window_reached']=True
++        network.load_state_dict(best_state);network.eval();self.network=network
++        self.m.update(training_seconds=time.perf_counter()-started,best_validation_score=best,best_stage=best_stage,best_update=best_update,
++                      trained_neural_network=True,parameter_count=sum(p.numel() for p in network.parameters()))
++        save_weights(self.output/'neural_weights.npz',network)
++        freeze=dict(task_id=TASK,weights_sha256=sha(self.output/'neural_weights.npz'),scales=scales,
++            architecture=dict(widths=[3,32,32,4],activation='tanh',dtype='float64',inputs=self.cfg['inputs'],geometry=self.cfg['geometry']),
++            best_stage=best_stage,best_update=best_update,validation_score=best,selection='lowest equal-H validation R only',
++            history=self.m['history'],plan_sha256=sha(WORK/'evaluation_plan.json'),
++            source_comparison_performed=False,fresh_test_outcomes_seen=False)
++        exclusive(WORK/'MODEL_FREEZE.json',freeze);write(self.output/'MODEL_FREEZE.json',freeze)
++        self.m['model_freeze_sha256']=sha(WORK/'MODEL_FREEZE.json')
++        self.event('NEURAL_MODEL_FROZEN',sha256=self.m['model_freeze_sha256'],weights_sha256=freeze['weights_sha256'])
++        loaded=load_weights(self.output/'neural_weights.npz')
++        probe=raw[::4096]
++        self.check('checkpoint_reload_exact',float(np.max(np.abs(original_coefficients(network,probe,scales)-original_coefficients(loaded,probe,scales)))),0)
++        self.flush()
++
++    def post_freeze(self):
++        assert sha(WORK/'MODEL_FREEZE.json')==self.m['model_freeze_sha256']
++        from . import q1_neural_post as post
++        self.event('SYMBOLIC_DISTILLATION_AFTER_NEURAL_FREEZE')
++        self.symbolic=post.distill(self.network,self.scales,[self.arrays[c] for c in self.cfg['splits']['training']],
++                                   [self.arrays[c] for c in self.cfg['splits']['validation']],self.cfg['symbolic'])
++        exclusive(WORK/'SYMBOLIC_FREEZE.json',self.symbolic);write(self.output/'SYMBOLIC_FREEZE.json',self.symbolic)
++        self.m['symbolic_freeze_sha256']=sha(WORK/'SYMBOLIC_FREEZE.json')
++        self.event('SYMBOLIC_CHOICES_FROZEN',sha256=self.m['symbolic_freeze_sha256'])
++        self.event('SOURCE_DIAGNOSTICS_BEGIN_AFTER_FREEZES')
++        for cid in self.cfg['splits']['training']+self.cfg['splits']['validation']:self.evaluate_case(cid,post)
++        for p in self.cfg['models']:
++            if p['case_id'] in self.cfg['splits']['fresh_test']:
++                self.dataset(p);self.evaluate_case(p['case_id'],post)
++        for field in ('model','symbolic'):
++            assert sha(WORK/(field.upper()+'_FREEZE.json'))==self.m[field+'_freeze_sha256']
++        self.m['validation_goal_met']=all(self.m['cases'][c]['neural']['relative_l2']<0.01 for c in self.cfg['splits']['validation'])
++        self.m['fresh_test_goal_met']=all(self.m['cases'][c]['neural']['relative_l2']<0.01 for c in self.cfg['splits']['fresh_test'])
++        self.m['distilled_test_goal_met']=all(self.m['cases'][c]['distilled']['relative_l2']<0.01 for c in self.cfg['splits']['fresh_test'])
++        samples=np.concatenate(self.samples)
++        with (self.output/'coefficient_samples.csv').open('w',encoding='utf-8',newline='') as f:
++            writer=csv.writer(f);writer.writerow(['case_id','Delta','Sx','Sy']+[f'source_C{j}' for j in range(4)]+[f'neural_C{j}' for j in range(4)]+[f'distilled_C{j}' for j in range(4)])
++            for cid,sample in self.sample_by_case:
++                writer.writerows([[cid]+row.tolist() for row in sample])
++        post.plots(self.output,self.m['history'],self.m['cases'],samples)
++
++    def evaluate_case(self,cid,post):
++        self.case=cid;self.event('FROZEN_PREDICTION_INSPECTION')
++        a=self.arrays[cid];coef=original_coefficients(self.network,a['raw'],self.scales)
++        dist=post.distilled_coefficients(a['raw'],self.symbolic);source=post.source_coefficients(a['raw'])
++        predictions=dict(neural=np.sum(coef*a['geometry'],axis=1),distilled=np.sum(dist*a['geometry'],axis=1),source_FD=np.sum(source*a['geometry'],axis=1))
++        record={name:spectral_error(pred,a['label']) for name,pred in predictions.items()}
++        record['coefficient_diagnostics']=post.coefficient_diagnostic(a['raw'],a['geometry'],a['label'],coef)
++        self.m['cases'][cid]=record
++        indices=np.linspace(0,len(coef)-1,1024,dtype=int)
++        sample=np.column_stack((a['raw'][indices],source[indices],coef[indices],dist[indices]))
++        self.samples.append(sample);self.sample_by_case.append((cid,sample))
++        np.savez_compressed(self.output/f'predictions_{cid}.npz',**predictions)
++        self.case=None;self.flush()
++
++    def run(self):
++        self.samples=[];self.sample_by_case=[]
++        try:
++            self.initialize()
++            for p in self.cfg['models']:
++                if p['case_id'] not in self.cfg['splits']['fresh_test']:self.dataset(p)
++            self.train();self.post_freeze()
++            for p,h in self.plan['protected_sha256'].items():assert sha(ROOT/p)==h,p
++            for p,h in self.plan['input_sha256'].items():assert sha(ROOT/p)==h,p
++            self.check('exact_dataset_count',abs(len(self.m['datasets'])-8),0)
++            self.m['complete']=True
++            self.event('PILOT_COMPLETE',fresh_test_outcomes_now_exposed=self.m['fresh_test_exposed'],fresh_for_later_retuning=False)
++        except Exception as exc:
++            self.m.update(stop_reason='NUMERICAL_QUALITY_STOP' if self.m['required_failures'] else 'IMPLEMENTATION_ERROR',
++                          exception=repr(exc),traceback=traceback.format_exc())
++            if (WORK/'events.jsonl').exists():self.event('PILOT_STOPPED',reason=self.m['stop_reason'],error=repr(exc),exposure_permanent=True)
++        finally:self.flush()
++        return self.m
++
++
++def evaluate(output):return Evaluation(output).run()
+--- /dev/null
++++ b/src/qgeom/q1_neural_model.py
+@@ -0,0 +1,55 @@
++"""Unconstrained coefficient MLP. No inverse-gap, power library or source law."""
++import numpy as np
++import torch
++from torch import nn
++
++
++class CoefficientNetwork(nn.Module):
++    """Raw spectral inputs (Delta,Sx,Sy) -> four geometric coefficients."""
++    def __init__(self):
++        super().__init__()
++        self.layers=nn.Sequential(nn.Linear(3,32),nn.Tanh(),nn.Linear(32,32),nn.Tanh(),nn.Linear(32,4))
++        self.double()
++
++    def forward(self,z):
++        return self.layers(z)
++
++
++def response(coefficients,geometry):
++    """No additive response intercept; gradients flow through coefficients."""
++    return (coefficients*geometry).sum(dim=-1)
++
++
++def training_scales(raw,geometry,labels):
++    return dict(input_mean=raw.mean(axis=0).tolist(),input_std=raw.std(axis=0).tolist(),
++                geometry_rms=np.sqrt(np.mean(geometry**2,axis=0)).tolist(),
++                target_rms=float(np.sqrt(np.mean(labels**2))))
++
++
++def original_coefficients(network,raw,scales,chunk=8192):
++    values=[]
++    mean=np.asarray(scales['input_mean']);std=np.asarray(scales['input_std'])
++    conversion=scales['target_rms']/np.asarray(scales['geometry_rms'])
++    network.eval()
++    with torch.no_grad():
++        for start in range(0,len(raw),chunk):
++            z=torch.from_numpy(np.ascontiguousarray((raw[start:start+chunk]-mean)/std))
++            values.append(network(z).numpy()*conversion)
++    return np.concatenate(values)
++
++
++def save_weights(path,network):
++    # Numeric arrays only: loading never requires Python pickle execution.
++    np.savez_compressed(path,**{k:v.detach().cpu().numpy() for k,v in network.state_dict().items()})
++
++
++def load_weights(path):
++    network=CoefficientNetwork()
++    with np.load(path,allow_pickle=False) as arrays:
++        network.load_state_dict({k:torch.from_numpy(arrays[k].copy()) for k in arrays.files})
++    return network.eval()
++
++
++def predict(network,raw,geometry,scales):
++    """Inputs in original units; output is the reduced pointwise Kubo target."""
++    return np.sum(original_coefficients(network,raw,scales)*geometry,axis=1)
+--- /dev/null
++++ b/src/qgeom/q1_neural_data.py
+@@ -0,0 +1,88 @@
++"""Numerical neural-pilot data, retaining the accepted Q1 matrix/geometry paths.
++
++The two new case IDs use the same explicit Hamiltonian family. No historical
++evaluator or its whitelist is modified. Analytical metric quantities are QA only.
++"""
++import numpy as np
++from .q1_discovery_model import matrix
++from . import q1_kernel as kernel, q1_geometry as geometry
++from .physics import periodic_grid
++
++ALLOWED=('H1','H2','H3','H4','H5','H6','NN_H9','NN_H10')
++
++
++def matrices(x,y,p):
++    assert p['case_id'] in ALLOWED
++    s,tx,ty,u,v,m,zx,zy,zm,a,b,c=(p[k] for k in ('s','tx','ty','u','v','m','zx','zy','zm','a','b','c'))
++    sx,sy,sp,sm=np.sin(x),np.sin(y),np.sin(x+y),np.sin(x-y)
++    cx,cy,cp,cm=np.cos(x),np.cos(y),np.cos(x+y),np.cos(x-y)
++    return dict(
++        H=matrix(a*sx+b*sy+c*sp,s*(tx*sx+u*sp),s*(ty*sy+v*sm),s*(m+zx*cx+zy*cy+zm*cp)),
++        Jx=matrix(a*cx+c*cp,s*(tx*cx+u*cp),s*v*cm,s*(-zx*sx-zm*sp)),
++        Jy=matrix(b*cy+c*cp,s*u*cp,s*(ty*cy-v*cm),s*(-zy*sy-zm*sp)),
++        Hxx=matrix(-a*sx-c*sp,s*(-tx*sx-u*sp),-s*v*sm,s*(-zx*cx-zm*cp)),
++        Hxy=matrix(-c*sp,-s*u*sp,s*v*sm,-s*zm*cp))
++
++
++def analytic_geometry(x,y,p):
++    """Same normalized-d diagnostic as T005, extended to the two new IDs."""
++    s,tx,ty,u,v,m,zx,zy,zm=(p[k] for k in ('s','tx','ty','u','v','m','zx','zy','zm'))
++    d=s*np.stack((tx*np.sin(x)+u*np.sin(x+y),ty*np.sin(y)+v*np.sin(x-y),m+zx*np.cos(x)+zy*np.cos(y)+zm*np.cos(x+y)),axis=-1)
++    dx=s*np.stack((tx*np.cos(x)+u*np.cos(x+y),v*np.cos(x-y),-zx*np.sin(x)-zm*np.sin(x+y)),axis=-1)
++    dy=s*np.stack((u*np.cos(x+y),ty*np.cos(y)-v*np.cos(x-y),-zy*np.sin(y)-zm*np.sin(x+y)),axis=-1)
++    dxx=s*np.stack((-tx*np.sin(x)-u*np.sin(x+y),-v*np.sin(x-y),-zx*np.cos(x)-zm*np.cos(x+y)),axis=-1)
++    dxy=s*np.stack((-u*np.sin(x+y),v*np.sin(x-y),-zm*np.cos(x+y)),axis=-1)
++    dot=lambda a,b:np.sum(a*b,axis=-1,keepdims=True)
++    r=np.sqrt(dot(d,d));rx,ry=dot(d,dx)/r,dot(d,dy)/r
++    rxx=(dot(dx,dx)+dot(d,dxx)-rx*rx)/r;rxy=(dot(dx,dy)+dot(d,dxy)-rx*ry)/r
++    nx,ny=dx/r-d*rx/r**2,dy/r-d*ry/r**2
++    nxx=dxx/r-(2*dx*rx+d*rxx)/r**2+2*d*rx*rx/r**3
++    nxy=dxy/r-(dx*ry+dy*rx+d*rxy)/r**2+2*d*rx*ry/r**3
++    return dict(gxx=(dot(nx,nx)/4)[...,0],gxy=(dot(nx,ny)/4)[...,0],
++                dgxy=((dot(nxx,ny)+dot(nx,nxy))/4)[...,0],dygxx=(dot(nx,nxy)/2)[...,0])
++
++
++def generate(p,check):
++    """Exactly one eigensolve; check callbacks stop on any quality failure."""
++    assert p['case_id'] in ALLOWED
++    x,y=periodic_grid(256);base=matrices(x,y,p)
++    e,u=np.linalg.eigh(base['H']);base.update(energies=e,vectors=u)
++    gap=e[...,1]-e[...,0]
++    def compare(name,a,b):
++        denom=max(1.,float(np.max(np.abs(a))),float(np.max(np.abs(b))))
++        check(name,float(np.max(np.abs(a-b)))/denom,1e-10)
++    for k,v in base.items():check(k+'_finite',float(not np.all(np.isfinite(v))),0)
++    check('safe_gap',0.5-float(gap.min()),0)
++    check('occupied_below_mu',float(e[...,0].max()),0,strict=True)
++    check('empty_above_mu',-float(e[...,1].min()),0,strict=True)
++    for k in ('H','Jx','Jy','Hxx','Hxy'):compare(k+'_hermitian',base[k],kernel.dagger(base[k]))
++    compare('eigenpair',base['H']@u,u*e[...,None,:]);compare('orthonormal',kernel.dagger(u)@u,np.eye(2))
++    pp,qq=(kernel.projector(u[..., :,b]) for b in (0,1))
++    for label,a in (('P',pp),('Q',qq)):
++        compare(label+'_idempotent',a@a,a);compare(label+'_trace',kernel.trace(a),1);compare(label+'_hermitian',a,kernel.dagger(a))
++    compare('completeness',pp+qq,np.eye(2));compare('orthogonality',pp@qq,0)
++    direct=kernel.direct_derivative(base);ss=kernel.spectral_sums(base)
++    compare('Fxy_trace',direct['Fxy'],direct['Txy']);compare('Fyx_trace',direct['Fyx'],direct['Tyx'])
++    compare('F_conjugacy',direct['Fyx'],direct['Fxy'].conj())
++    fd=geometry.evaluate(u,2*np.pi/256)
++    fd['dygxx']=geometry.difference(fd['gxx'],2*np.pi/256,1)
++    for name,a in dict(Y_K=direct['Y_K'],**ss,**{k:fd[k] for k in ('gxx','gxy','dgxy','dygxx')}).items():
++        compare(name+'_imaginary',a,a.real)
++    diagnostic=analytic_geometry(x,y,p)
++    geometry_errors={}
++    for k in diagnostic:
++        diff=fd[k]-diagnostic[k];norm=float(np.linalg.norm(diagnostic[k]));rms=norm/256
++        err=float(np.linalg.norm(diff)/norm) if norm else None
++        geometry_errors[k]=dict(relative_l2=err,analytic_rms=rms,absolute_rms=float(np.sqrt(np.mean(np.abs(diff)**2))))
++        if rms<=1e-12:
++            check(k+'_absolute_rms',geometry_errors[k]['absolute_rms'],1e-10)
++            check(k+'_absolute_max',float(np.max(np.abs(diff))),1e-10)
++        else:check(k+'_relative',err,0.0075,strict=True)
++    # No reciprocal or energy/geometric products occur in these NN inputs.
++    raw=np.stack((gap,ss['Sx'].real,ss['Sy'].real),axis=-1).reshape(-1,3)
++    basis=np.stack([fd[k].real for k in ('gxy','gxx','dgxy','dygxx')],axis=-1).reshape(-1,4)
++    labels=direct['Y_K'].reshape(-1)
++    arrays=dict(raw=raw,geometry=basis,label=labels)
++    for k,v in arrays.items():check(k+'_finite',float(not np.all(np.isfinite(v))),0)
++    check('label_nonzero',-float(np.linalg.norm(labels)),0,strict=True)
++    return arrays,dict(min_gap=float(gap.min()),occupied_max=float(e[...,0].max()),empty_min=float(e[...,1].min()),geometry_errors=geometry_errors)
+--- /dev/null
++++ b/src/qgeom/q1_neural_post.py
+@@ -0,0 +1,92 @@
++"""Interpretation AFTER neural freeze; never imported by the learning module."""
++import csv
++import itertools
++import numpy as np
++from .q1_neural_model import original_coefficients
++
++
++def monomial(raw,powers):
++    return np.prod(raw**np.asarray(powers)[None,:],axis=1)
++
++
++def distill(network,scales,training,validation,settings):
++    def sampled(data,number):
++        return data[np.linspace(0,len(data)-1,number,dtype=int)]
++    raw=sampled(np.concatenate([a['raw'] for a in training]),settings['train_rows'])
++    val=np.concatenate([sampled(a['raw'],settings['validation_rows_per_H']) for a in validation])
++    target=original_coefficients(network,raw,scales);vtarget=original_coefficients(network,val,scales)
++    powers=list(itertools.product(settings['gap_powers'],settings['sx_powers'],settings['sy_powers']))
++    candidates=[];chosen=[]
++    for column in range(4):
++        norm=float(np.linalg.norm(vtarget[:,column]));records=[]
++        for exponent in [None]+powers:
++            x=np.zeros(len(raw)) if exponent is None else monomial(raw,exponent)
++            vx=np.zeros(len(val)) if exponent is None else monomial(val,exponent)
++            c=float(x@target[:,column]/(x@x)) if x@x>0 else 0.
++            diff=c*vx-vtarget[:,column];absolute=float(np.linalg.norm(diff))
++            score=absolute/norm if norm else absolute
++            rec=dict(channel=column,powers=list(exponent) if exponent is not None else None,coefficient=c,
++                     train_rmse=float(np.sqrt(np.mean((c*x-target[:,column])**2))),
++                     validation_relative_l2=absolute/norm if norm else None,validation_absolute_l2=absolute,
++                     validation_reference_l2=norm,validation_rmse=float(np.sqrt(np.mean(diff**2))),score=score,
++                     adequate=bool(norm>0 and score<settings['relative_target']),
++                     complexity=sum(abs(p) for p in exponent) if exponent else 0)
++            candidates.append(rec);records.append(rec)
++        chosen.append(min(records,key=lambda r:(r['score'],r['complexity'])))
++    return dict(grammar='zero or c*Delta^p*Sx^a*Sy^b; this grammar is never an NN input',
++                fitted_to='Frozen NN coefficient outputs on TRAIN; selection uses validation NN outputs only',
++                candidate_count=len(candidates),candidates=candidates,chosen=chosen,
++                all_coefficients_adequate=all(c['adequate'] for c in chosen),
++                training_samples=raw.shape[0],validation_samples=val.shape[0])
++
++
++def distilled_coefficients(raw,record):
++    return np.column_stack([np.zeros(len(raw)) if c['powers'] is None else c['coefficient']*monomial(raw,c['powers']) for c in record['chosen']])
++
++
++def source_coefficients(raw):
++    """Known manuscript comparison only; forbidden in the neural loss."""
++    gap,sx,sy=raw.T
++    return np.column_stack((sx/gap,-sy/gap,-np.ones(len(raw)),np.zeros(len(raw))))
++
++
++def coefficient_diagnostic(raw,basis,label,learned):
++    source=source_coefficients(raw);labelnorm=np.linalg.norm(label)
++    results=[]
++    for j in range(4):
++        diff=learned[:,j]-source[:,j];norm=np.linalg.norm(source[:,j])
++        results.append(dict(channel=j,relative_l2=float(np.linalg.norm(diff)/norm) if norm else None,
++            absolute_rms=float(np.sqrt(np.mean(diff**2))),maximum_absolute=float(np.max(np.abs(diff))),
++            source_rms=float(np.sqrt(np.mean(source[:,j]**2))),learned_rms=float(np.sqrt(np.mean(learned[:,j]**2))),
++            response_contribution_error=float(np.linalg.norm(basis[:,j]*diff)/labelnorm)))
++    return results
++
++
++def plots(output,history,case_errors,samples):
++    import matplotlib
++    matplotlib.use('Agg')
++    import matplotlib.pyplot as plt
++    fig,axes=plt.subplots(1,2,figsize=(11,4.1))
++    axes[0].semilogy([h['update'] for h in history],[h['validation_score'] for h in history],'o-',ms=3)
++    axes[0].set(xlabel='Adam update (final point includes L-BFGS)',ylabel='Validation relative L2',title='One neural training run')
++    names=list(case_errors);values=[100*case_errors[c]['neural']['relative_l2'] for c in names]
++    axes[1].bar(names,values,color=['#476d92']*6+['#be6b36']*2)
++    axes[1].axhline(1.,color='black',ls='--',label='1% evaluation target')
++    axes[1].set(ylabel='Pointwise response error (%)',title='Frozen model, full N256 grids')
++    axes[1].tick_params(axis='x',rotation=40);axes[1].legend(fontsize=8)
++    fig.tight_layout();fig.savefig(output/'neural_response.png',dpi=150);plt.close(fig)
++    fig,axes=plt.subplots(2,2,figsize=(9,7))
++    labels=['Sx / Delta','-Sy / Delta','-1','0']
++    subset=samples[::max(1,len(samples)//2000)]
++    for j,ax in enumerate(axes.ravel()):
++        sx=subset[:,3+j];ny=subset[:,7+j]
++        if j<2:
++            ax.scatter(sx,ny,s=3,alpha=.25)
++            lo=min(sx.min(),ny.min());hi=max(sx.max(),ny.max());ax.plot([lo,hi],[lo,hi],'k--',lw=1)
++            ax.set_xlabel('Manuscript coefficient (diagnostic only)')
++        else:
++            ax.scatter(subset[:,0],ny,s=3,alpha=.25);ax.axhline(-1 if j==2 else 0,color='black',ls='--')
++            ax.set_xlabel('Delta')
++        ax.set_ylabel('Learned coefficient');ax.set_title(f'Channel {j+1}; comparison {labels[j]}')
++    fig.suptitle('Coefficient recovery is distinct from response accuracy')
++    fig.tight_layout();fig.savefig(output/'neural_coefficients.png',dpi=150);plt.close(fig)
+--- /dev/null
++++ b/tests/test_q1_neural.py
+@@ -0,0 +1,120 @@
++"""One accounted neural batch; tests inspect its saved outputs and contracts."""
++import ast
++import json
++import os
++from pathlib import Path
++import unittest
++from unittest.mock import patch
++import numpy as np
++import torch
++from qgeom import q1_neural
++from qgeom.q1_neural_model import load_weights,original_coefficients,training_scales
++
++
++class NeuralPilot(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.output=Path(os.environ['QGEOM_OUTPUT_DIR'])
++        with patch.object(np.linalg,'eigh',wraps=np.linalg.eigh) as eigensolver:
++            cls.metrics=q1_neural.evaluate(cls.output)
++            cls.solves=eigensolver.call_count
++
++    def test_01_complete_and_numerically_valid(self):
++        m=self.metrics
++        self.assertTrue(m['complete'],m.get('traceback'))
++        self.assertFalse(m['required_failures'])
++        self.assertIsNone(m['stop_reason'])
++        self.assertEqual(self.solves,m['solver_calls'])
++        self.assertEqual(m['solver_calls']+m['cache_reuses'],8)
++        self.assertEqual(len(m['datasets']),8)
++        self.assertTrue(all(d['rows']==65536 for d in m['datasets']))
++
++    def test_02_network_has_raw_inputs_and_no_formula_training_import(self):
++        model=q1_neural.ROOT/'src/qgeom/q1_neural_model.py'
++        source=model.read_text(encoding='utf-8');tree=ast.parse(source)
++        imports=[n.module for n in ast.walk(tree) if isinstance(n,ast.ImportFrom)]
++        self.assertNotIn('q1_neural_post',imports)
++        self.assertNotIn('q1_discovery_fit',imports)
++        freeze=q1_neural.read(q1_neural.WORK/'MODEL_FREEZE.json')
++        self.assertEqual(freeze['architecture']['inputs'],['Delta','Sx','Sy'])
++        self.assertEqual(freeze['architecture']['widths'],[3,32,32,4])
++        self.assertFalse(self.metrics['formula_used_in_loss'])
++        self.assertFalse(self.metrics['coefficient_targets_used'])
++        self.assertEqual(self.metrics['network_initializations_for_training'],1)
++        self.assertGreater(self.metrics['adam_updates'],0)
++        self.assertLessEqual(self.metrics['adam_updates'],4000)
++
++    def test_03_train_only_scaling(self):
++        raw=[];basis=[];labels=[]
++        for cid in ('H1','H2','H3','H4'):
++            with np.load(q1_neural.WORK/'cache'/cid/'arrays.npz',allow_pickle=False) as f:
++                raw.append(f['raw']);basis.append(f['geometry']);labels.append(f['label'].real)
++        expected=training_scales(np.concatenate(raw),np.concatenate(basis),np.concatenate(labels))
++        saved=q1_neural.read(self.output/'training_scales.json')
++        self.assertEqual(saved['fitted_cases'],['H1','H2','H3','H4'])
++        self.assertEqual(saved['rows'],262144)
++        for key,value in expected.items():np.testing.assert_allclose(saved[key],value,rtol=1e-12,atol=0)
++
++    def test_04_checkpoint_and_response_reload(self):
++        freeze=q1_neural.read(q1_neural.WORK/'MODEL_FREEZE.json')
++        path=self.output/'neural_weights.npz'
++        self.assertEqual(q1_neural.sha(path),freeze['weights_sha256'])
++        network=load_weights(path)
++        for cid in ('H5','H6','NN_H9','NN_H10'):
++            with np.load(q1_neural.WORK/'cache'/cid/'arrays.npz',allow_pickle=False) as f:
++                raw=f['raw'][::1024];basis=f['geometry'][::1024]
++            prediction=np.sum(original_coefficients(network,raw,freeze['scales'])*basis,axis=1)
++            with np.load(self.output/f'predictions_{cid}.npz',allow_pickle=False) as f:
++                np.testing.assert_allclose(prediction,f['neural'][::1024],rtol=1e-11,atol=1e-14)
++
++    def test_05_selection_and_exposure_order(self):
++        events=[json.loads(line) for line in (q1_neural.WORK/'events.jsonl').read_text(encoding='utf-8').splitlines()]
++        self.assertEqual(events[0]['event'],'PLAN_FROZEN_BEFORE_DATA')
++        index=lambda event:next(i for i,e in enumerate(events) if e['event']==event)
++        model=index('NEURAL_MODEL_FROZEN');symbolic=index('SYMBOLIC_CHOICES_FROZEN')
++        self.assertLess(model,index('SYMBOLIC_DISTILLATION_AFTER_NEURAL_FREEZE'))
++        self.assertLess(model,symbolic)
++        self.assertLess(symbolic,index('SOURCE_DIAGNOSTICS_BEGIN_AFTER_FREEZES'))
++        first={}
++        for i,e in enumerate(events):
++            if e['event']=='IMMINENT_DATA_ACCESS':
++                first.setdefault(e['case_id'],i)
++                if e['case_id'] in ('NN_H9','NN_H10'):
++                    self.assertLess(symbolic,i);self.assertFalse(e['historically_exposed'])
++            if e['event']=='DATA_ACCESS_COMPLETED':self.assertLess(first[e['case_id']],i)
++        self.assertEqual(set(first),{'H1','H2','H3','H4','H5','H6','NN_H9','NN_H10'})
++        freeze=q1_neural.read(q1_neural.WORK/'MODEL_FREEZE.json')
++        best=min(freeze['history'],key=lambda h:h['validation_score'])
++        self.assertEqual(best['validation_score'],freeze['validation_score'])
++        self.assertEqual(best['stage'],freeze['best_stage'])
++
++    def test_06_frozen_errors_include_all_cases_and_negative_findings(self):
++        for cid,rec in self.metrics['cases'].items():
++            with np.load(q1_neural.WORK/'cache'/cid/'arrays.npz',allow_pickle=False) as f:label=f['label']
++            with np.load(self.output/f'predictions_{cid}.npz',allow_pickle=False) as f:
++                for name in ('neural','distilled','source_FD'):
++                    error=float(np.linalg.norm(f[name]-label)/np.linalg.norm(label))
++                    self.assertAlmostEqual(error,rec[name]['relative_l2'],places=13)
++        self.assertEqual(self.metrics['fresh_test_goal_met'],all(self.metrics['cases'][c]['neural']['relative_l2']<0.01 for c in ('NN_H9','NN_H10')))
++        self.assertEqual(len(self.metrics['cases']),8)
++
++    def test_07_symbolic_grammar_is_posthoc_and_complete(self):
++        d=q1_neural.read(q1_neural.WORK/'SYMBOLIC_FREEZE.json')
++        self.assertEqual(d['candidate_count'],184)
++        for channel,chosen in enumerate(d['chosen']):
++            records=[r for r in d['candidates'] if r['channel']==channel]
++            self.assertEqual(len(records),46)
++            self.assertEqual(chosen,min(records,key=lambda r:(r['score'],r['complexity'])))
++        self.assertEqual(q1_neural.sha(q1_neural.WORK/'SYMBOLIC_FREEZE.json'),self.metrics['symbolic_freeze_sha256'])
++
++    def test_08_thread_caps_cache_and_prior_evidence_immutable(self):
++        self.assertEqual(torch.get_num_threads(),2);self.assertEqual(torch.get_num_interop_threads(),1)
++        plan=q1_neural.read(q1_neural.WORK/'prepared_plan.json')
++        for path,h in plan['protected_sha256'].items():self.assertEqual(q1_neural.sha(q1_neural.ROOT/path),h,path)
++        for d in self.metrics['datasets']:
++            self.assertEqual(q1_neural.sha(q1_neural.ROOT/d['cache_path']),d['sha256'])
++        self.assertTrue((self.output/'neural_response.png').is_file())
++        self.assertTrue((self.output/'neural_coefficients.png').is_file())
++
++
++if __name__=='__main__':unittest.main()
+--- /dev/null
++++ b/scripts/prepare_q1_neural.py
+@@ -0,0 +1,71 @@
++"""Stdlib-only preparation of the explicitly requested neural pilot."""
++import csv
++import hashlib
++import importlib.metadata as metadata
++import json
++from pathlib import Path
++import shutil
++import subprocess
++
++ROOT=Path(__file__).resolve().parents[1]
++TASK='Q1_2B_NN001';WORK=ROOT/'workflow/work'/TASK
++def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
++def read(p):return json.loads(p.read_text(encoding='utf-8'))
++def write(p,x):p.write_text(json.dumps(x,indent=2)+'\n',encoding='utf-8')
++
++
++def main():
++    state=read(ROOT/'workflow/state.json')
++    assert TASK not in state['authorized_task_ids'] and not WORK.exists()
++    assert not (ROOT/'workflow/work/runner.lock').exists()
++    with (ROOT/'workflow/budget_ledger.csv').open(encoding='utf-8',newline='') as f:rows=list(csv.DictReader(f))
++    starts=[r['command_id'] for r in rows if r['status']=='STARTED'];ends=[r for r in rows if r['status']!='STARTED']
++    assert sorted(starts)==sorted(r['command_id'] for r in ends) and len(starts)==len(set(starts))
++    assert abs(sum(float(r['elapsed_seconds']) for r in ends)-state['cumulative_numerical_subprocess_seconds'])<1e-8
++    assert state['project_numerical_ceiling_seconds']==600
++    versions={name:metadata.version(name) for name in ('numpy','torch','scipy','matplotlib')}
++    WORK.mkdir()
++    for p in ('workflow/state.json','workflow/budget_ledger.csv','AGENTS.md','README.md','scripts/run_task.py','pyproject.toml'):
++        dest=WORK/'before'/p;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/p,dest)
++    git_files=subprocess.check_output(['git','ls-files','-z'],cwd=ROOT).decode().split('\0')
++    baseline={p:sha(ROOT/p) for p in git_files if p and (ROOT/p).is_file()}
++    write(WORK/'baseline_hashes.json',baseline)
++    (WORK/'git_status_before.txt').write_text(subprocess.check_output(['git','status','--short'],cwd=ROOT,text=True),encoding='utf-8')
++    old=read(ROOT/'configs/Q1_2B_T005.json')
++    new=[dict(case_id='NN_H9',s=1.03,tx=1.07,ty=0.94,u=0.11,v=-0.13,m=3.55,zx=0.86,zy=0.91,zm=0.16,a=0.12,b=-0.08,c=0.085),
++         dict(case_id='NN_H10',s=0.98,tx=0.93,ty=1.08,u=-0.16,v=0.14,m=3.7,zx=0.92,zy=0.82,zm=-0.19,a=-0.11,b=0.13,c=-0.075)]
++    config=dict(task_id=TASK,version='1.0',N=256,seed=20261016,models=old['models']+new,
++        splits=dict(training=['H1','H2','H3','H4'],validation=['H5','H6'],fresh_test=['NN_H9','NN_H10']),
++        inputs=['Delta','Sx','Sy'],geometry=['gxy','gxx','Dx_gxy','Dy_gxx'],widths=[3,32,32,4],activation='tanh',dtype='float64',
++        optimizer=dict(adam_steps=4000,batch_size=1024,learning_rate=0.003,final_learning_rate=0.0001,validation_interval=250,
++                       lbfgs_rows=16384,lbfgs_max_iter=100,lbfgs_max_eval=125,lbfgs_history_size=20,training_wall_seconds=120),
++        symbolic=dict(gap_powers=[-2,-1,0,1,2],sx_powers=[0,1,2],sy_powers=[0,1,2],train_rows=8192,validation_rows_per_H=4096,relative_target=0.05),
++        tolerances=dict(algebraic=1e-10,geometry_relative=0.0075,geometry_near_zero=1e-12,gap_minimum=0.5,response_goal=0.01),
++        limits=dict(task_seconds=240,command_seconds=180,project_seconds=600,workers=1,threads=2,repair_cycles=1),
++        historical_selection_sha256='8c04c93c1523cf8f651d6ea887e4efd66116d21ff2bf04a6a8b368fd8ceab4b4')
++    write(ROOT/f'configs/{TASK}.json',config)
++    inputs=['configs/Q1_2B_T005.json','workflow/outbox/Q1_2B_T005/SELECTION_FREEZE.json','workflow/outbox/Q1_2B_T005/metrics.json']
++    inputs += [f'workflow/outbox/Q1_2B_T005/witnesses/H{i}.npz' for i in range(1,7)]
++    assert sha(ROOT/inputs[1])==config['historical_selection_sha256']
++    protected={p:h for p,h in baseline.items() if p.startswith('src/qgeom/') or p.startswith('workflow/outbox/')}
++    plan=dict(task_id=TASK,config=config,config_sha256=sha(ROOT/f'configs/{TASK}.json'),
++        ticket_sha256=sha(ROOT/f'workflow/inbox/{TASK}.md'),input_sha256={p:sha(ROOT/p) for p in inputs},
++        protected_sha256=protected,versions_available=versions,prior_budget_seconds=state['cumulative_numerical_subprocess_seconds'],
++        prior_full_arrays='T005 records transient RAM only; four-point witnesses/statistics insufficient for nonlinear training',
++        new_test_outcomes_seen=False,default_input_choice='Raw Delta/Sx/Sy; optional clarification pending, no response before implementation')
++    # Scientific code hashes are sealed by the evaluator before any solve.
++    write(WORK/'prepared_plan.json',plan)
++    state['state_version']+=1;state['active_task_id']=TASK;state['authorized_task_ids'].append(TASK)
++    state['scientific_status']='AUTHORIZED_NOT_EXECUTED'
++    state['per_task_consumption'][TASK]=dict(numerical_subprocess_seconds=0,scientific_attempts=0,repair_cycles_consumed=0,
++        task_limit_seconds=240,command_limit_seconds=180,repair_cycle_limit=1,remaining_seconds=240,status='AUTHORIZED_NOT_EXECUTED')
++    state['decision_history'].append(dict(date='2026-10-16',actor='Wen',decision='AUTHORIZE_Q1_NEURAL_COEFFICIENT_PILOT',
++        source='Explicit request to implement neural learning without giving a specific energy-function shape; example Sx/Delta.',
++        supersedes='Prior documentation-only/no-neural restriction for this new pilot only',task_id=TASK,ticket_sha256=plan['ticket_sha256'],limits=config['limits']))
++    state['branches']['Q1_2B']['neural_pilot']=dict(task_id=TASK,status='AUTHORIZED_NOT_EXECUTED',prior_sparse_results_unchanged=True)
++    write(ROOT/'workflow/state.json',state)
++    print(json.dumps(dict(task_id=TASK,status='PREPARED',ticket_sha256=plan['ticket_sha256'],versions=versions,
++        project_remaining_seconds=600-state['cumulative_numerical_subprocess_seconds']),indent=2))
++
++
++if __name__=='__main__':main()
+--- /dev/null
++++ b/scripts/package_q1_neural.py
+@@ -0,0 +1,371 @@
++"""Stdlib-only packaging of the already executed neural pilot; no fitting."""
++import csv
++import difflib
++import hashlib
++import json
++from pathlib import Path
++import shutil
++import subprocess
++import zipfile
++
++ROOT=Path(__file__).resolve().parents[1];TASK='Q1_2B_NN001'
++WORK=ROOT/'workflow/work'/TASK;OUT=ROOT/'workflow/outbox'/TASK
++def read(p):return json.loads(p.read_text(encoding='utf-8'))
++def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
++def save(p,obj):
++    p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(obj,indent=2,allow_nan=False)+'\n',encoding='utf-8')
++def copy(p,dest):dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,dest)
++def size(p):return sum(f.stat().st_size for f in p.rglob('*') if f.is_file())
++
++
++def main():
++    assert not OUT.exists(),'Preserve existing return'
++    runs=list(WORK.glob('science-*'));controls=list(WORK.glob('controls-*'))
++    assert len(runs)==len(controls)==1
++    run=runs[0];m=read(run/'metrics.json');execution=read(run/'execution.json');control=read(controls[0]/'execution.json')
++    assert execution['status']=='PASSED' and control['status']=='CONTROL_VERIFIED'
++    assert m['complete'] and not m['required_failures'] and m['trained_neural_network']
++    assert 'Ran 8 tests' in (run/'test_output.txt').read_text(encoding='utf-8')
++    plan=read(WORK/'evaluation_plan.json');sources=read(run/'source_manifest.json')
++    for p,h in sources.items():assert sha(ROOT/p)==h,p
++    for p,h in plan['protected_sha256'].items():assert sha(ROOT/p)==h,p
++    assert sha(WORK/'MODEL_FREEZE.json')==m['model_freeze_sha256']
++    assert sha(WORK/'SYMBOLIC_FREEZE.json')==m['symbolic_freeze_sha256']
++    baseline=read(WORK/'baseline_hashes.json')
++    allowed={'AGENTS.md','README.md','pyproject.toml','scripts/run_task.py','workflow/state.json','workflow/budget_ledger.csv'}
++    for p,h in baseline.items():
++        if p not in allowed:assert sha(ROOT/p)==h,p
++    ledger=(ROOT/'workflow/budget_ledger.csv').read_bytes()
++    assert ledger.startswith((WORK/'before/workflow/budget_ledger.csv').read_bytes())
++    with (ROOT/'workflow/budget_ledger.csv').open(encoding='utf-8',newline='') as f:rows=list(csv.DictReader(f))
++    starts=[r['command_id'] for r in rows if r['status']=='STARTED'];ends=[r for r in rows if r['status']!='STARTED']
++    assert sorted(starts)==sorted(r['command_id'] for r in ends) and len(starts)==len(set(starts))
++    state=read(ROOT/'workflow/state.json');before=read(WORK/'before/workflow/state.json')
++    assert state['state_version']==25 and state['active_task_id']==TASK
++    assert abs(sum(float(r['elapsed_seconds']) for r in ends)-state['cumulative_numerical_subprocess_seconds'])<1e-8
++    OUT.mkdir()
++    for p in run.iterdir():
++        if p.is_file() and not p.name.startswith('predictions_'):copy(p,OUT/p.name)
++    for p in controls[0].iterdir():
++        if p.is_file():copy(p,OUT/'control_probe'/p.name)
++    for name in ('prepared_plan.json','evaluation_plan.json','evaluation_plan.sha256','MODEL_FREEZE.json','SYMBOLIC_FREEZE.json','events.jsonl','baseline_hashes.json','git_status_before.txt'):
++        copy(WORK/name,OUT/name)
++    for p in (WORK/'before').rglob('*'):
++        if p.is_file():copy(p,OUT/'before'/p.relative_to(WORK/'before'))
++    for p,h in sources.items():
++        copy(ROOT/p,OUT/'executed_source'/p);assert sha(OUT/'executed_source'/p)==h
++    for p in ('README.md','AGENTS.md','pyproject.toml','docs/NEURAL_PILOT.md'):
++        copy(ROOT/p,OUT/'project_context'/p)
++    copy(ROOT/'scripts/package_q1_neural.py',OUT/'administrative/package_q1_neural.py')
++    copy(ROOT.parent/'AGENTS.md',OUT/'project_context/workspace_AGENTS.md')
++    caches=[]
++    for d in m['datasets']:
++        path=ROOT/d['cache_path'];meta=ROOT/d['metadata_path']
++        assert sha(path)==d['sha256']
++        caches.append(dict(case_id=d['case_id'],role=d['role'],path=d['cache_path'],sha256=d['sha256'],bytes=path.stat().st_size,
++            metadata_path=d['metadata_path'],metadata_sha256=sha(meta),arrays=d['arrays']))
++        copy(meta,OUT/'cache_metadata'/(d['case_id']+'.json'))
++    full_predictions=[]
++    for p in sorted(run.glob('predictions_*.npz')):
++        full_predictions.append(dict(path=p.relative_to(ROOT).as_posix(),sha256=sha(p),bytes=p.stat().st_size,
++            fields=['neural','distilled','source_FD'],shape_per_field=[65536],dtype='float64',retained_locally=True))
++    save(OUT/'cache_manifest.json',dict(datasets=caches,full_prediction_vectors=full_predictions,
++        policy='Full caches and prediction vectors stay local; coefficients, errors, plots, exact weights and code are in the compact packet.'))
++    save(OUT/'training_history.json',m['history'])
++    with (OUT/'case_metrics.csv').open('w',encoding='utf-8',newline='') as f:
++        writer=csv.DictWriter(f,fieldnames=['case_id','role','representation','relative_l2','absolute_l2','absolute_rms','maximum_absolute','reference_l2'])
++        writer.writeheader()
++        for cid,rec in m['cases'].items():
++            role=next(k for k,v in plan['config']['splits'].items() if cid in v)
++            for rep in ('neural','distilled','source_FD'):
++                writer.writerow(dict(case_id=cid,role=role,representation=rep,**{k:rec[rep][k] for k in writer.fieldnames[3:]}))
++    symbolic=read(OUT/'SYMBOLIC_FREEZE.json')
++    with (OUT/'symbolic_candidates.csv').open('w',encoding='utf-8',newline='') as f:
++        writer=csv.DictWriter(f,fieldnames=list(symbolic['candidates'][0]));writer.writeheader();writer.writerows(symbolic['candidates'])
++    source_digest=hashlib.sha256(json.dumps(sources,sort_keys=True).encode()).hexdigest()
++    changed=[];diff=[]
++    tracked=['AGENTS.md','README.md','pyproject.toml','scripts/run_task.py']
++    added=['src/qgeom/q1_neural.py','src/qgeom/q1_neural_model.py','src/qgeom/q1_neural_data.py','src/qgeom/q1_neural_post.py',
++           'tests/test_q1_neural.py','scripts/prepare_q1_neural.py','scripts/package_q1_neural.py',
++           'configs/Q1_2B_NN001.json','workflow/inbox/Q1_2B_NN001.md','docs/NEURAL_PILOT.md']
++    for p in tracked+added:
++        old=WORK/'before'/p
++        old_lines=old.read_text(encoding='utf-8').splitlines(keepends=True) if old.exists() else []
++        diff.extend(difflib.unified_diff(old_lines,(ROOT/p).read_text(encoding='utf-8').splitlines(keepends=True),
++            fromfile='a/'+p if old.exists() else '/dev/null',tofile='b/'+p))
++        changed.append(dict(path=p,change='modified' if old.exists() else 'added',sha256_before=baseline.get(p),sha256_after=sha(ROOT/p)))
++    (OUT/'changes.diff').write_text(''.join(diff),encoding='utf-8')
++    task_spent=state['per_task_consumption'][TASK]['numerical_subprocess_seconds'];spent=state['cumulative_numerical_subprocess_seconds']
++    case_table=[]
++    for cid,r in m['cases'].items():
++        role=next(k for k,v in plan['config']['splits'].items() if cid in v)
++        case_table.append(f"| {cid} | {role} | {100*r['neural']['relative_l2']:.6f}% | {100*r['distilled']['relative_l2']:.6f}% | {100*r['source_FD']['relative_l2']:.6f}% |")
++    formula_names=['0.9423411544288105 Sx/Delta','-0.9902168083479062 Sy/Delta','-0.9980611663316925','-3.128769181945754e-5 Delta^2']
++    formula_table=[f"| C{i+1} | `{formula_names[i]}` | {100*c['validation_relative_l2']:.6f}% | {'PASS' if c['adequate'] else 'FAIL'} |" for i,c in enumerate(symbolic['chosen'])]
++    report=f'''# Return — Q1_2B_NN001, version 1.0
++
++Status: **READY_FOR_REVIEW — completed neural pilot with negative accuracy and coefficient-recovery findings.**
++Eight implementation tests and {len(m['checks'])} numerical checks passed. The neural
++1% validation/fresh-test goal was NOT met. Formula recovery is not established.
++No scientific checkpoint or Q1 stage was promoted.
++
++## 1. Authorized change and actual computation
++
++The user's 2026-10-16 request explicitly authorized neural learning without
++prescribing energy-function shapes, using Sx/Delta as an example. This superseded
++the previous documentation-only restriction for this pilot. The target remains
++the Nguyen–Kozii two-band reduced static interband q_x symmetric xy/yx pointwise
++Kubo coefficient. No retired absorption or generic-susceptibility task was used.
++
++One 3→32→32→4 tanh MLP with linear output (1,316 parameters) maps raw
++(Delta,Sx,Sy) to four coefficient functions. Its prediction is
++
++`Y_hat=C1*gxy + C2*gxx + C3*Dx(gxy) + C4*Dy(gxx)`.
++
++There is no supplied inverse gap, energy power/ratio, momentum coordinate,
++Hamiltonian ID, geometry input to the coefficient network, coefficient target,
++source-expression penalty, old sparse coefficient initialization, or additive
++response intercept. The four geometric structures remain supplied assumptions.
++Sx/Sy are energy derivatives; energies alone do not specify them.
++
++Exactly eight N256 eigensolves generated the new task inputs: H1–H4 training,
++H5–H6 validation, then NN_H9/NN_H10 as newly reserved tests. H1–H6 are already
++exposed; their previous full arrays were transient RAM only. They were rebuilt
++once because four saved witnesses and linear sufficient statistics cannot train
++this nonlinear model. The prior labels/raw quantities/geometry witnesses agree
++within 1e-12. No prior scientific evaluator, LASSO trial or H7/H8 solve was rerun.
++Full pointwise caches are now retained for reuse, with hashes and shape/dtype records.
++
++One initialization, seed 20261016, received {m['adam_updates']} Adam updates and
++{m['lbfgs_closures']} L-BFGS closure evaluations under the predeclared schedule.
++The final L-BFGS checkpoint won validation selection. Training took
++{m['training_seconds']:.9f} s within the accounted science subprocess. No repair,
++architecture search, retry after test exposure or threshold change occurred.
++
++## 2. Measured response accuracy
++
++Each R is ||prediction-complex Y_K||_2/||complex Y_K||_2 over all 65,536 points
++of one Hamiltonian. The denominator is the full vector norm, not a pointwise
++relative error. case_metrics.csv also gives absolute L2, RMS, maximum error and
++reference norm. Imaginary label residuals passed QA before fitting the real part.
++
++| Case | Role | Neural R | Post-hoc distilled R | Source expression with FD geometry R |
++|---|---|---:|---:|---:|
++{chr(10).join(case_table)}
++
++The equal-H validation neural score is {100*m['best_validation_score']:.6f}%.
++The two NEW test errors are 2.231728% and 1.730859%, above the fixed 1% target.
++These failures are preserved. The distilled expression's two response errors
++are approximately 0.33%, but that is a different frozen predictor, and it does
++not replace the neural test flag. The original LASSO model has separate evidence
++and its old H7/H8 results are not reused as fresh tests here.
++
++## 3. Coefficient-function interpretation
++
++After freezing neural weights and scales, the interpretation module fitted
++zero or one monomial c*Delta^p*Sx^a*Sy^b to TRAIN neural outputs, with p=-2,...,2
++and a,b=0,1,2. It ranked 46 candidates per coefficient using validation NEURAL
++outputs. This symbolic grammar is an explicit post-training assumption, never
++an input feature basis or teacher for the neural network. All 184 candidates
++and their errors are returned. Symbolic choices were frozen before test access.
++
++| Channel | Highest-ranked post-hoc formula | Discrepancy from validation NN outputs | <5% coefficient approximation |
++|---|---|---:|---|
++{chr(10).join(formula_table)}
++
++Thus Sx/Delta and -Sy/Delta are the preferred first-two term structures in this
++small grammar, but their 38.89% and 11.90% discrepancies mean that the network
++has not learned those coefficient functions accurately enough for reliable
++formula recovery. C3 is near -1. C4 retains a small spurious term; it was not
++rounded to zero. The distilled predictor is not a faithful compression of all
++four NN functions even though it happens to predict the held-out response better.
++
++The source comparison was evaluated only after both freezes and never entered
++the optimizers. metrics.json includes each channel's error against the source
++law on every case, plus geometry-weighted contribution error. The exact zero
++source channel uses absolute RMS/max; a relative coefficient error is undefined
++there and is recorded as null. `coefficient_samples.csv` saves 1024 deterministic
++rows per case containing raw inputs, source diagnostics, learned coefficients
++and distilled coefficients. It demonstrates the mismatch rather than hiding it.
++
++One scalar response constrains the sum of four flexible functions. A small
++response residual does not uniquely determine each function, particularly where
++a geometric contribution is weak or correlated. Optimization error and limited
++coefficient identifiability are both possible explanations; this single pilot
++does not isolate their relative importance. This is conditional coefficient
++learning in a known geometry basis, not unrestricted tensor discovery or proof.
++
++## 4. Independent numerical verification and implementation tests
++
++q1_kernel.py produces labels by differentiating the matrix Kubo expression,
++without geometric input. q1_geometry.py constructs projector differences; the
++additional metric derivative uses the same periodic central-difference rule.
++q1_neural_data.py extends the SAME Hamiltonian matrix family to the two new IDs,
++without weakening an old evaluator's whitelist. Analytical geometry is QA only.
++
++For all eight cases: finite arrays; gap >=0.5 and occupied/empty separation at
++mu=0; Hermitian/current, eigenpair, normalization and projector algebra;
++independent trace/amplitude contractions; and imaginary residuals <=1e-10.
++Geometry relative L2 <0.0075 uses the accepted N256 protocol, with absolute
++RMS/max <=1e-10 for analytic RMS <=1e-12. Full values and denominators appear in
++metrics.json and cache_metadata/. All {len(m['checks'])} checks passed.
++
++The eight tests share one batch. They verify the tiny head gradient and autograd
++gradient check before physics, raw-input contract, training-only scaling,
++checkpoint reload, validation-only selection, freeze/exposure chronology,
++all eight cases' saved full-vector errors, the complete symbolic search, two
++thread caps, cache hashes and unchanged historical evidence. A failed scientific
++goal is reported as false rather than being misclassified as a software failure.
++
++![Neural response results](neural_response.png)
++
++![Coefficient-function diagnostics](neural_coefficients.png)
++
++Both figures were generated from saved run diagnostics with existing Matplotlib
++and visually inspected. No extra physics or optimization was run for plotting.
++
++## 5. Accounting and preservation
++
++Control: {float(control['elapsed_seconds']):.9f} s including overhead, 1.0 s configured
++intentional timeout. Science/tests/diagnostics/plots: {float(execution['elapsed_seconds']):.9f} s.
++Task total {task_spent:.9f}/240 s. Project total {spent:.9f}/600 s, preserving
++the prior {before['cumulative_numerical_subprocess_seconds']:.9f} s. Remaining project
++allowance {600-spent:.9f} s. No budget was reset and no repair cycle was consumed.
++AI interaction usage is unavailable. Editing/packaging time is separate.
++
++The runner enforces a 180-second command cap, remaining cumulative time,
++project-wide lock and one-worker Windows Job containment. All seven numerical
++thread variables were 2 before imports; Torch used two intra-op and one inter-op
++threads. CPU only. PeakWorkingSetSize was {execution['peak_memory_bytes']} bytes
++({execution['peak_memory_bytes']/1024**2:.3f} MiB); the 2 GiB target is advisory.
++All command records, captured output and STARTED/terminal ledger rows are saved.
++
++Full data caches ({sum(c['bytes'] for c in caches)} compressed bytes) and full
++prediction vectors remain local with hashes in cache_manifest.json. The compact
++packet includes weights, all scalar metrics, coefficient samples, plots, source,
++tests and state. It does not duplicate the large data/prediction arrays.
++The packaging validator checks return <=10 MiB, cache <=40 MiB and incremental
++retained artifacts <=60 MiB. Final sizes/hash/CRC appear in the sibling
++Q1_2B_NN001_return.validation.json to avoid a self-referential archive hash.
++
++## 6. Reproduction and provenance
++
++Actually executed from the canonical repository in PowerShell:
++
++```powershell
++& 'C:\\Users\\goose\\AppData\\Local\\Programs\\Python\\Python313\\python.exe' -B scripts\\run_task.py --task Q1_2B_NN001 --phase controls
++& 'C:\\Users\\goose\\AppData\\Local\\Programs\\Python\\Python313\\python.exe' -B scripts\\run_task.py --task Q1_2B_NN001 --phase science
++```
++
++These document the completed commands; the live runner refuses a duplicate
++success. Do not reset its ledger to replay training. docs/NEURAL_PILOT.md gives
++saved-model inference usage through q1_neural_model.load_weights/predict.
++Weights use numeric-only NPZ, loaded with allow_pickle=False.
++
++Python {m['versions']['python']}, NumPy {m['versions']['numpy']}, PyTorch
++{m['versions']['torch']}; available Matplotlib {plan['versions_available']['matplotlib']}.
++No install or download occurred. Full configuration is preserved with seed,
++all parameters/splits, loss scaling, architecture and optimizer settings.
++The execution source digest is `{source_digest}`; source_manifest.json records
++every component and executed_source/ contains byte-matched source files.
++Source files were not changed after the run. Documentation and optional-dependency
++metadata were updated afterward and are distinguished in changes.diff.
++
++The base Git commit is `f2ce675afe1b07170bcbbd4a4144618d31c70abf`.
++The new work is local, not committed or pushed. Historical scientific modules,
++frozen sparse coefficients, outbox packets and paper files remain byte-identical.
++
++## 7. Failures and exposure
++
++No software/numerical test failed. Negative scientific findings are the neural
++validation/test accuracy flags and three unsuccessful coefficient-distillation
++adequacy checks. No parameter was rejected or replaced. Two initial read-only
++path guesses (q1_features.py/q1_kubo.py) were absent; the actual existing modules
++were found before coding. No numerical action depended on those failed reads.
++
++The chronological events.jsonl persists plan freeze, access before every solve,
++data completion, training, neural freeze, symbolic freeze, source inspection,
++fresh-test access and completion. H1–H8 remain historically exposed. NN_H9/NN_H10
++are now exposed too, and cannot be fresh tests after retuning. The known manuscript
++identity was already known to the project; the claim is a withheld training
++target/formula, not investigator blindness to the answer.
++
++## 8. Returned state and next scientific decision
++
++State {before['state_version']} → 25 authorized → 26 returned. Q1 stages 1–5 remain
++accepted; T006 still awaits its separate review. The neural pilot is
++READY_FOR_REVIEW with neural_accuracy_goal_met=false and
++coefficient_recovery_established=false. No local acceptance is implied.
++
++Review the distinction between response fitting and coefficient identification
++before another run. A useful proposed follow-up would independently vary scalar
++band-energy tilts across fixed geometric families to improve separation of the
++four contributions, then reserve new untouched Hamiltonians. That design and
++any further training require a separate decision. This pilot stops here.
++'''
++    (OUT/'report.md').write_text(report,encoding='utf-8')
++    save(OUT/'provenance.json',dict(task_id=TASK,base_commit='f2ce675afe1b07170bcbbd4a4144618d31c70abf',
++        executed_source_digest=source_digest,executed_source_sha256=sources,source_changed_after_execution=False,
++        input_sha256=plan['input_sha256'],historical_evidence_unchanged=True,changed_files=changed,
++        prior_ledger_prefix_preserved=True,paired_ledger_commands=len(ends),weights_sha256=sha(OUT/'neural_weights.npz'),
++        model_freeze_sha256=m['model_freeze_sha256'],symbolic_freeze_sha256=m['symbolic_freeze_sha256'],
++        exposure_sha256=sha(WORK/'events.jsonl'),plots_visually_inspected=True,ai_usage='unavailable'))
++    state['state_version']=26;state['scientific_status']='READY_FOR_REVIEW';state['latest_return_path']=f'workflow/outbox/{TASK}/report.md'
++    state['repository_version_or_hash']='sha256:'+source_digest
++    state['per_task_consumption'][TASK].update(status='READY_FOR_REVIEW',repair_cycles_remaining=1,
++        base_solves=8,adam_updates=m['adam_updates'],lbfgs_closures=m['lbfgs_closures'],neural_training_initializations=1,
++        test_methods_passed=8,checks_passed=len(m['checks']),neural_accuracy_goal_met=False)
++    evidence=dict(task_id=TASK,status='READY_FOR_REVIEW',tests_passed=8,checks_passed=len(m['checks']),solver_calls=8,
++        trained_neural_network=True,parameter_count=1316,neural_accuracy_goal_met=False,coefficient_recovery_established=False,
++        validation_score=m['best_validation_score'],fresh_test_errors={c:m['cases'][c]['neural']['relative_l2'] for c in ('NN_H9','NN_H10')},
++        symbolic_test_errors={c:m['cases'][c]['distilled']['relative_l2'] for c in ('NN_H9','NN_H10')},
++        fresh_test_now_exposed=['NN_H9','NN_H10'],model_freeze_sha256=m['model_freeze_sha256'],scientifically_accepted=False,
++        metrics_path=f'workflow/outbox/{TASK}/metrics.json')
++    state['measured_evidence_by_task'][TASK]=evidence;state['measured_local_evidence']=evidence.copy()
++    state['branches']['Q1_2B']['neural_pilot']=dict(evidence,scope='Unconstrained neural coefficient functions on raw Delta/Sx/Sy; fixed numerical geometric basis',
++        event_log=f'workflow/work/{TASK}/events.jsonl',event_log_sha256=sha(WORK/'events.jsonl'),
++        historical_H1_H8_exposure_preserved=True,retuning_requires_new_test_protocol=True)
++    state['project_identity'].update(neural_network=True,learning_method='Preserved LASSO/OLS baseline plus separate trained coefficient MLP pilot',
++        active_scope='Nguyen-Kozii reduced static interband q^1 symmetric kernel; sparse baseline and neural coefficient-function pilot')
++    state['decision_history'].append(dict(date='2026-10-16',actor='local_executor',decision='RETURN_NEURAL_PILOT_WITH_NEGATIVE_ACCURACY_AND_RECOVERY_FINDINGS',
++        task_id=TASK,neural_accuracy_goal_met=False,scientific_acceptance=False,new_test_exposure=['NN_H9','NN_H10'],no_post_test_retuning=True))
++    state['unresolved_questions']=[
++        'Q1_2B_T006 frozen sparse final-test return still awaits its separate scientific review.',
++        'Q1_2B_NN001 neural errors exceed 1% and its individual coefficient functions are not reliably identified.',
++        'Post-hoc monomial ranking favors Sx/Delta and -Sy/Delta, but high coefficient-fit discrepancies prevent a formula-recovery claim.',
++        'H1-H8 and NN_H9/NN_H10 are exposed; further model development requires a separately designed fresh evaluation.',
++        'No additional optimization or experiment is authorized by completion of this pilot.']
++    state['current_summary']='Canonical Q1_2B program: sparse stages T001-T005 accepted; T006 awaits review. New user-authorized NN001 pilot trained a raw Delta/Sx/Sy coefficient MLP. Tests/QA pass, but frozen neural test errors 2.23% and 1.73% miss 1%; post-hoc symbolic shapes are suggestive, coefficient recovery remains unestablished. All new tests exposed; stop for review.'
++    for name in ('report.md','metrics.json','neural_weights.npz','MODEL_FREEZE.json','SYMBOLIC_FREEZE.json','events.jsonl',
++                 'case_metrics.csv','coefficient_samples.csv','neural_response.png','neural_coefficients.png','test_output.txt','provenance.json'):
++        state['artifact_manifest'].append(dict(path=f'workflow/outbox/{TASK}/{name}',sha256=sha(OUT/name)))
++    save(ROOT/'workflow/state.json',state);copy(ROOT/'workflow/state.json',OUT/'state.json');copy(ROOT/'workflow/budget_ledger.csv',OUT/'budget_ledger.csv')
++    save(OUT/'resource_accounting.json',dict(task_seconds=task_spent,project_seconds=spent,project_remaining=600-spent,
++        science=execution,control=control,ai_usage='unavailable',memory_target='2GiB advisory',worker_limit=1,numerical_threads=2,
++        raw_cache_bytes=sum(c['bytes'] for c in caches),full_prediction_bytes=sum(c['bytes'] for c in full_predictions),
++        final_size_check='Sibling Q1_2B_NN001_return.validation.json; final packet/retained sizes checked without deleting history'))
++    (OUT/'git_status_after.txt').write_text(subprocess.check_output(['git','status','--short'],cwd=ROOT,text=True),encoding='utf-8')
++    manifest=dict(task_id=TASK,manifest_excludes_itself=True,files={p.relative_to(OUT).as_posix():dict(bytes=p.stat().st_size,sha256=sha(p)) for p in sorted(OUT.rglob('*')) if p.is_file()})
++    save(OUT/'MANIFEST.json',manifest)
++    archive=ROOT/'workflow/outbox'/f'{TASK}_return.zip'
++    with zipfile.ZipFile(archive,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
++        for p in sorted(OUT.rglob('*')):
++            if p.is_file():z.write(p,TASK+'/'+p.relative_to(OUT).as_posix())
++    with zipfile.ZipFile(archive) as z:
++        assert z.testzip() is None
++        for rel,item in manifest['files'].items():assert hashlib.sha256(z.read(TASK+'/'+rel)).hexdigest()==item['sha256']
++    taskbytes=size(WORK)+size(OUT)+archive.stat().st_size
++    assert archive.stat().st_size<=10*1024**2 and size(WORK/'cache')<=40*1024**2 and taskbytes<=60*1024**2
++    assert (ROOT/'workflow/budget_ledger.csv').read_bytes()==ledger
++    for p,h in sources.items():assert sha(ROOT/p)==h,p
++    for p,h in plan['protected_sha256'].items():assert sha(ROOT/p)==h,p
++    result=dict(task_id=TASK,archive_sha256=sha(archive),archive_bytes=archive.stat().st_size,packet_directory_bytes=size(OUT),
++        work_bytes=size(WORK),new_task_artifact_bytes=taskbytes,raw_cache_bytes=size(WORK/'cache'),all_size_targets_passed=True,
++        zip_crc_passed=True,manifest_files_verified=len(manifest['files']),source_and_historical_evidence_preserved=True,
++        cumulative_ledger_preserved=True,state_version=26,project_seconds=spent,tests_passed=8,checks_passed=len(m['checks']),
++        neural_accuracy_goal_met=False,coefficient_recovery_established=False,status='READY_FOR_REVIEW')
++    save(ROOT/'workflow/outbox'/f'{TASK}_return.validation.json',result)
++    print(json.dumps(result,indent=2))
++
++
++if __name__=='__main__':main()
+--- /dev/null
++++ b/configs/Q1_2B_NN001.json
+@@ -0,0 +1,213 @@
++{
++  "task_id": "Q1_2B_NN001",
++  "version": "1.0",
++  "N": 256,
++  "seed": 20261016,
++  "models": [
++    {
++      "case_id": "H1",
++      "s": 0.85,
++      "tx": 0.9,
++      "ty": 1.1,
++      "u": 0.15,
++      "v": -0.1,
++      "m": 3.35,
++      "zx": 0.9,
++      "zy": 0.75,
++      "zm": 0.2,
++      "a": 0.16,
++      "b": -0.11,
++      "c": 0.08
++    },
++    {
++      "case_id": "H2",
++      "s": 1.1,
++      "tx": 1.15,
++      "ty": 0.85,
++      "u": -0.18,
++      "v": 0.12,
++      "m": 3.5,
++      "zx": 0.8,
++      "zy": 1.0,
++      "zm": -0.25,
++      "a": -0.12,
++      "b": 0.15,
++      "c": 0.1
++    },
++    {
++      "case_id": "H3",
++      "s": 0.95,
++      "tx": 0.8,
++      "ty": 1.2,
++      "u": 0.2,
++      "v": 0.18,
++      "m": 3.8,
++      "zx": 1.0,
++      "zy": 0.7,
++      "zm": 0.3,
++      "a": 0.1,
++      "b": 0.14,
++      "c": -0.09
++    },
++    {
++      "case_id": "H4",
++      "s": 1.2,
++      "tx": 1.05,
++      "ty": 0.95,
++      "u": -0.12,
++      "v": -0.16,
++      "m": 3.2,
++      "zx": 0.75,
++      "zy": 0.8,
++      "zm": 0.15,
++      "a": 0.14,
++      "b": 0.09,
++      "c": 0.11
++    },
++    {
++      "case_id": "H5",
++      "s": 0.9,
++      "tx": 1.2,
++      "ty": 0.9,
++      "u": 0.1,
++      "v": 0.22,
++      "m": 3.6,
++      "zx": 0.95,
++      "zy": 0.85,
++      "zm": -0.2,
++      "a": 0.13,
++      "b": -0.16,
++      "c": 0.07
++    },
++    {
++      "case_id": "H6",
++      "s": 1.15,
++      "tx": 0.85,
++      "ty": 1.15,
++      "u": -0.22,
++      "v": 0.08,
++      "m": 3.9,
++      "zx": 0.7,
++      "zy": 1.05,
++      "zm": 0.25,
++      "a": -0.15,
++      "b": 0.12,
++      "c": 0.09
++    },
++    {
++      "case_id": "NN_H9",
++      "s": 1.03,
++      "tx": 1.07,
++      "ty": 0.94,
++      "u": 0.11,
++      "v": -0.13,
++      "m": 3.55,
++      "zx": 0.86,
++      "zy": 0.91,
++      "zm": 0.16,
++      "a": 0.12,
++      "b": -0.08,
++      "c": 0.085
++    },
++    {
++      "case_id": "NN_H10",
++      "s": 0.98,
++      "tx": 0.93,
++      "ty": 1.08,
++      "u": -0.16,
++      "v": 0.14,
++      "m": 3.7,
++      "zx": 0.92,
++      "zy": 0.82,
++      "zm": -0.19,
++      "a": -0.11,
++      "b": 0.13,
++      "c": -0.075
++    }
++  ],
++  "splits": {
++    "training": [
++      "H1",
++      "H2",
++      "H3",
++      "H4"
++    ],
++    "validation": [
++      "H5",
++      "H6"
++    ],
++    "fresh_test": [
++      "NN_H9",
++      "NN_H10"
++    ]
++  },
++  "inputs": [
++    "Delta",
++    "Sx",
++    "Sy"
++  ],
++  "geometry": [
++    "gxy",
++    "gxx",
++    "Dx_gxy",
++    "Dy_gxx"
++  ],
++  "widths": [
++    3,
++    32,
++    32,
++    4
++  ],
++  "activation": "tanh",
++  "dtype": "float64",
++  "optimizer": {
++    "adam_steps": 4000,
++    "batch_size": 1024,
++    "learning_rate": 0.003,
++    "final_learning_rate": 0.0001,
++    "validation_interval": 250,
++    "lbfgs_rows": 16384,
++    "lbfgs_max_iter": 100,
++    "lbfgs_max_eval": 125,
++    "lbfgs_history_size": 20,
++    "training_wall_seconds": 120
++  },
++  "symbolic": {
++    "gap_powers": [
++      -2,
++      -1,
++      0,
++      1,
++      2
++    ],
++    "sx_powers": [
++      0,
++      1,
++      2
++    ],
++    "sy_powers": [
++      0,
++      1,
++      2
++    ],
++    "train_rows": 8192,
++    "validation_rows_per_H": 4096,
++    "relative_target": 0.05
++  },
++  "tolerances": {
++    "algebraic": 1e-10,
++    "geometry_relative": 0.0075,
++    "geometry_near_zero": 1e-12,
++    "gap_minimum": 0.5,
++    "response_goal": 0.01
++  },
++  "limits": {
++    "task_seconds": 240,
++    "command_seconds": 180,
++    "project_seconds": 600,
++    "workers": 1,
++    "threads": 2,
++    "repair_cycles": 1
++  },
++  "historical_selection_sha256": "8c04c93c1523cf8f651d6ea887e4efd66116d21ff2bf04a6a8b368fd8ceab4b4"
++}
+--- /dev/null
++++ b/workflow/inbox/Q1_2B_NN001.md
+@@ -0,0 +1,106 @@
++# Q1_2B_NN001 — neural coefficient-function pilot, v1.0
++
++User-authorized scope, 2026-10-16: implement neural learning without supplied
++energy-function shapes, with Sx/Delta as an example of a hoped-for recovered law.
++This locally written execution specification records implementation choices;
++it is not an online scientific acceptance or permission for a later experiment.
++This explicit new request supersedes the prior documentation-only restriction
++for this pilot. Historical Q1_2B_T001–T006 evidence stays immutable.
++
++## Target and learning representation
++
++Keep the existing two-band reduced static interband q_x, symmetric xy/yx,
++pointwise Kubo target and momentum routing. Independent matrix derivatives
++produce labels. Centered N256 projector/metric differences produce geometry.
++No old sparse evaluator is rerun and no analytical geometry enters training.
++
++Network inputs: raw Delta, Sx, Sy, standardized on TRAIN only. Sx/Sy are sums
++of band-energy derivatives, so they cannot generally be inferred from energies
++alone. No 1/Delta, powers, ratios, Hamiltonian IDs, momentum coordinates or
++geometric features enter the coefficient network. The response is the dot
++product of four unconstrained network coefficients and the supplied numerical
++geometric basis [gxy,gxx,Dx(gxy),Dy(gxx)]. Supplying this basis remains an explicit
++physical assumption; this pilot does not discover arbitrary tensor structures.
++
++Use one CPU float64 MLP, 3→32→32→4, tanh hidden activations, linear output.
++Training-only RMS geometry/target scales condition the response loss. Biases in
++coefficient functions are allowed; no additive response intercept. No source
++coefficient targets, formula penalties, pretrained sparse coefficients or
++teacher-generated labels. Seed 20261016. One initialization, no architecture
++or hyperparameter sweep.
++
++## Data and exposure
++
++H1–H4 train, H5–H6 validate, using their exact existing parameters at N256.
++Their prior full arrays were transient RAM only; four-point witnesses and linear
++sufficient statistics cannot train this nonlinear model. Reconstruct the six
++pointwise datasets once for this new task, check against saved witness hashes
++and values, and retain a hash-addressed cache. This is six new solves, explicitly
++not a fresh evaluation of the previously exposed H1–H6.
++
++Freeze two NEW deterministic test Hamiltonians NN_H9 and NN_H10 in config before
++any outcome, from the same parameter family. Do not use H7/H8 as fresh tests or
++consume their raw arrays. The two new cases are fixed in advance, not sampled
++after validation. Generate their labels only after neural checkpoint selection
++and post-hoc symbolic choices are frozen. Exactly eight N256 solves maximum;
++no shifted-q or grid/convergence sweep. Log exposure before each solve/cache read.
++
++Before learning, require gap >=0.5, mu=0 in the gap, finite data, accepted algebraic
++and imaginary residuals <=1e-10, and relative numerical geometry error <0.0075
++(near-zero analytic RMS <=1e-12 uses absolute RMS/max <=1e-10). These thresholds
++retain the prior Q1 numerical protocol. Preserve failures and stop on bad data.
++
++## Fixed optimization and interpretation
++
++Adam: 4000 updates, batch 1024 uniformly sampled TRAIN momentum rows, learning
++rate 0.003 cosine-decayed to 0.0001. Validate every 250 updates on all H5/H6 rows.
++Then one prescribed L-BFGS phase on a fixed 16,384-row balanced TRAIN subset,
++max_iter=100, max_eval=125, history_size=20, strong-Wolfe line search. Both phases
++are parts of the same single-initialization training schedule. Select the saved
++checkpoint with lowest equal-Hamiltonian validation relative L2, never test
++errors. Stop training at the fixed 120-second internal window if reached,
++preserving the best prior checkpoint and actual steps. A parent 180-second
++command cap covers imports, data, tests, diagnostics and plots too.
++
++Freeze model weights, scales, selection history and hashes BEFORE source or
++symbolic comparison and new-test access. A 1% per-Hamiltonian response error is
++an evaluation target, not a reason to retune or hide a negative result.
++
++Post-freeze symbolic distillation is separate from neural training. On fixed
++8192 TRAIN input samples and 4096 per validation Hamiltonian, evaluate neural
++coefficient outputs. Compare zero and single monomials
++c*Delta^p*Sx^a*Sy^b, p∈{-2,-1,0,1,2}, a,b∈{0,1,2}, fitting only c to TRAIN neural
++outputs. Report all 46 candidates per coefficient, validation discrepancies and
++the chosen minimum-validation-error candidate; a candidate is called an adequate
++coefficient approximation only if validation relative L2 <0.05. Zero candidates
++use absolute error when a coefficient reference norm is zero. No distillation
++candidate affects neural weights or checkpoint selection. Evaluate the frozen
++distilled response separately, retaining negative findings. This finite symbolic
++grammar is an interpretation tool, not a claim of unconstrained symbolic proof.
++
++Only afterward compare learned coefficients to the known manuscript law as
++diagnostics. Report response accuracy and coefficient recovery separately.
++One scalar response with four flexible coefficient functions need not uniquely
++identify each coefficient. Neither a good fit nor a matching finite-domain
++formula establishes uniqueness or a new identity.
++
++## Controls, limits, deliverables
++
++One coding agent, one CPU worker, two numerical threads; no installations,
++paid services, background training, new agents, or remote publication.
++At most 240 seconds total numerical/test/control/plot time, 180 seconds per
++science command, within the unchanged remaining 600-second project ceiling.
++One <=1-second control probe, at most one diagnosed implementation repair;
++no restart for poor scientific performance. Preserve all attempts, ledger and
++exposure. 2 GiB memory target advisory. New raw cache target <=40 MiB, return
++target <=10 MiB, incremental retained artifacts <=60 MiB. Do not erase history.
++
++Tests: shared single batch, autograd through the geometric head, tiny gradient
++check, no energy-feature leakage, train-only scaling/splits, exact checkpoint
++reload, source/old-evidence integrity, freeze-before-test chronology, dataset
++coverage and independent Kubo QA. Existing scientific suites are not rerun.
++Produce saved model weights (non-pickle NPZ), full configuration/provenance,
++training history, per-Hamiltonian metrics, coefficient samples and distillation
++table, up to two plots from saved diagnostics, logs and executable usage,
++updated state/ledger and a compact report. Preserve the old sparse-paper record.
++Stop after this pilot; its result is not scientific checkpoint acceptance.
+--- /dev/null
++++ b/docs/NEURAL_PILOT.md
+@@ -0,0 +1,138 @@
++# Neural coefficient-function pilot — Q1_2B_NN001
++
++This is the 2026-10-16 extension explicitly requested after the sparse-model
++documentation. It uses the same Q1_2B Kubo target. The sparse result and its PDF
++are preserved as records of that earlier experiment.
++
++## What is learned
++
++Previously, LASSO selected among supplied factors such as `Sx/Delta`, `Sx`, and
++`Sx*Delta`. Now a fully connected network receives only the raw spectral vector
++`z=(Delta,Sx,Sy)` and produces four functions:
++
++```text
++(C1,C2,C3,C4) = NN_theta(Delta,Sx,Sy)
++Y_hat = C1*gxy + C2*gxx + C3*Dx(gxy) + C4*Dy(gxx).
++```
++
++The hidden layers have 32 units each with tanh activations; the output is linear.
++There are 1,316 trainable parameters. The response has no additive intercept.
++The network is unconstrained in sign and function shape. It does not receive
++`1/Delta`, energy powers, ratios, momentum coordinates, Hamiltonian IDs, the
++geometric basis, source coefficients, or the old sparse predictor as inputs.
++
++The four geometric structures remain supplied physical assumptions. The neural
++experiment learns their coefficients, not arbitrary geometry. `Sx` means
++`partial_x epsilon_V + partial_x epsilon_C`; a function of energies alone cannot
++in general recover an energy derivative. This is why Sx and Sy are separate raw
++inputs when asking the network to discover a dependence such as `Sx/Delta`.
++
++## Independent labels and training
++
++The existing matrix Kubo derivative produces pointwise complex labels. The
++network fits their real part only after the imaginary-residual check passes;
++reported errors include the full complex reference. Numerical centered
++projector/metric differences supply all geometric features. Analytical geometry
++is used exclusively to verify numerical quality.
++
++H1–H4 supply 262,144 training rows; H5–H6 supply 131,072 validation rows. Their
++previous runs retained only four witnesses per case and linear sufficient
++statistics, so full nonlinear-training arrays were reconstructed once and
++checked against those witnesses. These six Hamiltonians were already exposed.
++
++Training uses TRAIN-only input means/standard deviations and geometry/target
++RMS scales. The learned coefficient conversion back to original units is saved
++in MODEL_FREEZE.json. One initialization (seed 20261016) received 4000 Adam
++updates, then the prescribed L-BFGS phase. The validation score alone selected
++the checkpoint. No formula or coefficient target entered either optimizer.
++
++NN_H9 and NN_H10 were fixed before any data calculation and evaluated only after
++the neural checkpoint and symbolic choices were frozen. These two new
++Hamiltonians are now exposed; future tuning cannot call them fresh tests.
++
++## Measured first-pilot result
++
++Eight tests and 370 numerical checks passed. This is implementation/numerical
++success, not attainment of the scientific accuracy or identification goal.
++
++| Case | Role | Frozen neural relative L2 | Distilled response relative L2 |
++|---|---|---:|---:|
++| H5 | validation | 1.9710% | 0.3530% |
++| H6 | validation | 1.1544% | 0.3116% |
++| NN_H9 | new frozen test | 2.2317% | 0.3296% |
++| NN_H10 | new frozen test | 1.7309% | 0.3338% |
++
++The neural model failed the 1% per-Hamiltonian target. Its saved weights remain
++the original frozen result; no post-test repair or extra training was performed.
++
++## Reading a formula from the learned functions
++
++A neural network does not print an exact equation. After freezing it, a separate
++interpretation step searched zero and 45 single monomials
++`c*Delta^p*Sx^a*Sy^b`, with `p=-2,...,2` and `a,b=0,1,2` for each channel.
++Only the amplitude c was fitted to TRAIN neural outputs. Validation neural
++outputs ranked these candidates; neither Kubo test labels nor source coefficients
++were used to select them. This finite grammar is a stated post-hoc assumption.
++
++| Channel | Highest-ranked candidate | Validation discrepancy from NN outputs | Adequate at <5%? |
++|---|---|---:|---|
++| C1 | `0.9423411544*Sx/Delta` | 38.89% | No |
++| C2 | `-0.9902168083*Sy/Delta` | 11.90% | No |
++| C3 | `-0.9980611663` | 2.03% | Yes |
++| C4 | `-0.00003128769*Delta^2` | 86.22% | No |
++
++The first two ranked structures match the expected inverse-gap dependence, but
++they are not sufficiently faithful descriptions of the NN coefficients. The
++fourth channel is a small spurious term; it was not silently rounded to zero.
++The distilled response performs better on the two new tests, but this does not
++retroactively make the neural model pass or prove recovery of each coefficient.
++
++These observations illustrate the distinction between matching the sum Y and
++identifying every C. One scalar label constrains a combination of four flexible
++functions, and some contributions are weak or correlated. Low response error
++alone cannot establish unique local coefficients. More optimization and better
++experimental separation of coefficient contributions are distinct possible
++follow-ups; neither has been executed here.
++
++![Response errors](../workflow/outbox/Q1_2B_NN001/neural_response.png)
++
++![Coefficient diagnostics](../workflow/outbox/Q1_2B_NN001/neural_coefficients.png)
++
++## Code and saved-model usage
++
++- `src/qgeom/q1_neural_model.py`: ordinary coefficient MLP and geometric head.
++- `src/qgeom/q1_neural_data.py`: independent numerical data and QA.
++- `src/qgeom/q1_neural.py`: bounded training, freeze and test protocol.
++- `src/qgeom/q1_neural_post.py`: post-freeze symbolic interpretation and figures.
++- `tests/test_q1_neural.py`: single shared experiment and implementation tests.
++- `configs/Q1_2B_NN001.json`: complete fixed settings and new-test parameters.
++- `workflow/outbox/Q1_2B_NN001/`: weights, scales, logs, metrics and provenance.
++
++The following is a library usage example, not a request to regenerate data or
++repeat the completed experiment. `raw` is an (n,3) float64 array of Delta/Sx/Sy;
++`geometry` is an (n,4) array in the ordering specified above.
++
++```python
++import json
++from pathlib import Path
++from qgeom.q1_neural_model import load_weights, predict, original_coefficients
++
++packet = Path('workflow/outbox/Q1_2B_NN001')
++freeze = json.loads((packet/'MODEL_FREEZE.json').read_text(encoding='utf-8'))
++network = load_weights(packet/'neural_weights.npz')  # numeric NPZ, no pickle
++coefficients = original_coefficients(network, raw, freeze['scales'])
++prediction = predict(network, raw, geometry, freeze['scales'])
++```
++
++The actually executed PowerShell commands were:
++
++```powershell
++& 'C:\Users\goose\AppData\Local\Programs\Python\Python313\python.exe' -B scripts\run_task.py --task Q1_2B_NN001 --phase controls
++& 'C:\Users\goose\AppData\Local\Programs\Python\Python313\python.exe' -B scripts\run_task.py --task Q1_2B_NN001 --phase science
++```
++
++The runner refuses duplicate successful evidence; do not reset its ledger.
++Python 3.13.1, NumPy 2.2.2 and PyTorch 2.7.0 were already installed. No package
++installation was performed. CPU only, two numerical threads, one worker.
++The pilot used 21.035575400 s including its control probe; project consumption
++is 119.132120700 of the retained 600 seconds. The result awaits review.

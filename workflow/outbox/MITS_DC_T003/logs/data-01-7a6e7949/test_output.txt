@@ -1,0 +1,20 @@
+MODEL_DATA_COMPLETE {'model': 'M1', 'role': 'train'}
+MODEL_DATA_COMPLETE {'model': 'M2', 'role': 'train'}
+MODEL_DATA_COMPLETE {'model': 'M3', 'role': 'train'}
+MODEL_DATA_COMPLETE {'model': 'M4', 'role': 'validation'}
+test_01_stage_complete (test_mits_dc_smooth.SmoothTask.test_01_stage_complete) ... ok
+test_02_tensor_partition_and_domain (test_mits_dc_smooth.SmoothTask.test_02_tensor_partition_and_domain) ... skipped 'Generic tests already executed in preflight'
+test_03_roughness_and_legacy_utility_reuse (test_mits_dc_smooth.SmoothTask.test_03_roughness_and_legacy_utility_reuse) ... skipped 'Generic tests already executed in preflight'
+test_04_exact_synthetic_and_physical_scaling (test_mits_dc_smooth.SmoothTask.test_04_exact_synthetic_and_physical_scaling) ... skipped 'Generic tests already executed in preflight'
+test_05_zero_channel_group_sparsity_and_KKT (test_mits_dc_smooth.SmoothTask.test_05_zero_channel_group_sparsity_and_KKT) ... skipped 'Generic tests already executed in preflight'
+test_06_serialization_and_predict_roundtrip (test_mits_dc_smooth.SmoothTask.test_06_serialization_and_predict_roundtrip) ... skipped 'Generic tests already executed in preflight'
+test_07_reserved_gate_and_chronology (test_mits_dc_smooth.SmoothTask.test_07_reserved_gate_and_chronology) ... ok
+test_08_information_boundary (test_mits_dc_smooth.SmoothTask.test_08_information_boundary) ... ok
+test_09_numerical_geometry_and_labels (test_mits_dc_smooth.SmoothTask.test_09_numerical_geometry_and_labels) ... ok
+test_10_paths_scaling_and_freeze (test_mits_dc_smooth.SmoothTask.test_10_paths_scaling_and_freeze) ... ok
+test_11_preserved_evidence_and_resources (test_mits_dc_smooth.SmoothTask.test_11_preserved_evidence_and_resources) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 10.683s
+
+OK (skipped=5)

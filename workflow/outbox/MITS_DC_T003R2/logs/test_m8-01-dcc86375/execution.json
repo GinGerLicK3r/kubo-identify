@@ -1,0 +1,19 @@
+{
+  "task_id": "MITS_DC_T003R2",
+  "attempt_id": "test_m8-01",
+  "command_id": "dcc86375a1b549acb0376b48aa1fa7fb",
+  "command": "C:\\Users\\goose\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -B -m unittest discover -s tests -p test_mits_dc_dependencies.py -v",
+  "start_utc": "2026-10-17T20:13:53.073494+00:00",
+  "end_utc": "2026-10-17T20:14:00.858076+00:00",
+  "elapsed_seconds": "7.778525800",
+  "status": "FAILED",
+  "repair_cycle": 0,
+  "threads": 2,
+  "workers": 1,
+  "peak_memory_bytes": 125112320,
+  "task_cumulative_seconds": "37.770196900",
+  "project_cumulative_seconds": "500.365606200",
+  "ai_usage_value": "",
+  "ai_usage_unit": "",
+  "notes": "{\"timeout_seconds\": 30, \"output\": \"workflow/work/MITS_DC_T003R2/test_m8-01-dcc86375\", \"returncode\": 1, \"error\": null, \"repair_reason\": null, \"memory_method\": \"Windows PeakWorkingSetSize; memory target advisory\"}"
+}

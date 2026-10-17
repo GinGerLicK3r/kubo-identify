@@ -1,0 +1,13 @@
+{"utc": "2026-10-17T18:40:25.458936+00:00", "event": "SOURCE_AND_CONFIGURATION_FROZEN", "stage": "preflight", "source_manifest_sha256": "a74c699483094bf2c4c28215c0655584f6583ceab3de3fd1c030fae2cc62dbf5"}
+{"utc": "2026-10-17T18:40:25.465310+00:00", "event": "PARENT_PROVENANCE_VERIFIED", "stage": "preflight", "cached_blocks": 36, "raw_label_regeneration": false}
+{"utc": "2026-10-17T18:40:34.871366+00:00", "event": "FEATURES_BUILT_FROM_CACHED_LABELS", "stage": "data", "model": "M1", "blocks": 6}
+{"utc": "2026-10-17T18:40:35.183844+00:00", "event": "FEATURES_BUILT_FROM_CACHED_LABELS", "stage": "data", "model": "M2", "blocks": 6}
+{"utc": "2026-10-17T18:40:35.495268+00:00", "event": "FEATURES_BUILT_FROM_CACHED_LABELS", "stage": "data", "model": "M3", "blocks": 6}
+{"utc": "2026-10-17T18:40:35.823537+00:00", "event": "FEATURES_BUILT_FROM_CACHED_LABELS", "stage": "data", "model": "M4", "blocks": 6}
+{"utc": "2026-10-17T18:40:41.698599+00:00", "event": "SELECTION_COMPLETED", "stage": "fit", "support": [0, 1, 10, 11, 14]}
+{"utc": "2026-10-17T18:40:41.713752+00:00", "event": "SELECTION_FROZEN", "stage": "fit", "sha256": "5ba916b937823a44abc4589f28a4c58e2fe61a2ef9ee3ef2cbc5018432e6e58a"}
+{"utc": "2026-10-17T18:40:41.727483+00:00", "event": "FORCED_OLD_SUPPORT_DIAGNOSTIC_COMPLETED", "stage": "fit", "r_D1": 0.0, "category": "B"}
+{"utc": "2026-10-17T18:41:15.431049+00:00", "event": "PREVIOUSLY_EXPOSED_DIAGNOSTIC_START", "stage": "final", "model": "M5", "selection_sha256": "5ba916b937823a44abc4589f28a4c58e2fe61a2ef9ee3ef2cbc5018432e6e58a"}
+{"utc": "2026-10-17T18:41:15.777201+00:00", "event": "FEATURES_BUILT_FROM_CACHED_LABELS", "stage": "final", "model": "M5", "blocks": 6}
+{"utc": "2026-10-17T18:41:15.788032+00:00", "event": "PREVIOUSLY_EXPOSED_DIAGNOSTIC_START", "stage": "final", "model": "M6", "selection_sha256": "5ba916b937823a44abc4589f28a4c58e2fe61a2ef9ee3ef2cbc5018432e6e58a"}
+{"utc": "2026-10-17T18:41:16.103348+00:00", "event": "FEATURES_BUILT_FROM_CACHED_LABELS", "stage": "final", "model": "M6", "blocks": 6}

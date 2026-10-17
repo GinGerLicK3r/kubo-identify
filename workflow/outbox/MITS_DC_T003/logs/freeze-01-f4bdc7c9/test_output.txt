@@ -1,0 +1,42 @@
+Traceback (most recent call last):
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\src\qgeom\mits_dc_smooth_run.py", line 248, in run
+    else:getattr(self,self.stage)()
+         ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\src\qgeom\mits_dc_smooth_run.py", line 194, in freeze
+    if selected is None:raise ScientificStop('NO_ACCEPTABLE_VALIDATION_MODEL: preserve fixed path; no final exposure')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+qgeom.mits_dc_smooth_run.ScientificStop: NO_ACCEPTABLE_VALIDATION_MODEL: preserve fixed path; no final exposure
+
+test_01_stage_complete (test_mits_dc_smooth.SmoothTask.test_01_stage_complete) ... FAIL
+test_02_tensor_partition_and_domain (test_mits_dc_smooth.SmoothTask.test_02_tensor_partition_and_domain) ... skipped 'Generic tests already executed in preflight'
+test_03_roughness_and_legacy_utility_reuse (test_mits_dc_smooth.SmoothTask.test_03_roughness_and_legacy_utility_reuse) ... skipped 'Generic tests already executed in preflight'
+test_04_exact_synthetic_and_physical_scaling (test_mits_dc_smooth.SmoothTask.test_04_exact_synthetic_and_physical_scaling) ... skipped 'Generic tests already executed in preflight'
+test_05_zero_channel_group_sparsity_and_KKT (test_mits_dc_smooth.SmoothTask.test_05_zero_channel_group_sparsity_and_KKT) ... skipped 'Generic tests already executed in preflight'
+test_06_serialization_and_predict_roundtrip (test_mits_dc_smooth.SmoothTask.test_06_serialization_and_predict_roundtrip) ... skipped 'Generic tests already executed in preflight'
+test_07_reserved_gate_and_chronology (test_mits_dc_smooth.SmoothTask.test_07_reserved_gate_and_chronology) ... ok
+test_08_information_boundary (test_mits_dc_smooth.SmoothTask.test_08_information_boundary) ... ok
+test_09_numerical_geometry_and_labels (test_mits_dc_smooth.SmoothTask.test_09_numerical_geometry_and_labels) ... ok
+test_10_paths_scaling_and_freeze (test_mits_dc_smooth.SmoothTask.test_10_paths_scaling_and_freeze) ... ok
+test_11_preserved_evidence_and_resources (test_mits_dc_smooth.SmoothTask.test_11_preserved_evidence_and_resources) ... ok
+
+======================================================================
+FAIL: test_01_stage_complete (test_mits_dc_smooth.SmoothTask.test_01_stage_complete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\tests\test_mits_dc_smooth.py", line 40, in test_01_stage_complete
+    self.assertIn(self.stage,self.m['completed_stages'],self.m.get('traceback'))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'freeze' not found in ['preflight', 'data', 'fit', 'groups_0', 'groups_1', 'groups_2'] : Traceback (most recent call last):
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\src\qgeom\mits_dc_smooth_run.py", line 248, in run
+    else:getattr(self,self.stage)()
+         ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\src\qgeom\mits_dc_smooth_run.py", line 194, in freeze
+    if selected is None:raise ScientificStop('NO_ACCEPTABLE_VALIDATION_MODEL: preserve fixed path; no final exposure')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+qgeom.mits_dc_smooth_run.ScientificStop: NO_ACCEPTABLE_VALIDATION_MODEL: preserve fixed path; no final exposure
+
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.930s
+
+FAILED (failures=1, skipped=5)

@@ -1,0 +1,19 @@
+{
+  "task_id": "MITS_DC_T003",
+  "attempt_id": "freeze-01",
+  "command_id": "f4bdc7c9b0594d6f87f43a6601cdd25e",
+  "command": "C:\\Users\\goose\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -B -m unittest discover -s tests -p test_mits_dc_smooth.py -v",
+  "start_utc": "2026-10-17T19:23:25.372850+00:00",
+  "end_utc": "2026-10-17T19:23:28.942236+00:00",
+  "elapsed_seconds": "3.566207800",
+  "status": "FAILED",
+  "repair_cycle": 0,
+  "threads": 2,
+  "workers": 1,
+  "peak_memory_bytes": 105791488,
+  "task_cumulative_seconds": "54.599911300",
+  "project_cumulative_seconds": "456.831187000",
+  "ai_usage_value": "",
+  "ai_usage_unit": "",
+  "notes": "{\"timeout_seconds\": 35, \"output\": \"workflow/work/MITS_DC_T003/freeze-01-f4bdc7c9\", \"returncode\": 1, \"error\": null, \"repair_reason\": null, \"memory_method\": \"Windows PeakWorkingSetSize; memory target advisory\"}"
+}

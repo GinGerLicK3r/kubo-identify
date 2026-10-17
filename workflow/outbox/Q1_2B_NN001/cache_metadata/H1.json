@@ -1,0 +1,495 @@
+{
+  "provenance": {
+    "parameters": {
+      "case_id": "H1",
+      "s": 0.85,
+      "tx": 0.9,
+      "ty": 1.1,
+      "u": 0.15,
+      "v": -0.1,
+      "m": 3.35,
+      "zx": 0.9,
+      "zy": 0.75,
+      "zm": 0.2,
+      "a": 0.16,
+      "b": -0.11,
+      "c": 0.08
+    },
+    "N": 256,
+    "producing_sha256": {
+      "src/qgeom/q1_neural_data.py": "23da9ff3d80eff8ddab84d3ca9e08352e6528dfd5c279755b6239475d0fa00e0",
+      "src/qgeom/q1_kernel.py": "32e22a850e563d36ee5daa16c49017099f89adb374120cddbebdee8501273539",
+      "src/qgeom/q1_geometry.py": "97594d6dcf48e326d3406fecdb0d693be93b513345d9b6affe41c850de0afe3d",
+      "src/qgeom/geometry.py": "9005bf3bf79209ef3ad1c425e7d66689632c8568a8e54032b109d540d684ee8f",
+      "src/qgeom/physics.py": "12781c3bdb4c93eb43b9f1fc9e82c9df3981e90285f9698927b206d509e96648",
+      "src/qgeom/q1_discovery_model.py": "bfccb957bcd9efde8120c98dc0b175ef81c2d8ba289aed9993416ca00470e9d0"
+    }
+  },
+  "quality": {
+    "min_gap": 3.23,
+    "occupied_max": -1.5942735876897338,
+    "empty_min": 1.594273587689733,
+    "geometry_errors": {
+      "gxx": {
+        "relative_l2": 0.0003764190281747185,
+        "analytic_rms": 0.013155524936872226,
+        "absolute_rms": 4.951989911865723e-06
+      },
+      "gxy": {
+        "relative_l2": 0.0002719976138415604,
+        "analytic_rms": 0.002356603594459905,
+        "absolute_rms": 6.409905544635384e-07
+      },
+      "dgxy": {
+        "relative_l2": 0.0010416515864875167,
+        "analytic_rms": 0.0031623374488008657,
+        "absolute_rms": 3.294053820552309e-06
+      },
+      "dygxx": {
+        "relative_l2": 0.0008737447273365795,
+        "analytic_rms": 0.0029199318535609122,
+        "absolute_rms": 2.551275061230975e-06
+      }
+    }
+  },
+  "checks": [
+    {
+      "case_id": "H1",
+      "name": "H_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "Jx_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "Jy_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "Hxx_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "Hxy_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "energies_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "vectors_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "safe_gap",
+      "value": -2.73,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "occupied_below_mu",
+      "value": -1.5942735876897338,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "empty_above_mu",
+      "value": -1.594273587689733,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "H_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "Jx_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "Jy_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "Hxx_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "Hxy_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "eigenpair",
+      "value": 1.2073636201360583e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "orthonormal",
+      "value": 1.3322676295501865e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "P_idempotent",
+      "value": 1.3324752798856274e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "P_trace",
+      "value": 1.3324792723298765e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "P_hermitian",
+      "value": 5.550961505434508e-17,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "Q_idempotent",
+      "value": 5.551115123125783e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "Q_trace",
+      "value": 4.440925738177718e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "Q_hermitian",
+      "value": 3.46844212935857e-18,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "completeness",
+      "value": 1.3324793135052344e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "orthogonality",
+      "value": 1.7776068969339087e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "Fxy_trace",
+      "value": 4.613190423717512e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "Fyx_trace",
+      "value": 6.663596519452762e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "F_conjugacy",
+      "value": 5.564218504178287e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "Y_K_imaginary",
+      "value": 1.3877787807814457e-17,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "Sx_imaginary",
+      "value": 1.214306433183765e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "Sy_imaginary",
+      "value": 1.2663481374630692e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "gxx_imaginary",
+      "value": 2.688821387764051e-17,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "gxy_imaginary",
+      "value": 3.122502256758253e-17,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "dgxy_imaginary",
+      "value": 9.895059008997609e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "dygxx_imaginary",
+      "value": 9.36496656208702e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "gxx_relative",
+      "value": 0.0003764190281747185,
+      "nonfinite": null,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "gxy_relative",
+      "value": 0.0002719976138415604,
+      "nonfinite": null,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "dgxy_relative",
+      "value": 0.0010416515864875167,
+      "nonfinite": null,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "dygxx_relative",
+      "value": 0.0008737447273365795,
+      "nonfinite": null,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "raw_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "geometry_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "label_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "label_nonzero",
+      "value": -0.8329433913635699,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "saved_witness_label_match",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-12,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "saved_witness_raw_match",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-12,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "saved_witness_geometry_match",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-12,
+      "strict": false,
+      "status": "PASS"
+    }
+  ],
+  "passed": true,
+  "sha256": "5f1c7daa2ceb24e755526e72b949ed89cef25f446c5bec0ea9ef0a3a965af146",
+  "arrays": {
+    "raw": {
+      "shape": [
+        65536,
+        3
+      ],
+      "dtype": "float64"
+    },
+    "geometry": {
+      "shape": [
+        65536,
+        4
+      ],
+      "dtype": "float64"
+    },
+    "label": {
+      "shape": [
+        65536
+      ],
+      "dtype": "complex128"
+    }
+  }
+}

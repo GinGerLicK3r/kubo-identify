@@ -1,0 +1,71 @@
+{
+  "task_id": "MITS_DC_T003R2",
+  "candidate_dependencies": [
+    [],
+    [
+      "xi_plus"
+    ],
+    [
+      "xi_minus"
+    ],
+    [
+      "xi_plus",
+      "xi_minus"
+    ]
+  ],
+  "warp": {
+    "kind": "asinh",
+    "scale": 0.18
+  },
+  "basis": {
+    "degree": 3,
+    "univariate_n_basis": 18,
+    "full_2d_n_basis": [
+      18,
+      18
+    ]
+  },
+  "domains": {
+    "xi_plus": [
+      -1.2,
+      7.2
+    ],
+    "xi_minus": [
+      -7.7,
+      0.8
+    ]
+  },
+  "lambda_s": [
+    0,
+    1e-08,
+    1e-07,
+    1e-06,
+    1e-05,
+    0.0001,
+    0.001
+  ],
+  "max_retained_condition": 10000.0,
+  "validation_relative_l2_max": 0.01,
+  "spectral_final_relative_l2_max": 0.02,
+  "final_response_each_block_max": 0.01,
+  "final_response_equal_block_rms_max": 0.005,
+  "final_models": [
+    "M7",
+    "M8"
+  ],
+  "mus": [
+    -1.5,
+    -0.8,
+    0.0,
+    0.8,
+    1.7
+  ],
+  "limits": {
+    "task_seconds": 65,
+    "per_command_seconds": 30,
+    "project_seconds": 600,
+    "threads": 2,
+    "workers": 1,
+    "repair_cycles": 2
+  }
+}

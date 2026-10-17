@@ -1,0 +1,110 @@
+{
+  "task_id": "MITS_DC_T003R",
+  "status": "PROPOSED",
+  "temperature": 0.15,
+  "gamma": 0.18,
+  "quadrature": {
+    "order": 160,
+    "interval": [
+      -4,
+      4
+    ]
+  },
+  "tomography": {
+    "jets_per_point": 8,
+    "max_condition": 30,
+    "target_condition": 10,
+    "reconstruction_relative_l2_max": 1e-10,
+    "subset_coefficient_relative_discrepancy_max": 1e-08
+  },
+  "spectral_coordinates": [
+    "xi_plus",
+    "xi_minus"
+  ],
+  "spectral_nodes": [
+    -7.5,
+    -5.0,
+    -3.5,
+    -2.5,
+    -1.8,
+    -1.2,
+    -0.8,
+    -0.55,
+    -0.38,
+    -0.26,
+    -0.18,
+    -0.12,
+    -0.06,
+    0.0,
+    0.06,
+    0.12,
+    0.18,
+    0.26,
+    0.38,
+    0.55,
+    0.8,
+    1.2,
+    1.8,
+    2.5,
+    3.5,
+    5.0,
+    7.5
+  ],
+  "spectral_filter": {
+    "xi_plus": [
+      -1.2,
+      7.2
+    ],
+    "xi_minus": [
+      -7.7,
+      0.8
+    ],
+    "min_gap": 1.0
+  },
+  "spline": {
+    "warp": "asinh",
+    "warp_scale": 0.18,
+    "degree": 3,
+    "n_basis": [
+      18,
+      18
+    ],
+    "lambda_s": [
+      0,
+      1e-08,
+      1e-07,
+      1e-06,
+      1e-05,
+      0.0001,
+      0.001
+    ]
+  },
+  "coefficient_names": [
+    "C_plus",
+    "C_minus",
+    "C_g"
+  ],
+  "global_final_models": [
+    "M7",
+    "M8"
+  ],
+  "mus": [
+    -1.5,
+    -0.8,
+    0.0,
+    0.8,
+    1.7
+  ],
+  "final_response_thresholds": {
+    "each_block_relative_l2": 0.01,
+    "equal_block_rms": 0.005
+  },
+  "limits": {
+    "task_seconds": 95,
+    "per_command_seconds": 30,
+    "project_seconds": 600,
+    "threads": 2,
+    "workers": 1,
+    "repair_cycles": 2
+  }
+}

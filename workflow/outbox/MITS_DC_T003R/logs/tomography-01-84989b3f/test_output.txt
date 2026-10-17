@@ -1,0 +1,14 @@
+LOCAL_LABEL_EVALUATION_START {'roles': ['train', 'validation'], 'points': 178, 'jets': 8}
+test_01_stage_acceptance (test_mits_dc_tomography.TomographyTask.test_01_stage_acceptance) ... ok
+test_02_generic_tomography_and_failed_ranks (test_mits_dc_tomography.TomographyTask.test_02_generic_tomography_and_failed_ranks) ... skipped 'Generic tests already executed in preflight'
+test_03_local_geometry_and_phase (test_mits_dc_tomography.TomographyTask.test_03_local_geometry_and_phase) ... skipped 'Generic tests already executed in preflight'
+test_04_basis_domain_and_shared_roughness (test_mits_dc_tomography.TomographyTask.test_04_basis_domain_and_shared_roughness) ... skipped 'Generic tests already executed in preflight'
+test_05_generic_fit_scaling_and_serialization (test_mits_dc_tomography.TomographyTask.test_05_generic_fit_scaling_and_serialization) ... skipped 'Generic tests already executed in preflight'
+test_06_information_boundaries (test_mits_dc_tomography.TomographyTask.test_06_information_boundaries) ... skipped 'Generic tests already executed in preflight'
+test_07_split_and_exposure_gates (test_mits_dc_tomography.TomographyTask.test_07_split_and_exposure_gates) ... skipped 'Generic tests already executed in preflight'
+test_08_evidence_and_no_duplicate_calculation (test_mits_dc_tomography.TomographyTask.test_08_evidence_and_no_duplicate_calculation) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.416s
+
+OK (skipped=6)

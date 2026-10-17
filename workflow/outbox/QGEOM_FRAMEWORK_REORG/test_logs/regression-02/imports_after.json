@@ -1,0 +1,681 @@
+{
+  "qgeom": [],
+  "qgeom.__main__": [
+    "qgeom.evidence",
+    "qgeom.evidence.summary",
+    "qgeom.evidence.verify"
+  ],
+  "qgeom.basis": [
+    "qgeom.benchmarks.mitscherling_dc.basis"
+  ],
+  "qgeom.benchmarks": [],
+  "qgeom.benchmarks.mitscherling_dc": [],
+  "qgeom.benchmarks.mitscherling_dc.basis": [],
+  "qgeom.benchmarks.mitscherling_dc.features": [
+    "qgeom.benchmarks.mitscherling_dc.spectral",
+    "qgeom.benchmarks.mitscherling_dc.spectral.primitive_integrals",
+    "qgeom.core.derivatives",
+    "qgeom.core.derivatives.difference",
+    "qgeom.geometry.projectors",
+    "qgeom.geometry.projectors.SPECTRAL_GEOMETRY_VERSION",
+    "qgeom.geometry.projectors.occupied_projector",
+    "qgeom.geometry.projectors.quantum_metric_from_projector_derivatives",
+    "qgeom.geometry.projectors.spectral_projector_derivative"
+  ],
+  "qgeom.benchmarks.mitscherling_dc.mits_dc_bias_run": [
+    "qgeom.benchmarks.mitscherling_dc.basis",
+    "qgeom.benchmarks.mitscherling_dc.basis.CandidateLibrary",
+    "qgeom.benchmarks.mitscherling_dc.features",
+    "qgeom.benchmarks.mitscherling_dc.mits_dc_model",
+    "qgeom.core.domain",
+    "qgeom.core.domain.periodic_grid",
+    "qgeom.core.quadrature",
+    "qgeom.core.quadrature.EnergyQuadrature",
+    "qgeom.discovery.sparse_baseline",
+    "qgeom.discovery.sparse_baseline.discover_formula",
+    "qgeom.discovery.sparse_baseline.response_error",
+    "qgeom.discovery.sparse_solvers",
+    "qgeom.discovery.sparse_solvers.regress",
+    "qgeom.geometry.projectors"
+  ],
+  "qgeom.benchmarks.mitscherling_dc.mits_dc_continuous_run": [
+    "qgeom.benchmarks.mitscherling_dc.features",
+    "qgeom.benchmarks.mitscherling_dc.features.band_geometry",
+    "qgeom.benchmarks.mitscherling_dc.mits_dc_model",
+    "qgeom.benchmarks.mitscherling_dc.mits_dc_tomography_run",
+    "qgeom.benchmarks.mitscherling_dc.mits_dc_tomography_run.ScientificStop",
+    "qgeom.benchmarks.mitscherling_dc.mits_dc_tomography_run.local_jets",
+    "qgeom.benchmarks.mitscherling_dc.mits_dc_tomography_run.local_structures",
+    "qgeom.benchmarks.mitscherling_dc.mits_dc_tomography_run.read",
+    "qgeom.benchmarks.mitscherling_dc.mits_dc_tomography_run.sha",
+    "qgeom.benchmarks.mitscherling_dc.mits_dc_tomography_run.table",
+    "qgeom.benchmarks.mitscherling_dc.mits_dc_tomography_run.write",
+    "qgeom.core.domain",
+    "qgeom.core.domain.periodic_grid",
+    "qgeom.core.quadrature",
+    "qgeom.core.quadrature.EnergyQuadrature",
+    "qgeom.core.two_band",
+    "qgeom.core.two_band.matrix",
+    "qgeom.discovery.smooth_coeff",
+    "qgeom.discovery.smooth_coeff.ContinuousCoefficientModel",
+    "qgeom.discovery.smooth_coeff.CoverageError",
+    "qgeom.discovery.smooth_coeff.CoverageGuard",
+    "qgeom.discovery.smooth_coeff.continuous_metrics",
+    "qgeom.discovery.smooth_coeff.fit_coefficient_function",
+    "qgeom.discovery.tomography",
+    "qgeom.discovery.tomography.coefficient_tomography",
+    "qgeom.observables.kubo",
+    "qgeom.validation.sampling",
+    "qgeom.validation.sampling.interlaced_line",
+    "qgeom.validation.sampling.rectangle_boundary_anchors",
+    "qgeom.validation.sampling.sobol_rectangle",
+    "qgeom.validation.sampling.warped_interval"
+  ],
+  "qgeom.benchmarks.mitscherling_dc.mits_dc_dependencies_run": [
+    "qgeom.benchmarks.mitscherling_dc.features",
+    "qgeom.benchmarks.mitscherling_dc.features.band_geometry",
+    "qgeom.benchmarks.mitscherling_dc.mits_dc_model",
+    "qgeom.benchmarks.mitscherling_dc.mits_dc_tomography_run",
+    "qgeom.benchmarks.mitscherling_dc.mits_dc_tomography_run.ScientificStop",
+    "qgeom.benchmarks.mitscherling_dc.mits_dc_tomography_run.local_jets",
+    "qgeom.benchmarks.mitscherling_dc.mits_dc_tomography_run.local_structures",
+    "qgeom.benchmarks.mitscherling_dc.mits_dc_tomography_run.read",
+    "qgeom.benchmarks.mitscherling_dc.mits_dc_tomography_run.sha",
+    "qgeom.benchmarks.mitscherling_dc.mits_dc_tomography_run.table",
+    "qgeom.benchmarks.mitscherling_dc.mits_dc_tomography_run.write",
+    "qgeom.core.domain",
+    "qgeom.core.domain.periodic_grid",
+    "qgeom.core.quadrature",
+    "qgeom.core.quadrature.EnergyQuadrature",
+    "qgeom.discovery.coefficient_table",
+    "qgeom.discovery.coefficient_table.coefficient_errors",
+    "qgeom.discovery.dependency",
+    "qgeom.discovery.dependency.DependencyCoefficientModel",
+    "qgeom.discovery.dependency.invariance_diagnostics",
+    "qgeom.discovery.dependency.select_spectral_dependencies",
+    "qgeom.discovery.tomography",
+    "qgeom.discovery.tomography.coefficient_tomography",
+    "qgeom.observables.kubo"
+  ],
+  "qgeom.benchmarks.mitscherling_dc.mits_dc_model": [
+    "qgeom.core.two_band",
+    "qgeom.core.two_band.matrix"
+  ],
+  "qgeom.benchmarks.mitscherling_dc.mits_dc_run": [
+    "qgeom.benchmarks.mitscherling_dc.basis",
+    "qgeom.benchmarks.mitscherling_dc.basis.CandidateLibrary",
+    "qgeom.benchmarks.mitscherling_dc.features",
+    "qgeom.benchmarks.mitscherling_dc.mits_dc_model",
+    "qgeom.benchmarks.mitscherling_dc.spectral",
+    "qgeom.core.domain",
+    "qgeom.core.domain.periodic_grid",
+    "qgeom.core.quadrature",
+    "qgeom.core.quadrature.EnergyQuadrature",
+    "qgeom.discovery.sparse_baseline",
+    "qgeom.discovery.sparse_baseline.discover_formula",
+    "qgeom.discovery.sparse_baseline.response_error",
+    "qgeom.observables.dc_conductivity",
+    "qgeom.observables.dc_conductivity.DCSymmetricConductivity",
+    "qgeom.observables.kubo"
+  ],
+  "qgeom.benchmarks.mitscherling_dc.mits_dc_smooth_run": [
+    "qgeom.benchmarks.mitscherling_dc.features",
+    "qgeom.benchmarks.mitscherling_dc.features.band_geometry",
+    "qgeom.benchmarks.mitscherling_dc.mits_dc_model",
+    "qgeom.core.domain",
+    "qgeom.core.domain.periodic_grid",
+    "qgeom.core.quadrature",
+    "qgeom.core.quadrature.EnergyQuadrature",
+    "qgeom.discovery.functional_discovery",
+    "qgeom.discovery.functional_discovery.lambda_group_max",
+    "qgeom.discovery.functional_discovery.refit_and_select",
+    "qgeom.discovery.functional_discovery.response_error",
+    "qgeom.discovery.functional_discovery.smoothness_path",
+    "qgeom.discovery.group_sparse",
+    "qgeom.discovery.group_sparse.SmoothCoefficientModel",
+    "qgeom.discovery.group_sparse.SpectralDomainError",
+    "qgeom.discovery.group_sparse.fit_groups",
+    "qgeom.discovery.group_sparse.refit",
+    "qgeom.geometry.projectors",
+    "qgeom.observables.kubo"
+  ],
+  "qgeom.benchmarks.mitscherling_dc.mits_dc_tomography_run": [
+    "qgeom.benchmarks.mitscherling_dc.features",
+    "qgeom.benchmarks.mitscherling_dc.features.band_geometry",
+    "qgeom.benchmarks.mitscherling_dc.mits_dc_model",
+    "qgeom.benchmarks.mitscherling_dc.tomography_design",
+    "qgeom.benchmarks.mitscherling_dc.tomography_design.local_jets",
+    "qgeom.benchmarks.mitscherling_dc.tomography_design.local_structures",
+    "qgeom.core.domain",
+    "qgeom.core.domain.periodic_grid",
+    "qgeom.core.quadrature",
+    "qgeom.core.quadrature.EnergyQuadrature",
+    "qgeom.discovery.coefficient_table",
+    "qgeom.discovery.coefficient_table.SmoothCoefficientTableModel",
+    "qgeom.discovery.coefficient_table.coefficient_errors",
+    "qgeom.discovery.tomography",
+    "qgeom.discovery.tomography.coefficient_tomography",
+    "qgeom.geometry.projectors",
+    "qgeom.observables.kubo"
+  ],
+  "qgeom.benchmarks.mitscherling_dc.models": [
+    "qgeom.benchmarks.mitscherling_dc.mits_dc_model",
+    "qgeom.benchmarks.mitscherling_dc.mits_dc_model.matrices",
+    "qgeom.core.model",
+    "qgeom.core.model.ModelMetadata"
+  ],
+  "qgeom.benchmarks.mitscherling_dc.observable": [
+    "qgeom.core.quadrature",
+    "qgeom.core.quadrature.EnergyQuadrature",
+    "qgeom.observables.dc_conductivity",
+    "qgeom.observables.dc_conductivity.DCSymmetricConductivity"
+  ],
+  "qgeom.benchmarks.mitscherling_dc.run": [
+    "qgeom.benchmarks.mitscherling_dc.observable",
+    "qgeom.benchmarks.mitscherling_dc.observable.observable",
+    "qgeom.benchmarks.mitscherling_dc.structures",
+    "qgeom.benchmarks.mitscherling_dc.structures.grammar",
+    "qgeom.benchmarks.mitscherling_dc.tomography_design",
+    "qgeom.benchmarks.mitscherling_dc.tomography_design.local_jets",
+    "qgeom.core.model",
+    "qgeom.core.model.MatrixJetModel",
+    "qgeom.core.model.ModelMetadata",
+    "qgeom.core.model.PointState",
+    "qgeom.discovery.pipeline",
+    "qgeom.discovery.pipeline.build_discovery_dataset",
+    "qgeom.discovery.tomography",
+    "qgeom.discovery.tomography.tomograph_coefficients"
+  ],
+  "qgeom.benchmarks.mitscherling_dc.spectral": [],
+  "qgeom.benchmarks.mitscherling_dc.structures": [
+    "qgeom.discovery.grammar",
+    "qgeom.discovery.grammar.StructureGrammar",
+    "qgeom.geometry.projectors",
+    "qgeom.geometry.projectors.quantum_metric_from_projector_derivatives",
+    "qgeom.geometry.projectors.spectral_projector_derivative",
+    "qgeom.geometry.structures",
+    "qgeom.geometry.structures.StructuralChannel"
+  ],
+  "qgeom.benchmarks.mitscherling_dc.tomography_design": [
+    "qgeom",
+    "qgeom.geometry"
+  ],
+  "qgeom.benchmarks.q1_two_band": [],
+  "qgeom.benchmarks.q1_two_band.models": [
+    "qgeom.benchmarks.q1_two_band.q1_discovery_model",
+    "qgeom.benchmarks.q1_two_band.q1_discovery_model.matrices",
+    "qgeom.core.model",
+    "qgeom.core.model.ModelMetadata"
+  ],
+  "qgeom.benchmarks.q1_two_band.observable": [
+    "qgeom.benchmarks.q1_two_band.q1_kernel",
+    "qgeom.benchmarks.q1_two_band.q1_kernel.direct_derivative"
+  ],
+  "qgeom.benchmarks.q1_two_band.q1_diagnostic": [],
+  "qgeom.benchmarks.q1_two_band.q1_discovery": [
+    "qgeom.benchmarks.q1_two_band.q1_discovery_geometry",
+    "qgeom.benchmarks.q1_two_band.q1_discovery_model",
+    "qgeom.benchmarks.q1_two_band.q1_discovery_post",
+    "qgeom.benchmarks.q1_two_band.q1_discovery_post.source_vector",
+    "qgeom.benchmarks.q1_two_band.q1_geometry",
+    "qgeom.benchmarks.q1_two_band.q1_kernel",
+    "qgeom.benchmarks.q1_two_band.q1_transfer",
+    "qgeom.benchmarks.q1_two_band.q1_transfer.Evaluation",
+    "qgeom.benchmarks.q1_two_band.q1_transfer.Stop",
+    "qgeom.benchmarks.q1_two_band.q1_transfer.error",
+    "qgeom.benchmarks.q1_two_band.q1_transfer.metadata",
+    "qgeom.benchmarks.q1_two_band.q1_transfer.read",
+    "qgeom.benchmarks.q1_two_band.q1_transfer.sha",
+    "qgeom.benchmarks.q1_two_band.q1_transfer.write",
+    "qgeom.core.domain",
+    "qgeom.core.domain.periodic_grid",
+    "qgeom.discovery.sparse_solvers"
+  ],
+  "qgeom.benchmarks.q1_two_band.q1_discovery_geometry": [
+    "qgeom.benchmarks.q1_two_band.q1_discovery_model",
+    "qgeom.benchmarks.q1_two_band.q1_discovery_model.ALLOWED",
+    "qgeom.core.derivatives",
+    "qgeom.core.derivatives.difference"
+  ],
+  "qgeom.benchmarks.q1_two_band.q1_discovery_model": [
+    "qgeom.core.two_band",
+    "qgeom.core.two_band.matrix"
+  ],
+  "qgeom.benchmarks.q1_two_band.q1_discovery_post": [],
+  "qgeom.benchmarks.q1_two_band.q1_evaluate": [
+    "qgeom.benchmarks.q1_two_band.q1_diagnostic",
+    "qgeom.benchmarks.q1_two_band.q1_geometry",
+    "qgeom.benchmarks.q1_two_band.q1_kernel",
+    "qgeom.core.domain",
+    "qgeom.core.domain.periodic_grid"
+  ],
+  "qgeom.benchmarks.q1_two_band.q1_finaltest": [
+    "qgeom.benchmarks.q1_two_band.q1_discovery_geometry",
+    "qgeom.benchmarks.q1_two_band.q1_discovery_model",
+    "qgeom.benchmarks.q1_two_band.q1_discovery_post",
+    "qgeom.benchmarks.q1_two_band.q1_discovery_post.source_vector",
+    "qgeom.benchmarks.q1_two_band.q1_geometry",
+    "qgeom.benchmarks.q1_two_band.q1_kernel",
+    "qgeom.benchmarks.q1_two_band.q1_transfer",
+    "qgeom.benchmarks.q1_two_band.q1_transfer.Evaluation",
+    "qgeom.benchmarks.q1_two_band.q1_transfer.Stop",
+    "qgeom.benchmarks.q1_two_band.q1_transfer.error",
+    "qgeom.benchmarks.q1_two_band.q1_transfer.metadata",
+    "qgeom.benchmarks.q1_two_band.q1_transfer.read",
+    "qgeom.benchmarks.q1_two_band.q1_transfer.sha",
+    "qgeom.benchmarks.q1_two_band.q1_transfer.write",
+    "qgeom.core.domain",
+    "qgeom.core.domain.periodic_grid"
+  ],
+  "qgeom.benchmarks.q1_two_band.q1_fit": [],
+  "qgeom.benchmarks.q1_two_band.q1_fit_evaluate": [
+    "qgeom.benchmarks.q1_two_band.q1_fit",
+    "qgeom.benchmarks.q1_two_band.q1_fit.solve_scaled"
+  ],
+  "qgeom.benchmarks.q1_two_band.q1_function": [
+    "qgeom.benchmarks.q1_two_band.q1_function_data",
+    "qgeom.benchmarks.q1_two_band.q1_function_data.Data",
+    "qgeom.benchmarks.q1_two_band.q1_function_model",
+    "qgeom.benchmarks.q1_two_band.q1_function_post",
+    "qgeom.benchmarks.q1_two_band.q1_function_post.evaluate_case",
+    "qgeom.benchmarks.q1_two_band.q1_function_post.finish_diagnostics"
+  ],
+  "qgeom.benchmarks.q1_two_band.q1_function_data": [
+    "qgeom.benchmarks.q1_two_band.q1_geometry",
+    "qgeom.benchmarks.q1_two_band.q1_kernel",
+    "qgeom.benchmarks.q1_two_band.q1_neural_data",
+    "qgeom.benchmarks.q1_two_band.q1_neural_data.analytic_geometry",
+    "qgeom.core.domain",
+    "qgeom.core.domain.periodic_grid",
+    "qgeom.core.two_band",
+    "qgeom.core.two_band.matrix"
+  ],
+  "qgeom.benchmarks.q1_two_band.q1_function_model": [
+    "qgeom.discovery.spline_basis",
+    "qgeom.discovery.spline_basis.clamped_knots",
+    "qgeom.discovery.spline_basis.single_surface_roughness"
+  ],
+  "qgeom.benchmarks.q1_two_band.q1_function_post": [
+    "qgeom.benchmarks.q1_two_band.q1_function",
+    "qgeom.benchmarks.q1_two_band.q1_function.error",
+    "qgeom.benchmarks.q1_two_band.q1_function.write",
+    "qgeom.benchmarks.q1_two_band.q1_function_model",
+    "qgeom.benchmarks.q1_two_band.q1_function_model.coefficients",
+    "qgeom.benchmarks.q1_two_band.q1_function_model.pairs_for"
+  ],
+  "qgeom.benchmarks.q1_two_band.q1_geometry": [
+    "qgeom.core.derivatives",
+    "qgeom.core.derivatives.difference",
+    "qgeom.geometry.projectors",
+    "qgeom.geometry.projectors.occupied_projector"
+  ],
+  "qgeom.benchmarks.q1_two_band.q1_identifiability": [
+    "qgeom.benchmarks.q1_two_band.q1_geometry",
+    "qgeom.benchmarks.q1_two_band.q1_identifiability_post",
+    "qgeom.benchmarks.q1_two_band.q1_isospectral_model",
+    "qgeom.benchmarks.q1_two_band.q1_kernel",
+    "qgeom.core.domain",
+    "qgeom.core.domain.periodic_grid"
+  ],
+  "qgeom.benchmarks.q1_two_band.q1_identifiability_post": [
+    "qgeom.benchmarks.q1_two_band.q1_identifiability",
+    "qgeom.benchmarks.q1_two_band.q1_identifiability.error",
+    "qgeom.benchmarks.q1_two_band.q1_identifiability.write"
+  ],
+  "qgeom.benchmarks.q1_two_band.q1_isospectral_model": [
+    "qgeom.core.two_band",
+    "qgeom.core.two_band.matrix"
+  ],
+  "qgeom.benchmarks.q1_two_band.q1_kernel": [],
+  "qgeom.benchmarks.q1_two_band.q1_neural": [
+    "qgeom.benchmarks.q1_two_band.q1_neural_data",
+    "qgeom.benchmarks.q1_two_band.q1_neural_model",
+    "qgeom.benchmarks.q1_two_band.q1_neural_model.CoefficientNetwork",
+    "qgeom.benchmarks.q1_two_band.q1_neural_model.load_weights",
+    "qgeom.benchmarks.q1_two_band.q1_neural_model.original_coefficients",
+    "qgeom.benchmarks.q1_two_band.q1_neural_model.response",
+    "qgeom.benchmarks.q1_two_band.q1_neural_model.save_weights",
+    "qgeom.benchmarks.q1_two_band.q1_neural_model.training_scales",
+    "qgeom.benchmarks.q1_two_band.q1_neural_post"
+  ],
+  "qgeom.benchmarks.q1_two_band.q1_neural_data": [
+    "qgeom.benchmarks.q1_two_band.q1_geometry",
+    "qgeom.benchmarks.q1_two_band.q1_kernel",
+    "qgeom.core.domain",
+    "qgeom.core.domain.periodic_grid",
+    "qgeom.core.two_band",
+    "qgeom.core.two_band.matrix"
+  ],
+  "qgeom.benchmarks.q1_two_band.q1_neural_model": [],
+  "qgeom.benchmarks.q1_two_band.q1_neural_post": [
+    "qgeom.benchmarks.q1_two_band.q1_neural_model",
+    "qgeom.benchmarks.q1_two_band.q1_neural_model.original_coefficients"
+  ],
+  "qgeom.benchmarks.q1_two_band.q1_refinement": [
+    "qgeom.benchmarks.q1_two_band.q1_diagnostic",
+    "qgeom.benchmarks.q1_two_band.q1_fit",
+    "qgeom.benchmarks.q1_two_band.q1_fit.solve_scaled",
+    "qgeom.benchmarks.q1_two_band.q1_geometry",
+    "qgeom.benchmarks.q1_two_band.q1_kernel",
+    "qgeom.benchmarks.q1_two_band.q1_transfer",
+    "qgeom.benchmarks.q1_two_band.q1_transfer.Evaluation",
+    "qgeom.benchmarks.q1_two_band.q1_transfer.Stop",
+    "qgeom.benchmarks.q1_two_band.q1_transfer.error",
+    "qgeom.benchmarks.q1_two_band.q1_transfer.metadata",
+    "qgeom.benchmarks.q1_two_band.q1_transfer.read",
+    "qgeom.benchmarks.q1_two_band.q1_transfer.sha",
+    "qgeom.benchmarks.q1_two_band.q1_transfer.write",
+    "qgeom.benchmarks.q1_two_band.q1_transfer_diagnostic",
+    "qgeom.benchmarks.q1_two_band.q1_transfer_model",
+    "qgeom.core.domain",
+    "qgeom.core.domain.periodic_grid"
+  ],
+  "qgeom.benchmarks.q1_two_band.q1_transfer": [
+    "qgeom.benchmarks.q1_two_band.q1_geometry",
+    "qgeom.benchmarks.q1_two_band.q1_kernel",
+    "qgeom.benchmarks.q1_two_band.q1_transfer_diagnostic",
+    "qgeom.benchmarks.q1_two_band.q1_transfer_model",
+    "qgeom.core.domain",
+    "qgeom.core.domain.periodic_grid"
+  ],
+  "qgeom.benchmarks.q1_two_band.q1_transfer_diagnostic": [],
+  "qgeom.benchmarks.q1_two_band.q1_transfer_model": [],
+  "qgeom.benchmarks.q1_two_band.run": [
+    "qgeom.benchmarks.q1_two_band.models",
+    "qgeom.benchmarks.q1_two_band.models.Q1Model",
+    "qgeom.benchmarks.q1_two_band.observable",
+    "qgeom.benchmarks.q1_two_band.observable.Q1Observable",
+    "qgeom.benchmarks.q1_two_band.structures",
+    "qgeom.benchmarks.q1_two_band.structures.band_state",
+    "qgeom.benchmarks.q1_two_band.structures.grammar",
+    "qgeom.core.domain",
+    "qgeom.core.domain.periodic_grid",
+    "qgeom.core.model",
+    "qgeom.core.model.PointState",
+    "qgeom.discovery.pipeline",
+    "qgeom.discovery.pipeline.build_discovery_dataset"
+  ],
+  "qgeom.benchmarks.q1_two_band.structures": [
+    "qgeom.benchmarks.q1_two_band.q1_geometry",
+    "qgeom.benchmarks.q1_two_band.q1_geometry.difference",
+    "qgeom.benchmarks.q1_two_band.q1_geometry.evaluate",
+    "qgeom.core.bands",
+    "qgeom.core.bands.diagonalize_state",
+    "qgeom.discovery.grammar",
+    "qgeom.discovery.grammar.StructureGrammar",
+    "qgeom.geometry.structures",
+    "qgeom.geometry.structures.StructuralChannel"
+  ],
+  "qgeom.coefficient_table": [
+    "qgeom.discovery.coefficient_table"
+  ],
+  "qgeom.continuous_coefficients": [
+    "qgeom.discovery.smooth_coeff"
+  ],
+  "qgeom.continuous_sampling": [
+    "qgeom.validation.sampling"
+  ],
+  "qgeom.core": [],
+  "qgeom.core.bands": [],
+  "qgeom.core.derivatives": [],
+  "qgeom.core.domain": [],
+  "qgeom.core.model": [],
+  "qgeom.core.quadrature": [],
+  "qgeom.core.two_band": [],
+  "qgeom.dc_features": [
+    "qgeom.benchmarks.mitscherling_dc.features"
+  ],
+  "qgeom.discovery": [
+    "qgeom.discovery.sparse_baseline",
+    "qgeom.discovery.sparse_baseline.discover_formula",
+    "qgeom.discovery.sparse_baseline.response_error"
+  ],
+  "qgeom.discovery.coefficient_table": [
+    "qgeom.discovery.spline_basis",
+    "qgeom.discovery.spline_basis.clamped_knots",
+    "qgeom.discovery.spline_basis.single_surface_roughness",
+    "qgeom.discovery.spline_basis.tensor_basis"
+  ],
+  "qgeom.discovery.dependency": [
+    "qgeom.discovery.coefficient_table",
+    "qgeom.discovery.coefficient_table.SmoothCoefficientTableModel",
+    "qgeom.discovery.coefficient_table.coefficient_errors",
+    "qgeom.results.serialization",
+    "qgeom.results.serialization.load_record",
+    "qgeom.results.serialization.save_record",
+    "qgeom.validation.provenance",
+    "qgeom.validation.provenance.content_hash",
+    "qgeom.validation.provenance.jsonable",
+    "qgeom.validation.splits",
+    "qgeom.validation.splits.validate_split"
+  ],
+  "qgeom.discovery.functional_discovery": [
+    "qgeom.discovery.group_sparse",
+    "qgeom.discovery.group_sparse.refit"
+  ],
+  "qgeom.discovery.grammar": [],
+  "qgeom.discovery.group_sparse": [
+    "qgeom.discovery.spline_basis",
+    "qgeom.discovery.spline_basis.clamped_knots",
+    "qgeom.discovery.spline_basis.single_surface_roughness",
+    "qgeom.discovery.spline_basis.tensor_basis"
+  ],
+  "qgeom.discovery.pipeline": [
+    "qgeom.core.bands",
+    "qgeom.core.bands.diagonalize_state",
+    "qgeom.discovery.smooth_coeff",
+    "qgeom.discovery.smooth_coeff.ContinuousCoefficientModel",
+    "qgeom.discovery.smooth_coeff.fit_coefficient_function",
+    "qgeom.discovery.sparse_baseline",
+    "qgeom.discovery.sparse_baseline.response_error",
+    "qgeom.validation.provenance",
+    "qgeom.validation.provenance.content_hash",
+    "qgeom.validation.provenance.definition_hash",
+    "qgeom.validation.provenance.jsonable",
+    "qgeom.validation.splits",
+    "qgeom.validation.splits.validate_split"
+  ],
+  "qgeom.discovery.smooth_coeff": [
+    "qgeom.discovery.coefficient_table",
+    "qgeom.discovery.coefficient_table.SmoothCoefficientTableModel",
+    "qgeom.results.serialization",
+    "qgeom.results.serialization.load_record",
+    "qgeom.results.serialization.save_record",
+    "qgeom.validation.coverage",
+    "qgeom.validation.coverage.CoverageError",
+    "qgeom.validation.coverage.CoverageGuard",
+    "qgeom.validation.metrics",
+    "qgeom.validation.metrics.continuous_metrics"
+  ],
+  "qgeom.discovery.sparse_baseline": [
+    "qgeom.discovery.sparse_solvers"
+  ],
+  "qgeom.discovery.sparse_solvers": [],
+  "qgeom.discovery.spline_basis": [],
+  "qgeom.discovery.symbolic": [],
+  "qgeom.discovery.tomography": [
+    "qgeom.results.serialization",
+    "qgeom.results.serialization.load_record",
+    "qgeom.results.serialization.save_record",
+    "qgeom.validation.provenance",
+    "qgeom.validation.provenance.content_hash",
+    "qgeom.validation.provenance.jsonable"
+  ],
+  "qgeom.evidence": [],
+  "qgeom.functional_discovery": [
+    "qgeom.discovery.functional_discovery"
+  ],
+  "qgeom.geometry": [
+    "qgeom.geometry.projectors",
+    "qgeom.geometry.projectors.SPECTRAL_GEOMETRY_VERSION",
+    "qgeom.geometry.projectors.occupied_projector",
+    "qgeom.geometry.projectors.quantum_metric_from_interband_matrix_elements",
+    "qgeom.geometry.projectors.quantum_metric_from_projector_derivatives",
+    "qgeom.geometry.projectors.spectral_projector_derivative"
+  ],
+  "qgeom.geometry.projectors": [],
+  "qgeom.geometry.structures": [],
+  "qgeom.kubo": [
+    "qgeom.observables.kubo"
+  ],
+  "qgeom.mits_dc_bias_run": [
+    "qgeom.benchmarks.mitscherling_dc.mits_dc_bias_run"
+  ],
+  "qgeom.mits_dc_continuous_run": [
+    "qgeom.benchmarks.mitscherling_dc.mits_dc_continuous_run"
+  ],
+  "qgeom.mits_dc_dependencies_run": [
+    "qgeom.benchmarks.mitscherling_dc.mits_dc_dependencies_run"
+  ],
+  "qgeom.mits_dc_model": [
+    "qgeom.benchmarks.mitscherling_dc.mits_dc_model"
+  ],
+  "qgeom.mits_dc_run": [
+    "qgeom.benchmarks.mitscherling_dc.mits_dc_run"
+  ],
+  "qgeom.mits_dc_smooth_run": [
+    "qgeom.benchmarks.mitscherling_dc.mits_dc_smooth_run"
+  ],
+  "qgeom.mits_dc_tomography_run": [
+    "qgeom.benchmarks.mitscherling_dc.mits_dc_tomography_run"
+  ],
+  "qgeom.observables": [
+    "qgeom.observables.dc_conductivity",
+    "qgeom.observables.dc_conductivity.DCSymmetricConductivity"
+  ],
+  "qgeom.observables.base": [],
+  "qgeom.observables.dc_conductivity": [
+    "qgeom.core.quadrature",
+    "qgeom.core.quadrature.EnergyQuadrature",
+    "qgeom.observables.kubo",
+    "qgeom.observables.kubo.symmetric_dc_integrand"
+  ],
+  "qgeom.observables.kubo": [],
+  "qgeom.physics": [
+    "qgeom.core.domain"
+  ],
+  "qgeom.q1_diagnostic": [
+    "qgeom.benchmarks.q1_two_band.q1_diagnostic"
+  ],
+  "qgeom.q1_discovery": [
+    "qgeom.benchmarks.q1_two_band.q1_discovery"
+  ],
+  "qgeom.q1_discovery_fit": [
+    "qgeom.discovery.sparse_solvers"
+  ],
+  "qgeom.q1_discovery_geometry": [
+    "qgeom.benchmarks.q1_two_band.q1_discovery_geometry"
+  ],
+  "qgeom.q1_discovery_model": [
+    "qgeom.benchmarks.q1_two_band.q1_discovery_model"
+  ],
+  "qgeom.q1_discovery_post": [
+    "qgeom.benchmarks.q1_two_band.q1_discovery_post"
+  ],
+  "qgeom.q1_evaluate": [
+    "qgeom.benchmarks.q1_two_band.q1_evaluate"
+  ],
+  "qgeom.q1_finaltest": [
+    "qgeom.benchmarks.q1_two_band.q1_finaltest"
+  ],
+  "qgeom.q1_fit": [
+    "qgeom.benchmarks.q1_two_band.q1_fit"
+  ],
+  "qgeom.q1_fit_evaluate": [
+    "qgeom.benchmarks.q1_two_band.q1_fit_evaluate"
+  ],
+  "qgeom.q1_function": [
+    "qgeom.benchmarks.q1_two_band.q1_function"
+  ],
+  "qgeom.q1_function_data": [
+    "qgeom.benchmarks.q1_two_band.q1_function_data"
+  ],
+  "qgeom.q1_function_model": [
+    "qgeom.benchmarks.q1_two_band.q1_function_model"
+  ],
+  "qgeom.q1_function_post": [
+    "qgeom.benchmarks.q1_two_band.q1_function_post"
+  ],
+  "qgeom.q1_geometry": [
+    "qgeom.benchmarks.q1_two_band.q1_geometry"
+  ],
+  "qgeom.q1_identifiability": [
+    "qgeom.benchmarks.q1_two_band.q1_identifiability"
+  ],
+  "qgeom.q1_identifiability_post": [
+    "qgeom.benchmarks.q1_two_band.q1_identifiability_post"
+  ],
+  "qgeom.q1_isospectral_model": [
+    "qgeom.benchmarks.q1_two_band.q1_isospectral_model"
+  ],
+  "qgeom.q1_kernel": [
+    "qgeom.benchmarks.q1_two_band.q1_kernel"
+  ],
+  "qgeom.q1_neural": [
+    "qgeom.benchmarks.q1_two_band.q1_neural"
+  ],
+  "qgeom.q1_neural_data": [
+    "qgeom.benchmarks.q1_two_band.q1_neural_data"
+  ],
+  "qgeom.q1_neural_model": [
+    "qgeom.benchmarks.q1_two_band.q1_neural_model"
+  ],
+  "qgeom.q1_neural_post": [
+    "qgeom.benchmarks.q1_two_band.q1_neural_post"
+  ],
+  "qgeom.q1_refinement": [
+    "qgeom.benchmarks.q1_two_band.q1_refinement"
+  ],
+  "qgeom.q1_transfer": [
+    "qgeom.benchmarks.q1_two_band.q1_transfer"
+  ],
+  "qgeom.q1_transfer_diagnostic": [
+    "qgeom.benchmarks.q1_two_band.q1_transfer_diagnostic"
+  ],
+  "qgeom.q1_transfer_model": [
+    "qgeom.benchmarks.q1_two_band.q1_transfer_model"
+  ],
+  "qgeom.quadrature": [
+    "qgeom.core.quadrature"
+  ],
+  "qgeom.results": [],
+  "qgeom.results.formula": [
+    "qgeom.discovery.smooth_coeff",
+    "qgeom.discovery.smooth_coeff.ContinuousCoefficientModel",
+    "qgeom.results.serialization",
+    "qgeom.results.serialization.load_record",
+    "qgeom.results.serialization.save_record",
+    "qgeom.validation.provenance",
+    "qgeom.validation.provenance.jsonable"
+  ],
+  "qgeom.results.serialization": [
+    "qgeom.validation.provenance",
+    "qgeom.validation.provenance.jsonable"
+  ],
+  "qgeom.smooth_coeff": [
+    "qgeom.discovery.group_sparse"
+  ],
+  "qgeom.spectral": [
+    "qgeom.benchmarks.mitscherling_dc.spectral"
+  ],
+  "qgeom.spectral_dependencies": [
+    "qgeom.discovery.dependency"
+  ],
+  "qgeom.spline_basis": [
+    "qgeom.discovery.spline_basis"
+  ],
+  "qgeom.tomography": [
+    "qgeom.discovery.tomography"
+  ],
+  "qgeom.validation": [],
+  "qgeom.validation.audits": [],
+  "qgeom.validation.coverage": [],
+  "qgeom.validation.freeze": [
+    "qgeom.validation.provenance",
+    "qgeom.validation.provenance.content_hash"
+  ],
+  "qgeom.validation.metrics": [],
+  "qgeom.validation.provenance": [],
+  "qgeom.validation.sampling": [],
+  "qgeom.validation.splits": []
+}

@@ -1,0 +1,3336 @@
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -55,3 +55,17 @@
+ susceptibility/STLSQ package and optical-absorption branch are retired from the
+ active source. Do not reintroduce them as this project. Preserve unrelated user
+ work and the original starter kit outside the repository. Use one coding agent.
++
++## Subsequent controlled function comparison
++
++Wen explicitly authorized Q1_2B_NN002 with a 300-second aggregate calculation
++ceiling. The comparison completed on 2026-10-17 and awaits review. Read the live
++state and docs/FUNCTION_COMPARISON.md. A generic spline coefficient model and
++three local bounded spline MultKAN seeds used controlled scalar tilts and gap
++scales. Fresh-test aggregate response errors were 0.0747% (spline) and 0.1462%
++(validation-selected neural seed). All seeds passed response criteria, but two
++failed the C1 coefficient criterion. Preserve those negative findings and the
++initial static-test false positive together with the passing saved-source audit.
++NN002 F7/F8 are now exposed geometry families. Do not reuse them as fresh tests,
++repeat training, or spend the unused task allowance without a new request.
++This task did not run symbolic regression or promote any scientific checkpoint.
+--- a/README.md
++++ b/README.md
+@@ -57,6 +57,14 @@
+ 
+ ## Run on this computer
+ 
++The subsequent [controlled spline/MultKAN comparison](docs/FUNCTION_COMPARISON.md)
++learns spectral coefficient functions without supplied inverse-gap features.
++Its frozen fresh-test response errors are 0.0747% for the spline and 0.1462% for
++the validation-selected neural model. Neural coefficient recovery remains seed
++dependent. The [NN002 report](workflow/outbox/Q1_2B_NN002/report.md) preserves all
++results, the corrected static-test audit, and the cumulative 300-second task
++accounting. This is a separate pilot; the sparse-model supplement is unchanged.
++
+ ```powershell
+ Set-Location "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery"
+ $qgeomPython = "C:\Users\goose\AppData\Local\Programs\Python\Python313\python.exe"
+--- /dev/null
++++ b/docs/FUNCTION_COMPARISON.md
+@@ -0,0 +1,83 @@
++# Controlled spectral-function comparison — Q1_2B_NN002
++
++Wen authorized the recommended spline/MultKAN comparison with a 300-second
++aggregate calculation ceiling on 2026-10-16. It completed on 2026-10-17 and is
++READY_FOR_REVIEW. The sparse baseline and the negative NN001 pilot are preserved.
++
++The functions are learned from raw `(Delta,Sx,Sy)`, multiplying the same four
++numerical geometric features. No inverse-gap feature, energy-power library,
++known coefficient teacher, analytical metric input or imposed tilt factorization
++enters training. The source law is inspected after every model is frozen.
++
++## Design
++
++The experiment reuses the six valid NN001 H1-H6 caches and adds 77 controlled
++Hamiltonians. Four training geometries have two positive gap scales and seven
++tilts each. One validation geometry and two fresh geometries have seven tilts
++each. All siblings remain in their assigned split. There are 60 training,
++9 validation and 14 fresh-test cases in total. The fresh cases represent two
++independent geometry families, not fourteen independent geometries.
++
++Training uses 512 fixed points per Hamiltonian, equal-case normalized squared
++loss and a normalized loss on opposite-tilt response differences. Validation
++selects on 1024 fixed points per case. Final validation/fresh-test diagnostics
++use complete N256 grids. Source coefficient values never select a model.
++
++The spline model uses generic cubic tensor-product basis functions, with three
++predeclared smoothness penalties. The neural model is a small local bounded
++spline MultKAN implementation using PyTorch, not the external pykan package.
++It has 444 parameters, learned univariate spline edges, sums, two products and
++tanh-bounded hidden subnodes. Three seeds each completed 5000 Adam updates and
++the prescribed L-BFGS phase. All seeds are retained.
++
++## Frozen fresh-test findings
++
++| Model | Aggregate response error | Worst case | C1 error | C2 error | C3 error | C4 absolute RMS |
++|---|---:|---:|---:|---:|---:|---:|
++| Spline | 0.07470% | 0.09735% | 0.2440% | 0.0930% | 0.0608% | 0.0001742 |
++| MultKAN 1103 | 0.19460% | 0.27245% | 6.0045% | 1.2029% | 0.1706% | 0.0013248 |
++| MultKAN 2207 (validation-selected) | 0.14623% | 0.17402% | 3.5222% | 0.8662% | 0.1201% | 0.0007743 |
++| MultKAN 3301 | 0.19771% | 0.28088% | 9.4285% | 1.5923% | 0.0837% | 0.0006792 |
++
++Response aggregation is the RMS of per-case relative L2 errors. Coefficient
++errors are relative L2 across all fresh points, with absolute errors from
++zero-reference cases retained in the numerator. C4 has zero source coefficient
++and therefore has no defined relative error.
++
++All models meet the fixed 1% response criterion on every fresh case. The spline
++and validation-selected seed meet the fixed coefficient diagnostics (5% for
++C1-C3 and 0.01 absolute RMS for C4). The other two neural seeds fail C1 recovery.
++C1 dispersion across the three seeds is 5.31% of its source RMS. The finite
++spline design has effective rank 459/512 at relative eigenvalue threshold 1e-10;
++regularization is material. These findings favor the spline for this experiment
++and show that neural coefficient recovery still depends on initialization.
++
++This is numerical function recovery on the prescribed domain, not discovery
++of an exact symbolic equation or a uniqueness proof. Both data design and
++architecture changed from NN001, so the improvement cannot be assigned solely
++to MultKAN. No symbolic-regression or higher-order experiment was started.
++
++## Verification and use
++
++The original batch completed all physics/training and passed seven of eight
++software tests. A text-only no-teacher check falsely matched the metadata name
++`source_coefficients_used=False`. Its failed log remains intact. The corrected
++structural AST audit passed four checks without repeating any calculation,
++training or prediction. The exact original source and later test correction
++are distinguished in the return.
++
++- [Full report](../workflow/outbox/Q1_2B_NN002/report.md)
++- [Machine-readable results](../workflow/outbox/Q1_2B_NN002/metrics.json)
++- [Return package](../workflow/outbox/Q1_2B_NN002_return.zip)
++- [Fixed experiment configuration](../configs/Q1_2B_NN002.json)
++- [Function models](../src/qgeom/q1_function_model.py)
++
++The actual commands were `scripts/run_task.py --task Q1_2B_NN002 --phase controls`,
++then `--phase science`, then `--phase audit`, using the configured Python 3.13
++executable. They are completed historical commands; do not bypass the runner
++to replay an exposed experiment. Full new labels, numerical family bases and
++validation/test predictions are retained locally with hashes in the report's
++cache manifest. Sample datasets and numeric checkpoints are in the return ZIP.
++
++![Response comparison](../workflow/outbox/Q1_2B_NN002/response_comparison.png)
++![Coefficient comparison](../workflow/outbox/Q1_2B_NN002/coefficient_comparison.png)
+--- a/scripts/run_task.py
++++ b/scripts/run_task.py
+@@ -19,6 +19,9 @@
+ 
+ 
+ TASKS = {
++    'Q1_2B_NN002': dict(task_seconds=300, command_seconds=295, project_seconds=600,
++                     repair_cycles=1, ticket_hash="789288ef4bfff1b1b5a481e0acc2aecf9d9e560d0786801bee8691a2e1380746",
++                     test_pattern="test_q1_function.py", plot_script=None),
+     'Q1_2B_NN001': dict(task_seconds=240, command_seconds=180, project_seconds=600,
+                      repair_cycles=1, ticket_hash="16c5f4caa22c147c855b59a6a1b176a59ec66b20fc9cc162986d973bbaacda8d",
+                      test_pattern="test_q1_neural.py", plot_script=None),
+@@ -122,6 +125,11 @@
+         timeout = min(timeout, 1.0)
+         code = "import os,time; names=" + repr(list(THREAD_ENV)) + "; assert os.environ['QGEOM_TASK_ID']==" + repr(task_id) + "; assert all(os.environ[n]=='2' for n in names); print('Q1_CAPS_OK',flush=True); time.sleep(30)"
+         command = [sys.executable, "-B", "-c", code]
++    elif phase == "audit":
++        if task_id != "Q1_2B_NN002":
++            raise RuntimeError("Saved-source audit is scoped to NN002 only.")
++        timeout = min(timeout, 15.0)
++        command = [sys.executable, "-B", "scripts/audit_q1_function.py"]
+     elif phase == "science":
+         command = [sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests", "-p", limits["test_pattern"], "-v"]
+     else:
+@@ -188,7 +196,7 @@
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("--task", choices=list(TASKS), required=True)
+-    parser.add_argument("--phase", choices=["controls", "science", "plots"], required=True)
++    parser.add_argument("--phase", choices=["controls", "science", "plots", "audit"], required=True)
+     parser.add_argument("--repair-reason")
+     args = parser.parse_args()
+     work = ROOT / "workflow/work"
+--- /dev/null
++++ b/scripts/prepare_q1_function.py
+@@ -0,0 +1,102 @@
++"""Stdlib-only authorization and immutable design for the NN002 comparison."""
++import csv
++import hashlib
++import importlib.metadata as md
++import json
++from pathlib import Path
++import shutil
++import subprocess
++
++ROOT=Path(__file__).resolve().parents[1]
++TASK='Q1_2B_NN002'; WORK=ROOT/'workflow/work'/TASK
++def read(p): return json.loads(p.read_text(encoding='utf-8'))
++def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
++def write(p,x):
++    p.parent.mkdir(parents=True,exist_ok=True)
++    p.write_text(json.dumps(x,indent=2,allow_nan=False)+'\n',encoding='utf-8')
++
++def main():
++    state=read(ROOT/'workflow/state.json')
++    assert TASK not in state['authorized_task_ids'] and not WORK.exists(), 'Inspect/reuse existing attempt; never reset it'
++    assert not (ROOT/'workflow/work/runner.lock').exists()
++    with (ROOT/'workflow/budget_ledger.csv').open(newline='',encoding='utf-8') as f: rows=list(csv.DictReader(f))
++    starts=[r['command_id'] for r in rows if r['status']=='STARTED']; ends=[r for r in rows if r['status']!='STARTED']
++    assert sorted(starts)==sorted(r['command_id'] for r in ends) and len(starts)==len(set(starts))
++    assert abs(sum(float(r['elapsed_seconds']) for r in ends)-state['cumulative_numerical_subprocess_seconds'])<1e-8
++    assert state['project_numerical_ceiling_seconds']==600 and 600-state['cumulative_numerical_subprocess_seconds']>=300
++    versions={n:md.version(n) for n in ('numpy','scipy','torch','matplotlib')}
++    WORK.mkdir()
++    paths=subprocess.check_output(['git','ls-files','--cached','--others','--exclude-standard','-z'],cwd=ROOT).decode().split('\0')
++    baseline={p:sha(ROOT/p) for p in paths if p and (ROOT/p).is_file()}
++    write(WORK/'baseline_hashes.json',baseline)
++    for p in ('AGENTS.md','README.md','scripts/run_task.py','workflow/state.json','workflow/budget_ledger.csv'):
++        dst=WORK/'before'/p;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/p,dst)
++    (WORK/'git_status_before.txt').write_text(subprocess.check_output(['git','status','--short'],cwd=ROOT,text=True),encoding='utf-8')
++    old=read(ROOT/'configs/Q1_2B_T005.json')['models']
++    families=[]
++    for i,p in enumerate(old[:5]):
++        families.append(dict(family_id=f'F{i+1}',role='training' if i<4 else 'validation',
++            parameters={k:v for k,v in p.items() if k not in ('case_id','s','a','b','c')},
++            historical_geometry=f'H{i+1}',scales=[0.8,1.2] if i<4 else [1.0]))
++    families += [dict(family_id='F7',role='fresh_test',parameters=dict(tx=1.12,ty=1.06,u=0.08,v=-0.17,m=3.45,zx=0.82,zy=0.88,zm=0.12),scales=[0.95]),
++                 dict(family_id='F8',role='fresh_test',parameters=dict(tx=0.96,ty=1.13,u=-0.14,v=0.06,m=3.65,zx=0.87,zy=0.79,zm=-0.16),scales=[1.1])]
++    tilts=[dict(name='zero',a=0.,b=0.,c=0.),dict(name='xp',a=.25,b=0.,c=0.),dict(name='xm',a=-.25,b=0.,c=0.),
++           dict(name='yp',a=0.,b=.25,c=0.),dict(name='ym',a=0.,b=-.25,c=0.),
++           dict(name='mp',a=.16,b=-.14,c=.08),dict(name='mm',a=-.16,b=.14,c=-.08)]
++    cases=[]
++    for fam in families:
++        for si,s in enumerate(fam['scales']):
++            for tilt in tilts:
++                cases.append(dict(case_id=f"{fam['family_id']}_s{si}_{tilt['name']}",family_id=fam['family_id'],role=fam['role'],
++                    scale_index=si,tilt=tilt['name'],parameters=dict(**fam['parameters'],s=s,**{k:tilt[k] for k in ('a','b','c')})))
++    reused=[dict(case_id=p['case_id'],role='training' if i<4 else 'validation',parameters=p,
++                 cache=f"workflow/work/Q1_2B_NN001/cache/{p['case_id']}/arrays.npz") for i,p in enumerate(old)]
++    cfg=dict(task_id=TASK,version='1.0',N=256,training_rows_per_case=512,selection_rows_per_case=1024,
++        sample_seed=20261017,families=families,cases=cases,reused_cases=reused,
++        inputs=['Delta','Sx','Sy'],geometry=['gxy','gxx','Dx_gxy','Dy_gxx'],
++        pair_names=[['xp','xm'],['yp','ym'],['mp','mm']],pair_loss_weight=1.,
++        spline=dict(degree=3,basis_counts=[8,4,4],smoothness_candidates=[1e-6,1e-4,1e-2],ridge_floor=1e-10),
++        multkan=dict(seeds=[1103,2207,3301],edge_basis_count=8,degree=3,first_subnodes=8,sum_nodes=4,product_nodes=2,
++            hidden_nodes=6,bounded_subnodes='tanh',adam_steps=5000,batch_size=256,learning_rate=.003,final_learning_rate=.0002,
++            validation_interval=500,lbfgs_max_iter=80,lbfgs_max_eval=100,lbfgs_rows=4096,seconds_per_seed=48.,
++            smoothness=1e-6,coefficient_l2=1e-8),
++        tolerances=dict(algebraic=1e-10,geometry_relative=.0075,near_zero=1e-12,gap_minimum=.5,
++            response_goal=.01,coefficient_relative_goal=.05,zero_coefficient_rms_goal=.01,refinement_ratio_max=.35),
++        refinement_families=['F1','F7'],refinement_N=128,
++        limits=dict(task_seconds=300,command_seconds=295,project_seconds=600,threads=2,workers=1,repair_cycles=1,
++            science_soft_seconds=275,return_mib=10,local_task_mib=180),
++        selection='equal-case RMS of relative-L2 on 1024 fixed validation points; no source coefficients',
++        implementation='Local bounded spline MultKAN, not pykan; cubic B-spline edge functions, sums and two products',
++        forbidden_training_inputs=['inverse_gap','source_coefficients','analytic_geometry','Hamiltonian_ID','momentum'],
++        symbolic_regression='Not run in this task; coefficient accuracy and reproducibility come first')
++    write(ROOT/f'configs/{TASK}.json',cfg)
++    ticket='''# Q1_2B_NN002 — version 1.0\n\nAuthorization: on 2026-10-16 Wen requested “set calculation time to 300 seconds, perform the next experiment you recommend”. This authorizes this one comparison and its fixed protocol. It supersedes NN001's no-new-experiment restriction for NN002 only.\n\nCompare smooth tensor-product spline coefficient functions with a small local spline MultKAN implementation, using three fixed neural seeds. Preserve the four supplied geometric factors and learn unrestricted functions of raw Delta/Sx/Sy. No inverse-gap feature, known coefficient teacher, analytic metric training feature, or imposed factorization. Keep the reduced static interband q1 target and independent matrix Kubo labels.\n\nThe complete executable specification is configs/Q1_2B_NN002.json, frozen before outcome access: 56 new training, 7 new validation and 14 fresh-test Hamiltonians in grouped geometry families; reuse the six valid NN001 H1-H6 caches. All new cases are N256. Use fixed 512-point training samples and 1024-point checkpoint selection samples, then full-grid validation/test response and coefficient diagnostics after all freezes. Training includes equally normalized case and paired-tilt-difference losses. One N128/N256 geometry refinement check each on F1 and F7. No new higher-q or nonlinear response, no PySR search, no architecture search, no test-driven repair.\n\n300 seconds is the aggregate new-task numerical subprocess ceiling including controls, failed runs, tests and plots; command cap 295 seconds and project ceiling 600 seconds remain enforced. One implementation repair is allowed before fresh-test exposure, within the same cumulative budget. All three neural seeds have a 48-second optimization cap, up to 5000 Adam steps and 100 L-BFGS closures each. No model is chosen using source coefficients or final tests. Preserve incomplete/failed stages and scientific negative findings; software success does not mean recovery success.\n\nUse installed NumPy/SciPy/Torch/Matplotlib only. Return code/diff, fixed configuration/splits, numerical-quality diagnostics, metrics, training histories, plots, numeric checkpoints and datasets locally with hashes, saved test output, actual commands, versions, updated state/ledger and a compact return ZIP. Preserve all previous scientific modules and returns. Stop READY_FOR_REVIEW without promoting an earlier checkpoint.\n'''
++    (ROOT/f'workflow/inbox/{TASK}.md').write_text(ticket,encoding='utf-8')
++    ticket_hash=sha(ROOT/f'workflow/inbox/{TASK}.md')
++    runner=ROOT/'scripts/run_task.py'; txt=runner.read_text(encoding='utf-8')
++    entry=f"    '{TASK}': dict(task_seconds=300, command_seconds=295, project_seconds=600,\n                     repair_cycles=1, ticket_hash=\"{ticket_hash}\",\n                     test_pattern=\"test_q1_function.py\", plot_script=None),\n"
++    assert "'Q1_2B_NN002':" not in txt
++    runner.write_text(txt.replace('TASKS = {\n','TASKS = {\n'+entry,1),encoding='utf-8')
++    protected={p:h for p,h in baseline.items() if (p.startswith('src/qgeom/') and 'q1_function' not in p) or p.startswith('workflow/outbox/')}
++    cache_inputs={}
++    for item in reused:
++        path=item['cache']; cache_inputs[path]=sha(ROOT/path)
++        meta=read((ROOT/path).with_name('metadata.json'))
++        assert meta['arrays_sha256']==cache_inputs[path] if 'arrays_sha256' in meta else True
++        cache_inputs[str(Path(path).with_name('metadata.json')).replace('\\','/')]=sha((ROOT/path).with_name('metadata.json'))
++    plan=dict(task_id=TASK,config=cfg,config_sha256=sha(ROOT/f'configs/{TASK}.json'),ticket_sha256=ticket_hash,
++        protected_sha256=protected,input_sha256=cache_inputs,versions=versions,prior_budget=state['cumulative_numerical_subprocess_seconds'],
++        no_prior_NN002_attempt=True,prior_task_status='NN001 READY_FOR_REVIEW; negative findings retained',
++        prior_test_exposure=['H7','H8','NN_H9','NN_H10'])
++    write(WORK/'prepared_plan.json',plan)
++    state['state_version']+=1;state['active_task_id']=TASK;state['authorized_task_ids'].append(TASK)
++    state['scientific_status']='AUTHORIZED_NOT_EXECUTED'
++    state['per_task_consumption'][TASK]=dict(numerical_subprocess_seconds=0,scientific_attempts=0,repair_cycles_consumed=0,
++        task_limit_seconds=300,command_limit_seconds=295,repair_cycle_limit=1,remaining_seconds=300,status='AUTHORIZED_NOT_EXECUTED')
++    state['decision_history'].append(dict(date='2026-10-16',actor='Wen',task_id=TASK,decision='AUTHORIZE_CONTROLLED_FUNCTION_COMPARISON',
++        source='set calculation time to 300 seconds, perform the next experiment you recommend',ticket_sha256=ticket_hash,limits=cfg['limits']))
++    state['branches']['Q1_2B']['function_comparison']=dict(task_id=TASK,status='AUTHORIZED_NOT_EXECUTED')
++    write(ROOT/'workflow/state.json',state)
++    print(json.dumps(dict(task=TASK,status='PREPARED',new_cases=len(cases),reused_cases=len(reused),versions=versions,ticket_sha256=ticket_hash),indent=2))
++
++if __name__=='__main__': main()
+--- /dev/null
++++ b/scripts/package_q1_function.py
+@@ -0,0 +1,279 @@
++"""Package saved NN002 evidence with stdlib only; never recompute science."""
++import csv
++import difflib
++import hashlib
++import json
++from pathlib import Path
++import shutil
++import subprocess
++import zipfile
++
++ROOT=Path(__file__).resolve().parents[1];TASK='Q1_2B_NN002';WORK=ROOT/'workflow/work'/TASK;OUT=ROOT/'workflow/outbox'/TASK
++def read(p):return json.loads(p.read_text(encoding='utf-8'))
++def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
++def write(p,value):
++    p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(value,indent=2,allow_nan=False)+'\n',encoding='utf-8')
++def copy(src,dst):dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,dst)
++
++def main():
++    assert not (ROOT/'workflow/work/runner.lock').exists(), 'Wait for the actual subprocess to terminate'
++    state=read(ROOT/'workflow/state.json');plan=read(WORK/'prepared_plan.json');before=read(WORK/'before/workflow/state.json')
++    with (ROOT/'workflow/budget_ledger.csv').open(newline='',encoding='utf-8') as f:ledger=list(csv.DictReader(f))
++    terminals=[r for r in ledger if r['task_id']==TASK and r['status']!='STARTED']
++    science=[r for r in terminals if r['attempt_id'].startswith('science-')];assert science
++    last=science[-1];run=ROOT/json.loads(last['notes'])['output'];m=read(run/'metrics.json')
++    if OUT.exists():raise RuntimeError('Return already exists; verify/reuse it rather than replace')
++    OUT.mkdir()
++    for path in run.iterdir():
++        if path.is_file() and not path.name.endswith('_predictions.npz'):copy(path,OUT/path.name)
++    for path in ('prepared_plan.json','evaluation_plan.json','events.jsonl','baseline_hashes.json','git_status_before.txt'):
++        if (WORK/path).exists():copy(WORK/path,OUT/path)
++    copy(ROOT/f'configs/{TASK}.json',OUT/'configuration.json');copy(ROOT/f'workflow/inbox/{TASK}.md',OUT/'task.md')
++    audits=[r for r in terminals if r['attempt_id'].startswith('audit-')]
++    audit_dir=ROOT/json.loads(audits[-1]['notes'])['output'] if audits else None
++    audit=read(audit_dir/'audit.json') if audit_dir else None
++    if audit_dir:
++        for p in audit_dir.iterdir():
++            if p.is_file():copy(p,OUT/'saved_source_audit'/p.name)
++    source=read(run/'source_manifest.json')
++    for rel,h in source.items():
++        original=run/'executed_source'/rel
++        assert sha(original)==h,rel
++        copy(original,OUT/'executed_source'/rel)
++        if rel not in ('tests/test_q1_function.py','scripts/run_task.py'):assert sha(ROOT/rel)==h,rel
++    for rel,h in plan['protected_sha256'].items():assert sha(ROOT/rel)==h,rel
++    cache_manifest=[]
++    for p in sorted((WORK/'cache').glob('*.npz')):
++        cache_manifest.append(dict(path=p.relative_to(ROOT).as_posix(),sha256=sha(p),bytes=p.stat().st_size,
++            contents='raw, geometry, complex label, grid indices' if p.name.endswith('_samples.npz') else
++                     'full numerical eigenvalues/eigenvectors and FD geometry' if p.name.endswith('_base.npz') else 'full complex Kubo labels'))
++        if p.name.endswith('_samples.npz'):copy(p,OUT/'datasets'/p.name)
++    full_predictions=[dict(path=p.relative_to(ROOT).as_posix(),bytes=p.stat().st_size,sha256=sha(p)) for p in sorted(run.glob('*_predictions.npz'))]
++    write(OUT/'cache_manifest.json',dict(new_local_files=cache_manifest,full_prediction_files=full_predictions,
++        reused_prior_files=plan['input_sha256'],sample_rows_per_case=1024,full_grid_rows_per_case=65536,
++        note='All 83 sampled datasets are in datasets/. Full new labels and family bases stay local. Full validation/test predictions stay local. Reused H1-H6 full caches remain in NN001.'))
++    complete=bool(m['complete'] and (last['status']=='PASSED' or (audit and audit['passed'] and audits[-1]['status']=='PASSED')))
++    status='READY_FOR_REVIEW' if complete else 'BUDGET_STOP' if 'BUDGET' in str(m.get('stop_reason')) or last['status']=='TIMED_OUT' else 'FAILED'
++    spent=state['per_task_consumption'][TASK]['numerical_subprocess_seconds'];project=state['cumulative_numerical_subprocess_seconds']
++    summary=m.get('fresh_test_summary',{});selected=m.get('selected_neural_model')
++    state['state_version']+=1;state['scientific_status']=status;state['latest_return_path']=f'workflow/outbox/{TASK}/report.md'
++    state['repository_version_or_hash']='sha256:'+hashlib.sha256(json.dumps(source,sort_keys=True).encode()).hexdigest()
++    state['per_task_consumption'][TASK].update(status=status,eigensolves=m.get('eigensolves'),kubo_case_evaluations=m.get('kubo_case_evaluations'),
++        cache_reuses=m.get('cache_reuses'),initial_tests_passed=7,initial_tests_failed=1,
++        saved_source_audit_passed=bool(audit and audit['passed']),audit_tests_passed=audit['tests_run'] if audit and audit['passed'] else 0,
++        checks_passed=sum(c['status']=='PASS' for c in m['checks']))
++    state['branches']['Q1_2B']['function_comparison']=dict(task_id=TASK,status=status,scientifically_accepted=False,
++        selected_neural_model=selected,fresh_test_summary=summary,neural_seed_stability=m.get('neural_seed_stability'),
++        fresh_test_exposed=['F7','F8'] if any('FRESH_TEST_EXPOSURE_START' in l for l in (WORK/'events.jsonl').read_text().splitlines()) else [],
++        prior_evidence_preserved=True,retuning_requires_new_test_protocol=True,initial_static_test_false_positive_preserved=True,
++        saved_source_audit_passed=bool(audit and audit['passed']),metrics_path=f'workflow/outbox/{TASK}/metrics.json')
++    state['decision_history'].append(dict(date='2026-10-17',actor='local_executor',task_id=TASK,decision='RETURN_COMPARISON_WITHOUT_SCIENTIFIC_ACCEPTANCE',
++        numerical_seconds=spent,project_seconds=project,status=status,report=f'workflow/outbox/{TASK}/report.md'))
++    write(ROOT/'workflow/state.json',state)
++    for p in ('workflow/state.json','workflow/budget_ledger.csv'):copy(ROOT/p,OUT/Path(p).name);copy(WORK/'before'/p,OUT/'before'/p)
++    accounting=dict(task_limit_seconds=300,command_limit_seconds=295,project_limit_seconds=600,task_consumed_seconds=spent,
++        prior_project_seconds=before['cumulative_numerical_subprocess_seconds'],project_consumed_seconds=project,
++        project_remaining_seconds=600-project,task_remaining_seconds=300-spent,all_terminal_runs=terminals,
++        calculation_definition='Accounted subprocess wall time, including timeout controls, failed runs, tests and plots; editing/packaging excluded.',
++        ai_interaction_usage='unavailable',memory='Measured Windows PeakWorkingSetSize; 2 GiB is advisory',threads=2,workers=1)
++    write(OUT/'resource_accounting.json',accounting)
++    rows=[]
++    for name,r in summary.items():
++        c=r['coefficient_diagnostics']
++        rows.append(f"| {name} | {100*r['equal_case_response_R']:.5f}% | {100*r['maximum_case_response_R']:.5f}% | {100*c[0]['relative_l2']:.3f}% | {100*c[1]['relative_l2']:.3f}% | {100*c[2]['relative_l2']:.3f}% | {c[3]['absolute_rms']:.6g} | {'PASS' if r['response_goal_met'] else 'FAIL'} | {'PASS' if r['coefficient_goal_met'] else 'FAIL'} |")
++    case_rows=[]
++    for cid,r in m['cases'].items():
++        for name,d in r['models'].items():case_rows.append(dict(case_id=cid,role=r['role'],coverage=r['coverage'],rows=r['evaluation_rows'],model=name,**d['response']))
++    if case_rows:
++        with (OUT/'case_metrics.csv').open('w',newline='',encoding='utf-8') as f:
++            w=csv.DictWriter(f,fieldnames=list(case_rows[0]));w.writeheader();w.writerows(case_rows)
++    source_errors=[r['source_FD']['relative_l2'] for r in m['cases'].values() if r['role']=='fresh_test']
++    report=f'''# Return — {TASK}, version 1.0
++
++Status: **{status}**. Local completion is not scientific acceptance.
++This experiment compared free spectral coefficient functions within the four
++fixed Q1 geometric structures. It did not attempt geometric-basis discovery,
++symbolic regression, higher-order q response or nonlinear response.
++
++## Measured result
++
++Selected neural checkpoint: `{selected}`, chosen only by validation sample error.
++All three seeds are retained and reported. Full fresh-test N256 results:
++
++| Model | Equal-case response R | Worst-case response R | C1 relative error | C2 relative error | C3 relative error | C4 absolute RMS | All response <1% | Coefficient criteria |
++|---|---:|---:|---:|---:|---:|---:|---|---|
++{chr(10).join(rows)}
++
++Coefficient errors use the known source law only after all model freezes.
++C1/C2/C3 are aggregated over all 14 fresh cases, including zero-reference cases
++in their absolute numerator. C4's reference is zero, so relative error is
++undefined. The fixed diagnostic goals are 5% for each nonzero coefficient and
++0.01 absolute RMS for C4. Meeting these goals is empirical recovery on this
++design, not a uniqueness theorem or proof of an exact formula.
++
++The source expression with the same FD geometry has fresh-case response errors
++from {100*min(source_errors):.5f}% to {100*max(source_errors):.5f}%.
++Neural seed dispersion: `{json.dumps(m.get('neural_seed_stability'))}`.
++Finite spline conditioning: `{json.dumps(m.get('spline_conditioning'))}`.
++Rank deficiency/regularization and finite-difference feature error remain
++separate issues even if response errors are small.
++
++## Fixed design and independent labels
++
++Reuse: six hash-verified NN001 H1-H6 full datasets; no NN001 fit or old scientific
++evaluator was rerun. Controlled additions: four training geometry families at
++s=0.8 and 1.2, one validation family at s=1.0, and two newly reserved geometry
++families at s=0.95 and 1.1. Each family/scale has zero tilt, opposite x tilts,
++opposite y tilts, and opposite mixed tilts. Geometry siblings remain in their
++assigned split. Training/validation base geometries were already exposed;
++F7/F8 are new geometry families. All 14 F7/F8 outcomes are now exposed forever.
++
++There are 60 training cases (56 new plus 4 reused), 9 validation cases (7 new
++plus 2 reused), and 14 fresh cases. The fixed Hamiltonian parameters and exact
++sample indices are returned. Each new label is evaluated by the independent
++matrix Kubo derivative, not from the source geometric identity. Eigenvectors
++are reused under scalar-I shifts and positive rescalings, checking the actual
++eigenvalue equation for every case. Exactly {m['eigensolves']} diagonalizations
++were made: seven N256 geometry bases and two N128 refinement bases. There were
++{m['kubo_case_evaluations']} new full-grid case-label evaluations. Existing
++validated numerical geometry was reused for five matching families after an
++independent numerical-projector comparison.
++
++All fits use raw Delta/Sx/Sy and the fixed FD geometry. No inverse-gap feature,
++source coefficient target, analytical geometry input, imposed linear tilt
++factorization, momentum coordinate or Hamiltonian-ID input is supplied.
++Training uses 512 fixed points per case, with equal-case normalized pointwise
++MSE plus equally normalized opposite-tilt difference MSE (24 training pairs).
++Checkpoint/regularization selection uses 1024 fixed points per validation case.
++After freezes, all validation and fresh-test cases use the full 65,536-point grid.
++Training diagnostics use 1024 points and are explicitly labeled, not presented
++as full-grid training accuracy. Three-seed dispersion is not a calibrated
++uncertainty interval. No isolated comparison of the new data design versus the
++new architecture is claimed; both changed relative to NN001.
++
++## Models and optimization
++
++Spline: cubic tensor-product basis with 8/4/4 basis functions for Delta/Sx/Sy,
++four coefficient functions (512 parameters); three prescribed smoothness
++strengths with a small positive ridge floor. Solve the linear regularized
++normal equations and check stationarity. This uses generic polynomial pieces,
++not prescribed physical energy shapes. Selected smoothness:
++`{m.get('spline_chosen_smoothness')}`. All candidate results are in metrics.json.
++
++Neural: a local bounded spline MultKAN implementation in installed PyTorch,
++not a claim of running or reproducing pykan. Learned cubic spline edges plus
++linear residual edges feed eight summed subnodes, tanh bounds, four direct nodes
++and two product nodes; a second spline layer outputs four coefficients.
++Each function can depend on all three spectral inputs. Three fixed seeds:
++1103, 2207, 3301. Up to 5000 Adam steps and a fixed L-BFGS phase per seed, with
++a cooperative 48-second optimization window. The task runner enforces the hard
++aggregate/command limits; loop-level timing can exceed its window by a current
++operation. Exact step/closure counts, stops and times:
++
++```json
++{json.dumps(m.get('neural_runs'),indent=2)}
++```
++
++Input scaling uses training samples only, with a 10% domain margin. The neural
++spline branches clamp beyond their domain while retaining linear residuals;
++the spline baseline extrapolates its boundary polynomial. Full-case input
++out-of-domain fractions are reported, so any such limitation remains visible.
++
++## Verification and failures
++
++Original science-runner status `{last['status']}`; {sum(c['status']=='PASS' for c in m['checks'])}
++numerical/implementation checks passed; {len(m['required_failures'])} required
++checks failed. The initial unittest batch passed 7 of 8 tests. Its remaining
++static test incorrectly searched for the substring `source_coefficients` and
++matched the metadata keyword `source_coefficients_used=False`. This exact failed
++output is retained. A separate accounted stdlib-only source audit passed all
++4 tests, checked executable AST calls/imports, verified the original NN001
++cache hashes, and verified immutable scientific source, weights and chronology.
++The current static test now inspects executable calls. No physics, fitting,
++prediction or scientific test batch was rerun. Both the original executed test
++and its later correction are returned separately. The initial runner failure
++is not erased or relabeled as an initially passing eight-test batch.
++Tests cover Torch splines against independent SciPy splines, partition of unity,
++autograd and geometric-head gradients, Kubo contraction checks, gaps/occupations,
++projector-metric accuracy, N128/N256 refinement, gauge tests, checkpoint reload,
++training-only normalization, freeze/exposure chronology, full fresh prediction
++errors, and unchanged prior evidence. Every scientific goal flag is preserved
++even when the software tests pass. No post-test retraining was performed.
++Stop reason: `{m.get('stop_reason')}`.
++
++The initial read-only lookup of addendum/charter under workflow/ was absent;
++the actual starter-kit files were located and read before implementation.
++No calculation depended on those failed path lookups.
++
++## Actual execution and accounting
++
++Executed from the canonical repository in PowerShell:
++
++```powershell
++& 'C:\\Users\\goose\\AppData\\Local\\Programs\\Python\\Python313\\python.exe' -B scripts\\run_task.py --task {TASK} --phase controls
++& 'C:\\Users\\goose\\AppData\\Local\\Programs\\Python\\Python313\\python.exe' -B scripts\\run_task.py --task {TASK} --phase science
++& 'C:\\Users\\goose\\AppData\\Local\\Programs\\Python\\Python313\\python.exe' -B scripts\\run_task.py --task {TASK} --phase audit
++```
++
++These are recorded reproduction commands, not instructions to rerun exposed
++tests in the current ledger. The live runner refuses duplicate valid evidence.
++New task consumption: **{spent:.6f}/300 seconds**. Prior project consumption:
++{before['cumulative_numerical_subprocess_seconds']:.6f} seconds. Updated project:
++**{project:.6f}/600 seconds**, leaving {600-project:.6f} seconds. No reset.
++The configured science command limit is 295 seconds. Controls, failed attempts,
++tests and plots count; editing/packaging and unmeasurable AI usage are separate.
++CPU only; two numerical threads, one worker; Windows Job containment and timeout.
++No dependency installation, paid service or external training API was used.
++
++## Artifacts and interpretation
++
++The return includes metrics, all 83 sampled datasets, numeric model checkpoints,
++coefficient samples, configuration, exact executed source, source hashes,
++provenance, test output, commands, state and cumulative ledger. Full new labels,
++base eigenvectors/geometry and full validation/test predictions remain locally
++with paths and hashes in cache_manifest.json. No scientific arrays are rebuilt
++by packaging. Existing sparse and NN001 results remain immutable.
++
++![Response errors](response_comparison.png)
++![Coefficient functions](coefficient_comparison.png)
++![Training histories](training_history.png)
++
++The next scientific decision should use coefficient errors and seed stability
++alongside response errors. Accurate but seed-dependent coefficients indicate
++remaining ambiguity. Stable accurate functions would justify a separately
++authorized symbolic-regression task. This return starts no next experiment.
++'''
++    (OUT/'report.md').write_text(report,encoding='utf-8')
++    provenance=dict(task_id=TASK,git_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
++        versions=m['versions'],configuration_sha256=plan['config_sha256'],ticket_sha256=plan['ticket_sha256'],
++        source_manifest_sha256=sha(OUT/'source_manifest.json'),plan_sha256=sha(WORK/'evaluation_plan.json'),
++        freeze_sha256=m.get('model_freeze_sha256'),old_protected_files_verified=len(plan['protected_sha256']),
++        execution_status=last['status'],source_audit=audit,all_runs=terminals)
++    write(OUT/'provenance.json',provenance)
++    changed=['AGENTS.md','README.md','docs/FUNCTION_COMPARISON.md','scripts/run_task.py','scripts/prepare_q1_function.py','scripts/package_q1_function.py','scripts/audit_q1_function.py','tests/test_q1_function.py',
++        'src/qgeom/q1_function.py','src/qgeom/q1_function_data.py','src/qgeom/q1_function_model.py','src/qgeom/q1_function_post.py',
++        f'configs/{TASK}.json',f'workflow/inbox/{TASK}.md']
++    diff=[]
++    for rel in changed:
++        old=WORK/'before'/rel;old_lines=old.read_text(encoding='utf-8').splitlines(keepends=True) if old.exists() else []
++        diff.extend(difflib.unified_diff(old_lines,(ROOT/rel).read_text(encoding='utf-8').splitlines(keepends=True),fromfile='a/'+rel if old.exists() else '/dev/null',tofile='b/'+rel))
++        copy(ROOT/rel,OUT/'current_changes'/rel)
++    (OUT/'changes.diff').write_text(''.join(diff),encoding='utf-8')
++    manifest={p.relative_to(OUT).as_posix():dict(sha256=sha(p),bytes=p.stat().st_size) for p in OUT.rglob('*') if p.is_file()}
++    write(OUT/'MANIFEST.json',dict(task_id=TASK,files=manifest))
++    archive=OUT.with_name(TASK+'_return.zip')
++    with zipfile.ZipFile(archive,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=7) as z:
++        for p in sorted(OUT.rglob('*')):
++            if p.is_file():z.write(p,arcname=TASK+'/'+p.relative_to(OUT).as_posix())
++    with zipfile.ZipFile(archive) as z:
++        assert z.testzip() is None
++        for rel,rec in manifest.items():assert hashlib.sha256(z.read(TASK+'/'+rel)).hexdigest()==rec['sha256']
++    local_bytes=sum(p.stat().st_size for p in WORK.rglob('*') if p.is_file())
++    validation=dict(task_id=TASK,zip_sha256=sha(archive),zip_bytes=archive.stat().st_size,manifest_files_verified=len(manifest),
++        crc_valid=True,local_task_bytes=local_bytes,return_under_10MiB=archive.stat().st_size<=10*1024**2,local_under_180MiB=local_bytes<=180*1024**2,
++        budget_under_300_seconds=spent<=300,cumulative_ledger_preserved=project>=before['cumulative_numerical_subprocess_seconds'])
++    write(archive.with_suffix('.validation.json'),validation)
++    assert validation['return_under_10MiB'] and validation['local_under_180MiB'] and validation['budget_under_300_seconds']
++    print(json.dumps(validation,indent=2))
++
++if __name__=='__main__':main()
+--- /dev/null
++++ b/scripts/audit_q1_function.py
+@@ -0,0 +1,78 @@
++"""Accounted stdlib-only audit of saved NN002 evidence; no numerical imports.
++
++The initial textual no-teacher test matched source_coefficients_used=False.
++This audit checks executable AST calls/imports and immutable artifacts instead.
++It neither trains, evaluates predictions, modifies outcomes nor reopens tests.
++"""
++import ast
++import hashlib
++import json
++import os
++from pathlib import Path
++import unittest
++
++ROOT=Path(__file__).resolve().parents[1];WORK=ROOT/'workflow/work/Q1_2B_NN002'
++OUT=Path(os.environ['QGEOM_OUTPUT_DIR'])
++RUN=WORK/'science-01-1c1d8925'
++def read(p):return json.loads(p.read_text(encoding='utf-8'))
++def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
++
++class SavedSourceAudit(unittest.TestCase):
++    def test_01_no_teacher_calls_or_imports(self):
++        path=RUN/'executed_source/src/qgeom/q1_function.py';tree=ast.parse(path.read_text(encoding='utf-8'))
++        cls=next(n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=='Evaluation')
++        for method in ('train','train_seed','score'):
++            fn=next(n for n in cls.body if isinstance(n,ast.FunctionDef) and n.name==method)
++            for n in ast.walk(fn):
++                if isinstance(n,ast.Call):
++                    name=n.func.id if isinstance(n.func,ast.Name) else n.func.attr if isinstance(n.func,ast.Attribute) else ''
++                    self.assertNotIn(name,('source_coefficients','analytic_geometry'))
++                if isinstance(n,ast.ImportFrom):self.assertNotIn(n.module,('q1_function_post','q1_neural_post'))
++        for module in ('q1_function_model.py','q1_function_data.py'):
++            t=ast.parse((RUN/'executed_source/src/qgeom'/module).read_text(encoding='utf-8'))
++            for n in ast.walk(t):
++                if isinstance(n,ast.ImportFrom):self.assertNotIn(n.module,('q1_function_post','q1_neural_post'))
++        freeze=read(RUN/'MODEL_FREEZE.json');self.assertFalse(freeze['source_coefficients_used'])
++        self.assertEqual(freeze['raw_inputs'],['Delta','Sx','Sy'])
++
++    def test_02_exact_executed_source_and_frozen_weights(self):
++        source=read(RUN/'source_manifest.json')
++        for rel,h in source.items():
++            self.assertEqual(sha(RUN/'executed_source'/rel),h,rel)
++            if rel not in ('tests/test_q1_function.py','scripts/run_task.py'):self.assertEqual(sha(ROOT/rel),h,rel)
++        for name,r in read(RUN/'MODEL_FREEZE.json')['weights'].items():self.assertEqual(sha(RUN/r['path']),r['sha256'],name)
++        for rel,h in read(WORK/'prepared_plan.json')['protected_sha256'].items():self.assertEqual(sha(ROOT/rel),h,rel)
++
++    def test_03_reused_data_matches_original_NN001_return(self):
++        original=read(ROOT/'workflow/outbox/Q1_2B_NN001/cache_manifest.json')
++        expected={c['case_id']:c for c in original['datasets']}
++        for c in read(WORK/'prepared_plan.json')['config']['reused_cases']:
++            record=expected[c['case_id']]
++            self.assertEqual(sha(ROOT/record['path']),record['sha256'])
++            self.assertEqual(sha(ROOT/record['metadata_path']),record['metadata_sha256'])
++
++    def test_04_original_failure_preserved_and_chronology_valid(self):
++        log=(RUN/'test_output.txt').read_text(encoding='utf-8')
++        self.assertIn('FAILED (failures=1)',log);self.assertEqual(log.count(' ... ok'),7)
++        self.assertIn("source_coefficients_used=False",log)
++        self.assertIn('test_02_no_known_formula_in_training',log)
++        m=read(RUN/'metrics.json');self.assertTrue(m['complete']);self.assertFalse(m['required_failures'])
++        events=[json.loads(l) for l in (WORK/'events.jsonl').read_text().splitlines()]
++        freeze=next(i for i,e in enumerate(events) if e['event']=='ALL_MODELS_FROZEN')
++        for i,e in enumerate(events):
++            if e['event'] in ('FRESH_TEST_EXPOSURE_START','SOURCE_DIAGNOSTICS_ENABLED_AFTER_FREEZE'):self.assertGreater(i,freeze)
++        self.assertEqual(sha(WORK/'MODEL_FREEZE.json'),m['model_freeze_sha256'])
++
++if __name__=='__main__':
++    assert os.environ.get('QGEOM_TASK_ID')=='Q1_2B_NN002' and os.environ.get('QGEOM_ACCOUNTED_RUN')
++    suite=unittest.defaultTestLoader.loadTestsFromTestCase(SavedSourceAudit)
++    result=unittest.TextTestRunner(verbosity=2).run(suite)
++    audit=dict(task_id='Q1_2B_NN002',passed=result.wasSuccessful(),tests_run=result.testsRun,
++        tests_failed=len(result.failures),tests_errored=len(result.errors),numerical_computation=False,
++        diagnosis='False positive: text substring source_coefficients matched metadata source_coefficients_used=False.',
++        correction='AST audit of actual calls/imports; no teacher calls found. Initial failure retained. No scientific source or outcomes changed.',
++        original_science_status='FAILED (one static test; seven passed)',original_test_output_sha256=sha(RUN/'test_output.txt'),
++        original_source_manifest_sha256=sha(RUN/'source_manifest.json'),current_static_test_sha256=sha(ROOT/'tests/test_q1_function.py'),
++        scientific_reruns=0,training_repeats=0,prediction_recomputations=0)
++    (OUT/'audit.json').write_text(json.dumps(audit,indent=2)+'\n',encoding='utf-8')
++    raise SystemExit(0 if result.wasSuccessful() else 1)
+--- /dev/null
++++ b/tests/test_q1_function.py
+@@ -0,0 +1,102 @@
++"""One accounted experiment; tests inspect independent evidence and chronology."""
++import json
++import ast
++import os
++from pathlib import Path
++import unittest
++from unittest.mock import patch
++import numpy as np
++from qgeom import q1_function as run
++from qgeom import q1_function_model as model
++
++class FunctionComparison(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.output=Path(os.environ['QGEOM_OUTPUT_DIR'])
++        with patch.object(np.linalg,'eigh',wraps=np.linalg.eigh) as solve:
++            cls.m=run.evaluate(cls.output);cls.solves=solve.call_count
++
++    def test_01_complete_numerical_quality_and_case_counts(self):
++        self.assertTrue(self.m['complete'],self.m.get('traceback'))
++        self.assertFalse(self.m['required_failures'])
++        self.assertEqual(self.solves,9);self.assertEqual(self.m['eigensolves'],9)
++        self.assertEqual(self.m['kubo_case_evaluations'],77);self.assertEqual(self.m['cache_reuses'],6)
++        self.assertEqual(self.m['geometry_cache_reuses'],5);self.assertEqual(self.m['gauge_diagnostics'],2)
++        self.assertEqual(len(self.m['cases']),83)
++
++    def test_02_no_known_formula_in_training(self):
++        self.assertFalse(self.m['formula_used_in_loss']);self.assertFalse(self.m['coefficient_targets_used'])
++        freeze=run.read(self.output/'MODEL_FREEZE.json')
++        self.assertEqual(freeze['raw_inputs'],['Delta','Sx','Sy'])
++        self.assertEqual(len(freeze['geometry_basis']),4)
++        import inspect
++        self.assertNotIn('q1_function_post',inspect.getsource(model))
++        # Check executable calls/imports, not metadata keywords or comments.
++        import textwrap
++        tree=ast.parse(textwrap.dedent(inspect.getsource(run.Evaluation.train)))
++        calls=[n.func.id if isinstance(n.func,ast.Name) else n.func.attr if isinstance(n.func,ast.Attribute) else ''
++               for n in ast.walk(tree) if isinstance(n,ast.Call)]
++        self.assertNotIn('source_coefficients',calls)
++        self.assertFalse(freeze['source_coefficients_used'])
++
++    def test_03_frozen_before_fresh_test_and_source_diagnostics(self):
++        events=[json.loads(l) for l in (run.WORK/'events.jsonl').read_text().splitlines()]
++        self.assertEqual(events[0]['event'],'PLAN_FROZEN_BEFORE_DATA')
++        freeze=next(i for i,e in enumerate(events) if e['event']=='ALL_MODELS_FROZEN')
++        for i,e in enumerate(events):
++            if e['event'] in ('FRESH_TEST_EXPOSURE_START','SOURCE_DIAGNOSTICS_ENABLED_AFTER_FREEZE'):self.assertGreater(i,freeze)
++        self.assertEqual({e['family_id'] for e in events if e['event']=='FRESH_TEST_EXPOSURE_START'},{'F7','F8'})
++        self.assertEqual(run.sha(self.output/'MODEL_FREEZE.json'),self.m['model_freeze_sha256'])
++
++    def test_04_model_reload_and_saved_predictions(self):
++        freeze=run.read(self.output/'MODEL_FREEZE.json');scales=freeze['scales']
++        c=next(c for c in run.read(run.WORK/'prepared_plan.json')['config']['cases'] if c['case_id']=='F7_s0_mp')
++        with np.load(run.WORK/'cache/F7_s0_mp_samples.npz',allow_pickle=False) as f:a={k:f[k] for k in f.files}
++        for name,rec in freeze['weights'].items():
++            path=self.output/rec['path'];self.assertEqual(run.sha(path),rec['sha256'])
++            if name=='spline':
++                with np.load(path,allow_pickle=False) as f:net=f['weights'];kind='spline'
++            else:net=model.load_network(path);kind='multkan'
++            pred=np.sum(model.coefficients(net,kind,a['raw'],scales)*a['geometry'],axis=1)
++            with np.load(self.output/'F7_s0_mp_predictions.npz',allow_pickle=False) as f:expected=f[name][a['indices']]
++            np.testing.assert_allclose(pred,expected,rtol=1e-9,atol=1e-12)
++
++    def test_05_full_test_errors_and_preserved_negative_flags(self):
++        fresh=[(cid,r) for cid,r in self.m['cases'].items() if r['role']=='fresh_test']
++        self.assertEqual(len(fresh),14)
++        for cid,r in fresh:
++            self.assertEqual(r['evaluation_rows'],65536)
++            with np.load(run.WORK/'cache'/(cid+'_label.npz'),allow_pickle=False) as f:y=f['label']
++            with np.load(self.output/(cid+'_predictions.npz'),allow_pickle=False) as f:
++                for name in f.files:self.assertAlmostEqual(run.error(f[name],y)['relative_l2'],r['models'][name]['response']['relative_l2'],places=12)
++        for name,rec in self.m['fresh_test_summary'].items():
++            self.assertEqual(rec['response_goal_met'],all(r['models'][name]['response']['relative_l2']<.01 for _,r in fresh))
++
++    def test_06_selection_seeds_and_train_only_scales(self):
++        runs=self.m['neural_runs'];self.assertEqual([r['seed'] for r in runs],[1103,2207,3301])
++        self.assertEqual(self.m['selected_neural_model'],min(runs,key=lambda r:r['best_validation_score'])['name'])
++        for r in runs:
++            self.assertGreater(r['adam_steps'],0);self.assertLessEqual(r['adam_steps'],5000)
++            history=self.m['histories'][r['name']]
++            self.assertEqual(r['best_validation_score'],min(h['validation_score'] for h in history))
++        cfg=run.read(run.WORK/'prepared_plan.json')['config'];cases=[c for c in cfg['reused_cases']+cfg['cases'] if c['role']=='training']
++        samples={}
++        for c in cases:
++            with np.load(run.WORK/'cache'/(c['case_id']+'_samples.npz'),allow_pickle=False) as f:samples[c['case_id']]={k:f[k] for k in f.files}
++        expected=model.fit_scales(samples,cases,512);self.assertEqual(expected,run.read(self.output/'training_scales.json'))
++
++    def test_07_paired_loss_diagnostics_and_stationarity(self):
++        self.assertEqual(self.m['training_design']['cases'],60)
++        self.assertEqual(self.m['training_design']['paired_groups'],24)
++        self.assertEqual(len(self.m['paired_response_diagnostics']),9)
++        for c in self.m['spline_candidates']:self.assertLess(c['stationarity'],1e-7)
++        self.assertIn('neural_seed_stability',self.m)
++
++    def test_08_preserved_evidence_resources_and_outputs(self):
++        plan=run.read(run.WORK/'prepared_plan.json')
++        for rel,h in plan['protected_sha256'].items():self.assertEqual(run.sha(run.ROOT/rel),h,rel)
++        self.assertEqual(self.m['limits']['task_seconds'],300);self.assertEqual(self.m['limits']['project_seconds'],600)
++        for name in ('response_comparison.png','coefficient_comparison.png','training_history.png','coefficient_samples.csv'):
++            self.assertTrue((self.output/name).is_file(),name)
++
++if __name__=='__main__':unittest.main()
+--- /dev/null
++++ b/src/qgeom/q1_function.py
+@@ -0,0 +1,215 @@
++"""One accounted NN002 experiment; fixed comparison and freeze-before-test."""
++import copy
++from datetime import datetime,timezone
++import hashlib
++import json
++import math
++import os
++from pathlib import Path
++import platform
++import time
++import traceback
++import numpy as np
++import scipy
++import torch
++from scipy.interpolate import BSpline
++from . import q1_function_model as model
++from .q1_function_data import Data
++
++ROOT=Path(__file__).resolve().parents[2];TASK='Q1_2B_NN002';WORK=ROOT/'workflow/work'/TASK
++def read(p):return json.loads(p.read_text(encoding='utf-8'))
++def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
++def write(p,value):
++    p.parent.mkdir(parents=True,exist_ok=True);tmp=p.with_suffix(p.suffix+'.tmp')
++    tmp.write_text(json.dumps(value,indent=2,allow_nan=False)+'\n',encoding='utf-8');os.replace(tmp,p)
++def error(pred,label):
++    d=pred-label;den=float(np.linalg.norm(label))
++    return dict(relative_l2=float(np.linalg.norm(d)/den) if den else None,absolute_rms=float(np.sqrt(np.mean(np.abs(d)**2))),
++        maximum_absolute=float(np.max(np.abs(d))),reference_l2=den)
++class Stop(RuntimeError):pass
++class SeedTime(Exception):pass
++
++class Evaluation:
++    root=ROOT;work=WORK;sha=staticmethod(sha)
++    def __init__(self,output):
++        self.output=Path(output);self.plan=read(WORK/'prepared_plan.json');self.cfg=self.plan['config'];self.context={}
++        self.started=time.perf_counter();self.models={};self.histories={}
++        self.all_cases=self.cfg['reused_cases']+self.cfg['cases']
++        self.m=dict(task_id=TASK,complete=False,stop_reason=None,required_failures=[],checks=[],families={},data_cases={},cases={},
++            eigensolves=0,kubo_case_evaluations=0,cache_reuses=0,geometry_cache_reuses=0,gauge_diagnostics=0,
++            formula_used_in_loss=False,coefficient_targets_used=False,analytic_geometry_used_for_training=False,
++            versions=dict(python=platform.python_version(),numpy=np.__version__,scipy=scipy.__version__,torch=torch.__version__),
++            limits=self.cfg['limits'],prior_project_seconds=self.plan['prior_budget'],source_diagnostics_after_freeze=True)
++    def event(self,event,**extra):
++        rec=dict(utc=datetime.now(timezone.utc).isoformat(),elapsed_seconds=time.perf_counter()-self.started,event=event,**extra)
++        with (WORK/'events.jsonl').open('a',encoding='utf-8') as f:f.write(json.dumps(rec)+'\n');f.flush();os.fsync(f.fileno())
++        print(event,extra,flush=True)
++    def check(self,name,value,limit,strict=False):
++        ok=bool(np.isfinite(value) and (value<limit if strict else value<=limit))
++        rec=dict(**self.context,name=name,value=float(value) if np.isfinite(value) else None,limit=float(limit),status='PASS' if ok else 'FAIL')
++        self.m['checks'].append(rec)
++        if not ok:self.m['required_failures'].append(rec);raise Stop('NUMERICAL_QUALITY_STOP: '+name)
++    def budget(self):
++        if time.perf_counter()-self.started>=self.cfg['limits']['science_soft_seconds']:raise Stop('BUDGET_STOP')
++    def integrity(self):
++        assert os.environ.get('QGEOM_ACCOUNTED_RUN') and os.environ.get('QGEOM_TASK_ID')==TASK
++        assert not (WORK/'events.jsonl').exists(), 'Existing outcome access; inspect rather than replay'
++        assert sha(ROOT/f'configs/{TASK}.json')==self.plan['config_sha256']
++        for group in ('input_sha256','protected_sha256'):
++            for rel,h in self.plan[group].items():assert sha(ROOT/rel)==h,rel
++        torch.set_num_threads(2);torch.set_num_interop_threads(1)
++        assert all(os.environ[k]=='2' for k in ('OMP_NUM_THREADS','OMP_THREAD_LIMIT','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','VECLIB_MAXIMUM_THREADS','NUMEXPR_NUM_THREADS','BLIS_NUM_THREADS'))
++        self.m['threads']=dict(torch=2,interop=1,workers=1)
++        sources=[p for p in (ROOT/'src/qgeom').glob('*.py')]+[ROOT/'tests/test_q1_function.py',ROOT/'scripts/run_task.py',ROOT/'scripts/run_support.py',ROOT/'scripts/prepare_q1_function.py',ROOT/f'configs/{TASK}.json',ROOT/f'workflow/inbox/{TASK}.md']
++        source_hashes={p.relative_to(ROOT).as_posix():sha(p) for p in sources}
++        write(self.output/'source_manifest.json',source_hashes)
++        write(WORK/'evaluation_plan.json',dict(**self.plan,source_sha256=source_hashes))
++        self.event('PLAN_FROZEN_BEFORE_DATA',plan_sha256=sha(WORK/'evaluation_plan.json'))
++    def primitives(self):
++        self.context=dict(stage='implementation')
++        x=np.linspace(-1.,1.,31);k=model.knots(8)
++        b=model.torch_basis(torch.tensor(x[:,None]),torch.tensor(k)).numpy()[:,0,:]
++        reference=BSpline(k,np.eye(8),3)(x)
++        self.check('torch_basis_vs_scipy',float(np.max(np.abs(b-reference))),2e-10)
++        self.check('partition_of_unity',float(np.max(np.abs(b.sum(axis=1)-1))),1e-12)
++        torch.manual_seed(777);net=model.MultKAN()
++        z=torch.tensor([[.21,-.33,.17],[-.24,.41,-.28]],dtype=torch.float64,requires_grad=True)
++        ok=torch.autograd.gradcheck(net,(z,),eps=1e-6,atol=1e-5,rtol=1e-4)
++        self.check('multkan_autograd_gradcheck',int(not ok),0)
++        # Test the physical head gradient independently of all physics labels.
++        c=torch.tensor([[.2,.1,-.3,.4]],requires_grad=True,dtype=torch.float64)
++        g=torch.tensor([[.4,-.2,.7,.3]],dtype=torch.float64);target=.12
++        loss=((c*g).sum()-target)**2;grad=torch.autograd.grad(loss,c)[0]
++        expected=2*((c*g).sum().detach()-target)*g
++        self.check('head_gradient',float(torch.max(torch.abs(grad-expected))),1e-12)
++    def dataset(self):
++        self.data=Data(self)
++        for c in self.cfg['reused_cases']:
++            self.budget();self.event('CACHE_ACCESS',case_id=c['case_id'],role=c['role']);self.data.reused(c)
++        for fam in self.cfg['families']:
++            if fam['role']=='fresh_test':continue
++            self.event('FAMILY_DATA_BEGIN',family_id=fam['family_id'],role=fam['role'])
++            for c in self.cfg['cases']:
++                if c['family_id']==fam['family_id']:self.budget();self.data.new(c,fam)
++            if fam['family_id'] in self.cfg['refinement_families']:self.data.refine(fam)
++        self.event('TRAIN_VALIDATION_DATA_COMPLETE',cases=len(self.data.samples))
++    def score(self,weights,kind):
++        records={}
++        for c in self.all_cases:
++            if c['role']!='validation':continue
++            arr=self.data.samples[c['case_id']]
++            coef=model.coefficients(weights,kind,arr['raw'],self.scales)
++            pred=np.sum(coef*arr['geometry'],axis=1);records[c['case_id']]=error(pred,arr['label'])
++        return float(np.sqrt(np.mean([r['relative_l2']**2 for r in records.values()]))),records
++    def train(self):
++        cases=[c for c in self.all_cases if c['role']=='training'];n=self.cfg['training_rows_per_case']
++        self.scales=model.fit_scales(self.data.samples,cases,n);write(self.output/'training_scales.json',self.scales)
++        pairs=model.pairs_for(cases,self.cfg['pair_names'])
++        train=model.make_training(self.data.samples,cases,self.scales,n,pairs)
++        self.m['training_design']=dict(cases=len(cases),rows=len(train['y']),paired_groups=len(pairs),paired_rows=len(train['plus']),
++            case_loss='mean over cases of mean pointwise squared residual / case RMS squared',
++            pair_loss='mean over opposite-tilt pairs of mean squared difference residual / pair-difference RMS squared',
++            pair_weight=1.,source_law_in_training=False)
++        self.event('SPLINE_FIT_BEGIN')
++        spline_candidates,conditioning=model.fit_splines(train,self.cfg['spline']);self.m['spline_conditioning']=conditioning
++        records=[]
++        for candidate in spline_candidates:
++            score,detail=self.score(candidate['weights'],'spline');candidate['validation_score']=score
++            self.check('spline_stationarity',candidate['stationarity'],1e-7)
++            records.append({k:v for k,v in candidate.items() if k!='weights'})
++        chosen=min(spline_candidates,key=lambda c:c['validation_score']);self.models['spline']=('spline',chosen['weights'])
++        np.savez_compressed(self.output/'spline_weights.npz',weights=chosen['weights'])
++        self.m['spline_candidates']=records;self.m['spline_chosen_smoothness']=chosen['smoothness']
++        self.event('SPLINE_FIT_COMPLETE',validation_score=chosen['validation_score'],rank=conditioning['unregularized_rank'])
++        arrays={k:torch.from_numpy(np.ascontiguousarray(train[k])) for k in ('z','g','y','rms','plus','minus','pair_rms')}
++        for seed in self.cfg['multkan']['seeds']:
++            self.budget();self.train_seed(seed,arrays)
++        # Freeze all models and selection before any fresh-test computation or source diagnostics.
++        selected=min(self.m['neural_runs'],key=lambda r:r['best_validation_score'])['name']
++        self.m['selected_neural_model']=selected
++        freeze=dict(task_id=TASK,selected_neural_model=selected,scales=self.scales,config_sha256=self.plan['config_sha256'],
++            weights={name:dict(path=('spline_weights.npz' if kind=='spline' else name+'_weights.npz'),
++                sha256=sha(self.output/('spline_weights.npz' if kind=='spline' else name+'_weights.npz'))) for name,(kind,_) in self.models.items()},
++            validation_selection_only=True,source_coefficients_used=False,geometry_basis=self.cfg['geometry'],raw_inputs=self.cfg['inputs'])
++        write(self.output/'MODEL_FREEZE.json',freeze);write(WORK/'MODEL_FREEZE.json',freeze)
++        self.m['model_freeze_sha256']=sha(WORK/'MODEL_FREEZE.json')
++        self.event('ALL_MODELS_FROZEN',sha256=self.m['model_freeze_sha256'],selected_neural_model=selected)
++    def train_seed(self,seed,a):
++        cfg=self.cfg['multkan'];name='multkan_'+str(seed);torch.manual_seed(seed);net=model.MultKAN()
++        optimizer=torch.optim.Adam(net.parameters(),lr=cfg['learning_rate']);rng=torch.Generator().manual_seed(seed)
++        start=time.perf_counter();history=[];best=float('inf');best_state=None;best_stage=None;closures=0;steps=0
++        self.event('MULTKAN_TRAIN_BEGIN',seed=seed)
++        def loss_for(ids,pids,regularize=True):
++            pred=(net(a['z'][ids])*a['g'][ids]).sum(dim=1)
++            main=torch.mean(((pred-a['y'][ids])/a['rms'][ids])**2)
++            pi=a['plus'][pids];mi=a['minus'][pids]
++            cp=net(a['z'][pi]);cm=net(a['z'][mi])
++            difference=(cp*a['g'][pi]).sum(dim=1)-(cm*a['g'][mi]).sum(dim=1)
++            paired=torch.mean(((difference-(a['y'][pi]-a['y'][mi]))/a['pair_rms'][pids])**2)
++            return main+paired+(net.regularization() if regularize else 0)
++        def validate(stage,step,loss):
++            nonlocal best,best_state,best_stage
++            score,_=self.score(net,'multkan')
++            history.append(dict(stage=stage,step=step,validation_score=score,training_batch_loss=loss,seconds=time.perf_counter()-start))
++            if score<best:best=score;best_state=copy.deepcopy(net.state_dict());best_stage=stage
++        validate('initial',0,None)
++        for step in range(1,cfg['adam_steps']+1):
++            if time.perf_counter()-start>=cfg['seconds_per_seed']-6:break
++            lr=cfg['final_learning_rate']+.5*(cfg['learning_rate']-cfg['final_learning_rate'])*(1+math.cos(math.pi*(step-1)/cfg['adam_steps']))
++            for group in optimizer.param_groups:group['lr']=lr
++            ids=torch.randint(len(a['y']),(cfg['batch_size'],),generator=rng);pids=torch.randint(len(a['plus']),(cfg['batch_size'],),generator=rng)
++            optimizer.zero_grad(set_to_none=True);loss=loss_for(ids,pids)
++            if not torch.isfinite(loss):raise Stop('NONFINITE_TRAINING_STOP')
++            loss.backward();optimizer.step();steps=step
++            if step%cfg['validation_interval']==0:validate('adam',step,float(loss.detach()))
++        validate('adam_final',steps,float(loss.detach()))
++        net.load_state_dict(best_state)
++        ids=torch.linspace(0,len(a['y'])-1,cfg['lbfgs_rows']).long();pids=torch.linspace(0,len(a['plus'])-1,cfg['lbfgs_rows']).long()
++        lbfgs=torch.optim.LBFGS(net.parameters(),lr=1.,max_iter=cfg['lbfgs_max_iter'],max_eval=cfg['lbfgs_max_eval'],history_size=15,line_search_fn='strong_wolfe',tolerance_grad=1e-9,tolerance_change=1e-12)
++        def closure():
++            nonlocal closures
++            if time.perf_counter()-start>=cfg['seconds_per_seed']:raise SeedTime()
++            lbfgs.zero_grad(set_to_none=True);v=loss_for(ids,pids)
++            if not torch.isfinite(v):raise Stop('NONFINITE_TRAINING_STOP')
++            v.backward();closures+=1;return v
++        stop='fixed_iteration_limit'
++        try:lbfgs.step(closure);validate('lbfgs',steps,None)
++        except SeedTime:stop='declared_seed_time_limit'
++        net.load_state_dict(best_state);net.eval();self.models[name]=('multkan',net)
++        model.save_network(self.output/(name+'_weights.npz'),net)
++        self.histories[name]=history;write(self.output/(name+'_history.json'),history)
++        run=dict(name=name,seed=seed,adam_steps=steps,lbfgs_closures=closures,seconds=time.perf_counter()-start,
++            best_validation_score=best,best_stage=best_stage,stop=stop,parameters=sum(p.numel() for p in net.parameters()))
++        self.m.setdefault('neural_runs',[]).append(run)
++        self.event('MULTKAN_TRAIN_COMPLETE',**run)
++    def final(self):
++        self.event('SOURCE_DIAGNOSTICS_ENABLED_AFTER_FREEZE')
++        from .q1_function_post import evaluate_case,finish_diagnostics
++        for fam in self.cfg['families']:
++            if fam['role']!='fresh_test':continue
++            self.event('FRESH_TEST_EXPOSURE_START',family_id=fam['family_id'],irreversible=True)
++            for c in self.cfg['cases']:
++                if c['family_id']==fam['family_id']:self.budget();self.data.new(c,fam)
++            if fam['family_id'] in self.cfg['refinement_families']:self.data.refine(fam)
++        samples=[]
++        for c in self.all_cases:
++            self.budget()
++            arr=self.data.samples[c['case_id']] if c['role']=='training' else self.data.full(c)
++            samples.extend(evaluate_case(self,c,arr))
++        finish_diagnostics(self,samples)
++        self.event('FINAL_EVALUATION_COMPLETE',cases=len(self.m['cases']))
++    def run(self):
++        try:
++            self.integrity();self.primitives();self.dataset();self.train();self.final()
++            self.context=dict(stage='preservation')
++            for rel,h in self.plan['protected_sha256'].items():assert sha(ROOT/rel)==h,rel
++            self.m['complete']=True
++        except Exception as exc:
++            self.m['stop_reason']=str(exc) if isinstance(exc,Stop) else 'IMPLEMENTATION_ERROR'
++            self.m['traceback']=traceback.format_exc();print(self.m['traceback'],flush=True)
++        self.m['elapsed_science_seconds']=time.perf_counter()-self.started
++        self.m['histories']=self.histories
++        write(self.output/'metrics.json',self.m)
++        return self.m
++
++def evaluate(output):return Evaluation(output).run()
+--- /dev/null
++++ b/src/qgeom/q1_function_data.py
+@@ -0,0 +1,145 @@
++"""NN002 controlled Hamiltonians; labels use only the existing matrix Kubo path.
++
++Eigenvectors are reused under scalar-I shifts and positive constant scaling.
++Every case checks the eigenvalue equation for its actual Hamiltonian. No target
++geometric identity is used to produce a label. Geometry is computed once per
++family from numerical projectors, and validated against retained geometry where
++available. Full labels and base eigenvectors are retained for replay.
++"""
++import json
++import numpy as np
++from .q1_discovery_model import matrix
++from .q1_neural_data import analytic_geometry
++from . import q1_kernel as kernel, q1_geometry as geometry
++from .physics import periodic_grid
++
++
++def matrices(x,y,p):
++    s,tx,ty,u,v,m,zx,zy,zm,a,b,c=(p[k] for k in ('s','tx','ty','u','v','m','zx','zy','zm','a','b','c'))
++    sx,sy,sp,sm=np.sin(x),np.sin(y),np.sin(x+y),np.sin(x-y)
++    cx,cy,cp,cm=np.cos(x),np.cos(y),np.cos(x+y),np.cos(x-y)
++    return dict(H=matrix(a*sx+b*sy+c*sp,s*(tx*sx+u*sp),s*(ty*sy+v*sm),s*(m+zx*cx+zy*cy+zm*cp)),
++        Jx=matrix(a*cx+c*cp,s*(tx*cx+u*cp),s*v*cm,s*(-zx*sx-zm*sp)),
++        Jy=matrix(b*cy+c*cp,s*u*cp,s*(ty*cy-v*cm),s*(-zy*sy-zm*sp)),
++        Hxx=matrix(-a*sx-c*sp,s*(-tx*sx-u*sp),-s*v*sm,s*(-zx*cx-zm*cp)),
++        Hxy=matrix(-c*sp,-s*u*sp,s*v*sm,-s*zm*cp))
++
++
++class Data:
++    def __init__(self,owner):
++        self.o=owner;self.cfg=owner.cfg;self.bases={};self.samples={};self.indices={}
++        self.cache=owner.work/'cache';self.cache.mkdir(exist_ok=True)
++
++    def compare(self,name,a,b,limit=1e-10):
++        scale=max(1.,float(np.max(np.abs(a))),float(np.max(np.abs(b))))
++        self.o.check(name,float(np.max(np.abs(a-b)))/scale,limit)
++
++    def base(self,fam,n):
++        key=(fam['family_id'],n)
++        if key in self.bases:return self.bases[key]
++        self.o.context=dict(family_id=fam['family_id'],N=n)
++        x,y=periodic_grid(n);p=dict(**fam['parameters'],s=1.,a=0.,b=0.,c=0.)
++        mat=matrices(x,y,p);e,u=np.linalg.eigh(mat['H']);self.o.m['eigensolves']+=1
++        self.compare('base_eigenpair',mat['H']@u,u*e[...,None,:])
++        self.compare('base_orthonormality',kernel.dagger(u)@u,np.eye(2))
++        fd=geometry.evaluate(u,2*np.pi/n);fd['dygxx']=geometry.difference(fd['gxx'],2*np.pi/n,1)
++        diag=analytic_geometry(x,y,p);errors={}
++        for name in ('gxy','gxx','dgxy','dygxx'):
++            self.compare(name+'_imaginary',fd[name],fd[name].real)
++            norm=float(np.linalg.norm(diag[name]));rms=norm/n
++            err=float(np.linalg.norm(fd[name]-diag[name])/norm) if norm else None
++            errors[name]=err
++            if rms>1e-12:self.o.check(name+'_relative',err,.0075*(256/n)**2)
++            else:self.o.check(name+'_absolute',float(np.max(np.abs(fd[name]-diag[name]))),1e-10)
++        basis=np.stack([fd[k].real for k in ('gxy','gxx','dgxy','dygxx')],axis=-1).reshape(-1,4)
++        if n==256 and fam.get('historical_geometry'):
++            old=self.o.root/f"workflow/work/Q1_2B_NN001/cache/{fam['historical_geometry']}/arrays.npz"
++            with np.load(old,allow_pickle=False) as f:cached=f['geometry']
++            self.compare('geometry_matches_valid_cache',basis,cached)
++            basis=cached
++            self.o.m['geometry_cache_reuses']+=1
++        b=dict(x=x,y=y,energies=e,vectors=u,geometry=basis,errors=errors)
++        self.bases[key]=b
++        if n==256:
++            np.savez_compressed(self.cache/f"{fam['family_id']}_base.npz",energies=e,vectors=u,geometry=basis)
++            self.o.m['families'][fam['family_id']]=dict(geometry_errors=errors,role=fam['role'])
++        return b
++
++    def refine(self,fam):
++        fine=self.base(fam,256);coarse=self.base(fam,128)
++        self.o.context=dict(family_id=fam['family_id'],diagnostic='N128_to_N256')
++        for name in fine['errors']:
++            ratio=fine['errors'][name]/coarse['errors'][name]
++            self.o.check(name+'_refinement_ratio',ratio,self.cfg['tolerances']['refinement_ratio_max'])
++        # Phase invariance uses projectors and direct matrix contractions.
++        rng=np.random.default_rng(9123)
++        phase=np.exp(1j*rng.uniform(-np.pi,np.pi,size=coarse['energies'].shape))
++        rotated=coarse['vectors']*phase[...,None,:]
++        self.compare('gauge_projector',kernel.projector(rotated[..., :,0]),kernel.projector(coarse['vectors'][..., :,0]))
++        p=dict(**fam['parameters'],s=1.,a=.16,b=-.14,c=.08)
++        mat=matrices(coarse['x'],coarse['y'],p)
++        shift=p['a']*np.sin(coarse['x'])+p['b']*np.sin(coarse['y'])+p['c']*np.sin(coarse['x']+coarse['y'])
++        mat.update(energies=coarse['energies']+shift[...,None],vectors=coarse['vectors'])
++        a=kernel.direct_derivative(mat)['Y_K'];mat['vectors']=rotated
++        self.compare('gauge_label',a,kernel.direct_derivative(mat)['Y_K'])
++        self.o.m['gauge_diagnostics']+=1
++
++    def retain(self,c,arrays):
++        group=c.get('family_id',c['case_id'])
++        if group not in self.indices:
++            rng=np.random.default_rng(self.cfg['sample_seed']+sum(ord(x) for x in group))
++            self.indices[group]=rng.permutation(65536)[:1024]
++        idx=self.indices[group]
++        self.samples[c['case_id']]={k:v[idx].copy() for k,v in arrays.items()}
++        self.samples[c['case_id']]['indices']=idx.copy()
++        np.savez_compressed(self.cache/(c['case_id']+'_samples.npz'),**self.samples[c['case_id']])
++        return arrays
++
++    def reused(self,c):
++        self.o.context=dict(case_id=c['case_id'],role=c['role'])
++        path=self.o.root/c['cache'];meta=json.loads(path.with_name('metadata.json').read_text())
++        assert meta['provenance']['parameters']==c['parameters'] and meta['provenance']['N']==256
++        for path0,h in meta['provenance']['producing_sha256'].items():assert self.o.sha(self.o.root/path0)==h
++        assert all(q['status']=='PASS' for q in meta['checks'])
++        with np.load(path,allow_pickle=False) as f:arrays={k:f[k] for k in ('raw','geometry','label')}
++        assert all(np.all(np.isfinite(a)) for a in arrays.values())
++        self.o.m['cache_reuses']+=1
++        self.o.m['data_cases'][c['case_id']]=dict(role=c['role'],reused=True,rows=65536,cache=c['cache'],sha256=self.o.sha(path))
++        return self.retain(c,arrays)
++
++    def new(self,c,fam):
++        b=self.base(fam,256);self.o.context=dict(case_id=c['case_id'],role=c['role'])
++        p=c['parameters'];x,y=b['x'],b['y'];mat=matrices(x,y,p)
++        scalar=p['a']*np.sin(x)+p['b']*np.sin(y)+p['c']*np.sin(x+y)
++        e=p['s']*b['energies']+scalar[...,None];u=b['vectors'];mat.update(energies=e,vectors=u)
++        self.compare('case_eigenpair',mat['H']@u,u*e[...,None,:])
++        gap=e[...,1]-e[...,0]
++        self.o.check('safe_gap',.5-float(gap.min()),0)
++        self.o.check('occupied_below_mu',float(e[...,0].max()),0,strict=True)
++        self.o.check('empty_above_mu',-float(e[...,1].min()),0,strict=True)
++        direct=kernel.direct_derivative(mat);ss=kernel.spectral_sums(mat)
++        self.o.m['kubo_case_evaluations']+=1
++        self.compare('Fxy_trace',direct['Fxy'],direct['Txy']);self.compare('Fyx_trace',direct['Fyx'],direct['Tyx'])
++        self.compare('F_conjugate',direct['Fxy'],direct['Fyx'].conj())
++        self.compare('label_imaginary',direct['Y_K'],direct['Y_K'].real)
++        self.compare('scalar_velocity_x',ss['Sx'],2*(p['a']*np.cos(x)+p['c']*np.cos(x+y)))
++        self.compare('scalar_velocity_y',ss['Sy'],2*(p['b']*np.cos(y)+p['c']*np.cos(x+y)))
++        raw=np.stack((gap,ss['Sx'].real,ss['Sy'].real),axis=-1).reshape(-1,3)
++        arrays=dict(raw=raw,geometry=b['geometry'],label=direct['Y_K'].reshape(-1))
++        for name,a in arrays.items():self.o.check(name+'_finite',int(not np.all(np.isfinite(a))),0)
++        label_path=self.cache/(c['case_id']+'_label.npz')
++        np.savez_compressed(label_path,label=arrays['label'])
++        self.o.m['data_cases'][c['case_id']]=dict(role=c['role'],reused=False,rows=65536,min_gap=float(gap.min()),
++            occupied_max=float(e[...,0].max()),empty_min=float(e[...,1].min()),label_path=str(label_path.relative_to(self.o.root)))
++        return self.retain(c,arrays)
++
++    def full(self,c):
++        """Replay retained arrays without another diagonalization or label solve."""
++        if 'cache' in c:
++            with np.load(self.o.root/c['cache'],allow_pickle=False) as f:return {k:f[k] for k in ('raw','geometry','label')}
++        b=self.bases[(c['family_id'],256)];p=c['parameters'];x,y=b['x'],b['y']
++        # These independently checked spectral derivatives are exact for d0 I.
++        raw=np.stack((p['s']*(b['energies'][...,1]-b['energies'][...,0]),
++            2*(p['a']*np.cos(x)+p['c']*np.cos(x+y)),2*(p['b']*np.cos(y)+p['c']*np.cos(x+y))),axis=-1).reshape(-1,3)
++        with np.load(self.cache/(c['case_id']+'_label.npz'),allow_pickle=False) as f:label=f['label']
++        return dict(raw=raw,geometry=b['geometry'],label=label)
+--- /dev/null
++++ b/src/qgeom/q1_function_model.py
+@@ -0,0 +1,133 @@
++"""Free spectral functions: convex tensor splines and a bounded spline MultKAN.
++
++No geometric identity, source coefficients or inverse-gap feature is present.
++The local MultKAN has 8 summed edge-function subnodes, tanh bounds, 4 direct
++nodes and 2 products, then a spline-edge readout to four coefficients.
++"""
++import numpy as np
++from scipy.interpolate import BSpline
++from scipy import linalg
++import torch
++from torch import nn
++
++
++def knots(count,degree=3):
++    return np.r_[np.full(degree+1,-1.),np.linspace(-1.,1.,count-degree+1)[1:-1],np.full(degree+1,1.)]
++
++def numpy_basis(z,counts=(8,4,4)):
++    parts=[BSpline(knots(c),np.eye(c),3,extrapolate=True)(z[:,j]) for j,c in enumerate(counts)]
++    return np.einsum('ni,nj,nk->nijk',*parts).reshape(len(z),-1)
++
++def torch_basis(x,k,degree=3):
++    # Endpoints are approached from inside; the residual linear edge remains
++    # defined outside. Domain-clipping fractions are always reported.
++    xx=x.clamp(-1.,1.-1e-12).unsqueeze(-1)
++    b=((xx>=k[:-1]) & (xx<k[1:])).to(x.dtype)
++    for d in range(1,degree+1):
++        n=len(k)-d-1
++        da=k[d:d+n]-k[:n];db=k[d+1:d+1+n]-k[1:1+n]
++        left=(xx-k[:n])/torch.where(da==0,torch.ones_like(da),da)
++        right=(k[d+1:d+1+n]-xx)/torch.where(db==0,torch.ones_like(db),db)
++        b=left*b[...,:n]*(da!=0)+right*b[...,1:n+1]*(db!=0)
++    return b
++
++class EdgeLayer(nn.Module):
++    def __init__(self,inputs,outputs,count=8):
++        super().__init__();self.register_buffer('knots',torch.tensor(knots(count),dtype=torch.float64))
++        self.spline=nn.Parameter(torch.randn(inputs,outputs,count,dtype=torch.float64)*.025/np.sqrt(inputs))
++        self.linear=nn.Parameter(torch.randn(inputs,outputs,dtype=torch.float64)*.3/np.sqrt(inputs))
++        self.bias=nn.Parameter(torch.zeros(outputs,dtype=torch.float64))
++    def forward(self,x):
++        b=torch_basis(x,self.knots)
++        return torch.einsum('nik,iok->no',b,self.spline)+x@self.linear+self.bias
++
++class MultKAN(nn.Module):
++    def __init__(self):
++        super().__init__();self.first=EdgeLayer(3,8);self.last=EdgeLayer(6,4)
++    def forward(self,z):
++        h=torch.tanh(self.first(z))
++        nodes=torch.cat((h[:,:4],h[:,4:5]*h[:,5:6],h[:,6:7]*h[:,7:8]),dim=1)
++        return self.last(nodes)
++    def regularization(self):
++        rough=sum(torch.mean(torch.diff(layer.spline,n=2,dim=-1)**2) for layer in (self.first,self.last))
++        size=sum(torch.mean(p*p) for p in self.parameters())
++        return 1e-6*rough+1e-8*size
++
++def fit_scales(samples,cases,n):
++    arr={key:np.concatenate([samples[c['case_id']][key][:n] for c in cases]) for key in ('raw','geometry','label')}
++    lo=arr['raw'].min(axis=0);hi=arr['raw'].max(axis=0)
++    return dict(center=((hi+lo)/2).tolist(),radius=((hi-lo)*.55).tolist(),
++        geometry_rms=np.sqrt(np.mean(arr['geometry']**2,axis=0)).tolist(),
++        target_rms=float(np.sqrt(np.mean(arr['label'].real**2))),training_cases=[c['case_id'] for c in cases],rows=len(arr['raw']))
++
++def normalized(arr,scales,n=None):
++    raw=arr['raw'][:n];geom=arr['geometry'][:n];label=arr['label'][:n].real
++    return ((raw-np.asarray(scales['center']))/scales['radius'],geom/np.asarray(scales['geometry_rms']),label/scales['target_rms'])
++
++def pairs_for(cases,pair_names):
++    groups={}
++    for c in cases:
++        if 'tilt' in c:groups.setdefault((c['family_id'],c['scale_index']),{})[c['tilt']]=c['case_id']
++    return [(g[p],g[m]) for g in groups.values() for p,m in pair_names if p in g and m in g]
++
++def make_training(samples,cases,scales,n,pairs):
++    zs=[];gs=[];ys=[];rms=[];offset={}
++    for c in cases:
++        cid=c['case_id'];offset[cid]=len(zs)*n
++        z,g,y=normalized(samples[cid],scales,n);zs.append(z);gs.append(g);ys.append(y)
++        rms.append(np.full(n,np.sqrt(np.mean(y*y))))
++    z=np.concatenate(zs);g=np.concatenate(gs);y=np.concatenate(ys);r=np.concatenate(rms)
++    pi=[];mi=[];pr=[]
++    for plus,minus in pairs:
++        assert np.array_equal(samples[plus]['indices'][:n],samples[minus]['indices'][:n])
++        ip=offset[plus]+np.arange(n);im=offset[minus]+np.arange(n)
++        d=y[ip]-y[im];scale=float(np.sqrt(np.mean(d*d)));assert scale>1e-12
++        pi.append(ip);mi.append(im);pr.append(np.full(n,scale))
++    return dict(z=z,g=g,y=y,rms=r,plus=np.concatenate(pi),minus=np.concatenate(mi),pair_rms=np.concatenate(pr),offset=offset)
++
++def smoothness_matrix(counts):
++    q=int(np.prod(counts));p=np.zeros((q,q))
++    for axis,count in enumerate(counts):
++        d=np.diff(np.eye(count),n=2,axis=0);operator=np.ones((1,1))
++        for j,c in enumerate(counts):operator=np.kron(operator,d if j==axis else np.eye(c))
++        p+=operator.T@operator
++    return linalg.block_diag(p,p,p,p)
++
++def fit_splines(train,cfg):
++    counts=cfg['basis_counts'];b=numpy_basis(train['z'],counts)
++    x=np.einsum('ia,im->iam',train['g'],b).reshape(len(b),-1)
++    xm=x/train['rms'][:,None];ym=train['y']/train['rms']
++    xp=(x[train['plus']]-x[train['minus']])/train['pair_rms'][:,None]
++    yp=(train['y'][train['plus']]-train['y'][train['minus']])/train['pair_rms']
++    gram=xm.T@xm/len(xm)+xp.T@xp/len(xp);rhs=xm.T@ym/len(xm)+xp.T@yp/len(xp)
++    eig=linalg.eigvalsh(gram);top=float(eig[-1]);threshold=top*1e-10
++    rank=int(np.sum(eig>threshold));condition=float(top/eig[0]) if eig[0]>0 else None
++    penalty=smoothness_matrix(counts);scale=float(np.trace(gram)/np.trace(penalty));floor=cfg['ridge_floor']*float(np.trace(gram)/len(gram))
++    models=[]
++    for lam in cfg['smoothness_candidates']:
++        system=gram+lam*scale*penalty+floor*np.eye(len(gram))
++        beta=linalg.solve(system,rhs,assume_a='pos')
++        stationarity=float(np.linalg.norm(system@beta-rhs)/max(np.linalg.norm(rhs),1e-30))
++        models.append(dict(smoothness=lam,weights=beta.reshape(4,-1),stationarity=stationarity,
++            training_main_mse=float(np.mean((xm@beta-ym)**2)),training_pair_mse=float(np.mean((xp@beta-yp)**2))))
++    return models,dict(parameters=len(gram),unregularized_rank=rank,rank_relative_tolerance=1e-10,
++        unregularized_condition=condition,eigenvalue_minimum=float(eig[0]),eigenvalue_maximum=top,
++        note='Conditioning of the finite spline representation; regularization does not prove unique physical functions')
++
++def coefficients(model,kind,raw,scales,counts=(8,4,4),chunk=4096):
++    pieces=[];conversion=scales['target_rms']/np.asarray(scales['geometry_rms'])
++    for start in range(0,len(raw),chunk):
++        z=(raw[start:start+chunk]-np.asarray(scales['center']))/scales['radius']
++        if kind=='spline': c=numpy_basis(z,counts)@model.T
++        else:
++            with torch.no_grad():c=model(torch.from_numpy(np.ascontiguousarray(z))).numpy()
++        pieces.append(c*conversion)
++    return np.concatenate(pieces)
++
++def save_network(path,model):
++    np.savez_compressed(path,**{k:v.detach().cpu().numpy() for k,v in model.state_dict().items()})
++
++def load_network(path):
++    model=MultKAN()
++    with np.load(path,allow_pickle=False) as f:model.load_state_dict({k:torch.from_numpy(f[k].copy()) for k in f.files})
++    return model.eval()
+--- /dev/null
++++ b/src/qgeom/q1_function_post.py
+@@ -0,0 +1,105 @@
++"""Post-freeze source diagnostics. Never imported by training/model code."""
++import csv
++import numpy as np
++from .q1_function_model import coefficients
++from .q1_function import error,write
++
++def source_coefficients(raw):
++    return np.column_stack((raw[:,1]/raw[:,0],-raw[:,2]/raw[:,0],-np.ones(len(raw)),np.zeros(len(raw))))
++
++def evaluate_case(o,c,arr):
++    raw,g,label=(arr[k] for k in ('raw','geometry','label'));source=source_coefficients(raw)
++    source_pred=np.sum(source*g,axis=1)
++    record=dict(role=c['role'],evaluation_rows=len(label),coverage='1024 fixed points (512 used in training)' if c['role']=='training' else 'full N256 grid',
++        source_FD=error(source_pred,label),models={})
++    z=(raw-np.asarray(o.scales['center']))/o.scales['radius']
++    record['input_outside_spline_domain_fraction']=float(np.mean(np.any(np.abs(z)>1,axis=1)))
++    vectors={};coefs={};rows=[]
++    for name,(kind,weights) in o.models.items():
++        coef=coefficients(weights,kind,raw,o.scales);pred=np.sum(coef*g,axis=1)
++        coefs[name]=coef;vectors[name]=pred
++        diagnostic=[]
++        for a in range(4):
++            diff=coef[:,a]-source[:,a];den=float(np.linalg.norm(source[:,a]))
++            diagnostic.append(dict(channel=a+1,relative_l2=float(np.linalg.norm(diff)/den) if den>1e-12 else None,
++                error_squared_sum=float(np.sum(diff**2)),source_squared_sum=float(np.sum(source[:,a]**2)),
++                absolute_rms=float(np.sqrt(np.mean(diff**2))),maximum_absolute=float(np.max(np.abs(diff))),
++                response_contribution_error=float(np.linalg.norm(diff*g[:,a])/np.linalg.norm(label))))
++        record['models'][name]=dict(response=error(pred,label),coefficients=diagnostic)
++    if c['role']!='training':np.savez_compressed(o.output/(c['case_id']+'_predictions.npz'),**vectors)
++    neural=np.stack([coefs['multkan_'+str(seed)] for seed in o.cfg['multkan']['seeds']])
++    dispersion=np.std(neural,axis=0,ddof=0)
++    record['seed_dispersion_squared_sum']=np.sum(dispersion**2,axis=0).tolist()
++    idx=np.linspace(0,len(label)-1,128,dtype=int)
++    for i in idx:
++        row=dict(case_id=c['case_id'],role=c['role'],row=int(i),Delta=float(raw[i,0]),Sx=float(raw[i,1]),Sy=float(raw[i,2]),Y_real=float(label[i].real))
++        for a in range(4):row['source_C'+str(a+1)]=float(source[i,a])
++        for name,coef in coefs.items():
++            for a in range(4):row[name+'_C'+str(a+1)]=float(coef[i,a])
++        rows.append(row)
++    o.m['cases'][c['case_id']]=record
++    return rows
++
++def finish_diagnostics(o,samples):
++    with (o.output/'coefficient_samples.csv').open('w',newline='',encoding='utf-8') as f:
++        writer=csv.DictWriter(f,fieldnames=list(samples[0]));writer.writeheader();writer.writerows(samples)
++    fresh=[r for r in o.m['cases'].values() if r['role']=='fresh_test'];total=sum(r['evaluation_rows'] for r in fresh)
++    summary={}
++    for name in o.models:
++        ds=[r['models'][name] for r in fresh];coeff=[]
++        for a in range(4):
++            err=sum(d['coefficients'][a]['error_squared_sum'] for d in ds)
++            ref=sum(d['coefficients'][a]['source_squared_sum'] for d in ds)
++            coeff.append(dict(channel=a+1,relative_l2=float(np.sqrt(err/ref)) if ref>1e-24 else None,absolute_rms=float(np.sqrt(err/total))))
++        summary[name]=dict(equal_case_response_R=float(np.sqrt(np.mean([d['response']['relative_l2']**2 for d in ds]))),
++            maximum_case_response_R=max(d['response']['relative_l2'] for d in ds),
++            response_goal_met=all(d['response']['relative_l2']<o.cfg['tolerances']['response_goal'] for d in ds),
++            coefficient_diagnostics=coeff,
++            coefficient_goal_met=all(d['relative_l2']<.05 for d in coeff[:3]) and coeff[3]['absolute_rms']<.01)
++    o.m['fresh_test_summary']=summary
++    den=np.array([sum(r['models']['spline']['coefficients'][a]['source_squared_sum'] for r in fresh) for a in range(4)])
++    numerator=np.sum([r['seed_dispersion_squared_sum'] for r in fresh],axis=0)
++    o.m['neural_seed_stability']=dict(coefficient_std_rms=np.sqrt(numerator/total).tolist(),
++        coefficient_std_relative=[float(np.sqrt(numerator[a]/den[a])) if den[a]>1e-24 else None for a in range(4)],
++        definition='RMS population standard deviation across all three frozen seeds on full fresh-test grids; not a calibrated confidence interval')
++    pairs=[]
++    from .q1_function_model import pairs_for
++    case_map={c['case_id']:c for c in o.all_cases}
++    for role in ('validation','fresh_test'):
++        for plus,minus in pairs_for([c for c in o.all_cases if c['role']==role],o.cfg['pair_names']):
++            yp=o.data.full(case_map[plus])['label'];ym=o.data.full(case_map[minus])['label']
++            with np.load(o.output/(plus+'_predictions.npz'),allow_pickle=False) as pp,np.load(o.output/(minus+'_predictions.npz'),allow_pickle=False) as pm:
++                pairs.append(dict(role=role,plus=plus,minus=minus,models={name:error(pp[name]-pm[name],yp-ym) for name in o.models}))
++    o.m['paired_response_diagnostics']=pairs
++    write(o.output/'fresh_test_summary.json',summary)
++    plots(o,samples)
++
++def plots(o,samples):
++    import matplotlib
++    matplotlib.use('Agg')
++    import matplotlib.pyplot as plt
++    fresh=[(cid,r) for cid,r in o.m['cases'].items() if r['role']=='fresh_test']
++    names=['spline']+['multkan_'+str(s) for s in o.cfg['multkan']['seeds']]
++    fig,ax=plt.subplots(figsize=(11,5));x=np.arange(len(fresh));width=.18
++    for j,name in enumerate(names):ax.bar(x+(j-1.5)*width,[100*r['models'][name]['response']['relative_l2'] for _,r in fresh],width,label=name)
++    ax.axhline(1,color='black',ls='--',lw=1,label='1% response goal');ax.set_yscale('log')
++    ax.set_xticks(x,[cid for cid,_ in fresh],rotation=55,ha='right');ax.set_ylabel('Full-grid relative L2 error (%)')
++    ax.set_title('NN002 — fixed models on two new geometry families');ax.legend(ncol=3,fontsize=8);fig.tight_layout()
++    fig.savefig(o.output/'response_comparison.png',dpi=150);plt.close(fig)
++    sample=[r for r in samples if r['role']=='fresh_test'][::4]
++    fig,axs=plt.subplots(2,2,figsize=(10,8))
++    for a,ax in enumerate(axs.flat):
++        for name in names:
++            xx=[r['source_C'+str(a+1)] if a<2 else r['Delta'] for r in sample]
++            ax.scatter(xx,[r[name+'_C'+str(a+1)] for r in sample],s=6,alpha=.4,label=name)
++        if a<2:
++            v=[r['source_C'+str(a+1)] for r in sample];lo,hi=min(v),max(v);ax.plot([lo,hi],[lo,hi],'k--',lw=1)
++            ax.set_xlabel('Source coefficient (diagnostic only)')
++        else:ax.axhline(-1 if a==2 else 0,color='black',ls='--',lw=1);ax.set_xlabel('Gap Delta')
++        ax.set_ylabel('Learned C'+str(a+1));ax.set_title('C'+str(a+1))
++    axs[0,0].legend(fontsize=8);fig.suptitle('NN002 — individual coefficients, all seeds retained');fig.tight_layout()
++    fig.savefig(o.output/'coefficient_comparison.png',dpi=150);plt.close(fig)
++    fig,ax=plt.subplots(figsize=(8,4))
++    for name,h in o.histories.items():ax.plot([r['seconds'] for r in h],[100*r['validation_score'] for r in h],marker='.',label=name)
++    ax.set_yscale('log');ax.set_xlabel('Optimization wall time per seed (s)');ax.set_ylabel('Validation sample relative L2 (%)')
++    ax.set_title('Validation-only checkpoint selection');ax.legend();fig.tight_layout();fig.savefig(o.output/'training_history.png',dpi=150);plt.close(fig)
+--- /dev/null
++++ b/configs/Q1_2B_NN002.json
+@@ -0,0 +1,1980 @@
++{
++  "task_id": "Q1_2B_NN002",
++  "version": "1.0",
++  "N": 256,
++  "training_rows_per_case": 512,
++  "selection_rows_per_case": 1024,
++  "sample_seed": 20261017,
++  "families": [
++    {
++      "family_id": "F1",
++      "role": "training",
++      "parameters": {
++        "tx": 0.9,
++        "ty": 1.1,
++        "u": 0.15,
++        "v": -0.1,
++        "m": 3.35,
++        "zx": 0.9,
++        "zy": 0.75,
++        "zm": 0.2
++      },
++      "historical_geometry": "H1",
++      "scales": [
++        0.8,
++        1.2
++      ]
++    },
++    {
++      "family_id": "F2",
++      "role": "training",
++      "parameters": {
++        "tx": 1.15,
++        "ty": 0.85,
++        "u": -0.18,
++        "v": 0.12,
++        "m": 3.5,
++        "zx": 0.8,
++        "zy": 1.0,
++        "zm": -0.25
++      },
++      "historical_geometry": "H2",
++      "scales": [
++        0.8,
++        1.2
++      ]
++    },
++    {
++      "family_id": "F3",
++      "role": "training",
++      "parameters": {
++        "tx": 0.8,
++        "ty": 1.2,
++        "u": 0.2,
++        "v": 0.18,
++        "m": 3.8,
++        "zx": 1.0,
++        "zy": 0.7,
++        "zm": 0.3
++      },
++      "historical_geometry": "H3",
++      "scales": [
++        0.8,
++        1.2
++      ]
++    },
++    {
++      "family_id": "F4",
++      "role": "training",
++      "parameters": {
++        "tx": 1.05,
++        "ty": 0.95,
++        "u": -0.12,
++        "v": -0.16,
++        "m": 3.2,
++        "zx": 0.75,
++        "zy": 0.8,
++        "zm": 0.15
++      },
++      "historical_geometry": "H4",
++      "scales": [
++        0.8,
++        1.2
++      ]
++    },
++    {
++      "family_id": "F5",
++      "role": "validation",
++      "parameters": {
++        "tx": 1.2,
++        "ty": 0.9,
++        "u": 0.1,
++        "v": 0.22,
++        "m": 3.6,
++        "zx": 0.95,
++        "zy": 0.85,
++        "zm": -0.2
++      },
++      "historical_geometry": "H5",
++      "scales": [
++        1.0
++      ]
++    },
++    {
++      "family_id": "F7",
++      "role": "fresh_test",
++      "parameters": {
++        "tx": 1.12,
++        "ty": 1.06,
++        "u": 0.08,
++        "v": -0.17,
++        "m": 3.45,
++        "zx": 0.82,
++        "zy": 0.88,
++        "zm": 0.12
++      },
++      "scales": [
++        0.95
++      ]
++    },
++    {
++      "family_id": "F8",
++      "role": "fresh_test",
++      "parameters": {
++        "tx": 0.96,
++        "ty": 1.13,
++        "u": -0.14,
++        "v": 0.06,
++        "m": 3.65,
++        "zx": 0.87,
++        "zy": 0.79,
++        "zm": -0.16
++      },
++      "scales": [
++        1.1
++      ]
++    }
++  ],
++  "cases": [
++    {
++      "case_id": "F1_s0_zero",
++      "family_id": "F1",
++      "role": "training",
++      "scale_index": 0,
++      "tilt": "zero",
++      "parameters": {
++        "tx": 0.9,
++        "ty": 1.1,
++        "u": 0.15,
++        "v": -0.1,
++        "m": 3.35,
++        "zx": 0.9,
++        "zy": 0.75,
++        "zm": 0.2,
++        "s": 0.8,
++        "a": 0.0,
++        "b": 0.0,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F1_s0_xp",
++      "family_id": "F1",
++      "role": "training",
++      "scale_index": 0,
++      "tilt": "xp",
++      "parameters": {
++        "tx": 0.9,
++        "ty": 1.1,
++        "u": 0.15,
++        "v": -0.1,
++        "m": 3.35,
++        "zx": 0.9,
++        "zy": 0.75,
++        "zm": 0.2,
++        "s": 0.8,
++        "a": 0.25,
++        "b": 0.0,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F1_s0_xm",
++      "family_id": "F1",
++      "role": "training",
++      "scale_index": 0,
++      "tilt": "xm",
++      "parameters": {
++        "tx": 0.9,
++        "ty": 1.1,
++        "u": 0.15,
++        "v": -0.1,
++        "m": 3.35,
++        "zx": 0.9,
++        "zy": 0.75,
++        "zm": 0.2,
++        "s": 0.8,
++        "a": -0.25,
++        "b": 0.0,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F1_s0_yp",
++      "family_id": "F1",
++      "role": "training",
++      "scale_index": 0,
++      "tilt": "yp",
++      "parameters": {
++        "tx": 0.9,
++        "ty": 1.1,
++        "u": 0.15,
++        "v": -0.1,
++        "m": 3.35,
++        "zx": 0.9,
++        "zy": 0.75,
++        "zm": 0.2,
++        "s": 0.8,
++        "a": 0.0,
++        "b": 0.25,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F1_s0_ym",
++      "family_id": "F1",
++      "role": "training",
++      "scale_index": 0,
++      "tilt": "ym",
++      "parameters": {
++        "tx": 0.9,
++        "ty": 1.1,
++        "u": 0.15,
++        "v": -0.1,
++        "m": 3.35,
++        "zx": 0.9,
++        "zy": 0.75,
++        "zm": 0.2,
++        "s": 0.8,
++        "a": 0.0,
++        "b": -0.25,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F1_s0_mp",
++      "family_id": "F1",
++      "role": "training",
++      "scale_index": 0,
++      "tilt": "mp",
++      "parameters": {
++        "tx": 0.9,
++        "ty": 1.1,
++        "u": 0.15,
++        "v": -0.1,
++        "m": 3.35,
++        "zx": 0.9,
++        "zy": 0.75,
++        "zm": 0.2,
++        "s": 0.8,
++        "a": 0.16,
++        "b": -0.14,
++        "c": 0.08
++      }
++    },
++    {
++      "case_id": "F1_s0_mm",
++      "family_id": "F1",
++      "role": "training",
++      "scale_index": 0,
++      "tilt": "mm",
++      "parameters": {
++        "tx": 0.9,
++        "ty": 1.1,
++        "u": 0.15,
++        "v": -0.1,
++        "m": 3.35,
++        "zx": 0.9,
++        "zy": 0.75,
++        "zm": 0.2,
++        "s": 0.8,
++        "a": -0.16,
++        "b": 0.14,
++        "c": -0.08
++      }
++    },
++    {
++      "case_id": "F1_s1_zero",
++      "family_id": "F1",
++      "role": "training",
++      "scale_index": 1,
++      "tilt": "zero",
++      "parameters": {
++        "tx": 0.9,
++        "ty": 1.1,
++        "u": 0.15,
++        "v": -0.1,
++        "m": 3.35,
++        "zx": 0.9,
++        "zy": 0.75,
++        "zm": 0.2,
++        "s": 1.2,
++        "a": 0.0,
++        "b": 0.0,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F1_s1_xp",
++      "family_id": "F1",
++      "role": "training",
++      "scale_index": 1,
++      "tilt": "xp",
++      "parameters": {
++        "tx": 0.9,
++        "ty": 1.1,
++        "u": 0.15,
++        "v": -0.1,
++        "m": 3.35,
++        "zx": 0.9,
++        "zy": 0.75,
++        "zm": 0.2,
++        "s": 1.2,
++        "a": 0.25,
++        "b": 0.0,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F1_s1_xm",
++      "family_id": "F1",
++      "role": "training",
++      "scale_index": 1,
++      "tilt": "xm",
++      "parameters": {
++        "tx": 0.9,
++        "ty": 1.1,
++        "u": 0.15,
++        "v": -0.1,
++        "m": 3.35,
++        "zx": 0.9,
++        "zy": 0.75,
++        "zm": 0.2,
++        "s": 1.2,
++        "a": -0.25,
++        "b": 0.0,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F1_s1_yp",
++      "family_id": "F1",
++      "role": "training",
++      "scale_index": 1,
++      "tilt": "yp",
++      "parameters": {
++        "tx": 0.9,
++        "ty": 1.1,
++        "u": 0.15,
++        "v": -0.1,
++        "m": 3.35,
++        "zx": 0.9,
++        "zy": 0.75,
++        "zm": 0.2,
++        "s": 1.2,
++        "a": 0.0,
++        "b": 0.25,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F1_s1_ym",
++      "family_id": "F1",
++      "role": "training",
++      "scale_index": 1,
++      "tilt": "ym",
++      "parameters": {
++        "tx": 0.9,
++        "ty": 1.1,
++        "u": 0.15,
++        "v": -0.1,
++        "m": 3.35,
++        "zx": 0.9,
++        "zy": 0.75,
++        "zm": 0.2,
++        "s": 1.2,
++        "a": 0.0,
++        "b": -0.25,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F1_s1_mp",
++      "family_id": "F1",
++      "role": "training",
++      "scale_index": 1,
++      "tilt": "mp",
++      "parameters": {
++        "tx": 0.9,
++        "ty": 1.1,
++        "u": 0.15,
++        "v": -0.1,
++        "m": 3.35,
++        "zx": 0.9,
++        "zy": 0.75,
++        "zm": 0.2,
++        "s": 1.2,
++        "a": 0.16,
++        "b": -0.14,
++        "c": 0.08
++      }
++    },
++    {
++      "case_id": "F1_s1_mm",
++      "family_id": "F1",
++      "role": "training",
++      "scale_index": 1,
++      "tilt": "mm",
++      "parameters": {
++        "tx": 0.9,
++        "ty": 1.1,
++        "u": 0.15,
++        "v": -0.1,
++        "m": 3.35,
++        "zx": 0.9,
++        "zy": 0.75,
++        "zm": 0.2,
++        "s": 1.2,
++        "a": -0.16,
++        "b": 0.14,
++        "c": -0.08
++      }
++    },
++    {
++      "case_id": "F2_s0_zero",
++      "family_id": "F2",
++      "role": "training",
++      "scale_index": 0,
++      "tilt": "zero",
++      "parameters": {
++        "tx": 1.15,
++        "ty": 0.85,
++        "u": -0.18,
++        "v": 0.12,
++        "m": 3.5,
++        "zx": 0.8,
++        "zy": 1.0,
++        "zm": -0.25,
++        "s": 0.8,
++        "a": 0.0,
++        "b": 0.0,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F2_s0_xp",
++      "family_id": "F2",
++      "role": "training",
++      "scale_index": 0,
++      "tilt": "xp",
++      "parameters": {
++        "tx": 1.15,
++        "ty": 0.85,
++        "u": -0.18,
++        "v": 0.12,
++        "m": 3.5,
++        "zx": 0.8,
++        "zy": 1.0,
++        "zm": -0.25,
++        "s": 0.8,
++        "a": 0.25,
++        "b": 0.0,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F2_s0_xm",
++      "family_id": "F2",
++      "role": "training",
++      "scale_index": 0,
++      "tilt": "xm",
++      "parameters": {
++        "tx": 1.15,
++        "ty": 0.85,
++        "u": -0.18,
++        "v": 0.12,
++        "m": 3.5,
++        "zx": 0.8,
++        "zy": 1.0,
++        "zm": -0.25,
++        "s": 0.8,
++        "a": -0.25,
++        "b": 0.0,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F2_s0_yp",
++      "family_id": "F2",
++      "role": "training",
++      "scale_index": 0,
++      "tilt": "yp",
++      "parameters": {
++        "tx": 1.15,
++        "ty": 0.85,
++        "u": -0.18,
++        "v": 0.12,
++        "m": 3.5,
++        "zx": 0.8,
++        "zy": 1.0,
++        "zm": -0.25,
++        "s": 0.8,
++        "a": 0.0,
++        "b": 0.25,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F2_s0_ym",
++      "family_id": "F2",
++      "role": "training",
++      "scale_index": 0,
++      "tilt": "ym",
++      "parameters": {
++        "tx": 1.15,
++        "ty": 0.85,
++        "u": -0.18,
++        "v": 0.12,
++        "m": 3.5,
++        "zx": 0.8,
++        "zy": 1.0,
++        "zm": -0.25,
++        "s": 0.8,
++        "a": 0.0,
++        "b": -0.25,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F2_s0_mp",
++      "family_id": "F2",
++      "role": "training",
++      "scale_index": 0,
++      "tilt": "mp",
++      "parameters": {
++        "tx": 1.15,
++        "ty": 0.85,
++        "u": -0.18,
++        "v": 0.12,
++        "m": 3.5,
++        "zx": 0.8,
++        "zy": 1.0,
++        "zm": -0.25,
++        "s": 0.8,
++        "a": 0.16,
++        "b": -0.14,
++        "c": 0.08
++      }
++    },
++    {
++      "case_id": "F2_s0_mm",
++      "family_id": "F2",
++      "role": "training",
++      "scale_index": 0,
++      "tilt": "mm",
++      "parameters": {
++        "tx": 1.15,
++        "ty": 0.85,
++        "u": -0.18,
++        "v": 0.12,
++        "m": 3.5,
++        "zx": 0.8,
++        "zy": 1.0,
++        "zm": -0.25,
++        "s": 0.8,
++        "a": -0.16,
++        "b": 0.14,
++        "c": -0.08
++      }
++    },
++    {
++      "case_id": "F2_s1_zero",
++      "family_id": "F2",
++      "role": "training",
++      "scale_index": 1,
++      "tilt": "zero",
++      "parameters": {
++        "tx": 1.15,
++        "ty": 0.85,
++        "u": -0.18,
++        "v": 0.12,
++        "m": 3.5,
++        "zx": 0.8,
++        "zy": 1.0,
++        "zm": -0.25,
++        "s": 1.2,
++        "a": 0.0,
++        "b": 0.0,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F2_s1_xp",
++      "family_id": "F2",
++      "role": "training",
++      "scale_index": 1,
++      "tilt": "xp",
++      "parameters": {
++        "tx": 1.15,
++        "ty": 0.85,
++        "u": -0.18,
++        "v": 0.12,
++        "m": 3.5,
++        "zx": 0.8,
++        "zy": 1.0,
++        "zm": -0.25,
++        "s": 1.2,
++        "a": 0.25,
++        "b": 0.0,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F2_s1_xm",
++      "family_id": "F2",
++      "role": "training",
++      "scale_index": 1,
++      "tilt": "xm",
++      "parameters": {
++        "tx": 1.15,
++        "ty": 0.85,
++        "u": -0.18,
++        "v": 0.12,
++        "m": 3.5,
++        "zx": 0.8,
++        "zy": 1.0,
++        "zm": -0.25,
++        "s": 1.2,
++        "a": -0.25,
++        "b": 0.0,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F2_s1_yp",
++      "family_id": "F2",
++      "role": "training",
++      "scale_index": 1,
++      "tilt": "yp",
++      "parameters": {
++        "tx": 1.15,
++        "ty": 0.85,
++        "u": -0.18,
++        "v": 0.12,
++        "m": 3.5,
++        "zx": 0.8,
++        "zy": 1.0,
++        "zm": -0.25,
++        "s": 1.2,
++        "a": 0.0,
++        "b": 0.25,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F2_s1_ym",
++      "family_id": "F2",
++      "role": "training",
++      "scale_index": 1,
++      "tilt": "ym",
++      "parameters": {
++        "tx": 1.15,
++        "ty": 0.85,
++        "u": -0.18,
++        "v": 0.12,
++        "m": 3.5,
++        "zx": 0.8,
++        "zy": 1.0,
++        "zm": -0.25,
++        "s": 1.2,
++        "a": 0.0,
++        "b": -0.25,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F2_s1_mp",
++      "family_id": "F2",
++      "role": "training",
++      "scale_index": 1,
++      "tilt": "mp",
++      "parameters": {
++        "tx": 1.15,
++        "ty": 0.85,
++        "u": -0.18,
++        "v": 0.12,
++        "m": 3.5,
++        "zx": 0.8,
++        "zy": 1.0,
++        "zm": -0.25,
++        "s": 1.2,
++        "a": 0.16,
++        "b": -0.14,
++        "c": 0.08
++      }
++    },
++    {
++      "case_id": "F2_s1_mm",
++      "family_id": "F2",
++      "role": "training",
++      "scale_index": 1,
++      "tilt": "mm",
++      "parameters": {
++        "tx": 1.15,
++        "ty": 0.85,
++        "u": -0.18,
++        "v": 0.12,
++        "m": 3.5,
++        "zx": 0.8,
++        "zy": 1.0,
++        "zm": -0.25,
++        "s": 1.2,
++        "a": -0.16,
++        "b": 0.14,
++        "c": -0.08
++      }
++    },
++    {
++      "case_id": "F3_s0_zero",
++      "family_id": "F3",
++      "role": "training",
++      "scale_index": 0,
++      "tilt": "zero",
++      "parameters": {
++        "tx": 0.8,
++        "ty": 1.2,
++        "u": 0.2,
++        "v": 0.18,
++        "m": 3.8,
++        "zx": 1.0,
++        "zy": 0.7,
++        "zm": 0.3,
++        "s": 0.8,
++        "a": 0.0,
++        "b": 0.0,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F3_s0_xp",
++      "family_id": "F3",
++      "role": "training",
++      "scale_index": 0,
++      "tilt": "xp",
++      "parameters": {
++        "tx": 0.8,
++        "ty": 1.2,
++        "u": 0.2,
++        "v": 0.18,
++        "m": 3.8,
++        "zx": 1.0,
++        "zy": 0.7,
++        "zm": 0.3,
++        "s": 0.8,
++        "a": 0.25,
++        "b": 0.0,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F3_s0_xm",
++      "family_id": "F3",
++      "role": "training",
++      "scale_index": 0,
++      "tilt": "xm",
++      "parameters": {
++        "tx": 0.8,
++        "ty": 1.2,
++        "u": 0.2,
++        "v": 0.18,
++        "m": 3.8,
++        "zx": 1.0,
++        "zy": 0.7,
++        "zm": 0.3,
++        "s": 0.8,
++        "a": -0.25,
++        "b": 0.0,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F3_s0_yp",
++      "family_id": "F3",
++      "role": "training",
++      "scale_index": 0,
++      "tilt": "yp",
++      "parameters": {
++        "tx": 0.8,
++        "ty": 1.2,
++        "u": 0.2,
++        "v": 0.18,
++        "m": 3.8,
++        "zx": 1.0,
++        "zy": 0.7,
++        "zm": 0.3,
++        "s": 0.8,
++        "a": 0.0,
++        "b": 0.25,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F3_s0_ym",
++      "family_id": "F3",
++      "role": "training",
++      "scale_index": 0,
++      "tilt": "ym",
++      "parameters": {
++        "tx": 0.8,
++        "ty": 1.2,
++        "u": 0.2,
++        "v": 0.18,
++        "m": 3.8,
++        "zx": 1.0,
++        "zy": 0.7,
++        "zm": 0.3,
++        "s": 0.8,
++        "a": 0.0,
++        "b": -0.25,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F3_s0_mp",
++      "family_id": "F3",
++      "role": "training",
++      "scale_index": 0,
++      "tilt": "mp",
++      "parameters": {
++        "tx": 0.8,
++        "ty": 1.2,
++        "u": 0.2,
++        "v": 0.18,
++        "m": 3.8,
++        "zx": 1.0,
++        "zy": 0.7,
++        "zm": 0.3,
++        "s": 0.8,
++        "a": 0.16,
++        "b": -0.14,
++        "c": 0.08
++      }
++    },
++    {
++      "case_id": "F3_s0_mm",
++      "family_id": "F3",
++      "role": "training",
++      "scale_index": 0,
++      "tilt": "mm",
++      "parameters": {
++        "tx": 0.8,
++        "ty": 1.2,
++        "u": 0.2,
++        "v": 0.18,
++        "m": 3.8,
++        "zx": 1.0,
++        "zy": 0.7,
++        "zm": 0.3,
++        "s": 0.8,
++        "a": -0.16,
++        "b": 0.14,
++        "c": -0.08
++      }
++    },
++    {
++      "case_id": "F3_s1_zero",
++      "family_id": "F3",
++      "role": "training",
++      "scale_index": 1,
++      "tilt": "zero",
++      "parameters": {
++        "tx": 0.8,
++        "ty": 1.2,
++        "u": 0.2,
++        "v": 0.18,
++        "m": 3.8,
++        "zx": 1.0,
++        "zy": 0.7,
++        "zm": 0.3,
++        "s": 1.2,
++        "a": 0.0,
++        "b": 0.0,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F3_s1_xp",
++      "family_id": "F3",
++      "role": "training",
++      "scale_index": 1,
++      "tilt": "xp",
++      "parameters": {
++        "tx": 0.8,
++        "ty": 1.2,
++        "u": 0.2,
++        "v": 0.18,
++        "m": 3.8,
++        "zx": 1.0,
++        "zy": 0.7,
++        "zm": 0.3,
++        "s": 1.2,
++        "a": 0.25,
++        "b": 0.0,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F3_s1_xm",
++      "family_id": "F3",
++      "role": "training",
++      "scale_index": 1,
++      "tilt": "xm",
++      "parameters": {
++        "tx": 0.8,
++        "ty": 1.2,
++        "u": 0.2,
++        "v": 0.18,
++        "m": 3.8,
++        "zx": 1.0,
++        "zy": 0.7,
++        "zm": 0.3,
++        "s": 1.2,
++        "a": -0.25,
++        "b": 0.0,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F3_s1_yp",
++      "family_id": "F3",
++      "role": "training",
++      "scale_index": 1,
++      "tilt": "yp",
++      "parameters": {
++        "tx": 0.8,
++        "ty": 1.2,
++        "u": 0.2,
++        "v": 0.18,
++        "m": 3.8,
++        "zx": 1.0,
++        "zy": 0.7,
++        "zm": 0.3,
++        "s": 1.2,
++        "a": 0.0,
++        "b": 0.25,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F3_s1_ym",
++      "family_id": "F3",
++      "role": "training",
++      "scale_index": 1,
++      "tilt": "ym",
++      "parameters": {
++        "tx": 0.8,
++        "ty": 1.2,
++        "u": 0.2,
++        "v": 0.18,
++        "m": 3.8,
++        "zx": 1.0,
++        "zy": 0.7,
++        "zm": 0.3,
++        "s": 1.2,
++        "a": 0.0,
++        "b": -0.25,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F3_s1_mp",
++      "family_id": "F3",
++      "role": "training",
++      "scale_index": 1,
++      "tilt": "mp",
++      "parameters": {
++        "tx": 0.8,
++        "ty": 1.2,
++        "u": 0.2,
++        "v": 0.18,
++        "m": 3.8,
++        "zx": 1.0,
++        "zy": 0.7,
++        "zm": 0.3,
++        "s": 1.2,
++        "a": 0.16,
++        "b": -0.14,
++        "c": 0.08
++      }
++    },
++    {
++      "case_id": "F3_s1_mm",
++      "family_id": "F3",
++      "role": "training",
++      "scale_index": 1,
++      "tilt": "mm",
++      "parameters": {
++        "tx": 0.8,
++        "ty": 1.2,
++        "u": 0.2,
++        "v": 0.18,
++        "m": 3.8,
++        "zx": 1.0,
++        "zy": 0.7,
++        "zm": 0.3,
++        "s": 1.2,
++        "a": -0.16,
++        "b": 0.14,
++        "c": -0.08
++      }
++    },
++    {
++      "case_id": "F4_s0_zero",
++      "family_id": "F4",
++      "role": "training",
++      "scale_index": 0,
++      "tilt": "zero",
++      "parameters": {
++        "tx": 1.05,
++        "ty": 0.95,
++        "u": -0.12,
++        "v": -0.16,
++        "m": 3.2,
++        "zx": 0.75,
++        "zy": 0.8,
++        "zm": 0.15,
++        "s": 0.8,
++        "a": 0.0,
++        "b": 0.0,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F4_s0_xp",
++      "family_id": "F4",
++      "role": "training",
++      "scale_index": 0,
++      "tilt": "xp",
++      "parameters": {
++        "tx": 1.05,
++        "ty": 0.95,
++        "u": -0.12,
++        "v": -0.16,
++        "m": 3.2,
++        "zx": 0.75,
++        "zy": 0.8,
++        "zm": 0.15,
++        "s": 0.8,
++        "a": 0.25,
++        "b": 0.0,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F4_s0_xm",
++      "family_id": "F4",
++      "role": "training",
++      "scale_index": 0,
++      "tilt": "xm",
++      "parameters": {
++        "tx": 1.05,
++        "ty": 0.95,
++        "u": -0.12,
++        "v": -0.16,
++        "m": 3.2,
++        "zx": 0.75,
++        "zy": 0.8,
++        "zm": 0.15,
++        "s": 0.8,
++        "a": -0.25,
++        "b": 0.0,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F4_s0_yp",
++      "family_id": "F4",
++      "role": "training",
++      "scale_index": 0,
++      "tilt": "yp",
++      "parameters": {
++        "tx": 1.05,
++        "ty": 0.95,
++        "u": -0.12,
++        "v": -0.16,
++        "m": 3.2,
++        "zx": 0.75,
++        "zy": 0.8,
++        "zm": 0.15,
++        "s": 0.8,
++        "a": 0.0,
++        "b": 0.25,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F4_s0_ym",
++      "family_id": "F4",
++      "role": "training",
++      "scale_index": 0,
++      "tilt": "ym",
++      "parameters": {
++        "tx": 1.05,
++        "ty": 0.95,
++        "u": -0.12,
++        "v": -0.16,
++        "m": 3.2,
++        "zx": 0.75,
++        "zy": 0.8,
++        "zm": 0.15,
++        "s": 0.8,
++        "a": 0.0,
++        "b": -0.25,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F4_s0_mp",
++      "family_id": "F4",
++      "role": "training",
++      "scale_index": 0,
++      "tilt": "mp",
++      "parameters": {
++        "tx": 1.05,
++        "ty": 0.95,
++        "u": -0.12,
++        "v": -0.16,
++        "m": 3.2,
++        "zx": 0.75,
++        "zy": 0.8,
++        "zm": 0.15,
++        "s": 0.8,
++        "a": 0.16,
++        "b": -0.14,
++        "c": 0.08
++      }
++    },
++    {
++      "case_id": "F4_s0_mm",
++      "family_id": "F4",
++      "role": "training",
++      "scale_index": 0,
++      "tilt": "mm",
++      "parameters": {
++        "tx": 1.05,
++        "ty": 0.95,
++        "u": -0.12,
++        "v": -0.16,
++        "m": 3.2,
++        "zx": 0.75,
++        "zy": 0.8,
++        "zm": 0.15,
++        "s": 0.8,
++        "a": -0.16,
++        "b": 0.14,
++        "c": -0.08
++      }
++    },
++    {
++      "case_id": "F4_s1_zero",
++      "family_id": "F4",
++      "role": "training",
++      "scale_index": 1,
++      "tilt": "zero",
++      "parameters": {
++        "tx": 1.05,
++        "ty": 0.95,
++        "u": -0.12,
++        "v": -0.16,
++        "m": 3.2,
++        "zx": 0.75,
++        "zy": 0.8,
++        "zm": 0.15,
++        "s": 1.2,
++        "a": 0.0,
++        "b": 0.0,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F4_s1_xp",
++      "family_id": "F4",
++      "role": "training",
++      "scale_index": 1,
++      "tilt": "xp",
++      "parameters": {
++        "tx": 1.05,
++        "ty": 0.95,
++        "u": -0.12,
++        "v": -0.16,
++        "m": 3.2,
++        "zx": 0.75,
++        "zy": 0.8,
++        "zm": 0.15,
++        "s": 1.2,
++        "a": 0.25,
++        "b": 0.0,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F4_s1_xm",
++      "family_id": "F4",
++      "role": "training",
++      "scale_index": 1,
++      "tilt": "xm",
++      "parameters": {
++        "tx": 1.05,
++        "ty": 0.95,
++        "u": -0.12,
++        "v": -0.16,
++        "m": 3.2,
++        "zx": 0.75,
++        "zy": 0.8,
++        "zm": 0.15,
++        "s": 1.2,
++        "a": -0.25,
++        "b": 0.0,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F4_s1_yp",
++      "family_id": "F4",
++      "role": "training",
++      "scale_index": 1,
++      "tilt": "yp",
++      "parameters": {
++        "tx": 1.05,
++        "ty": 0.95,
++        "u": -0.12,
++        "v": -0.16,
++        "m": 3.2,
++        "zx": 0.75,
++        "zy": 0.8,
++        "zm": 0.15,
++        "s": 1.2,
++        "a": 0.0,
++        "b": 0.25,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F4_s1_ym",
++      "family_id": "F4",
++      "role": "training",
++      "scale_index": 1,
++      "tilt": "ym",
++      "parameters": {
++        "tx": 1.05,
++        "ty": 0.95,
++        "u": -0.12,
++        "v": -0.16,
++        "m": 3.2,
++        "zx": 0.75,
++        "zy": 0.8,
++        "zm": 0.15,
++        "s": 1.2,
++        "a": 0.0,
++        "b": -0.25,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F4_s1_mp",
++      "family_id": "F4",
++      "role": "training",
++      "scale_index": 1,
++      "tilt": "mp",
++      "parameters": {
++        "tx": 1.05,
++        "ty": 0.95,
++        "u": -0.12,
++        "v": -0.16,
++        "m": 3.2,
++        "zx": 0.75,
++        "zy": 0.8,
++        "zm": 0.15,
++        "s": 1.2,
++        "a": 0.16,
++        "b": -0.14,
++        "c": 0.08
++      }
++    },
++    {
++      "case_id": "F4_s1_mm",
++      "family_id": "F4",
++      "role": "training",
++      "scale_index": 1,
++      "tilt": "mm",
++      "parameters": {
++        "tx": 1.05,
++        "ty": 0.95,
++        "u": -0.12,
++        "v": -0.16,
++        "m": 3.2,
++        "zx": 0.75,
++        "zy": 0.8,
++        "zm": 0.15,
++        "s": 1.2,
++        "a": -0.16,
++        "b": 0.14,
++        "c": -0.08
++      }
++    },
++    {
++      "case_id": "F5_s0_zero",
++      "family_id": "F5",
++      "role": "validation",
++      "scale_index": 0,
++      "tilt": "zero",
++      "parameters": {
++        "tx": 1.2,
++        "ty": 0.9,
++        "u": 0.1,
++        "v": 0.22,
++        "m": 3.6,
++        "zx": 0.95,
++        "zy": 0.85,
++        "zm": -0.2,
++        "s": 1.0,
++        "a": 0.0,
++        "b": 0.0,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F5_s0_xp",
++      "family_id": "F5",
++      "role": "validation",
++      "scale_index": 0,
++      "tilt": "xp",
++      "parameters": {
++        "tx": 1.2,
++        "ty": 0.9,
++        "u": 0.1,
++        "v": 0.22,
++        "m": 3.6,
++        "zx": 0.95,
++        "zy": 0.85,
++        "zm": -0.2,
++        "s": 1.0,
++        "a": 0.25,
++        "b": 0.0,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F5_s0_xm",
++      "family_id": "F5",
++      "role": "validation",
++      "scale_index": 0,
++      "tilt": "xm",
++      "parameters": {
++        "tx": 1.2,
++        "ty": 0.9,
++        "u": 0.1,
++        "v": 0.22,
++        "m": 3.6,
++        "zx": 0.95,
++        "zy": 0.85,
++        "zm": -0.2,
++        "s": 1.0,
++        "a": -0.25,
++        "b": 0.0,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F5_s0_yp",
++      "family_id": "F5",
++      "role": "validation",
++      "scale_index": 0,
++      "tilt": "yp",
++      "parameters": {
++        "tx": 1.2,
++        "ty": 0.9,
++        "u": 0.1,
++        "v": 0.22,
++        "m": 3.6,
++        "zx": 0.95,
++        "zy": 0.85,
++        "zm": -0.2,
++        "s": 1.0,
++        "a": 0.0,
++        "b": 0.25,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F5_s0_ym",
++      "family_id": "F5",
++      "role": "validation",
++      "scale_index": 0,
++      "tilt": "ym",
++      "parameters": {
++        "tx": 1.2,
++        "ty": 0.9,
++        "u": 0.1,
++        "v": 0.22,
++        "m": 3.6,
++        "zx": 0.95,
++        "zy": 0.85,
++        "zm": -0.2,
++        "s": 1.0,
++        "a": 0.0,
++        "b": -0.25,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F5_s0_mp",
++      "family_id": "F5",
++      "role": "validation",
++      "scale_index": 0,
++      "tilt": "mp",
++      "parameters": {
++        "tx": 1.2,
++        "ty": 0.9,
++        "u": 0.1,
++        "v": 0.22,
++        "m": 3.6,
++        "zx": 0.95,
++        "zy": 0.85,
++        "zm": -0.2,
++        "s": 1.0,
++        "a": 0.16,
++        "b": -0.14,
++        "c": 0.08
++      }
++    },
++    {
++      "case_id": "F5_s0_mm",
++      "family_id": "F5",
++      "role": "validation",
++      "scale_index": 0,
++      "tilt": "mm",
++      "parameters": {
++        "tx": 1.2,
++        "ty": 0.9,
++        "u": 0.1,
++        "v": 0.22,
++        "m": 3.6,
++        "zx": 0.95,
++        "zy": 0.85,
++        "zm": -0.2,
++        "s": 1.0,
++        "a": -0.16,
++        "b": 0.14,
++        "c": -0.08
++      }
++    },
++    {
++      "case_id": "F7_s0_zero",
++      "family_id": "F7",
++      "role": "fresh_test",
++      "scale_index": 0,
++      "tilt": "zero",
++      "parameters": {
++        "tx": 1.12,
++        "ty": 1.06,
++        "u": 0.08,
++        "v": -0.17,
++        "m": 3.45,
++        "zx": 0.82,
++        "zy": 0.88,
++        "zm": 0.12,
++        "s": 0.95,
++        "a": 0.0,
++        "b": 0.0,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F7_s0_xp",
++      "family_id": "F7",
++      "role": "fresh_test",
++      "scale_index": 0,
++      "tilt": "xp",
++      "parameters": {
++        "tx": 1.12,
++        "ty": 1.06,
++        "u": 0.08,
++        "v": -0.17,
++        "m": 3.45,
++        "zx": 0.82,
++        "zy": 0.88,
++        "zm": 0.12,
++        "s": 0.95,
++        "a": 0.25,
++        "b": 0.0,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F7_s0_xm",
++      "family_id": "F7",
++      "role": "fresh_test",
++      "scale_index": 0,
++      "tilt": "xm",
++      "parameters": {
++        "tx": 1.12,
++        "ty": 1.06,
++        "u": 0.08,
++        "v": -0.17,
++        "m": 3.45,
++        "zx": 0.82,
++        "zy": 0.88,
++        "zm": 0.12,
++        "s": 0.95,
++        "a": -0.25,
++        "b": 0.0,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F7_s0_yp",
++      "family_id": "F7",
++      "role": "fresh_test",
++      "scale_index": 0,
++      "tilt": "yp",
++      "parameters": {
++        "tx": 1.12,
++        "ty": 1.06,
++        "u": 0.08,
++        "v": -0.17,
++        "m": 3.45,
++        "zx": 0.82,
++        "zy": 0.88,
++        "zm": 0.12,
++        "s": 0.95,
++        "a": 0.0,
++        "b": 0.25,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F7_s0_ym",
++      "family_id": "F7",
++      "role": "fresh_test",
++      "scale_index": 0,
++      "tilt": "ym",
++      "parameters": {
++        "tx": 1.12,
++        "ty": 1.06,
++        "u": 0.08,
++        "v": -0.17,
++        "m": 3.45,
++        "zx": 0.82,
++        "zy": 0.88,
++        "zm": 0.12,
++        "s": 0.95,
++        "a": 0.0,
++        "b": -0.25,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F7_s0_mp",
++      "family_id": "F7",
++      "role": "fresh_test",
++      "scale_index": 0,
++      "tilt": "mp",
++      "parameters": {
++        "tx": 1.12,
++        "ty": 1.06,
++        "u": 0.08,
++        "v": -0.17,
++        "m": 3.45,
++        "zx": 0.82,
++        "zy": 0.88,
++        "zm": 0.12,
++        "s": 0.95,
++        "a": 0.16,
++        "b": -0.14,
++        "c": 0.08
++      }
++    },
++    {
++      "case_id": "F7_s0_mm",
++      "family_id": "F7",
++      "role": "fresh_test",
++      "scale_index": 0,
++      "tilt": "mm",
++      "parameters": {
++        "tx": 1.12,
++        "ty": 1.06,
++        "u": 0.08,
++        "v": -0.17,
++        "m": 3.45,
++        "zx": 0.82,
++        "zy": 0.88,
++        "zm": 0.12,
++        "s": 0.95,
++        "a": -0.16,
++        "b": 0.14,
++        "c": -0.08
++      }
++    },
++    {
++      "case_id": "F8_s0_zero",
++      "family_id": "F8",
++      "role": "fresh_test",
++      "scale_index": 0,
++      "tilt": "zero",
++      "parameters": {
++        "tx": 0.96,
++        "ty": 1.13,
++        "u": -0.14,
++        "v": 0.06,
++        "m": 3.65,
++        "zx": 0.87,
++        "zy": 0.79,
++        "zm": -0.16,
++        "s": 1.1,
++        "a": 0.0,
++        "b": 0.0,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F8_s0_xp",
++      "family_id": "F8",
++      "role": "fresh_test",
++      "scale_index": 0,
++      "tilt": "xp",
++      "parameters": {
++        "tx": 0.96,
++        "ty": 1.13,
++        "u": -0.14,
++        "v": 0.06,
++        "m": 3.65,
++        "zx": 0.87,
++        "zy": 0.79,
++        "zm": -0.16,
++        "s": 1.1,
++        "a": 0.25,
++        "b": 0.0,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F8_s0_xm",
++      "family_id": "F8",
++      "role": "fresh_test",
++      "scale_index": 0,
++      "tilt": "xm",
++      "parameters": {
++        "tx": 0.96,
++        "ty": 1.13,
++        "u": -0.14,
++        "v": 0.06,
++        "m": 3.65,
++        "zx": 0.87,
++        "zy": 0.79,
++        "zm": -0.16,
++        "s": 1.1,
++        "a": -0.25,
++        "b": 0.0,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F8_s0_yp",
++      "family_id": "F8",
++      "role": "fresh_test",
++      "scale_index": 0,
++      "tilt": "yp",
++      "parameters": {
++        "tx": 0.96,
++        "ty": 1.13,
++        "u": -0.14,
++        "v": 0.06,
++        "m": 3.65,
++        "zx": 0.87,
++        "zy": 0.79,
++        "zm": -0.16,
++        "s": 1.1,
++        "a": 0.0,
++        "b": 0.25,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F8_s0_ym",
++      "family_id": "F8",
++      "role": "fresh_test",
++      "scale_index": 0,
++      "tilt": "ym",
++      "parameters": {
++        "tx": 0.96,
++        "ty": 1.13,
++        "u": -0.14,
++        "v": 0.06,
++        "m": 3.65,
++        "zx": 0.87,
++        "zy": 0.79,
++        "zm": -0.16,
++        "s": 1.1,
++        "a": 0.0,
++        "b": -0.25,
++        "c": 0.0
++      }
++    },
++    {
++      "case_id": "F8_s0_mp",
++      "family_id": "F8",
++      "role": "fresh_test",
++      "scale_index": 0,
++      "tilt": "mp",
++      "parameters": {
++        "tx": 0.96,
++        "ty": 1.13,
++        "u": -0.14,
++        "v": 0.06,
++        "m": 3.65,
++        "zx": 0.87,
++        "zy": 0.79,
++        "zm": -0.16,
++        "s": 1.1,
++        "a": 0.16,
++        "b": -0.14,
++        "c": 0.08
++      }
++    },
++    {
++      "case_id": "F8_s0_mm",
++      "family_id": "F8",
++      "role": "fresh_test",
++      "scale_index": 0,
++      "tilt": "mm",
++      "parameters": {
++        "tx": 0.96,
++        "ty": 1.13,
++        "u": -0.14,
++        "v": 0.06,
++        "m": 3.65,
++        "zx": 0.87,
++        "zy": 0.79,
++        "zm": -0.16,
++        "s": 1.1,
++        "a": -0.16,
++        "b": 0.14,
++        "c": -0.08
++      }
++    }
++  ],
++  "reused_cases": [
++    {
++      "case_id": "H1",
++      "role": "training",
++      "parameters": {
++        "case_id": "H1",
++        "s": 0.85,
++        "tx": 0.9,
++        "ty": 1.1,
++        "u": 0.15,
++        "v": -0.1,
++        "m": 3.35,
++        "zx": 0.9,
++        "zy": 0.75,
++        "zm": 0.2,
++        "a": 0.16,
++        "b": -0.11,
++        "c": 0.08
++      },
++      "cache": "workflow/work/Q1_2B_NN001/cache/H1/arrays.npz"
++    },
++    {
++      "case_id": "H2",
++      "role": "training",
++      "parameters": {
++        "case_id": "H2",
++        "s": 1.1,
++        "tx": 1.15,
++        "ty": 0.85,
++        "u": -0.18,
++        "v": 0.12,
++        "m": 3.5,
++        "zx": 0.8,
++        "zy": 1.0,
++        "zm": -0.25,
++        "a": -0.12,
++        "b": 0.15,
++        "c": 0.1
++      },
++      "cache": "workflow/work/Q1_2B_NN001/cache/H2/arrays.npz"
++    },
++    {
++      "case_id": "H3",
++      "role": "training",
++      "parameters": {
++        "case_id": "H3",
++        "s": 0.95,
++        "tx": 0.8,
++        "ty": 1.2,
++        "u": 0.2,
++        "v": 0.18,
++        "m": 3.8,
++        "zx": 1.0,
++        "zy": 0.7,
++        "zm": 0.3,
++        "a": 0.1,
++        "b": 0.14,
++        "c": -0.09
++      },
++      "cache": "workflow/work/Q1_2B_NN001/cache/H3/arrays.npz"
++    },
++    {
++      "case_id": "H4",
++      "role": "training",
++      "parameters": {
++        "case_id": "H4",
++        "s": 1.2,
++        "tx": 1.05,
++        "ty": 0.95,
++        "u": -0.12,
++        "v": -0.16,
++        "m": 3.2,
++        "zx": 0.75,
++        "zy": 0.8,
++        "zm": 0.15,
++        "a": 0.14,
++        "b": 0.09,
++        "c": 0.11
++      },
++      "cache": "workflow/work/Q1_2B_NN001/cache/H4/arrays.npz"
++    },
++    {
++      "case_id": "H5",
++      "role": "validation",
++      "parameters": {
++        "case_id": "H5",
++        "s": 0.9,
++        "tx": 1.2,
++        "ty": 0.9,
++        "u": 0.1,
++        "v": 0.22,
++        "m": 3.6,
++        "zx": 0.95,
++        "zy": 0.85,
++        "zm": -0.2,
++        "a": 0.13,
++        "b": -0.16,
++        "c": 0.07
++      },
++      "cache": "workflow/work/Q1_2B_NN001/cache/H5/arrays.npz"
++    },
++    {
++      "case_id": "H6",
++      "role": "validation",
++      "parameters": {
++        "case_id": "H6",
++        "s": 1.15,
++        "tx": 0.85,
++        "ty": 1.15,
++        "u": -0.22,
++        "v": 0.08,
++        "m": 3.9,
++        "zx": 0.7,
++        "zy": 1.05,
++        "zm": 0.25,
++        "a": -0.15,
++        "b": 0.12,
++        "c": 0.09
++      },
++      "cache": "workflow/work/Q1_2B_NN001/cache/H6/arrays.npz"
++    }
++  ],
++  "inputs": [
++    "Delta",
++    "Sx",
++    "Sy"
++  ],
++  "geometry": [
++    "gxy",
++    "gxx",
++    "Dx_gxy",
++    "Dy_gxx"
++  ],
++  "pair_names": [
++    [
++      "xp",
++      "xm"
++    ],
++    [
++      "yp",
++      "ym"
++    ],
++    [
++      "mp",
++      "mm"
++    ]
++  ],
++  "pair_loss_weight": 1.0,
++  "spline": {
++    "degree": 3,
++    "basis_counts": [
++      8,
++      4,
++      4
++    ],
++    "smoothness_candidates": [
++      1e-06,
++      0.0001,
++      0.01
++    ],
++    "ridge_floor": 1e-10
++  },
++  "multkan": {
++    "seeds": [
++      1103,
++      2207,
++      3301
++    ],
++    "edge_basis_count": 8,
++    "degree": 3,
++    "first_subnodes": 8,
++    "sum_nodes": 4,
++    "product_nodes": 2,
++    "hidden_nodes": 6,
++    "bounded_subnodes": "tanh",
++    "adam_steps": 5000,
++    "batch_size": 256,
++    "learning_rate": 0.003,
++    "final_learning_rate": 0.0002,
++    "validation_interval": 500,
++    "lbfgs_max_iter": 80,
++    "lbfgs_max_eval": 100,
++    "lbfgs_rows": 4096,
++    "seconds_per_seed": 48.0,
++    "smoothness": 1e-06,
++    "coefficient_l2": 1e-08
++  },
++  "tolerances": {
++    "algebraic": 1e-10,
++    "geometry_relative": 0.0075,
++    "near_zero": 1e-12,
++    "gap_minimum": 0.5,
++    "response_goal": 0.01,
++    "coefficient_relative_goal": 0.05,
++    "zero_coefficient_rms_goal": 0.01,
++    "refinement_ratio_max": 0.35
++  },
++  "refinement_families": [
++    "F1",
++    "F7"
++  ],
++  "refinement_N": 128,
++  "limits": {
++    "task_seconds": 300,
++    "command_seconds": 295,
++    "project_seconds": 600,
++    "threads": 2,
++    "workers": 1,
++    "repair_cycles": 1,
++    "science_soft_seconds": 275,
++    "return_mib": 10,
++    "local_task_mib": 180
++  },
++  "selection": "equal-case RMS of relative-L2 on 1024 fixed validation points; no source coefficients",
++  "implementation": "Local bounded spline MultKAN, not pykan; cubic B-spline edge functions, sums and two products",
++  "forbidden_training_inputs": [
++    "inverse_gap",
++    "source_coefficients",
++    "analytic_geometry",
++    "Hamiltonian_ID",
++    "momentum"
++  ],
++  "symbolic_regression": "Not run in this task; coefficient accuracy and reproducibility come first"
++}
+--- /dev/null
++++ b/workflow/inbox/Q1_2B_NN002.md
+@@ -0,0 +1,11 @@
++# Q1_2B_NN002 — version 1.0
++
++Authorization: on 2026-10-16 Wen requested “set calculation time to 300 seconds, perform the next experiment you recommend”. This authorizes this one comparison and its fixed protocol. It supersedes NN001's no-new-experiment restriction for NN002 only.
++
++Compare smooth tensor-product spline coefficient functions with a small local spline MultKAN implementation, using three fixed neural seeds. Preserve the four supplied geometric factors and learn unrestricted functions of raw Delta/Sx/Sy. No inverse-gap feature, known coefficient teacher, analytic metric training feature, or imposed factorization. Keep the reduced static interband q1 target and independent matrix Kubo labels.
++
++The complete executable specification is configs/Q1_2B_NN002.json, frozen before outcome access: 56 new training, 7 new validation and 14 fresh-test Hamiltonians in grouped geometry families; reuse the six valid NN001 H1-H6 caches. All new cases are N256. Use fixed 512-point training samples and 1024-point checkpoint selection samples, then full-grid validation/test response and coefficient diagnostics after all freezes. Training includes equally normalized case and paired-tilt-difference losses. One N128/N256 geometry refinement check each on F1 and F7. No new higher-q or nonlinear response, no PySR search, no architecture search, no test-driven repair.
++
++300 seconds is the aggregate new-task numerical subprocess ceiling including controls, failed runs, tests and plots; command cap 295 seconds and project ceiling 600 seconds remain enforced. One implementation repair is allowed before fresh-test exposure, within the same cumulative budget. All three neural seeds have a 48-second optimization cap, up to 5000 Adam steps and 100 L-BFGS closures each. No model is chosen using source coefficients or final tests. Preserve incomplete/failed stages and scientific negative findings; software success does not mean recovery success.
++
++Use installed NumPy/SciPy/Torch/Matplotlib only. Return code/diff, fixed configuration/splits, numerical-quality diagnostics, metrics, training histories, plots, numeric checkpoints and datasets locally with hashes, saved test output, actual commands, versions, updated state/ledger and a compact return ZIP. Preserve all previous scientific modules and returns. Stop READY_FOR_REVIEW without promoting an earlier checkpoint.

@@ -1,0 +1,74 @@
+{
+  "task_id": "MITS_DC_T003R3",
+  "utc": "2026-10-17T20:36:24.199313+00:00",
+  "model_sha256": "4de41e6b6ba14656aa9bcd9197b55c116e38aad8a3349bc76fe45384011dbbaf",
+  "selection_freeze_sha256": "b3677902494ba4abe28513f45157697df2234d327c50e81ed1ec88305c887441",
+  "point_manifest_sha256": "fedcbeff09bf79354e085b58f3b49e5fb8756094d6f686a27ee3320a76baea06",
+  "spectral_data_sha256": "78d9db8a5e682193481256863704c4ef7c1e586f5d2137646bf13900ea21e563",
+  "spectral_errors": [
+    {
+      "finite": true,
+      "relative_l2": 0.00015291482377424707,
+      "absolute_rms": 0.0003161398830722322,
+      "pointwise_median": 0.0003274063411504897,
+      "pointwise_q95": 0.006661883371671937,
+      "pointwise_max": 0.009965727687717075,
+      "sign_violations": 0,
+      "train_rms": 2.0462206966843186,
+      "tau": 1e-06,
+      "coefficient": "C_plus",
+      "passed": true,
+      "nearest_training_support": {
+        "rows": 48,
+        "median": 0.005208333333333315,
+        "q95": 0.00520833333333337,
+        "maximum": 0.00520833333333337,
+        "units": "normalized_warped_Euclidean",
+        "threshold": null
+      }
+    },
+    {
+      "finite": true,
+      "relative_l2": 6.309489110456803e-05,
+      "absolute_rms": 0.00013393951343163596,
+      "pointwise_median": 0.0001315211158061824,
+      "pointwise_q95": 0.00488853595669393,
+      "pointwise_max": 0.007228059235109864,
+      "sign_violations": 0,
+      "train_rms": 2.1010606187094854,
+      "tau": 1e-06,
+      "coefficient": "C_minus",
+      "passed": true,
+      "nearest_training_support": {
+        "rows": 48,
+        "median": 0.00520833333333337,
+        "q95": 0.005208333333333481,
+        "maximum": 0.005208333333333481,
+        "units": "normalized_warped_Euclidean",
+        "threshold": null
+      }
+    },
+    {
+      "finite": true,
+      "relative_l2": 0.0007358793726994971,
+      "absolute_rms": 0.0001709828353764057,
+      "pointwise_median": 0.00026671119019235556,
+      "pointwise_q95": 0.002924276070619615,
+      "pointwise_max": 0.012492034538184527,
+      "sign_violations": 0,
+      "train_rms": 0.22900692483736917,
+      "tau": 1e-06,
+      "coefficient": "C_g",
+      "passed": true,
+      "nearest_training_support": {
+        "rows": 96,
+        "median": 0.0215992906674141,
+        "q95": 0.03259528545678955,
+        "maximum": 0.034103246433776185,
+        "units": "normalized_warped_Euclidean",
+        "threshold": null
+      }
+    }
+  ],
+  "global_response_features_used": false
+}

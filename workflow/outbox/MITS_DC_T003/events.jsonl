@@ -1,0 +1,24 @@
+{"utc": "2026-10-17T19:21:31.723690+00:00", "event": "SOURCE_AND_CONFIGURATION_FROZEN", "stage": "preflight", "sha256": "8b757855b81f52a3805078d1b15d5824485b22c050f258b5446a5437dc3861d0"}
+{"utc": "2026-10-17T19:21:31.728496+00:00", "event": "PARENT_CACHE_AND_RESERVED_MANIFEST_VERIFIED", "stage": "preflight", "cached_blocks": 18, "reserved_models": ["M7", "M8"]}
+{"utc": "2026-10-17T19:21:57.906459+00:00", "event": "MODEL_DATA_COMPLETE", "stage": "data", "model": "M1", "role": "train"}
+{"utc": "2026-10-17T19:21:59.621715+00:00", "event": "MODEL_DATA_COMPLETE", "stage": "data", "model": "M2", "role": "train"}
+{"utc": "2026-10-17T19:22:01.390433+00:00", "event": "MODEL_DATA_COMPLETE", "stage": "data", "model": "M3", "role": "train"}
+{"utc": "2026-10-17T19:22:02.814453+00:00", "event": "MODEL_DATA_COMPLETE", "stage": "data", "model": "M4", "role": "validation"}
+{"utc": "2026-10-17T19:22:30.729214+00:00", "event": "SMOOTHNESS_FROZEN", "stage": "fit", "lambda_s": 1e-05, "validation": 3.3578392558251284}
+{"utc": "2026-10-17T19:22:50.732706+00:00", "event": "GROUP_PATH_POINT_COMPLETE", "stage": "groups_0", "index": 0, "support": [], "iterations": 0, "kkt": 6.385087698670075e-17}
+{"utc": "2026-10-17T19:22:50.790625+00:00", "event": "GROUP_PATH_POINT_COMPLETE", "stage": "groups_0", "index": 1, "support": [3], "iterations": 39, "kkt": 8.976911627656181e-09}
+{"utc": "2026-10-17T19:22:51.010880+00:00", "event": "GROUP_PATH_POINT_COMPLETE", "stage": "groups_0", "index": 2, "support": [1, 3], "iterations": 50, "kkt": 1.245731391204746e-09}
+{"utc": "2026-10-17T19:22:51.054522+00:00", "event": "GROUP_PATH_POINT_COMPLETE", "stage": "groups_0", "index": 3, "support": [1, 3], "iterations": 100, "kkt": 6.697692661155745e-16}
+{"utc": "2026-10-17T19:22:51.223519+00:00", "event": "GROUP_PATH_POINT_COMPLETE", "stage": "groups_0", "index": 4, "support": [0, 1, 2, 3], "iterations": 100, "kkt": 1.0901261208587524e-09}
+{"utc": "2026-10-17T19:22:51.285701+00:00", "event": "GROUP_PATH_POINT_COMPLETE", "stage": "groups_0", "index": 5, "support": [0, 1, 2, 3], "iterations": 100, "kkt": 3.4739267533306634e-09}
+{"utc": "2026-10-17T19:23:09.757679+00:00", "event": "GROUP_PATH_POINT_COMPLETE", "stage": "groups_1", "index": 6, "support": [0, 1, 2, 3], "iterations": 150, "kkt": 2.0219048897900933e-13}
+{"utc": "2026-10-17T19:23:09.833287+00:00", "event": "GROUP_PATH_POINT_COMPLETE", "stage": "groups_1", "index": 7, "support": [0, 1, 2, 3], "iterations": 150, "kkt": 5.028293933068778e-12}
+{"utc": "2026-10-17T19:23:09.917389+00:00", "event": "GROUP_PATH_POINT_COMPLETE", "stage": "groups_1", "index": 8, "support": [0, 1, 2, 3], "iterations": 150, "kkt": 9.113782227688169e-12}
+{"utc": "2026-10-17T19:23:10.099860+00:00", "event": "GROUP_PATH_POINT_COMPLETE", "stage": "groups_1", "index": 9, "support": [0, 1, 2, 3], "iterations": 150, "kkt": 1.6699960342686088e-09}
+{"utc": "2026-10-17T19:23:10.242886+00:00", "event": "GROUP_PATH_POINT_COMPLETE", "stage": "groups_1", "index": 10, "support": [0, 1, 2, 3], "iterations": 200, "kkt": 3.66503103449177e-12}
+{"utc": "2026-10-17T19:23:10.420346+00:00", "event": "GROUP_PATH_POINT_COMPLETE", "stage": "groups_1", "index": 11, "support": [0, 1, 2, 3], "iterations": 200, "kkt": 8.908700678558427e-13}
+{"utc": "2026-10-17T19:23:20.318031+00:00", "event": "GROUP_PATH_POINT_COMPLETE", "stage": "groups_2", "index": 12, "support": [0, 1, 2, 3], "iterations": 200, "kkt": 8.305237308804035e-13}
+{"utc": "2026-10-17T19:23:20.431360+00:00", "event": "GROUP_PATH_POINT_COMPLETE", "stage": "groups_2", "index": 13, "support": [0, 1, 2, 3], "iterations": 150, "kkt": 1.0452511090587552e-10}
+{"utc": "2026-10-17T19:23:20.506844+00:00", "event": "GROUP_PATH_POINT_COMPLETE", "stage": "groups_2", "index": 14, "support": [0, 1, 2, 3], "iterations": 100, "kkt": 3.856983530300357e-09}
+{"utc": "2026-10-17T19:23:20.635444+00:00", "event": "GROUP_PATH_POINT_COMPLETE", "stage": "groups_2", "index": 15, "support": [0, 1, 2, 3], "iterations": 100, "kkt": 6.746594611642289e-11}
+{"utc": "2026-10-17T19:23:20.802133+00:00", "event": "GROUP_PATH_POINT_COMPLETE", "stage": "groups_2", "index": 16, "support": [0, 1, 2, 3], "iterations": 100, "kkt": 8.281385103200724e-13}

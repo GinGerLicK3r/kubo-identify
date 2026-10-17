@@ -1,0 +1,48 @@
+PLAN_FROZEN_BEFORE_DATA {'plan_sha256': '5c463aad62927264cf8f2d58e1a706e757ad4b0f3b07e16b006e507614c761d5'}
+CACHE_ACCESS {'case_id': 'H1', 'role': 'training'}
+CACHE_ACCESS {'case_id': 'H2', 'role': 'training'}
+CACHE_ACCESS {'case_id': 'H3', 'role': 'training'}
+CACHE_ACCESS {'case_id': 'H4', 'role': 'training'}
+CACHE_ACCESS {'case_id': 'H5', 'role': 'validation'}
+CACHE_ACCESS {'case_id': 'H6', 'role': 'validation'}
+FAMILY_DATA_BEGIN {'family_id': 'F1', 'role': 'training'}
+FAMILY_DATA_BEGIN {'family_id': 'F2', 'role': 'training'}
+FAMILY_DATA_BEGIN {'family_id': 'F3', 'role': 'training'}
+FAMILY_DATA_BEGIN {'family_id': 'F4', 'role': 'training'}
+FAMILY_DATA_BEGIN {'family_id': 'F5', 'role': 'validation'}
+TRAIN_VALIDATION_DATA_COMPLETE {'cases': 69}
+SPLINE_FIT_BEGIN {}
+SPLINE_FIT_COMPLETE {'validation_score': 0.0008836211546028291, 'rank': 459}
+MULTKAN_TRAIN_BEGIN {'seed': 1103}
+MULTKAN_TRAIN_COMPLETE {'name': 'multkan_1103', 'seed': 1103, 'adam_steps': 5000, 'lbfgs_closures': 90, 'seconds': 45.23927900000126, 'best_validation_score': 0.002455268264665397, 'best_stage': 'lbfgs', 'stop': 'fixed_iteration_limit', 'parameters': 444}
+MULTKAN_TRAIN_BEGIN {'seed': 2207}
+MULTKAN_TRAIN_COMPLETE {'name': 'multkan_2207', 'seed': 2207, 'adam_steps': 5000, 'lbfgs_closures': 92, 'seconds': 45.23542589999852, 'best_validation_score': 0.0017154068699287725, 'best_stage': 'lbfgs', 'stop': 'fixed_iteration_limit', 'parameters': 444}
+MULTKAN_TRAIN_BEGIN {'seed': 3301}
+MULTKAN_TRAIN_COMPLETE {'name': 'multkan_3301', 'seed': 3301, 'adam_steps': 5000, 'lbfgs_closures': 88, 'seconds': 46.02101880000555, 'best_validation_score': 0.002402160181878815, 'best_stage': 'lbfgs', 'stop': 'fixed_iteration_limit', 'parameters': 444}
+ALL_MODELS_FROZEN {'sha256': '643d34239e645f834d0601833774272ef6dc51ae6f4ed232c0803f319e29b4f2', 'selected_neural_model': 'multkan_2207'}
+SOURCE_DIAGNOSTICS_ENABLED_AFTER_FREEZE {}
+FRESH_TEST_EXPOSURE_START {'family_id': 'F7', 'irreversible': True}
+FRESH_TEST_EXPOSURE_START {'family_id': 'F8', 'irreversible': True}
+FINAL_EVALUATION_COMPLETE {'cases': 83}
+test_01_complete_numerical_quality_and_case_counts (test_q1_function.FunctionComparison.test_01_complete_numerical_quality_and_case_counts) ... ok
+test_02_no_known_formula_in_training (test_q1_function.FunctionComparison.test_02_no_known_formula_in_training) ... FAIL
+test_03_frozen_before_fresh_test_and_source_diagnostics (test_q1_function.FunctionComparison.test_03_frozen_before_fresh_test_and_source_diagnostics) ... ok
+test_04_model_reload_and_saved_predictions (test_q1_function.FunctionComparison.test_04_model_reload_and_saved_predictions) ... ok
+test_05_full_test_errors_and_preserved_negative_flags (test_q1_function.FunctionComparison.test_05_full_test_errors_and_preserved_negative_flags) ... ok
+test_06_selection_seeds_and_train_only_scales (test_q1_function.FunctionComparison.test_06_selection_seeds_and_train_only_scales) ... ok
+test_07_paired_loss_diagnostics_and_stationarity (test_q1_function.FunctionComparison.test_07_paired_loss_diagnostics_and_stationarity) ... ok
+test_08_preserved_evidence_resources_and_outputs (test_q1_function.FunctionComparison.test_08_preserved_evidence_resources_and_outputs) ... ok
+
+======================================================================
+FAIL: test_02_no_known_formula_in_training (test_q1_function.FunctionComparison.test_02_no_known_formula_in_training)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\tests\test_q1_function.py", line 33, in test_02_no_known_formula_in_training
+    self.assertNotIn('source_coefficients',inspect.getsource(run.Evaluation.train))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'source_coefficients' unexpectedly found in "    def train(self):\n        cases=[c for c in self.all_cases if c['role']=='training'];n=self.cfg['training_rows_per_case']\n        self.scales=model.fit_scales(self.data.samples,cases,n);write(self.output/'training_scales.json',self.scales)\n        pairs=model.pairs_for(cases,self.cfg['pair_names'])\n        train=model.make_training(self.data.samples,cases,self.scales,n,pairs)\n        self.m['training_design']=dict(cases=len(cases),rows=len(train['y']),paired_groups=len(pairs),paired_rows=len(train['plus']),\n            case_loss='mean over cases of mean pointwise squared residual / case RMS squared',\n            pair_loss='mean over opposite-tilt pairs of mean squared difference residual / pair-difference RMS squared',\n            pair_weight=1.,source_law_in_training=False)\n        self.event('SPLINE_FIT_BEGIN')\n        spline_candidates,conditioning=model.fit_splines(train,self.cfg['spline']);self.m['spline_conditioning']=conditioning\n        records=[]\n        for candidate in spline_candidates:\n            score,detail=self.score(candidate['weights'],'spline');candidate['validation_score']=score\n            self.check('spline_stationarity',candidate['stationarity'],1e-7)\n            records.append({k:v for k,v in candidate.items() if k!='weights'})\n        chosen=min(spline_candidates,key=lambda c:c['validation_score']);self.models['spline']=('spline',chosen['weights'])\n        np.savez_compressed(self.output/'spline_weights.npz',weights=chosen['weights'])\n        self.m['spline_candidates']=records;self.m['spline_chosen_smoothness']=chosen['smoothness']\n        self.event('SPLINE_FIT_COMPLETE',validation_score=chosen['validation_score'],rank=conditioning['unregularized_rank'])\n        arrays={k:torch.from_numpy(np.ascontiguousarray(train[k])) for k in ('z','g','y','rms','plus','minus','pair_rms')}\n        for seed in self.cfg['multkan']['seeds']:\n            self.budget();self.train_seed(seed,arrays)\n        # Freeze all models and selection before any fresh-test computation or source diagnostics.\n        selected=min(self.m['neural_runs'],key=lambda r:r['best_validation_score'])['name']\n        self.m['selected_neural_model']=selected\n        freeze=dict(task_id=TASK,selected_neural_model=selected,scales=self.scales,config_sha256=self.plan['config_sha256'],\n            weights={name:dict(path=('spline_weights.npz' if kind=='spline' else name+'_weights.npz'),\n                sha256=sha(self.output/('spline_weights.npz' if kind=='spline' else name+'_weights.npz'))) for name,(kind,_) in self.models.items()},\n            validation_selection_only=True,source_coefficients_used=False,geometry_basis=self.cfg['geometry'],raw_inputs=self.cfg['inputs'])\n        write(self.output/'MODEL_FREEZE.json',freeze);write(WORK/'MODEL_FREEZE.json',freeze)\n        self.m['model_freeze_sha256']=sha(WORK/'MODEL_FREEZE.json')\n        self.event('ALL_MODELS_FROZEN',sha256=self.m['model_freeze_sha256'],selected_neural_model=selected)\n"
+
+----------------------------------------------------------------------
+Ran 8 tests in 177.756s
+
+FAILED (failures=1)

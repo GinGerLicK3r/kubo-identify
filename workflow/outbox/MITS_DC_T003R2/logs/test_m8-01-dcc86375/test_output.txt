@@ -1,0 +1,56 @@
+FINAL_TEST_EXPOSURE_START {'model': 'M8', 'coefficient_freeze_sha256': 'ffc544258aed96e5a5a84651e34bf216efee5edc9d493c29337317de0ebd833c'}
+Traceback (most recent call last):
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\src\qgeom\mits_dc_dependencies_run.py", line 207, in run
+    self.integrity(); getattr(self,self.stage)(); self.m['completed_stages'].append(self.stage)
+                      ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\src\qgeom\mits_dc_dependencies_run.py", line 203, in test_m8
+    def test_m8(self): self.global_model('M8')
+                       ~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\src\qgeom\mits_dc_dependencies_run.py", line 199, in global_model
+    self.flush(); self.check('final_response_acceptance',passed,summary=self.m['final_summary'])
+                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\src\qgeom\mits_dc_dependencies_run.py", line 47, in check
+    if not passed: self.m['required_failures'].append(row); raise ScientificStop('Required check failed: '+name)
+                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+qgeom.mits_dc_tomography_run.ScientificStop: Required check failed: final_response_acceptance
+
+test_01_stage_acceptance (test_mits_dc_dependencies.DependencyTask.test_01_stage_acceptance) ... FAIL
+test_02_first_coordinate_selected (test_mits_dc_dependencies.DependencyTask.test_02_first_coordinate_selected) ... skipped 'Synthetic tests already executed in preflight'
+test_03_second_coordinate_selected (test_mits_dc_dependencies.DependencyTask.test_03_second_coordinate_selected) ... skipped 'Synthetic tests already executed in preflight'
+test_04_interaction_requires_full (test_mits_dc_dependencies.DependencyTask.test_04_interaction_requires_full) ... skipped 'Synthetic tests already executed in preflight'
+test_05_constant_selected (test_mits_dc_dependencies.DependencyTask.test_05_constant_selected) ... skipped 'Synthetic tests already executed in preflight'
+test_06_irrelevant_coordinate_invariance (test_mits_dc_dependencies.DependencyTask.test_06_irrelevant_coordinate_invariance) ... skipped 'Synthetic tests already executed in preflight'
+test_07_freeze_serialization_roundtrip (test_mits_dc_dependencies.DependencyTask.test_07_freeze_serialization_roundtrip) ... skipped 'Synthetic tests already executed in preflight'
+test_08_stability_gate (test_mits_dc_dependencies.DependencyTask.test_08_stability_gate) ... skipped 'Synthetic tests already executed in preflight'
+test_09_reserved_data_gates (test_mits_dc_dependencies.DependencyTask.test_09_reserved_data_gates) ... skipped 'Synthetic tests already executed in preflight'
+test_10_t003r_tomography_integrity (test_mits_dc_dependencies.DependencyTask.test_10_t003r_tomography_integrity) ... skipped 'Synthetic tests already executed in preflight'
+test_11_information_boundary (test_mits_dc_dependencies.DependencyTask.test_11_information_boundary) ... skipped 'Synthetic tests already executed in preflight'
+test_12_diagnostics_and_stage_evidence (test_mits_dc_dependencies.DependencyTask.test_12_diagnostics_and_stage_evidence) ... ok
+
+======================================================================
+FAIL: test_01_stage_acceptance (test_mits_dc_dependencies.DependencyTask.test_01_stage_acceptance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\tests\test_mits_dc_dependencies.py", line 43, in test_01_stage_acceptance
+    self.assertIn(self.stage,self.m['completed_stages'],self.m.get('traceback'))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'test_m8' not found in ['preflight', 'selection', 'spectral_test', 'test_m7'] : Traceback (most recent call last):
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\src\qgeom\mits_dc_dependencies_run.py", line 207, in run
+    self.integrity(); getattr(self,self.stage)(); self.m['completed_stages'].append(self.stage)
+                      ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\src\qgeom\mits_dc_dependencies_run.py", line 203, in test_m8
+    def test_m8(self): self.global_model('M8')
+                       ~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\src\qgeom\mits_dc_dependencies_run.py", line 199, in global_model
+    self.flush(); self.check('final_response_acceptance',passed,summary=self.m['final_summary'])
+                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\src\qgeom\mits_dc_dependencies_run.py", line 47, in check
+    if not passed: self.m['required_failures'].append(row); raise ScientificStop('Required check failed: '+name)
+                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+qgeom.mits_dc_tomography_run.ScientificStop: Required check failed: final_response_acceptance
+
+
+----------------------------------------------------------------------
+Ran 12 tests in 4.583s
+
+FAILED (failures=1, skipped=10)

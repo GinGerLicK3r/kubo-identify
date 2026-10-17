@@ -1,0 +1,17 @@
+MODEL_RESPONSE_BEGIN {'model': 'M1', 'N': 64, 'role': 'train'}
+MODEL_RESPONSE_BEGIN {'model': 'M2', 'N': 64, 'role': 'train'}
+MODEL_RESPONSE_BEGIN {'model': 'M3', 'N': 64, 'role': 'train'}
+MODEL_RESPONSE_BEGIN {'model': 'M4', 'N': 64, 'role': 'validation'}
+TRAIN_VALIDATION_DATA_COMPLETE {'blocks': 24}
+STAGE_COMPLETE {'completed_stage': 'data'}
+test_01_stage_complete_and_numerical_quality (test_mits_dc.MitscherlingDC.test_01_stage_complete_and_numerical_quality) ... ok
+test_02_source_boundaries_and_raw_matrix_backend (test_mits_dc.MitscherlingDC.test_02_source_boundaries_and_raw_matrix_backend) ... ok
+test_03_quadrature_and_gap_protocol (test_mits_dc.MitscherlingDC.test_03_quadrature_and_gap_protocol) ... ok
+test_04_roles_and_freeze_chronology (test_mits_dc.MitscherlingDC.test_04_roles_and_freeze_chronology) ... ok
+test_05_frozen_fitting_and_saved_prediction_reproduction (test_mits_dc.MitscherlingDC.test_05_frozen_fitting_and_saved_prediction_reproduction) ... ok
+test_06_preserved_evidence_and_resources (test_mits_dc.MitscherlingDC.test_06_preserved_evidence_and_resources) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 19.311s
+
+OK

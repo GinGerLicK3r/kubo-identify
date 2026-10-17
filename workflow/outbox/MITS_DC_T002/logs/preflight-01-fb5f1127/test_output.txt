@@ -1,0 +1,15 @@
+SOURCE_AND_CONFIGURATION_FROZEN {'source_manifest_sha256': 'a74c699483094bf2c4c28215c0655584f6583ceab3de3fd1c030fae2cc62dbf5'}
+PARENT_PROVENANCE_VERIFIED {'cached_blocks': 36, 'raw_label_regeneration': False}
+test_01_stage_and_cached_labels (test_mits_dc_bias.SpectralBackendTask.test_01_stage_and_cached_labels) ... ok
+test_02_general_finite_dimensional_derivatives (test_mits_dc_bias.SpectralBackendTask.test_02_general_finite_dimensional_derivatives) ... ok
+test_03_dependency_separation (test_mits_dc_bias.SpectralBackendTask.test_03_dependency_separation) ... ok
+test_04_metric_gauge_analytic_and_backend_switch (test_mits_dc_bias.SpectralBackendTask.test_04_metric_gauge_analytic_and_backend_switch) ... skipped 'Fixed-grid checks belong to data stage'
+test_05_nonmetric_column_invariance (test_mits_dc_bias.SpectralBackendTask.test_05_nonmetric_column_invariance) ... skipped 'No new design columns in preflight'
+test_06_selection_and_exposure_chronology (test_mits_dc_bias.SpectralBackendTask.test_06_selection_and_exposure_chronology) ... ok
+test_07_deterministic_fit_reproduction_from_cached_labels (test_mits_dc_bias.SpectralBackendTask.test_07_deterministic_fit_reproduction_from_cached_labels) ... skipped 'One accounted deterministic fit reproduction in fit stage'
+test_08_preservation_and_limits (test_mits_dc_bias.SpectralBackendTask.test_08_preservation_and_limits) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.919s
+
+OK (skipped=3)

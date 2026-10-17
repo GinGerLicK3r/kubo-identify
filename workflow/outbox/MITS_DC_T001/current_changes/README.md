@@ -1,0 +1,124 @@
+# Two-band Kubo-to-geometry machine learning
+
+This is the user's **machine learning program**: the Q1_2B experiment based on
+the Nguyen-Kozii conductivity manuscript. It learns a sparse geometric expression
+from independently calculated two-band Kubo data. The GitHub repository keeps
+its existing name, `GinGerLicK3r/kubo-identify`; the Python package is `qgeom`.
+
+The preserved sparse baseline below now has a separate, explicitly requested
+[neural coefficient-function pilot](docs/NEURAL_PILOT.md). Its network receives
+raw Delta, Sx and Sy, and learns four coefficient functions without supplied
+inverse-gap features. The first frozen neural test errors are **2.23% and 1.73%**;
+the 1% target was not met. Post-training symbolic fitting suggests the expected
+Sx/Delta and -Sy/Delta structures but does not establish reliable coefficient
+recovery. See its [report](workflow/outbox/Q1_2B_NN001/report.md) and
+[return package](workflow/outbox/Q1_2B_NN001_return.zip).
+
+## Physics and learned expression
+
+Use a gapped two-dimensional two-band Hamiltonian `H(k) = d0(k) I + d(k).sigma`,
+with the valence band full, conduction band empty, `mu = 0`, and `e = hbar = a = 1`.
+The target is `Y_K = (1/i) dK_S/dq_x | q=0`, where `K_S = (K_xy + K_yx)/2`
+is the note's **reduced static interband paramagnetic kernel**. This is not the
+complete symmetric conductivity or a nonzero linear-q Hall signal.
+
+Independent projector differences supply geometry; energy-dependent weights
+combine with four metric/derivative blocks to form 12 candidate columns.
+LASSO selects support, then ordinary least squares refits its coefficients.
+There is no neural network in this completed **sparse baseline**. The later
+neural pilot and its distinct results are documented separately above.
+
+The measured expression, frozen before the final test, is
+
+```text
+Y_ML =  1.0006995085712065 (Sx/Delta) gxy
+       -1.000450142878902  (Sy/Delta) gxx
+       -1.0014363221717797 partial_x gxy
+Delta = epsilon_C - epsilon_V
+Si = partial_i epsilon_V + partial_i epsilon_C
+```
+
+The manuscript comparison is `(Sx/Delta) gxy - (Sy/Delta) gxx - partial_x gxy`.
+It is used after selection; it does not generate the Kubo labels or fix the fit.
+
+| Split | Hamiltonians | Mesh per model | Relative L2 error |
+|---|---|---|---|
+| Training | H1-H4 | 256 x 256 | 0.0849%-0.1415% |
+| Validation used for selection | H5 / H6 | 256 x 256 | 0.108976% / 0.079907% |
+| Frozen final test | H7 / H8 | 256 x 256 | 0.0800653% / 0.100702% |
+
+T001-T005 have scoped acceptance. T006 passes its prescribed numerical criteria
+and awaits scientific review. H1-H8 are all exposed; new tuning needs new tests.
+
+Read the six-page [physics supplement](output/pdf/two_band_kubo_geometry_supplement.pdf)
+for the Hamiltonian, Kubo formula, actual sparse-model architecture, frozen
+results, numerical comparisons, and exact usage commands. Its
+[build sources and provenance](docs/paper/README.md) use saved evidence only.
+
+## Run on this computer
+
+The subsequent [controlled spline/MultKAN comparison](docs/FUNCTION_COMPARISON.md)
+learns spectral coefficient functions without supplied inverse-gap features.
+Its frozen fresh-test response errors are 0.0747% for the spline and 0.1462% for
+the validation-selected neural model. Neural coefficient recovery remains seed
+dependent. The [NN002 report](workflow/outbox/Q1_2B_NN002/report.md) preserves all
+results, the corrected static-test audit, and the cumulative 300-second task
+accounting. This is a separate pilot; the sparse-model supplement is unchanged.
+
+The later [matched-spectrum identifiability pilot](docs/ISOSPECTRAL_IDENTIFIABILITY.md)
+separates the spectral inputs from eigenstate geometry. Direct coefficient
+recovery gives 0.06527% aggregate response error on four new geometry families;
+its median geometric condition number is 4.66 versus 772.8 for narrow controls.
+It returns sampled coefficient tables, not another trained neural network.
+See the [ID001 report](workflow/outbox/Q1_2B_ID001/report.md) for refinement,
+limitations, and the preserved cumulative budget.
+
+The user-supplied [Mitscherling DC benchmark](docs/MITSCHERLING_DC.md) adds a
+separate homogeneous, finite-broadening longitudinal response to the same
+repository. Raw matrix Kubo labels and independent spectral/projector features
+produce a frozen four-term empirical formula. All twelve final-test blocks
+pass 1%, with 0.1088% aggregate error; grid-refinement sensitivity remains.
+The paper's final formula was not used or compared locally. The
+[example](examples/mitscherling_dc_metric/README.md) documents the reusable APIs.
+
+```powershell
+Set-Location "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery"
+$qgeomPython = "C:\Users\goose\AppData\Local\Programs\Python\Python313\python.exe"
+$env:PYTHONPATH = "$PWD\src"
+$env:PYTHONDONTWRITEBYTECODE = "1"
+$env:OPENBLAS_NUM_THREADS = "1"
+$env:OMP_NUM_THREADS = "1"
+& $qgeomPython -m qgeom summary
+& $qgeomPython -m qgeom verify
+& $qgeomPython -m unittest discover -s tests -p test_evidence.py -v
+```
+
+`summary` displays the saved sparse model and split results. `verify` checks frozen
+packet hashes, recomputes residuals from saved sufficient statistics, checks
+saved witness predictions and retained source definitions, and reports current
+exposure. Neither command solves Hamiltonians, fits coefficients, or alters
+the scientific record. The repository checkout is needed to locate its evidence;
+use `--root PATH` when running from elsewhere.
+
+Elsewhere use Python 3.10+ with NumPy 1.24+, then `python -m pip install -e .`
+from this checkout. The equivalent command is `qgeom summary --root PATH`.
+
+## Source and evidence
+
+- `src/qgeom/q1_kernel.py`: direct matrix Kubo labels.
+- `q1_discovery_model.py`: the fixed two-band Hamiltonian family.
+- `q1_geometry.py`, `q1_discovery_geometry.py`: numerical projector geometry and 12 columns.
+- `q1_discovery_fit.py`: LASSO coordinate descent and OLS support refits.
+- `workflow/outbox/Q1_2B_T005/SELECTION_FREEZE.json`: selected coefficients.
+- `workflow/outbox/Q1_2B_T006/`: frozen final-test results.
+- `workflow/inbox/Q1_2B_restart/source/`: the colleague's manuscript.
+- `docs/PHYSICS.md`: full definitions, conventions, and numerical protocol.
+
+Historical `scripts/prepare_q1*.py`, `package_q1*.py`, and `tests/test_q1*.py`
+belong to completed, individually authorized tickets. Their guards deliberately
+prevent replay over existing evidence. Do not bypass them or run unrestricted
+test discovery. A new scientific experiment requires a new explicit request.
+
+The former generic susceptibility/STLSQ package and optical-absorption workflow
+were removed from the active tree on 2026-10-16. Original Git history and frozen
+Q1 packets remain intact. See `docs/CLEANUP.md` for the scope and verification.

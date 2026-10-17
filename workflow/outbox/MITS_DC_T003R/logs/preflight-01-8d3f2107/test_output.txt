@@ -1,0 +1,15 @@
+SOURCE_AND_SPLIT_FROZEN {'source_sha256': '84bda21a0cacd516adb3f3fc77f2d4c08922a453a833db9c94ce2e4814bb23a6', 'split_sha256': 'ed2ee9a69fc51aac3ea510ed75122bdc53a8e622622db940e0826ca89278b5a2'}
+PREFLIGHT_PASSED {'counts': {'train': 142, 'validation': 36, 'spectral_final': 19}, 'reusable_M4_blocks': 5}
+test_01_stage_acceptance (test_mits_dc_tomography.TomographyTask.test_01_stage_acceptance) ... ok
+test_02_generic_tomography_and_failed_ranks (test_mits_dc_tomography.TomographyTask.test_02_generic_tomography_and_failed_ranks) ... ok
+test_03_local_geometry_and_phase (test_mits_dc_tomography.TomographyTask.test_03_local_geometry_and_phase) ... ok
+test_04_basis_domain_and_shared_roughness (test_mits_dc_tomography.TomographyTask.test_04_basis_domain_and_shared_roughness) ... ok
+test_05_generic_fit_scaling_and_serialization (test_mits_dc_tomography.TomographyTask.test_05_generic_fit_scaling_and_serialization) ... ok
+test_06_information_boundaries (test_mits_dc_tomography.TomographyTask.test_06_information_boundaries) ... ok
+test_07_split_and_exposure_gates (test_mits_dc_tomography.TomographyTask.test_07_split_and_exposure_gates) ... ok
+test_08_evidence_and_no_duplicate_calculation (test_mits_dc_tomography.TomographyTask.test_08_evidence_and_no_duplicate_calculation) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.348s
+
+OK

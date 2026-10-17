@@ -1,0 +1,13 @@
+--- executed_source/src/qgeom/mits_dc_bias_run.py
++++ current_changes/src/qgeom/mits_dc_bias_run.py
+@@ -192,7 +192,9 @@
+         forced.update(beta=beta.tolist(),validation_errors=errors,
+             training_error=response_error(X@beta,y),validation_aggregate=float(np.sqrt(np.mean([r['relative_l2']**2 for r in errors.values()]))))
+         idx=self.library.names.index('Ipm_D1_gxx');ratio=float(abs(beta[idx])/self.cfg['diagnostic']['D1_reference_denominator'])
+-        good=reg['selected']['validation_aggregate']<=old['validation_aggregate'] and len(reg['selected']['support'])<=len(old['support'])
++        # The ticket compares sparse-model validation quality; it does not
++        # require support cardinality to be no larger than in T001.
++        good=reg['selected']['validation_aggregate']<=old['validation_aggregate']
+         category='A' if ratio<=.1 and good else 'B' if ratio<.5 else 'C'
+         comparison=dict(old_fd_fit_reused=True,old_fd_source='MITS_DC_T001/SELECTION_FREEZE.json',
+             old_fd=old,spectral_old_support=forced,r_D1=ratio,

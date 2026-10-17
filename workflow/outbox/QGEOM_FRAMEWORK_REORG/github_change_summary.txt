@@ -1,0 +1,1429 @@
+ AGENTS.md                                          |   160 +-
+ README.md                                          |   129 +-
+ configs/MITS_DC_T001.json                          |   320 +
+ configs/MITS_DC_T002.json                          |   297 +
+ configs/MITS_DC_T003.json                          |   263 +
+ configs/MITS_DC_T003R.json                         |   274 +
+ configs/MITS_DC_T003R2.json                        |   243 +
+ configs/MITS_DC_T003R3.json                        |   276 +
+ configs/Q1_2B_ID001.json                           |   800 +
+ configs/Q1_2B_NN001.json                           |   213 +
+ configs/Q1_2B_NN002.json                           |  1980 +
+ docs/COEFFICIENT_TOMOGRAPHY.md                     |    26 +
+ docs/CONTINUOUS_COEFFICIENT_FUNCTIONS.md           |    25 +
+ docs/FUNCTION_COMPARISON.md                        |    83 +
+ docs/HISTORICAL_README_2026_10_17.md               |   175 +
+ docs/ISOSPECTRAL_IDENTIFIABILITY.md                |    88 +
+ docs/MITSCHERLING_DC.md                            |    82 +
+ docs/NEURAL_PILOT.md                               |   138 +
+ docs/SMOOTH_COEFFICIENT_DISCOVERY.md               |    95 +
+ docs/SPECTRAL_DEPENDENCY_SELECTION.md              |    29 +
+ docs/SPECTRAL_PROJECTOR_BACKEND.md                 |    75 +
+ docs/adding_an_observable.md                       |    44 +
+ docs/adding_structures.md                          |    27 +
+ docs/architecture.md                               |    45 +
+ docs/discovery_workflow.md                         |    31 +
+ docs/framework_module_moves.json                   |    53 +
+ examples/mitscherling_dc.py                        |     7 +
+ examples/mitscherling_dc_metric/README.md          |    50 +
+ .../mitscherling_dc_metric/candidate_library.json  |   113 +
+ .../hamiltonian_condition_split.json               |   108 +
+ examples/mitscherling_dc_metric/run.py             |    23 +
+ examples/q1_two_band.py                            |     8 +
+ examples/synthetic_function_discovery.py           |    45 +
+ pyproject.toml                                     |     8 +-
+ scripts/audit_q1_function.py                       |    78 +
+ scripts/package_framework_reorg.py                 |   139 +
+ scripts/package_mits_dc.py                         |   376 +
+ scripts/package_mits_dc_bias.py                    |   403 +
+ scripts/package_mits_dc_continuous.py              |   257 +
+ scripts/package_mits_dc_dependencies.py            |   266 +
+ scripts/package_mits_dc_smooth.py                  |   403 +
+ scripts/package_mits_dc_tomography.py              |   278 +
+ scripts/package_q1_function.py                     |   279 +
+ scripts/package_q1_identifiability.py              |   292 +
+ scripts/package_q1_neural.py                       |   371 +
+ scripts/prepare_mits_dc.py                         |   101 +
+ scripts/prepare_mits_dc_bias.py                    |   118 +
+ scripts/prepare_mits_dc_continuous.py              |    95 +
+ scripts/prepare_mits_dc_dependencies.py            |   103 +
+ scripts/prepare_mits_dc_smooth.py                  |   104 +
+ scripts/prepare_mits_dc_tomography.py              |   159 +
+ scripts/prepare_q1_function.py                     |   102 +
+ scripts/prepare_q1_identifiability.py              |   150 +
+ scripts/prepare_q1_neural.py                       |    71 +
+ scripts/run_framework_checks.py                    |   107 +
+ scripts/run_task.py                                |    59 +-
+ src/qgeom/__init__.py                              |     4 +-
+ src/qgeom/basis.py                                 |     4 +
+ src/qgeom/benchmarks/__init__.py                   |     1 +
+ src/qgeom/benchmarks/mitscherling_dc/__init__.py   |     1 +
+ src/qgeom/benchmarks/mitscherling_dc/basis.py      |    26 +
+ src/qgeom/benchmarks/mitscherling_dc/features.py   |    48 +
+ .../benchmarks/mitscherling_dc/mits_dc_bias_run.py |   241 +
+ .../mitscherling_dc/mits_dc_continuous_run.py      |   286 +
+ .../mitscherling_dc/mits_dc_dependencies_run.py    |   213 +
+ .../benchmarks/mitscherling_dc/mits_dc_model.py    |    20 +
+ .../benchmarks/mitscherling_dc/mits_dc_run.py      |   281 +
+ .../mitscherling_dc/mits_dc_smooth_run.py          |   255 +
+ .../mitscherling_dc/mits_dc_tomography_run.py      |   280 +
+ src/qgeom/benchmarks/mitscherling_dc/models.py     |    12 +
+ src/qgeom/benchmarks/mitscherling_dc/observable.py |     7 +
+ src/qgeom/benchmarks/mitscherling_dc/run.py        |    23 +
+ src/qgeom/benchmarks/mitscherling_dc/spectral.py   |    18 +
+ src/qgeom/benchmarks/mitscherling_dc/structures.py |    25 +
+ .../mitscherling_dc/tomography_design.py           |    20 +
+ src/qgeom/benchmarks/q1_two_band/__init__.py       |     1 +
+ src/qgeom/benchmarks/q1_two_band/models.py         |    17 +
+ src/qgeom/benchmarks/q1_two_band/observable.py     |    19 +
+ src/qgeom/benchmarks/q1_two_band/q1_diagnostic.py  |    23 +
+ src/qgeom/benchmarks/q1_two_band/q1_discovery.py   |   224 +
+ .../q1_two_band/q1_discovery_geometry.py           |    34 +
+ .../benchmarks/q1_two_band/q1_discovery_model.py   |    20 +
+ .../benchmarks/q1_two_band/q1_discovery_post.py    |     7 +
+ src/qgeom/benchmarks/q1_two_band/q1_evaluate.py    |   421 +
+ src/qgeom/benchmarks/q1_two_band/q1_finaltest.py   |   246 +
+ src/qgeom/benchmarks/q1_two_band/q1_fit.py         |    23 +
+ .../benchmarks/q1_two_band/q1_fit_evaluate.py      |   326 +
+ src/qgeom/benchmarks/q1_two_band/q1_function.py    |   215 +
+ .../benchmarks/q1_two_band/q1_function_data.py     |   145 +
+ .../benchmarks/q1_two_band/q1_function_model.py    |   130 +
+ .../benchmarks/q1_two_band/q1_function_post.py     |   105 +
+ src/qgeom/benchmarks/q1_two_band/q1_geometry.py    |    22 +
+ .../benchmarks/q1_two_band/q1_identifiability.py   |   308 +
+ .../q1_two_band/q1_identifiability_post.py         |    80 +
+ .../benchmarks/q1_two_band/q1_isospectral_model.py |    64 +
+ src/qgeom/benchmarks/q1_two_band/q1_kernel.py      |    86 +
+ src/qgeom/benchmarks/q1_two_band/q1_neural.py      |   292 +
+ src/qgeom/benchmarks/q1_two_band/q1_neural_data.py |    88 +
+ .../benchmarks/q1_two_band/q1_neural_model.py      |    55 +
+ src/qgeom/benchmarks/q1_two_band/q1_neural_post.py |    92 +
+ src/qgeom/benchmarks/q1_two_band/q1_refinement.py  |   211 +
+ src/qgeom/benchmarks/q1_two_band/q1_transfer.py    |   251 +
+ .../q1_two_band/q1_transfer_diagnostic.py          |    24 +
+ .../benchmarks/q1_two_band/q1_transfer_model.py    |    21 +
+ src/qgeom/benchmarks/q1_two_band/run.py            |    16 +
+ src/qgeom/benchmarks/q1_two_band/structures.py     |    28 +
+ src/qgeom/coefficient_table.py                     |     4 +
+ src/qgeom/continuous_coefficients.py               |     4 +
+ src/qgeom/continuous_sampling.py                   |     4 +
+ src/qgeom/core/__init__.py                         |     1 +
+ src/qgeom/core/bands.py                            |    28 +
+ src/qgeom/core/derivatives.py                      |     5 +
+ src/qgeom/core/domain.py                           |     8 +
+ src/qgeom/core/model.py                            |    44 +
+ src/qgeom/core/quadrature.py                       |    14 +
+ src/qgeom/core/two_band.py                         |     8 +
+ src/qgeom/dc_features.py                           |     4 +
+ src/qgeom/discovery/__init__.py                    |     2 +
+ src/qgeom/discovery/coefficient_table.py           |   125 +
+ src/qgeom/discovery/dependency.py                  |   204 +
+ src/qgeom/discovery/functional_discovery.py        |    53 +
+ src/qgeom/discovery/grammar.py                     |    28 +
+ src/qgeom/discovery/group_sparse.py                |   188 +
+ src/qgeom/discovery/pipeline.py                    |    85 +
+ src/qgeom/discovery/smooth_coeff.py                |   157 +
+ src/qgeom/discovery/sparse_baseline.py             |    55 +
+ src/qgeom/discovery/sparse_solvers.py              |    61 +
+ src/qgeom/discovery/spline_basis.py                |    40 +
+ src/qgeom/discovery/symbolic.py                    |    11 +
+ src/qgeom/discovery/tomography.py                  |    89 +
+ src/qgeom/evidence.py                              |    33 +-
+ src/qgeom/functional_discovery.py                  |     4 +
+ src/qgeom/geometry/__init__.py                     |     2 +
+ src/qgeom/geometry/projectors.py                   |    72 +
+ src/qgeom/geometry/structures.py                   |    26 +
+ src/qgeom/kubo.py                                  |     4 +
+ src/qgeom/mits_dc_bias_run.py                      |     4 +
+ src/qgeom/mits_dc_continuous_run.py                |     4 +
+ src/qgeom/mits_dc_dependencies_run.py              |     4 +
+ src/qgeom/mits_dc_model.py                         |     4 +
+ src/qgeom/mits_dc_run.py                           |     4 +
+ src/qgeom/mits_dc_smooth_run.py                    |     4 +
+ src/qgeom/mits_dc_tomography_run.py                |     4 +
+ src/qgeom/observables/__init__.py                  |     2 +
+ src/qgeom/observables/base.py                      |     9 +
+ src/qgeom/observables/dc_conductivity.py           |    34 +
+ src/qgeom/observables/kubo.py                      |    53 +
+ src/qgeom/physics.py                               |    12 +-
+ src/qgeom/q1_diagnostic.py                         |    27 +-
+ src/qgeom/q1_discovery.py                          |   228 +-
+ src/qgeom/q1_discovery_fit.py                      |    65 +-
+ src/qgeom/q1_discovery_geometry.py                 |    38 +-
+ src/qgeom/q1_discovery_model.py                    |    28 +-
+ src/qgeom/q1_discovery_post.py                     |    11 +-
+ src/qgeom/q1_evaluate.py                           |   425 +-
+ src/qgeom/q1_finaltest.py                          |   250 +-
+ src/qgeom/q1_fit.py                                |    27 +-
+ src/qgeom/q1_fit_evaluate.py                       |   330 +-
+ src/qgeom/q1_function.py                           |     4 +
+ src/qgeom/q1_function_data.py                      |     4 +
+ src/qgeom/q1_function_model.py                     |     4 +
+ src/qgeom/q1_function_post.py                      |     4 +
+ src/qgeom/q1_geometry.py                           |    27 +-
+ src/qgeom/q1_identifiability.py                    |     4 +
+ src/qgeom/q1_identifiability_post.py               |     4 +
+ src/qgeom/q1_isospectral_model.py                  |     4 +
+ src/qgeom/q1_kernel.py                             |    90 +-
+ src/qgeom/q1_neural.py                             |     4 +
+ src/qgeom/q1_neural_data.py                        |     4 +
+ src/qgeom/q1_neural_model.py                       |     4 +
+ src/qgeom/q1_neural_post.py                        |     4 +
+ src/qgeom/q1_refinement.py                         |   215 +-
+ src/qgeom/q1_transfer.py                           |   255 +-
+ src/qgeom/q1_transfer_diagnostic.py                |    28 +-
+ src/qgeom/q1_transfer_model.py                     |    25 +-
+ src/qgeom/quadrature.py                            |     4 +
+ src/qgeom/results/__init__.py                      |     1 +
+ src/qgeom/results/formula.py                       |    52 +
+ src/qgeom/results/serialization.py                 |    15 +
+ src/qgeom/smooth_coeff.py                          |     4 +
+ src/qgeom/spectral.py                              |     4 +
+ src/qgeom/spectral_dependencies.py                 |     4 +
+ src/qgeom/spline_basis.py                          |     4 +
+ src/qgeom/tomography.py                            |     4 +
+ src/qgeom/validation/__init__.py                   |     1 +
+ src/qgeom/validation/audits.py                     |    51 +
+ src/qgeom/validation/coverage.py                   |    46 +
+ src/qgeom/validation/freeze.py                     |    24 +
+ src/qgeom/validation/metrics.py                    |    15 +
+ src/qgeom/validation/provenance.py                 |    26 +
+ src/qgeom/validation/sampling.py                   |    55 +
+ src/qgeom/validation/splits.py                     |    14 +
+ tests/fixtures/framework_golden.json               |  1200 +
+ tests/framework_fixture.py                         |    39 +
+ tests/test_framework.py                            |   214 +
+ tests/test_mits_dc.py                              |    97 +
+ tests/test_mits_dc_bias.py                         |   137 +
+ tests/test_mits_dc_continuous.py                   |   143 +
+ tests/test_mits_dc_dependencies.py                 |   148 +
+ tests/test_mits_dc_smooth.py                       |   147 +
+ tests/test_mits_dc_tomography.py                   |   144 +
+ tests/test_q1_function.py                          |   102 +
+ tests/test_q1_identifiability.py                   |   103 +
+ tests/test_q1_neural.py                            |   120 +
+ workflow/budget_ledger.csv                         |   102 +
+ workflow/inbox/MITS_DC_T001.md                     |   454 +
+ workflow/inbox/MITS_DC_T002.md                     |   415 +
+ workflow/inbox/MITS_DC_T003.md                     |   603 +
+ workflow/inbox/MITS_DC_T003R.md                    |   434 +
+ workflow/inbox/MITS_DC_T003R2.md                   |   390 +
+ workflow/inbox/MITS_DC_T003R3.md                   |   503 +
+ workflow/inbox/Q1_2B_ID001.md                      |    43 +
+ workflow/inbox/Q1_2B_NN001.md                      |   106 +
+ workflow/inbox/Q1_2B_NN002.md                      |    11 +
+ workflow/inbox/mits_dc_bias_handoff/HANDOFF.txt    |     7 +
+ .../mits_dc_bias_handoff/IMPLEMENTATION_NOTE.md    |    32 +
+ .../inbox/mits_dc_bias_handoff/README_FOR_WEN.md   |    14 +
+ .../TASK_MITS_DC_T002_GEOMETRY_BACKEND.md          |   415 +
+ .../inbox/mits_dc_smooth_coeff_handoff/HANDOFF.txt |    12 +
+ .../IMPLEMENTATION_GUIDE.md                        |   206 +
+ .../MANIFEST_SHA256.json                           |     9 +
+ .../MITS_DC_T003_config.json                       |   106 +
+ .../mits_dc_smooth_coeff_handoff/README_FOR_WEN.md |    42 +
+ .../SMOOTH_COEFFICIENT_MODEL_SPEC.md               |    83 +
+ .../SOURCE_AND_INFORMATION_BOUNDARY.md             |    29 +
+ .../TASK_MITS_DC_T003_SMOOTH_COEFF.md              |   603 +
+ workflow/inbox/mits_dc_t003r2_handoff/HANDOFF.txt  |    10 +
+ .../mits_dc_t003r2_handoff/MANIFEST_SHA256.json    |     7 +
+ .../inbox/mits_dc_t003r2_handoff/METHOD_NOTE.md    |    26 +
+ .../MITS_DC_T003R2_config.json                     |    71 +
+ .../mits_dc_t003r2_handoff/ONLINE_REVIEW_T003R.md  |    85 +
+ .../TASK_MITS_DC_T003R2_DEPENDENCY_SELECTION.md    |   390 +
+ workflow/inbox/mits_dc_t003r3_handoff/HANDOFF.txt  |     9 +
+ .../mits_dc_t003r3_handoff/MANIFEST_SHA256.json    |     7 +
+ .../inbox/mits_dc_t003r3_handoff/METHOD_NOTE.md    |    28 +
+ .../MITS_DC_T003R3_config.json                     |   126 +
+ .../mits_dc_t003r3_handoff/ONLINE_REVIEW_T003R2.md |    97 +
+ .../TASK_MITS_DC_T003R3_CONTINUOUS_DOMAIN.md       |   503 +
+ workflow/inbox/mits_dc_t003r_handoff/HANDOFF.txt   |     9 +
+ .../mits_dc_t003r_handoff/MANIFEST_SHA256.json     |     7 +
+ .../inbox/mits_dc_t003r_handoff/METHOD_NOTE.md     |    36 +
+ .../MITS_DC_T003R_config.json                      |   110 +
+ .../mits_dc_t003r_handoff/ONLINE_REVIEW_T003.md    |    85 +
+ .../TASK_MITS_DC_T003R_COEFF_TOMOGRAPHY.md         |   434 +
+ workflow/inbox/mitscherling_dc_next/HANDOFF.txt    |    13 +
+ .../mitscherling_dc_next/ONLINE_REVIEW_NOTE.md     |    11 +
+ .../inbox/mitscherling_dc_next/SOURCE_BOUNDARY.md  |    49 +
+ .../mitscherling_dc_next/TASK_MITS_DC_T001.md      |   454 +
+ .../qgeom_framework_reorg_handoff/HANDOFF.txt      |    13 +
+ .../MANIFEST_SHA256.json                           |     7 +
+ .../MIGRATION_CHECKLIST.md                         |    59 +
+ .../README_FOR_WEN.md                              |    26 +
+ .../TARGET_ARCHITECTURE.md                         |    72 +
+ .../TASK_REORGANIZE_QGEOM_FRAMEWORK.md             |   607 +
+ workflow/outbox/MITS_DC_T001/MANIFEST.sha256.json  |   153 +
+ .../outbox/MITS_DC_T001/QUADRATURE_FREEZE.json     |    20 +
+ workflow/outbox/MITS_DC_T001/SELECTION_FREEZE.json |   162 +
+ workflow/outbox/MITS_DC_T001/baseline_hashes.json  |   988 +
+ .../MITS_DC_T001/before/workflow/budget_ledger.csv |    63 +
+ .../outbox/MITS_DC_T001/before/workflow/state.json |  2195 ++
+ workflow/outbox/MITS_DC_T001/budget_ledger.csv     |    73 +
+ workflow/outbox/MITS_DC_T001/cache_manifest.json   |  1415 +
+ .../outbox/MITS_DC_T001/changed_file_manifest.json |    98 +
+ workflow/outbox/MITS_DC_T001/configuration.json    |   320 +
+ .../configuration_before_metadata_correction.json  |   320 +
+ .../outbox/MITS_DC_T001/current_changes/AGENTS.md  |    97 +
+ .../outbox/MITS_DC_T001/current_changes/README.md  |   124 +
+ .../current_changes/configs/MITS_DC_T001.json      |   320 +
+ .../current_changes/docs/MITSCHERLING_DC.md        |    82 +
+ .../examples/mitscherling_dc_metric/README.md      |    50 +
+ .../mitscherling_dc_metric/candidate_library.json  |   113 +
+ .../hamiltonian_condition_split.json               |   108 +
+ .../examples/mitscherling_dc_metric/run.py         |    23 +
+ .../current_changes/scripts/package_mits_dc.py     |   376 +
+ .../current_changes/scripts/prepare_mits_dc.py     |   101 +
+ .../current_changes/scripts/run_task.py            |   244 +
+ .../current_changes/src/qgeom/basis.py             |    26 +
+ .../current_changes/src/qgeom/dc_features.py       |    27 +
+ .../current_changes/src/qgeom/discovery.py         |    55 +
+ .../MITS_DC_T001/current_changes/src/qgeom/kubo.py |    53 +
+ .../current_changes/src/qgeom/mits_dc_model.py     |    20 +
+ .../current_changes/src/qgeom/mits_dc_run.py       |   281 +
+ .../current_changes/src/qgeom/observables.py       |    22 +
+ .../current_changes/src/qgeom/quadrature.py        |    14 +
+ .../current_changes/src/qgeom/spectral.py          |    18 +
+ .../current_changes/tests/test_mits_dc.py          |    97 +
+ .../current_changes/workflow/budget_ledger.csv     |    73 +
+ .../current_changes/workflow/inbox/MITS_DC_T001.md |   454 +
+ .../current_changes/workflow/state.json            |  2263 ++
+ .../MITS_DC_T001/datasets/M1_G0.18_U-1.5_N64.npz   |   Bin 0 -> 366440 bytes
+ .../MITS_DC_T001/datasets/M1_G0.18_U0.0_N64.npz    |   Bin 0 -> 365361 bytes
+ .../MITS_DC_T001/datasets/M1_G0.18_U1.7_N64.npz    |   Bin 0 -> 366594 bytes
+ .../MITS_DC_T001/datasets/M1_G0.4_U-1.5_N64.npz    |   Bin 0 -> 366723 bytes
+ .../MITS_DC_T001/datasets/M1_G0.4_U0.0_N64.npz     |   Bin 0 -> 366261 bytes
+ .../MITS_DC_T001/datasets/M1_G0.4_U1.7_N64.npz     |   Bin 0 -> 366551 bytes
+ .../MITS_DC_T001/datasets/M2_G0.18_U-1.5_N64.npz   |   Bin 0 -> 363472 bytes
+ .../MITS_DC_T001/datasets/M2_G0.18_U0.0_N64.npz    |   Bin 0 -> 362110 bytes
+ .../MITS_DC_T001/datasets/M2_G0.18_U1.7_N64.npz    |   Bin 0 -> 362857 bytes
+ .../MITS_DC_T001/datasets/M2_G0.4_U-1.5_N64.npz    |   Bin 0 -> 363758 bytes
+ .../MITS_DC_T001/datasets/M2_G0.4_U0.0_N64.npz     |   Bin 0 -> 362916 bytes
+ .../MITS_DC_T001/datasets/M2_G0.4_U1.7_N64.npz     |   Bin 0 -> 363582 bytes
+ .../MITS_DC_T001/datasets/M3_G0.18_U-1.5_N64.npz   |   Bin 0 -> 364448 bytes
+ .../MITS_DC_T001/datasets/M3_G0.18_U0.0_N64.npz    |   Bin 0 -> 363328 bytes
+ .../MITS_DC_T001/datasets/M3_G0.18_U1.7_N64.npz    |   Bin 0 -> 364211 bytes
+ .../MITS_DC_T001/datasets/M3_G0.4_U-1.5_N64.npz    |   Bin 0 -> 364608 bytes
+ .../MITS_DC_T001/datasets/M3_G0.4_U0.0_N64.npz     |   Bin 0 -> 364199 bytes
+ .../MITS_DC_T001/datasets/M3_G0.4_U1.7_N64.npz     |   Bin 0 -> 364630 bytes
+ .../MITS_DC_T001/datasets/M4_G0.18_U-1.5_N64.npz   |   Bin 0 -> 366010 bytes
+ .../MITS_DC_T001/datasets/M4_G0.18_U0.0_N64.npz    |   Bin 0 -> 364903 bytes
+ .../MITS_DC_T001/datasets/M4_G0.18_U1.7_N64.npz    |   Bin 0 -> 365971 bytes
+ .../MITS_DC_T001/datasets/M4_G0.4_U-1.5_N64.npz    |   Bin 0 -> 366733 bytes
+ .../MITS_DC_T001/datasets/M4_G0.4_U0.0_N64.npz     |   Bin 0 -> 365933 bytes
+ .../MITS_DC_T001/datasets/M4_G0.4_U1.7_N64.npz     |   Bin 0 -> 366286 bytes
+ .../MITS_DC_T001/datasets/M5_G0.18_U-1.5_N64.npz   |   Bin 0 -> 364654 bytes
+ .../datasets/M5_G0.18_U-1.5_prediction.npz         |   Bin 0 -> 14867 bytes
+ .../MITS_DC_T001/datasets/M5_G0.18_U0.0_N64.npz    |   Bin 0 -> 363331 bytes
+ .../datasets/M5_G0.18_U0.0_prediction.npz          |   Bin 0 -> 15105 bytes
+ .../MITS_DC_T001/datasets/M5_G0.18_U1.7_N64.npz    |   Bin 0 -> 364187 bytes
+ .../datasets/M5_G0.18_U1.7_prediction.npz          |   Bin 0 -> 15005 bytes
+ .../MITS_DC_T001/datasets/M5_G0.4_U-1.5_N64.npz    |   Bin 0 -> 364884 bytes
+ .../datasets/M5_G0.4_U-1.5_prediction.npz          |   Bin 0 -> 14918 bytes
+ .../MITS_DC_T001/datasets/M5_G0.4_U0.0_N64.npz     |   Bin 0 -> 364505 bytes
+ .../datasets/M5_G0.4_U0.0_prediction.npz           |   Bin 0 -> 15132 bytes
+ .../MITS_DC_T001/datasets/M5_G0.4_U1.7_N64.npz     |   Bin 0 -> 364838 bytes
+ .../datasets/M5_G0.4_U1.7_prediction.npz           |   Bin 0 -> 15017 bytes
+ .../MITS_DC_T001/datasets/M6_G0.18_U-1.5_N64.npz   |   Bin 0 -> 366309 bytes
+ .../datasets/M6_G0.18_U-1.5_prediction.npz         |   Bin 0 -> 14979 bytes
+ .../MITS_DC_T001/datasets/M6_G0.18_U0.0_N64.npz    |   Bin 0 -> 365277 bytes
+ .../datasets/M6_G0.18_U0.0_prediction.npz          |   Bin 0 -> 15037 bytes
+ .../MITS_DC_T001/datasets/M6_G0.18_U1.7_N64.npz    |   Bin 0 -> 366151 bytes
+ .../datasets/M6_G0.18_U1.7_prediction.npz          |   Bin 0 -> 14460 bytes
+ .../MITS_DC_T001/datasets/M6_G0.4_U-1.5_N64.npz    |   Bin 0 -> 366724 bytes
+ .../datasets/M6_G0.4_U-1.5_prediction.npz          |   Bin 0 -> 14994 bytes
+ .../MITS_DC_T001/datasets/M6_G0.4_U0.0_N64.npz     |   Bin 0 -> 365984 bytes
+ .../datasets/M6_G0.4_U0.0_prediction.npz           |   Bin 0 -> 14968 bytes
+ .../MITS_DC_T001/datasets/M6_G0.4_U1.7_N64.npz     |   Bin 0 -> 366488 bytes
+ .../datasets/M6_G0.4_U1.7_prediction.npz           |   Bin 0 -> 14575 bytes
+ workflow/outbox/MITS_DC_T001/events.jsonl          |    22 +
+ .../executed_source/configs/MITS_DC_T001.json      |   320 +
+ .../mitscherling_dc_metric/candidate_library.json  |   113 +
+ .../hamiltonian_condition_split.json               |   108 +
+ .../examples/mitscherling_dc_metric/run.py         |    23 +
+ .../executed_source/scripts/prepare_mits_dc.py     |   101 +
+ .../executed_source/scripts/run_support.py         |   126 +
+ .../executed_source/scripts/run_task.py            |   244 +
+ .../executed_source/src/qgeom/basis.py             |    26 +
+ .../executed_source/src/qgeom/dc_features.py       |    27 +
+ .../executed_source/src/qgeom/discovery.py         |    55 +
+ .../executed_source/src}/qgeom/geometry.py         |     0
+ .../MITS_DC_T001/executed_source/src/qgeom/kubo.py |    53 +
+ .../executed_source/src/qgeom/mits_dc_model.py     |    20 +
+ .../executed_source/src/qgeom/mits_dc_run.py       |   281 +
+ .../executed_source/src/qgeom/observables.py       |    22 +
+ .../executed_source/src/qgeom/physics.py           |     8 +
+ .../executed_source/src/qgeom/q1_discovery_fit.py  |    61 +
+ .../src/qgeom/q1_discovery_model.py                |    24 +
+ .../executed_source/src/qgeom/q1_geometry.py       |    23 +
+ .../executed_source/src/qgeom/quadrature.py        |    14 +
+ .../executed_source/src/qgeom/spectral.py          |    18 +
+ .../executed_source/tests/test_mits_dc.py          |    97 +
+ .../executed_source/workflow/inbox/MITS_DC_T001.md |   454 +
+ workflow/outbox/MITS_DC_T001/existing_files.diff   |   114 +
+ .../outbox/MITS_DC_T001/geometry_convergence.csv   |    31 +
+ workflow/outbox/MITS_DC_T001/git_status_after.txt  |    63 +
+ workflow/outbox/MITS_DC_T001/git_status_before.txt |    46 +
+ .../MITS_DC_T001/incoming_handoff/HANDOFF.txt      |    13 +
+ .../incoming_handoff/ONLINE_REVIEW_NOTE.md         |    11 +
+ .../incoming_handoff/SOURCE_BOUNDARY.md            |    49 +
+ .../incoming_handoff/TASK_MITS_DC_T001.md          |   454 +
+ workflow/outbox/MITS_DC_T001/lasso_path.csv        |    32 +
+ .../outbox/MITS_DC_T001/learned_coefficients.csv   |     5 +
+ .../logs/controls-01-466ce983/command.json         |    25 +
+ .../logs/controls-01-466ce983/execution.json       |    19 +
+ .../logs/controls-01-466ce983/test_output.txt      |     1 +
+ .../logs/data-01-54aa8526/command.json             |    31 +
+ .../logs/data-01-54aa8526/execution.json           |    19 +
+ .../logs/data-01-54aa8526/metrics.json             |  6893 ++++
+ .../logs/data-01-54aa8526/test_output.txt          |    17 +
+ .../logs/final-01-87261efa/command.json            |    31 +
+ .../logs/final-01-87261efa/execution.json          |    19 +
+ .../logs/final-01-87261efa/metrics.json            | 12191 ++++++
+ .../logs/final-01-87261efa/test_output.txt         |    19 +
+ .../MITS_DC_T001/logs/fit-01-e02040cf/command.json |    31 +
+ .../logs/fit-01-e02040cf/execution.json            |    19 +
+ .../MITS_DC_T001/logs/fit-01-e02040cf/metrics.json | 10583 +++++
+ .../logs/fit-01-e02040cf/partial_selection.json    |  2704 ++
+ .../logs/fit-01-e02040cf/test_output.txt           |    14 +
+ .../logs/preflight-01-d404407b/command.json        |    31 +
+ .../logs/preflight-01-d404407b/execution.json      |    19 +
+ .../logs/preflight-01-d404407b/metrics.json        |  5157 +++
+ .../logs/preflight-01-d404407b/test_output.txt     |    16 +
+ workflow/outbox/MITS_DC_T001/metrics.json          | 12191 ++++++
+ workflow/outbox/MITS_DC_T001/numerical_checks.csv  |   559 +
+ workflow/outbox/MITS_DC_T001/prepared_plan.json    |  1200 +
+ .../outbox/MITS_DC_T001/quadrature_convergence.csv |   145 +
+ .../outbox/MITS_DC_T001/raw_kubo_source_mapping.md |    24 +
+ workflow/outbox/MITS_DC_T001/report.md             |   204 +
+ .../outbox/MITS_DC_T001/resource_accounting.json   |   115 +
+ workflow/outbox/MITS_DC_T001/response_errors.csv   |    23 +
+ workflow/outbox/MITS_DC_T001/scientific_state.json | 12191 ++++++
+ workflow/outbox/MITS_DC_T001/selection_table.csv   |    20 +
+ workflow/outbox/MITS_DC_T001/selection_table.json  |  3580 ++
+ workflow/outbox/MITS_DC_T001/source_manifest.json  |    25 +
+ workflow/outbox/MITS_DC_T001/state.json            |  2263 ++
+ workflow/outbox/MITS_DC_T001/static_checks.log     |     9 +
+ workflow/outbox/MITS_DC_T001/task.md               |   454 +
+ .../outbox/MITS_DC_T001_return.validation.json     |    40 +
+ workflow/outbox/MITS_DC_T001_return.zip            |   Bin 0 -> 13759660 bytes
+ workflow/outbox/MITS_DC_T002/MANIFEST.sha256.json  |   148 +
+ .../outbox/MITS_DC_T002/SELECTION_FREEZE_T002.json |   941 +
+ .../outbox/MITS_DC_T002/backend_comparison.csv     |    19 +
+ workflow/outbox/MITS_DC_T002/backend_summary.json  |    25 +
+ workflow/outbox/MITS_DC_T002/baseline_hashes.json  |  1165 +
+ workflow/outbox/MITS_DC_T002/before/AGENTS.md      |    97 +
+ workflow/outbox/MITS_DC_T002/before/README.md      |   124 +
+ .../outbox/MITS_DC_T002/before/scripts/run_task.py |   244 +
+ .../MITS_DC_T002/before/src/qgeom/dc_features.py   |    27 +
+ .../MITS_DC_T002/before/src/qgeom/geometry.py      |     7 +
+ .../MITS_DC_T002/before/src/qgeom/mits_dc_run.py   |   281 +
+ .../MITS_DC_T002/before/workflow/budget_ledger.csv |    73 +
+ .../outbox/MITS_DC_T002/before/workflow/state.json |  2263 ++
+ workflow/outbox/MITS_DC_T002/budget_ledger.csv     |    83 +
+ workflow/outbox/MITS_DC_T002/cache_manifest.json   |  1154 +
+ .../outbox/MITS_DC_T002/changed_file_manifest.json |    77 +
+ .../outbox/MITS_DC_T002/column_correlations.json   |  1471 +
+ workflow/outbox/MITS_DC_T002/configuration.json    |   297 +
+ .../outbox/MITS_DC_T002/current_changes/AGENTS.md  |   116 +
+ .../outbox/MITS_DC_T002/current_changes/README.md  |   133 +
+ .../current_changes/configs/MITS_DC_T002.json      |   297 +
+ .../docs/SPECTRAL_PROJECTOR_BACKEND.md             |    75 +
+ .../scripts/package_mits_dc_bias.py                |   403 +
+ .../scripts/prepare_mits_dc_bias.py                |   118 +
+ .../current_changes/scripts/run_task.py            |   247 +
+ .../current_changes/src/qgeom/dc_features.py       |    49 +
+ .../current_changes/src/qgeom/geometry.py          |    72 +
+ .../current_changes/src/qgeom/mits_dc_bias_run.py  |   241 +
+ .../current_changes/src/qgeom/mits_dc_run.py       |   281 +
+ .../current_changes/tests/test_mits_dc_bias.py     |   137 +
+ .../current_changes/workflow/budget_ledger.csv     |    83 +
+ .../current_changes/workflow/inbox/MITS_DC_T002.md |   415 +
+ .../current_changes/workflow/state.json            |  2333 ++
+ .../MITS_DC_T002/datasets/M1_G0.18_U-1.5_N64.npz   |   Bin 0 -> 349747 bytes
+ .../MITS_DC_T002/datasets/M1_G0.18_U0.0_N64.npz    |   Bin 0 -> 348639 bytes
+ .../MITS_DC_T002/datasets/M1_G0.18_U1.7_N64.npz    |   Bin 0 -> 349847 bytes
+ .../MITS_DC_T002/datasets/M1_G0.4_U-1.5_N64.npz    |   Bin 0 -> 350000 bytes
+ .../MITS_DC_T002/datasets/M1_G0.4_U0.0_N64.npz     |   Bin 0 -> 349549 bytes
+ .../MITS_DC_T002/datasets/M1_G0.4_U1.7_N64.npz     |   Bin 0 -> 349789 bytes
+ .../MITS_DC_T002/datasets/M2_G0.18_U-1.5_N64.npz   |   Bin 0 -> 349933 bytes
+ .../MITS_DC_T002/datasets/M2_G0.18_U0.0_N64.npz    |   Bin 0 -> 348342 bytes
+ .../MITS_DC_T002/datasets/M2_G0.18_U1.7_N64.npz    |   Bin 0 -> 349193 bytes
+ .../MITS_DC_T002/datasets/M2_G0.4_U-1.5_N64.npz    |   Bin 0 -> 350112 bytes
+ .../MITS_DC_T002/datasets/M2_G0.4_U0.0_N64.npz     |   Bin 0 -> 349019 bytes
+ .../MITS_DC_T002/datasets/M2_G0.4_U1.7_N64.npz     |   Bin 0 -> 349737 bytes
+ .../MITS_DC_T002/datasets/M3_G0.18_U-1.5_N64.npz   |   Bin 0 -> 349929 bytes
+ .../MITS_DC_T002/datasets/M3_G0.18_U0.0_N64.npz    |   Bin 0 -> 348839 bytes
+ .../MITS_DC_T002/datasets/M3_G0.18_U1.7_N64.npz    |   Bin 0 -> 349610 bytes
+ .../MITS_DC_T002/datasets/M3_G0.4_U-1.5_N64.npz    |   Bin 0 -> 349921 bytes
+ .../MITS_DC_T002/datasets/M3_G0.4_U0.0_N64.npz     |   Bin 0 -> 349642 bytes
+ .../MITS_DC_T002/datasets/M3_G0.4_U1.7_N64.npz     |   Bin 0 -> 350127 bytes
+ .../MITS_DC_T002/datasets/M4_G0.18_U-1.5_N64.npz   |   Bin 0 -> 350485 bytes
+ .../MITS_DC_T002/datasets/M4_G0.18_U0.0_N64.npz    |   Bin 0 -> 349303 bytes
+ .../MITS_DC_T002/datasets/M4_G0.18_U1.7_N64.npz    |   Bin 0 -> 350431 bytes
+ .../MITS_DC_T002/datasets/M4_G0.4_U-1.5_N64.npz    |   Bin 0 -> 350980 bytes
+ .../MITS_DC_T002/datasets/M4_G0.4_U0.0_N64.npz     |   Bin 0 -> 350170 bytes
+ .../MITS_DC_T002/datasets/M4_G0.4_U1.7_N64.npz     |   Bin 0 -> 350535 bytes
+ .../MITS_DC_T002/datasets/M5_G0.18_U-1.5_N64.npz   |   Bin 0 -> 348517 bytes
+ .../MITS_DC_T002/datasets/M5_G0.18_U0.0_N64.npz    |   Bin 0 -> 346965 bytes
+ .../MITS_DC_T002/datasets/M5_G0.18_U1.7_N64.npz    |   Bin 0 -> 347981 bytes
+ .../MITS_DC_T002/datasets/M5_G0.4_U-1.5_N64.npz    |   Bin 0 -> 348839 bytes
+ .../MITS_DC_T002/datasets/M5_G0.4_U0.0_N64.npz     |   Bin 0 -> 348271 bytes
+ .../MITS_DC_T002/datasets/M5_G0.4_U1.7_N64.npz     |   Bin 0 -> 348538 bytes
+ .../MITS_DC_T002/datasets/M6_G0.18_U-1.5_N64.npz   |   Bin 0 -> 350501 bytes
+ .../MITS_DC_T002/datasets/M6_G0.18_U0.0_N64.npz    |   Bin 0 -> 349559 bytes
+ .../MITS_DC_T002/datasets/M6_G0.18_U1.7_N64.npz    |   Bin 0 -> 350159 bytes
+ .../MITS_DC_T002/datasets/M6_G0.4_U-1.5_N64.npz    |   Bin 0 -> 350880 bytes
+ .../MITS_DC_T002/datasets/M6_G0.4_U0.0_N64.npz     |   Bin 0 -> 350087 bytes
+ .../MITS_DC_T002/datasets/M6_G0.4_U1.7_N64.npz     |   Bin 0 -> 350655 bytes
+ workflow/outbox/MITS_DC_T002/events.jsonl          |    13 +
+ .../executed_source/configs/MITS_DC_T002.json      |   297 +
+ .../scripts/prepare_mits_dc_bias.py                |   118 +
+ .../executed_source/scripts/run_support.py         |   126 +
+ .../executed_source/scripts/run_task.py            |   247 +
+ .../executed_source/src/qgeom/__init__.py          |     2 +
+ .../executed_source/src/qgeom/basis.py             |    26 +
+ .../executed_source/src/qgeom/dc_features.py       |    49 +
+ .../executed_source/src/qgeom/discovery.py         |    55 +
+ .../executed_source/src/qgeom/geometry.py          |    72 +
+ .../MITS_DC_T002/executed_source/src/qgeom/kubo.py |    53 +
+ .../executed_source/src/qgeom/mits_dc_bias_run.py  |   239 +
+ .../executed_source/src/qgeom/mits_dc_model.py     |    20 +
+ .../executed_source/src/qgeom/physics.py           |     8 +
+ .../executed_source/src/qgeom/q1_discovery_fit.py  |    61 +
+ .../src/qgeom/q1_discovery_model.py                |    24 +
+ .../executed_source/src/qgeom/q1_geometry.py       |    23 +
+ .../executed_source/src/qgeom/quadrature.py        |    14 +
+ .../executed_source/src/qgeom/spectral.py          |    18 +
+ .../executed_source/tests/test_mits_dc_bias.py     |   137 +
+ .../executed_source/workflow/inbox/MITS_DC_T002.md |   415 +
+ workflow/outbox/MITS_DC_T002/existing_files.diff   |   422 +
+ .../MITS_DC_T002/forced_old_support_refit.json     |   228 +
+ .../forced_old_support_refit_as_executed.json      |   226 +
+ workflow/outbox/MITS_DC_T002/git_status_after.txt  |    75 +
+ workflow/outbox/MITS_DC_T002/git_status_before.txt |    66 +
+ .../MITS_DC_T002/incoming_handoff/HANDOFF.txt      |     7 +
+ .../incoming_handoff/IMPLEMENTATION_NOTE.md        |    32 +
+ .../incoming_handoff/README_FOR_WEN.md             |    14 +
+ .../TASK_MITS_DC_T002_GEOMETRY_BACKEND.md          |   415 +
+ workflow/outbox/MITS_DC_T002/lasso_path.csv        |    32 +
+ .../outbox/MITS_DC_T002/learned_coefficients.csv   |    19 +
+ .../logs/controls-01-fdf0ed3f/command.json         |    25 +
+ .../logs/controls-01-fdf0ed3f/execution.json       |    19 +
+ .../logs/controls-01-fdf0ed3f/test_output.txt      |     1 +
+ .../logs/data-01-a1ddc872/command.json             |    31 +
+ .../logs/data-01-a1ddc872/execution.json           |    19 +
+ .../logs/data-01-a1ddc872/metrics.json             |  4916 +++
+ .../logs/data-01-a1ddc872/test_output.txt          |    17 +
+ .../logs/final-01-15f0123e/command.json            |    31 +
+ .../logs/final-01-15f0123e/execution.json          |    19 +
+ .../logs/final-01-15f0123e/metrics.json            | 12649 ++++++
+ .../logs/final-01-15f0123e/test_output.txt         |    17 +
+ .../MITS_DC_T002/logs/fit-01-ec9f86ac/command.json |    31 +
+ .../deterministic_fit_reproduction.json            |     7 +
+ .../logs/fit-01-ec9f86ac/execution.json            |    19 +
+ .../MITS_DC_T002/logs/fit-01-ec9f86ac/metrics.json | 10093 +++++
+ .../logs/fit-01-ec9f86ac/test_output.txt           |    16 +
+ .../logs/preflight-01-fb5f1127/command.json        |    31 +
+ .../logs/preflight-01-fb5f1127/execution.json      |    19 +
+ .../logs/preflight-01-fb5f1127/metrics.json        |    35 +
+ .../logs/preflight-01-fb5f1127/test_output.txt     |    15 +
+ .../outbox/MITS_DC_T002/metrics_as_executed.json   | 12649 ++++++
+ .../MITS_DC_T002/nonmetric_column_checks.csv       |   217 +
+ workflow/outbox/MITS_DC_T002/numerical_checks.json |  2882 ++
+ .../parent_evidence/QUADRATURE_FREEZE.json         |    20 +
+ .../parent_evidence/SELECTION_FREEZE.json          |   162 +
+ .../parent_evidence/cache_manifest.json            |  1415 +
+ .../parent_evidence/configuration.json             |   320 +
+ .../parent_evidence/selection_table.json           |  3580 ++
+ .../parent_evidence/source_manifest.json           |    25 +
+ .../MITS_DC_T002/post_execution_reporting.diff     |    13 +
+ .../outbox/MITS_DC_T002/preparation_failure.log    |     1 +
+ workflow/outbox/MITS_DC_T002/prepared_plan.json    |  2023 +
+ workflow/outbox/MITS_DC_T002/report.md             |   243 +
+ .../outbox/MITS_DC_T002/reporting_correction.json  |    16 +
+ .../outbox/MITS_DC_T002/resource_accounting.json   |   154 +
+ workflow/outbox/MITS_DC_T002/response_errors.csv   |    37 +
+ workflow/outbox/MITS_DC_T002/scientific_state.json | 12649 ++++++
+ .../outbox/MITS_DC_T002/selection_partial.json     |  2715 ++
+ workflow/outbox/MITS_DC_T002/selection_table.csv   |    17 +
+ workflow/outbox/MITS_DC_T002/selection_table.json  |  3259 ++
+ workflow/outbox/MITS_DC_T002/source_manifest.json  |    22 +
+ .../outbox/MITS_DC_T002/source_state_hashes.json   |    86 +
+ .../outbox/MITS_DC_T002/spectral_metric_checks.csv |   109 +
+ workflow/outbox/MITS_DC_T002/state.json            |  2333 ++
+ workflow/outbox/MITS_DC_T002/static_checks.log     |     2 +
+ workflow/outbox/MITS_DC_T002/task.md               |   415 +
+ .../outbox/MITS_DC_T002_return.validation.json     |    51 +
+ workflow/outbox/MITS_DC_T002_return.zip            |   Bin 0 -> 13054250 bytes
+ workflow/outbox/MITS_DC_T003/MANIFEST.sha256.json  |   149 +
+ .../outbox/MITS_DC_T003/SMOOTHNESS_FREEZE.json     |     6 +
+ workflow/outbox/MITS_DC_T003/STOP.json             |     5 +
+ .../outbox/MITS_DC_T003/UNPRODUCED_ARTIFACTS.json  |     7 +
+ workflow/outbox/MITS_DC_T003/base_model.json       |   894 +
+ workflow/outbox/MITS_DC_T003/baseline_hashes.json  |  1325 +
+ workflow/outbox/MITS_DC_T003/before/AGENTS.md      |   116 +
+ workflow/outbox/MITS_DC_T003/before/README.md      |   133 +
+ workflow/outbox/MITS_DC_T003/before/pyproject.toml |    24 +
+ .../outbox/MITS_DC_T003/before/scripts/run_task.py |   247 +
+ .../before/src/qgeom/q1_function_model.py          |   133 +
+ .../MITS_DC_T003/before/workflow/budget_ledger.csv |    83 +
+ .../outbox/MITS_DC_T003/before/workflow/state.json |  2333 ++
+ workflow/outbox/MITS_DC_T003/budget_ledger.csv     |    99 +
+ workflow/outbox/MITS_DC_T003/cache_provenance.json |   740 +
+ .../MITS_DC_T003/candidate_coefficients.json       | 22871 +++++++++++
+ .../outbox/MITS_DC_T003/changed_file_manifest.json |    87 +
+ workflow/outbox/MITS_DC_T003/channel_activity.csv  |   136 +
+ workflow/outbox/MITS_DC_T003/configuration.json    |   263 +
+ .../outbox/MITS_DC_T003/current_changes/AGENTS.md  |   132 +
+ .../outbox/MITS_DC_T003/current_changes/README.md  |   142 +
+ .../current_changes/configs/MITS_DC_T003.json      |   263 +
+ .../docs/SMOOTH_COEFFICIENT_DISCOVERY.md           |    95 +
+ .../MITS_DC_T003/current_changes/pyproject.toml    |    25 +
+ .../scripts/package_mits_dc_smooth.py              |   403 +
+ .../scripts/prepare_mits_dc_smooth.py              |   104 +
+ .../current_changes/scripts/run_task.py            |   250 +
+ .../src/qgeom/functional_discovery.py              |    53 +
+ .../src/qgeom/mits_dc_smooth_run.py                |   255 +
+ .../current_changes/src/qgeom/q1_function_model.py |   130 +
+ .../current_changes/src/qgeom/smooth_coeff.py      |   188 +
+ .../current_changes/src/qgeom/spline_basis.py      |    40 +
+ .../current_changes/tests/test_mits_dc_smooth.py   |   147 +
+ .../current_changes/workflow/budget_ledger.csv     |    99 +
+ .../current_changes/workflow/inbox/MITS_DC_T003.md |   603 +
+ .../current_changes/workflow/state.json            |  2420 ++
+ .../MITS_DC_T003/datasets/M1_G0.18_U-0.8.npz       |   Bin 0 -> 123507 bytes
+ .../MITS_DC_T003/datasets/M1_G0.18_U-1.5.npz       |   Bin 0 -> 123438 bytes
+ .../outbox/MITS_DC_T003/datasets/M1_G0.18_U0.0.npz |   Bin 0 -> 121665 bytes
+ .../outbox/MITS_DC_T003/datasets/M1_G0.18_U0.8.npz |   Bin 0 -> 123540 bytes
+ .../outbox/MITS_DC_T003/datasets/M1_G0.18_U1.7.npz |   Bin 0 -> 123541 bytes
+ .../outbox/MITS_DC_T003/datasets/M1_geometry.npz   |   Bin 0 -> 96450 bytes
+ .../MITS_DC_T003/datasets/M2_G0.18_U-0.8.npz       |   Bin 0 -> 123317 bytes
+ .../MITS_DC_T003/datasets/M2_G0.18_U-1.5.npz       |   Bin 0 -> 123484 bytes
+ .../outbox/MITS_DC_T003/datasets/M2_G0.18_U0.0.npz |   Bin 0 -> 121363 bytes
+ .../outbox/MITS_DC_T003/datasets/M2_G0.18_U0.8.npz |   Bin 0 -> 123389 bytes
+ .../outbox/MITS_DC_T003/datasets/M2_G0.18_U1.7.npz |   Bin 0 -> 123524 bytes
+ .../outbox/MITS_DC_T003/datasets/M2_geometry.npz   |   Bin 0 -> 95979 bytes
+ .../MITS_DC_T003/datasets/M3_G0.18_U-0.8.npz       |   Bin 0 -> 123173 bytes
+ .../MITS_DC_T003/datasets/M3_G0.18_U-1.5.npz       |   Bin 0 -> 123238 bytes
+ .../outbox/MITS_DC_T003/datasets/M3_G0.18_U0.0.npz |   Bin 0 -> 121387 bytes
+ .../outbox/MITS_DC_T003/datasets/M3_G0.18_U0.8.npz |   Bin 0 -> 123291 bytes
+ .../outbox/MITS_DC_T003/datasets/M3_G0.18_U1.7.npz |   Bin 0 -> 123269 bytes
+ .../outbox/MITS_DC_T003/datasets/M3_geometry.npz   |   Bin 0 -> 96344 bytes
+ .../MITS_DC_T003/datasets/M4_G0.18_U-0.8.npz       |   Bin 0 -> 123831 bytes
+ .../MITS_DC_T003/datasets/M4_G0.18_U-1.5.npz       |   Bin 0 -> 123889 bytes
+ .../outbox/MITS_DC_T003/datasets/M4_G0.18_U0.0.npz |   Bin 0 -> 121966 bytes
+ .../outbox/MITS_DC_T003/datasets/M4_G0.18_U0.8.npz |   Bin 0 -> 123918 bytes
+ .../outbox/MITS_DC_T003/datasets/M4_G0.18_U1.7.npz |   Bin 0 -> 123978 bytes
+ .../outbox/MITS_DC_T003/datasets/M4_geometry.npz   |   Bin 0 -> 96495 bytes
+ workflow/outbox/MITS_DC_T003/events.jsonl          |    24 +
+ .../executed_source/configs/MITS_DC_T003.json      |   263 +
+ .../scripts/prepare_mits_dc_smooth.py              |   104 +
+ .../executed_source/scripts/run_support.py         |   126 +
+ .../executed_source/scripts/run_task.py            |   250 +
+ .../executed_source/src/qgeom/__init__.py          |     2 +
+ .../executed_source/src/qgeom/dc_features.py       |    49 +
+ .../src/qgeom/functional_discovery.py              |    53 +
+ .../executed_source/src/qgeom/geometry.py          |    72 +
+ .../MITS_DC_T003/executed_source/src/qgeom/kubo.py |    53 +
+ .../executed_source/src/qgeom/mits_dc_model.py     |    20 +
+ .../src/qgeom/mits_dc_smooth_run.py                |   255 +
+ .../executed_source/src/qgeom/physics.py           |     8 +
+ .../src/qgeom/q1_discovery_model.py                |    24 +
+ .../executed_source/src/qgeom/q1_function_model.py |   130 +
+ .../executed_source/src/qgeom/q1_geometry.py       |    23 +
+ .../executed_source/src/qgeom/quadrature.py        |    14 +
+ .../executed_source/src/qgeom/smooth_coeff.py      |   188 +
+ .../executed_source/src/qgeom/spectral.py          |    18 +
+ .../executed_source/src/qgeom/spline_basis.py      |    40 +
+ .../executed_source/tests/test_mits_dc_smooth.py   |   147 +
+ .../executed_source/workflow/inbox/MITS_DC_T003.md |   603 +
+ workflow/outbox/MITS_DC_T003/existing_files.diff   |   393 +
+ workflow/outbox/MITS_DC_T003/git_status_after.txt  |    89 +
+ workflow/outbox/MITS_DC_T003/git_status_before.txt |    78 +
+ workflow/outbox/MITS_DC_T003/group_path.csv        |    18 +
+ .../MITS_DC_T003/incoming_handoff/HANDOFF.txt      |    12 +
+ .../incoming_handoff/IMPLEMENTATION_GUIDE.md       |   206 +
+ .../incoming_handoff/MANIFEST_SHA256.json          |     9 +
+ .../incoming_handoff/MITS_DC_T003_config.json      |   106 +
+ .../incoming_handoff/README_FOR_WEN.md             |    42 +
+ .../SMOOTH_COEFFICIENT_MODEL_SPEC.md               |    83 +
+ .../SOURCE_AND_INFORMATION_BOUNDARY.md             |    29 +
+ .../TASK_MITS_DC_T003_SMOOTH_COEFF.md              |   603 +
+ .../logs/controls-01-a2730fdb/command.json         |    25 +
+ .../logs/controls-01-a2730fdb/execution.json       |    19 +
+ .../logs/controls-01-a2730fdb/test_output.txt      |     1 +
+ .../logs/data-01-7a6e7949/command.json             |    31 +
+ .../logs/data-01-7a6e7949/execution.json           |    19 +
+ .../logs/data-01-7a6e7949/metrics.json             |  1970 +
+ .../logs/data-01-7a6e7949/test_output.txt          |    20 +
+ .../MITS_DC_T003/logs/fit-01-00271a84/command.json |    31 +
+ .../logs/fit-01-00271a84/execution.json            |    19 +
+ .../MITS_DC_T003/logs/fit-01-00271a84/metrics.json |  7926 ++++
+ .../logs/fit-01-00271a84/test_output.txt           |    17 +
+ .../logs/freeze-01-f4bdc7c9/command.json           |    31 +
+ .../logs/freeze-01-f4bdc7c9/execution.json         |    19 +
+ .../logs/freeze-01-f4bdc7c9/metrics.json           | 25202 ++++++++++++
+ .../logs/freeze-01-f4bdc7c9/test_output.txt        |    42 +
+ .../logs/groups_0-01-2a58efd3/command.json         |    31 +
+ .../logs/groups_0-01-2a58efd3/execution.json       |    19 +
+ .../logs/groups_0-01-2a58efd3/metrics.json         | 13080 +++++++
+ .../logs/groups_0-01-2a58efd3/test_output.txt      |    22 +
+ .../logs/groups_1-01-f9f303fa/command.json         |    31 +
+ .../logs/groups_1-01-f9f303fa/execution.json       |    19 +
+ .../logs/groups_1-01-f9f303fa/metrics.json         | 18317 +++++++++
+ .../logs/groups_1-01-f9f303fa/test_output.txt      |    22 +
+ .../logs/groups_2-01-b65469d7/command.json         |    31 +
+ .../logs/groups_2-01-b65469d7/execution.json       |    19 +
+ .../logs/groups_2-01-b65469d7/metrics.json         | 22663 +++++++++++
+ .../logs/groups_2-01-b65469d7/test_output.txt      |    21 +
+ .../logs/preflight-01-010a9fbd/basis_checks.json   |     4 +
+ .../logs/preflight-01-010a9fbd/command.json        |    31 +
+ .../logs/preflight-01-010a9fbd/execution.json      |    19 +
+ .../logs/preflight-01-010a9fbd/metrics.json        |   126 +
+ .../synthetic_group_solver.json                    |   124 +
+ .../preflight-01-010a9fbd/synthetic_model.json     |   164 +
+ .../preflight-01-010a9fbd/synthetic_recovery.json  |     5 +
+ .../logs/preflight-01-010a9fbd/test_output.txt     |    18 +
+ workflow/outbox/MITS_DC_T003/metrics.json          | 25202 ++++++++++++
+ workflow/outbox/MITS_DC_T003/numerical_checks.json |   890 +
+ workflow/outbox/MITS_DC_T003/packaging_failure.log |     1 +
+ workflow/outbox/MITS_DC_T003/prepared_plan.json    |  1928 +
+ workflow/outbox/MITS_DC_T003/quadratic_problem.npz |   Bin 0 -> 687692 bytes
+ workflow/outbox/MITS_DC_T003/report.md             |   241 +
+ .../outbox/MITS_DC_T003/resource_accounting.json   |   249 +
+ workflow/outbox/MITS_DC_T003/response_errors.csv   |    51 +
+ workflow/outbox/MITS_DC_T003/scientific_state.json | 25202 ++++++++++++
+ .../outbox/MITS_DC_T003/selection_outcome.json     |    19 +
+ workflow/outbox/MITS_DC_T003/smoothness_path.csv   |     8 +
+ workflow/outbox/MITS_DC_T003/source_manifest.json  |    23 +
+ .../outbox/MITS_DC_T003/source_state_hashes.json   |    48 +
+ .../outbox/MITS_DC_T003/spectral_metric_checks.csv |    37 +
+ workflow/outbox/MITS_DC_T003/spectral_ranges.json  |   202 +
+ workflow/outbox/MITS_DC_T003/state.json            |  2420 ++
+ workflow/outbox/MITS_DC_T003/static_checks.log     |     1 +
+ workflow/outbox/MITS_DC_T003/support_refits.csv    |     4 +
+ workflow/outbox/MITS_DC_T003/task.md               |   603 +
+ workflow/outbox/MITS_DC_T003R/MANIFEST.sha256.json |    96 +
+ workflow/outbox/MITS_DC_T003R/PACKAGE_AUDIT.json   |    12 +
+ .../MITS_DC_T003R/SPECTRAL_SPLIT_FREEZE.json       |  1589 +
+ workflow/outbox/MITS_DC_T003R/STOP.json            |     5 +
+ .../outbox/MITS_DC_T003R/UNPRODUCED_ARTIFACTS.json |     6 +
+ .../MITS_DC_T003R/all_candidate_coefficients.npz   |   Bin 0 -> 51804 bytes
+ workflow/outbox/MITS_DC_T003R/baseline_hashes.json |  1493 +
+ workflow/outbox/MITS_DC_T003R/before/AGENTS.md     |   132 +
+ workflow/outbox/MITS_DC_T003R/before/README.md     |   142 +
+ .../MITS_DC_T003R/before/scripts/run_task.py       |   250 +
+ .../before/workflow/budget_ledger.csv              |    99 +
+ .../MITS_DC_T003R/before/workflow/state.json       |  2420 ++
+ workflow/outbox/MITS_DC_T003R/budget_ledger.csv    |   107 +
+ workflow/outbox/MITS_DC_T003R/candidate_model.json |  1763 +
+ workflow/outbox/MITS_DC_T003R/code_changes.diff    |  1409 +
+ .../outbox/MITS_DC_T003R/code_changes/AGENTS.md    |   145 +
+ .../outbox/MITS_DC_T003R/code_changes/README.md    |   152 +
+ .../code_changes/configs/MITS_DC_T003R.json        |   274 +
+ .../code_changes/docs/COEFFICIENT_TOMOGRAPHY.md    |    26 +
+ .../scripts/package_mits_dc_tomography.py          |   278 +
+ .../scripts/prepare_mits_dc_tomography.py          |   159 +
+ .../MITS_DC_T003R/code_changes/scripts/run_task.py |   253 +
+ .../code_changes/src/qgeom/coefficient_table.py    |   122 +
+ .../src/qgeom/mits_dc_tomography_run.py            |   292 +
+ .../code_changes/src/qgeom/tomography.py           |    43 +
+ .../code_changes/tests/test_mits_dc_tomography.py  |   144 +
+ .../outbox/MITS_DC_T003R/coefficient_fit_path.csv  |    22 +
+ .../MITS_DC_T003R/coefficient_spectral_test.csv    |     1 +
+ .../MITS_DC_T003R/coefficient_surface_samples.csv  |  6562 ++++
+ .../MITS_DC_T003R/coefficient_validation.csv       |     4 +
+ workflow/outbox/MITS_DC_T003R/configuration.json   |   274 +
+ .../outbox/MITS_DC_T003R/dataset_provenance.json   |   120 +
+ workflow/outbox/MITS_DC_T003R/events.jsonl         |     3 +
+ .../executed_source/configs/MITS_DC_T003R.json     |   274 +
+ .../scripts/prepare_mits_dc_tomography.py          |   159 +
+ .../executed_source/scripts/run_support.py         |   126 +
+ .../executed_source/scripts/run_task.py            |   253 +
+ .../executed_source/src/qgeom/__init__.py          |     2 +
+ .../executed_source/src/qgeom/coefficient_table.py |   122 +
+ .../executed_source/src/qgeom/dc_features.py       |    49 +
+ .../executed_source/src/qgeom/geometry.py          |    72 +
+ .../executed_source/src/qgeom/kubo.py              |    53 +
+ .../executed_source/src/qgeom/mits_dc_model.py     |    20 +
+ .../src/qgeom/mits_dc_tomography_run.py            |   292 +
+ .../executed_source/src/qgeom/physics.py           |     8 +
+ .../src/qgeom/q1_discovery_model.py                |    24 +
+ .../executed_source/src/qgeom/q1_geometry.py       |    23 +
+ .../executed_source/src/qgeom/quadrature.py        |    14 +
+ .../executed_source/src/qgeom/spectral.py          |    18 +
+ .../executed_source/src/qgeom/spline_basis.py      |    40 +
+ .../executed_source/src/qgeom/tomography.py        |    43 +
+ .../tests/test_mits_dc_tomography.py               |   144 +
+ .../workflow/inbox/MITS_DC_T003R.md                |   434 +
+ workflow/outbox/MITS_DC_T003R/git_status_after.txt |   102 +
+ .../outbox/MITS_DC_T003R/git_status_before.txt     |    92 +
+ .../MITS_DC_T003R/incoming_handoff/HANDOFF.txt     |     9 +
+ .../incoming_handoff/MANIFEST_SHA256.json          |     7 +
+ .../MITS_DC_T003R/incoming_handoff/METHOD_NOTE.md  |    36 +
+ .../incoming_handoff/MITS_DC_T003R_config.json     |   110 +
+ .../incoming_handoff/ONLINE_REVIEW_T003.md         |    85 +
+ .../TASK_MITS_DC_T003R_COEFF_TOMOGRAPHY.md         |   434 +
+ .../logs/controls-01-c917aec1/command.json         |    25 +
+ .../logs/controls-01-c917aec1/execution.json       |    19 +
+ .../logs/controls-01-c917aec1/test_output.txt      |     1 +
+ .../logs/fit-01-e59b91c0/command.json              |    31 +
+ .../logs/fit-01-e59b91c0/execution.json            |    19 +
+ .../logs/fit-01-e59b91c0/metrics.json              | 11120 ++++++
+ .../logs/fit-01-e59b91c0/test_output.txt           |    43 +
+ .../logs/preflight-01-8d3f2107/command.json        |    31 +
+ .../logs/preflight-01-8d3f2107/execution.json      |    19 +
+ .../generic_tomography_checks.json                 |    68 +
+ .../local_geometry_checks.json                     |     5 +
+ .../logs/preflight-01-8d3f2107/metrics.json        |    61 +
+ .../synthetic_fit_checks.json                      |   108 +
+ .../preflight-01-8d3f2107/synthetic_model.json     |   218 +
+ .../logs/preflight-01-8d3f2107/test_output.txt     |    15 +
+ .../logs/tomography-01-84989b3f/command.json       |    31 +
+ .../logs/tomography-01-84989b3f/execution.json     |    19 +
+ .../logs/tomography-01-84989b3f/metrics.json       | 10609 +++++
+ .../logs/tomography-01-84989b3f/test_output.txt    |    14 +
+ workflow/outbox/MITS_DC_T003R/metrics.json         | 11120 ++++++
+ workflow/outbox/MITS_DC_T003R/prepared_plan.json   |  1699 +
+ workflow/outbox/MITS_DC_T003R/report.md            |    60 +
+ .../outbox/MITS_DC_T003R/resource_accounting.json  |   132 +
+ .../outbox/MITS_DC_T003R/scientific_state.json     | 11120 ++++++
+ workflow/outbox/MITS_DC_T003R/source_manifest.json |    22 +
+ .../outbox/MITS_DC_T003R/source_state_hashes.json  |    13 +
+ workflow/outbox/MITS_DC_T003R/state.json           |  2564 ++
+ workflow/outbox/MITS_DC_T003R/summary.json         |    77 +
+ .../MITS_DC_T003R/surface_sample_metadata.json     |    23 +
+ workflow/outbox/MITS_DC_T003R/task.md              |   434 +
+ .../outbox/MITS_DC_T003R/tomography_checks.csv     |   179 +
+ .../outbox/MITS_DC_T003R/tomography_points.csv     |   198 +
+ .../MITS_DC_T003R/tomography_train_validation.npz  |   Bin 0 -> 20362 bytes
+ workflow/outbox/MITS_DC_T003R/versions.json        |     7 +
+ .../COEFFICIENT_FUNCTION_FREEZE.json               |    38 +
+ .../DEPENDENCY_SELECTION_FREEZE.json               |   770 +
+ workflow/outbox/MITS_DC_T003R2/M7_G0.18_U-0.8.npz  |   Bin 0 -> 96395 bytes
+ workflow/outbox/MITS_DC_T003R2/M7_G0.18_U-1.5.npz  |   Bin 0 -> 96486 bytes
+ workflow/outbox/MITS_DC_T003R2/M7_G0.18_U0.0.npz   |   Bin 0 -> 96671 bytes
+ workflow/outbox/MITS_DC_T003R2/M7_G0.18_U0.8.npz   |   Bin 0 -> 96417 bytes
+ workflow/outbox/MITS_DC_T003R2/M7_G0.18_U1.7.npz   |   Bin 0 -> 96479 bytes
+ workflow/outbox/MITS_DC_T003R2/M7_geometry.npz     |   Bin 0 -> 77440 bytes
+ workflow/outbox/MITS_DC_T003R2/M8_G0.18_U-0.8.npz  |   Bin 0 -> 96554 bytes
+ workflow/outbox/MITS_DC_T003R2/M8_G0.18_U-1.5.npz  |   Bin 0 -> 96588 bytes
+ workflow/outbox/MITS_DC_T003R2/M8_G0.18_U0.0.npz   |   Bin 0 -> 96893 bytes
+ workflow/outbox/MITS_DC_T003R2/M8_G0.18_U0.8.npz   |   Bin 0 -> 96568 bytes
+ workflow/outbox/MITS_DC_T003R2/M8_G0.18_U1.7.npz   |   Bin 0 -> 96627 bytes
+ workflow/outbox/MITS_DC_T003R2/M8_geometry.npz     |   Bin 0 -> 77123 bytes
+ .../outbox/MITS_DC_T003R2/MANIFEST.sha256.json     |   132 +
+ workflow/outbox/MITS_DC_T003R2/PACKAGE_AUDIT.json  |    13 +
+ .../MITS_DC_T003R2/SPECTRAL_SPLIT_FREEZE.json      |  1589 +
+ workflow/outbox/MITS_DC_T003R2/STOP.json           |     5 +
+ .../outbox/MITS_DC_T003R2/baseline_hashes.json     |  1605 +
+ workflow/outbox/MITS_DC_T003R2/before/AGENTS.md    |   145 +
+ workflow/outbox/MITS_DC_T003R2/before/README.md    |   152 +
+ .../MITS_DC_T003R2/before/scripts/run_task.py      |   253 +
+ .../before/workflow/budget_ledger.csv              |   107 +
+ .../MITS_DC_T003R2/before/workflow/state.json      |  2564 ++
+ workflow/outbox/MITS_DC_T003R2/budget_ledger.csv   |   119 +
+ .../MITS_DC_T003R2/candidate_parameters.json       | 12862 +++++++
+ workflow/outbox/MITS_DC_T003R2/class_best.json     |   320 +
+ workflow/outbox/MITS_DC_T003R2/code_changes.diff   |  1224 +
+ .../outbox/MITS_DC_T003R2/code_changes/AGENTS.md   |   159 +
+ .../outbox/MITS_DC_T003R2/code_changes/README.md   |   161 +
+ .../code_changes/configs/MITS_DC_T003R2.json       |   243 +
+ .../docs/SPECTRAL_DEPENDENCY_SELECTION.md          |    29 +
+ .../scripts/package_mits_dc_dependencies.py        |   266 +
+ .../scripts/prepare_mits_dc_dependencies.py        |   103 +
+ .../code_changes/scripts/run_task.py               |   256 +
+ .../src/qgeom/mits_dc_dependencies_run.py          |   213 +
+ .../src/qgeom/spectral_dependencies.py             |   154 +
+ .../tests/test_mits_dc_dependencies.py             |   148 +
+ .../MITS_DC_T003R2/coefficient_spectral_test.csv   |     4 +
+ .../MITS_DC_T003R2/coefficient_surface_samples.csv |  6562 ++++
+ workflow/outbox/MITS_DC_T003R2/configuration.json  |   243 +
+ .../outbox/MITS_DC_T003R2/dataset_provenance.json  |   150 +
+ .../MITS_DC_T003R2/dependency_candidates.csv       |    67 +
+ .../outbox/MITS_DC_T003R2/dependency_selection.csv |     4 +
+ workflow/outbox/MITS_DC_T003R2/events.jsonl        |     7 +
+ .../executed_source/configs/MITS_DC_T003R2.json    |   243 +
+ .../scripts/prepare_mits_dc_dependencies.py        |   103 +
+ .../executed_source/scripts/run_support.py         |   126 +
+ .../executed_source/scripts/run_task.py            |   256 +
+ .../executed_source/src/qgeom/__init__.py          |     2 +
+ .../executed_source/src/qgeom/coefficient_table.py |   122 +
+ .../executed_source/src/qgeom/dc_features.py       |    49 +
+ .../executed_source/src/qgeom/geometry.py          |    72 +
+ .../executed_source/src/qgeom/kubo.py              |    53 +
+ .../src/qgeom/mits_dc_dependencies_run.py          |   213 +
+ .../executed_source/src/qgeom/mits_dc_model.py     |    20 +
+ .../src/qgeom/mits_dc_tomography_run.py            |   292 +
+ .../executed_source/src/qgeom/physics.py           |     8 +
+ .../src/qgeom/q1_discovery_model.py                |    24 +
+ .../executed_source/src/qgeom/q1_geometry.py       |    23 +
+ .../executed_source/src/qgeom/quadrature.py        |    14 +
+ .../executed_source/src/qgeom/spectral.py          |    18 +
+ .../src/qgeom/spectral_dependencies.py             |   154 +
+ .../executed_source/src/qgeom/spline_basis.py      |    40 +
+ .../executed_source/src/qgeom/tomography.py        |    43 +
+ .../tests/test_mits_dc_dependencies.py             |   148 +
+ .../workflow/inbox/MITS_DC_T003R2.md               |   390 +
+ .../MITS_DC_T003R2/frozen_dependency_model.json    |   635 +
+ .../outbox/MITS_DC_T003R2/git_status_after.txt     |   114 +
+ .../outbox/MITS_DC_T003R2/git_status_before.txt    |   105 +
+ .../MITS_DC_T003R2/global_response_errors.csv      |    11 +
+ .../MITS_DC_T003R2/incoming_handoff/HANDOFF.txt    |    10 +
+ .../incoming_handoff/MANIFEST_SHA256.json          |     7 +
+ .../MITS_DC_T003R2/incoming_handoff/METHOD_NOTE.md |    26 +
+ .../incoming_handoff/MITS_DC_T003R2_config.json    |    71 +
+ .../incoming_handoff/ONLINE_REVIEW_T003R.md        |    85 +
+ .../TASK_MITS_DC_T003R2_DEPENDENCY_SELECTION.md    |   390 +
+ .../MITS_DC_T003R2/invariance_diagnostics.csv      |     7 +
+ .../logs/controls-01-328a1594/command.json         |    25 +
+ .../logs/controls-01-328a1594/execution.json       |    19 +
+ .../logs/controls-01-328a1594/test_output.txt      |     1 +
+ .../logs/preflight-01-a47d4aeb/command.json        |    31 +
+ .../logs/preflight-01-a47d4aeb/execution.json      |    19 +
+ .../logs/preflight-01-a47d4aeb/metrics.json        |    76 +
+ .../synthetic_dependency_results.json              |  2420 ++
+ .../synthetic_frozen_model.json                    |   310 +
+ .../logs/preflight-01-a47d4aeb/test_output.txt     |    19 +
+ .../logs/selection-01-b868a1e6/command.json        |    31 +
+ .../logs/selection-01-b868a1e6/execution.json      |    19 +
+ .../logs/selection-01-b868a1e6/metrics.json        |  2400 ++
+ .../logs/selection-01-b868a1e6/test_output.txt     |    18 +
+ .../logs/spectral_test-01-3e2141c9/command.json    |    31 +
+ .../logs/spectral_test-01-3e2141c9/execution.json  |    19 +
+ .../logs/spectral_test-01-3e2141c9/metrics.json    |  3034 ++
+ .../logs/spectral_test-01-3e2141c9/test_output.txt |    19 +
+ .../logs/test_m7-01-2c3be157/command.json          |    31 +
+ .../logs/test_m7-01-2c3be157/execution.json        |    19 +
+ .../logs/test_m7-01-2c3be157/metrics.json          |  3216 ++
+ .../logs/test_m7-01-2c3be157/test_output.txt       |    18 +
+ .../logs/test_m8-01-dcc86375/command.json          |    31 +
+ .../logs/test_m8-01-dcc86375/execution.json        |    19 +
+ .../logs/test_m8-01-dcc86375/metrics.json          |  3426 ++
+ .../logs/test_m8-01-dcc86375/test_output.txt       |    56 +
+ workflow/outbox/MITS_DC_T003R2/metrics.json        |  3426 ++
+ .../package_mits_dc_tomography.py                  |   278 +
+ workflow/outbox/MITS_DC_T003R2/prepared_plan.json  |  1740 +
+ workflow/outbox/MITS_DC_T003R2/report.md           |    98 +
+ .../outbox/MITS_DC_T003R2/resource_accounting.json |   188 +
+ .../reused_evidence/SPECTRAL_SPLIT_FREEZE.json     |  1589 +
+ .../reused_evidence/all_candidate_coefficients.npz |   Bin 0 -> 51804 bytes
+ .../reused_evidence/candidate_model.json           |  1763 +
+ .../reused_evidence/coefficient_fit_path.csv       |    22 +
+ .../reused_evidence/configuration.json             |   274 +
+ .../reused_evidence/resource_accounting.json       |   132 +
+ .../reused_evidence/scientific_state.json          | 11120 ++++++
+ .../reused_evidence/source_manifest.json           |    22 +
+ .../reused_evidence/tomography_checks.csv          |   179 +
+ .../reused_evidence/tomography_points.csv          |   198 +
+ .../tomography_train_validation.npz                |   Bin 0 -> 20362 bytes
+ .../outbox/MITS_DC_T003R2/scientific_state.json    |  3426 ++
+ .../outbox/MITS_DC_T003R2/source_manifest.json     |    24 +
+ .../outbox/MITS_DC_T003R2/source_state_hashes.json |    15 +
+ .../outbox/MITS_DC_T003R2/spectral_test_points.csv |    20 +
+ .../MITS_DC_T003R2/spectral_test_predictions.npz   |   Bin 0 -> 1145 bytes
+ .../MITS_DC_T003R2/spectral_tomography_checks.csv  |    20 +
+ workflow/outbox/MITS_DC_T003R2/state.json          |  2820 ++
+ workflow/outbox/MITS_DC_T003R2/summary.json        |   148 +
+ .../MITS_DC_T003R2/surface_sample_metadata.json    |    22 +
+ workflow/outbox/MITS_DC_T003R2/task.md             |   390 +
+ .../MITS_DC_T003R2/tomography_spectral_final.npz   |   Bin 0 -> 3982 bytes
+ workflow/outbox/MITS_DC_T003R2/versions.json       |     7 +
+ .../outbox/MITS_DC_T003R2_return.validation.json   |    11 +
+ workflow/outbox/MITS_DC_T003R2_return.zip          |   Bin 0 -> 1885509 bytes
+ .../CONTINUOUS_COEFFICIENT_FREEZE.json             |    74 +
+ .../MITS_DC_T003R3/CONTINUOUS_POINT_MANIFEST.json  |  7152 ++++
+ .../CONTINUOUS_SELECTION_FREEZE.json               |  2516 ++
+ workflow/outbox/MITS_DC_T003R3/M10_G0.18_U-0.8.npz |   Bin 0 -> 96153 bytes
+ workflow/outbox/MITS_DC_T003R3/M10_G0.18_U-1.5.npz |   Bin 0 -> 96515 bytes
+ workflow/outbox/MITS_DC_T003R3/M10_G0.18_U0.0.npz  |   Bin 0 -> 96430 bytes
+ workflow/outbox/MITS_DC_T003R3/M10_G0.18_U0.8.npz  |   Bin 0 -> 96203 bytes
+ workflow/outbox/MITS_DC_T003R3/M10_G0.18_U1.7.npz  |   Bin 0 -> 96582 bytes
+ workflow/outbox/MITS_DC_T003R3/M10_geometry.npz    |   Bin 0 -> 77802 bytes
+ .../outbox/MITS_DC_T003R3/M10_spectrum_only.npz    |   Bin 0 -> 30277 bytes
+ workflow/outbox/MITS_DC_T003R3/M9_G0.18_U-0.8.npz  |   Bin 0 -> 96808 bytes
+ workflow/outbox/MITS_DC_T003R3/M9_G0.18_U-1.5.npz  |   Bin 0 -> 96837 bytes
+ workflow/outbox/MITS_DC_T003R3/M9_G0.18_U0.0.npz   |   Bin 0 -> 97019 bytes
+ workflow/outbox/MITS_DC_T003R3/M9_G0.18_U0.8.npz   |   Bin 0 -> 96559 bytes
+ workflow/outbox/MITS_DC_T003R3/M9_G0.18_U1.7.npz   |   Bin 0 -> 96886 bytes
+ workflow/outbox/MITS_DC_T003R3/M9_geometry.npz     |   Bin 0 -> 77500 bytes
+ .../outbox/MITS_DC_T003R3/M9_spectrum_only.npz     |   Bin 0 -> 30035 bytes
+ .../outbox/MITS_DC_T003R3/MANIFEST.sha256.json     |   140 +
+ workflow/outbox/MITS_DC_T003R3/PACKAGE_AUDIT.json  |    13 +
+ .../MITS_DC_T003R3/UNPRODUCED_ARTIFACTS.json       |     4 +
+ .../outbox/MITS_DC_T003R3/baseline_hashes.json     |  1752 +
+ workflow/outbox/MITS_DC_T003R3/before/AGENTS.md    |   159 +
+ workflow/outbox/MITS_DC_T003R3/before/README.md    |   161 +
+ .../MITS_DC_T003R3/before/scripts/run_task.py      |   256 +
+ .../before/workflow/budget_ledger.csv              |   119 +
+ .../MITS_DC_T003R3/before/workflow/state.json      |  2820 ++
+ workflow/outbox/MITS_DC_T003R3/budget_ledger.csv   |   133 +
+ .../MITS_DC_T003R3/candidate_parameters.json       | 38408 +++++++++++++++++++
+ workflow/outbox/MITS_DC_T003R3/code_changes.diff   |  1351 +
+ .../outbox/MITS_DC_T003R3/code_changes/AGENTS.md   |   173 +
+ .../outbox/MITS_DC_T003R3/code_changes/README.md   |   171 +
+ .../code_changes/configs/MITS_DC_T003R3.json       |   276 +
+ .../docs/CONTINUOUS_COEFFICIENT_FUNCTIONS.md       |    25 +
+ .../scripts/package_mits_dc_continuous.py          |   257 +
+ .../scripts/prepare_mits_dc_continuous.py          |    95 +
+ .../code_changes/scripts/run_task.py               |   259 +
+ .../src/qgeom/continuous_coefficients.py           |   142 +
+ .../code_changes/src/qgeom/continuous_sampling.py  |    55 +
+ .../src/qgeom/mits_dc_continuous_run.py            |   286 +
+ .../code_changes/tests/test_mits_dc_continuous.py  |   143 +
+ .../MITS_DC_T003R3/coefficient_validation.csv      |     4 +
+ workflow/outbox/MITS_DC_T003R3/configuration.json  |   276 +
+ .../outbox/MITS_DC_T003R3/continuous_points.csv    |   827 +
+ .../continuous_spectral_final_metrics.csv          |     4 +
+ .../outbox/MITS_DC_T003R3/dataset_provenance.json  |   167 +
+ workflow/outbox/MITS_DC_T003R3/events.jsonl        |    11 +
+ .../executed_source/configs/MITS_DC_T003R3.json    |   276 +
+ .../scripts/prepare_mits_dc_continuous.py          |    95 +
+ .../executed_source/scripts/run_support.py         |   126 +
+ .../executed_source/scripts/run_task.py            |   259 +
+ .../executed_source/src/qgeom/__init__.py          |     2 +
+ .../executed_source/src/qgeom/coefficient_table.py |   122 +
+ .../src/qgeom/continuous_coefficients.py           |   142 +
+ .../src/qgeom/continuous_sampling.py               |    55 +
+ .../executed_source/src/qgeom/dc_features.py       |    49 +
+ .../executed_source/src/qgeom/geometry.py          |    72 +
+ .../executed_source/src/qgeom/kubo.py              |    53 +
+ .../src/qgeom/mits_dc_continuous_run.py            |   286 +
+ .../executed_source/src/qgeom/mits_dc_model.py     |    20 +
+ .../src/qgeom/mits_dc_tomography_run.py            |   292 +
+ .../executed_source/src/qgeom/physics.py           |     8 +
+ .../src/qgeom/q1_discovery_model.py                |    24 +
+ .../executed_source/src/qgeom/q1_geometry.py       |    23 +
+ .../executed_source/src/qgeom/quadrature.py        |    14 +
+ .../executed_source/src/qgeom/spectral.py          |    18 +
+ .../executed_source/src/qgeom/spline_basis.py      |    40 +
+ .../executed_source/src/qgeom/tomography.py        |    43 +
+ .../tests/test_mits_dc_continuous.py               |   143 +
+ .../workflow/inbox/MITS_DC_T003R3.md               |   503 +
+ .../MITS_DC_T003R3/frozen_coefficient_samples.csv  |  3656 ++
+ .../MITS_DC_T003R3/frozen_continuous_model.json    |  2413 ++
+ .../outbox/MITS_DC_T003R3/git_status_after.txt     |   127 +
+ .../outbox/MITS_DC_T003R3/git_status_before.txt    |   117 +
+ .../MITS_DC_T003R3/global_response_errors.csv      |    11 +
+ .../MITS_DC_T003R3/incoming_handoff/HANDOFF.txt    |     9 +
+ .../incoming_handoff/MANIFEST_SHA256.json          |     7 +
+ .../MITS_DC_T003R3/incoming_handoff/METHOD_NOTE.md |    28 +
+ .../incoming_handoff/MITS_DC_T003R3_config.json    |   126 +
+ .../incoming_handoff/ONLINE_REVIEW_T003R2.md       |    97 +
+ .../TASK_MITS_DC_T003R3_CONTINUOUS_DOMAIN.md       |   503 +
+ .../logs/controls-01-c100f341/command.json         |    25 +
+ .../logs/controls-01-c100f341/execution.json       |    19 +
+ .../logs/controls-01-c100f341/test_output.txt      |     1 +
+ .../logs/fit-01-d54674de/command.json              |    31 +
+ .../logs/fit-01-d54674de/execution.json            |    19 +
+ .../logs/fit-01-d54674de/metrics.json              | 21075 ++++++++++
+ .../logs/fit-01-d54674de/test_output.txt           |    17 +
+ .../logs/preflight-01-d993130b/command.json        |    31 +
+ .../logs/preflight-01-d993130b/execution.json      |    19 +
+ .../logs/preflight-01-d993130b/metrics.json        |   809 +
+ .../preflight-01-d993130b/synthetic_model.json     |   238 +
+ .../synthetic_positive_results.json                |   378 +
+ .../synthetic_sign_results.json                    |   211 +
+ .../synthetic_tail_metrics.json                    |    11 +
+ .../logs/preflight-01-d993130b/test_output.txt     |    20 +
+ .../logs/spectral_test-01-c26bf93f/command.json    |    31 +
+ .../logs/spectral_test-01-c26bf93f/execution.json  |    19 +
+ .../logs/spectral_test-01-c26bf93f/metrics.json    | 27020 +++++++++++++
+ .../logs/spectral_test-01-c26bf93f/test_output.txt |    19 +
+ .../logs/test_m10-01-f10aea96/command.json         |    31 +
+ .../logs/test_m10-01-f10aea96/execution.json       |    19 +
+ .../logs/test_m10-01-f10aea96/metrics.json         | 27386 +++++++++++++
+ .../logs/test_m10-01-f10aea96/test_output.txt      |    17 +
+ .../logs/test_m9-01-d00a006f/command.json          |    31 +
+ .../logs/test_m9-01-d00a006f/execution.json        |    19 +
+ .../logs/test_m9-01-d00a006f/metrics.json          | 27195 +++++++++++++
+ .../logs/test_m9-01-d00a006f/test_output.txt       |    17 +
+ .../logs/tomography-01-d08e5c57/command.json       |    31 +
+ .../logs/tomography-01-d08e5c57/execution.json     |    19 +
+ .../logs/tomography-01-d08e5c57/metrics.json       | 19870 ++++++++++
+ .../logs/tomography-01-d08e5c57/test_output.txt    |    17 +
+ .../MITS_DC_T003R3/measured_coefficients.csv       |   827 +
+ workflow/outbox/MITS_DC_T003R3/metrics.json        | 27386 +++++++++++++
+ .../package_mits_dc_tomography.py                  |   278 +
+ workflow/outbox/MITS_DC_T003R3/prepared_plan.json  |  1897 +
+ workflow/outbox/MITS_DC_T003R3/report.md           |    94 +
+ .../outbox/MITS_DC_T003R3/resource_accounting.json |   216 +
+ .../DEPENDENCY_SELECTION_FREEZE.json               |   770 +
+ .../MITS_DC_T003R3/reused_evidence/events.jsonl    |     7 +
+ .../reused_evidence/resource_accounting.json       |   188 +
+ .../reused_evidence/tomography_checks.csv          |   179 +
+ .../tomography_train_validation.npz                |   Bin 0 -> 20362 bytes
+ .../reused_evidence/scientific_state.json          |  3426 ++
+ .../reused_evidence/source_manifest.json           |    24 +
+ .../reused_evidence/tomography_spectral_final.npz  |   Bin 0 -> 3982 bytes
+ .../outbox/MITS_DC_T003R3/scientific_state.json    | 27386 +++++++++++++
+ .../outbox/MITS_DC_T003R3/source_manifest.json     |    25 +
+ .../outbox/MITS_DC_T003R3/source_state_hashes.json |    15 +
+ .../MITS_DC_T003R3/spectral_final_predictions.json |   404 +
+ .../MITS_DC_T003R3/spectral_final_tomography.npz   |   Bin 0 -> 29463 bytes
+ .../MITS_DC_T003R3/spectrum_only_coverage.json     |   722 +
+ workflow/outbox/MITS_DC_T003R3/state.json          |  3440 ++
+ workflow/outbox/MITS_DC_T003R3/summary.json        |   180 +
+ workflow/outbox/MITS_DC_T003R3/task.md             |   503 +
+ .../outbox/MITS_DC_T003R3/tomography_checks.csv    |   827 +
+ .../MITS_DC_T003R3/train_validation_tomography.npz |   Bin 0 -> 95873 bytes
+ .../transform_smoothness_candidates.csv            |    49 +
+ .../MITS_DC_T003R3/validation_predictions.json     |   404 +
+ workflow/outbox/MITS_DC_T003R3/versions.json       |     7 +
+ .../outbox/MITS_DC_T003R3_return.validation.json   |    11 +
+ workflow/outbox/MITS_DC_T003R3_return.zip          |   Bin 0 -> 2695264 bytes
+ .../outbox/MITS_DC_T003R_return.validation.json    |    11 +
+ workflow/outbox/MITS_DC_T003R_return.zip           |   Bin 0 -> 758075 bytes
+ .../outbox/MITS_DC_T003_return.validation.json     |    88 +
+ workflow/outbox/MITS_DC_T003_return.zip            |   Bin 0 -> 4963673 bytes
+ .../outbox/Q1_2B_ID001/COEFFICIENT_FREEZE.json     |    33 +
+ workflow/outbox/Q1_2B_ID001/MANIFEST.sha256.json   |    86 +
+ workflow/outbox/Q1_2B_ID001/baseline_hashes.json   |   892 +
+ .../Q1_2B_ID001/before/workflow/budget_ledger.csv  |    59 +
+ .../outbox/Q1_2B_ID001/before/workflow/state.json  |  1912 +
+ workflow/outbox/Q1_2B_ID001/budget_ledger.csv      |    63 +
+ workflow/outbox/Q1_2B_ID001/cache_manifest.json    |   141 +
+ workflow/outbox/Q1_2B_ID001/case_metrics.csv       |    25 +
+ .../outbox/Q1_2B_ID001/coefficient_metrics.csv     |     5 +
+ workflow/outbox/Q1_2B_ID001/command.json           |    31 +
+ workflow/outbox/Q1_2B_ID001/conditioning.png       |   Bin 0 -> 62895 bytes
+ workflow/outbox/Q1_2B_ID001/configuration.json     |   800 +
+ .../outbox/Q1_2B_ID001/current_changes/AGENTS.md   |    84 +
+ .../outbox/Q1_2B_ID001/current_changes/README.md   |   116 +
+ .../current_changes/configs/Q1_2B_ID001.json       |   800 +
+ .../docs/ISOSPECTRAL_IDENTIFIABILITY.md            |    88 +
+ .../scripts/package_q1_identifiability.py          |   292 +
+ .../scripts/prepare_q1_identifiability.py          |   150 +
+ .../current_changes/scripts/run_task.py            |   220 +
+ .../src/qgeom/q1_identifiability.py                |   308 +
+ .../src/qgeom/q1_identifiability_post.py           |    80 +
+ .../src/qgeom/q1_isospectral_model.py              |    64 +
+ .../tests/test_q1_identifiability.py               |   103 +
+ .../current_changes/workflow/inbox/Q1_2B_ID001.md  |    43 +
+ .../Q1_2B_ID001/current_changes_manifest.json      |    14 +
+ workflow/outbox/Q1_2B_ID001/evaluation_plan.json   |  1614 +
+ workflow/outbox/Q1_2B_ID001/events.jsonl           |    17 +
+ .../executed_source/configs/Q1_2B_ID001.json       |   800 +
+ .../scripts/prepare_q1_identifiability.py          |   150 +
+ .../executed_source/scripts/run_support.py         |   126 +
+ .../executed_source/scripts/run_task.py            |   220 +
+ .../executed_source/src/qgeom/__init__.py          |     2 +
+ .../executed_source/src/qgeom/__main__.py          |    21 +
+ .../executed_source/src/qgeom/evidence.py          |   128 +
+ .../executed_source/src/qgeom/geometry.py          |     7 +
+ .../executed_source/src/qgeom/physics.py           |     8 +
+ .../executed_source/src/qgeom/q1_diagnostic.py     |    23 +
+ .../executed_source/src/qgeom/q1_discovery.py      |   224 +
+ .../executed_source/src/qgeom/q1_discovery_fit.py  |    61 +
+ .../src/qgeom/q1_discovery_geometry.py             |    34 +
+ .../src/qgeom/q1_discovery_model.py                |    24 +
+ .../executed_source/src/qgeom/q1_discovery_post.py |     7 +
+ .../executed_source/src/qgeom/q1_evaluate.py       |   421 +
+ .../executed_source/src/qgeom/q1_finaltest.py      |   246 +
+ .../executed_source/src/qgeom/q1_fit.py            |    23 +
+ .../executed_source/src/qgeom/q1_fit_evaluate.py   |   326 +
+ .../executed_source/src/qgeom/q1_function.py       |   215 +
+ .../executed_source/src/qgeom/q1_function_data.py  |   145 +
+ .../executed_source/src/qgeom/q1_function_model.py |   133 +
+ .../executed_source/src/qgeom/q1_function_post.py  |   105 +
+ .../executed_source/src/qgeom/q1_geometry.py       |    23 +
+ .../src/qgeom/q1_identifiability.py                |   308 +
+ .../src/qgeom/q1_identifiability_post.py           |    80 +
+ .../src/qgeom/q1_isospectral_model.py              |    64 +
+ .../executed_source/src/qgeom/q1_kernel.py         |    86 +
+ .../executed_source/src/qgeom/q1_neural.py         |   292 +
+ .../executed_source/src/qgeom/q1_neural_data.py    |    88 +
+ .../executed_source/src/qgeom/q1_neural_model.py   |    55 +
+ .../executed_source/src/qgeom/q1_neural_post.py    |    92 +
+ .../executed_source/src/qgeom/q1_refinement.py     |   211 +
+ .../executed_source/src/qgeom/q1_transfer.py       |   251 +
+ .../src/qgeom/q1_transfer_diagnostic.py            |    24 +
+ .../executed_source/src/qgeom/q1_transfer_model.py |    21 +
+ .../tests/test_q1_identifiability.py               |   103 +
+ .../executed_source/workflow/inbox/Q1_2B_ID001.md  |    43 +
+ workflow/outbox/Q1_2B_ID001/execution.json         |    19 +
+ workflow/outbox/Q1_2B_ID001/existing_files.diff    |    48 +
+ workflow/outbox/Q1_2B_ID001/git_status_after.txt   |    43 +
+ workflow/outbox/Q1_2B_ID001/git_status_before.txt  |    34 +
+ .../logs/controls-01-bbf60d72/command.json         |    25 +
+ .../logs/controls-01-bbf60d72/execution.json       |    19 +
+ .../logs/controls-01-bbf60d72/test_output.txt      |     1 +
+ .../logs/science-01-1bec5c26/command.json          |    31 +
+ .../logs/science-01-1bec5c26/execution.json        |    19 +
+ .../logs/science-01-1bec5c26/test_output.txt       |    30 +
+ workflow/outbox/Q1_2B_ID001/metrics.json           | 10312 +++++
+ workflow/outbox/Q1_2B_ID001/prepared_plan.json     |  1574 +
+ workflow/outbox/Q1_2B_ID001/recovery_transfer.png  |   Bin 0 -> 55722 bytes
+ workflow/outbox/Q1_2B_ID001/report.md              |   156 +
+ .../outbox/Q1_2B_ID001/resource_accounting.json    |    57 +
+ workflow/outbox/Q1_2B_ID001/sample_data.npz        |   Bin 0 -> 1641985 bytes
+ workflow/outbox/Q1_2B_ID001/source_manifest.json   |    40 +
+ workflow/outbox/Q1_2B_ID001/state.json             |  2195 ++
+ workflow/outbox/Q1_2B_ID001/task.md                |    43 +
+ workflow/outbox/Q1_2B_ID001/test_output.txt        |    30 +
+ workflow/outbox/Q1_2B_ID001_return.validation.json |    14 +
+ workflow/outbox/Q1_2B_ID001_return.zip             |   Bin 0 -> 2087502 bytes
+ workflow/outbox/Q1_2B_NN001/MANIFEST.json          |   342 +
+ workflow/outbox/Q1_2B_NN001/MODEL_FREEZE.json      |   611 +
+ workflow/outbox/Q1_2B_NN001/SYMBOLIC_FREEZE.json   |  3192 ++
+ .../administrative/package_q1_neural.py            |   371 +
+ workflow/outbox/Q1_2B_NN001/baseline_hashes.json   |   608 +
+ workflow/outbox/Q1_2B_NN001/before/AGENTS.md       |    45 +
+ workflow/outbox/Q1_2B_NN001/before/README.md       |    90 +
+ workflow/outbox/Q1_2B_NN001/before/pyproject.toml  |    23 +
+ .../outbox/Q1_2B_NN001/before/scripts/run_task.py  |   206 +
+ .../Q1_2B_NN001/before/workflow/budget_ledger.csv  |    49 +
+ .../outbox/Q1_2B_NN001/before/workflow/state.json  |  1559 +
+ .../outbox/Q1_2B_NN001/before/workspace_AGENTS.md  |    17 +
+ workflow/outbox/Q1_2B_NN001/budget_ledger.csv      |    53 +
+ workflow/outbox/Q1_2B_NN001/cache_manifest.json    |   375 +
+ workflow/outbox/Q1_2B_NN001/cache_metadata/H1.json |   495 +
+ workflow/outbox/Q1_2B_NN001/cache_metadata/H2.json |   495 +
+ workflow/outbox/Q1_2B_NN001/cache_metadata/H3.json |   495 +
+ workflow/outbox/Q1_2B_NN001/cache_metadata/H4.json |   495 +
+ workflow/outbox/Q1_2B_NN001/cache_metadata/H5.json |   495 +
+ workflow/outbox/Q1_2B_NN001/cache_metadata/H6.json |   495 +
+ .../outbox/Q1_2B_NN001/cache_metadata/NN_H10.json  |   468 +
+ .../outbox/Q1_2B_NN001/cache_metadata/NN_H9.json   |   468 +
+ workflow/outbox/Q1_2B_NN001/case_metrics.csv       |    25 +
+ workflow/outbox/Q1_2B_NN001/changes.diff           |  1682 +
+ .../outbox/Q1_2B_NN001/coefficient_samples.csv     |  8193 ++++
+ workflow/outbox/Q1_2B_NN001/command.json           |    31 +
+ .../outbox/Q1_2B_NN001/control_probe/command.json  |    25 +
+ .../Q1_2B_NN001/control_probe/execution.json       |    19 +
+ .../Q1_2B_NN001/control_probe/test_output.txt      |     1 +
+ workflow/outbox/Q1_2B_NN001/evaluation_plan.json   |   748 +
+ workflow/outbox/Q1_2B_NN001/evaluation_plan.sha256 |     1 +
+ workflow/outbox/Q1_2B_NN001/events.jsonl           |    31 +
+ .../executed_source/configs/Q1_2B_NN001.json       |   213 +
+ .../executed_source/scripts/prepare_q1_neural.py   |    71 +
+ .../executed_source/scripts/run_support.py         |   126 +
+ .../executed_source/scripts/run_task.py            |   209 +
+ .../executed_source/src/qgeom/__init__.py          |     2 +
+ .../executed_source/src/qgeom/__main__.py          |    21 +
+ .../executed_source/src/qgeom/evidence.py          |   128 +
+ .../executed_source/src/qgeom/geometry.py          |     7 +
+ .../executed_source/src/qgeom/physics.py           |     8 +
+ .../executed_source/src/qgeom/q1_diagnostic.py     |    23 +
+ .../executed_source/src/qgeom/q1_discovery.py      |   224 +
+ .../executed_source/src/qgeom/q1_discovery_fit.py  |    61 +
+ .../src/qgeom/q1_discovery_geometry.py             |    34 +
+ .../src/qgeom/q1_discovery_model.py                |    24 +
+ .../executed_source/src/qgeom/q1_discovery_post.py |     7 +
+ .../executed_source/src/qgeom/q1_evaluate.py       |   421 +
+ .../executed_source/src/qgeom/q1_finaltest.py      |   246 +
+ .../executed_source/src/qgeom/q1_fit.py            |    23 +
+ .../executed_source/src/qgeom/q1_fit_evaluate.py   |   326 +
+ .../executed_source/src/qgeom/q1_geometry.py       |    23 +
+ .../executed_source/src/qgeom/q1_kernel.py         |    86 +
+ .../executed_source/src/qgeom/q1_neural.py         |   292 +
+ .../executed_source/src/qgeom/q1_neural_data.py    |    88 +
+ .../executed_source/src/qgeom/q1_neural_model.py   |    55 +
+ .../executed_source/src/qgeom/q1_neural_post.py    |    92 +
+ .../executed_source/src/qgeom/q1_refinement.py     |   211 +
+ .../executed_source/src/qgeom/q1_transfer.py       |   251 +
+ .../src/qgeom/q1_transfer_diagnostic.py            |    24 +
+ .../executed_source/src/qgeom/q1_transfer_model.py |    21 +
+ .../executed_source/tests/test_q1_neural.py        |   120 +
+ .../executed_source/workflow/inbox/Q1_2B_NN001.md  |   106 +
+ workflow/outbox/Q1_2B_NN001/execution.json         |    19 +
+ workflow/outbox/Q1_2B_NN001/git_status_after.txt   |    17 +
+ workflow/outbox/Q1_2B_NN001/git_status_before.txt  |     2 +
+ workflow/outbox/Q1_2B_NN001/metrics.json           |  4984 +++
+ .../outbox/Q1_2B_NN001/neural_coefficients.png     |   Bin 0 -> 240310 bytes
+ workflow/outbox/Q1_2B_NN001/neural_response.png    |   Bin 0 -> 65322 bytes
+ workflow/outbox/Q1_2B_NN001/neural_weights.npz     |   Bin 0 -> 11501 bytes
+ workflow/outbox/Q1_2B_NN001/prepared_plan.json     |   715 +
+ .../outbox/Q1_2B_NN001/project_context/AGENTS.md   |    57 +
+ .../outbox/Q1_2B_NN001/project_context/README.md   |   100 +
+ .../project_context/docs/NEURAL_PILOT.md           |   138 +
+ .../Q1_2B_NN001/project_context/pyproject.toml     |    24 +
+ .../project_context/workspace_AGENTS.md            |    20 +
+ workflow/outbox/Q1_2B_NN001/provenance.json        |   145 +
+ workflow/outbox/Q1_2B_NN001/report.md              |   210 +
+ .../outbox/Q1_2B_NN001/resource_accounting.json    |    50 +
+ workflow/outbox/Q1_2B_NN001/source_manifest.json   |    33 +
+ workflow/outbox/Q1_2B_NN001/state.json             |  1720 +
+ .../outbox/Q1_2B_NN001/symbolic_candidates.csv     |   185 +
+ workflow/outbox/Q1_2B_NN001/test_output.txt        |    31 +
+ workflow/outbox/Q1_2B_NN001/training_history.json  |   560 +
+ workflow/outbox/Q1_2B_NN001/training_scales.json   |    26 +
+ workflow/outbox/Q1_2B_NN001_return.validation.json |    21 +
+ workflow/outbox/Q1_2B_NN001_return.zip             |   Bin 0 -> 1547482 bytes
+ workflow/outbox/Q1_2B_NN002/MANIFEST.json          |   693 +
+ workflow/outbox/Q1_2B_NN002/MODEL_FREEZE.json      |   118 +
+ workflow/outbox/Q1_2B_NN002/baseline_hashes.json   |   706 +
+ .../Q1_2B_NN002/before/workflow/budget_ledger.csv  |    53 +
+ .../outbox/Q1_2B_NN002/before/workflow/state.json  |  1720 +
+ workflow/outbox/Q1_2B_NN002/budget_ledger.csv      |    59 +
+ workflow/outbox/Q1_2B_NN002/cache_manifest.json    |  1140 +
+ workflow/outbox/Q1_2B_NN002/case_metrics.csv       |   333 +
+ workflow/outbox/Q1_2B_NN002/changes.diff           |  3336 ++
+ .../outbox/Q1_2B_NN002/coefficient_comparison.png  |   Bin 0 -> 298755 bytes
+ .../outbox/Q1_2B_NN002/coefficient_samples.csv     | 10625 +++++
+ workflow/outbox/Q1_2B_NN002/command.json           |    31 +
+ workflow/outbox/Q1_2B_NN002/configuration.json     |  1980 +
+ .../outbox/Q1_2B_NN002/current_changes/AGENTS.md   |    71 +
+ .../outbox/Q1_2B_NN002/current_changes/README.md   |   108 +
+ .../current_changes/configs/Q1_2B_NN002.json       |  1980 +
+ .../current_changes/docs/FUNCTION_COMPARISON.md    |    83 +
+ .../current_changes/scripts/audit_q1_function.py   |    78 +
+ .../current_changes/scripts/package_q1_function.py |   279 +
+ .../current_changes/scripts/prepare_q1_function.py |   102 +
+ .../current_changes/scripts/run_task.py            |   217 +
+ .../current_changes/src/qgeom/q1_function.py       |   215 +
+ .../current_changes/src/qgeom/q1_function_data.py  |   145 +
+ .../current_changes/src/qgeom/q1_function_model.py |   133 +
+ .../current_changes/src/qgeom/q1_function_post.py  |   105 +
+ .../current_changes/tests/test_q1_function.py      |   102 +
+ .../current_changes/workflow/inbox/Q1_2B_NN002.md  |    11 +
+ .../Q1_2B_NN002/datasets/F1_s0_mm_samples.npz      |   Bin 0 -> 67926 bytes
+ .../Q1_2B_NN002/datasets/F1_s0_mp_samples.npz      |   Bin 0 -> 67917 bytes
+ .../Q1_2B_NN002/datasets/F1_s0_xm_samples.npz      |   Bin 0 -> 57204 bytes
+ .../Q1_2B_NN002/datasets/F1_s0_xp_samples.npz      |   Bin 0 -> 57145 bytes
+ .../Q1_2B_NN002/datasets/F1_s0_ym_samples.npz      |   Bin 0 -> 57113 bytes
+ .../Q1_2B_NN002/datasets/F1_s0_yp_samples.npz      |   Bin 0 -> 57085 bytes
+ .../Q1_2B_NN002/datasets/F1_s0_zero_samples.npz    |   Bin 0 -> 55006 bytes
+ .../Q1_2B_NN002/datasets/F1_s1_mm_samples.npz      |   Bin 0 -> 67920 bytes
+ .../Q1_2B_NN002/datasets/F1_s1_mp_samples.npz      |   Bin 0 -> 67908 bytes
+ .../Q1_2B_NN002/datasets/F1_s1_xm_samples.npz      |   Bin 0 -> 57253 bytes
+ .../Q1_2B_NN002/datasets/F1_s1_xp_samples.npz      |   Bin 0 -> 57230 bytes
+ .../Q1_2B_NN002/datasets/F1_s1_ym_samples.npz      |   Bin 0 -> 57204 bytes
+ .../Q1_2B_NN002/datasets/F1_s1_yp_samples.npz      |   Bin 0 -> 57187 bytes
+ .../Q1_2B_NN002/datasets/F1_s1_zero_samples.npz    |   Bin 0 -> 55137 bytes
+ .../Q1_2B_NN002/datasets/F2_s0_mm_samples.npz      |   Bin 0 -> 68041 bytes
+ .../Q1_2B_NN002/datasets/F2_s0_mp_samples.npz      |   Bin 0 -> 68063 bytes
+ .../Q1_2B_NN002/datasets/F2_s0_xm_samples.npz      |   Bin 0 -> 57372 bytes
+ .../Q1_2B_NN002/datasets/F2_s0_xp_samples.npz      |   Bin 0 -> 57277 bytes
+ .../Q1_2B_NN002/datasets/F2_s0_ym_samples.npz      |   Bin 0 -> 57263 bytes
+ .../Q1_2B_NN002/datasets/F2_s0_yp_samples.npz      |   Bin 0 -> 57255 bytes
+ .../Q1_2B_NN002/datasets/F2_s0_zero_samples.npz    |   Bin 0 -> 55264 bytes
+ .../Q1_2B_NN002/datasets/F2_s1_mm_samples.npz      |   Bin 0 -> 68043 bytes
+ .../Q1_2B_NN002/datasets/F2_s1_mp_samples.npz      |   Bin 0 -> 68115 bytes
+ .../Q1_2B_NN002/datasets/F2_s1_xm_samples.npz      |   Bin 0 -> 57357 bytes
+ .../Q1_2B_NN002/datasets/F2_s1_xp_samples.npz      |   Bin 0 -> 57378 bytes
+ .../Q1_2B_NN002/datasets/F2_s1_ym_samples.npz      |   Bin 0 -> 57323 bytes
+ .../Q1_2B_NN002/datasets/F2_s1_yp_samples.npz      |   Bin 0 -> 57316 bytes
+ .../Q1_2B_NN002/datasets/F2_s1_zero_samples.npz    |   Bin 0 -> 55321 bytes
+ .../Q1_2B_NN002/datasets/F3_s0_mm_samples.npz      |   Bin 0 -> 68044 bytes
+ .../Q1_2B_NN002/datasets/F3_s0_mp_samples.npz      |   Bin 0 -> 68026 bytes
+ .../Q1_2B_NN002/datasets/F3_s0_xm_samples.npz      |   Bin 0 -> 57315 bytes
+ .../Q1_2B_NN002/datasets/F3_s0_xp_samples.npz      |   Bin 0 -> 57309 bytes
+ .../Q1_2B_NN002/datasets/F3_s0_ym_samples.npz      |   Bin 0 -> 57148 bytes
+ .../Q1_2B_NN002/datasets/F3_s0_yp_samples.npz      |   Bin 0 -> 57122 bytes
+ .../Q1_2B_NN002/datasets/F3_s0_zero_samples.npz    |   Bin 0 -> 55167 bytes
+ .../Q1_2B_NN002/datasets/F3_s1_mm_samples.npz      |   Bin 0 -> 68015 bytes
+ .../Q1_2B_NN002/datasets/F3_s1_mp_samples.npz      |   Bin 0 -> 68001 bytes
+ .../Q1_2B_NN002/datasets/F3_s1_xm_samples.npz      |   Bin 0 -> 57324 bytes
+ .../Q1_2B_NN002/datasets/F3_s1_xp_samples.npz      |   Bin 0 -> 57314 bytes
+ .../Q1_2B_NN002/datasets/F3_s1_ym_samples.npz      |   Bin 0 -> 57162 bytes
+ .../Q1_2B_NN002/datasets/F3_s1_yp_samples.npz      |   Bin 0 -> 57174 bytes
+ .../Q1_2B_NN002/datasets/F3_s1_zero_samples.npz    |   Bin 0 -> 55173 bytes
+ .../Q1_2B_NN002/datasets/F4_s0_mm_samples.npz      |   Bin 0 -> 68026 bytes
+ .../Q1_2B_NN002/datasets/F4_s0_mp_samples.npz      |   Bin 0 -> 68007 bytes
+ .../Q1_2B_NN002/datasets/F4_s0_xm_samples.npz      |   Bin 0 -> 57247 bytes
+ .../Q1_2B_NN002/datasets/F4_s0_xp_samples.npz      |   Bin 0 -> 57235 bytes
+ .../Q1_2B_NN002/datasets/F4_s0_ym_samples.npz      |   Bin 0 -> 57125 bytes
+ .../Q1_2B_NN002/datasets/F4_s0_yp_samples.npz      |   Bin 0 -> 57075 bytes
+ .../Q1_2B_NN002/datasets/F4_s0_zero_samples.npz    |   Bin 0 -> 55114 bytes
+ .../Q1_2B_NN002/datasets/F4_s1_mm_samples.npz      |   Bin 0 -> 67977 bytes
+ .../Q1_2B_NN002/datasets/F4_s1_mp_samples.npz      |   Bin 0 -> 68039 bytes
+ .../Q1_2B_NN002/datasets/F4_s1_xm_samples.npz      |   Bin 0 -> 57213 bytes
+ .../Q1_2B_NN002/datasets/F4_s1_xp_samples.npz      |   Bin 0 -> 57249 bytes
+ .../Q1_2B_NN002/datasets/F4_s1_ym_samples.npz      |   Bin 0 -> 57152 bytes
+ .../Q1_2B_NN002/datasets/F4_s1_yp_samples.npz      |   Bin 0 -> 57187 bytes
+ .../Q1_2B_NN002/datasets/F4_s1_zero_samples.npz    |   Bin 0 -> 55192 bytes
+ .../Q1_2B_NN002/datasets/F5_s0_mm_samples.npz      |   Bin 0 -> 68063 bytes
+ .../Q1_2B_NN002/datasets/F5_s0_mp_samples.npz      |   Bin 0 -> 68030 bytes
+ .../Q1_2B_NN002/datasets/F5_s0_xm_samples.npz      |   Bin 0 -> 57443 bytes
+ .../Q1_2B_NN002/datasets/F5_s0_xp_samples.npz      |   Bin 0 -> 57386 bytes
+ .../Q1_2B_NN002/datasets/F5_s0_ym_samples.npz      |   Bin 0 -> 57322 bytes
+ .../Q1_2B_NN002/datasets/F5_s0_yp_samples.npz      |   Bin 0 -> 57248 bytes
+ .../Q1_2B_NN002/datasets/F5_s0_zero_samples.npz    |   Bin 0 -> 55249 bytes
+ .../Q1_2B_NN002/datasets/F7_s0_mm_samples.npz      |   Bin 0 -> 67923 bytes
+ .../Q1_2B_NN002/datasets/F7_s0_mp_samples.npz      |   Bin 0 -> 67953 bytes
+ .../Q1_2B_NN002/datasets/F7_s0_xm_samples.npz      |   Bin 0 -> 57154 bytes
+ .../Q1_2B_NN002/datasets/F7_s0_xp_samples.npz      |   Bin 0 -> 57172 bytes
+ .../Q1_2B_NN002/datasets/F7_s0_ym_samples.npz      |   Bin 0 -> 57084 bytes
+ .../Q1_2B_NN002/datasets/F7_s0_yp_samples.npz      |   Bin 0 -> 57134 bytes
+ .../Q1_2B_NN002/datasets/F7_s0_zero_samples.npz    |   Bin 0 -> 55081 bytes
+ .../Q1_2B_NN002/datasets/F8_s0_mm_samples.npz      |   Bin 0 -> 67986 bytes
+ .../Q1_2B_NN002/datasets/F8_s0_mp_samples.npz      |   Bin 0 -> 68005 bytes
+ .../Q1_2B_NN002/datasets/F8_s0_xm_samples.npz      |   Bin 0 -> 57329 bytes
+ .../Q1_2B_NN002/datasets/F8_s0_xp_samples.npz      |   Bin 0 -> 57331 bytes
+ .../Q1_2B_NN002/datasets/F8_s0_ym_samples.npz      |   Bin 0 -> 57169 bytes
+ .../Q1_2B_NN002/datasets/F8_s0_yp_samples.npz      |   Bin 0 -> 57124 bytes
+ .../Q1_2B_NN002/datasets/F8_s0_zero_samples.npz    |   Bin 0 -> 55125 bytes
+ .../outbox/Q1_2B_NN002/datasets/H1_samples.npz     |   Bin 0 -> 68019 bytes
+ .../outbox/Q1_2B_NN002/datasets/H2_samples.npz     |   Bin 0 -> 68086 bytes
+ .../outbox/Q1_2B_NN002/datasets/H3_samples.npz     |   Bin 0 -> 68006 bytes
+ .../outbox/Q1_2B_NN002/datasets/H4_samples.npz     |   Bin 0 -> 67955 bytes
+ .../outbox/Q1_2B_NN002/datasets/H5_samples.npz     |   Bin 0 -> 68058 bytes
+ .../outbox/Q1_2B_NN002/datasets/H6_samples.npz     |   Bin 0 -> 67901 bytes
+ workflow/outbox/Q1_2B_NN002/evaluation_plan.json   |  2618 ++
+ workflow/outbox/Q1_2B_NN002/events.jsonl           |    26 +
+ .../executed_source/configs/Q1_2B_NN002.json       |  1980 +
+ .../executed_source/scripts/prepare_q1_function.py |   102 +
+ .../executed_source/scripts/run_support.py         |   126 +
+ .../executed_source/scripts/run_task.py            |   212 +
+ .../executed_source/src/qgeom/__init__.py          |     2 +
+ .../executed_source/src/qgeom/__main__.py          |    21 +
+ .../executed_source/src/qgeom/evidence.py          |   128 +
+ .../executed_source/src/qgeom/geometry.py          |     7 +
+ .../executed_source/src/qgeom/physics.py           |     8 +
+ .../executed_source/src/qgeom/q1_diagnostic.py     |    23 +
+ .../executed_source/src/qgeom/q1_discovery.py      |   224 +
+ .../executed_source/src/qgeom/q1_discovery_fit.py  |    61 +
+ .../src/qgeom/q1_discovery_geometry.py             |    34 +
+ .../src/qgeom/q1_discovery_model.py                |    24 +
+ .../executed_source/src/qgeom/q1_discovery_post.py |     7 +
+ .../executed_source/src/qgeom/q1_evaluate.py       |   421 +
+ .../executed_source/src/qgeom/q1_finaltest.py      |   246 +
+ .../executed_source/src/qgeom/q1_fit.py            |    23 +
+ .../executed_source/src/qgeom/q1_fit_evaluate.py   |   326 +
+ .../executed_source/src/qgeom/q1_function.py       |   215 +
+ .../executed_source/src/qgeom/q1_function_data.py  |   145 +
+ .../executed_source/src/qgeom/q1_function_model.py |   133 +
+ .../executed_source/src/qgeom/q1_function_post.py  |   105 +
+ .../executed_source/src/qgeom/q1_geometry.py       |    23 +
+ .../executed_source/src/qgeom/q1_kernel.py         |    86 +
+ .../executed_source/src/qgeom/q1_neural.py         |   292 +
+ .../executed_source/src/qgeom/q1_neural_data.py    |    88 +
+ .../executed_source/src/qgeom/q1_neural_model.py   |    55 +
+ .../executed_source/src/qgeom/q1_neural_post.py    |    92 +
+ .../executed_source/src/qgeom/q1_refinement.py     |   211 +
+ .../executed_source/src/qgeom/q1_transfer.py       |   251 +
+ .../src/qgeom/q1_transfer_diagnostic.py            |    24 +
+ .../executed_source/src/qgeom/q1_transfer_model.py |    21 +
+ .../executed_source/tests/test_q1_function.py      |    95 +
+ .../executed_source/workflow/inbox/Q1_2B_NN002.md  |    11 +
+ workflow/outbox/Q1_2B_NN002/execution.json         |    19 +
+ .../outbox/Q1_2B_NN002/fresh_test_summary.json     |   114 +
+ workflow/outbox/Q1_2B_NN002/git_status_before.txt  |    20 +
+ workflow/outbox/Q1_2B_NN002/metrics.json           | 27464 +++++++++++++
+ .../outbox/Q1_2B_NN002/multkan_1103_history.json   |    93 +
+ .../outbox/Q1_2B_NN002/multkan_1103_weights.npz    |   Bin 0 -> 5213 bytes
+ .../outbox/Q1_2B_NN002/multkan_2207_history.json   |    93 +
+ .../outbox/Q1_2B_NN002/multkan_2207_weights.npz    |   Bin 0 -> 5207 bytes
+ .../outbox/Q1_2B_NN002/multkan_3301_history.json   |    93 +
+ .../outbox/Q1_2B_NN002/multkan_3301_weights.npz    |   Bin 0 -> 5203 bytes
+ workflow/outbox/Q1_2B_NN002/prepared_plan.json     |  2581 ++
+ workflow/outbox/Q1_2B_NN002/provenance.json        |    93 +
+ workflow/outbox/Q1_2B_NN002/report.md              |   191 +
+ .../outbox/Q1_2B_NN002/resource_accounting.json    |    74 +
+ .../outbox/Q1_2B_NN002/response_comparison.png     |   Bin 0 -> 59199 bytes
+ .../Q1_2B_NN002/saved_source_audit/audit.json      |    17 +
+ .../Q1_2B_NN002/saved_source_audit/command.json    |    24 +
+ .../Q1_2B_NN002/saved_source_audit/execution.json  |    19 +
+ .../Q1_2B_NN002/saved_source_audit/test_output.txt |     9 +
+ workflow/outbox/Q1_2B_NN002/source_manifest.json   |    37 +
+ workflow/outbox/Q1_2B_NN002/spline_weights.npz     |   Bin 0 -> 4119 bytes
+ workflow/outbox/Q1_2B_NN002/state.json             |  1912 +
+ workflow/outbox/Q1_2B_NN002/task.md                |    11 +
+ workflow/outbox/Q1_2B_NN002/test_output.txt        |    48 +
+ workflow/outbox/Q1_2B_NN002/training_history.png   |   Bin 0 -> 63827 bytes
+ workflow/outbox/Q1_2B_NN002/training_scales.json   |    82 +
+ workflow/outbox/Q1_2B_NN002_return.validation.json |    12 +
+ workflow/outbox/Q1_2B_NN002_return.zip             |   Bin 0 -> 8053189 bytes
+ workflow/state.json                                |  2002 +-
+ 1428 files changed, 931956 insertions(+), 2155 deletions(-)

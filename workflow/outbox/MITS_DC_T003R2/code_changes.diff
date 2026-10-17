@@ -1,0 +1,1224 @@
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -143,3 +143,17 @@
+ The saved 81x81 coefficient samples describe an unaccepted candidate only.
+ Preserve this STOP, every prior return and the cumulative ledger. No retuning,
+ rerun, next task, final-data exposure, training, symbolic work or push is authorized.
++
++## Automatic spectral-dependency revision (T003R2)
++
++Wen authorized MITS_DC_T003R2 via mits_dc_t003r2_handoff.zip. Read live state
++and docs/SPECTRAL_DEPENDENCY_SELECTION.md. The generic selector reused all
++178 train/validation tomography rows and the full-2D path. Selection and the
++19-point spectral coefficient test passed, with dependencies xi_plus, xi_minus,
++and both selected from data for C_plus, C_minus and C_g respectively. Both
++freeze files are preserved. The task FAILED global transfer: nine of ten
++M7/M8 blocks exceed 1%, with 57.70755% equal-block RMS (limit <0.5%).
++M7/M8 and all 19 spectral-final targets are now exposed; they are never fresh
++tests after retuning. Preserve all failures, prior returns, models, freezes and
++cumulative accounting. No next task, retuning, rerun, symbolic distillation,
++neural training, source-formula comparison, push or merge is authorized.
+--- a/README.md
++++ b/README.md
+@@ -150,3 +150,12 @@
+ See [the method and limits](docs/COEFFICIENT_TOMOGRAPHY.md) and
+ [the complete return](workflow/outbox/MITS_DC_T003R/report.md). Preserve the
+ failed result; no further experiment is authorized.
++
++## Latest dependency-selection revision
++
++MITS_DC_T003R2 automatically selected which raw energies each coefficient uses.
++Validation and the reserved spectral coefficient test passed, but frozen M7/M8
++response prediction FAILED: 57.70755% equal-block RMS and nine failing blocks.
++The two intermediate freezes are preserved; M7/M8 and the spectral-final points
++are now exposed. See [method and limits](docs/SPECTRAL_DEPENDENCY_SELECTION.md)
++and [the return](workflow/outbox/MITS_DC_T003R2/report.md). No next task is authorized.
+--- a/scripts/run_task.py
++++ b/scripts/run_task.py
+@@ -19,6 +19,9 @@
+ 
+ 
+ TASKS = {
++    'MITS_DC_T003R2': dict(task_seconds=65, command_seconds=30, project_seconds=600,
++                     repair_cycles=2, ticket_hash='820313c0ff8d9a807983d33f81e1bea588c4bff34fba6dda742d7408cebf5b8b',
++                     test_pattern='test_mits_dc_dependencies.py', plot_script=None, stages=['preflight', 'selection', 'spectral_test', 'test_m7', 'test_m8']),
+     'MITS_DC_T003R': dict(task_seconds=95, command_seconds=30, project_seconds=600,
+                      repair_cycles=2, ticket_hash='390f2c1a863c19dcd953440b2afbd3c7b45a6a665eeab5976fd602ef1e2cd75b',
+                      test_pattern='test_mits_dc_tomography.py', plot_script=None, stages=['preflight', 'tomography', 'fit', 'spectral_test', 'diagnostics', 'test_m7', 'test_m8']),
+--- /dev/null
++++ b/scripts/prepare_mits_dc_dependencies.py
+@@ -0,0 +1,103 @@
++"""Authorize T003R2 and verify reusable evidence; standard-library only."""
++import csv
++import hashlib
++import importlib.metadata as md
++import json
++from pathlib import Path
++import platform
++import shutil
++import subprocess
++import sys
++import zipfile
++
++ROOT=Path(__file__).resolve().parents[1]; TASK='MITS_DC_T003R2'; WORK=ROOT/'workflow/work'/TASK
++ARCHIVE=Path('D:/downloads D/mits_dc_t003r2_handoff.zip')
++MUTABLE=['AGENTS.md','README.md','scripts/run_task.py','workflow/state.json','workflow/budget_ledger.csv']
++def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
++def read(p): return json.loads(p.read_text(encoding='utf-8'))
++def write(p,v):
++    p.parent.mkdir(parents=True,exist_ok=True); p.write_text(json.dumps(v,indent=2,allow_nan=False)+'\n',encoding='utf-8')
++
++def main():
++    state=read(ROOT/'workflow/state.json')
++    assert TASK not in state['authorized_task_ids'] and not WORK.exists(),'Reuse existing attempt'
++    with (ROOT/'workflow/budget_ledger.csv').open(newline='',encoding='utf-8') as f: ledger=list(csv.DictReader(f))
++    starts=[r['command_id'] for r in ledger if r['status']=='STARTED']; ends=[r for r in ledger if r['status']!='STARTED']
++    assert sorted(starts)==sorted(r['command_id'] for r in ends) and len(starts)==len(set(starts))
++    assert not state['unreconciled_runs'] and not any(r['task_id']==TASK for r in ledger)
++    prior=state['cumulative_numerical_subprocess_seconds']
++    assert abs(sum(float(r['elapsed_seconds']) for r in ends)-prior)<1e-8
++    assert state['project_numerical_ceiling_seconds']==600 and 600-prior>=65
++    assert not (ROOT/'workflow/work/runner.lock').exists()
++    parent=ROOT/'workflow/outbox/MITS_DC_T003R'; manifest=read(parent/'MANIFEST.sha256.json')
++    for name,digest in manifest.items(): assert sha(parent/name)==digest,name
++    parent_zip=ROOT/'workflow/outbox/MITS_DC_T003R_return.zip'
++    assert sha(parent_zip)=='b560c825ffc0ed2b04e4d4a40f24966e8e759c0089bee8032736f38edd6705e2'
++    source=read(parent/'source_manifest.json')
++    for name,digest in source.items():
++        if name!='scripts/run_task.py': assert sha(ROOT/name)==digest,name
++    branch=state['branches']['MITS_DC']
++    assert not branch['final_response_feature_exposure'] and not branch['spectral_final_exposure']
++    assert branch['reserved_final_models']==['M7','M8']
++    oldcfg=read(parent/'configuration.json')
++    with zipfile.ZipFile(ARCHIVE) as archive:
++        files={Path(n).name:archive.read(n) for n in archive.namelist() if not n.endswith('/')}
++    incoming_manifest=json.loads(files['MANIFEST_SHA256.json'])
++    for name,digest in incoming_manifest.items(): assert hashlib.sha256(files[name]).hexdigest()==digest,name
++    cfg=json.loads(files['MITS_DC_T003R2_config.json'])
++    assert cfg['lambda_s']==oldcfg['spline']['lambda_s']
++    assert [cfg['domains'][n] for n in oldcfg['spectral_coordinates']]==[oldcfg['spectral_filter'][n] for n in oldcfg['spectral_coordinates']]
++    cfg.update(spectral_names=oldcfg['spectral_coordinates'],coefficient_names=oldcfg['coefficient_names'],
++        class_names=['CONST','XI_PLUS','XI_MINUS','FULL_2D'],structures=oldcfg['structures'],
++        temperature=.15,gamma=.18,grid_N=64,quadrature=oldcfg['quadrature'],
++        models=[p for p in oldcfg['models'] if p['id'] in ('M7','M8')],
++        jet_templates=oldcfg['jet_templates'],jet_subsets=oldcfg['jet_subsets'],
++        tomography=oldcfg['tomography'],tomography_near_zero_norm=oldcfg['tomography_near_zero_norm'],
++        solver=oldcfg['solver'],epsilon_C=oldcfg['epsilon_C'],near_zero_absolute_rms_max=1e-6,
++        selection_hierarchy=['fewest raw coordinates','minimum validation relative L2','fewest parameters','larger lambda for exact ties'],
++        class_selection='Minimum validation relative L2 among finite candidates with retained augmented-design condition <=1e4 and KKT<1e-10; exact ties prefer larger lambda',
++        invariance='All exposed train/validation rows; group by exact coordinate; population std; unweighted RMS over groups with >=2 rows; normalized by global coefficient RMS (floor 1e-30)',
++        full_2d_reuse='Reuse all 21 provenance-matched T003R full-2D path records and 7 physical coefficient tensors; apply new eligibility and class-selection rules without refitting',
++        phases=['preflight','selection','spectral_test','test_m7','test_m8'],
++        final_check_timing='Evaluate the prescribed five blocks per model, retain all errors, and check all ten final thresholds at the end of M8; no selection or refit after exposure',
++        surface_samples=oldcfg['surface_samples'])
++    cfg['surface_samples']=dict(cfg['surface_samples'],timing='Only after coefficient-function freeze',interpretation='Frozen functions with gap>1 physical mask')
++    versions=dict(python=sys.version,platform=platform.platform(),**{n:md.version(n) for n in ('numpy','scipy','matplotlib')})
++    WORK.mkdir(parents=True)
++    paths=subprocess.check_output(['git','ls-files','--cached','--others','--exclude-standard','-z'],cwd=ROOT).decode().split('\0')
++    baseline={p:sha(ROOT/p) for p in paths if p and (ROOT/p).is_file()}; write(WORK/'baseline_hashes.json',baseline)
++    for name in MUTABLE:
++        dst=WORK/'before'/name; dst.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(ROOT/name,dst)
++    (WORK/'git_status_before.txt').write_text(subprocess.check_output(['git','status','--short'],cwd=ROOT,text=True),encoding='utf-8')
++    incoming=ROOT/'workflow/inbox/mits_dc_t003r2_handoff'; incoming.mkdir(exist_ok=False)
++    for name,data in files.items(): (incoming/name).write_bytes(data)
++    ticket=ROOT/f'workflow/inbox/{TASK}.md'; ticket.write_bytes(files['TASK_MITS_DC_T003R2_DEPENDENCY_SELECTION.md'])
++    write(ROOT/f'configs/{TASK}.json',cfg)
++    shutil.copy2(parent/'SPECTRAL_SPLIT_FREEZE.json',WORK/'SPECTRAL_SPLIT_FREEZE.json')
++    runner=ROOT/'scripts/run_task.py'; code=runner.read_text(encoding='utf-8'); assert f"'{TASK}':" not in code
++    entry=f"    '{TASK}': dict(task_seconds=65, command_seconds=30, project_seconds=600,\n                     repair_cycles=2, ticket_hash='{sha(ticket)}',\n                     test_pattern='test_mits_dc_dependencies.py', plot_script=None, stages={cfg['phases']!r}),\n"
++    runner.write_text(code.replace('TASKS = {\n','TASKS = {\n'+entry,1),encoding='utf-8')
++    reused_names=['tomography_train_validation.npz','tomography_points.csv','SPECTRAL_SPLIT_FREEZE.json',
++        'all_candidate_coefficients.npz','coefficient_fit_path.csv','candidate_model.json','scientific_state.json',
++        'source_manifest.json','configuration.json','resource_accounting.json','tomography_checks.csv']
++    plan=dict(task_id=TASK,config=cfg,config_sha256=sha(ROOT/f'configs/{TASK}.json'),ticket_sha256=sha(ticket),
++        archive_sha256=sha(ARCHIVE),parent_archive_sha256=sha(parent_zip),prior_budget=prior,versions=versions,
++        reused_files={name:dict(path=(parent/name).relative_to(ROOT).as_posix(),sha256=sha(parent/name)) for name in reused_names},
++        split_sha256=sha(WORK/'SPECTRAL_SPLIT_FREEZE.json'),
++        protected_sha256={p:h for p,h in baseline.items() if p not in MUTABLE and p.startswith(('src/qgeom/','tests/','configs/','workflow/outbox/'))},
++        base_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
++        existing_attempt=False,authorization='User implement this authorizes forwarded T003R2 only; no checkpoint promotion.',
++        instruction_precedence='Current DC/spectral ticket supersedes historical absorption/finite-difference restrictions for this task only.',
++        source_boundary='No source formula or prior sparse coefficients used; no source-blind claim because historical exposure exists.')
++    write(WORK/'prepared_plan.json',plan)
++    state['state_version']+=1; state['active_task_id']=TASK; state['authorized_task_ids'].append(TASK)
++    state['scientific_status']='AUTHORIZED_NOT_EXECUTED'
++    state['per_task_consumption'][TASK]=dict(numerical_subprocess_seconds=0,scientific_attempts=0,repair_cycles_consumed=0,
++        task_limit_seconds=65,command_limit_seconds=30,repair_cycle_limit=2,remaining_seconds=65,status='AUTHORIZED_NOT_EXECUTED')
++    state['decision_history'].append(dict(date='2026-10-17',actor='Wen',task_id=TASK,decision='AUTHORIZE_FORWARDED_T003R2_ONLY',
++        ticket_sha256=sha(ticket),archive_sha256=plan['archive_sha256']))
++    write(ROOT/'workflow/state.json',state)
++    print(json.dumps(dict(task_id=TASK,prior_seconds=prior,task_limit=65,verified_parent_files=len(manifest),
++                         reused_tomography_points=178,reused_full_2d_coefficient_path_results=21),indent=2))
++
++if __name__=='__main__': main()
+--- /dev/null
++++ b/scripts/package_mits_dc_dependencies.py
+@@ -0,0 +1,266 @@
++"""Return T003R2 saved evidence without further fitting or physics computation."""
++import csv
++import difflib
++import hashlib
++import json
++from pathlib import Path
++import re
++import shutil
++import subprocess
++import zipfile
++from package_mits_dc_tomography import read,sha,write,copy,table,saved_npy
++
++ROOT=Path(__file__).resolve().parents[1]; TASK='MITS_DC_T003R2'
++WORK=ROOT/'workflow/work'/TASK; OUT=ROOT/'workflow/outbox'/TASK
++
++def main():
++    archive=OUT.with_name(TASK+'_return.zip')
++    assert not OUT.exists() and not archive.exists(),'Preserve an existing return'
++    plan=read(WORK/'prepared_plan.json'); m=read(WORK/'scientific_state.json')
++    state=read(ROOT/'workflow/state.json'); before=read(WORK/'before/workflow/state.json')
++    assert m['status']=='FAILED' and m['stop_reason']=='Required check failed: final_response_acceptance'
++    assert m['raw_train_validation_labels']==0 and m['raw_spectral_final_labels']==152 and m['raw_global_blocks']==10
++    assert len(m['response_errors'])==10 and len(m['coefficient_spectral_test'])==3
++    assert all(r['passed'] for r in m['coefficient_spectral_test'])
++    assert sum(r['passed'] for r in m['response_errors'])==1
++    for name,digest in plan['protected_sha256'].items(): assert sha(ROOT/name)==digest,name
++    for name,record in plan['reused_files'].items(): assert sha(ROOT/record['path'])==record['sha256'],name
++    sources=read(WORK/'source_manifest.json')
++    for name,digest in sources.items(): assert sha(ROOT/name)==sha(WORK/'executed_source'/name)==digest,name
++    for name,key in [('DEPENDENCY_SELECTION_FREEZE.json','dependency_freeze_sha256'),('COEFFICIENT_FUNCTION_FREEZE.json','coefficient_freeze_sha256')]:
++        assert sha(WORK/name)==m[key]
++        assert read(WORK/name)['model_sha256']==sha(WORK/'frozen_dependency_model.json')
++    assert sha(WORK/'SPECTRAL_SPLIT_FREEZE.json')==plan['split_sha256']
++    events=m['events']; names=[r['event'] for r in events]
++    assert names.index('DEPENDENCY_SELECTION_FROZEN')<names.index('SPECTRAL_FINAL_EXPOSURE_START')<names.index('COEFFICIENT_FUNCTION_FROZEN')<names.index('FINAL_TEST_EXPOSURE_START')
++    assert [r['model'] for r in events if r['event']=='FINAL_TEST_EXPOSURE_START']==['M7','M8']
++    ledger_path=ROOT/'workflow/budget_ledger.csv'
++    assert ledger_path.read_bytes().startswith((WORK/'before/workflow/budget_ledger.csv').read_bytes())
++    with ledger_path.open(newline='',encoding='utf-8') as f: ledger=list(csv.DictReader(f))
++    starts=[r['command_id'] for r in ledger if r['status']=='STARTED']; ends=[r for r in ledger if r['status']!='STARTED']
++    assert sorted(starts)==sorted(r['command_id'] for r in ends) and len(starts)==len(set(starts))
++    rows=[r for r in ends if r['task_id']==TASK]
++    spent=state['per_task_consumption'][TASK]['numerical_subprocess_seconds']; total=state['cumulative_numerical_subprocess_seconds']
++    assert abs(sum(float(r['elapsed_seconds']) for r in ends)-total)<1e-8
++    assert abs(total-before['cumulative_numerical_subprocess_seconds']-spent)<1e-8
++    assert spent<=65 and total<=600 and all(float(r['elapsed_seconds'])<=30 for r in rows)
++    tests=[]
++    for row in rows:
++        folder=ROOT/json.loads(row['notes'])['output']; log=(folder/'test_output.txt').read_text(encoding='utf-8')
++        def count(pattern):
++            match=re.search(pattern,log); return int(match.group(1)) if match else 0
++        ran=count(r'Ran (\d+) tests'); skipped=count(r'skipped=(\d+)'); failed=count(r'failures=(\d+)'); errors=count(r'errors=(\d+)')
++        tests.append(dict(attempt=row['attempt_id'],status=row['status'],run=ran,skipped=skipped,failed=failed,errors=errors,passed=ran-skipped-failed-errors))
++    accounting=dict(task_seconds=spent,task_limit=65,project_seconds=total,project_limit=600,
++        prior_project_seconds=plan['prior_budget'],task_remaining_seconds=65-spent,project_remaining_seconds=600-total,
++        command_limit=30,threads=2,workers=1,repair_cycles=state['per_task_consumption'][TASK]['repair_cycles_consumed'],
++        peak_working_set_bytes=max(int(r['peak_memory_bytes']) for r in rows if r['peak_memory_bytes']),tests=tests,commands=rows,
++        ai_usage='Unavailable; no token count invented',
++        accounting_definition='All numerical/test subprocess wall time including control and failed acceptance stage; standard-library editing/serialization/hashing excluded.')
++    excluded=[r for r in m['dependency_candidates'] if not r['eligible']]
++    summary=dict(task_id=TASK,status='FAILED',reason=m['stop_reason'],dependency_selection=m['dependency_selection'],
++        coefficient_spectral_test=m['coefficient_spectral_test'],final_summary=m['final_summary'],
++        global_blocks_passed=sum(r['passed'] for r in m['response_errors']),global_blocks_failed=sum(not r['passed'] for r in m['response_errors']),
++        dependency_candidates=len(m['dependency_candidates']),excluded_candidates=len(excluded),
++        reused_tomography_points=178,reused_raw_labels=1424,regenerated_train_validation_labels=0,
++        reused_full_2d_coefficient_path_results=21,new_constant_coefficient_estimates=3,new_univariate_coefficient_path_results=42,
++        spectral_final_exposed=True,spectral_final_points=19,M7_M8_exposed=True,
++        dependency_freeze_valid=True,coefficient_function_freeze_valid=True,global_transfer_passed=False,
++        source_answer_used=False,source_blind_claim=False,scientifically_accepted=False,
++        numeric_checks_passed=sum(r['passed'] for r in m['checks']),numeric_checks_failed=sum(not r['passed'] for r in m['checks']))
++    selected='\n'.join(f"| {r['coefficient']} | {r['dependency_class']} | {r['lambda_s']:.0e} | {100*r['relative_l2']:.9f}% | {r['retained_condition']:.9g} |" for r in m['dependency_selection'])
++    spectral='\n'.join(f"| {r['coefficient']} | {100*r['relative_l2']:.9f}% | {r['absolute_rms']:.12g} | PASS |" for r in m['coefficient_spectral_test'])
++    global_rows='\n'.join(f"| {r['model']} | {r['mu']:.1f} | {100*r['relative_l2']:.9f}% | {r['absolute_rms']:.12g} | {'PASS' if r['passed'] else 'FAIL'} |" for r in m['response_errors'])
++    invariance='\n'.join(f"| {r['coefficient']} | {r['fixed_coordinate']} | {r['repeated_groups']} | {r['max_within_group_range']:.12g} | {r['rms_within_group_std']:.12g} | {r['normalized_dispersion']:.12g} |" for r in m['invariance'])
++    commands='\n'.join("& 'C:/Users/goose/AppData/Local/Programs/Python/Python313/python.exe' -B scripts/run_task.py --task MITS_DC_T003R2 --phase "+r['attempt_id'].rsplit('-',1)[0] for r in rows)
++    report=f'''# MITS_DC_T003R2 return — version 1.0
++
++Status: **FAILED — frozen global-Hamiltonian response test.** The generic spectral-dependency selector is implemented and its train/validation and reserved spectral-coefficient gates passed. The frozen functions fail transfer to M7/M8: nine of ten blocks exceed the strict 1% limit, and equal-block RMS relative L2 is **{100*m['final_summary']['equal_block_rms']:.9f}%** against <0.5%. No retuning or post-exposure refit occurred. Stop for review.
++
++## Selected raw-coordinate dependencies
++
++Every coefficient received the same four candidate classes. No output was preassigned to a coordinate.
++
++| Coefficient | Selected class | lambda_s | Validation relative L2 | Retained design condition |
++|---|---|---:|---:|---:|
++{selected}
++
++All three selected classes pass the unchanged <1% validation threshold. The C_g selection reuses the existing T003R FULL_2D result at lambda=1e-6; the earlier lambda=1e-7 candidate is ineligible under the new <=1e4 condition limit. There are 66 coefficient/candidate records: three constants, 42 univariate path results, and 21 reused full-2D path results. All {len(excluded)} excluded candidates remain in `dependency_candidates.csv` with reasons. The seven exact nonconstant smoothness values are unchanged.
++
++Per class, selection minimizes validation relative L2 among eligible candidates. Across acceptable classes, the hierarchy is fewest raw coordinates, smallest validation relative L2, fewest parameters, then larger lambda for exact ties. Constants have one parameter and no smoothness parameter; finite constants are always numerically eligible. No empirical invariance statistic enters selection.
++
++## Data reuse and generic implementation
++
++All 178 T003R train/validation coefficient rows and 1,424 raw matrix labels were reused after provenance checks. No train/validation label or tomography inversion was regenerated. All 94 files in the T003R return were verified, as was its archive SHA-256 `b560c825ffc0ed2b04e4d4a40f24966e8e759c0089bee8032736f38edd6705e2`. The prior failed return and STOP remain unchanged. The copied spectral split is byte-identical, with 142 train, 36 validation, and 19 spectral-final points.
++
++The existing full-2D coefficient tensors and path diagnostics were also reused: their data order, training RMS, asinh warp, fixed knots/domains, cubic 18x18 basis, second-difference penalty, solver and source hashes match this task. The new condition/selection rules were applied to those saved results without refitting. New univariate models use the unchanged generic `SmoothCoefficientTableModel`, cubic 18-function bases, asinh(xi/0.18), and their respective fixed domains. All fits retain training-only RMS scaling and physical-unit restoration, no centering, intercept, extra ridge, or source-derived coordinates. The numerical condition is that of the retained singular subspace of the augmented design, including the penalty for positive lambda. Normal-equation/KKT residuals and parameter counts are recorded.
++
++`spectral_dependencies.py` extends the generic coefficient-table layer with subset enumeration, selection, invariance diagnostics and serialization. `DependencyCoefficientModel.coefficient(name, **raw_coordinates)` sends only the frozen dependency tuple to its spline. Unused declared coordinates do not affect prediction or domain validation; missing required and unknown coordinates are rejected. Coefficient names and dependency sets come from configuration, not Mitscherling-specific conditionals. `mits_dc_dependencies_run.py` handles reuse, freezes, exposure and the unchanged raw Kubo/geometry backends.
++
++## Empirical invariance (exposed rows only)
++
++| Coefficient | Fixed coordinate | Repeated groups | Max within-group range | RMS within-group std | Normalized dispersion |
++|---|---|---:|---:|---:|---:|
++{invariance}
++
++Dispersion uses population standard deviations within exact-equal-coordinate groups with at least two rows, then an unweighted RMS over such groups. Normalization uses the global RMS over the 178 exposed coefficient values. These finite-table diagnostics support the selected dependency structure but are not a proof of exact independence.
++
++## Reserved spectral coefficient test
++
++The dependency freeze was written before any of the 19 reserved coefficient targets were measured. The unchanged eight-jet raw Kubo/projector pipeline then generated 152 new local labels. Every reserved tomography rank, condition, reconstruction and independent-subset check passed. No refitting occurred.
++
++| Coefficient | Spectral-final relative L2 | Absolute RMS | Gate (<2%) |
++|---|---:|---:|---|
++{spectral}
++
++All reference norms are outside the preexisting near-zero branch. Both `DEPENDENCY_SELECTION_FREEZE.json` and `COEFFICIENT_FUNCTION_FREEZE.json` are valid records of the gates actually passed; their continued existence does **not** mean global transfer passed. The dependency freeze includes chosen classes/lambdas, knots, domains, warp, scales, coefficient arrays, data/split hashes and source hashes. `events.jsonl` records the ordering and immutable exposure.
++
++`coefficient_surface_samples.csv` contains 81x81 samples of the frozen coefficient functions and the gap>1 physical-domain mask, generated only after the coefficient-function freeze. Outside that mask, the rectangular spline values have no physical validation claim. These functions passed the finite spectral test but failed the subsequent global test.
++
++## Frozen M7/M8 response test
++
++Both global Hamiltonians were unchanged from their reserved specifications. Settings: N=64, T=0.15, Gamma=0.18, mu=-1.5,-0.8,0,0.8,1.7, GL160 on [-4,4], e=hbar=k_B=1. Raw energies and the accepted spectral-projector metric backend supply the same three structures. Predictions use the frozen coefficients in the fixed order C_plus, C_minus, C_g. The matrix-resolvent labels remain independent of this decomposition. Errors are relative L2 over each block's 4,096 pointwise Yxx samples, not integrated-response errors.
++
++| Model | mu | Relative L2 | Absolute RMS | Gate (<1%) |
++|---|---:|---:|---:|---|
++{global_rows}
++
++Equal-block RMS relative L2: {100*m['final_summary']['equal_block_rms']:.9f}%; worst block: {100*m['final_summary']['worst_block']:.9f}%. One block passes and nine fail. As specified in the configuration before execution, all ten frozen blocks were retained and the global acceptance check ran at the end of M8. The M7 stage's process pass means its five evaluations completed, not that its response accuracy passed. The failed final acceptance test and traceback are preserved. M7/M8 are permanently exposed and cannot be used as fresh tests after retuning.
++
++## Tests, reproduction and budget
++
++Twelve preflight tests passed, covering first/second-coordinate selection, a genuine interaction requiring both coordinates, constant selection, unused-coordinate invariance, frozen serialization, stability exclusion, reserved-data gates, unchanged T003R tomography integrity and source boundaries, and diagnostic grouping. Synthetic functions are unrelated to Mitscherling. Later stages check saved evidence without repeating those fixtures. Across five test processes: {sum(t['passed'] for t in tests)} passing executions, {sum(t['skipped'] for t in tests)} intentional skips, one scientific acceptance failure, no test errors. Recorded numerical checks: {summary['numeric_checks_passed']} pass, {summary['numeric_checks_failed']} fail. No repair cycle was consumed.
++
++Actually executed commands from the canonical repository:
++
++```powershell
++{commands}
++```
++
++The final command returned exit code 1 with `Required check failed: final_response_acceptance`. Exact argv, thread environment, timeout, stdout/stderr, elapsed time and exit status are under `logs/`. These commands document the executed reproduction path; guards deliberately refuse replay in the current stopped workspace. A separately authorized clean reconstruction would require the saved config, reused evidence and executed-source snapshot. All measured data and fitted parameters needed for reviewing this return are included; regeneration is unnecessary.
++
++Task use: **{spent:.9f}/65 s**. Prior project use: {plan['prior_budget']:.9f} s. Cumulative use: **{total:.9f}/600 s**; remaining project allowance {600-total:.9f} s. All commands stayed below 30 s, using two numerical threads, one worker and no GPU. Remaining allowance is not authorization for another fit. All failed and control subprocess time is included in the append-only ledger. AI interaction usage is unavailable and not invented.
++
++Versions/configuration, source/parent/data/split/state/ledger hashes, Git before/after status, task-local code diff, both freezes, raw datasets and saved test output are included. Git base is `{plan['base_commit']}`; the preexisting dirty repository was preserved. No dependency installs, source-formula lookup, neural training, symbolic regression, push, merge or next task occurred.
++
++## Interpretation and remaining uncertainties
++
++The data support numerical identification of the sampled coefficients and automatic selection of their raw-variable dependencies. Small aggregate errors on the fixed 36-point validation and 19-point spectral test do not establish accurate coefficient interpolation over all spectra visited by full Hamiltonians. The global failure is decisive for this ticket. Absolute block errors are included because relative errors can be sensitive to small response norms; this does not excuse or change the thresholds. The source of the transfer error has not been isolated by an additional calculation, and no new diagnostic experiment was run after failure.
++
++This is not a symbolic identity, analytical proof, source-blind discovery, or accepted general formula. The supplied online review is external guidance, not a substitute for the local measurements. Historical source exposure prevents a source-blind claim, although no published final formula or T001/T002 fitted constants entered this learner. Preserve the passed intermediate gates and failed final test together. Return for review and stop; no symbolic distillation or further task is authorized.
++'''
++    # Package only saved numerical evidence; no scientific library is imported here.
++    OUT.mkdir(); shutil.copytree(WORK/'executed_source',OUT/'executed_source'); shutil.copytree(WORK/'before',OUT/'before')
++    for p in WORK.iterdir():
++        if p.is_file(): copy(p,OUT/p.name)
++    for row in rows:
++        folder=ROOT/json.loads(row['notes'])['output']; shutil.copytree(folder,OUT/'logs'/folder.name)
++    for name,record in plan['reused_files'].items(): copy(ROOT/record['path'],OUT/'reused_evidence'/name)
++    shutil.copytree(ROOT/'workflow/inbox/mits_dc_t003r2_handoff',OUT/'incoming_handoff')
++    copy(ROOT/f'configs/{TASK}.json',OUT/'configuration.json'); copy(ROOT/f'workflow/inbox/{TASK}.md',OUT/'task.md')
++    copy(WORK/'scientific_state.json',OUT/'metrics.json'); write(OUT/'summary.json',summary)
++    write(OUT/'versions.json',plan['versions']); write(OUT/'resource_accounting.json',accounting)
++    with zipfile.ZipFile(WORK/'tomography_spectral_final.npz') as data:
++        ids,_=saved_npy(data,'point_ids'); values,shape=saved_npy(data,'coefficients'); coordinates,_=saved_npy(data,'spectral')
++    assert shape==(19,3)
++    point_rows=[dict(point_id=pid,xi_plus=coordinates[2*i],xi_minus=coordinates[2*i+1],
++        **{n:values[3*i+j] for j,n in enumerate(plan['config']['coefficient_names'])}) for i,pid in enumerate(ids)]
++    table(OUT/'spectral_test_points.csv',point_rows,list(point_rows[0]))
++    dataset_manifest={p.name:dict(sha256=sha(p),bytes=p.stat().st_size) for p in WORK.glob('*.npz')}
++    write(OUT/'dataset_provenance.json',dict(generated=dataset_manifest,reused=plan['reused_files'],
++        global_arrays=dict(spectral=[4096],structures=[4096,3],target=[4096],prediction=[4096]),
++        spectral_tomography_arrays=dict(point_ids=[19],spectral=[19,2],structures=[19,8,3],labels=[19,8],coefficients=[19,3],subset_coefficients=[19,2,3]),
++        raw_train_validation_labels_regenerated=0,full_2d_refits=0))
++    state['state_version']+=1; state['scientific_status']='FAILED'; state['latest_return_path']=f'workflow/outbox/{TASK}/report.md'
++    state['repository_version_or_hash']='sha256:'+sha(WORK/'source_manifest.json')
++    state['current_summary']='MITS_DC_T003R2 dependency selection and spectral coefficient tests passed; frozen M7/M8 transfer FAILED (57.70755% equal-block RMS, 9/10 blocks fail). Both freezes preserved. Spectral-final and M7/M8 now exposed. Stop for review.'
++    state['per_task_consumption'][TASK].update(status='FAILED',tests_passed=sum(t['passed'] for t in tests),tests_failed=1,
++        tests_skipped=sum(t['skipped'] for t in tests),numeric_checks_passed=summary['numeric_checks_passed'],numeric_checks_failed=1,
++        reused_tomography_points=178,reused_full_2d_path_results=21,dependency_candidate_records=66,
++        new_train_validation_labels=0,new_spectral_final_labels=152,final_test_evaluations=10,scientific_failure=m['stop_reason'])
++    state['branches']['MITS_DC']=dict(task_id=TASK,status='FAILED',scientifically_accepted=False,prior_task_record=state['branches']['MITS_DC'],
++        functional_method='coefficient tomography, generic raw-variable dependency selection, smooth coefficient learning',
++        dependency_selection=m['dependency_selection'],coefficient_spectral_test=m['coefficient_spectral_test'],final_summary=m['final_summary'],
++        coefficient_function_frozen=True,global_transfer_passed=False,reserved_final_models=[],
++        previously_exposed_models=['M1','M2','M3','M4','M5','M6','M7','M8'],final_response_feature_exposure=True,
++        spectral_final_exposure=True,spectral_final_point_ids=ids,source_answer_comparison=False,report=f'workflow/outbox/{TASK}/report.md',
++        exposure_log=f'workflow/outbox/{TASK}/events.jsonl',exposure_sha256=sha(WORK/'events.jsonl'))
++    state['measured_evidence_by_task'][TASK]=dict(report=f'workflow/outbox/{TASK}/report.md',status='FAILED',scientifically_accepted=False,
++        dependency_gate_passed=True,spectral_gate_passed=True,global_transfer_passed=False,final_models_exposed=['M7','M8'])
++    state.setdefault('exposure_records_by_task',{})[TASK]=dict(spectral_point_ids=ids,global_models=['M7','M8'],
++        fresh_for_subsequently_retuned_models=False,events_sha256=sha(WORK/'events.jsonl'))
++    state['decision_history'].append(dict(date='2026-10-17',actor='local_executor',task_id=TASK,
++        decision='RETURN_FAILED_GLOBAL_TRANSFER_WITH_INTERMEDIATE_FREEZES_PRESERVED',numerical_seconds=spent,cumulative_seconds=total,
++        parameters_retuned=False,exposed_models=['M7','M8'],spectral_final_points=19))
++    write(ROOT/'workflow/state.json',state); copy(ROOT/'workflow/state.json',OUT/'state.json'); copy(ledger_path,OUT/'budget_ledger.csv')
++    (OUT/'report.md').write_text(report,encoding='utf-8')
++    write(OUT/'source_state_hashes.json',dict(base_commit=plan['base_commit'],incoming_archive_sha256=plan['archive_sha256'],
++        ticket_sha256=plan['ticket_sha256'],configuration_sha256=plan['config_sha256'],split_sha256=plan['split_sha256'],
++        source_manifest_sha256=sha(WORK/'source_manifest.json'),parent_archive_sha256=plan['parent_archive_sha256'],
++        dependency_freeze_sha256=m['dependency_freeze_sha256'],coefficient_freeze_sha256=m['coefficient_freeze_sha256'],
++        state_before_sha256=sha(WORK/'before/workflow/state.json'),state_after_sha256=sha(ROOT/'workflow/state.json'),
++        ledger_before_sha256=sha(WORK/'before/workflow/budget_ledger.csv'),ledger_after_sha256=sha(ledger_path)))
++    doc='''# Automatic spectral dependency selection (T003R2)
++
++The generic selector compares constant, first-coordinate, second-coordinate,
++and full two-coordinate spline classes for every coefficient. It reuses the
++T003R measured table and full-2D path, with a retained design condition <=1e4.
++Among validation-acceptable classes it chooses fewest raw coordinates, then
++validation error, parameter count and larger smoothness for exact ties.
++
++The data selected C_plus(xi_plus), C_minus(xi_minus), and C_g(xi_plus,xi_minus).
++Validation errors were 0.138417555%, 0.028427487%, and 0.918710140%; reserved
++spectral errors were 0.047764728%, 0.016962181%, and 0.369767774%. Both freezes
++were written before the next reserved evaluation and remain valid records.
++
++The task nevertheless FAILED frozen M7/M8 transfer: nine of ten blocks exceed
++1%, with 57.707548783% equal-block RMS against <0.5%. The functions are not an
++accepted general response formula. Both Hamiltonians and the 19 spectral-final
++points are exposed and cannot be fresh tests after retuning. No parameters or
++thresholds were changed after exposure; all errors and datasets are preserved.
++
++Read workflow/outbox/MITS_DC_T003R2/report.md for the complete evidence, exact
++commands, provenance and limits. The new generic module is spectral_dependencies.py,
++using the unchanged coefficient-table spline and tomography modules. Common API:
++model.coefficient(name, **raw_coordinates), model.predict(spectral), save/load.
++Only each coefficient's frozen coordinates reach its spline; irrelevant declared
++coordinates are ignored. This is functional variable selection, not selection
++over supplied energy functions. No neural or symbolic method is introduced.
++
++Do not rerun the completed stages, bypass STOP, refit exposed tests, or start
++symbolic distillation. Return for review; no next task is authorized.
++'''
++    (ROOT/'docs/SPECTRAL_DEPENDENCY_SELECTION.md').write_text(doc,encoding='utf-8')
++    with (ROOT/'AGENTS.md').open('a',encoding='utf-8') as f:
++        f.write('''\n## Automatic spectral-dependency revision (T003R2)\n\nWen authorized MITS_DC_T003R2 via mits_dc_t003r2_handoff.zip. Read live state\nand docs/SPECTRAL_DEPENDENCY_SELECTION.md. The generic selector reused all\n178 train/validation tomography rows and the full-2D path. Selection and the\n19-point spectral coefficient test passed, with dependencies xi_plus, xi_minus,\nand both selected from data for C_plus, C_minus and C_g respectively. Both\nfreeze files are preserved. The task FAILED global transfer: nine of ten\nM7/M8 blocks exceed 1%, with 57.70755% equal-block RMS (limit <0.5%).\nM7/M8 and all 19 spectral-final targets are now exposed; they are never fresh\ntests after retuning. Preserve all failures, prior returns, models, freezes and\ncumulative accounting. No next task, retuning, rerun, symbolic distillation,\nneural training, source-formula comparison, push or merge is authorized.\n''')
++    with (ROOT/'README.md').open('a',encoding='utf-8') as f:
++        f.write('''\n## Latest dependency-selection revision\n\nMITS_DC_T003R2 automatically selected which raw energies each coefficient uses.\nValidation and the reserved spectral coefficient test passed, but frozen M7/M8\nresponse prediction FAILED: 57.70755% equal-block RMS and nine failing blocks.\nThe two intermediate freezes are preserved; M7/M8 and the spectral-final points\nare now exposed. See [method and limits](docs/SPECTRAL_DEPENDENCY_SELECTION.md)\nand [the return](workflow/outbox/MITS_DC_T003R2/report.md). No next task is authorized.\n''')
++    changed=['AGENTS.md','README.md','scripts/run_task.py','scripts/prepare_mits_dc_dependencies.py',
++        'scripts/package_mits_dc_dependencies.py','src/qgeom/spectral_dependencies.py','src/qgeom/mits_dc_dependencies_run.py',
++        'tests/test_mits_dc_dependencies.py','docs/SPECTRAL_DEPENDENCY_SELECTION.md','configs/MITS_DC_T003R2.json']
++    patches=[]
++    for name in changed:
++        old=WORK/'before'/name; original=old.read_text(encoding='utf-8').splitlines(keepends=True) if old.exists() else []
++        current=(ROOT/name).read_text(encoding='utf-8').splitlines(keepends=True)
++        patches.extend(difflib.unified_diff(original,current,fromfile='a/'+name if old.exists() else '/dev/null',tofile='b/'+name))
++        copy(ROOT/name,OUT/'code_changes'/name)
++    copy(ROOT/'scripts/package_mits_dc_tomography.py',OUT/'packaging_dependencies/package_mits_dc_tomography.py')
++    (OUT/'code_changes.diff').write_text(''.join(patches),encoding='utf-8')
++    (OUT/'git_status_after.txt').write_text(subprocess.check_output(['git','status','--short'],cwd=ROOT,text=True),encoding='utf-8')
++    write(OUT/'PACKAGE_AUDIT.json',dict(protected_prior_files_verified=len(plan['protected_sha256']),executed_sources_match=True,
++        ledger_prefix_preserved=True,ledger_reconciled=True,split_unchanged=True,settings_unchanged=True,
++        exposure_order_verified=True,dependency_and_coefficient_freezes_valid=True,M7_M8_exposed=True,
++        scientific_acceptance=False,packaging_dependencies='Python standard library only'))
++    manifest={p.relative_to(OUT).as_posix():sha(p) for p in sorted(OUT.rglob('*')) if p.is_file()}
++    write(OUT/'MANIFEST.sha256.json',manifest)
++    with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as packet:
++        for p in sorted(OUT.rglob('*')):
++            if p.is_file(): packet.write(p,TASK+'/'+p.relative_to(OUT).as_posix())
++    with zipfile.ZipFile(archive) as packet:
++        assert packet.testzip() is None
++        for name,digest in manifest.items(): assert hashlib.sha256(packet.read(TASK+'/'+name)).hexdigest()==digest,name
++    result=dict(task_id=TASK,status='FAILED',archive=str(archive),sha256=sha(archive),bytes=archive.stat().st_size,
++        verified_files=len(manifest),task_seconds=spent,project_seconds=total,project_remaining_seconds=600-total)
++    write(archive.with_suffix('.validation.json'),result); print(json.dumps(result,indent=2))
++
++if __name__=='__main__': main()
+--- /dev/null
++++ b/src/qgeom/spectral_dependencies.py
+@@ -0,0 +1,154 @@
++"""Generic raw-coordinate subset selection around the coefficient-table learner."""
++import json
++from pathlib import Path
++import numpy as np
++from .coefficient_table import SmoothCoefficientTableModel,coefficient_errors
++
++
++def eligible(record,max_condition=1e4,kkt_tolerance=1e-10):
++    fields=('relative_l2','absolute_rms','kkt_normalized','retained_condition')
++    finite=all(record.get(k) is not None and np.isfinite(record[k]) for k in fields)
++    if record.get('raw_coordinate_count')==0: return finite
++    return finite and record['retained_condition']<=max_condition and record['kkt_normalized']<kkt_tolerance
++
++
++def invariance_diagnostics(spectral,coefficients,coefficient_names):
++    """Within-equal-coordinate dispersion on exposed rows; never a selector."""
++    values=np.asarray(coefficients,dtype=float); rows=[]
++    for coordinate,x in spectral.items():
++        groups=[np.flatnonzero(np.asarray(x)==v) for v in np.unique(x)]
++        repeated=[indices for indices in groups if len(indices)>=2]
++        for j,name in enumerate(coefficient_names):
++            rms=float(np.sqrt(np.mean(values[:,j]**2)))
++            dispersion=float(np.sqrt(np.mean([np.var(values[ix,j]) for ix in repeated]))) if repeated else None
++            rows.append(dict(coefficient=name,fixed_coordinate=coordinate,repeated_groups=len(repeated),
++                max_within_group_range=max((float(np.ptp(values[ix,j])) for ix in repeated),default=None),
++                rms_within_group_std=dispersion,global_coefficient_rms=rms,
++                normalized_dispersion=dispersion/max(rms,1e-30) if dispersion is not None else None,
++                population_std=True,group_weighting='equal',selection_input=False))
++    return rows
++
++
++class DependencyCoefficientModel:
++    """Each output freezes its own raw-coordinate tuple and physical-unit spline."""
++    def __init__(self,spectral_names,coefficient_names,components):
++        self.spectral_names=list(spectral_names); self.coefficient_names=list(coefficient_names)
++        self.components=components
++        if set(components)!=set(coefficient_names): raise ValueError('Missing coefficient components')
++        for comp in components.values():
++            if not set(comp['dependency'])<=set(self.spectral_names): raise ValueError('Unknown dependency')
++
++    def coefficient(self,name,**coordinates):
++        if set(coordinates)-set(self.spectral_names): raise ValueError('Unknown raw coordinate')
++        component=self.components[name]; deps=component['dependency']
++        if set(deps)-set(coordinates): raise ValueError('Missing required raw coordinate')
++        if not deps:
++            size=len(np.atleast_1d(next(iter(coordinates.values())))) if coordinates else 1
++            return np.full(size,component['theta'][0])
++        cfg=component['spline']
++        model=SmoothCoefficientTableModel(deps,[name],cfg['domains'],energy_scale=cfg['warp_scale'],
++            degree=cfg['degree'],n_basis=cfg['n_basis'])
++        for expected,actual in zip(cfg['knots'],model.knots):
++            if not np.array_equal(expected,actual): raise ValueError('Frozen knot mismatch')
++        model.theta=np.asarray(component['theta'])[:,None]
++        # Only the frozen dependency tuple reaches basis/domain validation.
++        return model.predict({n:np.atleast_1d(coordinates[n]) for n in deps})[:,0]
++
++    def predict(self,spectral):
++        return np.column_stack([self.coefficient(n,**spectral) for n in self.coefficient_names])
++
++    def to_dict(self):
++        return dict(spectral_names=self.spectral_names,coefficient_names=self.coefficient_names,components=self.components)
++
++    def save(self,path):
++        Path(path).write_text(json.dumps(self.to_dict(),indent=2,allow_nan=False)+'\n',encoding='utf-8')
++
++    @classmethod
++    def load(cls,path):
++        return cls(**json.loads(Path(path).read_text(encoding='utf-8')))
++
++
++def select_spectral_dependencies(spectral,coefficients,validation,candidate_dependencies,config,precomputed=None):
++    """Fit identical candidate classes for all outputs; no coefficient-specific rules.
++
++    precomputed entries are provenance-validated by the caller and contain a
++    complete identical coefficient-table path and physical coefficient tensors.
++    This enables reuse without refitting when only eligibility/selection changes.
++    """
++    names=config['coefficient_names']; raw_names=config['spectral_names']
++    if set(spectral)!=set(raw_names): raise ValueError('Only declared raw coordinates allowed')
++    values=np.asarray(coefficients,dtype=float); vvalues=np.asarray(validation['coefficients'],dtype=float)
++    train_rms=np.sqrt(np.mean(values**2,axis=0)); epsilon=1e-8*np.maximum(train_rms,1e-30)
++    if values.ndim!=2 or values.shape[1]!=len(names) or not np.isfinite(values).all(): raise ValueError('Invalid table')
++    records=[]; parameters={}; components_by_class={}; class_best=[]
++    for label,dependency in zip(config['class_names'],candidate_dependencies):
++        deps=tuple(dependency)
++        if len(deps)!=len(set(deps)) or not set(deps)<=set(raw_names): raise ValueError('Invalid dependency tuple')
++        reused=precomputed is not None and deps in precomputed
++        if not deps:
++            means=values.mean(axis=0); pred=np.tile(means,(len(vvalues),1))
++            errors=coefficient_errors(pred,vvalues,epsilon)
++            training=coefficient_errors(np.tile(means,(len(values),1)),values,epsilon)
++            normalized=values/np.maximum(train_rms,1e-30)
++            theta=normalized.mean(axis=0)
++            gradient=np.mean(theta-normalized,axis=0)
++            kkt=np.abs(gradient)/np.maximum(np.abs(theta),1e-30)
++            path=[dict(coefficient=n,lambda_s=None,**errors[j],training_relative_l2=training[j]['relative_l2'],
++                training_absolute_rms=training[j]['absolute_rms'],kkt_normalized=float(kkt[j]),retained_condition=1.,
++                rank=1,design_columns=1,design_rows=len(values)) for j,n in enumerate(names)]
++            candidate_theta=means[None,None,:]; lambdas=[None]; spline=None
++        else:
++            counts=([config['basis']['univariate_n_basis']] if len(deps)==1 else
++                    list(config['basis']['full_2d_n_basis']))
++            if len(counts)!=len(deps): raise ValueError('Supply one basis count per selected coordinate')
++            model=SmoothCoefficientTableModel(deps,names,[config['domains'][n] for n in deps],
++                energy_scale=config['warp']['scale'],degree=config['basis']['degree'],n_basis=counts)
++            if reused:
++                fit=precomputed[deps]; path=[dict(r) for r in fit['path']]
++                candidate_theta=np.asarray(fit['candidates'],dtype=float)
++                if candidate_theta.shape!=(len(config['lambda_s']),int(np.prod(counts)),len(names)):
++                    raise ValueError('Cached candidate shape mismatch')
++                if len(path)!=len(config['lambda_s'])*len(names): raise ValueError('Incomplete cached path')
++                if not np.isfinite(candidate_theta).all(): raise ValueError('Nonfinite cached parameters')
++                for record in path:
++                    j=names.index(record['coefficient'])
++                    if record['lambda_s'] not in config['lambda_s'] or record['epsilon_C']!=epsilon[j]:
++                        raise ValueError('Cached path/scaling mismatch')
++            else:
++                fit=model.fit({n:spectral[n] for n in deps},values,
++                    dict(spectral={n:validation['spectral'][n] for n in deps},coefficients=vvalues),config['lambda_s'])
++                path=fit['path']; candidate_theta=fit['candidates']
++            lambdas=config['lambda_s']
++            spline=dict(domains=[config['domains'][n] for n in deps],warp='asinh',warp_scale=config['warp']['scale'],
++                degree=config['basis']['degree'],n_basis=counts,knots=[k.tolist() for k in model.knots])
++        parameters[label]=dict(dependency=list(deps),lambda_s=lambdas,theta=candidate_theta.tolist(),spline=spline,reused=reused)
++        components_by_class[label]={}
++        for original in path:
++            record=dict(original,dependency_class=label,dependency=list(deps),raw_coordinate_count=len(deps),
++                parameter_count=original['design_columns'],reused=reused)
++            record['eligible']=bool(eligible(record,config['max_retained_condition'],config['solver']['tolerance']))
++            record['exclusion_reason']=None if record['eligible'] else ('condition_above_limit' if record['retained_condition'] is not None and record['retained_condition']>config['max_retained_condition'] else 'nonfinite_or_kkt')
++            records.append(record)
++        for j,name in enumerate(names):
++            candidates=[r for r in records if r['dependency_class']==label and r['coefficient']==name and r['eligible']]
++            if not candidates: continue
++            best=min(candidates,key=lambda r:(r['relative_l2'],-(r['lambda_s'] or 0.)))
++            index=lambdas.index(best['lambda_s'])
++            accepted=(best['absolute_rms']<config['near_zero_absolute_rms_max'] if best['near_zero']
++                      else best['relative_l2']<config['validation_relative_l2_max'])
++            class_best.append(dict(best,acceptable=bool(accepted)))
++            components_by_class[label][name]=dict(dependency=list(deps),dependency_class=label,
++                lambda_s=best['lambda_s'],theta=candidate_theta[index,:,j].tolist(),spline=spline,
++                training_rms=float(train_rms[j]),epsilon_C=float(epsilon[j]),selection=dict(best))
++    selected=[]; components={}
++    for name in names:
++        acceptable=[r for r in class_best if r['coefficient']==name and r['acceptable']]
++        if not acceptable:
++            selected.append(dict(coefficient=name,selected=False,reason='NO_ACCEPTABLE_DEPENDENCY_CLASS'))
++            continue
++        best=min(acceptable,key=lambda r:(r['raw_coordinate_count'],r['relative_l2'],r['parameter_count'],-(r['lambda_s'] or 0.)))
++        selected.append(dict(best,selected=True))
++        components[name]=components_by_class[best['dependency_class']][name]
++    model=DependencyCoefficientModel(raw_names,names,components) if len(components)==len(names) else None
++    return dict(model=model,candidates=records,class_best=class_best,selection=selected,candidate_parameters=parameters,
++                training_rms=train_rms.tolist(),epsilon_C=epsilon.tolist())
+--- /dev/null
++++ b/src/qgeom/mits_dc_dependencies_run.py
+@@ -0,0 +1,213 @@
++"""T003R2: reuse coefficient tomography, select dependencies, gate held-out work."""
++from datetime import datetime,timezone
++import hashlib
++import json
++import os
++from pathlib import Path
++import shutil
++import traceback
++import numpy as np
++from . import kubo,mits_dc_model
++from .dc_features import band_geometry
++from .physics import periodic_grid
++from .quadrature import EnergyQuadrature
++from .tomography import coefficient_tomography
++from .coefficient_table import coefficient_errors
++from .spectral_dependencies import select_spectral_dependencies,DependencyCoefficientModel,invariance_diagnostics
++from .mits_dc_tomography_run import local_jets,local_structures,read,sha,write,table,ScientificStop
++
++ROOT=Path(__file__).resolve().parents[2]; TASK='MITS_DC_T003R2'; WORK=ROOT/'workflow/work'/TASK
++SOURCE_FILES=['src/qgeom/'+n+'.py' for n in ('__init__','spectral_dependencies','mits_dc_dependencies_run',
++    'tomography','coefficient_table','mits_dc_tomography_run','spline_basis','geometry','dc_features','kubo',
++    'spectral','quadrature','mits_dc_model','q1_geometry','physics','q1_discovery_model')]
++SOURCE_FILES+=['tests/test_mits_dc_dependencies.py','scripts/run_task.py','scripts/run_support.py',
++    'scripts/prepare_mits_dc_dependencies.py','configs/MITS_DC_T003R2.json','workflow/inbox/MITS_DC_T003R2.md']
++
++def require_freeze(path):
++    if not Path(path).is_file(): raise PermissionError('Reserved evaluation requires '+Path(path).name)
++
++class Experiment:
++    def __init__(self,output,stage):
++        self.output=Path(output); self.stage=stage; self.plan=read(WORK/'prepared_plan.json'); self.cfg=self.plan['config']
++        self.split=read(WORK/'SPECTRAL_SPLIT_FREEZE.json')
++        self.m=read(WORK/'scientific_state.json') if (WORK/'scientific_state.json').exists() else dict(task_id=TASK,
++            status='RUNNING',completed_stages=[],checks=[],required_failures=[],events=[],dependency_candidates=[],
++            dependency_selection=[],invariance=[],spectral_checks=[],coefficient_spectral_test=[],response_errors=[],
++            blocks={},raw_train_validation_labels=0,raw_spectral_final_labels=0,raw_global_blocks=0,
++            source_answer_used=False,source_blind_claim=False)
++
++    def flush(self): write(WORK/'scientific_state.json',self.m); write(self.output/'metrics.json',self.m)
++    def event(self,event,**extra):
++        row=dict(utc=datetime.now(timezone.utc).isoformat(),event=event,stage=self.stage,**extra)
++        with (WORK/'events.jsonl').open('a',encoding='utf-8') as stream:
++            stream.write(json.dumps(row)+'\n'); stream.flush(); os.fsync(stream.fileno())
++        self.m['events'].append(row); print(event,extra,flush=True)
++    def check(self,name,passed,**details):
++        row=dict(stage=self.stage,name=name,passed=bool(passed),**details); self.m['checks'].append(row)
++        if not passed: self.m['required_failures'].append(row); raise ScientificStop('Required check failed: '+name)
++
++    def parent(self,name):
++        row=self.plan['reused_files'][name]; path=ROOT/row['path']; assert sha(path)==row['sha256'],name
++        return path
++
++    def integrity(self):
++        assert os.environ['QGEOM_TASK_ID']==TASK and os.environ['QGEOM_ACCOUNTED_RUN']
++        assert self.stage not in self.m['completed_stages'] and not (WORK/'STOP.json').exists()
++        assert sha(ROOT/f'configs/{TASK}.json')==self.plan['config_sha256']
++        assert sha(WORK/'SPECTRAL_SPLIT_FREEZE.json')==self.plan['split_sha256']
++        for name,digest in self.plan['protected_sha256'].items(): assert sha(ROOT/name)==digest,name
++        for name in self.plan['reused_files']: self.parent(name)
++        sources={name:sha(ROOT/name) for name in SOURCE_FILES}
++        if (WORK/'source_manifest.json').exists(): assert sources==read(WORK/'source_manifest.json'),'Source changed after freeze'
++        else:
++            write(WORK/'source_manifest.json',sources)
++            for name in SOURCE_FILES:
++                dst=WORK/'executed_source'/name; dst.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(ROOT/name,dst)
++            self.event('SOURCE_CONFIGURATION_AND_REUSED_SPLIT_FROZEN',source_sha256=sha(WORK/'source_manifest.json'),split_sha256=self.plan['split_sha256'])
++        for name in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','OMP_THREAD_LIMIT'): assert os.environ[name]=='2'
++        for name,key in [('DEPENDENCY_SELECTION_FREEZE.json','dependency_freeze_sha256'),('COEFFICIENT_FUNCTION_FREEZE.json','coefficient_freeze_sha256')]:
++            if (WORK/name).exists():
++                assert sha(WORK/name)==self.m[key]
++                assert sha(WORK/'frozen_dependency_model.json')==read(WORK/name)['model_sha256']
++
++    def exposed_data(self):
++        with np.load(self.parent('tomography_train_validation.npz'),allow_pickle=False) as data:
++            spectra=data['spectral']; values=data['coefficients']; ids=data['point_ids']
++        roles={p['point_id']:p['split'] for p in self.split['points']}; result={}
++        assert all(roles[int(i)]!='spectral_final' for i in ids)
++        for role in ('train','validation'):
++            mask=np.array([roles[int(i)]==role for i in ids]); sub=values[mask]
++            result[role]=dict(spectral={n:spectra[mask,j] for j,n in enumerate(self.cfg['spectral_names'])},coefficients=sub,
++                array_sha256=hashlib.sha256(spectra[mask].tobytes()+sub.tobytes()+ids[mask].tobytes()).hexdigest())
++        result['exposed']=dict(spectral={n:spectra[:,j] for j,n in enumerate(self.cfg['spectral_names'])},coefficients=values)
++        return result
++
++    def preflight(self):
++        parent=read(self.parent('scientific_state.json')); checks=parent['tomography_checks']
++        self.check('parent_tomography_complete',len(checks)==178 and parent['raw_local_label_rows']==1424)
++        self.check('parent_tomography_ranks',all(r['rank']==3 and r['subset_ranks']==[3,3] for r in checks))
++        self.check('parent_tomography_condition',all(r['condition']<=30 for r in checks))
++        self.check('parent_tomography_reconstruction',all(r['reconstruction_relative_l2']<=1e-10 for r in checks))
++        self.check('parent_subset_agreement',all(r['subset_relative_discrepancy']<=1e-8 for r in checks))
++        self.check('reserved_targets_unexposed',not parent['spectral_test'] and not parent['response_errors'])
++        self.m['reused_tomography_points']=len(checks); self.m['reused_full_2d_path_results']=len(parent['fit_path'])
++        self.m['parent_tomography_summary']=dict(condition_max=max(r['condition'] for r in checks),
++            reconstruction_relative_max=max(r['reconstruction_relative_l2'] for r in checks),
++            subset_discrepancy_max=max(r['subset_relative_discrepancy'] for r in checks))
++        self.event('PARENT_EVIDENCE_REUSED',tomography_points=178,raw_labels_regenerated=0,full_2d_path_results=21)
++
++    def selection(self):
++        data=self.exposed_data(); previous=read(self.parent('scientific_state.json'))
++        with np.load(self.parent('all_candidate_coefficients.npz'),allow_pickle=False) as arrays:
++            cached=dict(candidates=arrays['theta'],path=previous['fit_path'])
++            assert list(arrays['lambda_s'])==self.cfg['lambda_s']
++        # The same fixed domains, basis, scaling, penalty and source hashes were verified in preparation.
++        result=select_spectral_dependencies(data['train']['spectral'],data['train']['coefficients'],data['validation'],
++            self.cfg['candidate_dependencies'],self.cfg,precomputed={tuple(self.cfg['spectral_names']):cached})
++        self.m['dependency_candidates']=result['candidates']; self.m['dependency_selection']=result['selection']
++        self.m['class_best']=result['class_best']; self.m['data_array_sha256']={r:data[r]['array_sha256'] for r in ('train','validation')}
++        self.m['invariance']=invariance_diagnostics(data['exposed']['spectral'],data['exposed']['coefficients'],self.cfg['coefficient_names'])
++        table(WORK/'dependency_candidates.csv',result['candidates']); table(WORK/'dependency_selection.csv',result['selection'])
++        table(WORK/'invariance_diagnostics.csv',self.m['invariance'])
++        write(WORK/'candidate_parameters.json',result['candidate_parameters']); write(WORK/'class_best.json',result['class_best'])
++        self.flush()
++        self.check('dependency_validation',result['model'] is not None,selection=result['selection'])
++        model=result['model']; model.save(WORK/'frozen_dependency_model.json')
++        frozen=dict(task_id=TASK,utc=datetime.now(timezone.utc).isoformat(),model=model.to_dict(),
++            model_sha256=sha(WORK/'frozen_dependency_model.json'),selected=result['selection'],
++            training_scales=result['training_rms'],epsilon_C=result['epsilon_C'],
++            train_validation_npz_sha256=self.plan['reused_files']['tomography_train_validation.npz']['sha256'],
++            data_array_sha256=self.m['data_array_sha256'],split_sha256=self.plan['split_sha256'],
++            sources=read(WORK/'source_manifest.json'),source_manifest_sha256=sha(WORK/'source_manifest.json'),
++            configuration_sha256=self.plan['config_sha256'],reserved_targets_used=False)
++        write(WORK/'DEPENDENCY_SELECTION_FREEZE.json',frozen)
++        self.m['dependency_freeze_sha256']=sha(WORK/'DEPENDENCY_SELECTION_FREEZE.json')
++        self.event('DEPENDENCY_SELECTION_FROZEN',sha256=self.m['dependency_freeze_sha256'],
++                   dependencies={n:c['dependency'] for n,c in model.components.items()})
++
++    def spectral_test(self):
++        require_freeze(WORK/'DEPENDENCY_SELECTION_FREEZE.json')
++        self.event('SPECTRAL_FINAL_EXPOSURE_START',dependency_freeze_sha256=self.m['dependency_freeze_sha256']); self.flush()
++        points=[p for p in self.split['points'] if p['split']=='spectral_final']; assert len(points)==19
++        coordinates=np.array([[p[n] for n in self.cfg['spectral_names']] for p in points])
++        h,v=local_jets(coordinates,self.cfg['jet_templates']); g=local_structures(h,v)
++        self.check('reserved_jet_condition',bool(np.all(np.linalg.cond(g)<=30)),maximum=float(np.linalg.cond(g).max()))
++        nodes,weights=EnergyQuadrature(160).nodes_weights()
++        labels,qa=kubo.symmetric_dc_integrand(h,v,nodes,weights,.15,0.,.18)
++        self.m['raw_spectral_final_labels']=int(labels.size); self.m['spectral_label_qa']=qa
++        result=coefficient_tomography(g,labels.real,self.cfg['jet_subsets'],self.cfg['tomography_near_zero_norm'])
++        for point,record in zip(points,result['checks']): record.update(point_id=point['point_id'],split='spectral_final')
++        self.m['spectral_checks']=result['checks']
++        np.savez_compressed(WORK/'tomography_spectral_final.npz',point_ids=[p['point_id'] for p in points],spectral=coordinates,
++            structures=g,labels=labels,coefficients=result['coefficients'],subset_coefficients=result['subset_coefficients'])
++        table(WORK/'spectral_tomography_checks.csv',result['checks']); self.flush()
++        self.check('spectral_label_quality',qa['label_imaginary_max']<=1e-10 and qa['label_minimum']>=-1e-11,qa=qa)
++        for r in result['checks']:
++            sub=r['subset_absolute_discrepancy'] if r['subset_metric']=='absolute' else r['subset_relative_discrepancy']
++            reconstruction=r['reconstruction_absolute_rms'] if r['label_norm']<1e-12 else r['reconstruction_relative_l2']
++            self.check('spectral_tomography',r['rank']==3 and r['subset_ranks']==[3,3] and r['condition']<=30 and reconstruction<=1e-10 and sub<=1e-8,point_id=r['point_id'])
++        model=DependencyCoefficientModel.load(WORK/'frozen_dependency_model.json')
++        spectral={n:coordinates[:,j] for j,n in enumerate(self.cfg['spectral_names'])}
++        pred=model.predict(spectral); epsilon=[model.components[n]['epsilon_C'] for n in self.cfg['coefficient_names']]
++        errors=coefficient_errors(pred,result['coefficients'],epsilon)
++        for name,record in zip(self.cfg['coefficient_names'],errors):
++            record.update(coefficient=name,passed=bool(record['absolute_rms']<1e-6 if record['near_zero'] else record['relative_l2']<.02))
++        self.m['coefficient_spectral_test']=errors; table(WORK/'coefficient_spectral_test.csv',errors)
++        np.savez_compressed(WORK/'spectral_test_predictions.npz',prediction=pred,target=result['coefficients'])
++        self.flush(); self.check('coefficient_spectral_final',all(r['passed'] for r in errors),coefficients=errors)
++        frozen=dict(task_id=TASK,utc=datetime.now(timezone.utc).isoformat(),model_sha256=sha(WORK/'frozen_dependency_model.json'),
++            dependency_freeze_sha256=self.m['dependency_freeze_sha256'],split_sha256=self.plan['split_sha256'],
++            spectral_tomography_sha256=sha(WORK/'tomography_spectral_final.npz'),spectral_errors=errors,global_data_used=False)
++        write(WORK/'COEFFICIENT_FUNCTION_FREEZE.json',frozen); self.m['coefficient_freeze_sha256']=sha(WORK/'COEFFICIENT_FUNCTION_FREEZE.json')
++        self.event('COEFFICIENT_FUNCTION_FROZEN',sha256=self.m['coefficient_freeze_sha256'])
++        spec=self.cfg['surface_samples']; p,m=np.meshgrid(np.linspace(*spec['domain'][0],spec['shape'][0]),np.linspace(*spec['domain'][1],spec['shape'][1]),indexing='ij')
++        values=model.predict(dict(xi_plus=p.ravel(),xi_minus=m.ravel()))
++        rows=[dict(xi_plus=float(x),xi_minus=float(y),physical_domain=bool(x-y>1),
++            **{n:float(c[j]) for j,n in enumerate(self.cfg['coefficient_names'])}) for x,y,c in zip(p.ravel(),m.ravel(),values)]
++        table(WORK/'coefficient_surface_samples.csv',rows)
++        write(WORK/'surface_sample_metadata.json',dict(status='COEFFICIENT_FUNCTION_FROZEN',specification=spec,new_labels=False))
++
++    def global_model(self,mid):
++        require_freeze(WORK/'COEFFICIENT_FUNCTION_FREEZE.json')
++        self.event('FINAL_TEST_EXPOSURE_START',model=mid,coefficient_freeze_sha256=self.m['coefficient_freeze_sha256']); self.flush()
++        x,y=periodic_grid(64); params=next(p for p in self.cfg['models'] if p['id']==mid)
++        matrices=mits_dc_model.matrices(x,y,params)
++        bands=band_geometry(matrices['H'],matrices['vx'],matrices['vy'],metric_backend='spectral_projector')
++        self.check('global_gap',bool(np.all(bands['gap']>1)),model=mid,minimum=float(bands['gap'].min()))
++        model=DependencyCoefficientModel.load(WORK/'frozen_dependency_model.json')
++        structures=np.column_stack([bands['structures'][n].ravel() for n in self.cfg['structures']])
++        np.savez_compressed(WORK/(mid+'_geometry.npz'),energies=bands['energies'],structures=structures)
++        nodes,weights=EnergyQuadrature(160).nodes_weights()
++        for mu in self.cfg['mus']:
++            key=f'{mid}_G0.18_U{float(mu)}'
++            spectral=dict(xi_plus=(bands['energies'][...,1]-mu).ravel(),xi_minus=(bands['energies'][...,0]-mu).ravel())
++            prediction=np.sum(model.predict(spectral)*structures,axis=1)
++            target,qa=kubo.symmetric_dc_integrand(matrices['H'],matrices['vx'],nodes,weights,.15,mu,.18)
++            self.m['raw_global_blocks']+=1; target=target.real.ravel(); delta=prediction-target
++            relative=float(np.linalg.norm(delta)/np.linalg.norm(target))
++            row=dict(model=mid,mu=mu,N=64,relative_l2=relative,absolute_rms=float(np.sqrt(np.mean(delta**2))),passed=relative<.01)
++            self.m['response_errors'].append(row)
++            path=WORK/(key+'.npz'); assert not path.exists()
++            np.savez_compressed(path,**spectral,structures=structures,target=target,prediction=prediction)
++            self.m['blocks'][key]=dict(sha256=sha(path),qa=qa,model=mid,mu=mu)
++            table(WORK/'global_response_errors.csv',self.m['response_errors']); self.flush()
++            self.check('global_label_quality',qa['label_imaginary_max']<=1e-10 and qa['label_minimum']>=-1e-11,block=key,qa=qa)
++        if mid=='M8':
++            rows=self.m['response_errors']; rms=float(np.sqrt(np.mean([r['relative_l2']**2 for r in rows])))
++            passed=len(rows)==10 and all(r['passed'] for r in rows) and rms<.005
++            self.m['final_summary']=dict(blocks=len(rows),equal_block_rms=rms,worst_block=max(r['relative_l2'] for r in rows),passed=passed)
++            self.flush(); self.check('final_response_acceptance',passed,summary=self.m['final_summary'])
++            self.m['status']='READY_FOR_REVIEW'; self.m['complete']=True
++
++    def test_m7(self): self.global_model('M7')
++    def test_m8(self): self.global_model('M8')
++
++    def run(self):
++        try:
++            self.integrity(); getattr(self,self.stage)(); self.m['completed_stages'].append(self.stage)
++        except Exception as exc:
++            self.m['stop_reason']=str(exc); self.m['traceback']=traceback.format_exc()
++            self.m['status']='BLOCKED' if isinstance(exc,PermissionError) else 'FAILED'
++            write(WORK/'STOP.json',dict(status=self.m['status'],reason=str(exc),traceback=self.m['traceback']))
++            print(self.m['traceback'],flush=True)
++        self.flush(); return self.m
+--- /dev/null
++++ b/tests/test_mits_dc_dependencies.py
+@@ -0,0 +1,148 @@
++"""Bounded T003R2 tests; scientific execution requires the accounted runner."""
++import ast
++import copy
++import inspect
++import os
++from pathlib import Path
++import unittest
++import numpy as np
++from qgeom import spectral_dependencies as dep
++from qgeom import coefficient_table,tomography
++from qgeom import mits_dc_dependencies_run as run
++
++
++class DependencyTask(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.stage=os.environ['QGEOM_STAGE']; cls.output=Path(os.environ['QGEOM_OUTPUT_DIR'])
++        cls.experiment=run.Experiment(cls.output,cls.stage); cls.m=cls.experiment.run(); cls.fixture_result=None
++
++    def preflight_only(self):
++        if self.stage!='preflight': self.skipTest('Synthetic tests already executed in preflight')
++
++    @classmethod
++    def fixture(cls):
++        if cls.fixture_result is None:
++            cfg=copy.deepcopy(cls.experiment.cfg)
++            cfg.update(spectral_names=['x','y'],coefficient_names=['first','second','interaction','constant'],
++                class_names=['CONST','FIRST','SECOND','FULL_2D'],domains=dict(x=[-1,1],y=[-1,1]))
++            cfg['basis']=dict(degree=3,univariate_n_basis=6,full_2d_n_basis=[6,6])
++            x,y=np.meshgrid(np.linspace(-1,1,15),np.linspace(-1,1,16),indexing='ij')
++            spectral=dict(x=x.ravel(),y=y.ravel())
++            rng=np.random.default_rng(20261019); validation=dict(x=rng.uniform(-.96,.96,73),y=rng.uniform(-.96,.96,73))
++            def values(s):
++                u=np.arcsinh(s['x']/.18); v=np.arcsinh(s['y']/.18)
++                return np.column_stack((.4+.2*u+.07*u*u,-.3+.15*v*v-.2*v,.3+.8*u*v,np.full(len(u),1.7)))
++            result=dep.select_spectral_dependencies(spectral,values(spectral),dict(spectral=validation,coefficients=values(validation)),
++                [(),('x',),('y',),('x','y')],cfg)
++            cls.fixture_result=(result,validation,values(validation))
++            run.write(cls.output/'synthetic_dependency_results.json',dict(selection=result['selection'],candidates=result['candidates']))
++        return cls.fixture_result
++
++    def test_01_stage_acceptance(self):
++        self.assertIn(self.stage,self.m['completed_stages'],self.m.get('traceback'))
++        self.assertFalse(self.m['required_failures']); self.assertNotIn('stop_reason',self.m)
++
++    def test_02_first_coordinate_selected(self):
++        self.preflight_only(); result,_,_=self.fixture()
++        self.assertEqual(result['model'].components['first']['dependency'],['x'])
++
++    def test_03_second_coordinate_selected(self):
++        self.preflight_only(); result,_,_=self.fixture()
++        self.assertEqual(result['model'].components['second']['dependency'],['y'])
++
++    def test_04_interaction_requires_full(self):
++        self.preflight_only(); result,_,_=self.fixture()
++        self.assertEqual(result['model'].components['interaction']['dependency'],['x','y'])
++        self.assertTrue(all(not r['acceptable'] for r in result['class_best'] if r['coefficient']=='interaction' and r['raw_coordinate_count']<2))
++
++    def test_05_constant_selected(self):
++        self.preflight_only(); result,_,_=self.fixture()
++        self.assertEqual(result['model'].components['constant']['dependency'],[])
++        self.assertIsNone(result['model'].components['constant']['lambda_s'])
++
++    def test_06_irrelevant_coordinate_invariance(self):
++        self.preflight_only(); result,validation,_=self.fixture(); model=result['model']
++        pred=model.coefficient('first',**validation)
++        np.testing.assert_array_equal(pred,model.coefficient('first',x=validation['x'],y=np.full(73,1e8)))
++        np.testing.assert_array_equal(pred,model.coefficient('first',x=validation['x']))
++        with self.assertRaises(ValueError): model.coefficient('first',y=validation['y'])
++        with self.assertRaises(ValueError): model.coefficient('first',x=np.array([2.]))
++        with self.assertRaises(ValueError): model.coefficient('first',**validation,derived=validation['x'])
++
++    def test_07_freeze_serialization_roundtrip(self):
++        self.preflight_only(); result,validation,values=self.fixture(); model=result['model']
++        path=self.output/'synthetic_frozen_model.json'; model.save(path)
++        other=dep.DependencyCoefficientModel.load(path)
++        self.assertEqual(model.to_dict(),other.to_dict())
++        np.testing.assert_array_equal(model.predict(validation),other.predict(validation))
++        np.testing.assert_allclose(model.predict(validation),values,atol=1e-10,rtol=1e-10)
++
++    def test_08_stability_gate(self):
++        self.preflight_only()
++        record=dict(relative_l2=1e-12,absolute_rms=1e-12,kkt_normalized=1e-15,retained_condition=10001,raw_coordinate_count=1)
++        self.assertFalse(dep.eligible(record))
++        record['retained_condition']=10000; self.assertTrue(dep.eligible(record))
++        record['retained_condition']=float('inf'); self.assertFalse(dep.eligible(record))
++        record.update(retained_condition=1,kkt_normalized=1,raw_coordinate_count=0)
++        self.assertTrue(dep.eligible(record),'Finite CONST is always numerically eligible')
++
++    def test_09_reserved_data_gates(self):
++        self.preflight_only()
++        for name in ('DEPENDENCY_SELECTION_FREEZE.json','COEFFICIENT_FUNCTION_FREEZE.json'):
++            with self.assertRaises(PermissionError): run.require_freeze(self.output/name)
++            self.assertFalse((run.WORK/name).exists())
++        self.assertEqual(self.m['raw_spectral_final_labels'],0); self.assertEqual(self.m['raw_global_blocks'],0)
++
++    def test_10_t003r_tomography_integrity(self):
++        self.preflight_only(); e=self.experiment; previous=run.read(e.parent('scientific_state.json'))
++        for key in ('tomography_train_validation.npz','tomography_points.csv','SPECTRAL_SPLIT_FREEZE.json'):
++            self.assertEqual(run.sha(e.parent(key)),e.plan['reused_files'][key]['sha256'])
++        records=previous['tomography_checks']; self.assertEqual(len(records),178)
++        self.assertTrue(all(r['rank']==3 and r['subset_ranks']==[3,3] and r['condition']<=30 and
++            r['reconstruction_relative_l2']<=1e-10 and r['subset_relative_discrepancy']<=1e-8 for r in records))
++        with np.load(e.parent('tomography_train_validation.npz'),allow_pickle=False) as data:
++            residual=np.einsum('pjc,pc->pj',data['structures'],data['coefficients'])-data['labels'].real
++            relative=np.linalg.norm(residual,axis=1)/np.linalg.norm(data['labels'],axis=1)
++            self.assertLessEqual(relative.max(),1e-10)
++            self.assertEqual(data['labels'].size,1424)
++        sources=run.read(e.parent('source_manifest.json'))
++        for name in ('tomography','coefficient_table','geometry','kubo','mits_dc_tomography_run'):
++            rel='src/qgeom/'+name+'.py'; self.assertEqual(run.sha(run.ROOT/rel),sources[rel])
++        accounting=run.read(e.parent('resource_accounting.json'))
++        self.assertEqual(next(t['passed'] for t in accounting['tests'] if t['attempt']=='preflight-01'),8)
++        self.assertEqual(self.m['raw_train_validation_labels'],0)
++
++    def test_11_information_boundary(self):
++        self.preflight_only()
++        for module in (dep,coefficient_table,tomography):
++            text=inspect.getsource(module); tree=ast.parse(text)
++            imports=[n.module for n in ast.walk(tree) if isinstance(n,ast.ImportFrom)]
++            self.assertFalse(set(imports)&{'kubo','spectral','geometry','dc_features','mits_dc_model'})
++            for name in ('Ipp','Imm','Ipm','primitive_integrals','fermi','lorentz','inverse_gap','xi_plus-xi_minus'):
++                self.assertNotIn(name,text)
++        self.assertNotIn('spectral_final',inspect.getsource(dep.select_spectral_dependencies))
++        self.assertEqual(self.experiment.cfg['candidate_dependencies'],[[],['xi_plus'],['xi_minus'],['xi_plus','xi_minus']])
++
++    def test_12_diagnostics_and_stage_evidence(self):
++        if self.stage=='preflight':
++            data=dict(x=np.array([0.,0.,1.,1.]),y=np.array([0.,1.,0.,1.]))
++            rows=dep.invariance_diagnostics(data,np.column_stack((data['x'],data['y'])),['a','b'])
++            self.assertEqual(rows[0]['max_within_group_range'],0)
++            self.assertEqual(rows[1]['max_within_group_range'],1)
++            self.assertEqual(rows[0]['repeated_groups'],2)
++            self.assertFalse(rows[0]['selection_input'])
++        if self.m['dependency_candidates']:
++            self.assertEqual(len(self.m['dependency_candidates']),66)
++            self.assertEqual(sum(r['reused'] for r in self.m['dependency_candidates']),21)
++            self.assertTrue(all(not r['eligible'] for r in self.m['dependency_candidates'] if r['retained_condition']>1e4))
++            for row in self.m['dependency_selection']:
++                self.assertTrue(row['selected']); self.assertTrue(row['eligible'])
++                self.assertLess(row['relative_l2'],.01)
++        self.assertEqual(self.m['raw_train_validation_labels'],0)
++        if self.m['raw_spectral_final_labels']:
++            run.require_freeze(run.WORK/'DEPENDENCY_SELECTION_FREEZE.json')
++            self.assertEqual(self.m['raw_spectral_final_labels'],152)
++        if self.m['raw_global_blocks']: run.require_freeze(run.WORK/'COEFFICIENT_FUNCTION_FREEZE.json')
++
++if __name__=='__main__': unittest.main()
+--- /dev/null
++++ b/docs/SPECTRAL_DEPENDENCY_SELECTION.md
+@@ -0,0 +1,29 @@
++# Automatic spectral dependency selection (T003R2)
++
++The generic selector compares constant, first-coordinate, second-coordinate,
++and full two-coordinate spline classes for every coefficient. It reuses the
++T003R measured table and full-2D path, with a retained design condition <=1e4.
++Among validation-acceptable classes it chooses fewest raw coordinates, then
++validation error, parameter count and larger smoothness for exact ties.
++
++The data selected C_plus(xi_plus), C_minus(xi_minus), and C_g(xi_plus,xi_minus).
++Validation errors were 0.138417555%, 0.028427487%, and 0.918710140%; reserved
++spectral errors were 0.047764728%, 0.016962181%, and 0.369767774%. Both freezes
++were written before the next reserved evaluation and remain valid records.
++
++The task nevertheless FAILED frozen M7/M8 transfer: nine of ten blocks exceed
++1%, with 57.707548783% equal-block RMS against <0.5%. The functions are not an
++accepted general response formula. Both Hamiltonians and the 19 spectral-final
++points are exposed and cannot be fresh tests after retuning. No parameters or
++thresholds were changed after exposure; all errors and datasets are preserved.
++
++Read workflow/outbox/MITS_DC_T003R2/report.md for the complete evidence, exact
++commands, provenance and limits. The new generic module is spectral_dependencies.py,
++using the unchanged coefficient-table spline and tomography modules. Common API:
++model.coefficient(name, **raw_coordinates), model.predict(spectral), save/load.
++Only each coefficient's frozen coordinates reach its spline; irrelevant declared
++coordinates are ignored. This is functional variable selection, not selection
++over supplied energy functions. No neural or symbolic method is introduced.
++
++Do not rerun the completed stages, bypass STOP, refit exposed tests, or start
++symbolic distillation. Return for review; no next task is authorized.
+--- /dev/null
++++ b/configs/MITS_DC_T003R2.json
+@@ -0,0 +1,243 @@
++{
++  "task_id": "MITS_DC_T003R2",
++  "candidate_dependencies": [
++    [],
++    [
++      "xi_plus"
++    ],
++    [
++      "xi_minus"
++    ],
++    [
++      "xi_plus",
++      "xi_minus"
++    ]
++  ],
++  "warp": {
++    "kind": "asinh",
++    "scale": 0.18
++  },
++  "basis": {
++    "degree": 3,
++    "univariate_n_basis": 18,
++    "full_2d_n_basis": [
++      18,
++      18
++    ]
++  },
++  "domains": {
++    "xi_plus": [
++      -1.2,
++      7.2
++    ],
++    "xi_minus": [
++      -7.7,
++      0.8
++    ]
++  },
++  "lambda_s": [
++    0,
++    1e-08,
++    1e-07,
++    1e-06,
++    1e-05,
++    0.0001,
++    0.001
++  ],
++  "max_retained_condition": 10000.0,
++  "validation_relative_l2_max": 0.01,
++  "spectral_final_relative_l2_max": 0.02,
++  "final_response_each_block_max": 0.01,
++  "final_response_equal_block_rms_max": 0.005,
++  "final_models": [
++    "M7",
++    "M8"
++  ],
++  "mus": [
++    -1.5,
++    -0.8,
++    0.0,
++    0.8,
++    1.7
++  ],
++  "limits": {
++    "task_seconds": 65,
++    "per_command_seconds": 30,
++    "project_seconds": 600,
++    "threads": 2,
++    "workers": 1,
++    "repair_cycles": 2
++  },
++  "spectral_names": [
++    "xi_plus",
++    "xi_minus"
++  ],
++  "coefficient_names": [
++    "C_plus",
++    "C_minus",
++    "C_g"
++  ],
++  "class_names": [
++    "CONST",
++    "XI_PLUS",
++    "XI_MINUS",
++    "FULL_2D"
++  ],
++  "structures": [
++    "vpx2",
++    "vmx2",
++    "gxx"
++  ],
++  "temperature": 0.15,
++  "gamma": 0.18,
++  "grid_N": 64,
++  "quadrature": {
++    "order": 160,
++    "interval": [
++      -4,
++      4
++    ]
++  },
++  "models": [
++    {
++      "id": "M7",
++      "cx": 0.28,
++      "cy": -0.34,
++      "ax": 1.05,
++      "ay": 0.92,
++      "m": 3.65,
++      "bx": 1.0,
++      "by": 0.95,
++      "role": "final_test"
++    },
++    {
++      "id": "M8",
++      "cx": -0.18,
++      "cy": 0.27,
++      "ax": 0.88,
++      "ay": 1.18,
++      "m": 3.55,
++      "bx": 0.92,
++      "by": 1.05,
++      "role": "final_test"
++    }
++  ],
++  "jet_templates": [
++    [
++      1,
++      0,
++      0,
++      0
++    ],
++    [
++      0,
++      1,
++      0,
++      0
++    ],
++    [
++      0,
++      0,
++      1,
++      0
++    ],
++    [
++      1,
++      -1,
++      0.6,
++      0.8
++    ],
++    [
++      1.1,
++      0.2,
++      0.1,
++      0.1
++    ],
++    [
++      -0.3,
++      0.9,
++      0.2,
++      -0.1
++    ],
++    [
++      0.2,
++      -0.1,
++      0.6,
++      0.8
++    ],
++    [
++      -0.8,
++      1.2,
++      0.7,
++      -0.4
++    ]
++  ],
++  "jet_subsets": [
++    [
++      0,
++      1,
++      2,
++      3
++    ],
++    [
++      4,
++      5,
++      6,
++      7
++    ]
++  ],
++  "tomography": {
++    "jets_per_point": 8,
++    "max_condition": 30,
++    "target_condition": 10,
++    "reconstruction_relative_l2_max": 1e-10,
++    "subset_coefficient_relative_discrepancy_max": 1e-08
++  },
++  "tomography_near_zero_norm": 1e-12,
++  "solver": {
++    "method": "augmented-design SVD least squares; lambda=0 minimum Euclidean norm",
++    "svd_cutoff": "machine epsilon times max(design shape)",
++    "objective": "||B theta - C/train_RMS||^2/(2 M) + lambda_s ||D theta||^2/2; restore physical scale",
++    "kkt": "||B.T(B theta-y)/M + lambda_s R theta|| / max(||B.T y/M||,1e-30)",
++    "tolerance": 1e-10,
++    "extra_ridge": 0,
++    "centering": false
++  },
++  "epsilon_C": "1e-8 * max(training RMS,1e-30)",
++  "near_zero_absolute_rms_max": 1e-06,
++  "selection_hierarchy": [
++    "fewest raw coordinates",
++    "minimum validation relative L2",
++    "fewest parameters",
++    "larger lambda for exact ties"
++  ],
++  "class_selection": "Minimum validation relative L2 among finite candidates with retained augmented-design condition <=1e4 and KKT<1e-10; exact ties prefer larger lambda",
++  "invariance": "All exposed train/validation rows; group by exact coordinate; population std; unweighted RMS over groups with >=2 rows; normalized by global coefficient RMS (floor 1e-30)",
++  "full_2d_reuse": "Reuse all 21 provenance-matched T003R full-2D path records and 7 physical coefficient tensors; apply new eligibility and class-selection rules without refitting",
++  "phases": [
++    "preflight",
++    "selection",
++    "spectral_test",
++    "test_m7",
++    "test_m8"
++  ],
++  "final_check_timing": "Evaluate the prescribed five blocks per model, retain all errors, and check all ten final thresholds at the end of M8; no selection or refit after exposure",
++  "surface_samples": {
++    "shape": [
++      81,
++      81
++    ],
++    "domain": [
++      [
++        -1.2,
++        7.2
++      ],
++      [
++        -7.7,
++        0.8
++      ]
++    ],
++    "timing": "Only after coefficient-function freeze",
++    "interpretation": "Frozen functions with gap>1 physical mask"
++  }
++}

@@ -1,0 +1,941 @@
+{
+  "task_id": "MITS_DC_T002",
+  "selected": {
+    "scaled_coefficients": [
+      0.15354518537033907,
+      0.2726508667829314,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.006050218449914796,
+      2.914335439641036e-16,
+      0.0,
+      0.0,
+      8.326672684688674e-17,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "support": [
+      0,
+      1,
+      10,
+      11,
+      14
+    ],
+    "rank": 5,
+    "singular_values": [
+      442.71380098124513,
+      274.84409523234996,
+      260.6524526533275,
+      167.01315714277686,
+      35.66676329103768
+    ],
+    "condition_number": 12.412502849466296,
+    "stationarity": 1.4788200023990598e-15,
+    "stationarity_denominator": 103724.04903504917,
+    "residual_sums": [
+      2.542125189548779e-25
+    ],
+    "rcond": 1e-12,
+    "beta": [
+      3.141592653589825,
+      3.141592653589803,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      6.283185307179266,
+      9.388141352587222e-14,
+      0.0,
+      0.0,
+      8.529997135962961e-14,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "validation_errors": {
+      "M4_G0.18_U-1.5": {
+        "relative_l2": 4.476271092849127e-15,
+        "absolute_rms": 2.002915364030786e-16,
+        "maximum_absolute": 2.220446049250313e-15,
+        "reference_rms": 0.04474517567156414
+      },
+      "M4_G0.18_U0.0": {
+        "relative_l2": 1.0535152225455332e-14,
+        "absolute_rms": 6.172653579913412e-17,
+        "maximum_absolute": 5.898059818321144e-16,
+        "reference_rms": 0.005859102410498514
+      },
+      "M4_G0.18_U1.7": {
+        "relative_l2": 1.0151044703035408e-14,
+        "absolute_rms": 1.0481717185680649e-14,
+        "maximum_absolute": 6.128431095930864e-14,
+        "reference_rms": 1.0325752168686995
+      },
+      "M4_G0.4_U-1.5": {
+        "relative_l2": 5.686853629611699e-15,
+        "absolute_rms": 1.8253581298607185e-16,
+        "maximum_absolute": 1.3877787807814457e-15,
+        "reference_rms": 0.03209785671915306
+      },
+      "M4_G0.4_U0.0": {
+        "relative_l2": 1.1580837109080663e-14,
+        "absolute_rms": 1.2560686142330124e-16,
+        "maximum_absolute": 9.159339953157541e-16,
+        "reference_rms": 0.01084609516913173
+      },
+      "M4_G0.4_U1.7": {
+        "relative_l2": 1.0106257088016118e-14,
+        "absolute_rms": 4.024030807179116e-15,
+        "maximum_absolute": 2.042810365310288e-14,
+        "reference_rms": 0.3981722186694383
+      }
+    },
+    "training_error": {
+      "relative_l2": 5.6855788210452515e-15,
+      "absolute_rms": 1.788573103605863e-15,
+      "maximum_absolute": 3.3306690738754696e-14,
+      "reference_rms": 0.31458065394950374
+    },
+    "validation_aggregate": 9.152983744422544e-15,
+    "acceptable": true,
+    "first_lambda": 0.005901309045430975,
+    "first_path_index": 10
+  },
+  "formula": "(3.14159265359) * Ipp_vpx2 + (3.14159265359) * Imm_vmx2 + (6.28318530718) * Ipm_D2_gxx + (9.38814135259e-14) * Ipm_D3_gxx + (8.52999713596e-14) * Ipm_D2_gyy",
+  "claim": "Empirically recovered from the supplied candidate library; not exact or proved",
+  "column_names": [
+    "Ipp_vpx2",
+    "Imm_vmx2",
+    "Imm_vpx2",
+    "Ipp_vmx2",
+    "Ipp_vpy2",
+    "Imm_vmy2",
+    "Ipm_Dm2_gxx",
+    "Ipm_Dm1_gxx",
+    "Ipm_D0_gxx",
+    "Ipm_D1_gxx",
+    "Ipm_D2_gxx",
+    "Ipm_D3_gxx",
+    "Ipm_D0_gyy",
+    "Ipm_D1_gyy",
+    "Ipm_D2_gyy",
+    "Ipm_D0_gxy",
+    "Ipm_D1_gxy",
+    "Ipm_D2_gxy"
+  ],
+  "scales": [
+    0.048874950479301175,
+    0.08678746637358649,
+    0.05589875680498428,
+    0.08052623728570839,
+    0.05888357919959962,
+    0.07352100100413786,
+    1.621913109385128e-05,
+    4.194512333109526e-05,
+    0.00011308187964655167,
+    0.00032046949056807215,
+    0.0009629221730897737,
+    0.0031042730719407965,
+    0.00010922705875263141,
+    0.00031936927791985815,
+    0.0009761635967710869,
+    1.897095944403373e-05,
+    6.0522632203438364e-05,
+    0.00020091420248476114
+  ],
+  "metric_backend": "spectral_projector",
+  "geometry_version": "spectral_projector_v1",
+  "geometry_sha256": "f792c72efd822df7bec9a9027733a1e71bf05cc4b5096e2b8b84f18ecef6041d",
+  "config_sha256": "90a2e2fdb24a75b2106c23bd1e8c72623a992b75042814b5380cf46ac54f6970",
+  "parent_references": {
+    "workflow/outbox/MITS_DC_T001_return.zip": "b9a3f3621b2e9c149745124aa77fde151b5ed9509cc30fae081f2e07f8ea19f8",
+    "workflow/outbox/MITS_DC_T001/configuration.json": "5ebb027b55d83daf0551001396592758641fb322c079c47081be1f3c29e88820",
+    "workflow/outbox/MITS_DC_T001/SELECTION_FREEZE.json": "4e7e8070300e16775e6da7f931ad634212b2788f06004e09a1f4d5006d8f2246",
+    "workflow/outbox/MITS_DC_T001/QUADRATURE_FREEZE.json": "589cc0388ebe83244be25d4395ad415b40f3347e6cef1dec6087f638d4258fa1"
+  },
+  "source_manifest_sha256": "a74c699483094bf2c4c28215c0655584f6583ceab3de3fd1c030fae2cc62dbf5",
+  "blocks": {
+    "M1_G0.18_U-1.5": {
+      "model": "M1",
+      "condition": "G0.18_U-1.5",
+      "role": "train",
+      "N": 64,
+      "path": "workflow/work/MITS_DC_T002/cache/M1_G0.18_U-1.5_N64.npz",
+      "sha256": "924d963ff02b27b1129e7d65264ec73a862f49357aeefa281bb992d978d9bf82",
+      "parent": {
+        "path": "workflow/outbox/MITS_DC_T001/datasets/M1_G0.18_U-1.5_N64.npz",
+        "sha256": "35b2569782784e2afdbdc438c343f76c942da4613aeceeb09a8131694c3a3752",
+        "arrays": {
+          "X": {
+            "shape": [
+              4096,
+              18
+            ],
+            "dtype": "<f8"
+          },
+          "y": {
+            "shape": [
+              4096
+            ],
+            "dtype": "<f8"
+          }
+        }
+      },
+      "label_array_sha256": "e86454321d34295ab78bb1f6b3c64994bc2d4a6537ad237ede7bb0d5dba50480",
+      "label_reused": true,
+      "backend": "spectral_projector",
+      "geometry_version": "spectral_projector_v1",
+      "geometry_sha256": "f792c72efd822df7bec9a9027733a1e71bf05cc4b5096e2b8b84f18ecef6041d"
+    },
+    "M1_G0.18_U0.0": {
+      "model": "M1",
+      "condition": "G0.18_U0.0",
+      "role": "train",
+      "N": 64,
+      "path": "workflow/work/MITS_DC_T002/cache/M1_G0.18_U0.0_N64.npz",
+      "sha256": "9c74bcbbc685423e07e82aba11d4000b2d00651fe893826dde79d97d9a88a729",
+      "parent": {
+        "path": "workflow/outbox/MITS_DC_T001/datasets/M1_G0.18_U0.0_N64.npz",
+        "sha256": "63b9a5e71947c8573b33da2f30d7681037ee1f5e92789b6a78df75b7d53a5e35",
+        "arrays": {
+          "X": {
+            "shape": [
+              4096,
+              18
+            ],
+            "dtype": "<f8"
+          },
+          "y": {
+            "shape": [
+              4096
+            ],
+            "dtype": "<f8"
+          }
+        }
+      },
+      "label_array_sha256": "6dd0c5d21610aaf2c9104fec56fcaed191a05c01b88d9f6635fc6b375f819b37",
+      "label_reused": true,
+      "backend": "spectral_projector",
+      "geometry_version": "spectral_projector_v1",
+      "geometry_sha256": "f792c72efd822df7bec9a9027733a1e71bf05cc4b5096e2b8b84f18ecef6041d"
+    },
+    "M1_G0.18_U1.7": {
+      "model": "M1",
+      "condition": "G0.18_U1.7",
+      "role": "train",
+      "N": 64,
+      "path": "workflow/work/MITS_DC_T002/cache/M1_G0.18_U1.7_N64.npz",
+      "sha256": "842ea1a3c9805ff1d5eb669e9af4bd8a33a74df42912c0a02e9fcfe7cf035339",
+      "parent": {
+        "path": "workflow/outbox/MITS_DC_T001/datasets/M1_G0.18_U1.7_N64.npz",
+        "sha256": "aed66753cf9427cc2f943ab9603ee407f5cfcf7af9f11cf04fdbf89c333401d6",
+        "arrays": {
+          "X": {
+            "shape": [
+              4096,
+              18
+            ],
+            "dtype": "<f8"
+          },
+          "y": {
+            "shape": [
+              4096
+            ],
+            "dtype": "<f8"
+          }
+        }
+      },
+      "label_array_sha256": "5aa7bda7d9787f6abff5859a7b8bf1a48d87b2c73c986ecc587d1eaf38b324a9",
+      "label_reused": true,
+      "backend": "spectral_projector",
+      "geometry_version": "spectral_projector_v1",
+      "geometry_sha256": "f792c72efd822df7bec9a9027733a1e71bf05cc4b5096e2b8b84f18ecef6041d"
+    },
+    "M1_G0.4_U-1.5": {
+      "model": "M1",
+      "condition": "G0.4_U-1.5",
+      "role": "train",
+      "N": 64,
+      "path": "workflow/work/MITS_DC_T002/cache/M1_G0.4_U-1.5_N64.npz",
+      "sha256": "af46def60016b9475e2b400496bbbb6da2a50ebfc50bc48f975a68311baa7605",
+      "parent": {
+        "path": "workflow/outbox/MITS_DC_T001/datasets/M1_G0.4_U-1.5_N64.npz",
+        "sha256": "2a707e6b657108425b53b6e6e9d2254406b7d4e77252c8bef0f1fc5d2cec3395",
+        "arrays": {
+          "X": {
+            "shape": [
+              4096,
+              18
+            ],
+            "dtype": "<f8"
+          },
+          "y": {
+            "shape": [
+              4096
+            ],
+            "dtype": "<f8"
+          }
+        }
+      },
+      "label_array_sha256": "005e27d737b6b73c26bd3915b56ae8d36ff6aa80e821d5f08b8ee0fa216675c8",
+      "label_reused": true,
+      "backend": "spectral_projector",
+      "geometry_version": "spectral_projector_v1",
+      "geometry_sha256": "f792c72efd822df7bec9a9027733a1e71bf05cc4b5096e2b8b84f18ecef6041d"
+    },
+    "M1_G0.4_U0.0": {
+      "model": "M1",
+      "condition": "G0.4_U0.0",
+      "role": "train",
+      "N": 64,
+      "path": "workflow/work/MITS_DC_T002/cache/M1_G0.4_U0.0_N64.npz",
+      "sha256": "61d3cc2d8e722774179bab6825edcc8563692690a85208a11af5dc9e3d40304d",
+      "parent": {
+        "path": "workflow/outbox/MITS_DC_T001/datasets/M1_G0.4_U0.0_N64.npz",
+        "sha256": "f88069d5ffdb6f3863397d6449002e5f56069c8e24a6e9d22a8522f557d47719",
+        "arrays": {
+          "X": {
+            "shape": [
+              4096,
+              18
+            ],
+            "dtype": "<f8"
+          },
+          "y": {
+            "shape": [
+              4096
+            ],
+            "dtype": "<f8"
+          }
+        }
+      },
+      "label_array_sha256": "bfeba8483bc5d536f1f3cf7cf4753d52259ff2d23e9cd3e48665758630ed6cfe",
+      "label_reused": true,
+      "backend": "spectral_projector",
+      "geometry_version": "spectral_projector_v1",
+      "geometry_sha256": "f792c72efd822df7bec9a9027733a1e71bf05cc4b5096e2b8b84f18ecef6041d"
+    },
+    "M1_G0.4_U1.7": {
+      "model": "M1",
+      "condition": "G0.4_U1.7",
+      "role": "train",
+      "N": 64,
+      "path": "workflow/work/MITS_DC_T002/cache/M1_G0.4_U1.7_N64.npz",
+      "sha256": "b7f5715bda5680ab16f2137223688e88f1da8a3f1327386f56902ad467ea265f",
+      "parent": {
+        "path": "workflow/outbox/MITS_DC_T001/datasets/M1_G0.4_U1.7_N64.npz",
+        "sha256": "d49140abd822fed059e70e88cd3f4c62c7f3516602c722914642053bdc3e6c54",
+        "arrays": {
+          "X": {
+            "shape": [
+              4096,
+              18
+            ],
+            "dtype": "<f8"
+          },
+          "y": {
+            "shape": [
+              4096
+            ],
+            "dtype": "<f8"
+          }
+        }
+      },
+      "label_array_sha256": "a3b282a8232b5ae59e2f4ee89fd53cc2b1119b592850e86a8fd9db647b35cc02",
+      "label_reused": true,
+      "backend": "spectral_projector",
+      "geometry_version": "spectral_projector_v1",
+      "geometry_sha256": "f792c72efd822df7bec9a9027733a1e71bf05cc4b5096e2b8b84f18ecef6041d"
+    },
+    "M2_G0.18_U-1.5": {
+      "model": "M2",
+      "condition": "G0.18_U-1.5",
+      "role": "train",
+      "N": 64,
+      "path": "workflow/work/MITS_DC_T002/cache/M2_G0.18_U-1.5_N64.npz",
+      "sha256": "f9809ea050647295e1d14465d97c85373f644f30804be9ca6c735befe3c7fc44",
+      "parent": {
+        "path": "workflow/outbox/MITS_DC_T001/datasets/M2_G0.18_U-1.5_N64.npz",
+        "sha256": "f54d83950c6c7e3d1212a6049b6d8e00454130c928e86d0a8b44ddb3929d87f5",
+        "arrays": {
+          "X": {
+            "shape": [
+              4096,
+              18
+            ],
+            "dtype": "<f8"
+          },
+          "y": {
+            "shape": [
+              4096
+            ],
+            "dtype": "<f8"
+          }
+        }
+      },
+      "label_array_sha256": "c62b47f235fd23cfe45b44376970cd7d8fd08090e4d62ced113e4a777384b8dd",
+      "label_reused": true,
+      "backend": "spectral_projector",
+      "geometry_version": "spectral_projector_v1",
+      "geometry_sha256": "f792c72efd822df7bec9a9027733a1e71bf05cc4b5096e2b8b84f18ecef6041d"
+    },
+    "M2_G0.18_U0.0": {
+      "model": "M2",
+      "condition": "G0.18_U0.0",
+      "role": "train",
+      "N": 64,
+      "path": "workflow/work/MITS_DC_T002/cache/M2_G0.18_U0.0_N64.npz",
+      "sha256": "c0f3218b9fdd001068eec3b065c82e275552e202ba4933944081a959513b6307",
+      "parent": {
+        "path": "workflow/outbox/MITS_DC_T001/datasets/M2_G0.18_U0.0_N64.npz",
+        "sha256": "b29a68ade5517cd5f8338f9a48ca0d7d4db1773a4b7480165272f8f9ac8795db",
+        "arrays": {
+          "X": {
+            "shape": [
+              4096,
+              18
+            ],
+            "dtype": "<f8"
+          },
+          "y": {
+            "shape": [
+              4096
+            ],
+            "dtype": "<f8"
+          }
+        }
+      },
+      "label_array_sha256": "dd3ce2e1efcfb316eed414abd76cbaf8353217164f0bac3a69f0ffc4bcb69968",
+      "label_reused": true,
+      "backend": "spectral_projector",
+      "geometry_version": "spectral_projector_v1",
+      "geometry_sha256": "f792c72efd822df7bec9a9027733a1e71bf05cc4b5096e2b8b84f18ecef6041d"
+    },
+    "M2_G0.18_U1.7": {
+      "model": "M2",
+      "condition": "G0.18_U1.7",
+      "role": "train",
+      "N": 64,
+      "path": "workflow/work/MITS_DC_T002/cache/M2_G0.18_U1.7_N64.npz",
+      "sha256": "7021908e3e2ffdf65fab77f5a2491731147d13c0ce8507953e53c1e42bf8326f",
+      "parent": {
+        "path": "workflow/outbox/MITS_DC_T001/datasets/M2_G0.18_U1.7_N64.npz",
+        "sha256": "22f4525d11e0dedf5b1f739d16103ec57bdfbff21b73c2b0eea731ab8990851b",
+        "arrays": {
+          "X": {
+            "shape": [
+              4096,
+              18
+            ],
+            "dtype": "<f8"
+          },
+          "y": {
+            "shape": [
+              4096
+            ],
+            "dtype": "<f8"
+          }
+        }
+      },
+      "label_array_sha256": "e2bf33b0e8cf1b58c1e97b2358a23009279eaedfc570b5aa899ee39c325651b5",
+      "label_reused": true,
+      "backend": "spectral_projector",
+      "geometry_version": "spectral_projector_v1",
+      "geometry_sha256": "f792c72efd822df7bec9a9027733a1e71bf05cc4b5096e2b8b84f18ecef6041d"
+    },
+    "M2_G0.4_U-1.5": {
+      "model": "M2",
+      "condition": "G0.4_U-1.5",
+      "role": "train",
+      "N": 64,
+      "path": "workflow/work/MITS_DC_T002/cache/M2_G0.4_U-1.5_N64.npz",
+      "sha256": "b01bc537b330f450e375e8862734bf7bc2bc8ecd4a8ba1ad0cead7cd1e1ad40b",
+      "parent": {
+        "path": "workflow/outbox/MITS_DC_T001/datasets/M2_G0.4_U-1.5_N64.npz",
+        "sha256": "dabba3a420f0a9f08b5e8f229f71fade3594f2064bc361468a88ce87e0379299",
+        "arrays": {
+          "X": {
+            "shape": [
+              4096,
+              18
+            ],
+            "dtype": "<f8"
+          },
+          "y": {
+            "shape": [
+              4096
+            ],
+            "dtype": "<f8"
+          }
+        }
+      },
+      "label_array_sha256": "a9fd24634a61f098309472ee3aeeb2f3739b1a63f40e07c89a519c32c983b7a0",
+      "label_reused": true,
+      "backend": "spectral_projector",
+      "geometry_version": "spectral_projector_v1",
+      "geometry_sha256": "f792c72efd822df7bec9a9027733a1e71bf05cc4b5096e2b8b84f18ecef6041d"
+    },
+    "M2_G0.4_U0.0": {
+      "model": "M2",
+      "condition": "G0.4_U0.0",
+      "role": "train",
+      "N": 64,
+      "path": "workflow/work/MITS_DC_T002/cache/M2_G0.4_U0.0_N64.npz",
+      "sha256": "70240214dbb9f5b8c87dd8c89cff45fe636c13d485fb85bff284eef27e9510c0",
+      "parent": {
+        "path": "workflow/outbox/MITS_DC_T001/datasets/M2_G0.4_U0.0_N64.npz",
+        "sha256": "ae09a922c70ed4b60293d33c0e327299cf32059264194949c6a902452899b3de",
+        "arrays": {
+          "X": {
+            "shape": [
+              4096,
+              18
+            ],
+            "dtype": "<f8"
+          },
+          "y": {
+            "shape": [
+              4096
+            ],
+            "dtype": "<f8"
+          }
+        }
+      },
+      "label_array_sha256": "254252e9b93f8155504df888f64379c34cb9a5c4e0c2989bbc3c55f0b827ed95",
+      "label_reused": true,
+      "backend": "spectral_projector",
+      "geometry_version": "spectral_projector_v1",
+      "geometry_sha256": "f792c72efd822df7bec9a9027733a1e71bf05cc4b5096e2b8b84f18ecef6041d"
+    },
+    "M2_G0.4_U1.7": {
+      "model": "M2",
+      "condition": "G0.4_U1.7",
+      "role": "train",
+      "N": 64,
+      "path": "workflow/work/MITS_DC_T002/cache/M2_G0.4_U1.7_N64.npz",
+      "sha256": "58ebfb02e1a61c4b457bda9b7b01e840be7f7fa75a19f0ff71409d0f2962f71c",
+      "parent": {
+        "path": "workflow/outbox/MITS_DC_T001/datasets/M2_G0.4_U1.7_N64.npz",
+        "sha256": "7e5c954893fa2b9fcbb6b835be2b74e9896076d5028f325e843d4410767d72de",
+        "arrays": {
+          "X": {
+            "shape": [
+              4096,
+              18
+            ],
+            "dtype": "<f8"
+          },
+          "y": {
+            "shape": [
+              4096
+            ],
+            "dtype": "<f8"
+          }
+        }
+      },
+      "label_array_sha256": "4bbc7f034f07847d8d00f66e8b690a700acb15a8de259e6a9ff6559483b67729",
+      "label_reused": true,
+      "backend": "spectral_projector",
+      "geometry_version": "spectral_projector_v1",
+      "geometry_sha256": "f792c72efd822df7bec9a9027733a1e71bf05cc4b5096e2b8b84f18ecef6041d"
+    },
+    "M3_G0.18_U-1.5": {
+      "model": "M3",
+      "condition": "G0.18_U-1.5",
+      "role": "train",
+      "N": 64,
+      "path": "workflow/work/MITS_DC_T002/cache/M3_G0.18_U-1.5_N64.npz",
+      "sha256": "ecd9de284fbc45b7a666d964b369076391af9cf458186c448af4f2da430541fe",
+      "parent": {
+        "path": "workflow/outbox/MITS_DC_T001/datasets/M3_G0.18_U-1.5_N64.npz",
+        "sha256": "54f640d983400d8be2f96499d155a0365b7b9adf79ae737cbcbcad94d9b57acc",
+        "arrays": {
+          "X": {
+            "shape": [
+              4096,
+              18
+            ],
+            "dtype": "<f8"
+          },
+          "y": {
+            "shape": [
+              4096
+            ],
+            "dtype": "<f8"
+          }
+        }
+      },
+      "label_array_sha256": "61cf169354d7b1aa722b1ea0ba7cd380c78fac34c6b6c4ce051f52d0667fa5cd",
+      "label_reused": true,
+      "backend": "spectral_projector",
+      "geometry_version": "spectral_projector_v1",
+      "geometry_sha256": "f792c72efd822df7bec9a9027733a1e71bf05cc4b5096e2b8b84f18ecef6041d"
+    },
+    "M3_G0.18_U0.0": {
+      "model": "M3",
+      "condition": "G0.18_U0.0",
+      "role": "train",
+      "N": 64,
+      "path": "workflow/work/MITS_DC_T002/cache/M3_G0.18_U0.0_N64.npz",
+      "sha256": "efb293c0203337cf42b333c9f599f59b1510d3a7f1dfc00b7f2ca0949ce9dc28",
+      "parent": {
+        "path": "workflow/outbox/MITS_DC_T001/datasets/M3_G0.18_U0.0_N64.npz",
+        "sha256": "599eb542e664806556f52d22d05d53b2d89a8614feeaf38fa13d03cef574dec1",
+        "arrays": {
+          "X": {
+            "shape": [
+              4096,
+              18
+            ],
+            "dtype": "<f8"
+          },
+          "y": {
+            "shape": [
+              4096
+            ],
+            "dtype": "<f8"
+          }
+        }
+      },
+      "label_array_sha256": "b90e42e4c25dd5018908a24a9145e5317410836e9d85a0dd14156938b05158d9",
+      "label_reused": true,
+      "backend": "spectral_projector",
+      "geometry_version": "spectral_projector_v1",
+      "geometry_sha256": "f792c72efd822df7bec9a9027733a1e71bf05cc4b5096e2b8b84f18ecef6041d"
+    },
+    "M3_G0.18_U1.7": {
+      "model": "M3",
+      "condition": "G0.18_U1.7",
+      "role": "train",
+      "N": 64,
+      "path": "workflow/work/MITS_DC_T002/cache/M3_G0.18_U1.7_N64.npz",
+      "sha256": "90e67b106fdb70b1bcd0605f1faa0fe33a5326fa5d4b738ec678b1dca93df1d5",
+      "parent": {
+        "path": "workflow/outbox/MITS_DC_T001/datasets/M3_G0.18_U1.7_N64.npz",
+        "sha256": "bd721d04baa1f83b08224a54a6fca9ba9e01be3dcdd84f9e297ad83be9ddcc59",
+        "arrays": {
+          "X": {
+            "shape": [
+              4096,
+              18
+            ],
+            "dtype": "<f8"
+          },
+          "y": {
+            "shape": [
+              4096
+            ],
+            "dtype": "<f8"
+          }
+        }
+      },
+      "label_array_sha256": "ce2fbe0d6fbc8bfd1c2fc97d120b82d04a3faaa69eeadc607ad1891374690714",
+      "label_reused": true,
+      "backend": "spectral_projector",
+      "geometry_version": "spectral_projector_v1",
+      "geometry_sha256": "f792c72efd822df7bec9a9027733a1e71bf05cc4b5096e2b8b84f18ecef6041d"
+    },
+    "M3_G0.4_U-1.5": {
+      "model": "M3",
+      "condition": "G0.4_U-1.5",
+      "role": "train",
+      "N": 64,
+      "path": "workflow/work/MITS_DC_T002/cache/M3_G0.4_U-1.5_N64.npz",
+      "sha256": "61a833ffb76ebc2010be36f6063f420fcba34c3206dfc34afd60dd34d1860be9",
+      "parent": {
+        "path": "workflow/outbox/MITS_DC_T001/datasets/M3_G0.4_U-1.5_N64.npz",
+        "sha256": "298af938962781688765f1b3c2e4f92f6d21029a4aefc9d94a8187299b61c746",
+        "arrays": {
+          "X": {
+            "shape": [
+              4096,
+              18
+            ],
+            "dtype": "<f8"
+          },
+          "y": {
+            "shape": [
+              4096
+            ],
+            "dtype": "<f8"
+          }
+        }
+      },
+      "label_array_sha256": "4d938b0d80dda17c6e0057f9cf969331ca94fb75dc46112d076459253ea11c22",
+      "label_reused": true,
+      "backend": "spectral_projector",
+      "geometry_version": "spectral_projector_v1",
+      "geometry_sha256": "f792c72efd822df7bec9a9027733a1e71bf05cc4b5096e2b8b84f18ecef6041d"
+    },
+    "M3_G0.4_U0.0": {
+      "model": "M3",
+      "condition": "G0.4_U0.0",
+      "role": "train",
+      "N": 64,
+      "path": "workflow/work/MITS_DC_T002/cache/M3_G0.4_U0.0_N64.npz",
+      "sha256": "0b3b99fbf0191545e9609e614fef07f95a5a24739acf1a1aaa0afb0e2ac4379b",
+      "parent": {
+        "path": "workflow/outbox/MITS_DC_T001/datasets/M3_G0.4_U0.0_N64.npz",
+        "sha256": "a1ba262c538ce7808241131c41450f88004e1bb8c3a5400c6b125e51104946c9",
+        "arrays": {
+          "X": {
+            "shape": [
+              4096,
+              18
+            ],
+            "dtype": "<f8"
+          },
+          "y": {
+            "shape": [
+              4096
+            ],
+            "dtype": "<f8"
+          }
+        }
+      },
+      "label_array_sha256": "c23ec8ce88ccec36a9e493cd6f42bcef3fe53ffc93557f457af911ad6a070b3d",
+      "label_reused": true,
+      "backend": "spectral_projector",
+      "geometry_version": "spectral_projector_v1",
+      "geometry_sha256": "f792c72efd822df7bec9a9027733a1e71bf05cc4b5096e2b8b84f18ecef6041d"
+    },
+    "M3_G0.4_U1.7": {
+      "model": "M3",
+      "condition": "G0.4_U1.7",
+      "role": "train",
+      "N": 64,
+      "path": "workflow/work/MITS_DC_T002/cache/M3_G0.4_U1.7_N64.npz",
+      "sha256": "9784eb3304dbbfe2889cacb3052a663bb8e92a0e55a7f311e8a8ee4e4441b7fd",
+      "parent": {
+        "path": "workflow/outbox/MITS_DC_T001/datasets/M3_G0.4_U1.7_N64.npz",
+        "sha256": "04369d2e34950dc77a39b96c931b96e5be2c6b2ca738113f3e437d007d0a72c0",
+        "arrays": {
+          "X": {
+            "shape": [
+              4096,
+              18
+            ],
+            "dtype": "<f8"
+          },
+          "y": {
+            "shape": [
+              4096
+            ],
+            "dtype": "<f8"
+          }
+        }
+      },
+      "label_array_sha256": "a30497eec7e2263631784b89a1041a7c9641f7583bec1761b84edc1f333a0513",
+      "label_reused": true,
+      "backend": "spectral_projector",
+      "geometry_version": "spectral_projector_v1",
+      "geometry_sha256": "f792c72efd822df7bec9a9027733a1e71bf05cc4b5096e2b8b84f18ecef6041d"
+    },
+    "M4_G0.18_U-1.5": {
+      "model": "M4",
+      "condition": "G0.18_U-1.5",
+      "role": "validation",
+      "N": 64,
+      "path": "workflow/work/MITS_DC_T002/cache/M4_G0.18_U-1.5_N64.npz",
+      "sha256": "b4e1428b12b71c0be202c056955095d950657aacbac9df2bce9541fc5a620b0c",
+      "parent": {
+        "path": "workflow/outbox/MITS_DC_T001/datasets/M4_G0.18_U-1.5_N64.npz",
+        "sha256": "35d664e6c47ffb179c17d27c2d3e34836a6d5fc73e870ee2d1aca2911fe13e92",
+        "arrays": {
+          "X": {
+            "shape": [
+              4096,
+              18
+            ],
+            "dtype": "<f8"
+          },
+          "y": {
+            "shape": [
+              4096
+            ],
+            "dtype": "<f8"
+          }
+        }
+      },
+      "label_array_sha256": "4c5b4b23ca6a544da666e28951628972b350def3f37ea05bae96eaaa0ea134ad",
+      "label_reused": true,
+      "backend": "spectral_projector",
+      "geometry_version": "spectral_projector_v1",
+      "geometry_sha256": "f792c72efd822df7bec9a9027733a1e71bf05cc4b5096e2b8b84f18ecef6041d"
+    },
+    "M4_G0.18_U0.0": {
+      "model": "M4",
+      "condition": "G0.18_U0.0",
+      "role": "validation",
+      "N": 64,
+      "path": "workflow/work/MITS_DC_T002/cache/M4_G0.18_U0.0_N64.npz",
+      "sha256": "d7a4c654d9cd805e0e47322699a6d929157eb81a5d7bf06418c20b6e069781f1",
+      "parent": {
+        "path": "workflow/outbox/MITS_DC_T001/datasets/M4_G0.18_U0.0_N64.npz",
+        "sha256": "353989b95d3cebc8ee51ef398f6abd8085fcadef36b15455a996a17fd251d9a4",
+        "arrays": {
+          "X": {
+            "shape": [
+              4096,
+              18
+            ],
+            "dtype": "<f8"
+          },
+          "y": {
+            "shape": [
+              4096
+            ],
+            "dtype": "<f8"
+          }
+        }
+      },
+      "label_array_sha256": "278aa855b7603f77f354f2956df8af68b4990ffca6c1b891e080fa8e19b16cb7",
+      "label_reused": true,
+      "backend": "spectral_projector",
+      "geometry_version": "spectral_projector_v1",
+      "geometry_sha256": "f792c72efd822df7bec9a9027733a1e71bf05cc4b5096e2b8b84f18ecef6041d"
+    },
+    "M4_G0.18_U1.7": {
+      "model": "M4",
+      "condition": "G0.18_U1.7",
+      "role": "validation",
+      "N": 64,
+      "path": "workflow/work/MITS_DC_T002/cache/M4_G0.18_U1.7_N64.npz",
+      "sha256": "181eca848093e5bc07ba789e33cb60b1edf004c1b194e1360c654bef94a9fc00",
+      "parent": {
+        "path": "workflow/outbox/MITS_DC_T001/datasets/M4_G0.18_U1.7_N64.npz",
+        "sha256": "99fce2bc135ec943a789eb3c92d779691b5890026ef7ea3324ba5fc4b6a342c9",
+        "arrays": {
+          "X": {
+            "shape": [
+              4096,
+              18
+            ],
+            "dtype": "<f8"
+          },
+          "y": {
+            "shape": [
+              4096
+            ],
+            "dtype": "<f8"
+          }
+        }
+      },
+      "label_array_sha256": "0027b42dff56c3bd2e2ed23fef8b5862266c0a94b3c2e258800a746937beaa44",
+      "label_reused": true,
+      "backend": "spectral_projector",
+      "geometry_version": "spectral_projector_v1",
+      "geometry_sha256": "f792c72efd822df7bec9a9027733a1e71bf05cc4b5096e2b8b84f18ecef6041d"
+    },
+    "M4_G0.4_U-1.5": {
+      "model": "M4",
+      "condition": "G0.4_U-1.5",
+      "role": "validation",
+      "N": 64,
+      "path": "workflow/work/MITS_DC_T002/cache/M4_G0.4_U-1.5_N64.npz",
+      "sha256": "9f9457486d8c5c4831cda41bc8b115c6603bb62aad198245b10bec398ac6e9f9",
+      "parent": {
+        "path": "workflow/outbox/MITS_DC_T001/datasets/M4_G0.4_U-1.5_N64.npz",
+        "sha256": "c489fa21af00705784a3ecc397bec65adc2846eefe248bbf1cb3059f6784db5d",
+        "arrays": {
+          "X": {
+            "shape": [
+              4096,
+              18
+            ],
+            "dtype": "<f8"
+          },
+          "y": {
+            "shape": [
+              4096
+            ],
+            "dtype": "<f8"
+          }
+        }
+      },
+      "label_array_sha256": "ba8ad19ee769b4e6e60315e24aeafd8c9e7da29dda465d57634a0da434285c9e",
+      "label_reused": true,
+      "backend": "spectral_projector",
+      "geometry_version": "spectral_projector_v1",
+      "geometry_sha256": "f792c72efd822df7bec9a9027733a1e71bf05cc4b5096e2b8b84f18ecef6041d"
+    },
+    "M4_G0.4_U0.0": {
+      "model": "M4",
+      "condition": "G0.4_U0.0",
+      "role": "validation",
+      "N": 64,
+      "path": "workflow/work/MITS_DC_T002/cache/M4_G0.4_U0.0_N64.npz",
+      "sha256": "a1bf81ba38a2c3d61b5e361ab499e89d5eb251fa2b5c2cfbd82416e390afee5d",
+      "parent": {
+        "path": "workflow/outbox/MITS_DC_T001/datasets/M4_G0.4_U0.0_N64.npz",
+        "sha256": "662a507cd55fe83ffcc66711c57a8f3aa32a82ca762f38692b83bc796f1de958",
+        "arrays": {
+          "X": {
+            "shape": [
+              4096,
+              18
+            ],
+            "dtype": "<f8"
+          },
+          "y": {
+            "shape": [
+              4096
+            ],
+            "dtype": "<f8"
+          }
+        }
+      },
+      "label_array_sha256": "a1266f97072593959612d33ff85e5fc65c9a013da2b27893528793dc340a7a83",
+      "label_reused": true,
+      "backend": "spectral_projector",
+      "geometry_version": "spectral_projector_v1",
+      "geometry_sha256": "f792c72efd822df7bec9a9027733a1e71bf05cc4b5096e2b8b84f18ecef6041d"
+    },
+    "M4_G0.4_U1.7": {
+      "model": "M4",
+      "condition": "G0.4_U1.7",
+      "role": "validation",
+      "N": 64,
+      "path": "workflow/work/MITS_DC_T002/cache/M4_G0.4_U1.7_N64.npz",
+      "sha256": "209512feba386a25eb19bc78e74f766bd6097a870ef6d4771a885ab8cc5889b0",
+      "parent": {
+        "path": "workflow/outbox/MITS_DC_T001/datasets/M4_G0.4_U1.7_N64.npz",
+        "sha256": "d29529f4c98b67545af429d4a89bf9daed169bb8bde835eb8ca998df385c5062",
+        "arrays": {
+          "X": {
+            "shape": [
+              4096,
+              18
+            ],
+            "dtype": "<f8"
+          },
+          "y": {
+            "shape": [
+              4096
+            ],
+            "dtype": "<f8"
+          }
+        }
+      },
+      "label_array_sha256": "a043e46f840b00d61f4894437a3fd9ef11a2a9833591852e3c0ae7cbcbd078eb",
+      "label_reused": true,
+      "backend": "spectral_projector",
+      "geometry_version": "spectral_projector_v1",
+      "geometry_sha256": "f792c72efd822df7bec9a9027733a1e71bf05cc4b5096e2b8b84f18ecef6041d"
+    }
+  },
+  "source_answer_comparison": false,
+  "previously_exposed_diagnostics_accessed": false,
+  "forced_old_support_refit_precedes_selection": false
+}

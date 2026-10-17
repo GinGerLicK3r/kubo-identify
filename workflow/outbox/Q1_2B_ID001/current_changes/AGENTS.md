@@ -1,0 +1,84 @@
+# Canonical machine learning program
+
+"Machine learning program", "machine learning project", "Kubo identity repository",
+and "kubo-identify" mean this Q1_2B two-band project exclusively. Remote:
+https://github.com/GinGerLicK3r/kubo-identify.git
+
+## Scientific scope
+
+Use the supplied Nguyen-Kozii manuscript's reduced static interband paramagnetic
+kernel, through first order in external q_x, in the symmetric xy/yx channel.
+Generate labels through the independent matrix/Kubo path. Construct geometry
+from numerical projector differences. Learn coefficients in the fixed 12-term
+energy/geometric library using LASSO and least-squares refits, then test frozen
+coefficients on separate Hamiltonians. This remains the preserved sparse baseline.
+After the documentation request, the user explicitly requested neural learning
+of energy dependence on 2026-10-16. Q1_2B_NN001 implements that separate pilot:
+raw (Delta,Sx,Sy) enter a 3-32-32-4 coefficient network multiplying numerical
+geometry, without prescribed inverse-gap features in the neural loss.
+
+## Current evidence and authorization
+
+Read workflow/state.json and workflow/budget_ledger.csv before scientific work.
+Q1_2B_T001-T005 have scoped acceptance. T006's frozen H7/H8 predictions passed
+their numerical criteria and await scientific review. H1-H8 are already exposed;
+none are fresh tests for a newly tuned model. Preserve frozen Q1 outbox packets,
+selection/exposure records, and the cumulative historical ledger.
+
+The earlier 2026-10-16 request authorized cleanup and sparse-model documentation.
+The later explicit request superseded its no-neural restriction for Q1_2B_NN001.
+That pilot completed one initialization, 4000 Adam updates and a fixed L-BFGS
+phase. Eight tests and 370 numerical checks passed, but new-test neural response
+errors were 2.23% and 1.73%, failing its 1% goal. Post-hoc symbolic fitting ranks
+Sx/Delta and -Sy/Delta highest for the first two channels; coefficient-recovery
+errors remain too large to claim reliable formula discovery. The result is
+READY_FOR_REVIEW, with all negative findings preserved. NN_H9/NN_H10 are now
+exposed and cannot be fresh tests after retuning. Do not repeat the completed
+pilot, spend its remaining allowance, or start a new experiment without a new
+explicit request. No prior scientific acceptance was added by this local run.
+Do not run tests/test_q1*.py casually: these are accounted historical experiments.
+Use python -m qgeom verify and tests/test_evidence.py for portable, read-only checks.
+
+## Project organization
+
+- src/qgeom/q1*.py: scientific implementation and historical ticket evaluators.
+- configs/Q1_2B_*.json: frozen numerical experiment specifications.
+- workflow/inbox/Q1_2B*: source manuscript, specifications, and reviews.
+- workflow/outbox/Q1_2B*: immutable results and exact executed-source snapshots.
+- workflow/work/Q1_2B*: local historical working files, ignored by Git.
+- docs/: current physics and usage; output/pdf/: current paper.
+- docs/NEURAL_PILOT.md: the separate neural method, limitations and saved-model usage.
+- workflow/outbox/Q1_2B_NN001/: frozen neural weights, metrics, plots and provenance.
+
+Old instruction copies inside immutable evidence describe past execution only;
+they do not override these current instructions or authorize reruns. The generic
+susceptibility/STLSQ package and optical-absorption branch are retired from the
+active source. Do not reintroduce them as this project. Preserve unrelated user
+work and the original starter kit outside the repository. Use one coding agent.
+
+## Subsequent controlled function comparison
+
+Wen explicitly authorized Q1_2B_NN002 with a 300-second aggregate calculation
+ceiling. The comparison completed on 2026-10-17 and awaits review. Read the live
+state and docs/FUNCTION_COMPARISON.md. A generic spline coefficient model and
+three local bounded spline MultKAN seeds used controlled scalar tilts and gap
+scales. Fresh-test aggregate response errors were 0.0747% (spline) and 0.1462%
+(validation-selected neural seed). All seeds passed response criteria, but two
+failed the C1 coefficient criterion. Preserve those negative findings and the
+initial static-test false positive together with the passing saved-source audit.
+NN002 F7/F8 are now exposed geometry families. Do not reuse them as fresh tests,
+repeat training, or spend the unused task allowance without a new request.
+This task did not run symbolic regression or promote any scientific checkpoint.
+
+## Matched-spectrum identifiability pilot
+
+On 2026-10-17 Wen authorized the proposed matched-spectrum/different-geometry
+pilot, Q1_2B_ID001. It completed within its 180-second calculation cap and awaits
+review. Read workflow/state.json and docs/ISOSPECTRAL_IDENTIFIABILITY.md.
+Eight diverse textures reduced the median scaled condition number from 772.8
+for narrow controls to 4.66. Direct pointwise coefficient recovery transferred
+to four new geometry families with 0.06527% aggregate response error and passed
+the fixed coefficient goals. This is a coefficient table at sampled spectra,
+not a new neural model or symbolic discovery. N128/N256 coefficient errors
+decrease by approximately fourfold. I09-I12 are now exposed; preserve all
+prior returns and the ledger. No further task, training, or rerun is authorized.

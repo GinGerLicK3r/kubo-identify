@@ -1,0 +1,23 @@
+{
+  "status": "VALIDATION_SELECTED_CANDIDATE_NOT_ACCEPTED",
+  "labels_computed": false,
+  "specification": {
+    "shape": [
+      81,
+      81
+    ],
+    "domain": [
+      [
+        -1.2,
+        7.2
+      ],
+      [
+        -7.7,
+        0.8
+      ]
+    ],
+    "timing": "sample selected candidate before validation gate, including on failure; no additional labels",
+    "interpretation": "unaccepted until coefficient freeze; retain physical mask gap>1"
+  },
+  "model_sha256": "ac48c89e930c762847eeb3b676dab807fc66265c19f2da4a20f528f63185693d"
+}

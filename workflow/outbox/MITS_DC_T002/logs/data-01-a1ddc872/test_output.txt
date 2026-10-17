@@ -1,0 +1,17 @@
+FEATURES_BUILT_FROM_CACHED_LABELS {'model': 'M1', 'blocks': 6}
+FEATURES_BUILT_FROM_CACHED_LABELS {'model': 'M2', 'blocks': 6}
+FEATURES_BUILT_FROM_CACHED_LABELS {'model': 'M3', 'blocks': 6}
+FEATURES_BUILT_FROM_CACHED_LABELS {'model': 'M4', 'blocks': 6}
+test_01_stage_and_cached_labels (test_mits_dc_bias.SpectralBackendTask.test_01_stage_and_cached_labels) ... ok
+test_02_general_finite_dimensional_derivatives (test_mits_dc_bias.SpectralBackendTask.test_02_general_finite_dimensional_derivatives) ... skipped 'Algebraic API fixture already verified in preflight'
+test_03_dependency_separation (test_mits_dc_bias.SpectralBackendTask.test_03_dependency_separation) ... ok
+test_04_metric_gauge_analytic_and_backend_switch (test_mits_dc_bias.SpectralBackendTask.test_04_metric_gauge_analytic_and_backend_switch) ... ok
+test_05_nonmetric_column_invariance (test_mits_dc_bias.SpectralBackendTask.test_05_nonmetric_column_invariance) ... ok
+test_06_selection_and_exposure_chronology (test_mits_dc_bias.SpectralBackendTask.test_06_selection_and_exposure_chronology) ... ok
+test_07_deterministic_fit_reproduction_from_cached_labels (test_mits_dc_bias.SpectralBackendTask.test_07_deterministic_fit_reproduction_from_cached_labels) ... skipped 'One accounted deterministic fit reproduction in fit stage'
+test_08_preservation_and_limits (test_mits_dc_bias.SpectralBackendTask.test_08_preservation_and_limits) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.752s
+
+OK (skipped=2)

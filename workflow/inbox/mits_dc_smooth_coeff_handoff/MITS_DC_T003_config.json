@@ -1,0 +1,106 @@
+{
+  "task_id": "MITS_DC_T003",
+  "version": "1.0",
+  "observable": "mitscherling_dc_symmetric_xx",
+  "units": "e=hbar=k_B=a=1",
+  "grid_N": 64,
+  "temperature": 0.15,
+  "gamma": 0.18,
+  "chemical_potentials": [
+    -1.5,
+    -0.8,
+    0.0,
+    0.8,
+    1.7
+  ],
+  "spectral_coordinates": [
+    "xi_bar",
+    "gap"
+  ],
+  "spectral_domain": {
+    "xi_bar": [
+      -2.6,
+      2.6
+    ],
+    "gap": [
+      1.0,
+      12.5
+    ]
+  },
+  "structures": [
+    "vpx2",
+    "vmx2",
+    "gxx",
+    "gyy",
+    "gxy"
+  ],
+  "spline": {
+    "degree": {
+      "xi_bar": 3,
+      "gap": 3
+    },
+    "n_basis": {
+      "xi_bar": 16,
+      "gap": 10
+    },
+    "smoothness_lambdas": [
+      1e-06,
+      1e-05,
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0
+    ],
+    "group_path_count": 17,
+    "group_path_min_ratio": 1e-05
+  },
+  "selection": {
+    "per_validation_block_relative_l2_max": 0.01,
+    "priority": [
+      "minimum_active_channels",
+      "minimum_equal_block_rms",
+      "larger_lambda_g"
+    ],
+    "tie_abs_error": 1e-06
+  },
+  "fresh_models": [
+    {
+      "id": "M7",
+      "cx": 0.28,
+      "cy": -0.34,
+      "ax": 1.05,
+      "ay": 0.92,
+      "m": 3.65,
+      "bx": 1.0,
+      "by": 0.95,
+      "role": "final_test"
+    },
+    {
+      "id": "M8",
+      "cx": -0.18,
+      "cy": 0.27,
+      "ax": 0.88,
+      "ay": 1.18,
+      "m": 3.55,
+      "bx": 0.92,
+      "by": 1.05,
+      "role": "final_test"
+    }
+  ],
+  "final_targets": {
+    "each_block_relative_l2_max": 0.01,
+    "equal_block_rms_max": 0.005
+  },
+  "limits": {
+    "task_scientific_seconds": 120,
+    "per_command_seconds": 35,
+    "project_cumulative_seconds": 600,
+    "threads": 2,
+    "workers": 1,
+    "repair_cycles": 2
+  },
+  "source_answer_comparison": false,
+  "symbolic_distillation": false,
+  "neural_network": false
+}

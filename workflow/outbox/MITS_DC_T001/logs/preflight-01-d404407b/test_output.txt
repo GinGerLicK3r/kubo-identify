@@ -1,0 +1,16 @@
+SOURCE_AND_MANIFESTS_FROZEN {'source_sha256': '9e93bb48bb21fee5c90fd83604f4cde2f7b892856321cd01c5570c307bc6ac0a', 'library_sha256': 'b94708a2aa44312defd00890fe8478c0e4e783af9ce7a868d35650ad2466e0fa', 'split_sha256': 'a35f5c6110c3c8ae16fb3d3b4b77f262cbbd71da8eead4f2b3b4acfee3486a00'}
+PREFLIGHT_BEGIN {}
+ALL_MINIMUM_GAPS_CHECKED_SPECTRUM_ONLY {}
+QUADRATURE_FROZEN {'order': 160}
+STAGE_COMPLETE {'completed_stage': 'preflight'}
+test_01_stage_complete_and_numerical_quality (test_mits_dc.MitscherlingDC.test_01_stage_complete_and_numerical_quality) ... ok
+test_02_source_boundaries_and_raw_matrix_backend (test_mits_dc.MitscherlingDC.test_02_source_boundaries_and_raw_matrix_backend) ... ok
+test_03_quadrature_and_gap_protocol (test_mits_dc.MitscherlingDC.test_03_quadrature_and_gap_protocol) ... ok
+test_04_roles_and_freeze_chronology (test_mits_dc.MitscherlingDC.test_04_roles_and_freeze_chronology) ... ok
+test_05_frozen_fitting_and_saved_prediction_reproduction (test_mits_dc.MitscherlingDC.test_05_frozen_fitting_and_saved_prediction_reproduction) ... ok
+test_06_preserved_evidence_and_resources (test_mits_dc.MitscherlingDC.test_06_preserved_evidence_and_resources) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 5.060s
+
+OK

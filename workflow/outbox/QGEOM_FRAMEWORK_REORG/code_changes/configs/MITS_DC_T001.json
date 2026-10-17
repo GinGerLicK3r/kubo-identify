@@ -1,0 +1,320 @@
+{
+  "task_id": "MITS_DC_T001",
+  "version": "1.0",
+  "models": [
+    {
+      "id": "M1",
+      "cx": 0.25,
+      "cy": -0.15,
+      "ax": 1.0,
+      "ay": 0.85,
+      "m": 3.0,
+      "bx": 0.9,
+      "by": 1.0,
+      "role": "train"
+    },
+    {
+      "id": "M2",
+      "cx": -0.2,
+      "cy": 0.3,
+      "ax": 0.8,
+      "ay": 1.15,
+      "m": 3.2,
+      "bx": 1.05,
+      "by": 0.8,
+      "role": "train"
+    },
+    {
+      "id": "M3",
+      "cx": 0.35,
+      "cy": 0.1,
+      "ax": 1.1,
+      "ay": 0.75,
+      "m": 3.4,
+      "bx": 0.85,
+      "by": 1.1,
+      "role": "train"
+    },
+    {
+      "id": "M4",
+      "cx": -0.3,
+      "cy": -0.22,
+      "ax": 0.9,
+      "ay": 1.05,
+      "m": 3.1,
+      "bx": 0.95,
+      "by": 0.9,
+      "role": "validation"
+    },
+    {
+      "id": "M5",
+      "cx": 0.15,
+      "cy": 0.32,
+      "ax": 1.2,
+      "ay": 0.9,
+      "m": 3.5,
+      "bx": 1.0,
+      "by": 0.85,
+      "role": "final_test"
+    },
+    {
+      "id": "M6",
+      "cx": -0.35,
+      "cy": 0.18,
+      "ax": 0.78,
+      "ay": 1.22,
+      "m": 3.3,
+      "bx": 0.88,
+      "by": 1.02,
+      "role": "final_test"
+    }
+  ],
+  "conditions": [
+    {
+      "id": "G0.18_U-1.5",
+      "temperature": 0.15,
+      "gamma": 0.18,
+      "chemical_potential": -1.5
+    },
+    {
+      "id": "G0.18_U0.0",
+      "temperature": 0.15,
+      "gamma": 0.18,
+      "chemical_potential": 0.0
+    },
+    {
+      "id": "G0.18_U1.7",
+      "temperature": 0.15,
+      "gamma": 0.18,
+      "chemical_potential": 1.7
+    },
+    {
+      "id": "G0.4_U-1.5",
+      "temperature": 0.15,
+      "gamma": 0.4,
+      "chemical_potential": -1.5
+    },
+    {
+      "id": "G0.4_U0.0",
+      "temperature": 0.15,
+      "gamma": 0.4,
+      "chemical_potential": 0.0
+    },
+    {
+      "id": "G0.4_U1.7",
+      "temperature": 0.15,
+      "gamma": 0.4,
+      "chemical_potential": 1.7
+    }
+  ],
+  "candidates": [
+    {
+      "name": "Ipp_vpx2",
+      "energy": "Ipp",
+      "structure": "vpx2",
+      "gap_power": 0
+    },
+    {
+      "name": "Imm_vmx2",
+      "energy": "Imm",
+      "structure": "vmx2",
+      "gap_power": 0
+    },
+    {
+      "name": "Imm_vpx2",
+      "energy": "Imm",
+      "structure": "vpx2",
+      "gap_power": 0
+    },
+    {
+      "name": "Ipp_vmx2",
+      "energy": "Ipp",
+      "structure": "vmx2",
+      "gap_power": 0
+    },
+    {
+      "name": "Ipp_vpy2",
+      "energy": "Ipp",
+      "structure": "vpy2",
+      "gap_power": 0
+    },
+    {
+      "name": "Imm_vmy2",
+      "energy": "Imm",
+      "structure": "vmy2",
+      "gap_power": 0
+    },
+    {
+      "name": "Ipm_Dm2_gxx",
+      "energy": "Ipm",
+      "structure": "gxx",
+      "gap_power": -2
+    },
+    {
+      "name": "Ipm_Dm1_gxx",
+      "energy": "Ipm",
+      "structure": "gxx",
+      "gap_power": -1
+    },
+    {
+      "name": "Ipm_D0_gxx",
+      "energy": "Ipm",
+      "structure": "gxx",
+      "gap_power": 0
+    },
+    {
+      "name": "Ipm_D1_gxx",
+      "energy": "Ipm",
+      "structure": "gxx",
+      "gap_power": 1
+    },
+    {
+      "name": "Ipm_D2_gxx",
+      "energy": "Ipm",
+      "structure": "gxx",
+      "gap_power": 2
+    },
+    {
+      "name": "Ipm_D3_gxx",
+      "energy": "Ipm",
+      "structure": "gxx",
+      "gap_power": 3
+    },
+    {
+      "name": "Ipm_D0_gyy",
+      "energy": "Ipm",
+      "structure": "gyy",
+      "gap_power": 0
+    },
+    {
+      "name": "Ipm_D1_gyy",
+      "energy": "Ipm",
+      "structure": "gyy",
+      "gap_power": 1
+    },
+    {
+      "name": "Ipm_D2_gyy",
+      "energy": "Ipm",
+      "structure": "gyy",
+      "gap_power": 2
+    },
+    {
+      "name": "Ipm_D0_gxy",
+      "energy": "Ipm",
+      "structure": "gxy",
+      "gap_power": 0
+    },
+    {
+      "name": "Ipm_D1_gxy",
+      "energy": "Ipm",
+      "structure": "gxy",
+      "gap_power": 1
+    },
+    {
+      "name": "Ipm_D2_gxy",
+      "energy": "Ipm",
+      "structure": "gxy",
+      "gap_power": 2
+    }
+  ],
+  "E0": 1.0,
+  "units": "e=hbar=k_B=a=1",
+  "embedding": "Internal pseudospin, zero intracell displacement; vx=partial_x H",
+  "N": 64,
+  "debug_N": 32,
+  "refinement_N": 96,
+  "geometry_diagnostic_models": [
+    "M1",
+    "M2"
+  ],
+  "refinement_models": [
+    "M1",
+    "M4"
+  ],
+  "refinement_conditions": [
+    "G0.18_U-1.5",
+    "G0.4_U0.0"
+  ],
+  "quadrature": {
+    "interval": [
+      -4.0,
+      4.0
+    ],
+    "orders": [
+      64,
+      96,
+      160,
+      256
+    ],
+    "models": [
+      "M1",
+      "M4"
+    ],
+    "grid_stride": 8,
+    "relative_limit": 0.001,
+    "nonnegligible_absolute": 1e-12,
+    "selection": "Smallest adjacent-order lower rule with maximum per-point relative change <.001 for every quantity and condition; all quantities above 1e-12 retained"
+  },
+  "ridge": {
+    "objective": "||y-Z b||^2/(2M)+lambda*||b||^2/2",
+    "lambda_ref": "trace(Z.T@Z/M)/number_of_columns (18), training-only dimensionless curvature",
+    "relative_penalties": [
+      1e-08,
+      1e-07,
+      1e-06,
+      1e-05,
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ]
+  },
+  "lasso": {
+    "objective": "||y-Z b||^2/(2M)+lambda*||b||_1",
+    "lambda_rule": "max(abs(Z.T@y))/M * 10**(-5*r/30), r=0,...,30",
+    "count": 31,
+    "kkt_normalized_tolerance": 1e-09,
+    "kkt_denominator": "max(lambda_max,lambda,1e-30)",
+    "max_sweeps": 20000,
+    "polish_every": 5,
+    "algorithm": "deterministic cyclic Gram coordinate descent, warm starts descending lambda, same-orthant active-set acceleration with objective decrease; exact nonzero support, no threshold pruning"
+  },
+  "lasso_points": 31,
+  "lasso_decades": 5,
+  "selection": {
+    "response_relative_limit": 0.01,
+    "tie_tolerance": 1e-12,
+    "rule": "Minimum acceptable support, then RMS validation relative error, then larger first lambda"
+  },
+  "tolerance": {
+    "algebraic": 1e-10,
+    "imaginary": 1e-10,
+    "negative_absolute": 1e-11,
+    "gap_minimum": 1.0,
+    "metric_relative_N64": 0.02,
+    "metric_refinement_ratio": 0.35,
+    "velocity_derivative": 1e-08
+  },
+  "limits": {
+    "task_seconds": 150,
+    "command_seconds": 45,
+    "project_seconds": 600,
+    "threads": 2,
+    "workers": 1,
+    "repair_cycles": 2,
+    "local_mib": 150,
+    "return_mib": 15
+  },
+  "phases": [
+    "preflight",
+    "data",
+    "fit",
+    "final"
+  ],
+  "source_answer_comparison": false,
+  "final_source_formula_inspected": false,
+  "source_boundary": "Only supplied Eq82 matrix trace, resolvents/spectral matrix, Eq58 scalar primitives; no final source formula locally"
+}

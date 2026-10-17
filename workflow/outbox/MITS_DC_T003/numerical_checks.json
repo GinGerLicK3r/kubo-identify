@@ -1,0 +1,890 @@
+[
+  {
+    "stage": "preflight",
+    "name": "analytic_gap_bound",
+    "value": 0.0,
+    "limit": 0,
+    "passed": true,
+    "model": "M1",
+    "gap_bound": 2.2
+  },
+  {
+    "stage": "preflight",
+    "name": "analytic_gap_bound",
+    "value": 0.0,
+    "limit": 0,
+    "passed": true,
+    "model": "M2",
+    "gap_bound": 2.7000000000000006
+  },
+  {
+    "stage": "preflight",
+    "name": "analytic_gap_bound",
+    "value": 0.0,
+    "limit": 0,
+    "passed": true,
+    "model": "M3",
+    "gap_bound": 2.8999999999999995
+  },
+  {
+    "stage": "preflight",
+    "name": "analytic_gap_bound",
+    "value": 0.0,
+    "limit": 0,
+    "passed": true,
+    "model": "M4",
+    "gap_bound": 2.500000000000001
+  },
+  {
+    "stage": "preflight",
+    "name": "analytic_gap_bound",
+    "value": 0.0,
+    "limit": 0,
+    "passed": true,
+    "model": "M5",
+    "gap_bound": 3.3
+  },
+  {
+    "stage": "preflight",
+    "name": "analytic_gap_bound",
+    "value": 0.0,
+    "limit": 0,
+    "passed": true,
+    "model": "M6",
+    "gap_bound": 2.8
+  },
+  {
+    "stage": "preflight",
+    "name": "analytic_gap_bound",
+    "value": 0.0,
+    "limit": 0,
+    "passed": true,
+    "model": "M7",
+    "gap_bound": 3.4
+  },
+  {
+    "stage": "preflight",
+    "name": "analytic_gap_bound",
+    "value": 0.0,
+    "limit": 0,
+    "passed": true,
+    "model": "M8",
+    "gap_bound": 3.1599999999999997
+  },
+  {
+    "stage": "data",
+    "name": "gap_strictly_above_one",
+    "value": 0.0,
+    "limit": 0,
+    "passed": true,
+    "model": "M1",
+    "minimum_gap": 2.2
+  },
+  {
+    "stage": "data",
+    "name": "metric_interband",
+    "value": 5.378742235800404e-16,
+    "limit": 1e-10,
+    "passed": true,
+    "model": "M1",
+    "component": "gxx"
+  },
+  {
+    "stage": "data",
+    "name": "metric_analytic",
+    "value": 9.195014740994612e-16,
+    "limit": 1e-10,
+    "passed": true,
+    "model": "M1",
+    "component": "gxx"
+  },
+  {
+    "stage": "data",
+    "name": "metric_gauge_projector",
+    "value": 4.2852049291767727e-16,
+    "limit": 1e-10,
+    "passed": true,
+    "model": "M1",
+    "component": "gxx"
+  },
+  {
+    "stage": "data",
+    "name": "metric_gauge_interband",
+    "value": 5.4821272287303555e-16,
+    "limit": 1e-10,
+    "passed": true,
+    "model": "M1",
+    "component": "gxx"
+  },
+  {
+    "stage": "data",
+    "name": "metric_interband",
+    "value": 4.958205729770951e-16,
+    "limit": 1e-10,
+    "passed": true,
+    "model": "M1",
+    "component": "gyy"
+  },
+  {
+    "stage": "data",
+    "name": "metric_analytic",
+    "value": 8.661288901762189e-16,
+    "limit": 1e-10,
+    "passed": true,
+    "model": "M1",
+    "component": "gyy"
+  },
+  {
+    "stage": "data",
+    "name": "metric_gauge_projector",
+    "value": 4.291124023329852e-16,
+    "limit": 1e-10,
+    "passed": true,
+    "model": "M1",
+    "component": "gyy"
+  },
+  {
+    "stage": "data",
+    "name": "metric_gauge_interband",
+    "value": 5.209746531435097e-16,
+    "limit": 1e-10,
+    "passed": true,
+    "model": "M1",
+    "component": "gyy"
+  },
+  {
+    "stage": "data",
+    "name": "metric_interband",
+    "value": 7.076411746823922e-16,
+    "limit": 1e-10,
+    "passed": true,
+    "model": "M1",
+    "component": "gxy"
+  },
+  {
+    "stage": "data",
+    "name": "metric_analytic",
+    "value": 9.59632012136873e-16,
+    "limit": 1e-10,
+    "passed": true,
+    "model": "M1",
+    "component": "gxy"
+  },
+  {
+    "stage": "data",
+    "name": "metric_gauge_projector",
+    "value": 7.044942473094504e-16,
+    "limit": 1e-10,
+    "passed": true,
+    "model": "M1",
+    "component": "gxy"
+  },
+  {
+    "stage": "data",
+    "name": "metric_gauge_interband",
+    "value": 7.319940760241137e-16,
+    "limit": 1e-10,
+    "passed": true,
+    "model": "M1",
+    "component": "gxy"
+  },
+  {
+    "stage": "data",
+    "name": "label_imaginary",
+    "value": 9.142906664298374e-17,
+    "limit": 1e-10,
+    "passed": true,
+    "block": "M1_G0.18_U-1.5"
+  },
+  {
+    "stage": "data",
+    "name": "label_nonnegative",
+    "value": 0.0,
+    "limit": 1e-11,
+    "passed": true,
+    "block": "M1_G0.18_U-1.5"
+  },
+  {
+    "stage": "data",
+    "name": "label_imaginary",
+    "value": 1.000257209250454e-17,
+    "limit": 1e-10,
+    "passed": true,
+    "block": "M1_G0.18_U-0.8"
+  },
+  {
+    "stage": "data",
+    "name": "label_nonnegative",
+    "value": 0.0,
+    "limit": 1e-11,
+    "passed": true,
+    "block": "M1_G0.18_U-0.8"
+  },
+  {
+    "stage": "data",
+    "name": "label_imaginary",
+    "value": 2.7345736654066423e-19,
+    "limit": 1e-10,
+    "passed": true,
+    "block": "M1_G0.18_U0.0"
+  },
+  {
+    "stage": "data",
+    "name": "label_nonnegative",
+    "value": 0.0,
+    "limit": 1e-11,
+    "passed": true,
+    "block": "M1_G0.18_U0.0"
+  },
+  {
+    "stage": "data",
+    "name": "label_imaginary",
+    "value": 2.469837093494498e-18,
+    "limit": 1e-10,
+    "passed": true,
+    "block": "M1_G0.18_U0.8"
+  },
+  {
+    "stage": "data",
+    "name": "label_nonnegative",
+    "value": 0.0,
+    "limit": 1e-11,
+    "passed": true,
+    "block": "M1_G0.18_U0.8"
+  },
+  {
+    "stage": "data",
+    "name": "label_imaginary",
+    "value": 5.374406382515574e-17,
+    "limit": 1e-10,
+    "passed": true,
+    "block": "M1_G0.18_U1.7"
+  },
+  {
+    "stage": "data",
+    "name": "label_nonnegative",
+    "value": 0.0,
+    "limit": 1e-11,
+    "passed": true,
+    "block": "M1_G0.18_U1.7"
+  },
+  {
+    "stage": "data",
+    "name": "gap_strictly_above_one",
+    "value": 0.0,
+    "limit": 0,
+    "passed": true,
+    "model": "M2",
+    "minimum_gap": 2.7000000000000006
+  },
+  {
+    "stage": "data",
+    "name": "metric_interband",
+    "value": 4.650709006087806e-16,
+    "limit": 1e-10,
+    "passed": true,
+    "model": "M2",
+    "component": "gxx"
+  },
+  {
+    "stage": "data",
+    "name": "metric_analytic",
+    "value": 7.598865984439615e-16,
+    "limit": 1e-10,
+    "passed": true,
+    "model": "M2",
+    "component": "gxx"
+  },
+  {
+    "stage": "data",
+    "name": "metric_gauge_projector",
+    "value": 4.517286905890835e-16,
+    "limit": 1e-10,
+    "passed": true,
+    "model": "M2",
+    "component": "gxx"
+  },
+  {
+    "stage": "data",
+    "name": "metric_gauge_interband",
+    "value": 4.986861964377792e-16,
+    "limit": 1e-10,
+    "passed": true,
+    "model": "M2",
+    "component": "gxx"
+  },
+  {
+    "stage": "data",
+    "name": "metric_interband",
+    "value": 4.854356321342968e-16,
+    "limit": 1e-10,
+    "passed": true,
+    "model": "M2",
+    "component": "gyy"
+  },
+  {
+    "stage": "data",
+    "name": "metric_analytic",
+    "value": 8.307338317318269e-16,
+    "limit": 1e-10,
+    "passed": true,
+    "model": "M2",
+    "component": "gyy"
+  },
+  {
+    "stage": "data",
+    "name": "metric_gauge_projector",
+    "value": 4.86170761869753e-16,
+    "limit": 1e-10,
+    "passed": true,
+    "model": "M2",
+    "component": "gyy"
+  },
+  {
+    "stage": "data",
+    "name": "metric_gauge_interband",
+    "value": 5.397287888411813e-16,
+    "limit": 1e-10,
+    "passed": true,
+    "model": "M2",
+    "component": "gyy"
+  },
+  {
+    "stage": "data",
+    "name": "metric_interband",
+    "value": 5.863684325104277e-16,
+    "limit": 1e-10,
+    "passed": true,
+    "model": "M2",
+    "component": "gxy"
+  },
+  {
+    "stage": "data",
+    "name": "metric_analytic",
+    "value": 8.084420425302176e-16,
+    "limit": 1e-10,
+    "passed": true,
+    "model": "M2",
+    "component": "gxy"
+  },
+  {
+    "stage": "data",
+    "name": "metric_gauge_projector",
+    "value": 6.405815651856925e-16,
+    "limit": 1e-10,
+    "passed": true,
+    "model": "M2",
+    "component": "gxy"
+  },
+  {
+    "stage": "data",
+    "name": "metric_gauge_interband",
+    "value": 6.321230202930271e-16,
+    "limit": 1e-10,
+    "passed": true,
+    "model": "M2",
+    "component": "gxy"
+  },
+  {
+    "stage": "data",
+    "name": "label_imaginary",
+    "value": 3.6460505476515097e-17,
+    "limit": 1e-10,
+    "passed": true,
+    "block": "M2_G0.18_U-1.5"
+  },
+  {
+    "stage": "data",
+    "name": "label_nonnegative",
+    "value": 0.0,
+    "limit": 1e-11,
+    "passed": true,
+    "block": "M2_G0.18_U-1.5"
+  },
+  {
+    "stage": "data",
+    "name": "label_imaginary",
+    "value": 1.584101797733676e-18,
+    "limit": 1e-10,
+    "passed": true,
+    "block": "M2_G0.18_U-0.8"
+  },
+  {
+    "stage": "data",
+    "name": "label_nonnegative",
+    "value": 0.0,
+    "limit": 1e-11,
+    "passed": true,
+    "block": "M2_G0.18_U-0.8"
+  },
+  {
+    "stage": "data",
+    "name": "label_imaginary",
+    "value": 3.6376123041967176e-19,
+    "limit": 1e-10,
+    "passed": true,
+    "block": "M2_G0.18_U0.0"
+  },
+  {
+    "stage": "data",
+    "name": "label_nonnegative",
+    "value": 0.0,
+    "limit": 1e-11,
+    "passed": true,
+    "block": "M2_G0.18_U0.0"
+  },
+  {
+    "stage": "data",
+    "name": "label_imaginary",
+    "value": 9.18318675135154e-19,
+    "limit": 1e-10,
+    "passed": true,
+    "block": "M2_G0.18_U0.8"
+  },
+  {
+    "stage": "data",
+    "name": "label_nonnegative",
+    "value": 0.0,
+    "limit": 1e-11,
+    "passed": true,
+    "block": "M2_G0.18_U0.8"
+  },
+  {
+    "stage": "data",
+    "name": "label_imaginary",
+    "value": 4.7180350878394333e-17,
+    "limit": 1e-10,
+    "passed": true,
+    "block": "M2_G0.18_U1.7"
+  },
+  {
+    "stage": "data",
+    "name": "label_nonnegative",
+    "value": 0.0,
+    "limit": 1e-11,
+    "passed": true,
+    "block": "M2_G0.18_U1.7"
+  },
+  {
+    "stage": "data",
+    "name": "gap_strictly_above_one",
+    "value": 0.0,
+    "limit": 0,
+    "passed": true,
+    "model": "M3",
+    "minimum_gap": 2.8999999999999995
+  },
+  {
+    "stage": "data",
+    "name": "label_imaginary",
+    "value": 7.425162993212023e-17,
+    "limit": 1e-10,
+    "passed": true,
+    "block": "M3_G0.18_U-1.5"
+  },
+  {
+    "stage": "data",
+    "name": "label_nonnegative",
+    "value": 0.0,
+    "limit": 1e-11,
+    "passed": true,
+    "block": "M3_G0.18_U-1.5"
+  },
+  {
+    "stage": "data",
+    "name": "label_imaginary",
+    "value": 7.056938724363929e-18,
+    "limit": 1e-10,
+    "passed": true,
+    "block": "M3_G0.18_U-0.8"
+  },
+  {
+    "stage": "data",
+    "name": "label_nonnegative",
+    "value": 0.0,
+    "limit": 1e-11,
+    "passed": true,
+    "block": "M3_G0.18_U-0.8"
+  },
+  {
+    "stage": "data",
+    "name": "label_imaginary",
+    "value": 1.7517756238536012e-19,
+    "limit": 1e-10,
+    "passed": true,
+    "block": "M3_G0.18_U0.0"
+  },
+  {
+    "stage": "data",
+    "name": "label_nonnegative",
+    "value": 0.0,
+    "limit": 1e-11,
+    "passed": true,
+    "block": "M3_G0.18_U0.0"
+  },
+  {
+    "stage": "data",
+    "name": "label_imaginary",
+    "value": 1.5483352600939766e-19,
+    "limit": 1e-10,
+    "passed": true,
+    "block": "M3_G0.18_U0.8"
+  },
+  {
+    "stage": "data",
+    "name": "label_nonnegative",
+    "value": 0.0,
+    "limit": 1e-11,
+    "passed": true,
+    "block": "M3_G0.18_U0.8"
+  },
+  {
+    "stage": "data",
+    "name": "label_imaginary",
+    "value": 7.346138197863118e-18,
+    "limit": 1e-10,
+    "passed": true,
+    "block": "M3_G0.18_U1.7"
+  },
+  {
+    "stage": "data",
+    "name": "label_nonnegative",
+    "value": 0.0,
+    "limit": 1e-11,
+    "passed": true,
+    "block": "M3_G0.18_U1.7"
+  },
+  {
+    "stage": "data",
+    "name": "gap_strictly_above_one",
+    "value": 0.0,
+    "limit": 0,
+    "passed": true,
+    "model": "M4",
+    "minimum_gap": 2.500000000000001
+  },
+  {
+    "stage": "data",
+    "name": "metric_interband",
+    "value": 5.06037400532968e-16,
+    "limit": 1e-10,
+    "passed": true,
+    "model": "M4",
+    "component": "gxx"
+  },
+  {
+    "stage": "data",
+    "name": "metric_analytic",
+    "value": 8.779280533609403e-16,
+    "limit": 1e-10,
+    "passed": true,
+    "model": "M4",
+    "component": "gxx"
+  },
+  {
+    "stage": "data",
+    "name": "metric_gauge_projector",
+    "value": 4.812470533055904e-16,
+    "limit": 1e-10,
+    "passed": true,
+    "model": "M4",
+    "component": "gxx"
+  },
+  {
+    "stage": "data",
+    "name": "metric_gauge_interband",
+    "value": 5.669770587602806e-16,
+    "limit": 1e-10,
+    "passed": true,
+    "model": "M4",
+    "component": "gxx"
+  },
+  {
+    "stage": "data",
+    "name": "metric_interband",
+    "value": 4.794855954926024e-16,
+    "limit": 1e-10,
+    "passed": true,
+    "model": "M4",
+    "component": "gyy"
+  },
+  {
+    "stage": "data",
+    "name": "metric_analytic",
+    "value": 7.512293004653911e-16,
+    "limit": 1e-10,
+    "passed": true,
+    "model": "M4",
+    "component": "gyy"
+  },
+  {
+    "stage": "data",
+    "name": "metric_gauge_projector",
+    "value": 4.28609291423927e-16,
+    "limit": 1e-10,
+    "passed": true,
+    "model": "M4",
+    "component": "gyy"
+  },
+  {
+    "stage": "data",
+    "name": "metric_gauge_interband",
+    "value": 5.211127906473802e-16,
+    "limit": 1e-10,
+    "passed": true,
+    "model": "M4",
+    "component": "gyy"
+  },
+  {
+    "stage": "data",
+    "name": "metric_interband",
+    "value": 7.257590038735676e-16,
+    "limit": 1e-10,
+    "passed": true,
+    "model": "M4",
+    "component": "gxy"
+  },
+  {
+    "stage": "data",
+    "name": "metric_analytic",
+    "value": 8.334598095322662e-16,
+    "limit": 1e-10,
+    "passed": true,
+    "model": "M4",
+    "component": "gxy"
+  },
+  {
+    "stage": "data",
+    "name": "metric_gauge_projector",
+    "value": 7.280169881877501e-16,
+    "limit": 1e-10,
+    "passed": true,
+    "model": "M4",
+    "component": "gxy"
+  },
+  {
+    "stage": "data",
+    "name": "metric_gauge_interband",
+    "value": 7.432062197895144e-16,
+    "limit": 1e-10,
+    "passed": true,
+    "model": "M4",
+    "component": "gxy"
+  },
+  {
+    "stage": "data",
+    "name": "label_imaginary",
+    "value": 7.33386519358536e-18,
+    "limit": 1e-10,
+    "passed": true,
+    "block": "M4_G0.18_U-1.5"
+  },
+  {
+    "stage": "data",
+    "name": "label_nonnegative",
+    "value": 0.0,
+    "limit": 1e-11,
+    "passed": true,
+    "block": "M4_G0.18_U-1.5"
+  },
+  {
+    "stage": "data",
+    "name": "label_imaginary",
+    "value": 3.999969662423761e-19,
+    "limit": 1e-10,
+    "passed": true,
+    "block": "M4_G0.18_U-0.8"
+  },
+  {
+    "stage": "data",
+    "name": "label_nonnegative",
+    "value": 0.0,
+    "limit": 1e-11,
+    "passed": true,
+    "block": "M4_G0.18_U-0.8"
+  },
+  {
+    "stage": "data",
+    "name": "label_imaginary",
+    "value": 5.126034787066279e-19,
+    "limit": 1e-10,
+    "passed": true,
+    "block": "M4_G0.18_U0.0"
+  },
+  {
+    "stage": "data",
+    "name": "label_nonnegative",
+    "value": 0.0,
+    "limit": 1e-11,
+    "passed": true,
+    "block": "M4_G0.18_U0.0"
+  },
+  {
+    "stage": "data",
+    "name": "label_imaginary",
+    "value": 4.1421733549621206e-17,
+    "limit": 1e-10,
+    "passed": true,
+    "block": "M4_G0.18_U0.8"
+  },
+  {
+    "stage": "data",
+    "name": "label_nonnegative",
+    "value": 0.0,
+    "limit": 1e-11,
+    "passed": true,
+    "block": "M4_G0.18_U0.8"
+  },
+  {
+    "stage": "data",
+    "name": "label_imaginary",
+    "value": 8.883662779695251e-17,
+    "limit": 1e-10,
+    "passed": true,
+    "block": "M4_G0.18_U1.7"
+  },
+  {
+    "stage": "data",
+    "name": "label_nonnegative",
+    "value": 0.0,
+    "limit": 1e-11,
+    "passed": true,
+    "block": "M4_G0.18_U1.7"
+  },
+  {
+    "stage": "groups_0",
+    "name": "group_KKT",
+    "value": 6.385087698670075e-17,
+    "limit": 1e-08,
+    "passed": true,
+    "path_index": 0
+  },
+  {
+    "stage": "groups_0",
+    "name": "group_KKT",
+    "value": 8.976911627656181e-09,
+    "limit": 1e-08,
+    "passed": true,
+    "path_index": 1
+  },
+  {
+    "stage": "groups_0",
+    "name": "group_KKT",
+    "value": 1.245731391204746e-09,
+    "limit": 1e-08,
+    "passed": true,
+    "path_index": 2
+  },
+  {
+    "stage": "groups_0",
+    "name": "group_KKT",
+    "value": 6.697692661155745e-16,
+    "limit": 1e-08,
+    "passed": true,
+    "path_index": 3
+  },
+  {
+    "stage": "groups_0",
+    "name": "group_KKT",
+    "value": 1.0901261208587524e-09,
+    "limit": 1e-08,
+    "passed": true,
+    "path_index": 4
+  },
+  {
+    "stage": "groups_0",
+    "name": "group_KKT",
+    "value": 3.4739267533306634e-09,
+    "limit": 1e-08,
+    "passed": true,
+    "path_index": 5
+  },
+  {
+    "stage": "groups_1",
+    "name": "group_KKT",
+    "value": 2.0219048897900933e-13,
+    "limit": 1e-08,
+    "passed": true,
+    "path_index": 6
+  },
+  {
+    "stage": "groups_1",
+    "name": "group_KKT",
+    "value": 5.028293933068778e-12,
+    "limit": 1e-08,
+    "passed": true,
+    "path_index": 7
+  },
+  {
+    "stage": "groups_1",
+    "name": "group_KKT",
+    "value": 9.113782227688169e-12,
+    "limit": 1e-08,
+    "passed": true,
+    "path_index": 8
+  },
+  {
+    "stage": "groups_1",
+    "name": "group_KKT",
+    "value": 1.6699960342686088e-09,
+    "limit": 1e-08,
+    "passed": true,
+    "path_index": 9
+  },
+  {
+    "stage": "groups_1",
+    "name": "group_KKT",
+    "value": 3.66503103449177e-12,
+    "limit": 1e-08,
+    "passed": true,
+    "path_index": 10
+  },
+  {
+    "stage": "groups_1",
+    "name": "group_KKT",
+    "value": 8.908700678558427e-13,
+    "limit": 1e-08,
+    "passed": true,
+    "path_index": 11
+  },
+  {
+    "stage": "groups_2",
+    "name": "group_KKT",
+    "value": 8.305237308804035e-13,
+    "limit": 1e-08,
+    "passed": true,
+    "path_index": 12
+  },
+  {
+    "stage": "groups_2",
+    "name": "group_KKT",
+    "value": 1.0452511090587552e-10,
+    "limit": 1e-08,
+    "passed": true,
+    "path_index": 13
+  },
+  {
+    "stage": "groups_2",
+    "name": "group_KKT",
+    "value": 3.856983530300357e-09,
+    "limit": 1e-08,
+    "passed": true,
+    "path_index": 14
+  },
+  {
+    "stage": "groups_2",
+    "name": "group_KKT",
+    "value": 6.746594611642289e-11,
+    "limit": 1e-08,
+    "passed": true,
+    "path_index": 15
+  },
+  {
+    "stage": "groups_2",
+    "name": "group_KKT",
+    "value": 8.281385103200724e-13,
+    "limit": 1e-08,
+    "passed": true,
+    "path_index": 16
+  }
+]

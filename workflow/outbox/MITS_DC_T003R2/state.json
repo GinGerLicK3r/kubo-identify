@@ -1,0 +1,2820 @@
+{
+  "project": "CMU10749_quantum_geometric_formula_discovery",
+  "state_version": 40,
+  "created_date": "2026-10-14",
+  "scientific_status": "FAILED",
+  "active_task_id": "MITS_DC_T003R2",
+  "proposed_next_task_id": null,
+  "authorized_task_ids": [
+    "CP1_T001",
+    "CP2_T001",
+    "CP2_T002",
+    "CP3_T001",
+    "CP4_T001",
+    "Q1_2B_T001",
+    "Q1_2B_T002",
+    "Q1_2B_T003",
+    "Q1_2B_T004",
+    "Q1_2B_T005",
+    "Q1_2B_T006",
+    "Q1_2B_NN001",
+    "Q1_2B_NN002",
+    "Q1_2B_ID001",
+    "MITS_DC_T001",
+    "MITS_DC_T002",
+    "MITS_DC_T003",
+    "MITS_DC_T003R",
+    "MITS_DC_T003R2"
+  ],
+  "accepted_checkpoints": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "latest_return_path": "workflow/outbox/MITS_DC_T003R2/report.md",
+  "repository_version_or_hash": "sha256:b0a07ecc69c4056c37f2eb30dc846f0208473f48f2c4d54723b5e6744f62667f",
+  "source_brief_sha256": "7f8194975b9cc940d9ae9512bc39a0ada2d2e04f939a33a8941ce7007efda671",
+  "cumulative_numerical_subprocess_seconds": 500.36560620005014,
+  "per_task_consumption": {
+    "CP1_T001": {
+      "numerical_subprocess_seconds": 15.985624800047436,
+      "repair_cycles_consumed": 1,
+      "scientific_attempts": 1,
+      "status": "ACCEPTED_CLOSED",
+      "remaining_seconds": 584.0143752,
+      "repair_cycles_remaining": 1,
+      "physics_reruns": 0,
+      "plot_repair_cycles": 1
+    },
+    "CP2_T001": {
+      "numerical_subprocess_seconds": 9.318333800027709,
+      "scientific_attempts": 1,
+      "repair_cycles_consumed": 0,
+      "task_limit_seconds": 180,
+      "command_limit_seconds": 90,
+      "repair_cycle_limit": 1,
+      "status": "ACCEPTED_CLOSED",
+      "remaining_seconds": 170.6816662,
+      "repair_cycles_remaining": 1,
+      "physics_evaluations": 9,
+      "physics_reruns": 0
+    },
+    "CP2_T002": {
+      "numerical_subprocess_seconds": 19.173074300104094,
+      "scientific_attempts": 1,
+      "repair_cycles_consumed": 0,
+      "task_limit_seconds": 180,
+      "command_limit_seconds": 90,
+      "repair_cycle_limit": 1,
+      "status": "ACCEPTED_CLOSED",
+      "remaining_seconds": 160.8269256998959,
+      "repair_cycles_remaining": 1,
+      "physics_evaluations": 40,
+      "physics_reruns": 0,
+      "test_methods_passed": 8
+    },
+    "CP3_T001": {
+      "numerical_subprocess_seconds": 12.335003100114134,
+      "scientific_attempts": 1,
+      "repair_cycles_consumed": 0,
+      "task_limit_seconds": 90,
+      "command_limit_seconds": 45,
+      "repair_cycle_limit": 1,
+      "status": "ACCEPTED_CLOSED",
+      "remaining_seconds": 77.66499689988586,
+      "repair_cycles_remaining": 1,
+      "physics_evaluations": 0,
+      "repeated_valid_fits": 0,
+      "real_fit_counts": {
+        "ols": 4,
+        "ridge": 9,
+        "lasso": 25,
+        "lasso_candidate_patterns": 2025
+      },
+      "synthetic_fit_counts": {
+        "ols": 1,
+        "ridge": 2,
+        "lasso": 3,
+        "lasso_candidate_patterns": 243
+      },
+      "test_methods_passed": 8
+    },
+    "CP4_T001": {
+      "numerical_subprocess_seconds": 13.015709499828517,
+      "scientific_attempts": 1,
+      "repair_cycles_consumed": 0,
+      "task_limit_seconds": 90,
+      "command_limit_seconds": 45,
+      "repair_cycle_limit": 1,
+      "status": "ACCEPTED_CLOSED",
+      "remaining_seconds": 76.98429050017148,
+      "repair_cycles_remaining": 1,
+      "physics_evaluations": 16,
+      "physics_reruns": 0,
+      "fitting_problems": 0,
+      "test_methods_passed": 8
+    },
+    "Q1_2B_T001": {
+      "numerical_subprocess_seconds": 9.158144800000189,
+      "scientific_attempts": 1,
+      "repair_cycles_consumed": 0,
+      "repair_cycles_remaining": 1,
+      "task_limit_seconds": 90,
+      "command_limit_seconds": 45,
+      "repair_cycle_limit": 1,
+      "remaining_seconds": 80.84185519999981,
+      "status": "ACCEPTED_CLOSED",
+      "solver_calls": 63,
+      "physics_reruns": 0,
+      "fitting_problems": 0,
+      "model_grid_blocks": 9,
+      "base_rows": 64512,
+      "test_methods_passed": 8,
+      "checks_passed": 2207
+    },
+    "Q1_2B_T002": {
+      "numerical_subprocess_seconds": 2.5953957000001537,
+      "scientific_attempts": 1,
+      "repair_cycles_consumed": 0,
+      "repair_cycles_remaining": 1,
+      "task_limit_seconds": 30,
+      "command_limit_seconds": 15,
+      "repair_cycle_limit": 1,
+      "remaining_seconds": 27.404604299999846,
+      "status": "ACCEPTED_CLOSED",
+      "fitting_problems": 6,
+      "unscaled_svd_diagnostics": 3,
+      "new_physics_evaluations": 0,
+      "repeated_valid_fits": 0,
+      "test_methods_passed": 8,
+      "checks_passed": 415,
+      "matches_source": true
+    },
+    "Q1_2B_T003": {
+      "numerical_subprocess_seconds": 3.04048879999962,
+      "scientific_attempts": 1,
+      "repair_cycles_consumed": 0,
+      "repair_cycles_remaining": 1,
+      "task_limit_seconds": 60,
+      "command_limit_seconds": 30,
+      "repair_cycle_limit": 1,
+      "remaining_seconds": 56.95951120000038,
+      "status": "ACCEPTED_CLOSED",
+      "solver_calls": 18,
+      "matrix_samples": 110592,
+      "model_grid_blocks": 6,
+      "fitting_problems": 0,
+      "physics_reruns": 0,
+      "test_methods_passed": 8,
+      "checks_passed": 630,
+      "numerical_quality": true,
+      "frozen_prediction_success": true
+    },
+    "Q1_2B_T004": {
+      "numerical_subprocess_seconds": 5.281622200000129,
+      "scientific_attempts": 1,
+      "repair_cycles_consumed": 0,
+      "repair_cycles_remaining": 1,
+      "task_limit_seconds": 60,
+      "command_limit_seconds": 30,
+      "repair_cycle_limit": 1,
+      "remaining_seconds": 54.71837779999987,
+      "status": "ACCEPTED_CLOSED",
+      "solver_calls": 6,
+      "matrix_samples": 393216,
+      "fitting_problems": 1,
+      "raw_svd_diagnostics": 1,
+      "physics_reruns": 0,
+      "shifted_solves": 0,
+      "test_methods_passed": 8,
+      "checks_passed": 238,
+      "numerical_quality": true,
+      "refinement_quality_success": true,
+      "recovery_success": true,
+      "exposed_transfer_success": true
+    },
+    "Q1_2B_T005": {
+      "numerical_subprocess_seconds": 5.170346200004133,
+      "scientific_attempts": 1,
+      "repair_cycles_consumed": 0,
+      "repair_cycles_remaining": 1,
+      "task_limit_seconds": 120,
+      "command_limit_seconds": 45,
+      "repair_cycle_limit": 1,
+      "remaining_seconds": 114.82965379999587,
+      "status": "ACCEPTED_CLOSED",
+      "base_solves": 6,
+      "matrix_samples": 393216,
+      "shifted_solves": 0,
+      "full_OLS_fits": 1,
+      "Ridge_fits": 11,
+      "LASSO_problems": 31,
+      "support_OLS_fits": 7,
+      "test_methods_passed": 8,
+      "checks_passed": 306,
+      "reserved_evaluations": 0,
+      "numerical_quality": true,
+      "validation_success": true,
+      "source_support_matches": true
+    },
+    "Q1_2B_T006": {
+      "numerical_subprocess_seconds": 3.0228021000031617,
+      "scientific_attempts": 1,
+      "repair_cycles_consumed": 0,
+      "repair_cycles_remaining": 1,
+      "task_limit_seconds": 45,
+      "command_limit_seconds": 30,
+      "repair_cycle_limit": 1,
+      "remaining_seconds": 41.97719789999684,
+      "status": "READY_FOR_REVIEW",
+      "base_solves": 2,
+      "matrix_samples": 131072,
+      "shifted_solves": 0,
+      "fits": 0,
+      "svds": 0,
+      "optimizations": 0,
+      "test_methods_passed": 8,
+      "checks_passed": 93,
+      "repair_scope": "Administrative only; scientific rerun refused after exposure",
+      "numerical_quality": true,
+      "frozen_prediction_success": true
+    },
+    "Q1_2B_NN001": {
+      "numerical_subprocess_seconds": 21.035575400004745,
+      "scientific_attempts": 1,
+      "repair_cycles_consumed": 0,
+      "task_limit_seconds": 240,
+      "command_limit_seconds": 180,
+      "repair_cycle_limit": 1,
+      "remaining_seconds": 218.96442459999525,
+      "status": "READY_FOR_REVIEW",
+      "repair_cycles_remaining": 1,
+      "base_solves": 8,
+      "adam_updates": 4000,
+      "lbfgs_closures": 112,
+      "neural_training_initializations": 1,
+      "test_methods_passed": 8,
+      "checks_passed": 370,
+      "neural_accuracy_goal_met": false
+    },
+    "Q1_2B_NN002": {
+      "numerical_subprocess_seconds": 186.89301680002245,
+      "scientific_attempts": 1,
+      "repair_cycles_consumed": 0,
+      "task_limit_seconds": 300,
+      "command_limit_seconds": 295,
+      "repair_cycle_limit": 1,
+      "remaining_seconds": 113.10698319997755,
+      "status": "READY_FOR_REVIEW",
+      "eigensolves": 9,
+      "kubo_case_evaluations": 77,
+      "cache_reuses": 6,
+      "initial_tests_passed": 7,
+      "initial_tests_failed": 1,
+      "saved_source_audit_passed": true,
+      "audit_tests_passed": 4,
+      "checks_passed": 1115
+    },
+    "Q1_2B_ID001": {
+      "numerical_subprocess_seconds": 33.58727570003248,
+      "scientific_attempts": 1,
+      "repair_cycles_consumed": 0,
+      "task_limit_seconds": 180,
+      "command_limit_seconds": 165,
+      "repair_cycle_limit": 1,
+      "remaining_seconds": 146.41272429996752,
+      "status": "READY_FOR_REVIEW",
+      "tests_run": 8,
+      "tests_passed": 8,
+      "numerical_checks_passed": 1040,
+      "main_eigensolves": 29,
+      "implementation_eigensolves": 5,
+      "kubo_case_evaluations": 72,
+      "diagnostic_kubo_evaluations": 5,
+      "neural_training_runs": 0,
+      "all_accuracy_goals_met": true
+    },
+    "MITS_DC_T001": {
+      "numerical_subprocess_seconds": 53.64116820000345,
+      "scientific_attempts": 4,
+      "repair_cycles_consumed": 0,
+      "task_limit_seconds": 150,
+      "command_limit_seconds": 45,
+      "repair_cycle_limit": 2,
+      "remaining_seconds": 96.35883179999655,
+      "status": "READY_FOR_REVIEW",
+      "tests_passed": 24,
+      "numerical_checks_passed": 558,
+      "quadrature_order": 160,
+      "source_answer_comparison": false,
+      "final_test_goals_met": true
+    },
+    "MITS_DC_T002": {
+      "numerical_subprocess_seconds": 8.977694300011027,
+      "scientific_attempts": 4,
+      "repair_cycles_consumed": 0,
+      "task_limit_seconds": 90,
+      "command_limit_seconds": 30,
+      "repair_cycle_limit": 2,
+      "remaining_seconds": 81.02230569998898,
+      "status": "READY_FOR_REVIEW",
+      "tests_passed": 24,
+      "tests_skipped": 8,
+      "numerical_checks_passed": 324,
+      "raw_label_evaluations": 0,
+      "unique_new_feature_blocks": 36,
+      "fitting_pipeline_executions": 2,
+      "fit_reproduction_executions": 1,
+      "forced_old_support_fits": 1,
+      "report_category": "A",
+      "r_D1": 0.0,
+      "post_execution_reporting_corrections": 1,
+      "source_answer_comparison": false
+    },
+    "MITS_DC_T003": {
+      "numerical_subprocess_seconds": 54.599911300002304,
+      "scientific_attempts": 7,
+      "repair_cycles_consumed": 0,
+      "task_limit_seconds": 120,
+      "command_limit_seconds": 35,
+      "repair_cycle_limit": 2,
+      "remaining_seconds": 65.4000886999977,
+      "status": "FAILED",
+      "tests_passed": 45,
+      "tests_failed": 1,
+      "tests_skipped": 31,
+      "numerical_checks_passed": 105,
+      "new_raw_label_blocks": 8,
+      "cached_label_reuses": 12,
+      "smoothness_fits": 7,
+      "group_path_fits": 17,
+      "support_refits": 3,
+      "final_test_evaluations": 0,
+      "scientific_failure": "NO_ACCEPTABLE_VALIDATION_MODEL: preserve fixed path; no final exposure",
+      "source_answer_comparison": false
+    },
+    "MITS_DC_T003R": {
+      "numerical_subprocess_seconds": 5.764222300006855,
+      "scientific_attempts": 3,
+      "repair_cycles_consumed": 0,
+      "task_limit_seconds": 95,
+      "command_limit_seconds": 30,
+      "repair_cycle_limit": 2,
+      "remaining_seconds": 89.23577769999315,
+      "status": "FAILED",
+      "tests_passed": 11,
+      "tests_failed": 1,
+      "tests_skipped": 12,
+      "numeric_checks_passed": 897,
+      "numeric_checks_failed": 1,
+      "tomography_points": 178,
+      "raw_local_jet_labels": 1424,
+      "smoothness_values": 7,
+      "coefficient_path_results": 21,
+      "final_test_evaluations": 0,
+      "scientific_failure": "Required check failed: coefficient_validation"
+    },
+    "MITS_DC_T003R2": {
+      "numerical_subprocess_seconds": 37.770196899996606,
+      "scientific_attempts": 5,
+      "repair_cycles_consumed": 0,
+      "task_limit_seconds": 65,
+      "command_limit_seconds": 30,
+      "repair_cycle_limit": 2,
+      "remaining_seconds": 27.229803100003394,
+      "status": "FAILED",
+      "tests_passed": 19,
+      "tests_failed": 1,
+      "tests_skipped": 40,
+      "numeric_checks_passed": 41,
+      "numeric_checks_failed": 1,
+      "reused_tomography_points": 178,
+      "reused_full_2d_path_results": 21,
+      "dependency_candidate_records": 66,
+      "new_train_validation_labels": 0,
+      "new_spectral_final_labels": 152,
+      "final_test_evaluations": 10,
+      "scientific_failure": "Required check failed: final_response_acceptance"
+    }
+  },
+  "unreconciled_runs": [],
+  "ai_usage": {
+    "value": null,
+    "unit": null,
+    "source": "unavailable"
+  },
+  "accepted_scientific_facts": [
+    {
+      "checkpoint": 1,
+      "scope": "Specified three base models on N=16,32,64 and two constant-rescaled B1 variants at N=32; no spectra or ML acceptance.",
+      "review_path": "workflow/reviews/CP1_review_CP2_proposal/CP1_REVIEW.md"
+    },
+    {
+      "checkpoint": 2,
+      "task_id": "CP2_T001",
+      "full_checkpoint_accepted": false,
+      "scope": "Integration/convergence pilot on B1/B2/B3, N=32/64/128, eta=0.25, omega_j=0.5+0.5*j for j=0,...,23.",
+      "review_path": "workflow/reviews/CP2_review_dataset_proposal/CP2_REVIEW.md"
+    },
+    {
+      "checkpoint": 2,
+      "task_id": "CP2_T002",
+      "scope": "Restricted g_xx four-energy-weight training/validation dataset with numerical QA; final-test responses deliberately uncomputed; broader tensor decoys/curvature/parameter coverage deferred.",
+      "review_path": "workflow/reviews/CP2_dataset_review_CP3_proposal/CP2_T002_REVIEW.md",
+      "deferred": [
+        "final-test outcomes",
+        "broader tensor features/curvature",
+        "broader parameter coverage"
+      ]
+    },
+    {
+      "checkpoint": 3,
+      "task_id": "CP3_T001",
+      "scope": "Restricted four-energy-weight symbolic-identification experiment conditional on the supplied numerical g_xx; frozen training/validation protocol only.",
+      "review_path": "workflow/reviews/CP3_review_CP4_proposal/CP3_REVIEW_RECORD.json"
+    },
+    {
+      "checkpoint": 4,
+      "task_id": "CP4_T001",
+      "scope": "Restricted ordinary held-out evaluation on four reserved geometry groups with two seen-scale siblings each; fixed predictors on N64 and N128; constant-scaling controls and one periodic-derivative integral-ambiguity demonstration.",
+      "review_path": "workflow/inbox/Q1_2B_restart/prior_evidence/CP4_REVIEW_RECORD.json"
+    },
+    {
+      "branch": "Q1_2B",
+      "stage": 1,
+      "task_id": "Q1_2B_T001",
+      "scope": "Independent pointwise reduced static two-band interband paramagnetic q^1 kernel and numerical-feature validation on C0,CX,CY at N32,64,128; no coefficients fitted.",
+      "review_path": "workflow/inbox/Q1_2B_review_fit_proposal/Q1_2B_T001_REVIEW_RECORD.json"
+    },
+    {
+      "branch": "Q1_2B",
+      "stage": 2,
+      "task_id": "Q1_2B_T002",
+      "scope": "Q1_2B stage 2: unconstrained coefficient estimation on the fixed pointwise calibration library; no new-geometry acceptance.",
+      "review_path": "workflow/inbox/Q1_2B_fit_review_transfer_proposal/Q1_2B_T002_REVIEW_RECORD.json"
+    },
+    {
+      "branch": "Q1_2B",
+      "stage": 3,
+      "task_id": "Q1_2B_T003",
+      "scope": "Frozen FULL_N128 transfer on Tmix, Tani, Tcoupled at prescribed N64/N128; no broad generalization claim.",
+      "review_path": "workflow/inbox/Q1_2B_N256_refinement/Q1_2B_T003_ACCEPTANCE.md"
+    },
+    {
+      "branch": "Q1_2B",
+      "stage": 4,
+      "task_id": "Q1_2B_T004",
+      "scope": "N256 coefficient-recovery/refinement on the prescribed calibration and exposed transfer cases.",
+      "review_path": "workflow/inbox/Q1_2B_feature_discovery/Q1_2B_T004_ACCEPTANCE.md"
+    },
+    {
+      "branch": "Q1_2B",
+      "stage": 5,
+      "task_id": "Q1_2B_T005",
+      "scope": "Feature identification on H1-H6 within the fixed 12-column library only.",
+      "review_path": "workflow/inbox/Q1_2B_feature_finaltest/Q1_2B_T005_REVIEW.md"
+    }
+  ],
+  "unresolved_questions": [
+    "Q1_2B_T006 frozen sparse final-test return still awaits its separate scientific review.",
+    "Q1_2B_NN001 neural errors exceed 1% and its individual coefficient functions are not reliably identified.",
+    "Post-hoc monomial ranking favors Sx/Delta and -Sy/Delta, but high coefficient-fit discrepancies prevent a formula-recovery claim.",
+    "H1-H8 and NN_H9/NN_H10 are exposed; further model development requires a separately designed fresh evaluation.",
+    "No additional optimization or experiment is authorized by completion of this pilot."
+  ],
+  "decision_history": [
+    {
+      "date": "2026-10-14",
+      "actor": "Wen",
+      "decision": "AUTHORIZE_CP1_T001_V1.0_ONLY",
+      "limits": {
+        "total_seconds": 600,
+        "command_seconds": 180,
+        "repair_cycles": 2
+      },
+      "source": "Explicit user message in this local chat; original ticket unchanged."
+    },
+    {
+      "date": "2026-10-14",
+      "actor": "local_executor",
+      "decision": "RETURN_READY_FOR_REVIEW_AND_STOP",
+      "checkpoint_accepted": false,
+      "scientific_batches": 1,
+      "plot_only_repair_cycles": 1
+    },
+    {
+      "date": "2026-10-14",
+      "actor": "online_scientific_advisor",
+      "decision": "ACCEPT_CHECKPOINT_1",
+      "scope": "Specified three base models on N=16,32,64 and two constant-rescaled B1 variants at N=32; no spectra or ML acceptance.",
+      "review_path": "workflow/reviews/CP1_review_CP2_proposal/CP1_REVIEW_RECORD.json"
+    },
+    {
+      "date": "2026-10-14",
+      "actor": "Wen",
+      "decision": "AUTHORIZE_CP2_T001_V1.0_ONLY",
+      "source": "User instruction: proceed on CP2; resolves to supplied CP2_T001 v1.0 review archive.",
+      "limits": {
+        "task_seconds": 180,
+        "command_seconds": 90,
+        "project_ceiling_seconds": 600,
+        "repair_cycles": 1
+      }
+    },
+    {
+      "date": "2026-10-14",
+      "actor": "local_executor",
+      "decision": "RETURN_CP2_T001_READY_FOR_REVIEW_AND_STOP",
+      "checkpoint_accepted": false,
+      "scientific_batches": 1,
+      "repair_cycles": 0
+    },
+    {
+      "date": "2026-10-14",
+      "actor": "online_scientific_advisor",
+      "decision": "ACCEPT_CP2_T001_INTEGRATION_SUBSTAGE",
+      "scope": "Integration/convergence pilot on B1/B2/B3, N=32/64/128, eta=0.25, omega_j=0.5+0.5*j for j=0,...,23.",
+      "full_checkpoint_2_accepted": false,
+      "review_path": "workflow/reviews/CP2_review_dataset_proposal/CP2_REVIEW_RECORD.json"
+    },
+    {
+      "date": "2026-10-14",
+      "actor": "Wen",
+      "decision": "AUTHORIZE_CP2_T002_V1.0_ONLY",
+      "source": "Explicit user forwarding in this chat",
+      "ticket_sha256": "b489eb651fdc07ad27fcb84ccb4c05f5fa598a012f120c4c8cf0546b864a7f99",
+      "limits": {
+        "task_seconds": 180,
+        "command_seconds": 90,
+        "project_ceiling_seconds": 600,
+        "repair_cycles": 1
+      }
+    },
+    {
+      "date": "2026-10-14",
+      "actor": "local_executor",
+      "decision": "RETURN_CP2_T002_READY_FOR_REVIEW_AND_STOP",
+      "checkpoint_accepted": false,
+      "scientific_batches": 1,
+      "repair_cycles": 0,
+      "reserved_test_computed": false
+    },
+    {
+      "date": "2026-10-14",
+      "actor": "online_scientific_advisor",
+      "decision": "ACCEPT_CHECKPOINT_2_RESTRICTED_DATASET",
+      "scope": "Restricted g_xx four-energy-weight training/validation dataset with numerical QA; final-test responses deliberately uncomputed; broader tensor decoys/curvature/parameter coverage deferred.",
+      "review_path": "workflow/reviews/CP2_dataset_review_CP3_proposal/CP2_T002_REVIEW_RECORD.json"
+    },
+    {
+      "date": "2026-10-14",
+      "actor": "Wen",
+      "decision": "AUTHORIZE_CP3_T001_V1.0_ONLY",
+      "source": "User: do next step; resolves to newly supplied CP2_dataset_review_CP3_proposal.zip and its sole CP3_T001 v1.0 ticket.",
+      "ticket_sha256": "258776790bba3643eee0c0c7ddceaf3176c87dc22c9da15793e6337e5ce67086",
+      "limits": {
+        "task_seconds": 90,
+        "command_seconds": 45,
+        "project_seconds": 600,
+        "repair_cycles": 1,
+        "new_physics_evaluations": 0,
+        "final_test_outcomes": 0
+      }
+    },
+    {
+      "date": "2026-10-14",
+      "actor": "local_executor",
+      "decision": "RETURN_CP3_T001_READY_FOR_REVIEW_AND_STOP",
+      "checkpoint_accepted": false,
+      "scientific_batches": 1,
+      "repair_cycles": 0,
+      "selection_sha256": "c77e1043a3ac40ba01666b01e86f2a4db97c742dee4103392eb07c6797ba5994",
+      "final_test_outcomes": 0,
+      "new_physics_evaluations": 0
+    },
+    {
+      "date": "2026-10-14",
+      "actor": "online_scientific_advisor",
+      "decision": "ACCEPT_CHECKPOINT_3_RESTRICTED_FROZEN_SELECTION",
+      "scope": "Restricted four-energy-weight symbolic-identification experiment conditional on the supplied numerical g_xx; frozen training/validation protocol only.",
+      "review_path": "workflow/reviews/CP3_review_CP4_proposal/CP3_REVIEW_RECORD.json"
+    },
+    {
+      "date": "2026-10-14",
+      "actor": "Wen",
+      "decision": "AUTHORIZE_CP4_T001_V1.0_ONLY",
+      "source": "User: proceed on CP4; resolves to sole supplied CP4_T001 v1.0 ticket.",
+      "ticket_sha256": "afcb9234cfa1ed5a4b3102b168840511aec918bf55e945fc9ca560211379e395",
+      "limits": {
+        "task_seconds": 90,
+        "command_seconds": 45,
+        "project_seconds": 600,
+        "threads": 2,
+        "workers": 1,
+        "repair_cycles": 1,
+        "memory_target_bytes": 2147483648,
+        "packet_bytes": 10485760,
+        "task_artifact_bytes": 20971520,
+        "project_artifact_bytes": 104857600
+      }
+    },
+    {
+      "date": "2026-10-14",
+      "actor": "local_executor",
+      "decision": "RETURN_CP4_T001_READY_FOR_REVIEW_AND_STOP",
+      "checkpoint_accepted": false,
+      "scientific_batches": 1,
+      "repair_cycles": 0,
+      "solver_calls": 16,
+      "fitting_problems": 0,
+      "generalization_goal_met": true,
+      "reserved_outcomes_now_exposed": true
+    },
+    {
+      "date": "2026-10-15",
+      "actor": "online_scientific_advisor",
+      "decision": "INCORPORATE_MATCHING_CP4_SCOPED_ACCEPTANCE",
+      "review_path": "workflow/inbox/Q1_2B_restart/prior_evidence/CP4_REVIEW_RECORD.json",
+      "original_review_date": "2026-10-14"
+    },
+    {
+      "date": "2026-10-15",
+      "actor": "Wen",
+      "decision": "AUTHORIZE_Q1_2B_T001_V1.0_ONLY",
+      "source": "User: implement it, following explicit choice of review versus implementation and execution of Q1_2B_T001 v1.0.",
+      "ticket_sha256": "bc919c7445bbd977eeb6f768c31f61bec6de371ed9f269b3081877421d547ee3",
+      "limits": {
+        "max_model_grid_blocks": 9,
+        "max_model_grid_q_blocks": 63,
+        "primary_point_rows": 64512,
+        "new_fits": 0,
+        "neural_runs": 0,
+        "task_seconds": 90,
+        "command_seconds": 45,
+        "project_seconds": 600,
+        "threads": 2,
+        "workers": 1,
+        "repair_cycles": 1,
+        "memory_target_bytes": 2147483648,
+        "return_bytes": 10485760,
+        "new_task_artifact_bytes": 33554432,
+        "project_artifact_bytes": 104857600
+      }
+    },
+    {
+      "date": "2026-10-15",
+      "actor": "local_executor",
+      "decision": "RETURN_Q1_2B_T001_READY_FOR_REVIEW_AND_STOP",
+      "scientific_batches": 1,
+      "repair_cycles": 0,
+      "solver_calls": 63,
+      "fitting_problems": 0,
+      "source_match": true,
+      "scientifically_accepted": false
+    },
+    {
+      "date": "2026-10-15",
+      "actor": "online_scientific_advisor",
+      "decision": "ACCEPT_Q1_2B_STAGE1_WITHIN_CALIBRATION_SCOPE",
+      "review_path": "workflow/inbox/Q1_2B_review_fit_proposal/Q1_2B_T001_REVIEW_RECORD.json"
+    },
+    {
+      "date": "2026-10-15",
+      "actor": "Wen",
+      "decision": "AUTHORIZE_Q1_2B_T002_V1.0_ONLY",
+      "source": "User supplied Q1_2B_review_fit_proposal.zip and requested: implement this.",
+      "ticket_sha256": "f149a5374c11837fef9ba5d35333d8cf7d08ebb3baf7f049395bf692da411237",
+      "limits": {
+        "fit_calls": 6,
+        "unscaled_svd_calls": 3,
+        "new_physics_evaluations": 0,
+        "task_seconds": 30,
+        "command_seconds": 15,
+        "project_seconds": 600,
+        "threads": 2,
+        "workers": 1,
+        "repair_cycles": 1,
+        "memory_target_bytes": 2147483648,
+        "return_bytes": 5242880,
+        "new_task_artifact_bytes": 8388608,
+        "project_artifact_bytes": 104857600
+      }
+    },
+    {
+      "date": "2026-10-15",
+      "actor": "local_executor",
+      "decision": "RETURN_Q1_2B_T002_READY_FOR_REVIEW_AND_STOP",
+      "scientific_batches": 1,
+      "repair_cycles": 0,
+      "fitting_problems": 6,
+      "new_physics_evaluations": 0,
+      "matches_source": true,
+      "primary_fit_id": "FULL_N128",
+      "fit_freeze_sha256": "1c0a0ba0a4f07bb5892c70d42520bb15c8e09055520c16a8153b82df24ff9fd8",
+      "scientifically_accepted": false
+    },
+    {
+      "date": "2026-10-15",
+      "actor": "online_scientific_advisor",
+      "decision": "ACCEPT_Q1_2B_STAGE2_WITHIN_CALIBRATION_SCOPE",
+      "review_path": "workflow/inbox/Q1_2B_fit_review_transfer_proposal/Q1_2B_T002_REVIEW_RECORD.json"
+    },
+    {
+      "date": "2026-10-15",
+      "actor": "Wen",
+      "decision": "AUTHORIZE_Q1_2B_T003_V1.0_ONLY",
+      "source": "User supplied Q1_2B_fit_review_transfer_proposal.zip and explicitly replied: implement it.",
+      "ticket_sha256": "5e0808188faf3e4f81d566a6fb629a327ee9a2ec7b7ce22875af99b69a98a8a0",
+      "limits": {
+        "task_seconds": 60,
+        "command_seconds": 30,
+        "project_seconds": 600,
+        "repair_cycles": 1,
+        "workers": 1,
+        "threads": 2,
+        "base_solves": 6,
+        "shifted_solves": 12,
+        "matrix_samples": 110592,
+        "archive_bytes": 6291456,
+        "incremental_bytes": 12582912,
+        "project_bytes": 104857600,
+        "memory_bytes_advisory": 2147483648
+      }
+    },
+    {
+      "date": "2026-10-15",
+      "actor": "local_executor",
+      "decision": "RETURN_Q1_2B_T003_READY_FOR_REVIEW_AND_STOP",
+      "scientific_batches": 1,
+      "repair_cycles": 0,
+      "solver_calls": 18,
+      "fitting_problems": 0,
+      "numerical_quality": true,
+      "frozen_prediction_success": true,
+      "scientifically_accepted": false
+    },
+    {
+      "date": "2026-10-15",
+      "actor": "online_scientific_advisor",
+      "decision": "ACCEPT_Q1_2B_STAGE3_FROZEN_TRANSFER_SCOPE",
+      "review_path": "workflow/inbox/Q1_2B_N256_refinement/Q1_2B_T003_ACCEPTANCE.md"
+    },
+    {
+      "date": "2026-10-15",
+      "actor": "Wen",
+      "decision": "AUTHORIZE_Q1_2B_T004_V1.0_ONLY",
+      "source": "User supplied Q1_2B_N256_refinement.zip and requested: implement it.",
+      "ticket_sha256": "4a8b538dbcf04c911c07a03bde2213b69b9652ba530ca6a76040860e1fc1c685",
+      "limits": {
+        "task_seconds": 60,
+        "command_seconds": 30,
+        "project_seconds": 600,
+        "repair_cycles": 1,
+        "workers": 1,
+        "threads": 2,
+        "base_solves": 6,
+        "shifted_solves": 0,
+        "matrix_samples": 393216,
+        "lstsq_calls": 1,
+        "raw_svd_diagnostics": 1,
+        "memory_advisory_bytes": 2147483648,
+        "archive_bytes": 4194304,
+        "incremental_bytes": 6291456,
+        "project_bytes": 104857600
+      }
+    },
+    {
+      "date": "2026-10-15",
+      "actor": "local_executor",
+      "decision": "RETURN_Q1_2B_T004_READY_FOR_REVIEW_AND_STOP",
+      "scientific_batches": 1,
+      "repairs": 0,
+      "base_solves": 6,
+      "fitting_problems": 1,
+      "scientifically_accepted": false,
+      "numerical_quality": true,
+      "refinement_quality_success": true,
+      "recovery_success": true,
+      "exposed_transfer_success": true
+    },
+    {
+      "date": "2026-10-15",
+      "actor": "online_scientific_advisor",
+      "decision": "ACCEPT_Q1_2B_T004_REFINEMENT_SCOPE",
+      "review_path": "workflow/inbox/Q1_2B_feature_discovery/Q1_2B_T004_ACCEPTANCE.md"
+    },
+    {
+      "date": "2026-10-15",
+      "actor": "Wen",
+      "decision": "AUTHORIZE_Q1_2B_T005_V1.0_ONLY",
+      "source": "User supplied Q1_2B_feature_discovery.zip and requested: implement this.",
+      "ticket_sha256": "d9e2886769521c11ce7e762244c39788842500e7643a0a56a00ef8f40ca90477",
+      "limits": {
+        "task_seconds": 120,
+        "command_seconds": 45,
+        "project_seconds": 600,
+        "repair_cycles": 1,
+        "workers": 1,
+        "threads": 2,
+        "base_solves": 6,
+        "matrix_samples": 393216,
+        "shifted_solves": 0,
+        "full_ols": 1,
+        "ridge_fits": 11,
+        "lasso_problems": 31,
+        "memory_advisory_bytes": 2147483648,
+        "archive_bytes": 6291456,
+        "incremental_bytes": 10485760,
+        "project_bytes": 125829120
+      }
+    },
+    {
+      "date": "2026-10-15",
+      "actor": "local_executor",
+      "decision": "RETURN_Q1_2B_T005_READY_FOR_REVIEW_AND_STOP",
+      "scientific_batches": 1,
+      "repairs": 0,
+      "reserved_evaluations": 0,
+      "scientifically_accepted": false,
+      "numerical_quality": true,
+      "validation_success": true,
+      "source_support_matches": true
+    },
+    {
+      "date": "2026-10-15",
+      "actor": "online_scientific_advisor",
+      "decision": "ACCEPT_Q1_2B_T005_FIXED_LIBRARY_SCOPE",
+      "review_path": "workflow/inbox/Q1_2B_feature_finaltest/Q1_2B_T005_REVIEW.md"
+    },
+    {
+      "date": "2026-10-15",
+      "actor": "Wen",
+      "decision": "AUTHORIZE_Q1_2B_T006_V1.0_ONLY",
+      "source": "User supplied Q1_2B_feature_finaltest.zip and requested: implement this.",
+      "ticket_sha256": "f6868b4eab23217a2441c95f3ddf476e7f8670aceefa7b21da7b1bb954f649cb",
+      "limits": {
+        "task_seconds": 45,
+        "command_seconds": 30,
+        "project_seconds": 600,
+        "repair_cycles": 1,
+        "repair_scope": "administrative only; scientific change after exposure requires STOP/HOLD",
+        "workers": 1,
+        "threads": 2,
+        "memory_bytes": 2147483648,
+        "archive_bytes": 6291456,
+        "incremental_bytes": 8388608,
+        "project_bytes": 134217728
+      }
+    },
+    {
+      "date": "2026-10-15",
+      "actor": "local_executor",
+      "decision": "RETURN_Q1_2B_T006_AND_STOP",
+      "status": "READY_FOR_REVIEW",
+      "scientific_batches": 1,
+      "repairs": 0,
+      "scientifically_accepted": false,
+      "numerical_quality": true,
+      "frozen_prediction_success": true
+    },
+    {
+      "date": "2026-10-16",
+      "actor": "Wen",
+      "decision": "AUTHORIZE_Q1_NEURAL_COEFFICIENT_PILOT",
+      "source": "Explicit request to implement neural learning without giving a specific energy-function shape; example Sx/Delta.",
+      "supersedes": "Prior documentation-only/no-neural restriction for this new pilot only",
+      "task_id": "Q1_2B_NN001",
+      "ticket_sha256": "16c5f4caa22c147c855b59a6a1b176a59ec66b20fc9cc162986d973bbaacda8d",
+      "limits": {
+        "task_seconds": 240,
+        "command_seconds": 180,
+        "project_seconds": 600,
+        "workers": 1,
+        "threads": 2,
+        "repair_cycles": 1
+      }
+    },
+    {
+      "date": "2026-10-16",
+      "actor": "local_executor",
+      "decision": "RETURN_NEURAL_PILOT_WITH_NEGATIVE_ACCURACY_AND_RECOVERY_FINDINGS",
+      "task_id": "Q1_2B_NN001",
+      "neural_accuracy_goal_met": false,
+      "scientific_acceptance": false,
+      "new_test_exposure": [
+        "NN_H9",
+        "NN_H10"
+      ],
+      "no_post_test_retuning": true
+    },
+    {
+      "date": "2026-10-16",
+      "actor": "Wen",
+      "task_id": "Q1_2B_NN002",
+      "decision": "AUTHORIZE_CONTROLLED_FUNCTION_COMPARISON",
+      "source": "set calculation time to 300 seconds, perform the next experiment you recommend",
+      "ticket_sha256": "789288ef4bfff1b1b5a481e0acc2aecf9d9e560d0786801bee8691a2e1380746",
+      "limits": {
+        "task_seconds": 300,
+        "command_seconds": 295,
+        "project_seconds": 600,
+        "threads": 2,
+        "workers": 1,
+        "repair_cycles": 1,
+        "science_soft_seconds": 275,
+        "return_mib": 10,
+        "local_task_mib": 180
+      }
+    },
+    {
+      "date": "2026-10-17",
+      "actor": "local_executor",
+      "task_id": "Q1_2B_NN002",
+      "decision": "RETURN_COMPARISON_WITHOUT_SCIENTIFIC_ACCEPTANCE",
+      "numerical_seconds": 186.89301680002245,
+      "project_seconds": 306.0251375000645,
+      "status": "READY_FOR_REVIEW",
+      "report": "workflow/outbox/Q1_2B_NN002/report.md"
+    },
+    {
+      "date": "2026-10-17",
+      "actor": "Wen",
+      "task_id": "Q1_2B_ID001",
+      "decision": "AUTHORIZE_MATCHED_SPECTRUM_IDENTIFIABILITY_PILOT",
+      "source": "proceed on the next step you proposed",
+      "ticket_sha256": "57105d0a60a347f73f0367f92fc0e64a9f1ee72ff547848fa9ec4840219f25b8",
+      "limits": {
+        "task_seconds": 180,
+        "command_seconds": 165,
+        "science_soft_seconds": 155,
+        "project_seconds": 600,
+        "threads": 2,
+        "workers": 1,
+        "repair_cycles": 1,
+        "local_task_mib": 180,
+        "return_mib": 10
+      }
+    },
+    {
+      "date": "2026-10-17",
+      "actor": "local_executor",
+      "task_id": "Q1_2B_ID001",
+      "decision": "RETURN_IDENTIFIABILITY_PILOT_WITHOUT_SCIENTIFIC_ACCEPTANCE",
+      "numerical_seconds": 33.58727570003248,
+      "project_seconds": 339.61241320009697,
+      "status": "READY_FOR_REVIEW",
+      "exposed": [
+        "I09",
+        "I10",
+        "I11",
+        "I12"
+      ]
+    },
+    {
+      "date": "2026-10-17",
+      "actor": "Wen",
+      "task_id": "MITS_DC_T001",
+      "decision": "AUTHORIZE_SUPPLIED_DC_HANDOFF",
+      "source": "implement this",
+      "archive_sha256": "0dc81da3ab9fec7d1cd6f4b279bcc0083e0e7daeb76197694d4fbbf435ed0707",
+      "ticket_sha256": "4b39ff9431592fdd60315273580be0e3845beddea70a0c7b2183823981435e86"
+    },
+    {
+      "date": "2026-10-17",
+      "actor": "local_executor",
+      "task_id": "MITS_DC_T001",
+      "decision": "RETURN_SOURCE_RESTRICTED_DC_BENCHMARK_WITHOUT_SOURCE_COMPARISON",
+      "status": "READY_FOR_REVIEW",
+      "numerical_seconds": 53.64116820000345,
+      "cumulative_seconds": 393.2535814001004,
+      "final_test_exposed": [
+        "M5",
+        "M6"
+      ]
+    },
+    {
+      "date": "2026-10-17",
+      "actor": "Wen",
+      "task_id": "MITS_DC_T002",
+      "decision": "AUTHORIZE_SUPPLIED_GEOMETRY_BACKEND_HANDOFF",
+      "archive_sha256": "009b7b5b63dc347eae5fd2b8f9638ed433ab5f93fd41d8b500ab32566a2bf5f2",
+      "ticket_sha256": "aaf79f6e22674a2072133997a0ce818689a8978c9c6671a456885fdaf2ce3a35"
+    },
+    {
+      "date": "2026-10-17",
+      "actor": "local_executor",
+      "task_id": "MITS_DC_T002",
+      "decision": "RETURN_SPECTRAL_BACKEND_INTERVENTION_AND_STOP",
+      "status": "READY_FOR_REVIEW",
+      "report_category": "A",
+      "numerical_seconds": 8.977694300011027,
+      "cumulative_seconds": 402.23127570010377,
+      "source_answer_comparison": false
+    },
+    {
+      "date": "2026-10-17",
+      "actor": "Wen",
+      "task_id": "MITS_DC_T003",
+      "decision": "AUTHORIZE_FORWARDED_SMOOTH_COEFFICIENT_TASK",
+      "archive_sha256": "54bdca35503fc22e3343c9c2d42cecea89c980d4e5b4e0a705d1787e0b632cab",
+      "ticket_sha256": "089a81870d3b22f7e7db7484c4c0a67cb7d8b7742de71bfe0adc8238d166eb05"
+    },
+    {
+      "date": "2026-10-17",
+      "actor": "local_executor",
+      "task_id": "MITS_DC_T003",
+      "decision": "RETURN_FAILED_FIXED_SMOOTH_VALIDATION_WITHOUT_FINAL_EXPOSURE",
+      "status": "FAILED",
+      "numerical_seconds": 54.599911300002304,
+      "cumulative_seconds": 456.83118700007446,
+      "parameters_retuned": false
+    },
+    {
+      "date": "2026-10-17",
+      "actor": "Wen",
+      "task_id": "MITS_DC_T003R",
+      "decision": "AUTHORIZE_FORWARDED_T003R_ONLY",
+      "archive_sha256": "71267f23df6403b5b5aa2b6949dc6269810514c915fea8c1354f1528cd382508",
+      "ticket_sha256": "390f2c1a863c19dcd953440b2afbd3c7b45a6a665eeab5976fd602ef1e2cd75b"
+    },
+    {
+      "date": "2026-10-17",
+      "actor": "local_executor",
+      "task_id": "MITS_DC_T003R",
+      "decision": "RETURN_FAILED_COEFFICIENT_VALIDATION_WITH_RESERVED_DATA_UNEXPOSED",
+      "numerical_seconds": 5.764222300006855,
+      "cumulative_seconds": 462.5954093000747,
+      "parameters_retuned": false
+    },
+    {
+      "date": "2026-10-17",
+      "actor": "Wen",
+      "task_id": "MITS_DC_T003R2",
+      "decision": "AUTHORIZE_FORWARDED_T003R2_ONLY",
+      "ticket_sha256": "820313c0ff8d9a807983d33f81e1bea588c4bff34fba6dda742d7408cebf5b8b",
+      "archive_sha256": "cd9c4aca19b7c6738d7bafeb420ab1fa0bb1a4316cfc810a17cd810a22ef99d9"
+    },
+    {
+      "date": "2026-10-17",
+      "actor": "local_executor",
+      "task_id": "MITS_DC_T003R2",
+      "decision": "RETURN_FAILED_GLOBAL_TRANSFER_WITH_INTERMEDIATE_FREEZES_PRESERVED",
+      "numerical_seconds": 37.770196899996606,
+      "cumulative_seconds": 500.36560620005014,
+      "parameters_retuned": false,
+      "exposed_models": [
+        "M7",
+        "M8"
+      ],
+      "spectral_final_points": 19
+    }
+  ],
+  "artifact_manifest": [
+    {
+      "path": "workflow/outbox/CP1_T001/report.md",
+      "sha256": "31c93fa475f36b2bf5c2c6d18a030b7db6a134843859c10739d79bbc08d6e1d8"
+    },
+    {
+      "path": "workflow/outbox/CP1_T001/metrics.json",
+      "sha256": "1e8fd02e453c2f3385c15b5722043707a1199c553558d773510e07447c363b90"
+    },
+    {
+      "path": "workflow/outbox/CP1_T001/metrics.csv",
+      "sha256": "70cb320b86a13647b96c2b3ab061f95c1830470f051d76c5788702164b0763b1"
+    },
+    {
+      "path": "workflow/outbox/CP1_T001/convergence.png",
+      "sha256": "61f0193404eaef2c79c43bf6403fb0f4f3d989813e7fcc7137716c5abcf0450d"
+    },
+    {
+      "path": "workflow/outbox/CP1_T001/test_output.txt",
+      "sha256": "6f5102772eceb4b6d8964ac450313ecc8d98f4c6f356d2e4f1a4a413d9e85be9"
+    },
+    {
+      "path": "workflow/outbox/CP1_T001/provenance.json",
+      "sha256": "c4f228a9b0d70538af76ff8ecc9010d9c7a1cccafc4d610d88f0f2bcfc0c3836"
+    },
+    {
+      "path": "workflow/outbox/CP2_T001/report.md",
+      "sha256": "e2da940144a1de1c79488841e796802804f4e72f42e851ba813f825074abbe2c"
+    },
+    {
+      "path": "workflow/outbox/CP2_T001/metrics.json",
+      "sha256": "3eff449c3402fe8edf032e00a90c14efa3d0963653c5c0993044ff251d3eaea0"
+    },
+    {
+      "path": "workflow/outbox/CP2_T001/spectra.csv",
+      "sha256": "f31d8db28de86f57c9375690a9bf5f95c0d9a57e9ff1c6fe3397d8d7f9353e44"
+    },
+    {
+      "path": "workflow/outbox/CP2_T001/convergence.png",
+      "sha256": "e3ed9bc5cf2c1633d73830eb307ed96a68b47df25b2801f9b3fce37fac76d6dc"
+    },
+    {
+      "path": "workflow/outbox/CP2_T001/spectra.png",
+      "sha256": "a347adf92803d3398ac2a3d82f2a02acd0b5be02fa2c60407dff0501d8048dca"
+    },
+    {
+      "path": "workflow/outbox/CP2_T001/test_output.txt",
+      "sha256": "0c777352a44f9b2469ed4911fa6cfd4c961a748a16ffcfbbb69175dfe7d82e99"
+    },
+    {
+      "path": "workflow/outbox/CP2_T001/provenance.json",
+      "sha256": "85cfc565e7c410ee3991e45dcbd931cdda81e0f89b262a209405518f4be35798"
+    },
+    {
+      "path": "workflow/outbox/CP2_T002/report.md",
+      "sha256": "03e4c58aa75fc71f77ebec749ce413a8b8a79098eb85035a6adda4f2a4d98451"
+    },
+    {
+      "path": "workflow/outbox/CP2_T002/metrics.json",
+      "sha256": "b42cccd213f5e46140c2b045f3d5fc8473b8ac5b1e83225856524ca4e0494d74"
+    },
+    {
+      "path": "workflow/outbox/CP2_T002/sampling_manifest.json",
+      "sha256": "581c53c208694f656aa37489fc7605243192e3bf5310e8f40589f974abd8d6ec"
+    },
+    {
+      "path": "workflow/outbox/CP2_T002/dataset_train.csv",
+      "sha256": "ce02e4b67df8a549e23d9b4822c75a055ad63122b9d13f72dad1075d47a3d2b4"
+    },
+    {
+      "path": "workflow/outbox/CP2_T002/dataset_validation.csv",
+      "sha256": "5f93303436f19f72a48a979e1590ab85d363a1bb46e1490ce93e8f8a3c1dcb73"
+    },
+    {
+      "path": "workflow/outbox/CP2_T002/sentinel_refinement.csv",
+      "sha256": "cb17baceeb545c58c4fdb381ea926d02669c1ddbde80f6f59a2bce2eb642b446"
+    },
+    {
+      "path": "workflow/outbox/CP2_T002/feature_schema.json",
+      "sha256": "6ecf43bfd21bd7cfd12436382d9dbe1a7d15c3cdb6c00816524d77e3b212d03a"
+    },
+    {
+      "path": "workflow/outbox/CP2_T002/sentinel_comparisons.json",
+      "sha256": "6edff62e9c1562802e57ac412d246acd6668e4d689500e1cb1291cc306ca3905"
+    },
+    {
+      "path": "workflow/outbox/CP2_T002/test_output.txt",
+      "sha256": "72be303dbd1061965b621d96bd94de9d17fed0fb783f5e85440e65c040ae01fd"
+    },
+    {
+      "path": "workflow/outbox/CP2_T002/provenance.json",
+      "sha256": "6a161d716e4620bda76ff6d9250d004833ff708015138bc57e1066fbd4445ff9"
+    },
+    {
+      "path": "workflow/outbox/CP3_T001/report.md",
+      "sha256": "56d3339df4cc565ecf35f8ef5f1baffff5bbf4494173d563dae5cf153b22e378"
+    },
+    {
+      "path": "workflow/outbox/CP3_T001/metrics.json",
+      "sha256": "147f346dd928b449aeac9895a6c462534fb749e8ab122745a0437539eb1c073c"
+    },
+    {
+      "path": "workflow/outbox/CP3_T001/fit_summary.csv",
+      "sha256": "ac14d259bf5bb8eef936810c2dfeb583ed4499166ebe74c000ce120432d72061"
+    },
+    {
+      "path": "workflow/outbox/CP3_T001/training_scaling.json",
+      "sha256": "46f3c55801a5048efd6dff2f025c0febe1b715c66f45e700214e12507553968a"
+    },
+    {
+      "path": "workflow/outbox/CP3_T001/conditioning.json",
+      "sha256": "337c4eee5397af2e8e3c73b8079593efe392abb66252751a86719fd37b71c348"
+    },
+    {
+      "path": "workflow/outbox/CP3_T001/lasso_path.json",
+      "sha256": "9435144d82acab1737a3afbc149dd5cd135d50f14f352fed4d718e9b859c712f"
+    },
+    {
+      "path": "workflow/outbox/CP3_T001/support_refits.json",
+      "sha256": "3988b32130a0bda82d5482b573ed2c2e714ed62bfb1591a1ea5e6129346c0554"
+    },
+    {
+      "path": "workflow/outbox/CP3_T001/predictions.csv",
+      "sha256": "f3b57962753cf4b2170bf6846b6fadf2b3cb7400e4b9e22f0b695f9699ee47a5"
+    },
+    {
+      "path": "workflow/outbox/CP3_T001/errors_by_model.csv",
+      "sha256": "7b76baa46bd83d34c515c96edc6e6445de4bcb41e211a44710e03d7156a07bdd"
+    },
+    {
+      "path": "workflow/outbox/CP3_T001/model_selection.json",
+      "sha256": "c77e1043a3ac40ba01666b01e86f2a4db97c742dee4103392eb07c6797ba5994"
+    },
+    {
+      "path": "workflow/outbox/CP3_T001/post_freeze_diagnostics.json",
+      "sha256": "ffc46642973e54f580840f7628e44daeb24b6d35fe2acfe74ea23113565c9fde"
+    },
+    {
+      "path": "workflow/outbox/CP3_T001/test_output.txt",
+      "sha256": "2961f6ebc3ad225b0a34ea4f07302eabf5ea0b4dee217f2528d3a3a016c4f105"
+    },
+    {
+      "path": "workflow/outbox/CP3_T001/provenance.json",
+      "sha256": "e9a752504ff1ece196a302db440e9c79cd0fa3550d5a14748784e2d084bfe83c"
+    },
+    {
+      "path": "workflow/outbox/CP4_T001/report.md",
+      "sha256": "1f101a99aff9902e1948fc390e70027def7954e041e1f43742f41d518b115bb7"
+    },
+    {
+      "path": "workflow/outbox/CP4_T001/metrics.json",
+      "sha256": "a857553b51abad24ec36afe9cf1ccb9934c2feb960267bcbc0425bece27e4753"
+    },
+    {
+      "path": "workflow/outbox/CP4_T001/evaluation_plan.json",
+      "sha256": "854ab8a6ed33f39cfa685afe81a791cd8390e38d99c2c567906bc7cbfd131bbe"
+    },
+    {
+      "path": "workflow/outbox/CP4_T001/test_exposure.jsonl",
+      "sha256": "54ac9a3e60f20a53ebb5a270ec6ffc95e9d73a8744107e9b37e52bf438e1126c"
+    },
+    {
+      "path": "workflow/outbox/CP4_T001/spectra_features.csv",
+      "sha256": "4148fbe5895587c421c6da051c438f25689a6d3851ea998f427af0c5e351a65c"
+    },
+    {
+      "path": "workflow/outbox/CP4_T001/predictions.csv",
+      "sha256": "9435b5e943455bb593cc6ba7d0790e831058019f5a958ddb12efb58bfea055e7"
+    },
+    {
+      "path": "workflow/outbox/CP4_T001/errors_by_model.csv",
+      "sha256": "9e15b856e39b62116ef929ae0c72ef67c72ffa5525e8c03fb3976e7026ce3b1a"
+    },
+    {
+      "path": "workflow/outbox/CP4_T001/refinement.json",
+      "sha256": "a9e905360130d2f33db586840f1b5d9672e741df38f5186ea7b892affd49b68b"
+    },
+    {
+      "path": "workflow/outbox/CP4_T001/scaling_pairs.json",
+      "sha256": "74a98d66025602bb55669dd5c2c5a2660bd4731b87e253bd7db12d31eaa3bb31"
+    },
+    {
+      "path": "workflow/outbox/CP4_T001/null_direction.json",
+      "sha256": "36af7f78f43cd75fb10af4b7faeeb607edf6aa259bbc7dd45e43443893ebcabd"
+    },
+    {
+      "path": "workflow/outbox/CP4_T001/null_direction_arrays.npz",
+      "sha256": "61d7baeb5375d08ddac56a03c0d8e93d8f71678586a4f82620eda1641fa6e18d"
+    },
+    {
+      "path": "workflow/outbox/CP4_T001/test_output.txt",
+      "sha256": "ca4e61b2d12b070c9b823167848ecb5a8e5e84ca1caa7aec9320a5476dfa2ecf"
+    },
+    {
+      "path": "workflow/outbox/CP4_T001/provenance.json",
+      "sha256": "cae2db2948a14bdc6efaac7afe106fc25145a896289a0b08a181ced7e90abe53"
+    },
+    {
+      "path": "workflow/outbox/Q1_2B_T001/report.md",
+      "sha256": "c8766779806077240da17590fe3a18d51822c40bc273ca6d07d7b135ec4e9c2e"
+    },
+    {
+      "path": "workflow/outbox/Q1_2B_T001/metrics.json",
+      "sha256": "da9b0255d14c17e752cb07c20e148bf007424a12c41a6771f6186c835f499d0e"
+    },
+    {
+      "path": "workflow/outbox/Q1_2B_T001/checks.csv",
+      "sha256": "276d9333ee20f4cc977744a9bce41e745f14705647cf623b21c257c47aa917ed"
+    },
+    {
+      "path": "workflow/outbox/Q1_2B_T001/provenance.json",
+      "sha256": "ce5a6a23395d21a9596cd46ed4b99ba17b4b4acc8354027c08af0d37c81b57d3"
+    },
+    {
+      "path": "workflow/outbox/Q1_2B_T002/report.md",
+      "sha256": "e099b7aaa65c09f137331b36238b1269003cfb557366fdaec4831ec578f1fadc"
+    },
+    {
+      "path": "workflow/outbox/Q1_2B_T002/metrics.json",
+      "sha256": "12a717cc846578806f7d3ce497e9b73a882902ca749b13beb45da64418a83782"
+    },
+    {
+      "path": "workflow/outbox/Q1_2B_T002/FIT_FREEZE.json",
+      "sha256": "1c0a0ba0a4f07bb5892c70d42520bb15c8e09055520c16a8153b82df24ff9fd8"
+    },
+    {
+      "path": "workflow/outbox/Q1_2B_T002/predictions.npz",
+      "sha256": "a209d4efb02cf1949f3caa067f4694e3e4c015fff764bc93c8b379dc7d5340bb"
+    },
+    {
+      "path": "workflow/outbox/Q1_2B_T002/coefficients.json",
+      "sha256": "0b6d093ef87ce9583f8ca6bdde7c9c5bfc594163dd6a582cb47975d6f21f2079"
+    },
+    {
+      "path": "workflow/outbox/Q1_2B_NN001/report.md",
+      "sha256": "ece5eac82b866f1d7c4504a262457b66a783f8e6aca47632ace72f43af5ce890"
+    },
+    {
+      "path": "workflow/outbox/Q1_2B_NN001/metrics.json",
+      "sha256": "872d0cbeaacb27494707b78464472cf24cb89272dce2ac71c96a5399132887e1"
+    },
+    {
+      "path": "workflow/outbox/Q1_2B_NN001/neural_weights.npz",
+      "sha256": "ff70f04c32a24a3a98c821c7c8762b9906ba185121b122116323426ecbc20404"
+    },
+    {
+      "path": "workflow/outbox/Q1_2B_NN001/MODEL_FREEZE.json",
+      "sha256": "9b36a74f9684ccb18b04d34f96578e435d641530c31a02c36afaf7bda04a378d"
+    },
+    {
+      "path": "workflow/outbox/Q1_2B_NN001/SYMBOLIC_FREEZE.json",
+      "sha256": "2926110365346827f39c5ac19513ddb02fd6f06725ff0c7836d02993c78e7716"
+    },
+    {
+      "path": "workflow/outbox/Q1_2B_NN001/events.jsonl",
+      "sha256": "dbb6864991098f0818f1e3f62e30d2aa2e810dca7c5a16200322a2d0f55e8e59"
+    },
+    {
+      "path": "workflow/outbox/Q1_2B_NN001/case_metrics.csv",
+      "sha256": "20372c55c561deeb5691bb4bd40f416fc3a534c8d7a48ad5aa8cbdf9f1c37f96"
+    },
+    {
+      "path": "workflow/outbox/Q1_2B_NN001/coefficient_samples.csv",
+      "sha256": "f40ed29851065b8693d1bb927aeb91c465bc005a306dffaa98b26dcdb0223e4f"
+    },
+    {
+      "path": "workflow/outbox/Q1_2B_NN001/neural_response.png",
+      "sha256": "5e35609d1523eded547bd358d17edae77c9818a754cb58606f28fae1b7dae111"
+    },
+    {
+      "path": "workflow/outbox/Q1_2B_NN001/neural_coefficients.png",
+      "sha256": "42192681cd08e9d2f1296a902b78cfeebbff91d1db1ee992440d7fa133e4c97c"
+    },
+    {
+      "path": "workflow/outbox/Q1_2B_NN001/test_output.txt",
+      "sha256": "95d403b699303b2ab14e225dfdf6bf7c1bacde5a4f0fa051173e5f8c1f19b066"
+    },
+    {
+      "path": "workflow/outbox/Q1_2B_NN001/provenance.json",
+      "sha256": "4d25aa7280a38b4c7c9aa52924aaaaf9432df77acaa9196f9be28ce0164208fb"
+    }
+  ],
+  "setup_status": "PROJECT_LAYOUT_PREPARED",
+  "workflow_paths": {
+    "inbox": "workflow/inbox",
+    "work": "workflow/work",
+    "outbox": "workflow/outbox",
+    "state": "workflow/state.json",
+    "budget_ledger": "workflow/budget_ledger.csv"
+  },
+  "last_execution": {
+    "task_id": "MITS_DC_T003R2",
+    "attempt_id": "test_m8-01",
+    "command_id": "dcc86375a1b549acb0376b48aa1fa7fb",
+    "command": "C:\\Users\\goose\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -B -m unittest discover -s tests -p test_mits_dc_dependencies.py -v",
+    "start_utc": "2026-10-17T20:13:53.073494+00:00",
+    "end_utc": "2026-10-17T20:14:00.858076+00:00",
+    "elapsed_seconds": "7.778525800",
+    "status": "FAILED",
+    "repair_cycle": 0,
+    "threads": 2,
+    "workers": 1,
+    "peak_memory_bytes": 125112320,
+    "task_cumulative_seconds": "37.770196900",
+    "project_cumulative_seconds": "500.365606200",
+    "ai_usage_value": "",
+    "ai_usage_unit": "",
+    "notes": "{\"timeout_seconds\": 30, \"output\": \"workflow/work/MITS_DC_T003R2/test_m8-01-dcc86375\", \"returncode\": 1, \"error\": null, \"repair_reason\": null, \"memory_method\": \"Windows PeakWorkingSetSize; memory target advisory\"}"
+  },
+  "measured_local_evidence": {
+    "task_id": "Q1_2B_NN001",
+    "status": "READY_FOR_REVIEW",
+    "tests_passed": 8,
+    "checks_passed": 370,
+    "solver_calls": 8,
+    "trained_neural_network": true,
+    "parameter_count": 1316,
+    "neural_accuracy_goal_met": false,
+    "coefficient_recovery_established": false,
+    "validation_score": 0.01615157793258052,
+    "fresh_test_errors": {
+      "NN_H9": 0.022317281398579282,
+      "NN_H10": 0.017308594387493863
+    },
+    "symbolic_test_errors": {
+      "NN_H9": 0.0032962121143363782,
+      "NN_H10": 0.0033375167088397725
+    },
+    "fresh_test_now_exposed": [
+      "NN_H9",
+      "NN_H10"
+    ],
+    "model_freeze_sha256": "9b36a74f9684ccb18b04d34f96578e435d641530c31a02c36afaf7bda04a378d",
+    "scientifically_accepted": false,
+    "metrics_path": "workflow/outbox/Q1_2B_NN001/metrics.json"
+  },
+  "historical_metadata": {
+    "setup_note": "Only workspace reading and project-folder preparation were requested on 2026-10-14. CP1_T001 remains proposed; no scientific implementation, numerical tests, or experiments have run."
+  },
+  "project_numerical_ceiling_seconds": 600,
+  "current_summary": "MITS_DC_T003R2 dependency selection and spectral coefficient tests passed; frozen M7/M8 transfer FAILED (57.70755% equal-block RMS, 9/10 blocks fail). Both freezes preserved. Spectral-final and M7/M8 now exposed. Stop for review.",
+  "measured_evidence_by_task": {
+    "CP1_T001": {
+      "task_id": "CP1_T001",
+      "tests_passed": 9,
+      "metric_checks_passed": 221,
+      "metric_checks_failed": 0,
+      "scientifically_accepted": true,
+      "metrics_path": "workflow/outbox/CP1_T001/metrics.json"
+    },
+    "CP2_T001": {
+      "task_id": "CP2_T001",
+      "tests_passed": 9,
+      "checks_passed": 270,
+      "checks_failed": 0,
+      "spectra_rows": 216,
+      "scientifically_accepted": true,
+      "metrics_path": "workflow/outbox/CP2_T001/metrics.json"
+    },
+    "CP2_T002": {
+      "task_id": "CP2_T002",
+      "tests_passed": 8,
+      "checks_passed": 1814,
+      "checks_failed": 0,
+      "rows": {
+        "train": 576,
+        "validation": 192,
+        "refinement": 192,
+        "reserved_test": 0
+      },
+      "physics_evaluations": 40,
+      "reserved_test_physics_calls": 0,
+      "scientifically_accepted": true,
+      "metrics_path": "workflow/outbox/CP2_T002/metrics.json"
+    },
+    "CP3_T001": {
+      "task_id": "CP3_T001",
+      "tests_passed": 8,
+      "checks_passed": 241,
+      "checks_failed": 0,
+      "sparse_accuracy_goal_met": true,
+      "primary_sparse_fit_id": "REFIT_2",
+      "beta": [
+        0.0,
+        0.0,
+        1.0048489926797093,
+        0.0
+      ],
+      "validation_score": 0.0017537787758799945,
+      "maximum_validation_error": 0.002421024494685751,
+      "model_selection_sha256": "c77e1043a3ac40ba01666b01e86f2a4db97c742dee4103392eb07c6797ba5994",
+      "physics_evaluations": 0,
+      "final_test_outcomes": 0,
+      "scientifically_accepted": true,
+      "metrics_path": "workflow/outbox/CP3_T001/metrics.json"
+    },
+    "CP4_T001": {
+      "task_id": "CP4_T001",
+      "tests_passed": 8,
+      "checks_passed": 633,
+      "checks_failed": 0,
+      "solver_calls": 16,
+      "physics_reruns": 0,
+      "fitting_problems": 0,
+      "generalization_goal_met": true,
+      "primary_sparse_fit_id": "REFIT_2",
+      "primary_equal_H_score": 0.0019343027217519422,
+      "primary_maximum_relative_l2": 0.0024375755670190727,
+      "row_counts": {
+        "spectra_features": 384,
+        "predictions": 1536,
+        "errors": 96
+      },
+      "reserved_hamiltonians_exposed": 8,
+      "geometry_groups": 4,
+      "scientifically_accepted": true,
+      "metrics_path": "workflow/outbox/CP4_T001/metrics.json"
+    },
+    "Q1_2B_T001": {
+      "task_id": "Q1_2B_T001",
+      "tests_passed": 8,
+      "checks_passed": 2207,
+      "checks_failed": 0,
+      "solver_calls": 63,
+      "model_grid_blocks": 9,
+      "base_rows": 64512,
+      "fits": 0,
+      "source_match": true,
+      "maximum_source_relative_error": 7.337698121440717e-16,
+      "maximum_finest_q_relative_error": 3.697463106863378e-05,
+      "maximum_N128_geometry_relative_error": 0.010177342213336538,
+      "scientifically_accepted": true,
+      "metrics_path": "workflow/outbox/Q1_2B_T001/metrics.json"
+    },
+    "Q1_2B_T002": {
+      "task_id": "Q1_2B_T002",
+      "tests_passed": 8,
+      "checks_passed": 415,
+      "checks_failed": 0,
+      "fitting_problems": 6,
+      "unscaled_svd_diagnostics": 3,
+      "new_physics_evaluations": 0,
+      "primary_fit_id": "FULL_N128",
+      "primary_beta": [
+        1.0020463772245827,
+        -1.0036633666786445,
+        -1.0077150395439753
+      ],
+      "matches_source": true,
+      "descriptive_targets": {
+        "coefficient_target_passed": true,
+        "each_case_error_target_passed": true,
+        "maximum_coefficient_error": 0.007715039543975344,
+        "maximum_primary_case_relative_l2": 0.006705743912534625,
+        "coefficient_threshold": 0.05,
+        "case_error_threshold": 0.02
+      },
+      "scientifically_accepted": true,
+      "metrics_path": "workflow/outbox/Q1_2B_T002/metrics.json"
+    },
+    "Q1_2B_T003": {
+      "task_id": "Q1_2B_T003",
+      "scientifically_accepted": true,
+      "tests_passed": 8,
+      "checks_passed": 630,
+      "checks_failed": 0,
+      "solver_calls": 18,
+      "matrix_samples": 110592,
+      "fitting_problems": 0,
+      "primary_fit_id": "FULL_N128",
+      "primary_beta": [
+        1.0020463772245827,
+        -1.0036633666786445,
+        -1.0077150395439753
+      ],
+      "numerical_quality": true,
+      "frozen_prediction_success": true,
+      "primary_case_relative_l2": {
+        "Tmix": 0.006491421673029187,
+        "Tani": 0.004814749485005286,
+        "Tcoupled": 0.005384105034068471
+      },
+      "exposure": {
+        "task_id": "Q1_2B_T003",
+        "status": "EXPOSED",
+        "case_ids": [
+          "Tmix",
+          "Tani",
+          "Tcoupled"
+        ],
+        "grids": [
+          64,
+          128
+        ],
+        "events_path": "workflow/work/Q1_2B_T003/exposure_events.jsonl",
+        "events_sha256": "3916bba7b43549b45c7adc740f5ebffb9969ce6111e86daeed16874223ee26e6",
+        "prior_outcomes_found": false,
+        "selection": "Advisor selected after calibration and before computation; not a random sample",
+        "future_use": "All three outcomes are exposed for future model development; retuning cannot reuse them as fresh tests."
+      },
+      "metrics_path": "workflow/outbox/Q1_2B_T003/metrics.json"
+    },
+    "Q1_2B_T004": {
+      "task_id": "Q1_2B_T004",
+      "scientifically_accepted": true,
+      "tests_passed": 8,
+      "checks_passed": 238,
+      "checks_failed": 0,
+      "base_solves": 6,
+      "shifted_solves": 0,
+      "fitting_problems": 1,
+      "beta256": [
+        1.0005107947982423,
+        -1.0009160310387715,
+        -1.00193260082495
+      ],
+      "coefficient_observed_orders": [
+        2.01104877814431,
+        1.9985411392072112,
+        1.9857761444847555
+      ],
+      "source_deviations": [
+        0.0005107947982423422,
+        0.0009160310387714699,
+        0.0019326008249500592
+      ],
+      "exposure": {
+        "task_id": "Q1_2B_T004",
+        "N": 256,
+        "case_ids": [
+          "C0",
+          "CX",
+          "CY",
+          "Tmix",
+          "Tani",
+          "Tcoupled"
+        ],
+        "status": "EXPOSED",
+        "transfer_case_ids": [
+          "Tmix",
+          "Tani",
+          "Tcoupled"
+        ],
+        "transfer_role": "Previously exposed in T003; refinement diagnostics only",
+        "event_log": "workflow/work/Q1_2B_T004/evaluation_events.jsonl",
+        "event_log_sha256": "068106afe6522a12406e03c34b2eb7df4e8248d4198dd457974306829a3fb5fd",
+        "prior_T003_exposure": {
+          "task_id": "Q1_2B_T003",
+          "status": "EXPOSED",
+          "case_ids": [
+            "Tmix",
+            "Tani",
+            "Tcoupled"
+          ],
+          "grids": [
+            64,
+            128
+          ],
+          "events_path": "workflow/work/Q1_2B_T003/exposure_events.jsonl",
+          "events_sha256": "3916bba7b43549b45c7adc740f5ebffb9969ce6111e86daeed16874223ee26e6",
+          "prior_outcomes_found": false,
+          "selection": "Advisor selected after calibration and before computation; not a random sample",
+          "future_use": "All three outcomes are exposed for future model development; retuning cannot reuse them as fresh tests."
+        }
+      },
+      "metrics_path": "workflow/outbox/Q1_2B_T004/metrics.json",
+      "numerical_quality": true,
+      "refinement_quality_success": true,
+      "recovery_success": true,
+      "exposed_transfer_success": true
+    },
+    "Q1_2B_T005": {
+      "task_id": "Q1_2B_T005",
+      "scientifically_accepted": true,
+      "tests_passed": 8,
+      "checks_passed": 306,
+      "base_solves": 6,
+      "full_OLS_fits": 1,
+      "Ridge_fits": 11,
+      "LASSO_problems": 31,
+      "support_OLS_fits": 7,
+      "selected_support": [
+        0,
+        3,
+        7
+      ],
+      "selected_names": [
+        "Mx_m1",
+        "My_m1",
+        "Dx_0"
+      ],
+      "beta": [
+        1.0006995085712065,
+        0.0,
+        0.0,
+        -1.000450142878902,
+        0.0,
+        0.0,
+        0.0,
+        -1.0014363221717797,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "validation_errors": {
+        "H5": 0.0010897554485221287,
+        "H6": 0.0007990709240192994
+      },
+      "exposure": {
+        "task_id": "Q1_2B_T005",
+        "N": 256,
+        "training_exposed": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "validation_exposed": [
+          "H5",
+          "H6"
+        ],
+        "reserved_untouched": [
+          "H7",
+          "H8"
+        ],
+        "reserved_evaluations": 0,
+        "events_path": "workflow/work/Q1_2B_T005/evaluation_events.jsonl",
+        "events_sha256": "fa2a7ac6fa7fa5e745f72a36624873e57c51c9d482d4cf9c5b0904fcba3da5c8",
+        "reserved_manifest_sha256": "18d23f74f91297a2014a330f8389d2929864f0c8c5025a15bf589716d1f2f93a",
+        "distinction": "H5/H6 are used for selection and are exposed; H7/H8 numerical evaluation remains unauthorized."
+      },
+      "metrics_path": "workflow/outbox/Q1_2B_T005/metrics.json",
+      "numerical_quality": true,
+      "validation_success": true,
+      "source_support_matches": true
+    },
+    "Q1_2B_T006": {
+      "task_id": "Q1_2B_T006",
+      "scientifically_accepted": false,
+      "tests_passed": 8,
+      "checks_passed": 93,
+      "base_solves": 2,
+      "fits": 0,
+      "primary_errors": {
+        "H7": 0.0008006531001735377,
+        "H8": 0.0010070181837039632
+      },
+      "aggregate_relative_l2": 0.0009097062737850954,
+      "exposure": {
+        "task_id": "Q1_2B_T006",
+        "N": 256,
+        "case_ids": [
+          "H7",
+          "H8"
+        ],
+        "status": "EXPOSED",
+        "event_log": "workflow/work/Q1_2B_T006/exposure_events.jsonl",
+        "event_log_sha256": "9dfee107a127c2a664e5285a8e3cf96e785cbb6516922be69969499aa2e659f1",
+        "selection_sha256": "8c04c93c1523cf8f651d6ea887e4efd66116d21ff2bf04a6a8b368fd8ceab4b4",
+        "reserved_manifest_sha256": "18d23f74f91297a2014a330f8389d2929864f0c8c5025a15bf589716d1f2f93a",
+        "future_use": "Both H7/H8 are exposed forever after FINAL_TEST_EXPOSURE_START, even if a run is partial or fails.",
+        "historical_manifest_note": "The unchanged T005 RESERVED_UNTOUCHED manifest is a pre-test snapshot. This event record and live state govern current exposure."
+      },
+      "metrics_path": "workflow/outbox/Q1_2B_T006/metrics.json",
+      "numerical_quality": true,
+      "frozen_prediction_success": true
+    },
+    "Q1_2B_NN001": {
+      "task_id": "Q1_2B_NN001",
+      "status": "READY_FOR_REVIEW",
+      "tests_passed": 8,
+      "checks_passed": 370,
+      "solver_calls": 8,
+      "trained_neural_network": true,
+      "parameter_count": 1316,
+      "neural_accuracy_goal_met": false,
+      "coefficient_recovery_established": false,
+      "validation_score": 0.01615157793258052,
+      "fresh_test_errors": {
+        "NN_H9": 0.022317281398579282,
+        "NN_H10": 0.017308594387493863
+      },
+      "symbolic_test_errors": {
+        "NN_H9": 0.0032962121143363782,
+        "NN_H10": 0.0033375167088397725
+      },
+      "fresh_test_now_exposed": [
+        "NN_H9",
+        "NN_H10"
+      ],
+      "model_freeze_sha256": "9b36a74f9684ccb18b04d34f96578e435d641530c31a02c36afaf7bda04a378d",
+      "scientifically_accepted": false,
+      "metrics_path": "workflow/outbox/Q1_2B_NN001/metrics.json"
+    },
+    "Q1_2B_ID001": {
+      "status": "READY_FOR_REVIEW",
+      "report": "workflow/outbox/Q1_2B_ID001/report.md",
+      "metrics": "workflow/outbox/Q1_2B_ID001/metrics.json",
+      "all_accuracy_goals_met": true,
+      "scientifically_accepted": false
+    },
+    "MITS_DC_T001": {
+      "report": "workflow/outbox/MITS_DC_T001/report.md",
+      "status": "READY_FOR_REVIEW",
+      "scientifically_accepted": false
+    },
+    "MITS_DC_T002": {
+      "report": "workflow/outbox/MITS_DC_T002/report.md",
+      "status": "READY_FOR_REVIEW",
+      "scientifically_accepted": false
+    },
+    "MITS_DC_T003": {
+      "report": "workflow/outbox/MITS_DC_T003/report.md",
+      "status": "FAILED",
+      "scientifically_accepted": false
+    },
+    "MITS_DC_T003R": {
+      "report": "workflow/outbox/MITS_DC_T003R/report.md",
+      "status": "FAILED",
+      "scientifically_accepted": false
+    },
+    "MITS_DC_T003R2": {
+      "report": "workflow/outbox/MITS_DC_T003R2/report.md",
+      "status": "FAILED",
+      "scientifically_accepted": false,
+      "dependency_gate_passed": true,
+      "spectral_gate_passed": true,
+      "global_transfer_passed": false,
+      "final_models_exposed": [
+        "M7",
+        "M8"
+      ]
+    }
+  },
+  "final_test_exposure": {
+    "task_id": "CP4_T001",
+    "status": "EXPOSED",
+    "model_ids": [
+      "G04_S075",
+      "G04_S105",
+      "G10_S075",
+      "G10_S105",
+      "G14_S075",
+      "G14_S105",
+      "G18_S075",
+      "G18_S105"
+    ],
+    "distinct_geometry_groups": 4,
+    "model_grid_outcomes": 16,
+    "plan_sha256": "854ab8a6ed33f39cfa685afe81a791cd8390e38d99c2c567906bc7cbfd131bbe",
+    "exposure_log": "workflow/work/CP4_T001/test_exposure.jsonl",
+    "exposure_sha256": "54ac9a3e60f20a53ebb5a270ec6ffc95e9d73a8744107e9b37e52bf438e1126c",
+    "fresh_for_subsequently_retuned_models": false,
+    "historical_sampling_manifest_unchanged": true
+  },
+  "branches": {
+    "Q1_2B": {
+      "status": "READY_FOR_REVIEW",
+      "active_task_id": "Q1_2B_T006",
+      "scope": "Two-band reduced static interband paramagnetic kernel through first order q; symmetric xy/yx coefficient.",
+      "scope_amendment": "workflow/inbox/Q1_2B_restart/SCOPE_AMENDMENT.md",
+      "accepted_stages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "later_steps_authorized": false,
+      "source_match": true,
+      "latest_return_path": "workflow/outbox/Q1_2B_T006/report.md",
+      "pending_review": "Frozen final test on H7/H8 at N256",
+      "unresolved_issues": [
+        "T006 awaits online scientific review.",
+        "Only two deterministic final-test Hamiltonians; no population-wide or unrestricted-discovery claim.",
+        "H7/H8 cannot be fresh tests for later development after exposure."
+      ],
+      "primary_fit_id": "FULL_N128",
+      "primary_beta": [
+        1.0020463772245827,
+        -1.0036633666786445,
+        -1.0077150395439753
+      ],
+      "fit_freeze_sha256": "1c0a0ba0a4f07bb5892c70d42520bb15c8e09055520c16a8153b82df24ff9fd8",
+      "fit_freeze_path": "workflow/work/Q1_2B_T002/FIT_FREEZE.json",
+      "matches_source": true,
+      "numerical_quality": true,
+      "frozen_prediction_success": true,
+      "transfer_exposure": {
+        "task_id": "Q1_2B_T003",
+        "status": "EXPOSED",
+        "case_ids": [
+          "Tmix",
+          "Tani",
+          "Tcoupled"
+        ],
+        "grids": [
+          64,
+          128
+        ],
+        "events_path": "workflow/work/Q1_2B_T003/exposure_events.jsonl",
+        "events_sha256": "3916bba7b43549b45c7adc740f5ebffb9969ce6111e86daeed16874223ee26e6",
+        "prior_outcomes_found": false,
+        "selection": "Advisor selected after calibration and before computation; not a random sample",
+        "future_use": "All three outcomes are exposed for future model development; retuning cannot reuse them as fresh tests."
+      },
+      "refinement_fit_id": "FULL_N256",
+      "refinement_beta": [
+        1.0005107947982423,
+        -1.0009160310387715,
+        -1.00193260082495
+      ],
+      "refinement_fit_freeze_path": "workflow/outbox/Q1_2B_T004/FIT_FREEZE_N256.json",
+      "refinement_fit_freeze_sha256": "484d96f2fafc5102abd423dbcd927e1bd84bb4035b4744d1dc2865d39a21205f",
+      "refinement_exposure": {
+        "task_id": "Q1_2B_T004",
+        "N": 256,
+        "case_ids": [
+          "C0",
+          "CX",
+          "CY",
+          "Tmix",
+          "Tani",
+          "Tcoupled"
+        ],
+        "status": "EXPOSED",
+        "transfer_case_ids": [
+          "Tmix",
+          "Tani",
+          "Tcoupled"
+        ],
+        "transfer_role": "Previously exposed in T003; refinement diagnostics only",
+        "event_log": "workflow/work/Q1_2B_T004/evaluation_events.jsonl",
+        "event_log_sha256": "068106afe6522a12406e03c34b2eb7df4e8248d4198dd457974306829a3fb5fd",
+        "prior_T003_exposure": {
+          "task_id": "Q1_2B_T003",
+          "status": "EXPOSED",
+          "case_ids": [
+            "Tmix",
+            "Tani",
+            "Tcoupled"
+          ],
+          "grids": [
+            64,
+            128
+          ],
+          "events_path": "workflow/work/Q1_2B_T003/exposure_events.jsonl",
+          "events_sha256": "3916bba7b43549b45c7adc740f5ebffb9969ce6111e86daeed16874223ee26e6",
+          "prior_outcomes_found": false,
+          "selection": "Advisor selected after calibration and before computation; not a random sample",
+          "future_use": "All three outcomes are exposed for future model development; retuning cannot reuse them as fresh tests."
+        }
+      },
+      "reserved_test_manifest_path": "workflow/work/Q1_2B_T005/reserved_test_manifest.json",
+      "reserved_test_manifest_sha256": "18d23f74f91297a2014a330f8389d2929864f0c8c5025a15bf589716d1f2f93a",
+      "reserved_test_status": "EXPOSED",
+      "feature_discovery": {
+        "selection_status": "SELECTED",
+        "selected_support": [
+          0,
+          3,
+          7
+        ],
+        "selected_names": [
+          "Mx_m1",
+          "My_m1",
+          "Dx_0"
+        ],
+        "beta": [
+          1.0006995085712065,
+          0.0,
+          0.0,
+          -1.000450142878902,
+          0.0,
+          0.0,
+          0.0,
+          -1.0014363221717797,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "freeze_path": "workflow/outbox/Q1_2B_T005/SELECTION_FREEZE.json",
+        "freeze_sha256": "8c04c93c1523cf8f651d6ea887e4efd66116d21ff2bf04a6a8b368fd8ceab4b4",
+        "exposure": {
+          "task_id": "Q1_2B_T005",
+          "N": 256,
+          "training_exposed": [
+            "H1",
+            "H2",
+            "H3",
+            "H4"
+          ],
+          "validation_exposed": [
+            "H5",
+            "H6"
+          ],
+          "reserved_untouched": [
+            "H7",
+            "H8"
+          ],
+          "reserved_evaluations": 0,
+          "events_path": "workflow/work/Q1_2B_T005/evaluation_events.jsonl",
+          "events_sha256": "fa2a7ac6fa7fa5e745f72a36624873e57c51c9d482d4cf9c5b0904fcba3da5c8",
+          "reserved_manifest_sha256": "18d23f74f91297a2014a330f8389d2929864f0c8c5025a15bf589716d1f2f93a",
+          "distinction": "H5/H6 are used for selection and are exposed; H7/H8 numerical evaluation remains unauthorized."
+        },
+        "numerical_quality": true,
+        "validation_success": true,
+        "source_support_matches": true
+      },
+      "final_test_exposure": {
+        "task_id": "Q1_2B_T006",
+        "N": 256,
+        "case_ids": [
+          "H7",
+          "H8"
+        ],
+        "status": "EXPOSED",
+        "event_log": "workflow/work/Q1_2B_T006/exposure_events.jsonl",
+        "event_log_sha256": "9dfee107a127c2a664e5285a8e3cf96e785cbb6516922be69969499aa2e659f1",
+        "selection_sha256": "8c04c93c1523cf8f651d6ea887e4efd66116d21ff2bf04a6a8b368fd8ceab4b4",
+        "reserved_manifest_sha256": "18d23f74f91297a2014a330f8389d2929864f0c8c5025a15bf589716d1f2f93a",
+        "future_use": "Both H7/H8 are exposed forever after FINAL_TEST_EXPOSURE_START, even if a run is partial or fails.",
+        "historical_manifest_note": "The unchanged T005 RESERVED_UNTOUCHED manifest is a pre-test snapshot. This event record and live state govern current exposure."
+      },
+      "final_test": {
+        "selection_sha256": "8c04c93c1523cf8f651d6ea887e4efd66116d21ff2bf04a6a8b368fd8ceab4b4",
+        "aggregate_relative_l2": 0.0009097062737850954,
+        "primary_errors": {
+          "H7": 0.0008006531001735377,
+          "H8": 0.0010070181837039632
+        },
+        "numerical_quality": true,
+        "frozen_prediction_success": true
+      },
+      "neural_pilot": {
+        "task_id": "Q1_2B_NN001",
+        "status": "READY_FOR_REVIEW",
+        "tests_passed": 8,
+        "checks_passed": 370,
+        "solver_calls": 8,
+        "trained_neural_network": true,
+        "parameter_count": 1316,
+        "neural_accuracy_goal_met": false,
+        "coefficient_recovery_established": false,
+        "validation_score": 0.01615157793258052,
+        "fresh_test_errors": {
+          "NN_H9": 0.022317281398579282,
+          "NN_H10": 0.017308594387493863
+        },
+        "symbolic_test_errors": {
+          "NN_H9": 0.0032962121143363782,
+          "NN_H10": 0.0033375167088397725
+        },
+        "fresh_test_now_exposed": [
+          "NN_H9",
+          "NN_H10"
+        ],
+        "model_freeze_sha256": "9b36a74f9684ccb18b04d34f96578e435d641530c31a02c36afaf7bda04a378d",
+        "scientifically_accepted": false,
+        "metrics_path": "workflow/outbox/Q1_2B_NN001/metrics.json",
+        "scope": "Unconstrained neural coefficient functions on raw Delta/Sx/Sy; fixed numerical geometric basis",
+        "event_log": "workflow/work/Q1_2B_NN001/events.jsonl",
+        "event_log_sha256": "dbb6864991098f0818f1e3f62e30d2aa2e810dca7c5a16200322a2d0f55e8e59",
+        "historical_H1_H8_exposure_preserved": true,
+        "retuning_requires_new_test_protocol": true
+      },
+      "function_comparison": {
+        "task_id": "Q1_2B_NN002",
+        "status": "READY_FOR_REVIEW",
+        "scientifically_accepted": false,
+        "selected_neural_model": "multkan_2207",
+        "fresh_test_summary": {
+          "spline": {
+            "equal_case_response_R": 0.0007469995305594383,
+            "maximum_case_response_R": 0.0009734942774350262,
+            "response_goal_met": true,
+            "coefficient_diagnostics": [
+              {
+                "channel": 1,
+                "relative_l2": 0.0024401399106805995,
+                "absolute_rms": 8.217421279143136e-05
+              },
+              {
+                "channel": 2,
+                "relative_l2": 0.000930392731628734,
+                "absolute_rms": 3.2482215791129125e-05
+              },
+              {
+                "channel": 3,
+                "relative_l2": 0.0006081531203452171,
+                "absolute_rms": 0.0006081531203452171
+              },
+              {
+                "channel": 4,
+                "relative_l2": null,
+                "absolute_rms": 0.00017416342531937926
+              }
+            ],
+            "coefficient_goal_met": true
+          },
+          "multkan_1103": {
+            "equal_case_response_R": 0.0019459782109613728,
+            "maximum_case_response_R": 0.0027244739238900728,
+            "response_goal_met": true,
+            "coefficient_diagnostics": [
+              {
+                "channel": 1,
+                "relative_l2": 0.060045317465491944,
+                "absolute_rms": 0.0020220876159359863
+              },
+              {
+                "channel": 2,
+                "relative_l2": 0.012029114581031638,
+                "absolute_rms": 0.00041996490547951336
+              },
+              {
+                "channel": 3,
+                "relative_l2": 0.001705621123445107,
+                "absolute_rms": 0.001705621123445107
+              },
+              {
+                "channel": 4,
+                "relative_l2": null,
+                "absolute_rms": 0.0013247681044975107
+              }
+            ],
+            "coefficient_goal_met": false
+          },
+          "multkan_2207": {
+            "equal_case_response_R": 0.0014622803757259938,
+            "maximum_case_response_R": 0.0017402259309931899,
+            "response_goal_met": true,
+            "coefficient_diagnostics": [
+              {
+                "channel": 1,
+                "relative_l2": 0.03522218339853684,
+                "absolute_rms": 0.0011861431309333809
+              },
+              {
+                "channel": 2,
+                "relative_l2": 0.008661653925480378,
+                "absolute_rms": 0.0003023988713056765
+              },
+              {
+                "channel": 3,
+                "relative_l2": 0.0012008091608654852,
+                "absolute_rms": 0.0012008091608654852
+              },
+              {
+                "channel": 4,
+                "relative_l2": null,
+                "absolute_rms": 0.0007742545415400645
+              }
+            ],
+            "coefficient_goal_met": true
+          },
+          "multkan_3301": {
+            "equal_case_response_R": 0.001977078324555708,
+            "maximum_case_response_R": 0.0028088370015599447,
+            "response_goal_met": true,
+            "coefficient_diagnostics": [
+              {
+                "channel": 1,
+                "relative_l2": 0.09428537860569297,
+                "absolute_rms": 0.0031751567730818647
+              },
+              {
+                "channel": 2,
+                "relative_l2": 0.015923126943947905,
+                "absolute_rms": 0.0005559141079675269
+              },
+              {
+                "channel": 3,
+                "relative_l2": 0.000836936728125049,
+                "absolute_rms": 0.000836936728125049
+              },
+              {
+                "channel": 4,
+                "relative_l2": null,
+                "absolute_rms": 0.0006791757208665285
+              }
+            ],
+            "coefficient_goal_met": false
+          }
+        },
+        "neural_seed_stability": {
+          "coefficient_std_rms": [
+            0.0017897558016779095,
+            0.00030873804696045974,
+            0.0008250911085367561,
+            0.0005415774650650057
+          ],
+          "coefficient_std_relative": [
+            0.05314629022526895,
+            0.00884322783631373,
+            0.0008250911085367561,
+            null
+          ],
+          "definition": "RMS population standard deviation across all three frozen seeds on full fresh-test grids; not a calibrated confidence interval"
+        },
+        "fresh_test_exposed": [
+          "F7",
+          "F8"
+        ],
+        "prior_evidence_preserved": true,
+        "retuning_requires_new_test_protocol": true,
+        "initial_static_test_false_positive_preserved": true,
+        "saved_source_audit_passed": true,
+        "metrics_path": "workflow/outbox/Q1_2B_NN002/metrics.json"
+      },
+      "identifiability_pilot": {
+        "task_id": "Q1_2B_ID001",
+        "status": "READY_FOR_REVIEW",
+        "scientifically_accepted": false,
+        "fresh_test_exposed": [
+          "I09",
+          "I10",
+          "I11",
+          "I12"
+        ],
+        "conditioning": {
+          "diverse": {
+            "points": 65536,
+            "rank_counts": {
+              "4": 65536
+            },
+            "condition": {
+              "min": 1.6346643799846747,
+              "p01": 1.9477878509201683,
+              "p05": 2.4350847047012616,
+              "median": 4.660648732229419,
+              "p95": 13.479900313678227,
+              "p99": 18.383016870747475,
+              "max": 91.96435910408326
+            },
+            "smallest_singular": {
+              "min": 0.07528827115810113,
+              "p01": 0.248648418748675,
+              "p05": 0.3376776201855847,
+              "median": 0.8455353121122563,
+              "p95": 1.4717955456247123,
+              "p99": 1.7562912185610624,
+              "max": 2.143522349351019
+            },
+            "maximum_singular": {
+              "min": 2.1182478609670934,
+              "p01": 2.367863748641086,
+              "p05": 2.6286770530013412,
+              "median": 3.823639420336749,
+              "p95": 6.207022886165507,
+              "p99": 6.997314980298768,
+              "max": 7.482130326187289
+            },
+            "fraction_condition_below_100": 1.0,
+            "fraction_rank_four": 1.0
+          },
+          "narrow": {
+            "points": 65536,
+            "rank_counts": {
+              "4": 65536
+            },
+            "condition": {
+              "min": 161.0532959769839,
+              "p01": 205.94182506615962,
+              "p05": 252.99989082267686,
+              "median": 772.8060396009632,
+              "p95": 2275.225407536945,
+              "p99": 3345.218458528258,
+              "max": 11942.042905111644
+            },
+            "smallest_singular": {
+              "min": 0.00042260216006966423,
+              "p01": 0.0011960630727099004,
+              "p05": 0.00192247119565787,
+              "median": 0.006225788439943857,
+              "p95": 0.013147435720698654,
+              "p99": 0.016326875095263458,
+              "max": 0.019486721071511115
+            },
+            "maximum_singular": {
+              "min": 1.3424591952541327,
+              "p01": 1.6192068255266325,
+              "p05": 2.0286570191844637,
+              "median": 4.377819555847286,
+              "p95": 9.559189770523695,
+              "p99": 11.83774627475059,
+              "max": 12.64597534844613
+            },
+            "fraction_condition_below_100": 0.0,
+            "fraction_rank_four": 1.0
+          },
+          "median_condition_improvement": 165.81512231480528,
+          "diverse_N128": {
+            "points": 16384,
+            "rank_counts": {
+              "4": 16384
+            },
+            "condition": {
+              "min": 1.634728475883592,
+              "p01": 1.9491083945182537,
+              "p05": 2.4327088662045853,
+              "median": 4.6556545524845,
+              "p95": 13.442843785825563,
+              "p99": 18.36638887555711,
+              "max": 90.94829902685298
+            },
+            "smallest_singular": {
+              "min": 0.0760750851092764,
+              "p01": 0.247900363485479,
+              "p05": 0.33794294064846103,
+              "median": 0.8441408665175958,
+              "p95": 1.4690027209773073,
+              "p99": 1.7498780721544707,
+              "max": 2.1356577846943505
+            },
+            "maximum_singular": {
+              "min": 2.1179264608077117,
+              "p01": 2.3658607045000806,
+              "p05": 2.6262016468883846,
+              "median": 3.815993892642202,
+              "p95": 6.192642023825106,
+              "p99": 6.975487269400404,
+              "max": 7.460750020132607
+            },
+            "fraction_condition_below_100": 1.0,
+            "fraction_rank_four": 1.0
+          }
+        },
+        "coefficient_summary": {
+          "channels": [
+            {
+              "coefficient": "C1",
+              "geometry": "gxy",
+              "fine": {
+                "relative_l2": 0.0023151069848278043,
+                "absolute_rms": 0.00013528691312064288,
+                "maximum_absolute": 0.00275743284506115
+              },
+              "coarse": {
+                "relative_l2": 0.009270357382941095,
+                "absolute_rms": 0.0005417278951177911,
+                "maximum_absolute": 0.010402170715981193
+              },
+              "fine_on_nested": {
+                "relative_l2": 0.002317490010656562,
+                "absolute_rms": 0.00013542616897809238,
+                "maximum_absolute": 0.0025989151339096267
+              },
+              "refinement_error_ratio": 0.24998928465488357,
+              "goal_met": true
+            },
+            {
+              "coefficient": "C2",
+              "geometry": "gxx",
+              "fine": {
+                "relative_l2": 0.0012363201330651645,
+                "absolute_rms": 6.400073575869262e-05,
+                "maximum_absolute": 0.0006067578047580791
+              },
+              "coarse": {
+                "relative_l2": 0.004947746409098689,
+                "absolute_rms": 0.00025613059438307713,
+                "maximum_absolute": 0.0024082743482280317
+              },
+              "fine_on_nested": {
+                "relative_l2": 0.0012363998308851795,
+                "absolute_rms": 6.400486148550313e-05,
+                "maximum_absolute": 0.0005963152745829953
+              },
+              "refinement_error_ratio": 0.2498915119440023,
+              "goal_met": true
+            },
+            {
+              "coefficient": "C3",
+              "geometry": "Dx_gxy",
+              "fine": {
+                "relative_l2": 0.0006247050784923207,
+                "absolute_rms": 0.0006247050784923206,
+                "maximum_absolute": 0.004616633824639171
+              },
+              "coarse": {
+                "relative_l2": 0.0025002199427335754,
+                "absolute_rms": 0.0025002199427335754,
+                "maximum_absolute": 0.017983840050593836
+              },
+              "fine_on_nested": {
+                "relative_l2": 0.0006248111497923643,
+                "absolute_rms": 0.0006248111497923642,
+                "maximum_absolute": 0.004489064314604274
+              },
+              "refinement_error_ratio": 0.2499024742236225,
+              "goal_met": true
+            },
+            {
+              "coefficient": "C4",
+              "geometry": "Dy_gxx",
+              "fine": {
+                "relative_l2": null,
+                "absolute_rms": 0.00020747793556618303,
+                "maximum_absolute": 0.0023782273772587105
+              },
+              "coarse": {
+                "relative_l2": null,
+                "absolute_rms": 0.0008317763685732048,
+                "maximum_absolute": 0.009598572053677677
+              },
+              "fine_on_nested": {
+                "relative_l2": null,
+                "absolute_rms": 0.00020755893965333853,
+                "maximum_absolute": 0.0023782273772587105
+              },
+              "refinement_error_ratio": 0.2495369518725047,
+              "goal_met": true
+            }
+          ],
+          "all_goals_met": true,
+          "all_refinement_ratios_below_limit": true,
+          "reference_usage": "Post-freeze diagnostic only; no formula supplied to inversion"
+        },
+        "fresh_summary": {
+          "equal_case_response_R": 0.0006527109948877463,
+          "maximum_case_response_R": 0.0010409657198212788,
+          "all_response_goals_met": true,
+          "independent_geometry_families": 4,
+          "spectral_cases": 6,
+          "evaluations": 24,
+          "full_grid_points_per_case": 65536
+        },
+        "metrics_path": "workflow/outbox/Q1_2B_ID001/metrics.json",
+        "limitation": "Coefficient tables at matched spectral inputs; no trained global function or universal identity proof",
+        "prior_evidence_preserved": true
+      }
+    },
+    "MITS_DC": {
+      "task_id": "MITS_DC_T003R2",
+      "status": "FAILED",
+      "scientifically_accepted": false,
+      "prior_task_record": {
+        "task_id": "MITS_DC_T003R",
+        "status": "FAILED",
+        "scientifically_accepted": false,
+        "prior_task_record": {
+          "task_id": "MITS_DC_T003",
+          "status": "FAILED",
+          "scientifically_accepted": false,
+          "prior_task_record": {
+            "task_id": "MITS_DC_T002",
+            "status": "READY_FOR_REVIEW",
+            "scientifically_accepted": false,
+            "prior_task_record": {
+              "task_id": "MITS_DC_T001",
+              "status": "READY_FOR_REVIEW",
+              "scientifically_accepted": false,
+              "formula": "(3.1414391008) * Ipp_vpx2 + (3.14147519363) * Imm_vmx2 + (0.229426107109) * Ipm_D1_gxx + (6.27176185791) * Ipm_D2_gxx",
+              "selected_support": [
+                0,
+                1,
+                9,
+                10
+              ],
+              "final_summary": {
+                "equal_block_relative_l2": 0.0010882498644344905,
+                "maximum_block_relative_l2": 0.0023409138995141763,
+                "all_goals_met": true
+              },
+              "final_test_exposed": [
+                "M5",
+                "M6"
+              ],
+              "source_answer_comparison": false,
+              "raw_matrix_labels": true,
+              "report": "workflow/outbox/MITS_DC_T001/report.md",
+              "limitation": "Fixed manual library and finite projector mesh; grid refinement changes frozen prediction errors"
+            },
+            "formula": "(3.14159265359) * Ipp_vpx2 + (3.14159265359) * Imm_vmx2 + (6.28318530718) * Ipm_D2_gxx + (9.38814135259e-14) * Ipm_D3_gxx + (8.52999713596e-14) * Ipm_D2_gyy",
+            "selected_support": [
+              0,
+              1,
+              10,
+              11,
+              14
+            ],
+            "report_category": "A",
+            "r_D1": 0.0,
+            "metric_backend": "spectral_projector",
+            "previously_exposed_diagnostic_models": [
+              "M5",
+              "M6"
+            ],
+            "source_answer_comparison": false,
+            "raw_labels_reused": true,
+            "report": "workflow/outbox/MITS_DC_T002/report.md"
+          },
+          "functional_method": "smooth cubic coefficient surfaces with structural group sparsity",
+          "selected_model": null,
+          "validation_outcome": {
+            "task_id": "MITS_DC_T003",
+            "status": "FAILED",
+            "reason": "NO_ACCEPTABLE_VALIDATION_MODEL: preserve fixed path; no final exposure",
+            "selected_model": null,
+            "best_validation_candidate_channels": [
+              "vpx2",
+              "vmx2",
+              "gxx",
+              "gyy"
+            ],
+            "best_validation_relative_rms": 3.357839255825127,
+            "best_validation_worst_relative": 7.237479483637086,
+            "selected_smoothness": 1e-05,
+            "fresh_test_exposed": false,
+            "previously_exposed_diagnostics_evaluated": false,
+            "no_scientific_setting_changed": true,
+            "coefficient_surfaces_produced": false
+          },
+          "reserved_final_models": [
+            "M7",
+            "M8"
+          ],
+          "previously_exposed_models": [
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6"
+          ],
+          "final_response_feature_exposure": false,
+          "source_answer_comparison": false,
+          "report": "workflow/outbox/MITS_DC_T003/report.md"
+        },
+        "functional_method": "local-jet coefficient tomography then smooth coefficient-table spline",
+        "accepted_model": null,
+        "validation_outcome": {
+          "task_id": "MITS_DC_T003R",
+          "status": "FAILED",
+          "reason": "Required check failed: coefficient_validation",
+          "point_counts": {
+            "train": 142,
+            "validation": 36,
+            "spectral_final": 19
+          },
+          "tomography_points_measured": 178,
+          "raw_local_jet_labels": 1424,
+          "condition_max": 1.9814470858000914,
+          "reconstruction_relative_max": 8.359630818591218e-16,
+          "subset_discrepancy_relative_max": 1.7447179861411923e-15,
+          "kkt_max": 6.7922738183926986e-15,
+          "validation": [
+            {
+              "coefficient": "C_plus",
+              "lambda_s": 1e-06,
+              "relative_l2": 0.01072816570064416,
+              "absolute_rms": 0.016382235283864538,
+              "target_norm": 9.162182468647488,
+              "epsilon_C": 1.8291281088606196e-08,
+              "near_zero": false,
+              "training_relative_l2": 0.000477263510320436,
+              "training_absolute_rms": 0.0008729761020606,
+              "kkt_normalized": 1.1039635299146256e-15,
+              "rank": 324,
+              "design_rows": 718,
+              "design_columns": 324,
+              "svd_cutoff": 1.5942802633617248e-13,
+              "retained_condition": 3460.8612539193346
+            },
+            {
+              "coefficient": "C_minus",
+              "lambda_s": 1e-05,
+              "relative_l2": 0.006125393544372416,
+              "absolute_rms": 0.01072642660206035,
+              "target_norm": 10.50684484942037,
+              "epsilon_C": 1.484604060477994e-08,
+              "near_zero": false,
+              "training_relative_l2": 0.0016578391358626709,
+              "training_absolute_rms": 0.00246123471272105,
+              "kkt_normalized": 2.514518518977757e-15,
+              "rank": 324,
+              "design_rows": 718,
+              "design_columns": 324,
+              "svd_cutoff": 1.5942802633617248e-13,
+              "retained_condition": 1113.8735437297785
+            },
+            {
+              "coefficient": "C_g",
+              "lambda_s": 1e-07,
+              "relative_l2": 0.009175604041102244,
+              "absolute_rms": 0.0021401748678499884,
+              "target_norm": 1.3994772605245687,
+              "epsilon_C": 2.4112602986468404e-09,
+              "near_zero": false,
+              "training_relative_l2": 6.149457641336436e-05,
+              "training_absolute_rms": 1.4827943068764986e-05,
+              "kkt_normalized": 1.1548879017828248e-15,
+              "rank": 324,
+              "design_rows": 718,
+              "design_columns": 324,
+              "svd_cutoff": 1.5942802633617248e-13,
+              "retained_condition": 10865.41587602667
+            }
+          ],
+          "validation_passed": false,
+          "coefficient_function_frozen": false,
+          "spectral_final_exposed": false,
+          "M7_M8_exposed": false,
+          "source_answer_used": false,
+          "source_blind_claim": false,
+          "numeric_checks_passed": 897,
+          "numeric_checks_failed": 1
+        },
+        "reserved_final_models": [
+          "M7",
+          "M8"
+        ],
+        "previously_exposed_models": [
+          "M1",
+          "M2",
+          "M3",
+          "M4",
+          "M5",
+          "M6"
+        ],
+        "final_response_feature_exposure": false,
+        "spectral_final_exposure": false,
+        "source_answer_comparison": false,
+        "report": "workflow/outbox/MITS_DC_T003R/report.md"
+      },
+      "functional_method": "coefficient tomography, generic raw-variable dependency selection, smooth coefficient learning",
+      "dependency_selection": [
+        {
+          "coefficient": "C_plus",
+          "lambda_s": 1e-08,
+          "relative_l2": 0.0013841755533287375,
+          "absolute_rms": 0.0021136781647064997,
+          "target_norm": 9.162182468647488,
+          "epsilon_C": 1.8291281088606196e-08,
+          "near_zero": false,
+          "training_relative_l2": 0.0010100474731302726,
+          "training_absolute_rms": 0.0018475062243862228,
+          "kkt_normalized": 9.061453970536329e-16,
+          "rank": 18,
+          "design_rows": 158,
+          "design_columns": 18,
+          "svd_cutoff": 3.5083047578154947e-14,
+          "retained_condition": 3182.1830518471515,
+          "dependency_class": "XI_PLUS",
+          "dependency": [
+            "xi_plus"
+          ],
+          "raw_coordinate_count": 1,
+          "parameter_count": 18,
+          "reused": false,
+          "eligible": true,
+          "exclusion_reason": null,
+          "acceptable": true,
+          "selected": true
+        },
+        {
+          "coefficient": "C_minus",
+          "lambda_s": 1e-07,
+          "relative_l2": 0.00028427486735945563,
+          "absolute_rms": 0.0004978053209892259,
+          "target_norm": 10.50684484942037,
+          "epsilon_C": 1.484604060477994e-08,
+          "near_zero": false,
+          "training_relative_l2": 0.0004160044178568382,
+          "training_absolute_rms": 0.0006176018479270461,
+          "kkt_normalized": 1.874264785360093e-15,
+          "rank": 18,
+          "design_rows": 158,
+          "design_columns": 18,
+          "svd_cutoff": 3.5083047578154947e-14,
+          "retained_condition": 21.217843927305086,
+          "dependency_class": "XI_MINUS",
+          "dependency": [
+            "xi_minus"
+          ],
+          "raw_coordinate_count": 1,
+          "parameter_count": 18,
+          "reused": false,
+          "eligible": true,
+          "exclusion_reason": null,
+          "acceptable": true,
+          "selected": true
+        },
+        {
+          "coefficient": "C_g",
+          "lambda_s": 1e-06,
+          "relative_l2": 0.00918710140019537,
+          "absolute_rms": 0.002142856583284474,
+          "target_norm": 1.3994772605245687,
+          "epsilon_C": 2.4112602986468404e-09,
+          "near_zero": false,
+          "training_relative_l2": 0.00023883205620179327,
+          "training_absolute_rms": 5.758862551635749e-05,
+          "kkt_normalized": 1.2618893154869563e-15,
+          "rank": 324,
+          "design_rows": 718,
+          "design_columns": 324,
+          "svd_cutoff": 1.5942802633617248e-13,
+          "retained_condition": 3460.8612539193346,
+          "dependency_class": "FULL_2D",
+          "dependency": [
+            "xi_plus",
+            "xi_minus"
+          ],
+          "raw_coordinate_count": 2,
+          "parameter_count": 324,
+          "reused": true,
+          "eligible": true,
+          "exclusion_reason": null,
+          "acceptable": true,
+          "selected": true
+        }
+      ],
+      "coefficient_spectral_test": [
+        {
+          "relative_l2": 0.00047764728143483116,
+          "absolute_rms": 0.0009100325612645138,
+          "target_norm": 8.304747297980201,
+          "epsilon_C": 1.8291281088606196e-08,
+          "near_zero": false,
+          "coefficient": "C_plus",
+          "passed": true
+        },
+        {
+          "relative_l2": 0.00016962180755197511,
+          "absolute_rms": 0.0003892246030321284,
+          "target_norm": 10.002196860429738,
+          "epsilon_C": 1.484604060477994e-08,
+          "near_zero": false,
+          "coefficient": "C_minus",
+          "passed": true
+        },
+        {
+          "relative_l2": 0.003697677735807809,
+          "absolute_rms": 0.0010246494983409808,
+          "target_norm": 1.207878007476562,
+          "epsilon_C": 2.4112602986468404e-09,
+          "near_zero": false,
+          "coefficient": "C_g",
+          "passed": true
+        }
+      ],
+      "final_summary": {
+        "blocks": 10,
+        "equal_block_rms": 0.5770754878345418,
+        "worst_block": 1.131992296743095,
+        "passed": false
+      },
+      "coefficient_function_frozen": true,
+      "global_transfer_passed": false,
+      "reserved_final_models": [],
+      "previously_exposed_models": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8"
+      ],
+      "final_response_feature_exposure": true,
+      "spectral_final_exposure": true,
+      "spectral_final_point_ids": [
+        13,
+        18,
+        27,
+        32,
+        39,
+        42,
+        60,
+        99,
+        112,
+        113,
+        130,
+        141,
+        148,
+        166,
+        167,
+        176,
+        187,
+        188,
+        195
+      ],
+      "source_answer_comparison": false,
+      "report": "workflow/outbox/MITS_DC_T003R2/report.md",
+      "exposure_log": "workflow/outbox/MITS_DC_T003R2/events.jsonl",
+      "exposure_sha256": "e6227f781da4fbf7dcc398ca98163737547dbdd23f76bdfbc52a02f6c7c27a9d"
+    }
+  },
+  "project_identity": {
+    "canonical_name": "two-band Q1_2B machine learning program",
+    "local_root": "D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery",
+    "github": "https://github.com/GinGerLicK3r/kubo-identify.git",
+    "active_scope": "Nguyen-Kozii reduced static interband q^1 symmetric kernel; sparse baseline and neural coefficient-function pilot",
+    "learning_method": "Preserved LASSO/OLS baseline plus separate trained coefficient MLP pilot",
+    "neural_network": true
+  },
+  "maintenance_history": [
+    {
+      "date": "2026-10-16",
+      "authorization": "User requested removal of unrelated workflows, canonical naming, GitHub push, and a rewritten supplementary/conference PDF; explicitly chose current sparse model.",
+      "scientific_reruns": 0,
+      "historical_ledger_preserved": true,
+      "frozen_Q1_packets_preserved": true,
+      "retired_active_workflows": [
+        "generic susceptibility STLSQ demo",
+        "CP optical absorption"
+      ],
+      "note": "Shared periodic_grid and occupied_projector definitions preserved exactly; unused legacy functions removed. Historical executed-source snapshots remain authoritative for old runs."
+    }
+  ],
+  "exposure_records_by_task": {
+    "MITS_DC_T003R2": {
+      "spectral_point_ids": [
+        13,
+        18,
+        27,
+        32,
+        39,
+        42,
+        60,
+        99,
+        112,
+        113,
+        130,
+        141,
+        148,
+        166,
+        167,
+        176,
+        187,
+        188,
+        195
+      ],
+      "global_models": [
+        "M7",
+        "M8"
+      ],
+      "fresh_for_subsequently_retuned_models": false,
+      "events_sha256": "e6227f781da4fbf7dcc398ca98163737547dbdd23f76bdfbc52a02f6c7c27a9d"
+    }
+  }
+}

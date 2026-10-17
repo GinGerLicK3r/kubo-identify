@@ -1,0 +1,1980 @@
+{
+  "task_id": "Q1_2B_NN002",
+  "version": "1.0",
+  "N": 256,
+  "training_rows_per_case": 512,
+  "selection_rows_per_case": 1024,
+  "sample_seed": 20261017,
+  "families": [
+    {
+      "family_id": "F1",
+      "role": "training",
+      "parameters": {
+        "tx": 0.9,
+        "ty": 1.1,
+        "u": 0.15,
+        "v": -0.1,
+        "m": 3.35,
+        "zx": 0.9,
+        "zy": 0.75,
+        "zm": 0.2
+      },
+      "historical_geometry": "H1",
+      "scales": [
+        0.8,
+        1.2
+      ]
+    },
+    {
+      "family_id": "F2",
+      "role": "training",
+      "parameters": {
+        "tx": 1.15,
+        "ty": 0.85,
+        "u": -0.18,
+        "v": 0.12,
+        "m": 3.5,
+        "zx": 0.8,
+        "zy": 1.0,
+        "zm": -0.25
+      },
+      "historical_geometry": "H2",
+      "scales": [
+        0.8,
+        1.2
+      ]
+    },
+    {
+      "family_id": "F3",
+      "role": "training",
+      "parameters": {
+        "tx": 0.8,
+        "ty": 1.2,
+        "u": 0.2,
+        "v": 0.18,
+        "m": 3.8,
+        "zx": 1.0,
+        "zy": 0.7,
+        "zm": 0.3
+      },
+      "historical_geometry": "H3",
+      "scales": [
+        0.8,
+        1.2
+      ]
+    },
+    {
+      "family_id": "F4",
+      "role": "training",
+      "parameters": {
+        "tx": 1.05,
+        "ty": 0.95,
+        "u": -0.12,
+        "v": -0.16,
+        "m": 3.2,
+        "zx": 0.75,
+        "zy": 0.8,
+        "zm": 0.15
+      },
+      "historical_geometry": "H4",
+      "scales": [
+        0.8,
+        1.2
+      ]
+    },
+    {
+      "family_id": "F5",
+      "role": "validation",
+      "parameters": {
+        "tx": 1.2,
+        "ty": 0.9,
+        "u": 0.1,
+        "v": 0.22,
+        "m": 3.6,
+        "zx": 0.95,
+        "zy": 0.85,
+        "zm": -0.2
+      },
+      "historical_geometry": "H5",
+      "scales": [
+        1.0
+      ]
+    },
+    {
+      "family_id": "F7",
+      "role": "fresh_test",
+      "parameters": {
+        "tx": 1.12,
+        "ty": 1.06,
+        "u": 0.08,
+        "v": -0.17,
+        "m": 3.45,
+        "zx": 0.82,
+        "zy": 0.88,
+        "zm": 0.12
+      },
+      "scales": [
+        0.95
+      ]
+    },
+    {
+      "family_id": "F8",
+      "role": "fresh_test",
+      "parameters": {
+        "tx": 0.96,
+        "ty": 1.13,
+        "u": -0.14,
+        "v": 0.06,
+        "m": 3.65,
+        "zx": 0.87,
+        "zy": 0.79,
+        "zm": -0.16
+      },
+      "scales": [
+        1.1
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "F1_s0_zero",
+      "family_id": "F1",
+      "role": "training",
+      "scale_index": 0,
+      "tilt": "zero",
+      "parameters": {
+        "tx": 0.9,
+        "ty": 1.1,
+        "u": 0.15,
+        "v": -0.1,
+        "m": 3.35,
+        "zx": 0.9,
+        "zy": 0.75,
+        "zm": 0.2,
+        "s": 0.8,
+        "a": 0.0,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F1_s0_xp",
+      "family_id": "F1",
+      "role": "training",
+      "scale_index": 0,
+      "tilt": "xp",
+      "parameters": {
+        "tx": 0.9,
+        "ty": 1.1,
+        "u": 0.15,
+        "v": -0.1,
+        "m": 3.35,
+        "zx": 0.9,
+        "zy": 0.75,
+        "zm": 0.2,
+        "s": 0.8,
+        "a": 0.25,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F1_s0_xm",
+      "family_id": "F1",
+      "role": "training",
+      "scale_index": 0,
+      "tilt": "xm",
+      "parameters": {
+        "tx": 0.9,
+        "ty": 1.1,
+        "u": 0.15,
+        "v": -0.1,
+        "m": 3.35,
+        "zx": 0.9,
+        "zy": 0.75,
+        "zm": 0.2,
+        "s": 0.8,
+        "a": -0.25,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F1_s0_yp",
+      "family_id": "F1",
+      "role": "training",
+      "scale_index": 0,
+      "tilt": "yp",
+      "parameters": {
+        "tx": 0.9,
+        "ty": 1.1,
+        "u": 0.15,
+        "v": -0.1,
+        "m": 3.35,
+        "zx": 0.9,
+        "zy": 0.75,
+        "zm": 0.2,
+        "s": 0.8,
+        "a": 0.0,
+        "b": 0.25,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F1_s0_ym",
+      "family_id": "F1",
+      "role": "training",
+      "scale_index": 0,
+      "tilt": "ym",
+      "parameters": {
+        "tx": 0.9,
+        "ty": 1.1,
+        "u": 0.15,
+        "v": -0.1,
+        "m": 3.35,
+        "zx": 0.9,
+        "zy": 0.75,
+        "zm": 0.2,
+        "s": 0.8,
+        "a": 0.0,
+        "b": -0.25,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F1_s0_mp",
+      "family_id": "F1",
+      "role": "training",
+      "scale_index": 0,
+      "tilt": "mp",
+      "parameters": {
+        "tx": 0.9,
+        "ty": 1.1,
+        "u": 0.15,
+        "v": -0.1,
+        "m": 3.35,
+        "zx": 0.9,
+        "zy": 0.75,
+        "zm": 0.2,
+        "s": 0.8,
+        "a": 0.16,
+        "b": -0.14,
+        "c": 0.08
+      }
+    },
+    {
+      "case_id": "F1_s0_mm",
+      "family_id": "F1",
+      "role": "training",
+      "scale_index": 0,
+      "tilt": "mm",
+      "parameters": {
+        "tx": 0.9,
+        "ty": 1.1,
+        "u": 0.15,
+        "v": -0.1,
+        "m": 3.35,
+        "zx": 0.9,
+        "zy": 0.75,
+        "zm": 0.2,
+        "s": 0.8,
+        "a": -0.16,
+        "b": 0.14,
+        "c": -0.08
+      }
+    },
+    {
+      "case_id": "F1_s1_zero",
+      "family_id": "F1",
+      "role": "training",
+      "scale_index": 1,
+      "tilt": "zero",
+      "parameters": {
+        "tx": 0.9,
+        "ty": 1.1,
+        "u": 0.15,
+        "v": -0.1,
+        "m": 3.35,
+        "zx": 0.9,
+        "zy": 0.75,
+        "zm": 0.2,
+        "s": 1.2,
+        "a": 0.0,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F1_s1_xp",
+      "family_id": "F1",
+      "role": "training",
+      "scale_index": 1,
+      "tilt": "xp",
+      "parameters": {
+        "tx": 0.9,
+        "ty": 1.1,
+        "u": 0.15,
+        "v": -0.1,
+        "m": 3.35,
+        "zx": 0.9,
+        "zy": 0.75,
+        "zm": 0.2,
+        "s": 1.2,
+        "a": 0.25,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F1_s1_xm",
+      "family_id": "F1",
+      "role": "training",
+      "scale_index": 1,
+      "tilt": "xm",
+      "parameters": {
+        "tx": 0.9,
+        "ty": 1.1,
+        "u": 0.15,
+        "v": -0.1,
+        "m": 3.35,
+        "zx": 0.9,
+        "zy": 0.75,
+        "zm": 0.2,
+        "s": 1.2,
+        "a": -0.25,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F1_s1_yp",
+      "family_id": "F1",
+      "role": "training",
+      "scale_index": 1,
+      "tilt": "yp",
+      "parameters": {
+        "tx": 0.9,
+        "ty": 1.1,
+        "u": 0.15,
+        "v": -0.1,
+        "m": 3.35,
+        "zx": 0.9,
+        "zy": 0.75,
+        "zm": 0.2,
+        "s": 1.2,
+        "a": 0.0,
+        "b": 0.25,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F1_s1_ym",
+      "family_id": "F1",
+      "role": "training",
+      "scale_index": 1,
+      "tilt": "ym",
+      "parameters": {
+        "tx": 0.9,
+        "ty": 1.1,
+        "u": 0.15,
+        "v": -0.1,
+        "m": 3.35,
+        "zx": 0.9,
+        "zy": 0.75,
+        "zm": 0.2,
+        "s": 1.2,
+        "a": 0.0,
+        "b": -0.25,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F1_s1_mp",
+      "family_id": "F1",
+      "role": "training",
+      "scale_index": 1,
+      "tilt": "mp",
+      "parameters": {
+        "tx": 0.9,
+        "ty": 1.1,
+        "u": 0.15,
+        "v": -0.1,
+        "m": 3.35,
+        "zx": 0.9,
+        "zy": 0.75,
+        "zm": 0.2,
+        "s": 1.2,
+        "a": 0.16,
+        "b": -0.14,
+        "c": 0.08
+      }
+    },
+    {
+      "case_id": "F1_s1_mm",
+      "family_id": "F1",
+      "role": "training",
+      "scale_index": 1,
+      "tilt": "mm",
+      "parameters": {
+        "tx": 0.9,
+        "ty": 1.1,
+        "u": 0.15,
+        "v": -0.1,
+        "m": 3.35,
+        "zx": 0.9,
+        "zy": 0.75,
+        "zm": 0.2,
+        "s": 1.2,
+        "a": -0.16,
+        "b": 0.14,
+        "c": -0.08
+      }
+    },
+    {
+      "case_id": "F2_s0_zero",
+      "family_id": "F2",
+      "role": "training",
+      "scale_index": 0,
+      "tilt": "zero",
+      "parameters": {
+        "tx": 1.15,
+        "ty": 0.85,
+        "u": -0.18,
+        "v": 0.12,
+        "m": 3.5,
+        "zx": 0.8,
+        "zy": 1.0,
+        "zm": -0.25,
+        "s": 0.8,
+        "a": 0.0,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F2_s0_xp",
+      "family_id": "F2",
+      "role": "training",
+      "scale_index": 0,
+      "tilt": "xp",
+      "parameters": {
+        "tx": 1.15,
+        "ty": 0.85,
+        "u": -0.18,
+        "v": 0.12,
+        "m": 3.5,
+        "zx": 0.8,
+        "zy": 1.0,
+        "zm": -0.25,
+        "s": 0.8,
+        "a": 0.25,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F2_s0_xm",
+      "family_id": "F2",
+      "role": "training",
+      "scale_index": 0,
+      "tilt": "xm",
+      "parameters": {
+        "tx": 1.15,
+        "ty": 0.85,
+        "u": -0.18,
+        "v": 0.12,
+        "m": 3.5,
+        "zx": 0.8,
+        "zy": 1.0,
+        "zm": -0.25,
+        "s": 0.8,
+        "a": -0.25,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F2_s0_yp",
+      "family_id": "F2",
+      "role": "training",
+      "scale_index": 0,
+      "tilt": "yp",
+      "parameters": {
+        "tx": 1.15,
+        "ty": 0.85,
+        "u": -0.18,
+        "v": 0.12,
+        "m": 3.5,
+        "zx": 0.8,
+        "zy": 1.0,
+        "zm": -0.25,
+        "s": 0.8,
+        "a": 0.0,
+        "b": 0.25,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F2_s0_ym",
+      "family_id": "F2",
+      "role": "training",
+      "scale_index": 0,
+      "tilt": "ym",
+      "parameters": {
+        "tx": 1.15,
+        "ty": 0.85,
+        "u": -0.18,
+        "v": 0.12,
+        "m": 3.5,
+        "zx": 0.8,
+        "zy": 1.0,
+        "zm": -0.25,
+        "s": 0.8,
+        "a": 0.0,
+        "b": -0.25,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F2_s0_mp",
+      "family_id": "F2",
+      "role": "training",
+      "scale_index": 0,
+      "tilt": "mp",
+      "parameters": {
+        "tx": 1.15,
+        "ty": 0.85,
+        "u": -0.18,
+        "v": 0.12,
+        "m": 3.5,
+        "zx": 0.8,
+        "zy": 1.0,
+        "zm": -0.25,
+        "s": 0.8,
+        "a": 0.16,
+        "b": -0.14,
+        "c": 0.08
+      }
+    },
+    {
+      "case_id": "F2_s0_mm",
+      "family_id": "F2",
+      "role": "training",
+      "scale_index": 0,
+      "tilt": "mm",
+      "parameters": {
+        "tx": 1.15,
+        "ty": 0.85,
+        "u": -0.18,
+        "v": 0.12,
+        "m": 3.5,
+        "zx": 0.8,
+        "zy": 1.0,
+        "zm": -0.25,
+        "s": 0.8,
+        "a": -0.16,
+        "b": 0.14,
+        "c": -0.08
+      }
+    },
+    {
+      "case_id": "F2_s1_zero",
+      "family_id": "F2",
+      "role": "training",
+      "scale_index": 1,
+      "tilt": "zero",
+      "parameters": {
+        "tx": 1.15,
+        "ty": 0.85,
+        "u": -0.18,
+        "v": 0.12,
+        "m": 3.5,
+        "zx": 0.8,
+        "zy": 1.0,
+        "zm": -0.25,
+        "s": 1.2,
+        "a": 0.0,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F2_s1_xp",
+      "family_id": "F2",
+      "role": "training",
+      "scale_index": 1,
+      "tilt": "xp",
+      "parameters": {
+        "tx": 1.15,
+        "ty": 0.85,
+        "u": -0.18,
+        "v": 0.12,
+        "m": 3.5,
+        "zx": 0.8,
+        "zy": 1.0,
+        "zm": -0.25,
+        "s": 1.2,
+        "a": 0.25,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F2_s1_xm",
+      "family_id": "F2",
+      "role": "training",
+      "scale_index": 1,
+      "tilt": "xm",
+      "parameters": {
+        "tx": 1.15,
+        "ty": 0.85,
+        "u": -0.18,
+        "v": 0.12,
+        "m": 3.5,
+        "zx": 0.8,
+        "zy": 1.0,
+        "zm": -0.25,
+        "s": 1.2,
+        "a": -0.25,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F2_s1_yp",
+      "family_id": "F2",
+      "role": "training",
+      "scale_index": 1,
+      "tilt": "yp",
+      "parameters": {
+        "tx": 1.15,
+        "ty": 0.85,
+        "u": -0.18,
+        "v": 0.12,
+        "m": 3.5,
+        "zx": 0.8,
+        "zy": 1.0,
+        "zm": -0.25,
+        "s": 1.2,
+        "a": 0.0,
+        "b": 0.25,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F2_s1_ym",
+      "family_id": "F2",
+      "role": "training",
+      "scale_index": 1,
+      "tilt": "ym",
+      "parameters": {
+        "tx": 1.15,
+        "ty": 0.85,
+        "u": -0.18,
+        "v": 0.12,
+        "m": 3.5,
+        "zx": 0.8,
+        "zy": 1.0,
+        "zm": -0.25,
+        "s": 1.2,
+        "a": 0.0,
+        "b": -0.25,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F2_s1_mp",
+      "family_id": "F2",
+      "role": "training",
+      "scale_index": 1,
+      "tilt": "mp",
+      "parameters": {
+        "tx": 1.15,
+        "ty": 0.85,
+        "u": -0.18,
+        "v": 0.12,
+        "m": 3.5,
+        "zx": 0.8,
+        "zy": 1.0,
+        "zm": -0.25,
+        "s": 1.2,
+        "a": 0.16,
+        "b": -0.14,
+        "c": 0.08
+      }
+    },
+    {
+      "case_id": "F2_s1_mm",
+      "family_id": "F2",
+      "role": "training",
+      "scale_index": 1,
+      "tilt": "mm",
+      "parameters": {
+        "tx": 1.15,
+        "ty": 0.85,
+        "u": -0.18,
+        "v": 0.12,
+        "m": 3.5,
+        "zx": 0.8,
+        "zy": 1.0,
+        "zm": -0.25,
+        "s": 1.2,
+        "a": -0.16,
+        "b": 0.14,
+        "c": -0.08
+      }
+    },
+    {
+      "case_id": "F3_s0_zero",
+      "family_id": "F3",
+      "role": "training",
+      "scale_index": 0,
+      "tilt": "zero",
+      "parameters": {
+        "tx": 0.8,
+        "ty": 1.2,
+        "u": 0.2,
+        "v": 0.18,
+        "m": 3.8,
+        "zx": 1.0,
+        "zy": 0.7,
+        "zm": 0.3,
+        "s": 0.8,
+        "a": 0.0,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F3_s0_xp",
+      "family_id": "F3",
+      "role": "training",
+      "scale_index": 0,
+      "tilt": "xp",
+      "parameters": {
+        "tx": 0.8,
+        "ty": 1.2,
+        "u": 0.2,
+        "v": 0.18,
+        "m": 3.8,
+        "zx": 1.0,
+        "zy": 0.7,
+        "zm": 0.3,
+        "s": 0.8,
+        "a": 0.25,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F3_s0_xm",
+      "family_id": "F3",
+      "role": "training",
+      "scale_index": 0,
+      "tilt": "xm",
+      "parameters": {
+        "tx": 0.8,
+        "ty": 1.2,
+        "u": 0.2,
+        "v": 0.18,
+        "m": 3.8,
+        "zx": 1.0,
+        "zy": 0.7,
+        "zm": 0.3,
+        "s": 0.8,
+        "a": -0.25,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F3_s0_yp",
+      "family_id": "F3",
+      "role": "training",
+      "scale_index": 0,
+      "tilt": "yp",
+      "parameters": {
+        "tx": 0.8,
+        "ty": 1.2,
+        "u": 0.2,
+        "v": 0.18,
+        "m": 3.8,
+        "zx": 1.0,
+        "zy": 0.7,
+        "zm": 0.3,
+        "s": 0.8,
+        "a": 0.0,
+        "b": 0.25,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F3_s0_ym",
+      "family_id": "F3",
+      "role": "training",
+      "scale_index": 0,
+      "tilt": "ym",
+      "parameters": {
+        "tx": 0.8,
+        "ty": 1.2,
+        "u": 0.2,
+        "v": 0.18,
+        "m": 3.8,
+        "zx": 1.0,
+        "zy": 0.7,
+        "zm": 0.3,
+        "s": 0.8,
+        "a": 0.0,
+        "b": -0.25,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F3_s0_mp",
+      "family_id": "F3",
+      "role": "training",
+      "scale_index": 0,
+      "tilt": "mp",
+      "parameters": {
+        "tx": 0.8,
+        "ty": 1.2,
+        "u": 0.2,
+        "v": 0.18,
+        "m": 3.8,
+        "zx": 1.0,
+        "zy": 0.7,
+        "zm": 0.3,
+        "s": 0.8,
+        "a": 0.16,
+        "b": -0.14,
+        "c": 0.08
+      }
+    },
+    {
+      "case_id": "F3_s0_mm",
+      "family_id": "F3",
+      "role": "training",
+      "scale_index": 0,
+      "tilt": "mm",
+      "parameters": {
+        "tx": 0.8,
+        "ty": 1.2,
+        "u": 0.2,
+        "v": 0.18,
+        "m": 3.8,
+        "zx": 1.0,
+        "zy": 0.7,
+        "zm": 0.3,
+        "s": 0.8,
+        "a": -0.16,
+        "b": 0.14,
+        "c": -0.08
+      }
+    },
+    {
+      "case_id": "F3_s1_zero",
+      "family_id": "F3",
+      "role": "training",
+      "scale_index": 1,
+      "tilt": "zero",
+      "parameters": {
+        "tx": 0.8,
+        "ty": 1.2,
+        "u": 0.2,
+        "v": 0.18,
+        "m": 3.8,
+        "zx": 1.0,
+        "zy": 0.7,
+        "zm": 0.3,
+        "s": 1.2,
+        "a": 0.0,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F3_s1_xp",
+      "family_id": "F3",
+      "role": "training",
+      "scale_index": 1,
+      "tilt": "xp",
+      "parameters": {
+        "tx": 0.8,
+        "ty": 1.2,
+        "u": 0.2,
+        "v": 0.18,
+        "m": 3.8,
+        "zx": 1.0,
+        "zy": 0.7,
+        "zm": 0.3,
+        "s": 1.2,
+        "a": 0.25,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F3_s1_xm",
+      "family_id": "F3",
+      "role": "training",
+      "scale_index": 1,
+      "tilt": "xm",
+      "parameters": {
+        "tx": 0.8,
+        "ty": 1.2,
+        "u": 0.2,
+        "v": 0.18,
+        "m": 3.8,
+        "zx": 1.0,
+        "zy": 0.7,
+        "zm": 0.3,
+        "s": 1.2,
+        "a": -0.25,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F3_s1_yp",
+      "family_id": "F3",
+      "role": "training",
+      "scale_index": 1,
+      "tilt": "yp",
+      "parameters": {
+        "tx": 0.8,
+        "ty": 1.2,
+        "u": 0.2,
+        "v": 0.18,
+        "m": 3.8,
+        "zx": 1.0,
+        "zy": 0.7,
+        "zm": 0.3,
+        "s": 1.2,
+        "a": 0.0,
+        "b": 0.25,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F3_s1_ym",
+      "family_id": "F3",
+      "role": "training",
+      "scale_index": 1,
+      "tilt": "ym",
+      "parameters": {
+        "tx": 0.8,
+        "ty": 1.2,
+        "u": 0.2,
+        "v": 0.18,
+        "m": 3.8,
+        "zx": 1.0,
+        "zy": 0.7,
+        "zm": 0.3,
+        "s": 1.2,
+        "a": 0.0,
+        "b": -0.25,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F3_s1_mp",
+      "family_id": "F3",
+      "role": "training",
+      "scale_index": 1,
+      "tilt": "mp",
+      "parameters": {
+        "tx": 0.8,
+        "ty": 1.2,
+        "u": 0.2,
+        "v": 0.18,
+        "m": 3.8,
+        "zx": 1.0,
+        "zy": 0.7,
+        "zm": 0.3,
+        "s": 1.2,
+        "a": 0.16,
+        "b": -0.14,
+        "c": 0.08
+      }
+    },
+    {
+      "case_id": "F3_s1_mm",
+      "family_id": "F3",
+      "role": "training",
+      "scale_index": 1,
+      "tilt": "mm",
+      "parameters": {
+        "tx": 0.8,
+        "ty": 1.2,
+        "u": 0.2,
+        "v": 0.18,
+        "m": 3.8,
+        "zx": 1.0,
+        "zy": 0.7,
+        "zm": 0.3,
+        "s": 1.2,
+        "a": -0.16,
+        "b": 0.14,
+        "c": -0.08
+      }
+    },
+    {
+      "case_id": "F4_s0_zero",
+      "family_id": "F4",
+      "role": "training",
+      "scale_index": 0,
+      "tilt": "zero",
+      "parameters": {
+        "tx": 1.05,
+        "ty": 0.95,
+        "u": -0.12,
+        "v": -0.16,
+        "m": 3.2,
+        "zx": 0.75,
+        "zy": 0.8,
+        "zm": 0.15,
+        "s": 0.8,
+        "a": 0.0,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F4_s0_xp",
+      "family_id": "F4",
+      "role": "training",
+      "scale_index": 0,
+      "tilt": "xp",
+      "parameters": {
+        "tx": 1.05,
+        "ty": 0.95,
+        "u": -0.12,
+        "v": -0.16,
+        "m": 3.2,
+        "zx": 0.75,
+        "zy": 0.8,
+        "zm": 0.15,
+        "s": 0.8,
+        "a": 0.25,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F4_s0_xm",
+      "family_id": "F4",
+      "role": "training",
+      "scale_index": 0,
+      "tilt": "xm",
+      "parameters": {
+        "tx": 1.05,
+        "ty": 0.95,
+        "u": -0.12,
+        "v": -0.16,
+        "m": 3.2,
+        "zx": 0.75,
+        "zy": 0.8,
+        "zm": 0.15,
+        "s": 0.8,
+        "a": -0.25,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F4_s0_yp",
+      "family_id": "F4",
+      "role": "training",
+      "scale_index": 0,
+      "tilt": "yp",
+      "parameters": {
+        "tx": 1.05,
+        "ty": 0.95,
+        "u": -0.12,
+        "v": -0.16,
+        "m": 3.2,
+        "zx": 0.75,
+        "zy": 0.8,
+        "zm": 0.15,
+        "s": 0.8,
+        "a": 0.0,
+        "b": 0.25,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F4_s0_ym",
+      "family_id": "F4",
+      "role": "training",
+      "scale_index": 0,
+      "tilt": "ym",
+      "parameters": {
+        "tx": 1.05,
+        "ty": 0.95,
+        "u": -0.12,
+        "v": -0.16,
+        "m": 3.2,
+        "zx": 0.75,
+        "zy": 0.8,
+        "zm": 0.15,
+        "s": 0.8,
+        "a": 0.0,
+        "b": -0.25,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F4_s0_mp",
+      "family_id": "F4",
+      "role": "training",
+      "scale_index": 0,
+      "tilt": "mp",
+      "parameters": {
+        "tx": 1.05,
+        "ty": 0.95,
+        "u": -0.12,
+        "v": -0.16,
+        "m": 3.2,
+        "zx": 0.75,
+        "zy": 0.8,
+        "zm": 0.15,
+        "s": 0.8,
+        "a": 0.16,
+        "b": -0.14,
+        "c": 0.08
+      }
+    },
+    {
+      "case_id": "F4_s0_mm",
+      "family_id": "F4",
+      "role": "training",
+      "scale_index": 0,
+      "tilt": "mm",
+      "parameters": {
+        "tx": 1.05,
+        "ty": 0.95,
+        "u": -0.12,
+        "v": -0.16,
+        "m": 3.2,
+        "zx": 0.75,
+        "zy": 0.8,
+        "zm": 0.15,
+        "s": 0.8,
+        "a": -0.16,
+        "b": 0.14,
+        "c": -0.08
+      }
+    },
+    {
+      "case_id": "F4_s1_zero",
+      "family_id": "F4",
+      "role": "training",
+      "scale_index": 1,
+      "tilt": "zero",
+      "parameters": {
+        "tx": 1.05,
+        "ty": 0.95,
+        "u": -0.12,
+        "v": -0.16,
+        "m": 3.2,
+        "zx": 0.75,
+        "zy": 0.8,
+        "zm": 0.15,
+        "s": 1.2,
+        "a": 0.0,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F4_s1_xp",
+      "family_id": "F4",
+      "role": "training",
+      "scale_index": 1,
+      "tilt": "xp",
+      "parameters": {
+        "tx": 1.05,
+        "ty": 0.95,
+        "u": -0.12,
+        "v": -0.16,
+        "m": 3.2,
+        "zx": 0.75,
+        "zy": 0.8,
+        "zm": 0.15,
+        "s": 1.2,
+        "a": 0.25,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F4_s1_xm",
+      "family_id": "F4",
+      "role": "training",
+      "scale_index": 1,
+      "tilt": "xm",
+      "parameters": {
+        "tx": 1.05,
+        "ty": 0.95,
+        "u": -0.12,
+        "v": -0.16,
+        "m": 3.2,
+        "zx": 0.75,
+        "zy": 0.8,
+        "zm": 0.15,
+        "s": 1.2,
+        "a": -0.25,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F4_s1_yp",
+      "family_id": "F4",
+      "role": "training",
+      "scale_index": 1,
+      "tilt": "yp",
+      "parameters": {
+        "tx": 1.05,
+        "ty": 0.95,
+        "u": -0.12,
+        "v": -0.16,
+        "m": 3.2,
+        "zx": 0.75,
+        "zy": 0.8,
+        "zm": 0.15,
+        "s": 1.2,
+        "a": 0.0,
+        "b": 0.25,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F4_s1_ym",
+      "family_id": "F4",
+      "role": "training",
+      "scale_index": 1,
+      "tilt": "ym",
+      "parameters": {
+        "tx": 1.05,
+        "ty": 0.95,
+        "u": -0.12,
+        "v": -0.16,
+        "m": 3.2,
+        "zx": 0.75,
+        "zy": 0.8,
+        "zm": 0.15,
+        "s": 1.2,
+        "a": 0.0,
+        "b": -0.25,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F4_s1_mp",
+      "family_id": "F4",
+      "role": "training",
+      "scale_index": 1,
+      "tilt": "mp",
+      "parameters": {
+        "tx": 1.05,
+        "ty": 0.95,
+        "u": -0.12,
+        "v": -0.16,
+        "m": 3.2,
+        "zx": 0.75,
+        "zy": 0.8,
+        "zm": 0.15,
+        "s": 1.2,
+        "a": 0.16,
+        "b": -0.14,
+        "c": 0.08
+      }
+    },
+    {
+      "case_id": "F4_s1_mm",
+      "family_id": "F4",
+      "role": "training",
+      "scale_index": 1,
+      "tilt": "mm",
+      "parameters": {
+        "tx": 1.05,
+        "ty": 0.95,
+        "u": -0.12,
+        "v": -0.16,
+        "m": 3.2,
+        "zx": 0.75,
+        "zy": 0.8,
+        "zm": 0.15,
+        "s": 1.2,
+        "a": -0.16,
+        "b": 0.14,
+        "c": -0.08
+      }
+    },
+    {
+      "case_id": "F5_s0_zero",
+      "family_id": "F5",
+      "role": "validation",
+      "scale_index": 0,
+      "tilt": "zero",
+      "parameters": {
+        "tx": 1.2,
+        "ty": 0.9,
+        "u": 0.1,
+        "v": 0.22,
+        "m": 3.6,
+        "zx": 0.95,
+        "zy": 0.85,
+        "zm": -0.2,
+        "s": 1.0,
+        "a": 0.0,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F5_s0_xp",
+      "family_id": "F5",
+      "role": "validation",
+      "scale_index": 0,
+      "tilt": "xp",
+      "parameters": {
+        "tx": 1.2,
+        "ty": 0.9,
+        "u": 0.1,
+        "v": 0.22,
+        "m": 3.6,
+        "zx": 0.95,
+        "zy": 0.85,
+        "zm": -0.2,
+        "s": 1.0,
+        "a": 0.25,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F5_s0_xm",
+      "family_id": "F5",
+      "role": "validation",
+      "scale_index": 0,
+      "tilt": "xm",
+      "parameters": {
+        "tx": 1.2,
+        "ty": 0.9,
+        "u": 0.1,
+        "v": 0.22,
+        "m": 3.6,
+        "zx": 0.95,
+        "zy": 0.85,
+        "zm": -0.2,
+        "s": 1.0,
+        "a": -0.25,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F5_s0_yp",
+      "family_id": "F5",
+      "role": "validation",
+      "scale_index": 0,
+      "tilt": "yp",
+      "parameters": {
+        "tx": 1.2,
+        "ty": 0.9,
+        "u": 0.1,
+        "v": 0.22,
+        "m": 3.6,
+        "zx": 0.95,
+        "zy": 0.85,
+        "zm": -0.2,
+        "s": 1.0,
+        "a": 0.0,
+        "b": 0.25,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F5_s0_ym",
+      "family_id": "F5",
+      "role": "validation",
+      "scale_index": 0,
+      "tilt": "ym",
+      "parameters": {
+        "tx": 1.2,
+        "ty": 0.9,
+        "u": 0.1,
+        "v": 0.22,
+        "m": 3.6,
+        "zx": 0.95,
+        "zy": 0.85,
+        "zm": -0.2,
+        "s": 1.0,
+        "a": 0.0,
+        "b": -0.25,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F5_s0_mp",
+      "family_id": "F5",
+      "role": "validation",
+      "scale_index": 0,
+      "tilt": "mp",
+      "parameters": {
+        "tx": 1.2,
+        "ty": 0.9,
+        "u": 0.1,
+        "v": 0.22,
+        "m": 3.6,
+        "zx": 0.95,
+        "zy": 0.85,
+        "zm": -0.2,
+        "s": 1.0,
+        "a": 0.16,
+        "b": -0.14,
+        "c": 0.08
+      }
+    },
+    {
+      "case_id": "F5_s0_mm",
+      "family_id": "F5",
+      "role": "validation",
+      "scale_index": 0,
+      "tilt": "mm",
+      "parameters": {
+        "tx": 1.2,
+        "ty": 0.9,
+        "u": 0.1,
+        "v": 0.22,
+        "m": 3.6,
+        "zx": 0.95,
+        "zy": 0.85,
+        "zm": -0.2,
+        "s": 1.0,
+        "a": -0.16,
+        "b": 0.14,
+        "c": -0.08
+      }
+    },
+    {
+      "case_id": "F7_s0_zero",
+      "family_id": "F7",
+      "role": "fresh_test",
+      "scale_index": 0,
+      "tilt": "zero",
+      "parameters": {
+        "tx": 1.12,
+        "ty": 1.06,
+        "u": 0.08,
+        "v": -0.17,
+        "m": 3.45,
+        "zx": 0.82,
+        "zy": 0.88,
+        "zm": 0.12,
+        "s": 0.95,
+        "a": 0.0,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F7_s0_xp",
+      "family_id": "F7",
+      "role": "fresh_test",
+      "scale_index": 0,
+      "tilt": "xp",
+      "parameters": {
+        "tx": 1.12,
+        "ty": 1.06,
+        "u": 0.08,
+        "v": -0.17,
+        "m": 3.45,
+        "zx": 0.82,
+        "zy": 0.88,
+        "zm": 0.12,
+        "s": 0.95,
+        "a": 0.25,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F7_s0_xm",
+      "family_id": "F7",
+      "role": "fresh_test",
+      "scale_index": 0,
+      "tilt": "xm",
+      "parameters": {
+        "tx": 1.12,
+        "ty": 1.06,
+        "u": 0.08,
+        "v": -0.17,
+        "m": 3.45,
+        "zx": 0.82,
+        "zy": 0.88,
+        "zm": 0.12,
+        "s": 0.95,
+        "a": -0.25,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F7_s0_yp",
+      "family_id": "F7",
+      "role": "fresh_test",
+      "scale_index": 0,
+      "tilt": "yp",
+      "parameters": {
+        "tx": 1.12,
+        "ty": 1.06,
+        "u": 0.08,
+        "v": -0.17,
+        "m": 3.45,
+        "zx": 0.82,
+        "zy": 0.88,
+        "zm": 0.12,
+        "s": 0.95,
+        "a": 0.0,
+        "b": 0.25,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F7_s0_ym",
+      "family_id": "F7",
+      "role": "fresh_test",
+      "scale_index": 0,
+      "tilt": "ym",
+      "parameters": {
+        "tx": 1.12,
+        "ty": 1.06,
+        "u": 0.08,
+        "v": -0.17,
+        "m": 3.45,
+        "zx": 0.82,
+        "zy": 0.88,
+        "zm": 0.12,
+        "s": 0.95,
+        "a": 0.0,
+        "b": -0.25,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F7_s0_mp",
+      "family_id": "F7",
+      "role": "fresh_test",
+      "scale_index": 0,
+      "tilt": "mp",
+      "parameters": {
+        "tx": 1.12,
+        "ty": 1.06,
+        "u": 0.08,
+        "v": -0.17,
+        "m": 3.45,
+        "zx": 0.82,
+        "zy": 0.88,
+        "zm": 0.12,
+        "s": 0.95,
+        "a": 0.16,
+        "b": -0.14,
+        "c": 0.08
+      }
+    },
+    {
+      "case_id": "F7_s0_mm",
+      "family_id": "F7",
+      "role": "fresh_test",
+      "scale_index": 0,
+      "tilt": "mm",
+      "parameters": {
+        "tx": 1.12,
+        "ty": 1.06,
+        "u": 0.08,
+        "v": -0.17,
+        "m": 3.45,
+        "zx": 0.82,
+        "zy": 0.88,
+        "zm": 0.12,
+        "s": 0.95,
+        "a": -0.16,
+        "b": 0.14,
+        "c": -0.08
+      }
+    },
+    {
+      "case_id": "F8_s0_zero",
+      "family_id": "F8",
+      "role": "fresh_test",
+      "scale_index": 0,
+      "tilt": "zero",
+      "parameters": {
+        "tx": 0.96,
+        "ty": 1.13,
+        "u": -0.14,
+        "v": 0.06,
+        "m": 3.65,
+        "zx": 0.87,
+        "zy": 0.79,
+        "zm": -0.16,
+        "s": 1.1,
+        "a": 0.0,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F8_s0_xp",
+      "family_id": "F8",
+      "role": "fresh_test",
+      "scale_index": 0,
+      "tilt": "xp",
+      "parameters": {
+        "tx": 0.96,
+        "ty": 1.13,
+        "u": -0.14,
+        "v": 0.06,
+        "m": 3.65,
+        "zx": 0.87,
+        "zy": 0.79,
+        "zm": -0.16,
+        "s": 1.1,
+        "a": 0.25,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F8_s0_xm",
+      "family_id": "F8",
+      "role": "fresh_test",
+      "scale_index": 0,
+      "tilt": "xm",
+      "parameters": {
+        "tx": 0.96,
+        "ty": 1.13,
+        "u": -0.14,
+        "v": 0.06,
+        "m": 3.65,
+        "zx": 0.87,
+        "zy": 0.79,
+        "zm": -0.16,
+        "s": 1.1,
+        "a": -0.25,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F8_s0_yp",
+      "family_id": "F8",
+      "role": "fresh_test",
+      "scale_index": 0,
+      "tilt": "yp",
+      "parameters": {
+        "tx": 0.96,
+        "ty": 1.13,
+        "u": -0.14,
+        "v": 0.06,
+        "m": 3.65,
+        "zx": 0.87,
+        "zy": 0.79,
+        "zm": -0.16,
+        "s": 1.1,
+        "a": 0.0,
+        "b": 0.25,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F8_s0_ym",
+      "family_id": "F8",
+      "role": "fresh_test",
+      "scale_index": 0,
+      "tilt": "ym",
+      "parameters": {
+        "tx": 0.96,
+        "ty": 1.13,
+        "u": -0.14,
+        "v": 0.06,
+        "m": 3.65,
+        "zx": 0.87,
+        "zy": 0.79,
+        "zm": -0.16,
+        "s": 1.1,
+        "a": 0.0,
+        "b": -0.25,
+        "c": 0.0
+      }
+    },
+    {
+      "case_id": "F8_s0_mp",
+      "family_id": "F8",
+      "role": "fresh_test",
+      "scale_index": 0,
+      "tilt": "mp",
+      "parameters": {
+        "tx": 0.96,
+        "ty": 1.13,
+        "u": -0.14,
+        "v": 0.06,
+        "m": 3.65,
+        "zx": 0.87,
+        "zy": 0.79,
+        "zm": -0.16,
+        "s": 1.1,
+        "a": 0.16,
+        "b": -0.14,
+        "c": 0.08
+      }
+    },
+    {
+      "case_id": "F8_s0_mm",
+      "family_id": "F8",
+      "role": "fresh_test",
+      "scale_index": 0,
+      "tilt": "mm",
+      "parameters": {
+        "tx": 0.96,
+        "ty": 1.13,
+        "u": -0.14,
+        "v": 0.06,
+        "m": 3.65,
+        "zx": 0.87,
+        "zy": 0.79,
+        "zm": -0.16,
+        "s": 1.1,
+        "a": -0.16,
+        "b": 0.14,
+        "c": -0.08
+      }
+    }
+  ],
+  "reused_cases": [
+    {
+      "case_id": "H1",
+      "role": "training",
+      "parameters": {
+        "case_id": "H1",
+        "s": 0.85,
+        "tx": 0.9,
+        "ty": 1.1,
+        "u": 0.15,
+        "v": -0.1,
+        "m": 3.35,
+        "zx": 0.9,
+        "zy": 0.75,
+        "zm": 0.2,
+        "a": 0.16,
+        "b": -0.11,
+        "c": 0.08
+      },
+      "cache": "workflow/work/Q1_2B_NN001/cache/H1/arrays.npz"
+    },
+    {
+      "case_id": "H2",
+      "role": "training",
+      "parameters": {
+        "case_id": "H2",
+        "s": 1.1,
+        "tx": 1.15,
+        "ty": 0.85,
+        "u": -0.18,
+        "v": 0.12,
+        "m": 3.5,
+        "zx": 0.8,
+        "zy": 1.0,
+        "zm": -0.25,
+        "a": -0.12,
+        "b": 0.15,
+        "c": 0.1
+      },
+      "cache": "workflow/work/Q1_2B_NN001/cache/H2/arrays.npz"
+    },
+    {
+      "case_id": "H3",
+      "role": "training",
+      "parameters": {
+        "case_id": "H3",
+        "s": 0.95,
+        "tx": 0.8,
+        "ty": 1.2,
+        "u": 0.2,
+        "v": 0.18,
+        "m": 3.8,
+        "zx": 1.0,
+        "zy": 0.7,
+        "zm": 0.3,
+        "a": 0.1,
+        "b": 0.14,
+        "c": -0.09
+      },
+      "cache": "workflow/work/Q1_2B_NN001/cache/H3/arrays.npz"
+    },
+    {
+      "case_id": "H4",
+      "role": "training",
+      "parameters": {
+        "case_id": "H4",
+        "s": 1.2,
+        "tx": 1.05,
+        "ty": 0.95,
+        "u": -0.12,
+        "v": -0.16,
+        "m": 3.2,
+        "zx": 0.75,
+        "zy": 0.8,
+        "zm": 0.15,
+        "a": 0.14,
+        "b": 0.09,
+        "c": 0.11
+      },
+      "cache": "workflow/work/Q1_2B_NN001/cache/H4/arrays.npz"
+    },
+    {
+      "case_id": "H5",
+      "role": "validation",
+      "parameters": {
+        "case_id": "H5",
+        "s": 0.9,
+        "tx": 1.2,
+        "ty": 0.9,
+        "u": 0.1,
+        "v": 0.22,
+        "m": 3.6,
+        "zx": 0.95,
+        "zy": 0.85,
+        "zm": -0.2,
+        "a": 0.13,
+        "b": -0.16,
+        "c": 0.07
+      },
+      "cache": "workflow/work/Q1_2B_NN001/cache/H5/arrays.npz"
+    },
+    {
+      "case_id": "H6",
+      "role": "validation",
+      "parameters": {
+        "case_id": "H6",
+        "s": 1.15,
+        "tx": 0.85,
+        "ty": 1.15,
+        "u": -0.22,
+        "v": 0.08,
+        "m": 3.9,
+        "zx": 0.7,
+        "zy": 1.05,
+        "zm": 0.25,
+        "a": -0.15,
+        "b": 0.12,
+        "c": 0.09
+      },
+      "cache": "workflow/work/Q1_2B_NN001/cache/H6/arrays.npz"
+    }
+  ],
+  "inputs": [
+    "Delta",
+    "Sx",
+    "Sy"
+  ],
+  "geometry": [
+    "gxy",
+    "gxx",
+    "Dx_gxy",
+    "Dy_gxx"
+  ],
+  "pair_names": [
+    [
+      "xp",
+      "xm"
+    ],
+    [
+      "yp",
+      "ym"
+    ],
+    [
+      "mp",
+      "mm"
+    ]
+  ],
+  "pair_loss_weight": 1.0,
+  "spline": {
+    "degree": 3,
+    "basis_counts": [
+      8,
+      4,
+      4
+    ],
+    "smoothness_candidates": [
+      1e-06,
+      0.0001,
+      0.01
+    ],
+    "ridge_floor": 1e-10
+  },
+  "multkan": {
+    "seeds": [
+      1103,
+      2207,
+      3301
+    ],
+    "edge_basis_count": 8,
+    "degree": 3,
+    "first_subnodes": 8,
+    "sum_nodes": 4,
+    "product_nodes": 2,
+    "hidden_nodes": 6,
+    "bounded_subnodes": "tanh",
+    "adam_steps": 5000,
+    "batch_size": 256,
+    "learning_rate": 0.003,
+    "final_learning_rate": 0.0002,
+    "validation_interval": 500,
+    "lbfgs_max_iter": 80,
+    "lbfgs_max_eval": 100,
+    "lbfgs_rows": 4096,
+    "seconds_per_seed": 48.0,
+    "smoothness": 1e-06,
+    "coefficient_l2": 1e-08
+  },
+  "tolerances": {
+    "algebraic": 1e-10,
+    "geometry_relative": 0.0075,
+    "near_zero": 1e-12,
+    "gap_minimum": 0.5,
+    "response_goal": 0.01,
+    "coefficient_relative_goal": 0.05,
+    "zero_coefficient_rms_goal": 0.01,
+    "refinement_ratio_max": 0.35
+  },
+  "refinement_families": [
+    "F1",
+    "F7"
+  ],
+  "refinement_N": 128,
+  "limits": {
+    "task_seconds": 300,
+    "command_seconds": 295,
+    "project_seconds": 600,
+    "threads": 2,
+    "workers": 1,
+    "repair_cycles": 1,
+    "science_soft_seconds": 275,
+    "return_mib": 10,
+    "local_task_mib": 180
+  },
+  "selection": "equal-case RMS of relative-L2 on 1024 fixed validation points; no source coefficients",
+  "implementation": "Local bounded spline MultKAN, not pykan; cubic B-spline edge functions, sums and two products",
+  "forbidden_training_inputs": [
+    "inverse_gap",
+    "source_coefficients",
+    "analytic_geometry",
+    "Hamiltonian_ID",
+    "momentum"
+  ],
+  "symbolic_regression": "Not run in this task; coefficient accuracy and reproducibility come first"
+}

@@ -19,6 +19,33 @@ from run_support import ROOT, LEDGER, STATE, THREAD_ENV, WindowsJob, peak_memory
 
 
 TASKS = {
+    'MITS_DC_T003R3': dict(task_seconds=75, command_seconds=30, project_seconds=600,
+                     repair_cycles=2, ticket_hash='e117dc22da509ad60f12e1ce0f5d9fb1f611a4a0176c2e55352f4b62877ad2e2',
+                     test_pattern='test_mits_dc_continuous.py', plot_script=None, stages=['preflight', 'tomography', 'fit', 'spectral_test', 'test_m9', 'test_m10']),
+    'MITS_DC_T003R2': dict(task_seconds=65, command_seconds=30, project_seconds=600,
+                     repair_cycles=2, ticket_hash='820313c0ff8d9a807983d33f81e1bea588c4bff34fba6dda742d7408cebf5b8b',
+                     test_pattern='test_mits_dc_dependencies.py', plot_script=None, stages=['preflight', 'selection', 'spectral_test', 'test_m7', 'test_m8']),
+    'MITS_DC_T003R': dict(task_seconds=95, command_seconds=30, project_seconds=600,
+                     repair_cycles=2, ticket_hash='390f2c1a863c19dcd953440b2afbd3c7b45a6a665eeab5976fd602ef1e2cd75b',
+                     test_pattern='test_mits_dc_tomography.py', plot_script=None, stages=['preflight', 'tomography', 'fit', 'spectral_test', 'diagnostics', 'test_m7', 'test_m8']),
+    'MITS_DC_T003': dict(task_seconds=120, command_seconds=35, project_seconds=600,
+                     repair_cycles=2, ticket_hash="089a81870d3b22f7e7db7484c4c0a67cb7d8b7742de71bfe0adc8238d166eb05",
+                     test_pattern="test_mits_dc_smooth.py", plot_script=None, stages=['preflight', 'data', 'fit', 'groups_0', 'groups_1', 'groups_2', 'freeze', 'diagnostics', 'test_m7', 'test_m8']),
+    'MITS_DC_T002': dict(task_seconds=90, command_seconds=30, project_seconds=600,
+                     repair_cycles=2, ticket_hash="aaf79f6e22674a2072133997a0ce818689a8978c9c6671a456885fdaf2ce3a35",
+                     test_pattern="test_mits_dc_bias.py", plot_script=None, stages=['preflight','data','fit','final']),
+    'MITS_DC_T001': dict(task_seconds=150, command_seconds=45, project_seconds=600,
+                     repair_cycles=2, ticket_hash="4b39ff9431592fdd60315273580be0e3845beddea70a0c7b2183823981435e86",
+                     test_pattern="test_mits_dc.py", plot_script=None, stages=['preflight','data','fit','final']),
+    'Q1_2B_ID001': dict(task_seconds=180, command_seconds=165, project_seconds=600,
+                     repair_cycles=1, ticket_hash="57105d0a60a347f73f0367f92fc0e64a9f1ee72ff547848fa9ec4840219f25b8",
+                     test_pattern="test_q1_identifiability.py", plot_script=None),
+    'Q1_2B_NN002': dict(task_seconds=300, command_seconds=295, project_seconds=600,
+                     repair_cycles=1, ticket_hash="789288ef4bfff1b1b5a481e0acc2aecf9d9e560d0786801bee8691a2e1380746",
+                     test_pattern="test_q1_function.py", plot_script=None),
+    'Q1_2B_NN001': dict(task_seconds=240, command_seconds=180, project_seconds=600,
+                     repair_cycles=1, ticket_hash="16c5f4caa22c147c855b59a6a1b176a59ec66b20fc9cc162986d973bbaacda8d",
+                     test_pattern="test_q1_neural.py", plot_script=None),
     'Q1_2B_T006': dict(task_seconds=45, command_seconds=30, project_seconds=600,
                      repair_cycles=1, ticket_hash="f6868b4eab23217a2441c95f3ddf476e7f8670aceefa7b21da7b1bb954f649cb",
                      test_pattern="test_q1_finaltest.py", plot_script=None),
@@ -42,6 +69,11 @@ TASKS = {
 
 def execute(task_id, phase, repair_reason):
     limits = TASKS[task_id]
+    stages = limits.get('stages', [])
+    if phase not in ['controls', 'science', 'plots', 'audit'] + stages:
+        raise RuntimeError('Phase is not implemented for this task.')
+    if stages and phase not in ['controls'] + stages:
+        raise RuntimeError('Use the prescribed stages for this task.')
     state = json.loads(STATE.read_text(encoding="utf-8"))
     if state["active_task_id"] != task_id or task_id not in state["authorized_task_ids"]:
         raise RuntimeError("Task is not the active user-authorized task.")
@@ -78,11 +110,24 @@ def execute(task_id, phase, repair_reason):
     if phase != "controls" and not any(r["status"] == "CONTROL_VERIFIED" for r in task_rows):
         raise RuntimeError("Verify the changed task accounting with the single control probe first.")
     work = ROOT / "workflow/work" / task_id
+    if stages and phase in stages:
+        if phase_rows and phase_rows[-1]['status'] == 'PASSED':
+            raise RuntimeError('Valid completed stage exists; reuse it instead of repeating.')
+        if (work / 'STOP.json').exists():
+            raise RuntimeError('Scientific stop recorded; return for review without another stage.')
+        if phase_rows and (work / 'events.jsonl').exists():
+            if any(json.loads(line)['event'] == 'FINAL_TEST_EXPOSURE_START'
+                   for line in (work / 'events.jsonl').read_text(encoding='utf-8').splitlines()):
+                raise RuntimeError('Final test is already exposed; no rerun authorized.')
+        for required in stages[:stages.index(phase)]:
+            if not any(r['attempt_id'].startswith(required+'-') and r['status']=='PASSED' for r in task_rows):
+                raise RuntimeError('Complete the prerequisite stage first: '+required)
     if task_id == "Q1_2B_T006" and phase == "science" and (work / "exposure_events.jsonl").exists():
         if any(json.loads(line)["event"] == "FINAL_TEST_EXPOSURE_START"
                for line in (work / "exposure_events.jsonl").read_text(encoding="utf-8").splitlines()):
             raise RuntimeError("Final-test exposure is irreversible; scientific reruns require a new decision.")
-    science_rows = [r for r in task_rows if r["attempt_id"].startswith("science-")]
+    science_rows = [r for r in task_rows if r["attempt_id"].startswith("science-") or
+                    any(r['attempt_id'].startswith(s+'-') for s in stages)]
     plot_input = None
     if phase == "plots":
         if limits["plot_script"] is None:
@@ -119,8 +164,16 @@ def execute(task_id, phase, repair_reason):
         timeout = min(timeout, 1.0)
         code = "import os,time; names=" + repr(list(THREAD_ENV)) + "; assert os.environ['QGEOM_TASK_ID']==" + repr(task_id) + "; assert all(os.environ[n]=='2' for n in names); print('Q1_CAPS_OK',flush=True); time.sleep(30)"
         command = [sys.executable, "-B", "-c", code]
+    elif phase == "audit":
+        if task_id != "Q1_2B_NN002":
+            raise RuntimeError("Saved-source audit is scoped to NN002 only.")
+        timeout = min(timeout, 15.0)
+        command = [sys.executable, "-B", "scripts/audit_q1_function.py"]
     elif phase == "science":
         command = [sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests", "-p", limits["test_pattern"], "-v"]
+    elif phase in stages:
+        env['QGEOM_STAGE'] = phase
+        command = [sys.executable, '-B', '-m', 'unittest', 'discover', '-s', 'tests', '-p', limits['test_pattern'], '-v']
     else:
         command = [sys.executable, "-B", limits["plot_script"], str(plot_input)]
     job = WindowsJob()
@@ -170,7 +223,7 @@ def execute(task_id, phase, repair_reason):
         append_event(row)
         state["cumulative_numerical_subprocess_seconds"] = project_spent + elapsed
         consumption.update(numerical_subprocess_seconds=task_spent+elapsed, repair_cycles_consumed=repairs,
-                           scientific_attempts=len(science_rows)+int(phase=="science"),
+                           scientific_attempts=len(science_rows)+int(phase=="science" or phase in stages),
                            remaining_seconds=min(task_limit-task_spent-elapsed, project_limit-project_spent-elapsed))
         state["last_execution"] = row
         state["scientific_status"] = "EXECUTED_AWAITING_RETURN" if phase != "controls" else "CONTROLS_VERIFIED" if status == "CONTROL_VERIFIED" else "BLOCKED"
@@ -185,7 +238,7 @@ def execute(task_id, phase, repair_reason):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--task", choices=list(TASKS), required=True)
-    parser.add_argument("--phase", choices=["controls", "science", "plots"], required=True)
+    parser.add_argument("--phase", choices=sorted(set(["controls", "science", "plots", "audit"] + [s for t in TASKS.values() for s in t.get("stages", [])])), required=True)
     parser.add_argument("--repair-reason")
     args = parser.parse_args()
     work = ROOT / "workflow/work"

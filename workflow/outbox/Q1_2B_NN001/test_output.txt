@@ -1,0 +1,31 @@
+initial update=0 validation_R=1.04236 elapsed=0.03s
+adam update=250 validation_R=0.07884978 elapsed=0.33s
+adam update=500 validation_R=0.05575791 elapsed=0.62s
+adam update=750 validation_R=0.04739079 elapsed=0.90s
+adam update=1000 validation_R=0.04058002 elapsed=1.16s
+adam update=1250 validation_R=0.0371625 elapsed=1.43s
+adam update=1500 validation_R=0.03465792 elapsed=1.71s
+adam update=1750 validation_R=0.03313672 elapsed=1.97s
+adam update=2000 validation_R=0.03048425 elapsed=2.24s
+adam update=2250 validation_R=0.03086007 elapsed=2.51s
+adam update=2500 validation_R=0.0289846 elapsed=2.77s
+adam update=2750 validation_R=0.02914009 elapsed=3.03s
+adam update=3000 validation_R=0.02783081 elapsed=3.30s
+adam update=3250 validation_R=0.02769139 elapsed=3.57s
+adam update=3500 validation_R=0.02705461 elapsed=3.83s
+adam update=3750 validation_R=0.02677274 elapsed=4.14s
+adam update=4000 validation_R=0.02656096 elapsed=4.42s
+lbfgs update=4000 validation_R=0.01615158 elapsed=5.04s
+test_01_complete_and_numerically_valid (test_q1_neural.NeuralPilot.test_01_complete_and_numerically_valid) ... ok
+test_02_network_has_raw_inputs_and_no_formula_training_import (test_q1_neural.NeuralPilot.test_02_network_has_raw_inputs_and_no_formula_training_import) ... ok
+test_03_train_only_scaling (test_q1_neural.NeuralPilot.test_03_train_only_scaling) ... ok
+test_04_checkpoint_and_response_reload (test_q1_neural.NeuralPilot.test_04_checkpoint_and_response_reload) ... ok
+test_05_selection_and_exposure_order (test_q1_neural.NeuralPilot.test_05_selection_and_exposure_order) ... ok
+test_06_frozen_errors_include_all_cases_and_negative_findings (test_q1_neural.NeuralPilot.test_06_frozen_errors_include_all_cases_and_negative_findings) ... ok
+test_07_symbolic_grammar_is_posthoc_and_complete (test_q1_neural.NeuralPilot.test_07_symbolic_grammar_is_posthoc_and_complete) ... ok
+test_08_thread_caps_cache_and_prior_evidence_immutable (test_q1_neural.NeuralPilot.test_08_thread_caps_cache_and_prior_evidence_immutable) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 15.841s
+
+OK

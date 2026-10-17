@@ -1,0 +1,4984 @@
+{
+  "task_id": "Q1_2B_NN001",
+  "complete": true,
+  "stop_reason": null,
+  "required_failures": [],
+  "checks": [
+    {
+      "case_id": null,
+      "name": "head_autograd_gradcheck",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": null,
+      "name": "head_gradient_equals_geometry",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-12,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": null,
+      "name": "input_and_split_contract",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "H_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "Jx_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "Jy_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "Hxx_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "Hxy_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "energies_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "vectors_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "safe_gap",
+      "value": -2.73,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "occupied_below_mu",
+      "value": -1.5942735876897338,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "empty_above_mu",
+      "value": -1.594273587689733,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "H_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "Jx_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "Jy_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "Hxx_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "Hxy_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "eigenpair",
+      "value": 1.2073636201360583e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "orthonormal",
+      "value": 1.3322676295501865e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "P_idempotent",
+      "value": 1.3324752798856274e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "P_trace",
+      "value": 1.3324792723298765e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "P_hermitian",
+      "value": 5.550961505434508e-17,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "Q_idempotent",
+      "value": 5.551115123125783e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "Q_trace",
+      "value": 4.440925738177718e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "Q_hermitian",
+      "value": 3.46844212935857e-18,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "completeness",
+      "value": 1.3324793135052344e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "orthogonality",
+      "value": 1.7776068969339087e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "Fxy_trace",
+      "value": 4.613190423717512e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "Fyx_trace",
+      "value": 6.663596519452762e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "F_conjugacy",
+      "value": 5.564218504178287e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "Y_K_imaginary",
+      "value": 1.3877787807814457e-17,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "Sx_imaginary",
+      "value": 1.214306433183765e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "Sy_imaginary",
+      "value": 1.2663481374630692e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "gxx_imaginary",
+      "value": 2.688821387764051e-17,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "gxy_imaginary",
+      "value": 3.122502256758253e-17,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "dgxy_imaginary",
+      "value": 9.895059008997609e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "dygxx_imaginary",
+      "value": 9.36496656208702e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "gxx_relative",
+      "value": 0.0003764190281747185,
+      "nonfinite": null,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "gxy_relative",
+      "value": 0.0002719976138415604,
+      "nonfinite": null,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "dgxy_relative",
+      "value": 0.0010416515864875167,
+      "nonfinite": null,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "dygxx_relative",
+      "value": 0.0008737447273365795,
+      "nonfinite": null,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "raw_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "geometry_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "label_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "label_nonzero",
+      "value": -0.8329433913635699,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "saved_witness_label_match",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-12,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "saved_witness_raw_match",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-12,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H1",
+      "name": "saved_witness_geometry_match",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-12,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "H_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "Jx_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "Jy_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "Hxx_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "Hxy_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "energies_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "vectors_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "safe_gap",
+      "value": -2.6900000000000017,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "occupied_below_mu",
+      "value": -1.5837630871504684,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "empty_above_mu",
+      "value": -1.5837630871504673,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "H_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "Jx_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "Jy_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "Hxx_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "Hxy_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "eigenpair",
+      "value": 1.4361859768791904e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "orthonormal",
+      "value": 1.332267629550186e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "P_idempotent",
+      "value": 1.3322857604921987e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "P_trace",
+      "value": 1.3325016138013885e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "P_hermitian",
+      "value": 5.551049978657362e-17,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "Q_idempotent",
+      "value": 5.551115123125783e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "Q_trace",
+      "value": 4.440925803360018e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "Q_hermitian",
+      "value": 6.9136174317741935e-18,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "completeness",
+      "value": 1.3325037319648774e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "orthogonality",
+      "value": 2.6865599508920843e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "Fxy_trace",
+      "value": 5.614951008850621e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "Fyx_trace",
+      "value": 6.984049740187824e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "F_conjugacy",
+      "value": 5.639194133861277e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "Y_K_imaginary",
+      "value": 5.551115123125783e-17,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "Sx_imaginary",
+      "value": 1.664182572129469e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "Sy_imaginary",
+      "value": 1.5612511283791264e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "gxx_imaginary",
+      "value": 1.0538445116559103e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "gxy_imaginary",
+      "value": 5.551115123125783e-17,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "dgxy_imaginary",
+      "value": 1.5549378442710527e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "dygxx_imaginary",
+      "value": 3.1297541553012522e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "gxx_relative",
+      "value": 0.0006972842731353697,
+      "nonfinite": null,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "gxy_relative",
+      "value": 0.0004342361400458809,
+      "nonfinite": null,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "dgxy_relative",
+      "value": 0.0021751048577315483,
+      "nonfinite": null,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "dygxx_relative",
+      "value": 0.001617783173587965,
+      "nonfinite": null,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "raw_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "geometry_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "label_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "label_nonzero",
+      "value": -4.075650144961339,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "saved_witness_label_match",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-12,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "saved_witness_raw_match",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-12,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H2",
+      "name": "saved_witness_geometry_match",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-12,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "H_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "Jx_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "Jy_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "Hxx_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "Hxy_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "energies_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "vectors_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "safe_gap",
+      "value": -4.059999999999998,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "occupied_below_mu",
+      "value": -2.2067441518061415,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "empty_above_mu",
+      "value": -2.2067441518061415,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "H_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "Jx_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "Jy_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "Hxx_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "Hxy_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "eigenpair",
+      "value": 1.3768742882614697e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "orthonormal",
+      "value": 1.332267629550186e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "P_idempotent",
+      "value": 1.221424997815077e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "P_trace",
+      "value": 1.1105441230647567e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "P_hermitian",
+      "value": 5.5511076022092136e-17,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "Q_idempotent",
+      "value": 5.551115123125783e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "Q_trace",
+      "value": 4.44092536184186e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "Q_hermitian",
+      "value": 3.469081635361316e-18,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "completeness",
+      "value": 1.1105436269654724e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "orthogonality",
+      "value": 1.6750850313231258e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "Fxy_trace",
+      "value": 6.951320135721586e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "Fyx_trace",
+      "value": 7.230396420343561e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "F_conjugacy",
+      "value": 5.474394865984295e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "Y_K_imaginary",
+      "value": 1.0408340855860843e-17,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "Sx_imaginary",
+      "value": 1.3183898417423734e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "Sy_imaginary",
+      "value": 1.249000902703301e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "gxx_imaginary",
+      "value": 2.45029690981724e-17,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "gxy_imaginary",
+      "value": 3.2959746043559335e-17,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "dgxy_imaginary",
+      "value": 1.1662033832032895e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "dygxx_imaginary",
+      "value": 9.011571597479964e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "gxx_relative",
+      "value": 0.0003395381582511152,
+      "nonfinite": null,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "gxy_relative",
+      "value": 0.00030527243373748754,
+      "nonfinite": null,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "dgxy_relative",
+      "value": 0.0008751876775575891,
+      "nonfinite": null,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "dygxx_relative",
+      "value": 0.0008689922749323762,
+      "nonfinite": null,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "raw_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "geometry_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "label_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "label_nonzero",
+      "value": -1.3453664195785164,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "saved_witness_label_match",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-12,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "saved_witness_raw_match",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-12,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H3",
+      "name": "saved_witness_geometry_match",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-12,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "H_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "Jx_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "Jy_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "Hxx_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "Hxy_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "energies_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "vectors_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "safe_gap",
+      "value": -3.820000000000002,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "occupied_below_mu",
+      "value": -2.1596340766609345,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "empty_above_mu",
+      "value": -2.1596340766609345,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "H_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "Jx_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "Jy_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "Hxx_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "Hxy_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "eigenpair",
+      "value": 1.4004836170298284e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "orthonormal",
+      "value": 1.332267629550186e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "P_idempotent",
+      "value": 1.332329427879634e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "P_trace",
+      "value": 1.3323329069489268e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "P_hermitian",
+      "value": 5.5510137854332444e-17,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "Q_idempotent",
+      "value": 5.551115123125783e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "Q_trace",
+      "value": 4.440925907445625e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "Q_hermitian",
+      "value": 6.927313211326678e-18,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "completeness",
+      "value": 1.332333910461624e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "orthogonality",
+      "value": 2.353968421450978e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "Fxy_trace",
+      "value": 5.860376310841513e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "Fyx_trace",
+      "value": 5.913219430942758e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "F_conjugacy",
+      "value": 5.84779765774648e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "Y_K_imaginary",
+      "value": 2.0816681711721685e-17,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "Sx_imaginary",
+      "value": 1.4224732503009818e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "Sy_imaginary",
+      "value": 1.5265566588595902e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "gxx_imaginary",
+      "value": 7.37257477290143e-17,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "gxy_imaginary",
+      "value": 4.5102810375396984e-17,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "dgxy_imaginary",
+      "value": 1.519598347810347e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "dygxx_imaginary",
+      "value": 2.456095004019049e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "gxx_relative",
+      "value": 0.00042899608500442896,
+      "nonfinite": null,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "gxy_relative",
+      "value": 0.00034876019673654057,
+      "nonfinite": null,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "dgxy_relative",
+      "value": 0.0011552399716830326,
+      "nonfinite": null,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "dygxx_relative",
+      "value": 0.0007924152884582084,
+      "nonfinite": null,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "raw_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "geometry_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "label_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "label_nonzero",
+      "value": -2.0555294456538484,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "saved_witness_label_match",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-12,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "saved_witness_raw_match",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-12,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H4",
+      "name": "saved_witness_geometry_match",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-12,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "H_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "Jx_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "Jy_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "Hxx_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "Hxy_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "energies_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "vectors_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "safe_gap",
+      "value": -2.38,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "occupied_below_mu",
+      "value": -1.4231570339445985,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "empty_above_mu",
+      "value": -1.423157033944599,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "H_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "Jx_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "Jy_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "Hxx_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "Hxy_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "eigenpair",
+      "value": 1.7033053113344147e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "orthonormal",
+      "value": 1.332267629550186e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "P_idempotent",
+      "value": 1.2212776000010246e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "P_trace",
+      "value": 1.332306701853253e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "P_hermitian",
+      "value": 5.5510436239288165e-17,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "Q_idempotent",
+      "value": 5.551115123125783e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "Q_trace",
+      "value": 4.441026655647386e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "Q_hermitian",
+      "value": 6.937109154637541e-18,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "completeness",
+      "value": 1.3323065120079537e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "orthogonality",
+      "value": 2.052446846271428e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "Fxy_trace",
+      "value": 6.054653555953869e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "Fyx_trace",
+      "value": 9.25152356745119e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "F_conjugacy",
+      "value": 5.666114616536988e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "Y_K_imaginary",
+      "value": 2.7755575615628914e-17,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "Sx_imaginary",
+      "value": 1.4051260155412137e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "Sy_imaginary",
+      "value": 1.3877787807814457e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "gxx_imaginary",
+      "value": 7.025630077706069e-17,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "gxy_imaginary",
+      "value": 4.85722573273506e-17,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "dgxy_imaginary",
+      "value": 1.8376538159566985e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "dygxx_imaginary",
+      "value": 2.8492469021444005e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "gxx_relative",
+      "value": 0.000537112483327274,
+      "nonfinite": null,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "gxy_relative",
+      "value": 0.0005015995088314612,
+      "nonfinite": null,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "dgxy_relative",
+      "value": 0.001777743911399223,
+      "nonfinite": null,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "dygxx_relative",
+      "value": 0.0014355938353344214,
+      "nonfinite": null,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "raw_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "geometry_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "label_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "label_nonzero",
+      "value": -2.957804952240123,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "saved_witness_label_match",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-12,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "saved_witness_raw_match",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-12,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H5",
+      "name": "saved_witness_geometry_match",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-12,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "H_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "Jx_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "Jy_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "Hxx_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "Hxy_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "energies_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "vectors_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "safe_gap",
+      "value": -5.019999999999999,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "occupied_below_mu",
+      "value": -2.7331400389823237,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "empty_above_mu",
+      "value": -2.733140038982324,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "H_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "Jx_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "Jy_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "Hxx_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "Hxy_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "eigenpair",
+      "value": 1.2187175520435671e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "orthonormal",
+      "value": 1.332267629550186e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "P_idempotent",
+      "value": 1.3324146076413493e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "P_trace",
+      "value": 1.3324293791103934e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "P_hermitian",
+      "value": 5.550992849097241e-17,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "Q_idempotent",
+      "value": 5.551115123125783e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "Q_trace",
+      "value": 4.440925842457332e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "Q_hermitian",
+      "value": 3.469412224875686e-18,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "completeness",
+      "value": 1.3324263178431296e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "orthogonality",
+      "value": 1.7625676599150852e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "Fxy_trace",
+      "value": 6.385483493263801e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "Fyx_trace",
+      "value": 6.33153154930256e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "F_conjugacy",
+      "value": 5.248078000612004e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "Y_K_imaginary",
+      "value": 1.3877787807814457e-17,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "Sx_imaginary",
+      "value": 1.2576745200831851e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "Sy_imaginary",
+      "value": 1.700029006457271e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "gxx_imaginary",
+      "value": 3.7947076036992655e-17,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "gxy_imaginary",
+      "value": 3.122502256758253e-17,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "dgxy_imaginary",
+      "value": 1.095524390281878e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "dygxx_imaginary",
+      "value": 1.2898916208157595e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "gxx_relative",
+      "value": 0.00029777543935090214,
+      "nonfinite": null,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "gxy_relative",
+      "value": 0.0002807192917983469,
+      "nonfinite": null,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "dgxy_relative",
+      "value": 0.0007996066721149811,
+      "nonfinite": null,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "dygxx_relative",
+      "value": 0.000614616670583236,
+      "nonfinite": null,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "raw_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "geometry_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "label_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "label_nonzero",
+      "value": -1.399397155858566,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "saved_witness_label_match",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-12,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "saved_witness_raw_match",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-12,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "H6",
+      "name": "saved_witness_geometry_match",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-12,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": null,
+      "name": "input_std_positive",
+      "value": -0.22237355957937177,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": null,
+      "name": "geometry_rms_positive",
+      "value": -0.004634201088149003,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": null,
+      "name": "target_scale_positive",
+      "value": -0.009435823789822063,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": null,
+      "name": "checkpoint_reload_exact",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "H_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "Jx_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "Jy_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "Hxx_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "Hxy_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "energies_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "vectors_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "safe_gap",
+      "value": -3.4963999999999995,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "occupied_below_mu",
+      "value": -1.986150132969104,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "empty_above_mu",
+      "value": -1.986150132969103,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "H_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "Jx_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "Jy_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "Hxx_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "Hxy_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "eigenpair",
+      "value": 1.325294845614757e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "orthonormal",
+      "value": 1.332267629550186e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "P_idempotent",
+      "value": 1.3322788348019453e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "P_trace",
+      "value": 1.3324050196954488e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "P_hermitian",
+      "value": 5.551047253618535e-17,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "Q_idempotent",
+      "value": 5.551115123125783e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "Q_trace",
+      "value": 4.440925790085352e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "Q_hermitian",
+      "value": 3.4683021073435737e-18,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "completeness",
+      "value": 1.3325449309035138e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "orthogonality",
+      "value": 1.9653753931461934e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "Fxy_trace",
+      "value": 8.195987767853025e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "Fyx_trace",
+      "value": 8.226104901651298e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "F_conjugacy",
+      "value": 8.199602071524025e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "Y_K_imaginary",
+      "value": 1.3877787807814457e-17,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "Sx_imaginary",
+      "value": 1.3183898417423734e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "Sy_imaginary",
+      "value": 1.4051260155412137e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "gxx_imaginary",
+      "value": 4.336808689942018e-17,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "gxy_imaginary",
+      "value": 2.949029909160572e-17,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "dgxy_imaginary",
+      "value": 8.481479150569378e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "dygxx_imaginary",
+      "value": 1.5372680960406998e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "gxx_relative",
+      "value": 0.0003860825826930091,
+      "nonfinite": null,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "gxy_relative",
+      "value": 0.000270484716343074,
+      "nonfinite": null,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "dgxy_relative",
+      "value": 0.0011206840112421078,
+      "nonfinite": null,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "dygxx_relative",
+      "value": 0.0008008132923199787,
+      "nonfinite": null,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "raw_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "geometry_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "label_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H9",
+      "name": "label_nonzero",
+      "value": -0.8831116639519692,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "H_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "Jx_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "Jy_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "Hxx_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "Hxy_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "energies_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "vectors_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "safe_gap",
+      "value": -2.9692000000000007,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "occupied_below_mu",
+      "value": -1.722281758474399,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "empty_above_mu",
+      "value": -1.7222817584743992,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "H_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "Jx_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "Jy_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "Hxx_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "Hxy_hermitian",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "eigenpair",
+      "value": 1.3906247097727931e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "orthonormal",
+      "value": 1.332267629550186e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "P_idempotent",
+      "value": 1.2213027799579007e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "P_trace",
+      "value": 1.3323217283384126e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "P_hermitian",
+      "value": 5.5511068323460745e-17,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "Q_idempotent",
+      "value": 5.551115123125783e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "Q_trace",
+      "value": 4.440925969544384e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "Q_hermitian",
+      "value": 3.469350748873673e-18,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "completeness",
+      "value": 1.332321027330739e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "orthogonality",
+      "value": 2.0873767378377066e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "Fxy_trace",
+      "value": 8.549673585595829e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "Fyx_trace",
+      "value": 7.062839927453834e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "F_conjugacy",
+      "value": 6.879991285557082e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "Y_K_imaginary",
+      "value": 3.469446951953614e-17,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "Sx_imaginary",
+      "value": 1.2836953722228372e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "Sy_imaginary",
+      "value": 1.2836953722228372e-16,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "gxx_imaginary",
+      "value": 5.4860629927766524e-17,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "gxy_imaginary",
+      "value": 4.5102810375396984e-17,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "dgxy_imaginary",
+      "value": 1.4135798584282298e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "dygxx_imaginary",
+      "value": 1.7802271342080518e-15,
+      "nonfinite": null,
+      "limit": 1e-10,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "gxx_relative",
+      "value": 0.0005094545979357912,
+      "nonfinite": null,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "gxy_relative",
+      "value": 0.00033694761045829203,
+      "nonfinite": null,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "dgxy_relative",
+      "value": 0.0015178234475928792,
+      "nonfinite": null,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "dygxx_relative",
+      "value": 0.0011972043251126522,
+      "nonfinite": null,
+      "limit": 0.0075,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "raw_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "geometry_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "label_finite",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "NN_H10",
+      "name": "label_nonzero",
+      "value": -2.2641100050788046,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": null,
+      "name": "exact_dataset_count",
+      "value": 0.0,
+      "nonfinite": null,
+      "limit": 0,
+      "strict": false,
+      "status": "PASS"
+    }
+  ],
+  "datasets": [
+    {
+      "case_id": "H1",
+      "role": "training",
+      "rows": 65536,
+      "cache_path": "workflow/work/Q1_2B_NN001/cache/H1/arrays.npz",
+      "sha256": "5f1c7daa2ceb24e755526e72b949ed89cef25f446c5bec0ea9ef0a3a965af146",
+      "metadata_path": "workflow/work/Q1_2B_NN001/cache/H1/metadata.json",
+      "quality": {
+        "min_gap": 3.23,
+        "occupied_max": -1.5942735876897338,
+        "empty_min": 1.594273587689733,
+        "geometry_errors": {
+          "gxx": {
+            "relative_l2": 0.0003764190281747185,
+            "analytic_rms": 0.013155524936872226,
+            "absolute_rms": 4.951989911865723e-06
+          },
+          "gxy": {
+            "relative_l2": 0.0002719976138415604,
+            "analytic_rms": 0.002356603594459905,
+            "absolute_rms": 6.409905544635384e-07
+          },
+          "dgxy": {
+            "relative_l2": 0.0010416515864875167,
+            "analytic_rms": 0.0031623374488008657,
+            "absolute_rms": 3.294053820552309e-06
+          },
+          "dygxx": {
+            "relative_l2": 0.0008737447273365795,
+            "analytic_rms": 0.0029199318535609122,
+            "absolute_rms": 2.551275061230975e-06
+          }
+        }
+      },
+      "arrays": {
+        "raw": {
+          "shape": [
+            65536,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "geometry": {
+          "shape": [
+            65536,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "label": {
+          "shape": [
+            65536
+          ],
+          "dtype": "complex128"
+        }
+      }
+    },
+    {
+      "case_id": "H2",
+      "role": "training",
+      "rows": 65536,
+      "cache_path": "workflow/work/Q1_2B_NN001/cache/H2/arrays.npz",
+      "sha256": "65786a77ce4afa90d3d454ed0fd949730486c068553d138c4aee0ef109b3f4c1",
+      "metadata_path": "workflow/work/Q1_2B_NN001/cache/H2/metadata.json",
+      "quality": {
+        "min_gap": 3.1900000000000017,
+        "occupied_max": -1.5837630871504684,
+        "empty_min": 1.5837630871504673,
+        "geometry_errors": {
+          "gxx": {
+            "relative_l2": 0.0006972842731353697,
+            "analytic_rms": 0.03285846741516205,
+            "absolute_rms": 2.2911692567923497e-05
+          },
+          "gxy": {
+            "relative_l2": 0.0004342361400458809,
+            "analytic_rms": 0.006560081926337645,
+            "absolute_rms": 2.848624654077607e-06
+          },
+          "dgxy": {
+            "relative_l2": 0.0021751048577315483,
+            "analytic_rms": 0.015880241604798968,
+            "absolute_rms": 3.4541190656548844e-05
+          },
+          "dygxx": {
+            "relative_l2": 0.001617783173587965,
+            "analytic_rms": 0.026333695725159097,
+            "absolute_rms": 4.260220984254778e-05
+          }
+        }
+      },
+      "arrays": {
+        "raw": {
+          "shape": [
+            65536,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "geometry": {
+          "shape": [
+            65536,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "label": {
+          "shape": [
+            65536
+          ],
+          "dtype": "complex128"
+        }
+      }
+    },
+    {
+      "case_id": "H3",
+      "role": "training",
+      "rows": 65536,
+      "cache_path": "workflow/work/Q1_2B_NN001/cache/H3/arrays.npz",
+      "sha256": "006f071dd748f39dc541a8e7da83f8ef9deddbe1d4c81b896fdeb1c56b941fb0",
+      "metadata_path": "workflow/work/Q1_2B_NN001/cache/H3/metadata.json",
+      "quality": {
+        "min_gap": 4.559999999999998,
+        "occupied_max": -2.2067441518061415,
+        "empty_min": 2.2067441518061415,
+        "geometry_errors": {
+          "gxx": {
+            "relative_l2": 0.0003395381582511152,
+            "analytic_rms": 0.008625761462663608,
+            "absolute_rms": 2.9287751605462455e-06
+          },
+          "gxy": {
+            "relative_l2": 0.00030527243373748754,
+            "analytic_rms": 0.0040712259847101445,
+            "absolute_rms": 1.2428330646477647e-06
+          },
+          "dgxy": {
+            "relative_l2": 0.0008751876775575891,
+            "analytic_rms": 0.005225331647105293,
+            "absolute_rms": 4.573145868698253e-06
+          },
+          "dygxx": {
+            "relative_l2": 0.0008689922749323762,
+            "analytic_rms": 0.003202720936708507,
+            "absolute_rms": 2.783139752763877e-06
+          }
+        }
+      },
+      "arrays": {
+        "raw": {
+          "shape": [
+            65536,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "geometry": {
+          "shape": [
+            65536,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "label": {
+          "shape": [
+            65536
+          ],
+          "dtype": "complex128"
+        }
+      }
+    },
+    {
+      "case_id": "H4",
+      "role": "training",
+      "rows": 65536,
+      "cache_path": "workflow/work/Q1_2B_NN001/cache/H4/arrays.npz",
+      "sha256": "4ca7340976bbda00ae1521a582439b6d34ab5f4bc954c20165ffad955f5eb3ce",
+      "metadata_path": "workflow/work/Q1_2B_NN001/cache/H4/metadata.json",
+      "quality": {
+        "min_gap": 4.320000000000002,
+        "occupied_max": -2.1596340766609345,
+        "empty_min": 2.1596340766609345,
+        "geometry_errors": {
+          "gxx": {
+            "relative_l2": 0.00042899608500442896,
+            "analytic_rms": 0.023861174940900395,
+            "absolute_rms": 1.0236350633252049e-05
+          },
+          "gxy": {
+            "relative_l2": 0.00034876019673654057,
+            "analytic_rms": 0.004559825877486582,
+            "absolute_rms": 1.5902857701165889e-06
+          },
+          "dgxy": {
+            "relative_l2": 0.0011552399716830326,
+            "analytic_rms": 0.008013556409140997,
+            "absolute_rms": 9.257580679176434e-06
+          },
+          "dygxx": {
+            "relative_l2": 0.0007924152884582084,
+            "analytic_rms": 0.01239894590024147,
+            "absolute_rms": 9.82511429211756e-06
+          }
+        }
+      },
+      "arrays": {
+        "raw": {
+          "shape": [
+            65536,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "geometry": {
+          "shape": [
+            65536,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "label": {
+          "shape": [
+            65536
+          ],
+          "dtype": "complex128"
+        }
+      }
+    },
+    {
+      "case_id": "H5",
+      "role": "validation",
+      "rows": 65536,
+      "cache_path": "workflow/work/Q1_2B_NN001/cache/H5/arrays.npz",
+      "sha256": "3e632189570a94a6afe30184124fa7d7fb97c7c67bf9eb3d17931df23383a330",
+      "metadata_path": "workflow/work/Q1_2B_NN001/cache/H5/metadata.json",
+      "quality": {
+        "min_gap": 2.88,
+        "occupied_max": -1.4231570339445985,
+        "empty_min": 1.423157033944599,
+        "geometry_errors": {
+          "gxx": {
+            "relative_l2": 0.000537112483327274,
+            "analytic_rms": 0.024361965726847117,
+            "absolute_rms": 1.308511591028079e-05
+          },
+          "gxy": {
+            "relative_l2": 0.0005015995088314612,
+            "analytic_rms": 0.006319947342333092,
+            "absolute_rms": 3.170082482754974e-06
+          },
+          "dgxy": {
+            "relative_l2": 0.001777743911399223,
+            "analytic_rms": 0.011339150138826427,
+            "absolute_rms": 2.0158105119740324e-05
+          },
+          "dygxx": {
+            "relative_l2": 0.0014355938353344214,
+            "analytic_rms": 0.012145871288351803,
+            "absolute_rms": 1.7436537946323192e-05
+          }
+        }
+      },
+      "arrays": {
+        "raw": {
+          "shape": [
+            65536,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "geometry": {
+          "shape": [
+            65536,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "label": {
+          "shape": [
+            65536
+          ],
+          "dtype": "complex128"
+        }
+      }
+    },
+    {
+      "case_id": "H6",
+      "role": "validation",
+      "rows": 65536,
+      "cache_path": "workflow/work/Q1_2B_NN001/cache/H6/arrays.npz",
+      "sha256": "4357f5bf838682bc0d5552b352a4388c8837f8ec6387302ef37559f6a361ac84",
+      "metadata_path": "workflow/work/Q1_2B_NN001/cache/H6/metadata.json",
+      "quality": {
+        "min_gap": 5.519999999999999,
+        "occupied_max": -2.7331400389823237,
+        "empty_min": 2.733140038982324,
+        "geometry_errors": {
+          "gxx": {
+            "relative_l2": 0.00029777543935090214,
+            "analytic_rms": 0.012059295529063072,
+            "absolute_rms": 3.5909620244291208e-06
+          },
+          "gxy": {
+            "relative_l2": 0.0002807192917983469,
+            "analytic_rms": 0.0033037010554710995,
+            "absolute_rms": 9.274126206052983e-07
+          },
+          "dgxy": {
+            "relative_l2": 0.0007996066721149811,
+            "analytic_rms": 0.005458726933759066,
+            "absolute_rms": 4.364834477487499e-06
+          },
+          "dygxx": {
+            "relative_l2": 0.000614616670583236,
+            "analytic_rms": 0.007821444755634588,
+            "absolute_rms": 4.807190334858846e-06
+          }
+        }
+      },
+      "arrays": {
+        "raw": {
+          "shape": [
+            65536,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "geometry": {
+          "shape": [
+            65536,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "label": {
+          "shape": [
+            65536
+          ],
+          "dtype": "complex128"
+        }
+      }
+    },
+    {
+      "case_id": "NN_H9",
+      "role": "fresh_test",
+      "rows": 65536,
+      "cache_path": "workflow/work/Q1_2B_NN001/cache/NN_H9/arrays.npz",
+      "sha256": "147f19ca80ba652346e1bb15106a7b1a3c7d87f0588f68ba7dc0cf32e4b546e3",
+      "metadata_path": "workflow/work/Q1_2B_NN001/cache/NN_H9/metadata.json",
+      "quality": {
+        "min_gap": 3.9963999999999995,
+        "occupied_max": -1.986150132969104,
+        "empty_min": 1.986150132969103,
+        "geometry_errors": {
+          "gxx": {
+            "relative_l2": 0.0003860825826930091,
+            "analytic_rms": 0.01714875424628508,
+            "absolute_rms": 6.620835329373451e-06
+          },
+          "gxy": {
+            "relative_l2": 0.000270484716343074,
+            "analytic_rms": 0.0020553567188821053,
+            "absolute_rms": 5.559425790906576e-07
+          },
+          "dgxy": {
+            "relative_l2": 0.0011206840112421078,
+            "analytic_rms": 0.0033608425130868904,
+            "absolute_rms": 3.766442468719222e-06
+          },
+          "dygxx": {
+            "relative_l2": 0.0008008132923199787,
+            "analytic_rms": 0.005100733664944179,
+            "absolute_rms": 4.084735319471302e-06
+          }
+        }
+      },
+      "arrays": {
+        "raw": {
+          "shape": [
+            65536,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "geometry": {
+          "shape": [
+            65536,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "label": {
+          "shape": [
+            65536
+          ],
+          "dtype": "complex128"
+        }
+      }
+    },
+    {
+      "case_id": "NN_H10",
+      "role": "fresh_test",
+      "rows": 65536,
+      "cache_path": "workflow/work/Q1_2B_NN001/cache/NN_H10/arrays.npz",
+      "sha256": "5f7c1d14fc1d456210419b444ee712f3bc6e9a542f2a0aceda0bf3101a7bf4cb",
+      "metadata_path": "workflow/work/Q1_2B_NN001/cache/NN_H10/metadata.json",
+      "quality": {
+        "min_gap": 3.4692000000000007,
+        "occupied_max": -1.722281758474399,
+        "empty_min": 1.7222817584743992,
+        "geometry_errors": {
+          "gxx": {
+            "relative_l2": 0.0005094545979357912,
+            "analytic_rms": 0.017222558465354164,
+            "absolute_rms": 8.774111598392663e-06
+          },
+          "gxy": {
+            "relative_l2": 0.00033694761045829203,
+            "analytic_rms": 0.004471356286936672,
+            "absolute_rms": 1.5066128163909726e-06
+          },
+          "dgxy": {
+            "relative_l2": 0.0015178234475928792,
+            "analytic_rms": 0.008733072667898176,
+            "absolute_rms": 1.3255262464868355e-05
+          },
+          "dygxx": {
+            "relative_l2": 0.0011972043251126522,
+            "analytic_rms": 0.011901088686904558,
+            "absolute_rms": 1.4248034849511385e-05
+          }
+        }
+      },
+      "arrays": {
+        "raw": {
+          "shape": [
+            65536,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "geometry": {
+          "shape": [
+            65536,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "label": {
+          "shape": [
+            65536
+          ],
+          "dtype": "complex128"
+        }
+      }
+    }
+  ],
+  "solver_calls": 8,
+  "cache_reuses": 0,
+  "adam_updates": 4000,
+  "lbfgs_closures": 112,
+  "history": [
+    {
+      "stage": "initial",
+      "update": 0,
+      "batch_normalized_mse": null,
+      "validation_score": 1.042359757587611,
+      "validation_errors": {
+        "H5": {
+          "relative_l2": 1.0882013695206838,
+          "absolute_l2": 3.2186873998027625,
+          "absolute_rms": 0.01257299765547953,
+          "maximum_absolute": 0.09175209269142934,
+          "reference_l2": 2.957804952240123,
+          "mean_residual": [
+            -0.0003414684981409121,
+            -5.5811426892601314e-21
+          ]
+        },
+        "H6": {
+          "relative_l2": 0.994407113736378,
+          "absolute_l2": 1.391570486728213,
+          "absolute_rms": 0.005435822213782083,
+          "maximum_absolute": 0.022393859610589477,
+          "reference_l2": 1.399397155858566,
+          "mean_residual": [
+            -0.00043779237536646073,
+            7.25321074935365e-22
+          ]
+        }
+      },
+      "training_elapsed_seconds": 0.031374400001368485
+    },
+    {
+      "stage": "adam",
+      "update": 250,
+      "batch_normalized_mse": 0.0008305930269556041,
+      "validation_score": 0.07884978055826056,
+      "validation_errors": {
+        "H5": {
+          "relative_l2": 0.09343316855185452,
+          "absolute_l2": 0.27635708864616143,
+          "absolute_rms": 0.0010795198775240666,
+          "maximum_absolute": 0.011148269241494854,
+          "reference_l2": 2.957804952240123,
+          "mean_residual": [
+            0.0001070525788083845,
+            -5.5811426892601314e-21
+          ]
+        },
+        "H6": {
+          "relative_l2": 0.060867222727281005,
+          "absolute_l2": 0.08517741836956691,
+          "absolute_rms": 0.0003327242905061208,
+          "maximum_absolute": 0.0012509821436157281,
+          "reference_l2": 1.399397155858566,
+          "mean_residual": [
+            3.9638826007769395e-05,
+            7.25321074935365e-22
+          ]
+        }
+      },
+      "training_elapsed_seconds": 0.3286200000002282
+    },
+    {
+      "stage": "adam",
+      "update": 500,
+      "batch_normalized_mse": 0.00033890093958936036,
+      "validation_score": 0.05575790771877317,
+      "validation_errors": {
+        "H5": {
+          "relative_l2": 0.06636130432526591,
+          "absolute_l2": 0.1962837945703854,
+          "absolute_rms": 0.0007667335725405671,
+          "maximum_absolute": 0.008084543877099115,
+          "reference_l2": 2.957804952240123,
+          "mean_residual": [
+            5.591461833408507e-05,
+            -5.5811426892601314e-21
+          ]
+        },
+        "H6": {
+          "relative_l2": 0.04259185173950403,
+          "absolute_l2": 0.059602916187011655,
+          "absolute_rms": 0.00023282389135551433,
+          "maximum_absolute": 0.0009039821466453085,
+          "reference_l2": 1.399397155858566,
+          "mean_residual": [
+            2.844021509214341e-05,
+            7.25321074935365e-22
+          ]
+        }
+      },
+      "training_elapsed_seconds": 0.616799199997331
+    },
+    {
+      "stage": "adam",
+      "update": 750,
+      "batch_normalized_mse": 0.0002480652090960479,
+      "validation_score": 0.04739078517633987,
+      "validation_errors": {
+        "H5": {
+          "relative_l2": 0.05578429259123064,
+          "absolute_l2": 0.16499905688355399,
+          "absolute_rms": 0.0006445275659513829,
+          "maximum_absolute": 0.006809589842068642,
+          "reference_l2": 2.957804952240123,
+          "mean_residual": [
+            7.417148600097914e-05,
+            -5.5811426892601314e-21
+          ]
+        },
+        "H6": {
+          "relative_l2": 0.037146813313606857,
+          "absolute_l2": 0.051983144900270555,
+          "absolute_rms": 0.00020305915976668164,
+          "maximum_absolute": 0.0008038880138225265,
+          "reference_l2": 1.399397155858566,
+          "mean_residual": [
+            2.2165860007507546e-05,
+            7.25321074935365e-22
+          ]
+        }
+      },
+      "training_elapsed_seconds": 0.899221600004239
+    },
+    {
+      "stage": "adam",
+      "update": 1000,
+      "batch_normalized_mse": 0.00017331506664614526,
+      "validation_score": 0.04058002374666096,
+      "validation_errors": {
+        "H5": {
+          "relative_l2": 0.04573836114852558,
+          "absolute_l2": 0.1352851511124562,
+          "absolute_rms": 0.0005284576215330324,
+          "maximum_absolute": 0.005585853082644809,
+          "reference_l2": 2.957804952240123,
+          "mean_residual": [
+            5.8170898986141436e-05,
+            -5.5811426892601314e-21
+          ]
+        },
+        "H6": {
+          "relative_l2": 0.03466235672896725,
+          "absolute_l2": 0.048506403421871805,
+          "absolute_rms": 0.00018947813836668685,
+          "maximum_absolute": 0.0007222076923475273,
+          "reference_l2": 1.399397155858566,
+          "mean_residual": [
+            1.640968662687541e-05,
+            7.25321074935365e-22
+          ]
+        }
+      },
+      "training_elapsed_seconds": 1.1639235000038752
+    },
+    {
+      "stage": "adam",
+      "update": 1250,
+      "batch_normalized_mse": 0.00012276960791111652,
+      "validation_score": 0.037162498105641935,
+      "validation_errors": {
+        "H5": {
+          "relative_l2": 0.04224363208056324,
+          "absolute_l2": 0.12494842416849969,
+          "absolute_rms": 0.00048807978190820294,
+          "maximum_absolute": 0.005262786595134643,
+          "reference_l2": 2.957804952240123,
+          "mean_residual": [
+            5.123994142112743e-05,
+            -5.5811426892601314e-21
+          ]
+        },
+        "H6": {
+          "relative_l2": 0.03126624505030448,
+          "absolute_l2": 0.04375389439777306,
+          "absolute_rms": 0.000170913649991301,
+          "maximum_absolute": 0.000660544873345261,
+          "reference_l2": 1.399397155858566,
+          "mean_residual": [
+            8.350909987117422e-06,
+            7.25321074935365e-22
+          ]
+        }
+      },
+      "training_elapsed_seconds": 1.4344536999997217
+    },
+    {
+      "stage": "adam",
+      "update": 1500,
+      "batch_normalized_mse": 0.00010783777031264617,
+      "validation_score": 0.03465791913761103,
+      "validation_errors": {
+        "H5": {
+          "relative_l2": 0.03988777224371136,
+          "absolute_l2": 0.11798025027627558,
+          "absolute_rms": 0.0004608603526417019,
+          "maximum_absolute": 0.005042832461504906,
+          "reference_l2": 2.957804952240123,
+          "mean_residual": [
+            5.370089176543457e-05,
+            -5.5811426892601314e-21
+          ]
+        },
+        "H6": {
+          "relative_l2": 0.028483474916733385,
+          "absolute_l2": 0.039859693787445506,
+          "absolute_rms": 0.00015570192885720906,
+          "maximum_absolute": 0.0006030801457759926,
+          "reference_l2": 1.399397155858566,
+          "mean_residual": [
+            3.7395213327126036e-06,
+            7.25321074935365e-22
+          ]
+        }
+      },
+      "training_elapsed_seconds": 1.705846199998632
+    },
+    {
+      "stage": "adam",
+      "update": 1750,
+      "batch_normalized_mse": 7.007168139087589e-05,
+      "validation_score": 0.03313672304564914,
+      "validation_errors": {
+        "H5": {
+          "relative_l2": 0.038553642295749986,
+          "absolute_l2": 0.11403415410926358,
+          "absolute_rms": 0.00044544591448931125,
+          "maximum_absolute": 0.0049158651925382095,
+          "reference_l2": 2.957804952240123,
+          "mean_residual": [
+            4.5356358889483904e-05,
+            -5.5811426892601314e-21
+          ]
+        },
+        "H6": {
+          "relative_l2": 0.02664022323741802,
+          "absolute_l2": 0.03728025262988006,
+          "absolute_rms": 0.000145625986835469,
+          "maximum_absolute": 0.0005575131588647572,
+          "reference_l2": 1.399397155858566,
+          "mean_residual": [
+            -1.0399657697868111e-05,
+            7.25321074935365e-22
+          ]
+        }
+      },
+      "training_elapsed_seconds": 1.974317100000917
+    },
+    {
+      "stage": "adam",
+      "update": 2000,
+      "batch_normalized_mse": 7.676630945407658e-05,
+      "validation_score": 0.030484246079450803,
+      "validation_errors": {
+        "H5": {
+          "relative_l2": 0.03516805831907382,
+          "absolute_l2": 0.104020257056826,
+          "absolute_rms": 0.0004063291291282272,
+          "maximum_absolute": 0.004542650298746314,
+          "reference_l2": 2.957804952240123,
+          "mean_residual": [
+            5.369486047830059e-05,
+            -5.5811426892601314e-21
+          ]
+        },
+        "H6": {
+          "relative_l2": 0.024935641001009902,
+          "absolute_l2": 0.0348948650963235,
+          "absolute_rms": 0.00013630806678251362,
+          "maximum_absolute": 0.0005147059778724699,
+          "reference_l2": 1.399397155858566,
+          "mean_residual": [
+            -1.7901879673832802e-07,
+            7.25321074935365e-22
+          ]
+        }
+      },
+      "training_elapsed_seconds": 2.2386618000018643
+    },
+    {
+      "stage": "adam",
+      "update": 2250,
+      "batch_normalized_mse": 7.071227723869821e-05,
+      "validation_score": 0.03086006935951171,
+      "validation_errors": {
+        "H5": {
+          "relative_l2": 0.03571185790151179,
+          "absolute_l2": 0.10562871015478714,
+          "absolute_rms": 0.00041261214904213744,
+          "maximum_absolute": 0.004616167016949487,
+          "reference_l2": 2.957804952240123,
+          "mean_residual": [
+            4.350898723831748e-05,
+            -5.5811426892601314e-21
+          ]
+        },
+        "H6": {
+          "relative_l2": 0.025086868416962227,
+          "absolute_l2": 0.035106492312095026,
+          "absolute_rms": 0.00013713473559412117,
+          "maximum_absolute": 0.000538781912259258,
+          "reference_l2": 1.399397155858566,
+          "mean_residual": [
+            -1.9677992262729347e-05,
+            7.25321074935365e-22
+          ]
+        }
+      },
+      "training_elapsed_seconds": 2.5053837000014028
+    },
+    {
+      "stage": "adam",
+      "update": 2500,
+      "batch_normalized_mse": 5.562762001718007e-05,
+      "validation_score": 0.028984601767826367,
+      "validation_errors": {
+        "H5": {
+          "relative_l2": 0.03368407918378276,
+          "absolute_l2": 0.09963093622144109,
+          "absolute_rms": 0.0003891833446150044,
+          "maximum_absolute": 0.004387347173930825,
+          "reference_l2": 2.957804952240123,
+          "mean_residual": [
+            4.662512544734814e-05,
+            -5.5811426892601314e-21
+          ]
+        },
+        "H6": {
+          "relative_l2": 0.023358019796627025,
+          "absolute_l2": 0.03268714646988794,
+          "absolute_rms": 0.00012768416589799977,
+          "maximum_absolute": 0.0004801316070906121,
+          "reference_l2": 1.399397155858566,
+          "mean_residual": [
+            -1.495992430326321e-05,
+            7.25321074935365e-22
+          ]
+        }
+      },
+      "training_elapsed_seconds": 2.7663273999933153
+    },
+    {
+      "stage": "adam",
+      "update": 2750,
+      "batch_normalized_mse": 4.3643579112271e-05,
+      "validation_score": 0.02914008653525573,
+      "validation_errors": {
+        "H5": {
+          "relative_l2": 0.033929448954815256,
+          "absolute_l2": 0.10035669214533102,
+          "absolute_rms": 0.0003920183286926995,
+          "maximum_absolute": 0.004422471858939197,
+          "reference_l2": 2.957804952240123,
+          "mean_residual": [
+            4.912945227343298e-05,
+            -5.5811426892601314e-21
+          ]
+        },
+        "H6": {
+          "relative_l2": 0.023389779395859442,
+          "absolute_l2": 0.03273159076272499,
+          "absolute_rms": 0.00012785777641689434,
+          "maximum_absolute": 0.0005229627649233209,
+          "reference_l2": 1.399397155858566,
+          "mean_residual": [
+            -2.0980708475161515e-05,
+            7.25321074935365e-22
+          ]
+        }
+      },
+      "training_elapsed_seconds": 3.030830399991828
+    },
+    {
+      "stage": "adam",
+      "update": 3000,
+      "batch_normalized_mse": 3.4735364206654654e-05,
+      "validation_score": 0.02783080964227572,
+      "validation_errors": {
+        "H5": {
+          "relative_l2": 0.033041199690901135,
+          "absolute_l2": 0.09772942407370219,
+          "absolute_rms": 0.00038175556278789924,
+          "maximum_absolute": 0.004319794918631533,
+          "reference_l2": 2.957804952240123,
+          "mean_residual": [
+            4.957804139189579e-05,
+            -5.5811426892601314e-21
+          ]
+        },
+        "H6": {
+          "relative_l2": 0.021386609214065915,
+          "absolute_l2": 0.029928360107622447,
+          "absolute_rms": 0.00011690765667040014,
+          "maximum_absolute": 0.0004455362067710793,
+          "reference_l2": 1.399397155858566,
+          "mean_residual": [
+            -1.8733344567165942e-05,
+            7.25321074935365e-22
+          ]
+        }
+      },
+      "training_elapsed_seconds": 3.2952389999991283
+    },
+    {
+      "stage": "adam",
+      "update": 3250,
+      "batch_normalized_mse": 3.649687168321867e-05,
+      "validation_score": 0.027691391974345104,
+      "validation_errors": {
+        "H5": {
+          "relative_l2": 0.03261273961062831,
+          "absolute_l2": 0.09646212272643402,
+          "absolute_rms": 0.0003768051669001331,
+          "maximum_absolute": 0.004268838334855462,
+          "reference_l2": 2.957804952240123,
+          "mean_residual": [
+            5.036229554697609e-05,
+            -5.5811426892601314e-21
+          ]
+        },
+        "H6": {
+          "relative_l2": 0.02168030428852428,
+          "absolute_l2": 0.030339356159509147,
+          "absolute_rms": 0.00011851310999808256,
+          "maximum_absolute": 0.0004699148132425793,
+          "reference_l2": 1.399397155858566,
+          "mean_residual": [
+            -1.8831575346943343e-05,
+            7.25321074935365e-22
+          ]
+        }
+      },
+      "training_elapsed_seconds": 3.565643599999021
+    },
+    {
+      "stage": "adam",
+      "update": 3500,
+      "batch_normalized_mse": 3.783774932379249e-05,
+      "validation_score": 0.027054612173711065,
+      "validation_errors": {
+        "H5": {
+          "relative_l2": 0.03160273392632905,
+          "absolute_l2": 0.09347472291162301,
+          "absolute_rms": 0.0003651356363735277,
+          "maximum_absolute": 0.004150449069751534,
+          "reference_l2": 2.957804952240123,
+          "mean_residual": [
+            4.9835656046485406e-05,
+            -5.5811426892601314e-21
+          ]
+        },
+        "H6": {
+          "relative_l2": 0.021567829935380173,
+          "absolute_l2": 0.030181959869612255,
+          "absolute_rms": 0.00011789828074067287,
+          "maximum_absolute": 0.0004720704512654744,
+          "reference_l2": 1.399397155858566,
+          "mean_residual": [
+            -1.6250206328488937e-05,
+            7.25321074935365e-22
+          ]
+        }
+      },
+      "training_elapsed_seconds": 3.826819900001283
+    },
+    {
+      "stage": "adam",
+      "update": 3750,
+      "batch_normalized_mse": 3.6357147884485654e-05,
+      "validation_score": 0.02677273711866349,
+      "validation_errors": {
+        "H5": {
+          "relative_l2": 0.031222373201320708,
+          "absolute_l2": 0.0923496900755557,
+          "absolute_rms": 0.00036074097685763923,
+          "maximum_absolute": 0.004108726786901252,
+          "reference_l2": 2.957804952240123,
+          "mean_residual": [
+            4.685365500885023e-05,
+            -5.5811426892601314e-21
+          ]
+        },
+        "H6": {
+          "relative_l2": 0.021417803746593023,
+          "absolute_l2": 0.029972013647719214,
+          "absolute_rms": 0.00011707817831140312,
+          "maximum_absolute": 0.0004727906105111354,
+          "reference_l2": 1.399397155858566,
+          "mean_residual": [
+            -1.770339081269816e-05,
+            7.25321074935365e-22
+          ]
+        }
+      },
+      "training_elapsed_seconds": 4.1423339000029955
+    },
+    {
+      "stage": "adam",
+      "update": 4000,
+      "batch_normalized_mse": 3.8918175782632254e-05,
+      "validation_score": 0.02656095708087639,
+      "validation_errors": {
+        "H5": {
+          "relative_l2": 0.031324738316424856,
+          "absolute_l2": 0.09265246611994737,
+          "absolute_rms": 0.0003619236957810441,
+          "maximum_absolute": 0.0041219781042016014,
+          "reference_l2": 2.957804952240123,
+          "mean_residual": [
+            5.0851708900560945e-05,
+            -5.5811426892601314e-21
+          ]
+        },
+        "H6": {
+          "relative_l2": 0.020729921647507976,
+          "absolute_l2": 0.02900939339469358,
+          "absolute_rms": 0.00011331794294802173,
+          "maximum_absolute": 0.0004398147534357532,
+          "reference_l2": 1.399397155858566,
+          "mean_residual": [
+            -1.57901403322839e-05,
+            7.25321074935365e-22
+          ]
+        }
+      },
+      "training_elapsed_seconds": 4.421595399995567
+    },
+    {
+      "stage": "lbfgs",
+      "update": 4000,
+      "batch_normalized_mse": null,
+      "validation_score": 0.01615157793258052,
+      "validation_errors": {
+        "H5": {
+          "relative_l2": 0.019710223074665956,
+          "absolute_l2": 0.05829899542000451,
+          "absolute_rms": 0.0002277304508593928,
+          "maximum_absolute": 0.002712801473538885,
+          "reference_l2": 2.957804952240123,
+          "mean_residual": [
+            2.212585963177131e-05,
+            -5.5811426892601314e-21
+          ]
+        },
+        "H6": {
+          "relative_l2": 0.011543571621094996,
+          "absolute_l2": 0.016154041295009993,
+          "absolute_rms": 6.310172380863283e-05,
+          "maximum_absolute": 0.0002919912055367284,
+          "reference_l2": 1.399397155858566,
+          "mean_residual": [
+            -2.180774397530179e-05,
+            7.25321074935365e-22
+          ]
+        }
+      },
+      "training_elapsed_seconds": 5.037193199998001
+    }
+  ],
+  "cases": {
+    "H1": {
+      "neural": {
+        "relative_l2": 0.012500648879969916,
+        "absolute_l2": 0.010412332872327353,
+        "absolute_rms": 4.06731752825287e-05,
+        "maximum_absolute": 0.00023461882506337593,
+        "reference_l2": 0.8329433913635699,
+        "mean_residual": [
+          -8.697992426248784e-06,
+          1.166970898553326e-21
+        ]
+      },
+      "distilled": {
+        "relative_l2": 0.0034638163189095873,
+        "absolute_l2": 0.002885162911733028,
+        "absolute_rms": 1.127016762395715e-05,
+        "maximum_absolute": 7.54777506779599e-05,
+        "reference_l2": 0.8329433913635699,
+        "mean_residual": [
+          3.1553557683109246e-06,
+          1.166970898553326e-21
+        ]
+      },
+      "source_FD": {
+        "relative_l2": 0.001017515203304307,
+        "absolute_l2": 0.0008475325642042817,
+        "absolute_rms": 3.3106740789229776e-06,
+        "maximum_absolute": 1.8249614222237004e-05,
+        "reference_l2": 0.8329433913635699,
+        "mean_residual": [
+          3.73327619765551e-08,
+          1.166970898553326e-21
+        ]
+      },
+      "coefficient_diagnostics": [
+        {
+          "channel": 0,
+          "relative_l2": 0.23886839862744458,
+          "absolute_rms": 0.010384553474832924,
+          "maximum_absolute": 0.03486709202303147,
+          "source_rms": 0.043473952747635644,
+          "learned_rms": 0.04110978872777241,
+          "response_contribution_error": 0.0025455970618534656
+        },
+        {
+          "channel": 1,
+          "relative_l2": 0.06235380642550332,
+          "absolute_rms": 0.0025191210429278297,
+          "maximum_absolute": 0.0075019046316197185,
+          "source_rms": 0.04040043723613774,
+          "learned_rms": 0.04178181418895414,
+          "response_contribution_error": 0.01110505751237695
+        },
+        {
+          "channel": 2,
+          "relative_l2": 0.005102712345286038,
+          "absolute_rms": 0.005102712345286037,
+          "maximum_absolute": 0.013623539993755096,
+          "source_rms": 1.0,
+          "learned_rms": 1.0001719115107859,
+          "response_contribution_error": 0.0067525931273946195
+        },
+        {
+          "channel": 3,
+          "relative_l2": null,
+          "absolute_rms": 0.0028986370512781743,
+          "maximum_absolute": 0.007768285843358336,
+          "source_rms": 0.0,
+          "learned_rms": 0.0028986370512781743,
+          "response_contribution_error": 0.0036041821908695086
+        }
+      ]
+    },
+    "H2": {
+      "neural": {
+        "relative_l2": 0.0024152867037169705,
+        "absolute_l2": 0.009843863604127267,
+        "absolute_rms": 3.845259220362215e-05,
+        "maximum_absolute": 0.0002930477247009896,
+        "reference_l2": 4.075650144961339,
+        "mean_residual": [
+          -1.6717111441133612e-06,
+          3.910108604932304e-21
+        ]
+      },
+      "distilled": {
+        "relative_l2": 0.004037446376837873,
+        "absolute_l2": 0.01645521891103291,
+        "absolute_rms": 6.427819887122222e-05,
+        "maximum_absolute": 0.0006031145190683457,
+        "reference_l2": 4.075650144961339,
+        "mean_residual": [
+          -5.215438109212161e-06,
+          3.910108604932304e-21
+        ]
+      },
+      "source_FD": {
+        "relative_l2": 0.002170200902341615,
+        "absolute_l2": 0.008844979622223833,
+        "absolute_rms": 3.4550701649311846e-05,
+        "maximum_absolute": 0.00033840212315593143,
+        "reference_l2": 4.075650144961339,
+        "mean_residual": [
+          -1.2292715914181944e-07,
+          3.910108604932304e-21
+        ]
+      },
+      "coefficient_diagnostics": [
+        {
+          "channel": 0,
+          "relative_l2": 0.20668291682501472,
+          "absolute_rms": 0.007783816882973971,
+          "maximum_absolute": 0.023480120599607447,
+          "source_rms": 0.03766066882810656,
+          "learned_rms": 0.03875178866528272,
+          "response_contribution_error": 0.002090471808022872
+        },
+        {
+          "channel": 1,
+          "relative_l2": 0.0967528852985456,
+          "absolute_rms": 0.002999689420675588,
+          "maximum_absolute": 0.010183966133653556,
+          "source_rms": 0.031003617219471993,
+          "learned_rms": 0.029808556779756145,
+          "response_contribution_error": 0.002216331685100101
+        },
+        {
+          "channel": 2,
+          "relative_l2": 0.011611026707387945,
+          "absolute_rms": 0.011611026707387949,
+          "maximum_absolute": 0.0293708268296341,
+          "source_rms": 1.0,
+          "learned_rms": 0.9947701674651435,
+          "response_contribution_error": 0.004147563199000715
+        },
+        {
+          "channel": 3,
+          "relative_l2": null,
+          "absolute_rms": 0.006990265752201291,
+          "maximum_absolute": 0.021752299984951682,
+          "source_rms": 0.0,
+          "learned_rms": 0.006990265752201291,
+          "response_contribution_error": 0.002957231368177919
+        }
+      ]
+    },
+    "H3": {
+      "neural": {
+        "relative_l2": 0.005228167835853512,
+        "absolute_l2": 0.0070338014422778004,
+        "absolute_rms": 2.747578688389767e-05,
+        "maximum_absolute": 0.00015036225174177957,
+        "reference_l2": 1.3453664195785164,
+        "mean_residual": [
+          3.2044166292787347e-06,
+          4.1478196334647304e-21
+        ]
+      },
+      "distilled": {
+        "relative_l2": 0.003490235905040504,
+        "absolute_l2": 0.004695646183048726,
+        "absolute_rms": 1.8342367902534102e-05,
+        "maximum_absolute": 0.00012041330900706623,
+        "reference_l2": 1.3453664195785164,
+        "mean_residual": [
+          -2.9037910056381965e-06,
+          4.1478196334647304e-21
+        ]
+      },
+      "source_FD": {
+        "relative_l2": 0.0008711421950684442,
+        "absolute_l2": 0.0011720054559230023,
+        "absolute_rms": 4.578146312199225e-06,
+        "maximum_absolute": 2.2844308727322515e-05,
+        "reference_l2": 1.3453664195785164,
+        "mean_residual": [
+          -9.205772175302101e-09,
+          4.1478196334647304e-21
+        ]
+      },
+      "coefficient_diagnostics": [
+        {
+          "channel": 0,
+          "relative_l2": 0.2593265165044317,
+          "absolute_rms": 0.007702324612612214,
+          "maximum_absolute": 0.022487961598244344,
+          "source_rms": 0.02970126123789808,
+          "learned_rms": 0.02780833610876008,
+          "response_contribution_error": 0.002973804556326434
+        },
+        {
+          "channel": 1,
+          "relative_l2": 0.08374469538383374,
+          "absolute_rms": 0.003164142668920841,
+          "maximum_absolute": 0.011083586709442567,
+          "source_rms": 0.0377832011259743,
+          "learned_rms": 0.036360197162004844,
+          "response_contribution_error": 0.004395542636703427
+        },
+        {
+          "channel": 2,
+          "relative_l2": 0.003406534473308394,
+          "absolute_rms": 0.003406534473308394,
+          "maximum_absolute": 0.011747978339052279,
+          "source_rms": 1.0,
+          "learned_rms": 0.9994735735248719,
+          "response_contribution_error": 0.0021872823797917753
+        },
+        {
+          "channel": 3,
+          "relative_l2": null,
+          "absolute_rms": 0.002742150578161165,
+          "maximum_absolute": 0.008107993377002735,
+          "source_rms": 0.0,
+          "learned_rms": 0.002742150578161165,
+          "response_contribution_error": 0.002018322810695024
+        }
+      ]
+    },
+    "H4": {
+      "neural": {
+        "relative_l2": 0.00409347829767595,
+        "absolute_l2": 0.008414265176017904,
+        "absolute_rms": 3.2868223343819944e-05,
+        "maximum_absolute": 0.00013387113385323474,
+        "reference_l2": 2.0555294456538484,
+        "mean_residual": [
+          1.677038482364571e-06,
+          3.401961214883322e-21
+        ]
+      },
+      "distilled": {
+        "relative_l2": 0.0028671454397081646,
+        "absolute_l2": 0.005893501876292283,
+        "absolute_rms": 2.3021491704266735e-05,
+        "maximum_absolute": 9.95640272029863e-05,
+        "reference_l2": 2.0555294456538484,
+        "mean_residual": [
+          2.059946029232438e-07,
+          3.401961214883322e-21
+        ]
+      },
+      "source_FD": {
+        "relative_l2": 0.0011530645042339244,
+        "absolute_l2": 0.002370158041191088,
+        "absolute_rms": 9.25842984840269e-06,
+        "maximum_absolute": 5.438732170700428e-05,
+        "reference_l2": 2.0555294456538484,
+        "mean_residual": [
+          -3.4214751029887944e-09,
+          3.401961214883322e-21
+        ]
+      },
+      "coefficient_diagnostics": [
+        {
+          "channel": 0,
+          "relative_l2": 0.16633797496525365,
+          "absolute_rms": 0.005038082404629751,
+          "maximum_absolute": 0.01675727766702162,
+          "source_rms": 0.030288227361684284,
+          "learned_rms": 0.028377911634980376,
+          "response_contribution_error": 0.0023488961238509183
+        },
+        {
+          "channel": 1,
+          "relative_l2": 0.07876323418652838,
+          "absolute_rms": 0.0018887728655585276,
+          "maximum_absolute": 0.005897242885865687,
+          "source_rms": 0.023980387360497474,
+          "learned_rms": 0.024061204681695817,
+          "response_contribution_error": 0.003018412324060869
+        },
+        {
+          "channel": 2,
+          "relative_l2": 0.006600659552299593,
+          "absolute_rms": 0.006600659552299596,
+          "maximum_absolute": 0.02019358084759093,
+          "source_rms": 1.0,
+          "learned_rms": 0.9979207433716567,
+          "response_contribution_error": 0.0037717299355881882
+        },
+        {
+          "channel": 3,
+          "relative_l2": null,
+          "absolute_rms": 0.004395200187621055,
+          "maximum_absolute": 0.018874245776654912,
+          "source_rms": 0.0,
+          "learned_rms": 0.004395200187621055,
+          "response_contribution_error": 0.004265664043510251
+        }
+      ]
+    },
+    "H5": {
+      "neural": {
+        "relative_l2": 0.019710223074665956,
+        "absolute_l2": 0.05829899542000451,
+        "absolute_rms": 0.0002277304508593928,
+        "maximum_absolute": 0.002712801473538885,
+        "reference_l2": 2.957804952240123,
+        "mean_residual": [
+          2.212585963177131e-05,
+          -5.5811426892601314e-21
+        ]
+      },
+      "distilled": {
+        "relative_l2": 0.003529894880828258,
+        "absolute_l2": 0.01044074055940088,
+        "absolute_rms": 4.0784142810159756e-05,
+        "maximum_absolute": 0.00038515707489382434,
+        "reference_l2": 2.957804952240123,
+        "mean_residual": [
+          1.5907579444199117e-06,
+          -5.5811426892601314e-21
+        ]
+      },
+      "source_FD": {
+        "relative_l2": 0.001749735878382149,
+        "absolute_l2": 0.005175377446190942,
+        "absolute_rms": 2.0216318149183374e-05,
+        "maximum_absolute": 0.00017802329411109596,
+        "reference_l2": 2.957804952240123,
+        "mean_residual": [
+          2.4710930236687157e-07,
+          -5.5811426892601314e-21
+        ]
+      },
+      "coefficient_diagnostics": [
+        {
+          "channel": 0,
+          "relative_l2": 0.24638717222013568,
+          "absolute_rms": 0.007587425525523354,
+          "maximum_absolute": 0.0231438006640646,
+          "source_rms": 0.030794726272292846,
+          "learned_rms": 0.028815117499795827,
+          "response_contribution_error": 0.001810537858895482
+        },
+        {
+          "channel": 1,
+          "relative_l2": 0.07228013319509832,
+          "absolute_rms": 0.0034070903099450533,
+          "maximum_absolute": 0.021961923201890887,
+          "source_rms": 0.0471372998268922,
+          "learned_rms": 0.047432701101294966,
+          "response_contribution_error": 0.018906811832603343
+        },
+        {
+          "channel": 2,
+          "relative_l2": 0.009290649677602243,
+          "absolute_rms": 0.009290649677602245,
+          "maximum_absolute": 0.029333272134263177,
+          "source_rms": 1.0,
+          "learned_rms": 0.9981969705127255,
+          "response_contribution_error": 0.010437660016121364
+        },
+        {
+          "channel": 3,
+          "relative_l2": null,
+          "absolute_rms": 0.0036596501861786424,
+          "maximum_absolute": 0.010841245678302464,
+          "source_rms": 0.0,
+          "learned_rms": 0.0036596501861786424,
+          "response_contribution_error": 0.005001955449098101
+        }
+      ]
+    },
+    "H6": {
+      "neural": {
+        "relative_l2": 0.011543571621094996,
+        "absolute_l2": 0.016154041295009993,
+        "absolute_rms": 6.310172380863283e-05,
+        "maximum_absolute": 0.0002919912055367284,
+        "reference_l2": 1.399397155858566,
+        "mean_residual": [
+          -2.180774397530179e-05,
+          7.25321074935365e-22
+        ]
+      },
+      "distilled": {
+        "relative_l2": 0.0031162469818889187,
+        "absolute_l2": 0.004360867163408193,
+        "absolute_rms": 1.7034637357063218e-05,
+        "maximum_absolute": 6.906488742640469e-05,
+        "reference_l2": 1.399397155858566,
+        "mean_residual": [
+          -8.306150143674529e-07,
+          7.25321074935365e-22
+        ]
+      },
+      "source_FD": {
+        "relative_l2": 0.0007985993331664021,
+        "absolute_l2": 0.0011175576355036106,
+        "absolute_rms": 4.365459513685982e-06,
+        "maximum_absolute": 2.3474856864012794e-05,
+        "reference_l2": 1.399397155858566,
+        "mean_residual": [
+          -2.0063853027597038e-08,
+          7.25321074935365e-22
+        ]
+      },
+      "coefficient_diagnostics": [
+        {
+          "channel": 0,
+          "relative_l2": 0.5066619784717763,
+          "absolute_rms": 0.016249100146766032,
+          "maximum_absolute": 0.0434911753217869,
+          "source_rms": 0.03207088914739078,
+          "learned_rms": 0.03547468152626196,
+          "response_contribution_error": 0.009356151010894738
+        },
+        {
+          "channel": 1,
+          "relative_l2": 0.22988138005237518,
+          "absolute_rms": 0.005314110627265916,
+          "maximum_absolute": 0.023898164954332387,
+          "source_rms": 0.023116751022006096,
+          "learned_rms": 0.02552157132992878,
+          "response_contribution_error": 0.0035334235778098234
+        },
+        {
+          "channel": 2,
+          "relative_l2": 0.027980990528280566,
+          "absolute_rms": 0.027980990528280573,
+          "maximum_absolute": 0.08477891874257071,
+          "source_rms": 1.0,
+          "learned_rms": 0.9859902318817647,
+          "response_contribution_error": 0.013575708534316019
+        },
+        {
+          "channel": 3,
+          "relative_l2": null,
+          "absolute_rms": 0.014899151929244125,
+          "maximum_absolute": 0.041644589778855705,
+          "source_rms": 0.0,
+          "learned_rms": 0.014899151929244125,
+          "response_contribution_error": 0.011995330661349614
+        }
+      ]
+    },
+    "NN_H9": {
+      "neural": {
+        "relative_l2": 0.022317281398579282,
+        "absolute_l2": 0.01970865151078368,
+        "absolute_rms": 7.698691996399876e-05,
+        "maximum_absolute": 0.000426191604637062,
+        "reference_l2": 0.8831116639519692,
+        "mean_residual": [
+          -1.9169145524266732e-05,
+          -8.240967798318534e-21
+        ]
+      },
+      "distilled": {
+        "relative_l2": 0.0032962121143363782,
+        "absolute_l2": 0.0029109233650302375,
+        "absolute_rms": 1.1370794394649353e-05,
+        "maximum_absolute": 7.957463515290836e-05,
+        "reference_l2": 0.8831116639519692,
+        "mean_residual": [
+          2.2762078573222125e-06,
+          -8.240967798318534e-21
+        ]
+      },
+      "source_FD": {
+        "relative_l2": 0.0010966819345964254,
+        "absolute_l2": 0.0009684926080875138,
+        "absolute_rms": 3.7831742503418477e-06,
+        "maximum_absolute": 2.448482403854743e-05,
+        "reference_l2": 0.8831116639519692,
+        "mean_residual": [
+          5.278099854619622e-08,
+          -8.240967798318534e-21
+        ]
+      },
+      "coefficient_diagnostics": [
+        {
+          "channel": 0,
+          "relative_l2": 0.2392214125586315,
+          "absolute_rms": 0.006394696542547795,
+          "maximum_absolute": 0.015164285344777973,
+          "source_rms": 0.026731288282901926,
+          "learned_rms": 0.024332412963711633,
+          "response_contribution_error": 0.001625447144260631
+        },
+        {
+          "channel": 1,
+          "relative_l2": 0.09726662805624847,
+          "absolute_rms": 0.0026388856341930216,
+          "maximum_absolute": 0.007402028848184056,
+          "source_rms": 0.0271304319572688,
+          "learned_rms": 0.02851651464528196,
+          "response_contribution_error": 0.022155593735695304
+        },
+        {
+          "channel": 2,
+          "relative_l2": 0.007093570561562189,
+          "absolute_rms": 0.007093570561562188,
+          "maximum_absolute": 0.024362727340532353,
+          "source_rms": 1.0,
+          "learned_rms": 0.9988172702295064,
+          "response_contribution_error": 0.004271810622672464
+        },
+        {
+          "channel": 3,
+          "relative_l2": null,
+          "absolute_rms": 0.0032662756463272932,
+          "maximum_absolute": 0.009546379291442912,
+          "source_rms": 0.0,
+          "learned_rms": 0.0032662756463272932,
+          "response_contribution_error": 0.005559517148013559
+        }
+      ]
+    },
+    "NN_H10": {
+      "neural": {
+        "relative_l2": 0.017308594387493863,
+        "absolute_l2": 0.0391885617265757,
+        "absolute_rms": 0.00015308031924443635,
+        "maximum_absolute": 0.0017624913551448247,
+        "reference_l2": 2.2641100050788046,
+        "mean_residual": [
+          -1.9772974566165893e-05,
+          -2.383856977195399e-21
+        ]
+      },
+      "distilled": {
+        "relative_l2": 0.0033375167088397725,
+        "absolute_l2": 0.007556504972601813,
+        "absolute_rms": 2.9517597549225818e-05,
+        "maximum_absolute": 0.0002866852589310867,
+        "reference_l2": 2.2641100050788046,
+        "mean_residual": [
+          -2.2986352375345393e-06,
+          -2.383856977195399e-21
+        ]
+      },
+      "source_FD": {
+        "relative_l2": 0.001501869499910505,
+        "absolute_l2": 0.0034003977610700753,
+        "absolute_rms": 1.3282803754179997e-05,
+        "maximum_absolute": 0.0001237741604310505,
+        "reference_l2": 2.2641100050788046,
+        "mean_residual": [
+          -1.550911101685892e-07,
+          -2.383856977195399e-21
+        ]
+      },
+      "coefficient_diagnostics": [
+        {
+          "channel": 0,
+          "relative_l2": 0.16815086680253818,
+          "absolute_rms": 0.0040608563391724166,
+          "maximum_absolute": 0.013336501501070047,
+          "source_rms": 0.02415007675185603,
+          "learned_rms": 0.02582086155787152,
+          "response_contribution_error": 0.0010377870630353622
+        },
+        {
+          "channel": 1,
+          "relative_l2": 0.11744724446020512,
+          "absolute_rms": 0.004214686673589509,
+          "maximum_absolute": 0.01687677996486653,
+          "source_rms": 0.035885785937000675,
+          "learned_rms": 0.03335932192061269,
+          "response_contribution_error": 0.015943622348224284
+        },
+        {
+          "channel": 2,
+          "relative_l2": 0.009916709365408357,
+          "absolute_rms": 0.009916709365408359,
+          "maximum_absolute": 0.040785911217580684,
+          "source_rms": 1.0,
+          "learned_rms": 0.9985260301254503,
+          "response_contribution_error": 0.008116970030906803
+        },
+        {
+          "channel": 3,
+          "relative_l2": null,
+          "absolute_rms": 0.0069346616265833555,
+          "maximum_absolute": 0.02921203973460714,
+          "source_rms": 0.0,
+          "learned_rms": 0.0069346616265833555,
+          "response_contribution_error": 0.0018248056279534565
+        }
+      ]
+    }
+  },
+  "network_initializations_for_training": 1,
+  "hyperparameter_trials": 1,
+  "trained_neural_network": true,
+  "formula_used_in_loss": false,
+  "coefficient_targets_used": false,
+  "fresh_test_exposed": [
+    "NN_H9",
+    "NN_H10"
+  ],
+  "versions": {
+    "python": "3.13.1",
+    "numpy": "2.2.2",
+    "torch": "2.7.0+cpu",
+    "platform": "Windows-11-10.0.26100-SP0"
+  },
+  "threads": {
+    "torch_intra": 2,
+    "torch_inter": 1,
+    "environment": {
+      "OMP_NUM_THREADS": "2",
+      "OMP_THREAD_LIMIT": "2",
+      "OPENBLAS_NUM_THREADS": "2",
+      "MKL_NUM_THREADS": "2",
+      "VECLIB_MAXIMUM_THREADS": "2",
+      "NUMEXPR_NUM_THREADS": "2",
+      "BLIS_NUM_THREADS": "2"
+    }
+  },
+  "training_seconds": 5.04037740000058,
+  "best_validation_score": 0.01615157793258052,
+  "best_stage": "lbfgs",
+  "best_update": 4000,
+  "parameter_count": 1316,
+  "model_freeze_sha256": "9b36a74f9684ccb18b04d34f96578e435d641530c31a02c36afaf7bda04a378d",
+  "symbolic_freeze_sha256": "2926110365346827f39c5ac19513ddb02fd6f06725ff0c7836d02993c78e7716",
+  "validation_goal_met": false,
+  "fresh_test_goal_met": false,
+  "distilled_test_goal_met": true
+}

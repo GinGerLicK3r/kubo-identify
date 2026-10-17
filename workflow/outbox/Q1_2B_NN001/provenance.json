@@ -1,0 +1,145 @@
+{
+  "task_id": "Q1_2B_NN001",
+  "base_commit": "f2ce675afe1b07170bcbbd4a4144618d31c70abf",
+  "executed_source_digest": "a573a28ab890915cbe99f905ccc559b001b78ddda356f35babc6d13768e4895a",
+  "executed_source_sha256": {
+    "configs/Q1_2B_NN001.json": "ff5a568f0dba28905d6b8b4c16553edf0885789910e1152b132aa99d61690007",
+    "scripts/prepare_q1_neural.py": "0b14363109bfdbd36560699c1540829d958aadfa625815a239303bdc526fbc14",
+    "scripts/run_support.py": "6b0cdb55c6ade50e50fed29e04165c0dd4c46e01e50e7e1c2c1befac0a0528ff",
+    "scripts/run_task.py": "5d3ab5375b47467892ffbf51c281aefb49f31a7e01139684cab0bad287cab943",
+    "src/qgeom/__init__.py": "2628445fbc5753e0382b639dde96e81f3871475ffa5c84cfc1bf54371efd91bf",
+    "src/qgeom/__main__.py": "4a12456266ae43928b913533da40f02634ea6c8851e1051a929a9a212f14519d",
+    "src/qgeom/evidence.py": "2d71a0e8c5436bf26c75df5146d1975230d4211f214cf6289e81f2eff3938870",
+    "src/qgeom/geometry.py": "9005bf3bf79209ef3ad1c425e7d66689632c8568a8e54032b109d540d684ee8f",
+    "src/qgeom/physics.py": "12781c3bdb4c93eb43b9f1fc9e82c9df3981e90285f9698927b206d509e96648",
+    "src/qgeom/q1_diagnostic.py": "5634e2f3dddf293626b3d89f862afb80817b4e15bf426b7d120f4d2a190fc1e6",
+    "src/qgeom/q1_discovery.py": "2c0cf482a01b6e6ea042c6a4603d33add2ae8e41e3b8d1cfa0be62aa2b6a34e9",
+    "src/qgeom/q1_discovery_fit.py": "0bc859386c90eeeab296f018d253531ff7cce9926d3e946c9efb5a205d726933",
+    "src/qgeom/q1_discovery_geometry.py": "8aa522da1c2a56b56cec872eef81c9a4c5919f304e5e417530c99ee216f00ff0",
+    "src/qgeom/q1_discovery_model.py": "bfccb957bcd9efde8120c98dc0b175ef81c2d8ba289aed9993416ca00470e9d0",
+    "src/qgeom/q1_discovery_post.py": "a4f248479f43ed953236bc288876d901e39924d21d241efbb0ea939e0e910cba",
+    "src/qgeom/q1_evaluate.py": "d1a27a80d4c2661fb5649f69f9276044a1ab4388d77686d3b103c8cd8997d7e0",
+    "src/qgeom/q1_finaltest.py": "0d6f4e6a068e87e42b022f39c932248cba25004076dbc3a545dda686b1b3e193",
+    "src/qgeom/q1_fit.py": "4b0b66ba3038573aa3e3b8e32f0c1da9e7980a08bf4004c97ece8ab9b50bb845",
+    "src/qgeom/q1_fit_evaluate.py": "021cd47c508112af921f812819a35722904e7f389478ea5fd713bbca564b944a",
+    "src/qgeom/q1_geometry.py": "97594d6dcf48e326d3406fecdb0d693be93b513345d9b6affe41c850de0afe3d",
+    "src/qgeom/q1_kernel.py": "32e22a850e563d36ee5daa16c49017099f89adb374120cddbebdee8501273539",
+    "src/qgeom/q1_neural.py": "3a98d4f7c57966c537cbade171d3038bb5f1ad6362522a3cbb0c37c9d3541a26",
+    "src/qgeom/q1_neural_data.py": "23da9ff3d80eff8ddab84d3ca9e08352e6528dfd5c279755b6239475d0fa00e0",
+    "src/qgeom/q1_neural_model.py": "aa1c88f1aed635ff787fa664af7ef660cb5ef3e1d496714cfb5c07536c8fb6b2",
+    "src/qgeom/q1_neural_post.py": "9794a641a6da7283b2e83439f2414ab4934d99339e1c87d6d2219386a2eb26f0",
+    "src/qgeom/q1_refinement.py": "49b32e83d980694efbd7690c04f771b62fc39071f6098cd3c5d3924782989caa",
+    "src/qgeom/q1_transfer.py": "4ce007031db50f55037571bf6e9c2d3aa006599cfafa135660c7e97bb0f791ce",
+    "src/qgeom/q1_transfer_diagnostic.py": "2f2ebbcf1d896d542648cb774198c1361b151770f715d07906062b737eae1424",
+    "src/qgeom/q1_transfer_model.py": "f705f5f46775433b46f86eaa6bb4602d7cb3ad877fcc4891e8a7ae674ed67a97",
+    "tests/test_q1_neural.py": "322aa44b8c2302adab7cdb8eb769e8ff6bfa359460dd3d6c2e3b9c59ac1b1cd9",
+    "workflow/inbox/Q1_2B_NN001.md": "16c5f4caa22c147c855b59a6a1b176a59ec66b20fc9cc162986d973bbaacda8d"
+  },
+  "source_changed_after_execution": false,
+  "input_sha256": {
+    "configs/Q1_2B_T005.json": "78b37be1649c58f1ba95438884d6da3f88ee11ed81c8e9d25b635c38a5179731",
+    "workflow/outbox/Q1_2B_T005/SELECTION_FREEZE.json": "8c04c93c1523cf8f651d6ea887e4efd66116d21ff2bf04a6a8b368fd8ceab4b4",
+    "workflow/outbox/Q1_2B_T005/metrics.json": "339024f169ffd7994ab634c946bde51c1eea425443b45844d4030844bc828147",
+    "workflow/outbox/Q1_2B_T005/witnesses/H1.npz": "3014a0f9985eb17944b6f491fb51a5dce41803daffc6d8dbc43a6fc2efd3525f",
+    "workflow/outbox/Q1_2B_T005/witnesses/H2.npz": "c59a93b40a322bf411d18fa20c2a87fe50fe5f469cd46f3b2f1beb359fb1e95f",
+    "workflow/outbox/Q1_2B_T005/witnesses/H3.npz": "de6dd1ac1d440fff355d1fe23df83e48b1d623cafbfdaf651854d8f63aed8e50",
+    "workflow/outbox/Q1_2B_T005/witnesses/H4.npz": "09954fcfeb26f4d99e24dfcdb01a849a0ded304ec9749c2417b88c78096386f5",
+    "workflow/outbox/Q1_2B_T005/witnesses/H5.npz": "7d6c186b8959d07460ba7247fc516a3c181017b8be233866e546f1687cd2caf6",
+    "workflow/outbox/Q1_2B_T005/witnesses/H6.npz": "6335389f84fcb3bd276b445461a2741ecd9bf7a3f4b79c60f69e131c475b7060"
+  },
+  "historical_evidence_unchanged": true,
+  "changed_files": [
+    {
+      "path": "AGENTS.md",
+      "change": "modified",
+      "sha256_before": "b57e24b27acb17d0095e6595d9147254cee46844faf314370a1455c2c29806f8",
+      "sha256_after": "aca39ef9429983d54cca8d547755b0d5c49b6941bdbbbeebce94927816214b52"
+    },
+    {
+      "path": "README.md",
+      "change": "modified",
+      "sha256_before": "7c57b179ad006005e60b664dbbc83721c2d15504c47d9ced13015da06ac0a47f",
+      "sha256_after": "3a3fd2fb5a2007a7035fb4b365425e64bd8f09f7707c118fb4d5147adc521ade"
+    },
+    {
+      "path": "pyproject.toml",
+      "change": "modified",
+      "sha256_before": "8c1318456cc17066589baa5cc1466100499bd730e451967515b6fd523a6c7e83",
+      "sha256_after": "00e132cd6fdd3511c01c0d85e1e0211a5e686d5be14f4fa144af8c7fea071ce9"
+    },
+    {
+      "path": "scripts/run_task.py",
+      "change": "modified",
+      "sha256_before": "b9ebd6293cc5f24357cd614ed59988ffd65ac346e1f4d8dfb85d5542f1a34cec",
+      "sha256_after": "5d3ab5375b47467892ffbf51c281aefb49f31a7e01139684cab0bad287cab943"
+    },
+    {
+      "path": "src/qgeom/q1_neural.py",
+      "change": "added",
+      "sha256_before": null,
+      "sha256_after": "3a98d4f7c57966c537cbade171d3038bb5f1ad6362522a3cbb0c37c9d3541a26"
+    },
+    {
+      "path": "src/qgeom/q1_neural_model.py",
+      "change": "added",
+      "sha256_before": null,
+      "sha256_after": "aa1c88f1aed635ff787fa664af7ef660cb5ef3e1d496714cfb5c07536c8fb6b2"
+    },
+    {
+      "path": "src/qgeom/q1_neural_data.py",
+      "change": "added",
+      "sha256_before": null,
+      "sha256_after": "23da9ff3d80eff8ddab84d3ca9e08352e6528dfd5c279755b6239475d0fa00e0"
+    },
+    {
+      "path": "src/qgeom/q1_neural_post.py",
+      "change": "added",
+      "sha256_before": null,
+      "sha256_after": "9794a641a6da7283b2e83439f2414ab4934d99339e1c87d6d2219386a2eb26f0"
+    },
+    {
+      "path": "tests/test_q1_neural.py",
+      "change": "added",
+      "sha256_before": null,
+      "sha256_after": "322aa44b8c2302adab7cdb8eb769e8ff6bfa359460dd3d6c2e3b9c59ac1b1cd9"
+    },
+    {
+      "path": "scripts/prepare_q1_neural.py",
+      "change": "added",
+      "sha256_before": null,
+      "sha256_after": "0b14363109bfdbd36560699c1540829d958aadfa625815a239303bdc526fbc14"
+    },
+    {
+      "path": "scripts/package_q1_neural.py",
+      "change": "added",
+      "sha256_before": null,
+      "sha256_after": "0394e6ddc1c1e0ee4a18571ccc98f8c54eb9d7c44c861bad2da1460426ec079c"
+    },
+    {
+      "path": "configs/Q1_2B_NN001.json",
+      "change": "added",
+      "sha256_before": null,
+      "sha256_after": "ff5a568f0dba28905d6b8b4c16553edf0885789910e1152b132aa99d61690007"
+    },
+    {
+      "path": "workflow/inbox/Q1_2B_NN001.md",
+      "change": "added",
+      "sha256_before": null,
+      "sha256_after": "16c5f4caa22c147c855b59a6a1b176a59ec66b20fc9cc162986d973bbaacda8d"
+    },
+    {
+      "path": "docs/NEURAL_PILOT.md",
+      "change": "added",
+      "sha256_before": null,
+      "sha256_after": "126d9903ef765f1d70a9f25050015687473694c30c9809573ab512711325e1bb"
+    }
+  ],
+  "prior_ledger_prefix_preserved": true,
+  "paired_ledger_commands": 26,
+  "weights_sha256": "ff70f04c32a24a3a98c821c7c8762b9906ba185121b122116323426ecbc20404",
+  "model_freeze_sha256": "9b36a74f9684ccb18b04d34f96578e435d641530c31a02c36afaf7bda04a378d",
+  "symbolic_freeze_sha256": "2926110365346827f39c5ac19513ddb02fd6f06725ff0c7836d02993c78e7716",
+  "exposure_sha256": "dbb6864991098f0818f1e3f62e30d2aa2e810dca7c5a16200322a2d0f55e8e59",
+  "plots_visually_inspected": true,
+  "ai_usage": "unavailable"
+}

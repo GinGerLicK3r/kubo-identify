@@ -1,0 +1,108 @@
+{
+  "models": [
+    {
+      "id": "M1",
+      "cx": 0.25,
+      "cy": -0.15,
+      "ax": 1.0,
+      "ay": 0.85,
+      "m": 3.0,
+      "bx": 0.9,
+      "by": 1.0,
+      "role": "train"
+    },
+    {
+      "id": "M2",
+      "cx": -0.2,
+      "cy": 0.3,
+      "ax": 0.8,
+      "ay": 1.15,
+      "m": 3.2,
+      "bx": 1.05,
+      "by": 0.8,
+      "role": "train"
+    },
+    {
+      "id": "M3",
+      "cx": 0.35,
+      "cy": 0.1,
+      "ax": 1.1,
+      "ay": 0.75,
+      "m": 3.4,
+      "bx": 0.85,
+      "by": 1.1,
+      "role": "train"
+    },
+    {
+      "id": "M4",
+      "cx": -0.3,
+      "cy": -0.22,
+      "ax": 0.9,
+      "ay": 1.05,
+      "m": 3.1,
+      "bx": 0.95,
+      "by": 0.9,
+      "role": "validation"
+    },
+    {
+      "id": "M5",
+      "cx": 0.15,
+      "cy": 0.32,
+      "ax": 1.2,
+      "ay": 0.9,
+      "m": 3.5,
+      "bx": 1.0,
+      "by": 0.85,
+      "role": "final_test"
+    },
+    {
+      "id": "M6",
+      "cx": -0.35,
+      "cy": 0.18,
+      "ax": 0.78,
+      "ay": 1.22,
+      "m": 3.3,
+      "bx": 0.88,
+      "by": 1.02,
+      "role": "final_test"
+    }
+  ],
+  "conditions": [
+    {
+      "id": "G0.18_U-1.5",
+      "temperature": 0.15,
+      "gamma": 0.18,
+      "chemical_potential": -1.5
+    },
+    {
+      "id": "G0.18_U0.0",
+      "temperature": 0.15,
+      "gamma": 0.18,
+      "chemical_potential": 0.0
+    },
+    {
+      "id": "G0.18_U1.7",
+      "temperature": 0.15,
+      "gamma": 0.18,
+      "chemical_potential": 1.7
+    },
+    {
+      "id": "G0.4_U-1.5",
+      "temperature": 0.15,
+      "gamma": 0.4,
+      "chemical_potential": -1.5
+    },
+    {
+      "id": "G0.4_U0.0",
+      "temperature": 0.15,
+      "gamma": 0.4,
+      "chemical_potential": 0.0
+    },
+    {
+      "id": "G0.4_U1.7",
+      "temperature": 0.15,
+      "gamma": 0.4,
+      "chemical_potential": 1.7
+    }
+  ]
+}

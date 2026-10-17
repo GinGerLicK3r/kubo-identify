@@ -1,0 +1,35 @@
+{
+  "task_id": "MITS_DC_T002",
+  "completed_stages": [
+    "preflight"
+  ],
+  "checks": [],
+  "required_failures": [],
+  "metric_checks": [],
+  "nonmetric_checks": [],
+  "blocks": {},
+  "events": [
+    {
+      "utc": "2026-10-17T18:40:25.458936+00:00",
+      "event": "SOURCE_AND_CONFIGURATION_FROZEN",
+      "stage": "preflight",
+      "source_manifest_sha256": "a74c699483094bf2c4c28215c0655584f6583ceab3de3fd1c030fae2cc62dbf5"
+    },
+    {
+      "utc": "2026-10-17T18:40:25.465310+00:00",
+      "event": "PARENT_PROVENANCE_VERIFIED",
+      "stage": "preflight",
+      "cached_blocks": 36,
+      "raw_label_regeneration": false
+    }
+  ],
+  "raw_label_evaluations": 0,
+  "source_answer_comparison": false,
+  "backend": "spectral_projector",
+  "geometry_version": "spectral_projector_v1",
+  "versions": {
+    "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+    "numpy": "2.2.2",
+    "platform": "Windows-11-10.0.26200-SP0"
+  }
+}

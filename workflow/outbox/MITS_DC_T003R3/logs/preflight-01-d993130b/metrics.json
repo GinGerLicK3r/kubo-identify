@@ -1,0 +1,809 @@
+{
+  "task_id": "MITS_DC_T003R3",
+  "status": "RUNNING",
+  "completed_stages": [
+    "preflight"
+  ],
+  "checks": [
+    {
+      "stage": "preflight",
+      "name": "spectrum_only_coverage",
+      "passed": true,
+      "model": "M9"
+    },
+    {
+      "stage": "preflight",
+      "name": "spectrum_only_coverage",
+      "passed": true,
+      "model": "M10"
+    },
+    {
+      "stage": "preflight",
+      "name": "all_final_spectra_supported",
+      "passed": true
+    }
+  ],
+  "required_failures": [],
+  "events": [
+    {
+      "utc": "2026-10-17T20:35:49.281076+00:00",
+      "event": "SOURCE_CONFIGURATION_FROZEN",
+      "stage": "preflight",
+      "sha256": "4357e9470a9babf9c203e012f46ec24fb7a2967cf554a2ce19219b3ce94926d0"
+    },
+    {
+      "utc": "2026-10-17T20:35:49.464986+00:00",
+      "event": "ALL_CONTINUOUS_POINTS_FROZEN",
+      "stage": "preflight",
+      "sha256": "fedcbeff09bf79354e085b58f3b49e5fb8756094d6f686a27ee3320a76baea06",
+      "points": 826
+    },
+    {
+      "utc": "2026-10-17T20:35:49.477077+00:00",
+      "event": "SPECTRUM_ONLY_DOMAIN_CHECK_START",
+      "stage": "preflight",
+      "model": "M9"
+    },
+    {
+      "utc": "2026-10-17T20:35:49.551316+00:00",
+      "event": "SPECTRUM_ONLY_DOMAIN_CHECK_START",
+      "stage": "preflight",
+      "model": "M10"
+    }
+  ],
+  "tomography_checks": [],
+  "candidate_records": [],
+  "selection": [],
+  "spectral_final_metrics": [],
+  "response_errors": [],
+  "blocks": {},
+  "new_local_labels": 0,
+  "new_global_blocks": 0,
+  "reused_tomography_points": 0,
+  "source_answer_used": false,
+  "source_blind_claim": false,
+  "spectrum_only_checks": [
+    {
+      "model": "M9",
+      "mu": -1.5,
+      "coefficient": "C_plus",
+      "passed": true,
+      "nearest": {
+        "rows": 4096,
+        "median": 0.005597864889617776,
+        "q95": 0.009972732887310043,
+        "maximum": 0.010414134833243827,
+        "units": "normalized_warped_Euclidean",
+        "threshold": null
+      },
+      "raw_ranges": {
+        "xi_plus": [
+          3.8600000000000003,
+          6.84
+        ],
+        "xi_minus": [
+          -4.779999999999996,
+          0.07999999999999985
+        ]
+      }
+    },
+    {
+      "model": "M9",
+      "mu": -1.5,
+      "coefficient": "C_minus",
+      "passed": true,
+      "nearest": {
+        "rows": 4096,
+        "median": 0.005165114306321189,
+        "q95": 0.009775110643265028,
+        "maximum": 0.01041218519102495,
+        "units": "normalized_warped_Euclidean",
+        "threshold": null
+      },
+      "raw_ranges": {
+        "xi_plus": [
+          3.8600000000000003,
+          6.84
+        ],
+        "xi_minus": [
+          -4.779999999999996,
+          0.07999999999999985
+        ]
+      }
+    },
+    {
+      "model": "M9",
+      "mu": -1.5,
+      "coefficient": "C_g",
+      "passed": true,
+      "nearest": {
+        "rows": 4096,
+        "median": 0.016529626629001586,
+        "q95": 0.02739490840237975,
+        "maximum": 0.03065714030240634,
+        "units": "normalized_warped_Euclidean",
+        "threshold": null
+      },
+      "raw_ranges": {
+        "xi_plus": [
+          3.8600000000000003,
+          6.84
+        ],
+        "xi_minus": [
+          -4.779999999999996,
+          0.07999999999999985
+        ]
+      }
+    },
+    {
+      "model": "M9",
+      "mu": -0.8,
+      "coefficient": "C_plus",
+      "passed": true,
+      "nearest": {
+        "rows": 4096,
+        "median": 0.005161075448251062,
+        "q95": 0.009933195833889547,
+        "maximum": 0.010415594195529176,
+        "units": "normalized_warped_Euclidean",
+        "threshold": null
+      },
+      "raw_ranges": {
+        "xi_plus": [
+          3.16,
+          6.14
+        ],
+        "xi_minus": [
+          -5.479999999999996,
+          -0.6200000000000001
+        ]
+      }
+    },
+    {
+      "model": "M9",
+      "mu": -0.8,
+      "coefficient": "C_minus",
+      "passed": true,
+      "nearest": {
+        "rows": 4096,
+        "median": 0.004949054888842629,
+        "q95": 0.00988455802883087,
+        "maximum": 0.010389434110844226,
+        "units": "normalized_warped_Euclidean",
+        "threshold": null
+      },
+      "raw_ranges": {
+        "xi_plus": [
+          3.16,
+          6.14
+        ],
+        "xi_minus": [
+          -5.479999999999996,
+          -0.6200000000000001
+        ]
+      }
+    },
+    {
+      "model": "M9",
+      "mu": -0.8,
+      "coefficient": "C_g",
+      "passed": true,
+      "nearest": {
+        "rows": 4096,
+        "median": 0.01849489275906682,
+        "q95": 0.03201702694191121,
+        "maximum": 0.036687478285981054,
+        "units": "normalized_warped_Euclidean",
+        "threshold": null
+      },
+      "raw_ranges": {
+        "xi_plus": [
+          3.16,
+          6.14
+        ],
+        "xi_minus": [
+          -5.479999999999996,
+          -0.6200000000000001
+        ]
+      }
+    },
+    {
+      "model": "M9",
+      "mu": 0.0,
+      "coefficient": "C_plus",
+      "passed": true,
+      "nearest": {
+        "rows": 4096,
+        "median": 0.005070180361142151,
+        "q95": 0.009930969292886727,
+        "maximum": 0.010376391743859736,
+        "units": "normalized_warped_Euclidean",
+        "threshold": null
+      },
+      "raw_ranges": {
+        "xi_plus": [
+          2.3600000000000003,
+          5.34
+        ],
+        "xi_minus": [
+          -6.279999999999996,
+          -1.4200000000000002
+        ]
+      }
+    },
+    {
+      "model": "M9",
+      "mu": 0.0,
+      "coefficient": "C_minus",
+      "passed": true,
+      "nearest": {
+        "rows": 4096,
+        "median": 0.0050666914586325745,
+        "q95": 0.009905193460291839,
+        "maximum": 0.010387070510620683,
+        "units": "normalized_warped_Euclidean",
+        "threshold": null
+      },
+      "raw_ranges": {
+        "xi_plus": [
+          2.3600000000000003,
+          5.34
+        ],
+        "xi_minus": [
+          -6.279999999999996,
+          -1.4200000000000002
+        ]
+      }
+    },
+    {
+      "model": "M9",
+      "mu": 0.0,
+      "coefficient": "C_g",
+      "passed": true,
+      "nearest": {
+        "rows": 4096,
+        "median": 0.0153587365321458,
+        "q95": 0.026510233393188788,
+        "maximum": 0.029485868756189405,
+        "units": "normalized_warped_Euclidean",
+        "threshold": null
+      },
+      "raw_ranges": {
+        "xi_plus": [
+          2.3600000000000003,
+          5.34
+        ],
+        "xi_minus": [
+          -6.279999999999996,
+          -1.4200000000000002
+        ]
+      }
+    },
+    {
+      "model": "M9",
+      "mu": 0.8,
+      "coefficient": "C_plus",
+      "passed": true,
+      "nearest": {
+        "rows": 4096,
+        "median": 0.005075888361054215,
+        "q95": 0.00989411069706192,
+        "maximum": 0.010398605428479368,
+        "units": "normalized_warped_Euclidean",
+        "threshold": null
+      },
+      "raw_ranges": {
+        "xi_plus": [
+          1.5600000000000003,
+          4.54
+        ],
+        "xi_minus": [
+          -7.079999999999996,
+          -2.22
+        ]
+      }
+    },
+    {
+      "model": "M9",
+      "mu": 0.8,
+      "coefficient": "C_minus",
+      "passed": true,
+      "nearest": {
+        "rows": 4096,
+        "median": 0.005388303605874584,
+        "q95": 0.009889865159165317,
+        "maximum": 0.010412642286998133,
+        "units": "normalized_warped_Euclidean",
+        "threshold": null
+      },
+      "raw_ranges": {
+        "xi_plus": [
+          1.5600000000000003,
+          4.54
+        ],
+        "xi_minus": [
+          -7.079999999999996,
+          -2.22
+        ]
+      }
+    },
+    {
+      "model": "M9",
+      "mu": 0.8,
+      "coefficient": "C_g",
+      "passed": true,
+      "nearest": {
+        "rows": 4096,
+        "median": 0.013590072768099905,
+        "q95": 0.027816320333301017,
+        "maximum": 0.033664064809824396,
+        "units": "normalized_warped_Euclidean",
+        "threshold": null
+      },
+      "raw_ranges": {
+        "xi_plus": [
+          1.5600000000000003,
+          4.54
+        ],
+        "xi_minus": [
+          -7.079999999999996,
+          -2.22
+        ]
+      }
+    },
+    {
+      "model": "M9",
+      "mu": 1.7,
+      "coefficient": "C_plus",
+      "passed": true,
+      "nearest": {
+        "rows": 4096,
+        "median": 0.005502135460477953,
+        "q95": 0.009987802230605913,
+        "maximum": 0.01041174399042899,
+        "units": "normalized_warped_Euclidean",
+        "threshold": null
+      },
+      "raw_ranges": {
+        "xi_plus": [
+          0.6600000000000004,
+          3.6399999999999997
+        ],
+        "xi_minus": [
+          -7.979999999999996,
+          -3.12
+        ]
+      }
+    },
+    {
+      "model": "M9",
+      "mu": 1.7,
+      "coefficient": "C_minus",
+      "passed": true,
+      "nearest": {
+        "rows": 4096,
+        "median": 0.005410971672388168,
+        "q95": 0.009951614187578804,
+        "maximum": 0.010415029766100668,
+        "units": "normalized_warped_Euclidean",
+        "threshold": null
+      },
+      "raw_ranges": {
+        "xi_plus": [
+          0.6600000000000004,
+          3.6399999999999997
+        ],
+        "xi_minus": [
+          -7.979999999999996,
+          -3.12
+        ]
+      }
+    },
+    {
+      "model": "M9",
+      "mu": 1.7,
+      "coefficient": "C_g",
+      "passed": true,
+      "nearest": {
+        "rows": 4096,
+        "median": 0.014673551811875216,
+        "q95": 0.022947559872480525,
+        "maximum": 0.025881233643280162,
+        "units": "normalized_warped_Euclidean",
+        "threshold": null
+      },
+      "raw_ranges": {
+        "xi_plus": [
+          0.6600000000000004,
+          3.6399999999999997
+        ],
+        "xi_minus": [
+          -7.979999999999996,
+          -3.12
+        ]
+      }
+    },
+    {
+      "model": "M10",
+      "mu": -1.5,
+      "coefficient": "C_plus",
+      "passed": true,
+      "nearest": {
+        "rows": 4096,
+        "median": 0.005498121106279452,
+        "q95": 0.009884076646756168,
+        "maximum": 0.010375121875874749,
+        "units": "normalized_warped_Euclidean",
+        "threshold": null
+      },
+      "raw_ranges": {
+        "xi_plus": [
+          2.6900000000000004,
+          7.710000000000001
+        ],
+        "xi_minus": [
+          -3.6900000000000013,
+          -0.71
+        ]
+      }
+    },
+    {
+      "model": "M10",
+      "mu": -1.5,
+      "coefficient": "C_minus",
+      "passed": true,
+      "nearest": {
+        "rows": 4096,
+        "median": 0.005192075599012608,
+        "q95": 0.009893645474650797,
+        "maximum": 0.010382689407904988,
+        "units": "normalized_warped_Euclidean",
+        "threshold": null
+      },
+      "raw_ranges": {
+        "xi_plus": [
+          2.6900000000000004,
+          7.710000000000001
+        ],
+        "xi_minus": [
+          -3.6900000000000013,
+          -0.71
+        ]
+      }
+    },
+    {
+      "model": "M10",
+      "mu": -1.5,
+      "coefficient": "C_g",
+      "passed": true,
+      "nearest": {
+        "rows": 4096,
+        "median": 0.015854151252567575,
+        "q95": 0.02648822179270326,
+        "maximum": 0.031364439981846313,
+        "units": "normalized_warped_Euclidean",
+        "threshold": null
+      },
+      "raw_ranges": {
+        "xi_plus": [
+          2.6900000000000004,
+          7.710000000000001
+        ],
+        "xi_minus": [
+          -3.6900000000000013,
+          -0.71
+        ]
+      }
+    },
+    {
+      "model": "M10",
+      "mu": -0.8,
+      "coefficient": "C_plus",
+      "passed": true,
+      "nearest": {
+        "rows": 4096,
+        "median": 0.0050788749859984605,
+        "q95": 0.009975844570742187,
+        "maximum": 0.010412598218127456,
+        "units": "normalized_warped_Euclidean",
+        "threshold": null
+      },
+      "raw_ranges": {
+        "xi_plus": [
+          1.9900000000000002,
+          7.010000000000001
+        ],
+        "xi_minus": [
+          -4.3900000000000015,
+          -1.41
+        ]
+      }
+    },
+    {
+      "model": "M10",
+      "mu": -0.8,
+      "coefficient": "C_minus",
+      "passed": true,
+      "nearest": {
+        "rows": 4096,
+        "median": 0.005329590098166609,
+        "q95": 0.009956462306976707,
+        "maximum": 0.010414235883035708,
+        "units": "normalized_warped_Euclidean",
+        "threshold": null
+      },
+      "raw_ranges": {
+        "xi_plus": [
+          1.9900000000000002,
+          7.010000000000001
+        ],
+        "xi_minus": [
+          -4.3900000000000015,
+          -1.41
+        ]
+      }
+    },
+    {
+      "model": "M10",
+      "mu": -0.8,
+      "coefficient": "C_g",
+      "passed": true,
+      "nearest": {
+        "rows": 4096,
+        "median": 0.016870641710680218,
+        "q95": 0.035038510531393105,
+        "maximum": 0.03850535118222709,
+        "units": "normalized_warped_Euclidean",
+        "threshold": null
+      },
+      "raw_ranges": {
+        "xi_plus": [
+          1.9900000000000002,
+          7.010000000000001
+        ],
+        "xi_minus": [
+          -4.3900000000000015,
+          -1.41
+        ]
+      }
+    },
+    {
+      "model": "M10",
+      "mu": 0.0,
+      "coefficient": "C_plus",
+      "passed": true,
+      "nearest": {
+        "rows": 4096,
+        "median": 0.00525306885787602,
+        "q95": 0.009855270842791725,
+        "maximum": 0.010382145212306959,
+        "units": "normalized_warped_Euclidean",
+        "threshold": null
+      },
+      "raw_ranges": {
+        "xi_plus": [
+          1.1900000000000002,
+          6.210000000000001
+        ],
+        "xi_minus": [
+          -5.190000000000001,
+          -2.21
+        ]
+      }
+    },
+    {
+      "model": "M10",
+      "mu": 0.0,
+      "coefficient": "C_minus",
+      "passed": true,
+      "nearest": {
+        "rows": 4096,
+        "median": 0.005397486821363318,
+        "q95": 0.00992003431784158,
+        "maximum": 0.010414349690531295,
+        "units": "normalized_warped_Euclidean",
+        "threshold": null
+      },
+      "raw_ranges": {
+        "xi_plus": [
+          1.1900000000000002,
+          6.210000000000001
+        ],
+        "xi_minus": [
+          -5.190000000000001,
+          -2.21
+        ]
+      }
+    },
+    {
+      "model": "M10",
+      "mu": 0.0,
+      "coefficient": "C_g",
+      "passed": true,
+      "nearest": {
+        "rows": 4096,
+        "median": 0.011888048901694526,
+        "q95": 0.027384283264608986,
+        "maximum": 0.032347694949745,
+        "units": "normalized_warped_Euclidean",
+        "threshold": null
+      },
+      "raw_ranges": {
+        "xi_plus": [
+          1.1900000000000002,
+          6.210000000000001
+        ],
+        "xi_minus": [
+          -5.190000000000001,
+          -2.21
+        ]
+      }
+    },
+    {
+      "model": "M10",
+      "mu": 0.8,
+      "coefficient": "C_plus",
+      "passed": true,
+      "nearest": {
+        "rows": 4096,
+        "median": 0.00512531146996642,
+        "q95": 0.009931285875925955,
+        "maximum": 0.010409312059081466,
+        "units": "normalized_warped_Euclidean",
+        "threshold": null
+      },
+      "raw_ranges": {
+        "xi_plus": [
+          0.3900000000000001,
+          5.410000000000001
+        ],
+        "xi_minus": [
+          -5.990000000000001,
+          -3.01
+        ]
+      }
+    },
+    {
+      "model": "M10",
+      "mu": 0.8,
+      "coefficient": "C_minus",
+      "passed": true,
+      "nearest": {
+        "rows": 4096,
+        "median": 0.005366976603079471,
+        "q95": 0.00991976961121458,
+        "maximum": 0.010398572205988568,
+        "units": "normalized_warped_Euclidean",
+        "threshold": null
+      },
+      "raw_ranges": {
+        "xi_plus": [
+          0.3900000000000001,
+          5.410000000000001
+        ],
+        "xi_minus": [
+          -5.990000000000001,
+          -3.01
+        ]
+      }
+    },
+    {
+      "model": "M10",
+      "mu": 0.8,
+      "coefficient": "C_g",
+      "passed": true,
+      "nearest": {
+        "rows": 4096,
+        "median": 0.019250045689539617,
+        "q95": 0.0305994006692324,
+        "maximum": 0.03288394422269744,
+        "units": "normalized_warped_Euclidean",
+        "threshold": null
+      },
+      "raw_ranges": {
+        "xi_plus": [
+          0.3900000000000001,
+          5.410000000000001
+        ],
+        "xi_minus": [
+          -5.990000000000001,
+          -3.01
+        ]
+      }
+    },
+    {
+      "model": "M10",
+      "mu": 1.7,
+      "coefficient": "C_plus",
+      "passed": true,
+      "nearest": {
+        "rows": 4096,
+        "median": 0.005015973063859314,
+        "q95": 0.009945679391302142,
+        "maximum": 0.010415124980015844,
+        "units": "normalized_warped_Euclidean",
+        "threshold": null
+      },
+      "raw_ranges": {
+        "xi_plus": [
+          -0.5099999999999998,
+          4.510000000000001
+        ],
+        "xi_minus": [
+          -6.8900000000000015,
+          -3.91
+        ]
+      }
+    },
+    {
+      "model": "M10",
+      "mu": 1.7,
+      "coefficient": "C_minus",
+      "passed": true,
+      "nearest": {
+        "rows": 4096,
+        "median": 0.005358124655859213,
+        "q95": 0.009929231285506872,
+        "maximum": 0.01039599416558342,
+        "units": "normalized_warped_Euclidean",
+        "threshold": null
+      },
+      "raw_ranges": {
+        "xi_plus": [
+          -0.5099999999999998,
+          4.510000000000001
+        ],
+        "xi_minus": [
+          -6.8900000000000015,
+          -3.91
+        ]
+      }
+    },
+    {
+      "model": "M10",
+      "mu": 1.7,
+      "coefficient": "C_g",
+      "passed": true,
+      "nearest": {
+        "rows": 4096,
+        "median": 0.013282082797598986,
+        "q95": 0.023979584696044564,
+        "maximum": 0.03152174199416866,
+        "units": "normalized_warped_Euclidean",
+        "threshold": null
+      },
+      "raw_ranges": {
+        "xi_plus": [
+          -0.5099999999999998,
+          4.510000000000001
+        ],
+        "xi_minus": [
+          -6.8900000000000015,
+          -3.91
+        ]
+      }
+    }
+  ],
+  "point_manifest_sha256": "fedcbeff09bf79354e085b58f3b49e5fb8756094d6f686a27ee3320a76baea06",
+  "point_counts": {
+    "C_plus": {
+      "train": 49,
+      "validation": 48,
+      "spectral_final": 48
+    },
+    "C_minus": {
+      "train": 49,
+      "validation": 48,
+      "spectral_final": 48
+    },
+    "C_g": {
+      "train": 344,
+      "validation": 96,
+      "spectral_final": 96
+    }
+  },
+  "spectrum_files": {
+    "M9": "493f519c4299e519f1aee1f391d96d018fc31c4e30c31c0d6de50114d6245201",
+    "M10": "f766872a9d9788a149d7228364f5257cd0aa11b12bc7a1c5df06f03cef0d0d99"
+  }
+}

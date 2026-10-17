@@ -1,0 +1,740 @@
+{
+  "blocks": {
+    "M1_G0.18_U-1.5": {
+      "model": "M1",
+      "role": "train",
+      "mu": -1.5,
+      "N": 64,
+      "rows": 4096,
+      "path": "workflow/work/MITS_DC_T003/cache/M1_G0.18_U-1.5.npz",
+      "sha256": "b00422ecdf0becf43861d665b65a88a397edc2281c62554f472edfdf6266cd8d",
+      "label_reused": true,
+      "parent": {
+        "path": "workflow/outbox/MITS_DC_T001/datasets/M1_G0.18_U-1.5_N64.npz",
+        "sha256": "35b2569782784e2afdbdc438c343f76c942da4613aeceeb09a8131694c3a3752",
+        "arrays": {
+          "X": {
+            "shape": [
+              4096,
+              18
+            ],
+            "dtype": "<f8"
+          },
+          "y": {
+            "shape": [
+              4096
+            ],
+            "dtype": "<f8"
+          }
+        },
+        "qa": {
+          "inverse_residual_max": 2.318213734067276e-15,
+          "spectral_hermitian_max": 7.067899292141149e-17,
+          "spectral_min_eigenvalue": 0.0005399498457935581,
+          "label_imaginary_max": 9.142906664298374e-17,
+          "label_minimum": 4.272611859034466e-05
+        }
+      },
+      "qa": {
+        "inverse_residual_max": 2.318213734067276e-15,
+        "spectral_hermitian_max": 7.067899292141149e-17,
+        "spectral_min_eigenvalue": 0.0005399498457935581,
+        "label_imaginary_max": 9.142906664298374e-17,
+        "label_minimum": 4.272611859034466e-05
+      },
+      "label_sha256": "e86454321d34295ab78bb1f6b3c64994bc2d4a6537ad237ede7bb0d5dba50480"
+    },
+    "M1_G0.18_U-0.8": {
+      "model": "M1",
+      "role": "train",
+      "mu": -0.8,
+      "N": 64,
+      "rows": 4096,
+      "path": "workflow/work/MITS_DC_T003/cache/M1_G0.18_U-0.8.npz",
+      "sha256": "ba86d9a38519b6e29041b7dfce7af6dbead0befa51a8595589fb386287bb6f4a",
+      "label_reused": false,
+      "parent": null,
+      "qa": {
+        "inverse_residual_max": 1.9984014443252818e-15,
+        "spectral_hermitian_max": 7.067899292141149e-17,
+        "spectral_min_eigenvalue": 0.0006215386240026044,
+        "label_imaginary_max": 1.000257209250454e-17,
+        "label_minimum": 3.744811030699915e-05
+      },
+      "label_sha256": "cde868c12404d2362c4fb58f370c8bb786dff133c578a49fca9d1625730844f2"
+    },
+    "M1_G0.18_U0.0": {
+      "model": "M1",
+      "role": "train",
+      "mu": 0.0,
+      "N": 64,
+      "rows": 4096,
+      "path": "workflow/work/MITS_DC_T003/cache/M1_G0.18_U0.0.npz",
+      "sha256": "42ea45be712dabea06b05c270f51bdde85e10caa831c6bd5d2d179f1cd9078b6",
+      "label_reused": true,
+      "parent": {
+        "path": "workflow/outbox/MITS_DC_T001/datasets/M1_G0.18_U0.0_N64.npz",
+        "sha256": "63b9a5e71947c8573b33da2f30d7681037ee1f5e92789b6a78df75b7d53a5e35",
+        "arrays": {
+          "X": {
+            "shape": [
+              4096,
+              18
+            ],
+            "dtype": "<f8"
+          },
+          "y": {
+            "shape": [
+              4096
+            ],
+            "dtype": "<f8"
+          }
+        },
+        "qa": {
+          "inverse_residual_max": 2.4732071290884353e-15,
+          "spectral_hermitian_max": 7.067899292141149e-17,
+          "spectral_min_eigenvalue": 0.0007071429993997791,
+          "label_imaginary_max": 2.7345736654066423e-19,
+          "label_minimum": 3.593768791015956e-05
+        }
+      },
+      "qa": {
+        "inverse_residual_max": 2.4732071290884353e-15,
+        "spectral_hermitian_max": 7.067899292141149e-17,
+        "spectral_min_eigenvalue": 0.0007071429993997791,
+        "label_imaginary_max": 2.7345736654066423e-19,
+        "label_minimum": 3.593768791015956e-05
+      },
+      "label_sha256": "6dd0c5d21610aaf2c9104fec56fcaed191a05c01b88d9f6635fc6b375f819b37"
+    },
+    "M1_G0.18_U0.8": {
+      "model": "M1",
+      "role": "train",
+      "mu": 0.8,
+      "N": 64,
+      "rows": 4096,
+      "path": "workflow/work/MITS_DC_T003/cache/M1_G0.18_U0.8.npz",
+      "sha256": "62ec0be469d6e490d4757a74c429cbad8ba21d58cf9bd7f6b546edbd88053bf9",
+      "label_reused": false,
+      "parent": null,
+      "qa": {
+        "inverse_residual_max": 2.1868857395626282e-15,
+        "spectral_hermitian_max": 1.0601848938211722e-16,
+        "spectral_min_eigenvalue": 0.00059643589793823,
+        "label_imaginary_max": 2.469837093494498e-18,
+        "label_minimum": 3.850928222827317e-05
+      },
+      "label_sha256": "1f5b824ab1ebc5f93f87896efd43d9289d1441e9ec5aa2f2a561ec7d50943843"
+    },
+    "M1_G0.18_U1.7": {
+      "model": "M1",
+      "role": "train",
+      "mu": 1.7,
+      "N": 64,
+      "rows": 4096,
+      "path": "workflow/work/MITS_DC_T003/cache/M1_G0.18_U1.7.npz",
+      "sha256": "7c33394a75852f0c5a8563198c802b03a4e5f37d718b32dcc5f23ee8072c6d33",
+      "label_reused": true,
+      "parent": {
+        "path": "workflow/outbox/MITS_DC_T001/datasets/M1_G0.18_U1.7_N64.npz",
+        "sha256": "aed66753cf9427cc2f943ab9603ee407f5cfcf7af9f11cf04fdbf89c333401d6",
+        "arrays": {
+          "X": {
+            "shape": [
+              4096,
+              18
+            ],
+            "dtype": "<f8"
+          },
+          "y": {
+            "shape": [
+              4096
+            ],
+            "dtype": "<f8"
+          }
+        },
+        "qa": {
+          "inverse_residual_max": 2.220446049250313e-15,
+          "spectral_hermitian_max": 7.067899292141149e-17,
+          "spectral_min_eigenvalue": 0.0005003439232807022,
+          "label_imaginary_max": 5.374406382515574e-17,
+          "label_minimum": 4.830402388597451e-05
+        }
+      },
+      "qa": {
+        "inverse_residual_max": 2.220446049250313e-15,
+        "spectral_hermitian_max": 7.067899292141149e-17,
+        "spectral_min_eigenvalue": 0.0005003439232807022,
+        "label_imaginary_max": 5.374406382515574e-17,
+        "label_minimum": 4.830402388597451e-05
+      },
+      "label_sha256": "5aa7bda7d9787f6abff5859a7b8bf1a48d87b2c73c986ecc587d1eaf38b324a9"
+    },
+    "M2_G0.18_U-1.5": {
+      "model": "M2",
+      "role": "train",
+      "mu": -1.5,
+      "N": 64,
+      "rows": 4096,
+      "path": "workflow/work/MITS_DC_T003/cache/M2_G0.18_U-1.5.npz",
+      "sha256": "2953e573b8e586248018463945b8f90a82fcc92b438d4609bfdd17f5c74f9176",
+      "label_reused": true,
+      "parent": {
+        "path": "workflow/outbox/MITS_DC_T001/datasets/M2_G0.18_U-1.5_N64.npz",
+        "sha256": "f54d83950c6c7e3d1212a6049b6d8e00454130c928e86d0a8b44ddb3929d87f5",
+        "arrays": {
+          "X": {
+            "shape": [
+              4096,
+              18
+            ],
+            "dtype": "<f8"
+          },
+          "y": {
+            "shape": [
+              4096
+            ],
+            "dtype": "<f8"
+          }
+        },
+        "qa": {
+          "inverse_residual_max": 2.7465400791133423e-15,
+          "spectral_hermitian_max": 7.067899292141149e-17,
+          "spectral_min_eigenvalue": 0.0005245640529649709,
+          "label_imaginary_max": 3.6460505476515097e-17,
+          "label_minimum": 2.3971686390786034e-05
+        }
+      },
+      "qa": {
+        "inverse_residual_max": 2.7465400791133423e-15,
+        "spectral_hermitian_max": 7.067899292141149e-17,
+        "spectral_min_eigenvalue": 0.0005245640529649709,
+        "label_imaginary_max": 3.6460505476515097e-17,
+        "label_minimum": 2.3971686390786034e-05
+      },
+      "label_sha256": "c62b47f235fd23cfe45b44376970cd7d8fd08090e4d62ced113e4a777384b8dd"
+    },
+    "M2_G0.18_U-0.8": {
+      "model": "M2",
+      "role": "train",
+      "mu": -0.8,
+      "N": 64,
+      "rows": 4096,
+      "path": "workflow/work/MITS_DC_T003/cache/M2_G0.18_U-0.8.npz",
+      "sha256": "50b4da4c00dbf6398b74662db6885a92aea21cd6f1570d3ef1cf4a40f899a87b",
+      "label_reused": false,
+      "parent": null,
+      "qa": {
+        "inverse_residual_max": 2.7465400791133423e-15,
+        "spectral_hermitian_max": 7.067899292141149e-17,
+        "spectral_min_eigenvalue": 0.0006025670678530548,
+        "label_imaginary_max": 1.584101797733676e-18,
+        "label_minimum": 2.1185467682565744e-05
+      },
+      "label_sha256": "085ae4927891368b0060b76a8e51d0fa0fcbd379dfec8e52e495384905b4e995"
+    },
+    "M2_G0.18_U0.0": {
+      "model": "M2",
+      "role": "train",
+      "mu": 0.0,
+      "N": 64,
+      "rows": 4096,
+      "path": "workflow/work/MITS_DC_T003/cache/M2_G0.18_U0.0.npz",
+      "sha256": "22d3b5ec1c4e6062a98c51c6d85b76a44f1e9afc9210c9dc5757bcfbacf8d3d6",
+      "label_reused": true,
+      "parent": {
+        "path": "workflow/outbox/MITS_DC_T001/datasets/M2_G0.18_U0.0_N64.npz",
+        "sha256": "b29a68ade5517cd5f8338f9a48ca0d7d4db1773a4b7480165272f8f9ac8795db",
+        "arrays": {
+          "X": {
+            "shape": [
+              4096,
+              18
+            ],
+            "dtype": "<f8"
+          },
+          "y": {
+            "shape": [
+              4096
+            ],
+            "dtype": "<f8"
+          }
+        },
+        "qa": {
+          "inverse_residual_max": 2.7465400791133423e-15,
+          "spectral_hermitian_max": 7.067899292141149e-17,
+          "spectral_min_eigenvalue": 0.0006841558018020125,
+          "label_imaginary_max": 3.6376123041967176e-19,
+          "label_minimum": 2.0381435716024855e-05
+        }
+      },
+      "qa": {
+        "inverse_residual_max": 2.7465400791133423e-15,
+        "spectral_hermitian_max": 7.067899292141149e-17,
+        "spectral_min_eigenvalue": 0.0006841558018020125,
+        "label_imaginary_max": 3.6376123041967176e-19,
+        "label_minimum": 2.0381435716024855e-05
+      },
+      "label_sha256": "dd3ce2e1efcfb316eed414abd76cbaf8353217164f0bac3a69f0ffc4bcb69968"
+    },
+    "M2_G0.18_U0.8": {
+      "model": "M2",
+      "role": "train",
+      "mu": 0.8,
+      "N": 64,
+      "rows": 4096,
+      "path": "workflow/work/MITS_DC_T003/cache/M2_G0.18_U0.8.npz",
+      "sha256": "175bfd055fc80731f0bb0de7c9eb4e82b1796d5a73b12532978a131c7792ed07",
+      "label_reused": false,
+      "parent": null,
+      "qa": {
+        "inverse_residual_max": 2.735165520444126e-15,
+        "spectral_hermitian_max": 7.067899292141149e-17,
+        "spectral_min_eigenvalue": 0.0005785934966617834,
+        "label_imaginary_max": 9.18318675135154e-19,
+        "label_minimum": 2.174853716121052e-05
+      },
+      "label_sha256": "fde5fb28ad65ba19caacedc42b2206fca84aa8e44e8db35de56645b942d88574"
+    },
+    "M2_G0.18_U1.7": {
+      "model": "M2",
+      "role": "train",
+      "mu": 1.7,
+      "N": 64,
+      "rows": 4096,
+      "path": "workflow/work/MITS_DC_T003/cache/M2_G0.18_U1.7.npz",
+      "sha256": "f2bc235056fbd715d93959cb6cc696395f83cc767c6e7ba46bf3bf7a99d8bd80",
+      "label_reused": true,
+      "parent": {
+        "path": "workflow/outbox/MITS_DC_T001/datasets/M2_G0.18_U1.7_N64.npz",
+        "sha256": "22f4525d11e0dedf5b1f739d16103ec57bdfbff21b73c2b0eea731ab8990851b",
+        "arrays": {
+          "X": {
+            "shape": [
+              4096,
+              18
+            ],
+            "dtype": "<f8"
+          },
+          "y": {
+            "shape": [
+              4096
+            ],
+            "dtype": "<f8"
+          }
+        },
+        "qa": {
+          "inverse_residual_max": 2.0380985511143445e-15,
+          "spectral_hermitian_max": 7.067899292141149e-17,
+          "spectral_min_eigenvalue": 0.0004866083746017519,
+          "label_imaginary_max": 4.7180350878394333e-17,
+          "label_minimum": 2.6878767672607214e-05
+        }
+      },
+      "qa": {
+        "inverse_residual_max": 2.0380985511143445e-15,
+        "spectral_hermitian_max": 7.067899292141149e-17,
+        "spectral_min_eigenvalue": 0.0004866083746017519,
+        "label_imaginary_max": 4.7180350878394333e-17,
+        "label_minimum": 2.6878767672607214e-05
+      },
+      "label_sha256": "e2bf33b0e8cf1b58c1e97b2358a23009279eaedfc570b5aa899ee39c325651b5"
+    },
+    "M3_G0.18_U-1.5": {
+      "model": "M3",
+      "role": "train",
+      "mu": -1.5,
+      "N": 64,
+      "rows": 4096,
+      "path": "workflow/work/MITS_DC_T003/cache/M3_G0.18_U-1.5.npz",
+      "sha256": "048d6780dca2003c4141109b6bee92f73582f026acbe3e043bc12c8354c8c8cf",
+      "label_reused": true,
+      "parent": {
+        "path": "workflow/outbox/MITS_DC_T001/datasets/M3_G0.18_U-1.5_N64.npz",
+        "sha256": "54f640d983400d8be2f96499d155a0365b7b9adf79ae737cbcbcad94d9b57acc",
+        "arrays": {
+          "X": {
+            "shape": [
+              4096,
+              18
+            ],
+            "dtype": "<f8"
+          },
+          "y": {
+            "shape": [
+              4096
+            ],
+            "dtype": "<f8"
+          }
+        },
+        "qa": {
+          "inverse_residual_max": 2.220446049250313e-15,
+          "spectral_hermitian_max": 7.067899292141149e-17,
+          "spectral_min_eigenvalue": 0.0005296187673236585,
+          "label_imaginary_max": 7.425162993212023e-17,
+          "label_minimum": 3.309431139651871e-05
+        }
+      },
+      "qa": {
+        "inverse_residual_max": 2.220446049250313e-15,
+        "spectral_hermitian_max": 7.067899292141149e-17,
+        "spectral_min_eigenvalue": 0.0005296187673236585,
+        "label_imaginary_max": 7.425162993212023e-17,
+        "label_minimum": 3.309431139651871e-05
+      },
+      "label_sha256": "61cf169354d7b1aa722b1ea0ba7cd380c78fac34c6b6c4ce051f52d0667fa5cd"
+    },
+    "M3_G0.18_U-0.8": {
+      "model": "M3",
+      "role": "train",
+      "mu": -0.8,
+      "N": 64,
+      "rows": 4096,
+      "path": "workflow/work/MITS_DC_T003/cache/M3_G0.18_U-0.8.npz",
+      "sha256": "2bd1d1344c4d860c83c190c0367d4e51b1519f3d0c1e487c80778556f5f7ab6a",
+      "label_reused": false,
+      "parent": null,
+      "qa": {
+        "inverse_residual_max": 2.3914935841127266e-15,
+        "spectral_hermitian_max": 1.4135798584282297e-16,
+        "spectral_min_eigenvalue": 0.0006087932547144612,
+        "label_imaginary_max": 7.056938724363929e-18,
+        "label_minimum": 3.0822339510099895e-05
+      },
+      "label_sha256": "3f44fc0665a4d1f4803c600af618e3182d9f6f6916cd3e938d2b5d6ad5155363"
+    },
+    "M3_G0.18_U0.0": {
+      "model": "M3",
+      "role": "train",
+      "mu": 0.0,
+      "N": 64,
+      "rows": 4096,
+      "path": "workflow/work/MITS_DC_T003/cache/M3_G0.18_U0.0.npz",
+      "sha256": "55ac99fa4f4760ae02fab0f944344194fec5b60991c481760b3e255b1ac34107",
+      "label_reused": true,
+      "parent": {
+        "path": "workflow/outbox/MITS_DC_T001/datasets/M3_G0.18_U0.0_N64.npz",
+        "sha256": "599eb542e664806556f52d22d05d53b2d89a8614feeaf38fa13d03cef574dec1",
+        "arrays": {
+          "X": {
+            "shape": [
+              4096,
+              18
+            ],
+            "dtype": "<f8"
+          },
+          "y": {
+            "shape": [
+              4096
+            ],
+            "dtype": "<f8"
+          }
+        },
+        "qa": {
+          "inverse_residual_max": 2.0420753325565277e-15,
+          "spectral_hermitian_max": 7.067899292141149e-17,
+          "spectral_min_eigenvalue": 0.0005964358979381607,
+          "label_imaginary_max": 1.7517756238536012e-19,
+          "label_minimum": 2.861635032888148e-05
+        }
+      },
+      "qa": {
+        "inverse_residual_max": 2.0420753325565277e-15,
+        "spectral_hermitian_max": 7.067899292141149e-17,
+        "spectral_min_eigenvalue": 0.0005964358979381607,
+        "label_imaginary_max": 1.7517756238536012e-19,
+        "label_minimum": 2.861635032888148e-05
+      },
+      "label_sha256": "b90e42e4c25dd5018908a24a9145e5317410836e9d85a0dd14156938b05158d9"
+    },
+    "M3_G0.18_U0.8": {
+      "model": "M3",
+      "role": "train",
+      "mu": 0.8,
+      "N": 64,
+      "rows": 4096,
+      "path": "workflow/work/MITS_DC_T003/cache/M3_G0.18_U0.8.npz",
+      "sha256": "9714d074f21923d9aa5f1180dc1911cfd724d7da22c0dc8f6534f5179d418a29",
+      "label_reused": false,
+      "parent": null,
+      "qa": {
+        "inverse_residual_max": 2.3143889822866383e-15,
+        "spectral_hermitian_max": 1.4135798584282297e-16,
+        "spectral_min_eigenvalue": 0.0005098265741212415,
+        "label_imaginary_max": 1.5483352600939766e-19,
+        "label_minimum": 2.7035357513616464e-05
+      },
+      "label_sha256": "fb9b9faaf5bd389c3e06450f02cfc06cb1597dcb2a42e4876429c3731a17f54a"
+    },
+    "M3_G0.18_U1.7": {
+      "model": "M3",
+      "role": "train",
+      "mu": 1.7,
+      "N": 64,
+      "rows": 4096,
+      "path": "workflow/work/MITS_DC_T003/cache/M3_G0.18_U1.7.npz",
+      "sha256": "4c03cc8c464353f28ad1bd513d76b30031be64425c1f633c9e93c904c26ed23d",
+      "label_reused": true,
+      "parent": {
+        "path": "workflow/outbox/MITS_DC_T001/datasets/M3_G0.18_U1.7_N64.npz",
+        "sha256": "bd721d04baa1f83b08224a54a6fca9ba9e01be3dcdd84f9e297ad83be9ddcc59",
+        "arrays": {
+          "X": {
+            "shape": [
+              4096,
+              18
+            ],
+            "dtype": "<f8"
+          },
+          "y": {
+            "shape": [
+              4096
+            ],
+            "dtype": "<f8"
+          }
+        },
+        "qa": {
+          "inverse_residual_max": 2.2508129017558575e-15,
+          "spectral_hermitian_max": 2.8271597168564594e-16,
+          "spectral_min_eigenvalue": 0.00043316611009196204,
+          "label_imaginary_max": 7.346138197863118e-18,
+          "label_minimum": 3.7983103654961634e-05
+        }
+      },
+      "qa": {
+        "inverse_residual_max": 2.2508129017558575e-15,
+        "spectral_hermitian_max": 2.8271597168564594e-16,
+        "spectral_min_eigenvalue": 0.00043316611009196204,
+        "label_imaginary_max": 7.346138197863118e-18,
+        "label_minimum": 3.7983103654961634e-05
+      },
+      "label_sha256": "ce2fbe0d6fbc8bfd1c2fc97d120b82d04a3faaa69eeadc607ad1891374690714"
+    },
+    "M4_G0.18_U-1.5": {
+      "model": "M4",
+      "role": "validation",
+      "mu": -1.5,
+      "N": 64,
+      "rows": 4096,
+      "path": "workflow/work/MITS_DC_T003/cache/M4_G0.18_U-1.5.npz",
+      "sha256": "25217410920edfa8d7972c77d0d980ecf3d660746ad7b96e6b2a9665410f1627",
+      "label_reused": true,
+      "parent": {
+        "path": "workflow/outbox/MITS_DC_T001/datasets/M4_G0.18_U-1.5_N64.npz",
+        "sha256": "35d664e6c47ffb179c17d27c2d3e34836a6d5fc73e870ee2d1aca2911fe13e92",
+        "arrays": {
+          "X": {
+            "shape": [
+              4096,
+              18
+            ],
+            "dtype": "<f8"
+          },
+          "y": {
+            "shape": [
+              4096
+            ],
+            "dtype": "<f8"
+          }
+        },
+        "qa": {
+          "inverse_residual_max": 2.3603665272841412e-15,
+          "spectral_hermitian_max": 1.4135798584282297e-16,
+          "spectral_min_eigenvalue": 0.00047602307699540214,
+          "label_imaginary_max": 7.33386519358536e-18,
+          "label_minimum": 4.0550114758512714e-05
+        }
+      },
+      "qa": {
+        "inverse_residual_max": 2.3603665272841412e-15,
+        "spectral_hermitian_max": 1.4135798584282297e-16,
+        "spectral_min_eigenvalue": 0.00047602307699540214,
+        "label_imaginary_max": 7.33386519358536e-18,
+        "label_minimum": 4.0550114758512714e-05
+      },
+      "label_sha256": "4c5b4b23ca6a544da666e28951628972b350def3f37ea05bae96eaaa0ea134ad"
+    },
+    "M4_G0.18_U-0.8": {
+      "model": "M4",
+      "role": "validation",
+      "mu": -0.8,
+      "N": 64,
+      "rows": 4096,
+      "path": "workflow/work/MITS_DC_T003/cache/M4_G0.18_U-0.8.npz",
+      "sha256": "9c28a3eec6062b76666b629c1196337b038e68c1d89208c64a18d5d962c256ca",
+      "label_reused": false,
+      "parent": null,
+      "qa": {
+        "inverse_residual_max": 2.5121479338940403e-15,
+        "spectral_hermitian_max": 7.067899292141149e-17,
+        "spectral_min_eigenvalue": 0.0005431081480776756,
+        "label_imaginary_max": 3.999969662423761e-19,
+        "label_minimum": 3.24606739239869e-05
+      },
+      "label_sha256": "c4c005854133666835512c44654b7876df9ffdd726282a8f49ec608ea6e8be94"
+    },
+    "M4_G0.18_U0.0": {
+      "model": "M4",
+      "role": "validation",
+      "mu": 0.0,
+      "N": 64,
+      "rows": 4096,
+      "path": "workflow/work/MITS_DC_T003/cache/M4_G0.18_U0.0.npz",
+      "sha256": "fd5efc07acf83ed832ea0a7cf9901109fcf831d6b76088d814ce6a6e898628d4",
+      "label_reused": true,
+      "parent": {
+        "path": "workflow/outbox/MITS_DC_T001/datasets/M4_G0.18_U0.0_N64.npz",
+        "sha256": "353989b95d3cebc8ee51ef398f6abd8085fcadef36b15455a996a17fd251d9a4",
+        "arrays": {
+          "X": {
+            "shape": [
+              4096,
+              18
+            ],
+            "dtype": "<f8"
+          },
+          "y": {
+            "shape": [
+              4096
+            ],
+            "dtype": "<f8"
+          }
+        },
+        "qa": {
+          "inverse_residual_max": 2.6697343572326224e-15,
+          "spectral_hermitian_max": 7.067899292141149e-17,
+          "spectral_min_eigenvalue": 0.0006387147830166917,
+          "label_imaginary_max": 5.126034787066279e-19,
+          "label_minimum": 2.8563604374606965e-05
+        }
+      },
+      "qa": {
+        "inverse_residual_max": 2.6697343572326224e-15,
+        "spectral_hermitian_max": 7.067899292141149e-17,
+        "spectral_min_eigenvalue": 0.0006387147830166917,
+        "label_imaginary_max": 5.126034787066279e-19,
+        "label_minimum": 2.8563604374606965e-05
+      },
+      "label_sha256": "278aa855b7603f77f354f2956df8af68b4990ffca6c1b891e080fa8e19b16cb7"
+    },
+    "M4_G0.18_U0.8": {
+      "model": "M4",
+      "role": "validation",
+      "mu": 0.8,
+      "N": 64,
+      "rows": 4096,
+      "path": "workflow/work/MITS_DC_T003/cache/M4_G0.18_U0.8.npz",
+      "sha256": "263029f9af00f3baffb24b830687f8e75faeda6f4bdbe34e3c076b59c786c60d",
+      "label_reused": false,
+      "parent": null,
+      "qa": {
+        "inverse_residual_max": 2.6737711109153337e-15,
+        "spectral_hermitian_max": 7.067899292141149e-17,
+        "spectral_min_eigenvalue": 0.000672351427057849,
+        "label_imaginary_max": 4.1421733549621206e-17,
+        "label_minimum": 2.8108154987709945e-05
+      },
+      "label_sha256": "78617f33755d71fcf90ce403364d0183240067fbfcdc48d0edb0d513fecf2055"
+    },
+    "M4_G0.18_U1.7": {
+      "model": "M4",
+      "role": "validation",
+      "mu": 1.7,
+      "N": 64,
+      "rows": 4096,
+      "path": "workflow/work/MITS_DC_T003/cache/M4_G0.18_U1.7.npz",
+      "sha256": "0708853e06eecce366bba358a230297fc4b34c4fe6eb3676f1ce5cf8e9815ca8",
+      "label_reused": true,
+      "parent": {
+        "path": "workflow/outbox/MITS_DC_T001/datasets/M4_G0.18_U1.7_N64.npz",
+        "sha256": "99fce2bc135ec943a789eb3c92d779691b5890026ef7ea3324ba5fc4b6a342c9",
+        "arrays": {
+          "X": {
+            "shape": [
+              4096,
+              18
+            ],
+            "dtype": "<f8"
+          },
+          "y": {
+            "shape": [
+              4096
+            ],
+            "dtype": "<f8"
+          }
+        },
+        "qa": {
+          "inverse_residual_max": 2.220446049250313e-15,
+          "spectral_hermitian_max": 7.067899292141149e-17,
+          "spectral_min_eigenvalue": 0.0005582196593338917,
+          "label_imaginary_max": 8.883662779695251e-17,
+          "label_minimum": 3.146387775574419e-05
+        }
+      },
+      "qa": {
+        "inverse_residual_max": 2.220446049250313e-15,
+        "spectral_hermitian_max": 7.067899292141149e-17,
+        "spectral_min_eigenvalue": 0.0005582196593338917,
+        "label_imaginary_max": 8.883662779695251e-17,
+        "label_minimum": 3.146387775574419e-05
+      },
+      "label_sha256": "0027b42dff56c3bd2e2ed23fef8b5862266c0a94b3c2e258800a746937beaa44"
+    }
+  },
+  "geometry_files": {
+    "M1_geometry.npz": {
+      "sha256": "41accc1706dfec3328949c9e1cb3c1c2380938d9e756b40b2bdec270774ae49f",
+      "bytes": 96450
+    },
+    "M2_geometry.npz": {
+      "sha256": "4dcfe5a35be3869cf47bf982889f87b9ccbdd1661fef14ac60ed9a619ed7b3ba",
+      "bytes": 95979
+    },
+    "M3_geometry.npz": {
+      "sha256": "31dd01c138de3e07fc4d43b76c98e2af42d3594ce09ad818316b7a24dac967c8",
+      "bytes": 96344
+    },
+    "M4_geometry.npz": {
+      "sha256": "94dffc45057a41469ed68e9eeaf05b5bea06bb60da357dc7356dc625d7a83c24",
+      "bytes": 96495
+    }
+  },
+  "data_arrays": {
+    "xi_bar": {
+      "shape": [
+        4096
+      ],
+      "dtype": "float64"
+    },
+    "gap": {
+      "shape": [
+        4096
+      ],
+      "dtype": "float64"
+    },
+    "G": {
+      "shape": [
+        4096,
+        5
+      ],
+      "dtype": "float64"
+    },
+    "target": {
+      "shape": [
+        4096
+      ],
+      "dtype": "float64"
+    }
+  },
+  "structures": [
+    "vpx2",
+    "vmx2",
+    "gxx",
+    "gyy",
+    "gxy"
+  ],
+  "cached_labels_reused": 12,
+  "new_raw_label_blocks": 8,
+  "final_test_blocks": 0,
+  "previously_exposed_diagnostic_blocks": 0
+}

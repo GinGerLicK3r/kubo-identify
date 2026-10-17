@@ -1,0 +1,30 @@
+PLAN_FROZEN_BEFORE_DATA {'sha256': '6d6a5bbec3ef4a08ceb3446f1a987e0da81c9b9b2cd0b6f60c3fd93e686facb8'}
+GEOMETRY_DESIGN_BEGIN {}
+DESIGN_FROZEN_BEFORE_LABELS {'scale': [0.1447160141530926, 0.20463195870281342, 0.06940493499809978, 0.09817522114337755], 'ids': ['I01', 'I02', 'I03', 'I04', 'I05', 'I06', 'I07', 'I08']}
+IDENTIFICATION_LABELS_BEGIN {'spectrum': 'S0'}
+IDENTIFICATION_LABELS_BEGIN {'spectrum': 'S1'}
+IDENTIFICATION_LABELS_BEGIN {'spectrum': 'S2'}
+IDENTIFICATION_LABELS_BEGIN {'spectrum': 'S3'}
+IDENTIFICATION_LABELS_BEGIN {'spectrum': 'S4'}
+IDENTIFICATION_LABELS_BEGIN {'spectrum': 'S5'}
+ALL_COEFFICIENTS_FROZEN {'sha256': '12327c9051391459674da370edfbb66677dfdb08ba45992cabe6c69b9483cf1b'}
+FRESH_TEST_EXPOSURE_START {'geometry_id': 'I09'}
+FRESH_TEST_EXPOSURE_START {'geometry_id': 'I10'}
+FRESH_TEST_EXPOSURE_START {'geometry_id': 'I11'}
+FRESH_TEST_EXPOSURE_START {'geometry_id': 'I12'}
+FRESH_TEST_COMPLETE {}
+SOURCE_DIAGNOSTICS_ENABLED_AFTER_FREEZE {}
+PILOT_COMPLETE {'accuracy_goals_met': True}
+test_01_complete_and_numerical_quality (test_q1_identifiability.IsospectralIdentification.test_01_complete_and_numerical_quality) ... ok
+test_02_full_grid_rank_and_condition (test_q1_identifiability.IsospectralIdentification.test_02_full_grid_rank_and_condition) ... ok
+test_03_no_source_coefficients_in_reconstruction (test_q1_identifiability.IsospectralIdentification.test_03_no_source_coefficients_in_reconstruction) ... ok
+test_04_freeze_and_exposure_chronology (test_q1_identifiability.IsospectralIdentification.test_04_freeze_and_exposure_chronology) ... ok
+test_05_saved_prediction_reproduction (test_q1_identifiability.IsospectralIdentification.test_05_saved_prediction_reproduction) ... ok
+test_06_goals_not_confused_with_software_success (test_q1_identifiability.IsospectralIdentification.test_06_goals_not_confused_with_software_success) ... ok
+test_07_preserved_prior_evidence_and_versions (test_q1_identifiability.IsospectralIdentification.test_07_preserved_prior_evidence_and_versions) ... ok
+test_08_local_data_integrity_and_budget (test_q1_identifiability.IsospectralIdentification.test_08_local_data_integrity_and_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 31.581s
+
+OK

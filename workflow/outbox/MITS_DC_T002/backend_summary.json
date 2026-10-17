@@ -1,0 +1,25 @@
+{
+  "T001_validation_aggregate": 0.0006455011464496848,
+  "T002_validation_aggregate": 9.152983744422544e-15,
+  "T001_full_condition": 32765.035523639588,
+  "T002_full_condition": 32876.69459143307,
+  "T001_selected_condition": 11.714685139599842,
+  "T002_selected_condition": 12.412502849466296,
+  "T001_full_rank": 18,
+  "T002_full_rank": 18,
+  "T001_selected_rank": 4,
+  "T002_selected_rank": 5,
+  "r_D1": 0.0,
+  "report_category": "A",
+  "maximum_required_metric_discrepancy": 9.596320121368731e-16,
+  "maximum_nonmetric_relative_discrepancy": 0.0,
+  "previously_exposed_diagnostics": {
+    "blocks": 12,
+    "aggregate_relative_l2": 1.1785825324656804e-14,
+    "worst_relative_l2": 2.2718498252902744e-14,
+    "used_for_selection": false
+  },
+  "raw_label_evaluations": 0,
+  "stable_coefficient_evidence": "Both intraband terms and D2 retain sign and change by <0.2%; this describes the observed values and is not a new selection threshold.",
+  "limitation": "Five terms remain selected; two tiny extra coefficients were not pruned. Exact minimal continuum support is unproved."
+}

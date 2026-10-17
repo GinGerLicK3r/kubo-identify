@@ -1,0 +1,274 @@
+{
+  "task_id": "MITS_DC_T003R",
+  "status": "AUTHORIZED_FIXED_BEFORE_COEFFICIENTS",
+  "temperature": 0.15,
+  "gamma": 0.18,
+  "quadrature": {
+    "order": 160,
+    "interval": [
+      -4,
+      4
+    ]
+  },
+  "tomography": {
+    "jets_per_point": 8,
+    "max_condition": 30,
+    "target_condition": 10,
+    "reconstruction_relative_l2_max": 1e-10,
+    "subset_coefficient_relative_discrepancy_max": 1e-08
+  },
+  "spectral_coordinates": [
+    "xi_plus",
+    "xi_minus"
+  ],
+  "spectral_nodes": [
+    -7.5,
+    -5.0,
+    -3.5,
+    -2.5,
+    -1.8,
+    -1.2,
+    -0.8,
+    -0.55,
+    -0.38,
+    -0.26,
+    -0.18,
+    -0.12,
+    -0.06,
+    0.0,
+    0.06,
+    0.12,
+    0.18,
+    0.26,
+    0.38,
+    0.55,
+    0.8,
+    1.2,
+    1.8,
+    2.5,
+    3.5,
+    5.0,
+    7.5
+  ],
+  "spectral_filter": {
+    "xi_plus": [
+      -1.2,
+      7.2
+    ],
+    "xi_minus": [
+      -7.7,
+      0.8
+    ],
+    "min_gap": 1.0
+  },
+  "spline": {
+    "warp": "asinh",
+    "warp_scale": 0.18,
+    "degree": 3,
+    "n_basis": [
+      18,
+      18
+    ],
+    "lambda_s": [
+      0,
+      1e-08,
+      1e-07,
+      1e-06,
+      1e-05,
+      0.0001,
+      0.001
+    ]
+  },
+  "coefficient_names": [
+    "C_plus",
+    "C_minus",
+    "C_g"
+  ],
+  "global_final_models": [
+    "M7",
+    "M8"
+  ],
+  "mus": [
+    -1.5,
+    -0.8,
+    0.0,
+    0.8,
+    1.7
+  ],
+  "final_response_thresholds": {
+    "each_block_relative_l2": 0.01,
+    "equal_block_rms": 0.005
+  },
+  "limits": {
+    "task_seconds": 95,
+    "per_command_seconds": 30,
+    "project_seconds": 600,
+    "threads": 2,
+    "workers": 1,
+    "repair_cycles": 2
+  },
+  "grid_N": 64,
+  "models": [
+    {
+      "id": "M4",
+      "cx": -0.3,
+      "cy": -0.22,
+      "ax": 0.9,
+      "ay": 1.05,
+      "m": 3.1,
+      "bx": 0.95,
+      "by": 0.9,
+      "role": "validation"
+    },
+    {
+      "id": "M7",
+      "cx": 0.28,
+      "cy": -0.34,
+      "ax": 1.05,
+      "ay": 0.92,
+      "m": 3.65,
+      "bx": 1.0,
+      "by": 0.95,
+      "role": "final_test"
+    },
+    {
+      "id": "M8",
+      "cx": -0.18,
+      "cy": 0.27,
+      "ax": 0.88,
+      "ay": 1.18,
+      "m": 3.55,
+      "bx": 0.92,
+      "by": 1.05,
+      "role": "final_test"
+    }
+  ],
+  "structures": [
+    "vpx2",
+    "vmx2",
+    "gxx"
+  ],
+  "metric_backend": "spectral_projector",
+  "phases": [
+    "preflight",
+    "tomography",
+    "fit",
+    "spectral_test",
+    "diagnostics",
+    "test_m7",
+    "test_m8"
+  ],
+  "split_hash": "FNV-1a 32-bit on struct.pack(<ii, xi_plus*100, xi_minus*100); exact integer hundredths",
+  "jet_templates": [
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      -1,
+      0.6,
+      0.8
+    ],
+    [
+      1.1,
+      0.2,
+      0.1,
+      0.1
+    ],
+    [
+      -0.3,
+      0.9,
+      0.2,
+      -0.1
+    ],
+    [
+      0.2,
+      -0.1,
+      0.6,
+      0.8
+    ],
+    [
+      -0.8,
+      1.2,
+      0.7,
+      -0.4
+    ]
+  ],
+  "jet_template_columns": [
+    "a",
+    "b",
+    "real_z_over_gap",
+    "imag_z_over_gap"
+  ],
+  "jet_design": "z scaled by local gap solely to condition measurement jets; metric computed by generic projector backend",
+  "jet_subsets": [
+    [
+      0,
+      1,
+      2,
+      3
+    ],
+    [
+      4,
+      5,
+      6,
+      7
+    ]
+  ],
+  "tomography_near_zero_norm": 1e-12,
+  "solver": {
+    "method": "augmented-design SVD least squares; lambda=0 minimum Euclidean norm",
+    "svd_cutoff": "machine epsilon times max(design shape)",
+    "objective": "||B theta - C/train_RMS||^2/(2 M) + lambda_s ||D theta||^2/2; restore physical scale",
+    "kkt": "||B.T(B theta-y)/M + lambda_s R theta|| / max(||B.T y/M||,1e-30)",
+    "tolerance": 1e-10,
+    "extra_ridge": 0,
+    "centering": false
+  },
+  "epsilon_C": "1e-8 * max(training RMS,1e-30)",
+  "selection": "minimum validation relative L2 independently per coefficient; larger lambda for exact ties only",
+  "acceptance": {
+    "validation_relative": 0.01,
+    "validation_near_zero_absolute_rms": 1e-06,
+    "spectral_final_relative": 0.02
+  },
+  "surface_samples": {
+    "shape": [
+      81,
+      81
+    ],
+    "domain": [
+      [
+        -1.2,
+        7.2
+      ],
+      [
+        -7.7,
+        0.8
+      ]
+    ],
+    "timing": "sample selected candidate before validation gate, including on failure; no additional labels",
+    "interpretation": "unaccepted until coefficient freeze; retain physical mask gap>1"
+  },
+  "numerical_tolerances": {
+    "label_imaginary": 1e-10,
+    "label_negative": 1e-11,
+    "metric": 1e-10
+  },
+  "stage_policy": "Train/validation tomography first; spectral final only after validation selection lock; M7/M8 only after all coefficient gates"
+}

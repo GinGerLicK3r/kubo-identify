@@ -1,0 +1,5 @@
+{
+  "status": "FAILED",
+  "reason": "Required check failed: coefficient_validation",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\src\\qgeom\\mits_dc_tomography_run.py\", line 286, in run\n    self.integrity(); getattr(self,self.stage)(); self.m['completed_stages'].append(self.stage)\n                      ~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\src\\qgeom\\mits_dc_tomography_run.py\", line 206, in fit\n    self.check('coefficient_validation',all(c['passed'] for c in checks),coefficients=checks,relative_limit=.01)\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\src\\qgeom\\mits_dc_tomography_run.py\", line 85, in check\n    raise ScientificStop('Required check failed: '+name)\nqgeom.mits_dc_tomography_run.ScientificStop: Required check failed: coefficient_validation\n"
+}

@@ -1,7 +1,4 @@
-"""Source mapping used only after the immutable model-selection record exists."""
-import numpy as np
-
-
-def source_vector():
-    b=np.zeros(12,dtype=np.float64);b[[0,3,7]]=[1.,-1.,-1.]
-    return b
+"""Deprecated import path; authoritative implementation: qgeom.benchmarks.q1_two_band.q1_discovery_post."""
+import importlib as _importlib
+import sys as _sys
+_sys.modules[__name__] = _importlib.import_module("qgeom.benchmarks.q1_two_band.q1_discovery_post")

@@ -1,0 +1,9 @@
+Pre-execution static syntax inspection (stdlib ast only, no numerical imports).
+First inspection failed: tests/test_mits_dc.py line 28, multi-line with statement
+without parentheses: SyntaxError: invalid syntax. Corrected by enclosing the
+two context managers in parentheses before any numerical command was launched.
+
+Pre-execution metadata correction: inherited Ridge description said divide by
+12 (the old library size), while the generic solver correctly divides by the
+number of columns, 18. Corrected config description and its pre-outcome plan hash.
+No numerical settings or results were changed after outcome access.

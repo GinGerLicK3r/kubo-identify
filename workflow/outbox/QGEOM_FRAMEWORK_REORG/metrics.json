@@ -1,0 +1,295 @@
+{
+  "status": "READY_FOR_REVIEW",
+  "test_commands": [
+    {
+      "task_id": "QGEOM_FRAMEWORK_REORG",
+      "attempt_id": "baseline",
+      "command_id": "0de654a278e2400789ebbbf07359586a",
+      "command": "C:\\Users\\goose\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -B -m unittest discover -s tests -p test_evidence.py -v",
+      "start_utc": "2026-10-17T21:18:44.698172+00:00",
+      "end_utc": "2026-10-17T21:18:45.984490+00:00",
+      "elapsed_seconds": 1.2757608000247274,
+      "status": "FAILED",
+      "repair_cycle": 0,
+      "threads": 2,
+      "workers": 1,
+      "peak_memory_bytes": 42782720,
+      "task_cumulative_seconds": 1.2757608000247274,
+      "project_cumulative_seconds": 549.6509816000599,
+      "ai_usage_value": "",
+      "ai_usage_unit": "",
+      "notes": "{\"error\": null, \"returncode\": 1, \"timeout_seconds\": 15.0, \"memory_limit\": \"advisory\"}"
+    },
+    {
+      "task_id": "QGEOM_FRAMEWORK_REORG",
+      "attempt_id": "constant-api-check",
+      "command_id": "cb60faaf396642f39fd1090ac7422d82",
+      "command": "C:\\Users\\goose\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -B -m unittest discover -s tests -p test_framework.py -k constant_dependency -v",
+      "start_utc": "2026-10-17T21:36:26.663272+00:00",
+      "end_utc": "2026-10-17T21:36:33.477908+00:00",
+      "elapsed_seconds": 6.807364100008272,
+      "status": "PASSED",
+      "repair_cycle": 0,
+      "threads": 2,
+      "workers": 1,
+      "peak_memory_bytes": 81313792,
+      "task_cumulative_seconds": 31.055418600095436,
+      "project_cumulative_seconds": 579.4306394001306,
+      "ai_usage_value": "",
+      "ai_usage_unit": "",
+      "notes": "{\"error\": null, \"returncode\": 0, \"timeout_seconds\": 15.0, \"memory_limit\": \"advisory\"}"
+    },
+    {
+      "task_id": "QGEOM_FRAMEWORK_REORG",
+      "attempt_id": "example-dc",
+      "command_id": "9e62e12c447944f4b69e69f1779b7a32",
+      "command": "C:\\Users\\goose\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -B examples/mitscherling_dc.py",
+      "start_utc": "2026-10-17T21:31:50.415819+00:00",
+      "end_utc": "2026-10-17T21:31:51.601454+00:00",
+      "elapsed_seconds": 1.1752448000188451,
+      "status": "PASSED",
+      "repair_cycle": 0,
+      "threads": 2,
+      "workers": 1,
+      "peak_memory_bytes": 75501568,
+      "task_cumulative_seconds": 15.610356500081252,
+      "project_cumulative_seconds": 563.9855773001165,
+      "ai_usage_value": "",
+      "ai_usage_unit": "",
+      "notes": "{\"error\": null, \"returncode\": 0, \"timeout_seconds\": 15.0, \"memory_limit\": \"advisory\"}"
+    },
+    {
+      "task_id": "QGEOM_FRAMEWORK_REORG",
+      "attempt_id": "example-q1",
+      "command_id": "8c3a3d2ec29e48719880dcaaf73eb00e",
+      "command": "C:\\Users\\goose\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -B examples/q1_two_band.py",
+      "start_utc": "2026-10-17T21:31:49.043170+00:00",
+      "end_utc": "2026-10-17T21:31:50.235229+00:00",
+      "elapsed_seconds": 1.179405200004112,
+      "status": "PASSED",
+      "repair_cycle": 0,
+      "threads": 2,
+      "workers": 1,
+      "peak_memory_bytes": 75096064,
+      "task_cumulative_seconds": 14.435111700062407,
+      "project_cumulative_seconds": 562.8103325000976,
+      "ai_usage_value": "",
+      "ai_usage_unit": "",
+      "notes": "{\"error\": null, \"returncode\": 0, \"timeout_seconds\": 15.0, \"memory_limit\": \"advisory\"}"
+    },
+    {
+      "task_id": "QGEOM_FRAMEWORK_REORG",
+      "attempt_id": "example-synthetic",
+      "command_id": "34a88ef9aa3d488fad1b2fa17d638989",
+      "command": "C:\\Users\\goose\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -B examples/synthetic_function_discovery.py",
+      "start_utc": "2026-10-17T21:31:51.776545+00:00",
+      "end_utc": "2026-10-17T21:31:52.963494+00:00",
+      "elapsed_seconds": 1.175318800000241,
+      "status": "PASSED",
+      "repair_cycle": 0,
+      "threads": 2,
+      "workers": 1,
+      "peak_memory_bytes": 76369920,
+      "task_cumulative_seconds": 16.785675300081493,
+      "project_cumulative_seconds": 565.1608961001167,
+      "ai_usage_value": "",
+      "ai_usage_unit": "",
+      "notes": "{\"error\": null, \"returncode\": 0, \"timeout_seconds\": 15.0, \"memory_limit\": \"advisory\"}"
+    },
+    {
+      "task_id": "QGEOM_FRAMEWORK_REORG",
+      "attempt_id": "final-regression",
+      "command_id": "6cbd9b4df33a4c1aba57d9ecbee08f16",
+      "command": "C:\\Users\\goose\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -B -m unittest discover -s tests -p test_framework.py -v",
+      "start_utc": "2026-10-17T21:33:37.161478+00:00",
+      "end_utc": "2026-10-17T21:33:44.628895+00:00",
+      "elapsed_seconds": 7.462379200005671,
+      "status": "PASSED",
+      "repair_cycle": 0,
+      "threads": 2,
+      "workers": 1,
+      "peak_memory_bytes": 104939520,
+      "task_cumulative_seconds": 24.248054500087164,
+      "project_cumulative_seconds": 572.6232753001224,
+      "ai_usage_value": "",
+      "ai_usage_unit": "",
+      "notes": "{\"error\": null, \"returncode\": 0, \"timeout_seconds\": 15.0, \"memory_limit\": \"advisory\"}"
+    },
+    {
+      "task_id": "QGEOM_FRAMEWORK_REORG",
+      "attempt_id": "golden",
+      "command_id": "c5b40fadf17945dd82c0e1c2156c0e15",
+      "command": "C:\\Users\\goose\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -B tests/framework_fixture.py",
+      "start_utc": "2026-10-17T21:19:10.848430+00:00",
+      "end_utc": "2026-10-17T21:19:15.630147+00:00",
+      "elapsed_seconds": 4.741193599998951,
+      "status": "PASSED",
+      "repair_cycle": 0,
+      "threads": 2,
+      "workers": 1,
+      "peak_memory_bytes": 75546624,
+      "task_cumulative_seconds": 6.016954400023678,
+      "project_cumulative_seconds": 554.3921752000589,
+      "ai_usage_value": "",
+      "ai_usage_unit": "",
+      "notes": "{\"error\": null, \"returncode\": 0, \"timeout_seconds\": 15.0, \"memory_limit\": \"advisory\"}"
+    },
+    {
+      "task_id": "QGEOM_FRAMEWORK_REORG",
+      "attempt_id": "regression-01",
+      "command_id": "39fca2b779114ababc8d4c4a875c7a0e",
+      "command": "C:\\Users\\goose\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -B -m unittest discover -s tests -p test_framework.py -v",
+      "start_utc": "2026-10-17T21:26:11.571261+00:00",
+      "end_utc": "2026-10-17T21:26:16.658801+00:00",
+      "elapsed_seconds": 5.07025310001336,
+      "status": "FAILED",
+      "repair_cycle": 0,
+      "threads": 2,
+      "workers": 1,
+      "peak_memory_bytes": 104640512,
+      "task_cumulative_seconds": 11.087207500037039,
+      "project_cumulative_seconds": 559.4624283000722,
+      "ai_usage_value": "",
+      "ai_usage_unit": "",
+      "notes": "{\"error\": null, \"returncode\": 1, \"timeout_seconds\": 15.0, \"memory_limit\": \"advisory\"}"
+    },
+    {
+      "task_id": "QGEOM_FRAMEWORK_REORG",
+      "attempt_id": "regression-02",
+      "command_id": "e91b665aa38a4311a8dbde1433ec2726",
+      "command": "C:\\Users\\goose\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -B -m unittest discover -s tests -p test_framework.py -v",
+      "start_utc": "2026-10-17T21:27:45.698188+00:00",
+      "end_utc": "2026-10-17T21:27:47.878615+00:00",
+      "elapsed_seconds": 2.1684990000212565,
+      "status": "PASSED",
+      "repair_cycle": 0,
+      "threads": 2,
+      "workers": 1,
+      "peak_memory_bytes": 104509440,
+      "task_cumulative_seconds": 13.255706500058295,
+      "project_cumulative_seconds": 561.6309273000935,
+      "ai_usage_value": "",
+      "ai_usage_unit": "",
+      "notes": "{\"error\": null, \"returncode\": 0, \"timeout_seconds\": 15.0, \"memory_limit\": \"advisory\"}"
+    }
+  ],
+  "examples": {
+    "example-q1": {
+      "raw_labels": [
+        64
+      ],
+      "structures": [
+        64,
+        4
+      ],
+      "coordinates": [
+        "Delta",
+        "Sx",
+        "Sy"
+      ],
+      "claim": "API smoke only; no fit or discovery claim"
+    },
+    "example-dc": {
+      "accepted": true,
+      "coefficients": [
+        [
+          1.3107977632359238,
+          0.15442326817395785,
+          0.2937348128903084
+        ],
+        [
+          0.47285032238859404,
+          0.2842490275694424,
+          0.23023812761171314
+        ]
+      ],
+      "checks": [
+        {
+          "rank": 3,
+          "condition": 2.613125929752753,
+          "reconstruction_relative_l2": 3.472157527972013e-16,
+          "reconstruction_absolute_rms": 4.602741507868935e-16,
+          "label_norm": 3.749403310239618,
+          "coefficient_norm": 1.3521528989583729,
+          "subset_ranks": [
+            3,
+            3
+          ],
+          "subset_conditions": [
+            2.0,
+            3.1260201331179513
+          ],
+          "subset_relative_discrepancy": 2.954169796511095e-15,
+          "subset_absolute_discrepancy": 3.994489254367744e-15,
+          "subset_metric": "relative",
+          "near_zero_norm": 1e-12,
+          "accepted": true
+        },
+        {
+          "rank": 3,
+          "condition": 2.613125929752753,
+          "reconstruction_relative_l2": 4.652097424536643e-16,
+          "reconstruction_absolute_rms": 3.3494091905969995e-16,
+          "label_norm": 2.036406150179092,
+          "coefficient_norm": 0.5978248342644511,
+          "subset_ranks": [
+            3,
+            3
+          ],
+          "subset_conditions": [
+            2.0,
+            3.1260201331179513
+          ],
+          "subset_relative_discrepancy": 1.9763114328927187e-15,
+          "subset_absolute_discrepancy": 1.1814880548240293e-15,
+          "subset_metric": "relative",
+          "near_zero_norm": 1e-12,
+          "accepted": true
+        }
+      ]
+    },
+    "example-synthetic": {
+      "dependencies": {
+        "amplitude": [
+          "x"
+        ]
+      },
+      "status": "functional_learned",
+      "validation": {
+        "amplitude": {
+          "coefficient": "amplitude",
+          "transform": "IDENTITY",
+          "lambda_s": 0,
+          "finite": true,
+          "relative_l2": 5.364022682983379e-16,
+          "absolute_rms": 1.107443988915824e-15,
+          "pointwise_median": 4.350686554833147e-16,
+          "pointwise_q95": 9.838220593048565e-16,
+          "pointwise_max": 9.838220593048565e-16,
+          "sign_violations": 0,
+          "train_rms": 2.0722943125275677,
+          "tau": 1e-06,
+          "retained_condition": 5.4169082428369615,
+          "kkt_normalized": 3.7693919557685416e-16,
+          "rank": 6,
+          "parameter_count": 6,
+          "eligible": true,
+          "acceptable": true,
+          "exclusion_reason": null,
+          "parameter_index": 0
+        }
+      },
+      "claim": "synthetic software demonstration only"
+    }
+  },
+  "full_suite_passed": 18,
+  "additional_constant_check_passed": 1,
+  "public_examples_passed": 3,
+  "baseline_failure_preserved": true,
+  "first_regression_failures_preserved": true,
+  "protected_evidence_files": 1626,
+  "source_boundary_violations": [],
+  "task_seconds": 31.055418600095436,
+  "cumulative_seconds": 579.4306394001306,
+  "remaining_seconds": 20.569360599869356
+}

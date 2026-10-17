@@ -1,0 +1,126 @@
+{
+  "task_id": "MITS_DC_T003",
+  "completed_stages": [
+    "preflight"
+  ],
+  "checks": [
+    {
+      "stage": "preflight",
+      "name": "analytic_gap_bound",
+      "value": 0.0,
+      "limit": 0,
+      "passed": true,
+      "model": "M1",
+      "gap_bound": 2.2
+    },
+    {
+      "stage": "preflight",
+      "name": "analytic_gap_bound",
+      "value": 0.0,
+      "limit": 0,
+      "passed": true,
+      "model": "M2",
+      "gap_bound": 2.7000000000000006
+    },
+    {
+      "stage": "preflight",
+      "name": "analytic_gap_bound",
+      "value": 0.0,
+      "limit": 0,
+      "passed": true,
+      "model": "M3",
+      "gap_bound": 2.8999999999999995
+    },
+    {
+      "stage": "preflight",
+      "name": "analytic_gap_bound",
+      "value": 0.0,
+      "limit": 0,
+      "passed": true,
+      "model": "M4",
+      "gap_bound": 2.500000000000001
+    },
+    {
+      "stage": "preflight",
+      "name": "analytic_gap_bound",
+      "value": 0.0,
+      "limit": 0,
+      "passed": true,
+      "model": "M5",
+      "gap_bound": 3.3
+    },
+    {
+      "stage": "preflight",
+      "name": "analytic_gap_bound",
+      "value": 0.0,
+      "limit": 0,
+      "passed": true,
+      "model": "M6",
+      "gap_bound": 2.8
+    },
+    {
+      "stage": "preflight",
+      "name": "analytic_gap_bound",
+      "value": 0.0,
+      "limit": 0,
+      "passed": true,
+      "model": "M7",
+      "gap_bound": 3.4
+    },
+    {
+      "stage": "preflight",
+      "name": "analytic_gap_bound",
+      "value": 0.0,
+      "limit": 0,
+      "passed": true,
+      "model": "M8",
+      "gap_bound": 3.1599999999999997
+    }
+  ],
+  "required_failures": [],
+  "blocks": {},
+  "spectral_ranges": {},
+  "events": [
+    {
+      "utc": "2026-10-17T19:21:31.723690+00:00",
+      "event": "SOURCE_AND_CONFIGURATION_FROZEN",
+      "stage": "preflight",
+      "sha256": "8b757855b81f52a3805078d1b15d5824485b22c050f258b5446a5437dc3861d0"
+    },
+    {
+      "utc": "2026-10-17T19:21:31.728496+00:00",
+      "event": "PARENT_CACHE_AND_RESERVED_MANIFEST_VERIFIED",
+      "stage": "preflight",
+      "cached_blocks": 18,
+      "reserved_models": [
+        "M7",
+        "M8"
+      ]
+    }
+  ],
+  "label_reuses": 0,
+  "raw_label_evaluations": 0,
+  "metric_checks": [],
+  "response_errors": [],
+  "smoothness_path": [],
+  "group_path": [],
+  "source_answer_comparison": false,
+  "source_blind_claim": false,
+  "versions": {
+    "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.2.2",
+    "scipy": "1.15.3",
+    "matplotlib": "3.10.1"
+  },
+  "gap_lower_bounds": {
+    "M1": 2.2,
+    "M2": 2.7000000000000006,
+    "M3": 2.8999999999999995,
+    "M4": 2.500000000000001,
+    "M5": 3.3,
+    "M6": 2.8,
+    "M7": 3.4,
+    "M8": 3.1599999999999997
+  }
+}

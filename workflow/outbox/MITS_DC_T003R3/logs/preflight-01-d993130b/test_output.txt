@@ -1,0 +1,20 @@
+SOURCE_CONFIGURATION_FROZEN {'sha256': '4357e9470a9babf9c203e012f46ec24fb7a2967cf554a2ce19219b3ce94926d0'}
+ALL_CONTINUOUS_POINTS_FROZEN {'sha256': 'fedcbeff09bf79354e085b58f3b49e5fb8756094d6f686a27ee3320a76baea06', 'points': 826}
+SPECTRUM_ONLY_DOMAIN_CHECK_START {'model': 'M9'}
+SPECTRUM_ONLY_DOMAIN_CHECK_START {'model': 'M10'}
+test_01_stage_acceptance (test_mits_dc_continuous.ContinuousTask.test_01_stage_acceptance) ... ok
+test_02_positive_dynamic_range (test_mits_dc_continuous.ContinuousTask.test_02_positive_dynamic_range) ... ok
+test_03_sign_changing_rejects_log (test_mits_dc_continuous.ContinuousTask.test_03_sign_changing_rejects_log) ... ok
+test_04_tail_interpolation_and_roundtrip (test_mits_dc_continuous.ContinuousTask.test_04_tail_interpolation_and_roundtrip) ... ok
+test_05_univariate_actual_coverage (test_mits_dc_continuous.ContinuousTask.test_05_univariate_actual_coverage) ... ok
+test_06_surface_domain_and_gap_guards (test_mits_dc_continuous.ContinuousTask.test_06_surface_domain_and_gap_guards) ... ok
+test_07_manifest_frozen_and_disjoint (test_mits_dc_continuous.ContinuousTask.test_07_manifest_frozen_and_disjoint) ... ok
+test_08_final_global_gate (test_mits_dc_continuous.ContinuousTask.test_08_final_global_gate) ... ok
+test_09_no_source_spectral_weights (test_mits_dc_continuous.ContinuousTask.test_09_no_source_spectral_weights) ... ok
+test_10_existing_tomography_integrity (test_mits_dc_continuous.ContinuousTask.test_10_existing_tomography_integrity) ... ok
+test_11_saved_stage_evidence (test_mits_dc_continuous.ContinuousTask.test_11_saved_stage_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 2.494s
+
+OK

@@ -1,0 +1,114 @@
+--- before/AGENTS.md
++++ after/AGENTS.md
+@@ -82,3 +82,16 @@
+ not a new neural model or symbolic discovery. N128/N256 coefficient errors
+ decrease by approximately fourfold. I09-I12 are now exposed; preserve all
+ prior returns and the ledger. No further task, training, or rerun is authorized.
++
++## Subsequently authorized homogeneous DC benchmark
++
++Wen supplied mitscherling_dc_next_handoff.zip and requested implementation on
++2026-10-17, authorizing MITS_DC_T001 only. This explicitly adds the finite-Gamma,
++q=0 longitudinal DC benchmark in place while preserving the q1 branches.
++It completed under its 150-second task/45-second command limits and awaits
++review. Read docs/MITSCHERLING_DC.md and live state. The frozen four-term library
++fit passes all final-test blocks; N96 diagnostics reveal mesh sensitivity.
++No source final-formula comparison was performed locally. Preserve the strict
++source boundary in workflow/inbox/mitscherling_dc_next/SOURCE_BOUNDARY.md for
++this return. M5/M6 are exposed; do not rerun or retune. No next task, Hall
++benchmark, neural extension, dependency install, push, or merge is authorized.
+--- before/README.md
++++ after/README.md
+@@ -73,6 +73,14 @@
+ See the [ID001 report](workflow/outbox/Q1_2B_ID001/report.md) for refinement,
+ limitations, and the preserved cumulative budget.
+ 
++The user-supplied [Mitscherling DC benchmark](docs/MITSCHERLING_DC.md) adds a
++separate homogeneous, finite-broadening longitudinal response to the same
++repository. Raw matrix Kubo labels and independent spectral/projector features
++produce a frozen four-term empirical formula. All twelve final-test blocks
++pass 1%, with 0.1088% aggregate error; grid-refinement sensitivity remains.
++The paper's final formula was not used or compared locally. The
++[example](examples/mitscherling_dc_metric/README.md) documents the reusable APIs.
++
+ ```powershell
+ Set-Location "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery"
+ $qgeomPython = "C:\Users\goose\AppData\Local\Programs\Python\Python313\python.exe"
+--- before/scripts/run_task.py
++++ after/scripts/run_task.py
+@@ -19,6 +19,9 @@
+ 
+ 
+ TASKS = {
++    'MITS_DC_T001': dict(task_seconds=150, command_seconds=45, project_seconds=600,
++                     repair_cycles=2, ticket_hash="4b39ff9431592fdd60315273580be0e3845beddea70a0c7b2183823981435e86",
++                     test_pattern="test_mits_dc.py", plot_script=None, stages=['preflight','data','fit','final']),
+     'Q1_2B_ID001': dict(task_seconds=180, command_seconds=165, project_seconds=600,
+                      repair_cycles=1, ticket_hash="57105d0a60a347f73f0367f92fc0e64a9f1ee72ff547848fa9ec4840219f25b8",
+                      test_pattern="test_q1_identifiability.py", plot_script=None),
+@@ -51,6 +54,11 @@
+ 
+ def execute(task_id, phase, repair_reason):
+     limits = TASKS[task_id]
++    stages = limits.get('stages', [])
++    if phase not in ['controls', 'science', 'plots', 'audit'] + stages:
++        raise RuntimeError('Phase is not implemented for this task.')
++    if stages and phase not in ['controls'] + stages:
++        raise RuntimeError('Use the prescribed stages for this task.')
+     state = json.loads(STATE.read_text(encoding="utf-8"))
+     if state["active_task_id"] != task_id or task_id not in state["authorized_task_ids"]:
+         raise RuntimeError("Task is not the active user-authorized task.")
+@@ -87,11 +95,24 @@
+     if phase != "controls" and not any(r["status"] == "CONTROL_VERIFIED" for r in task_rows):
+         raise RuntimeError("Verify the changed task accounting with the single control probe first.")
+     work = ROOT / "workflow/work" / task_id
++    if stages and phase in stages:
++        if phase_rows and phase_rows[-1]['status'] == 'PASSED':
++            raise RuntimeError('Valid completed stage exists; reuse it instead of repeating.')
++        if (work / 'STOP.json').exists():
++            raise RuntimeError('Scientific stop recorded; return for review without another stage.')
++        if phase_rows and (work / 'events.jsonl').exists():
++            if any(json.loads(line)['event'] == 'FINAL_TEST_EXPOSURE_START'
++                   for line in (work / 'events.jsonl').read_text(encoding='utf-8').splitlines()):
++                raise RuntimeError('Final test is already exposed; no rerun authorized.')
++        for required in stages[:stages.index(phase)]:
++            if not any(r['attempt_id'].startswith(required+'-') and r['status']=='PASSED' for r in task_rows):
++                raise RuntimeError('Complete the prerequisite stage first: '+required)
+     if task_id == "Q1_2B_T006" and phase == "science" and (work / "exposure_events.jsonl").exists():
+         if any(json.loads(line)["event"] == "FINAL_TEST_EXPOSURE_START"
+                for line in (work / "exposure_events.jsonl").read_text(encoding="utf-8").splitlines()):
+             raise RuntimeError("Final-test exposure is irreversible; scientific reruns require a new decision.")
+-    science_rows = [r for r in task_rows if r["attempt_id"].startswith("science-")]
++    science_rows = [r for r in task_rows if r["attempt_id"].startswith("science-") or
++                    any(r['attempt_id'].startswith(s+'-') for s in stages)]
+     plot_input = None
+     if phase == "plots":
+         if limits["plot_script"] is None:
+@@ -135,6 +156,9 @@
+         command = [sys.executable, "-B", "scripts/audit_q1_function.py"]
+     elif phase == "science":
+         command = [sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests", "-p", limits["test_pattern"], "-v"]
++    elif phase in stages:
++        env['QGEOM_STAGE'] = phase
++        command = [sys.executable, '-B', '-m', 'unittest', 'discover', '-s', 'tests', '-p', limits['test_pattern'], '-v']
+     else:
+         command = [sys.executable, "-B", limits["plot_script"], str(plot_input)]
+     job = WindowsJob()
+@@ -184,7 +208,7 @@
+         append_event(row)
+         state["cumulative_numerical_subprocess_seconds"] = project_spent + elapsed
+         consumption.update(numerical_subprocess_seconds=task_spent+elapsed, repair_cycles_consumed=repairs,
+-                           scientific_attempts=len(science_rows)+int(phase=="science"),
++                           scientific_attempts=len(science_rows)+int(phase=="science" or phase in stages),
+                            remaining_seconds=min(task_limit-task_spent-elapsed, project_limit-project_spent-elapsed))
+         state["last_execution"] = row
+         state["scientific_status"] = "EXECUTED_AWAITING_RETURN" if phase != "controls" else "CONTROLS_VERIFIED" if status == "CONTROL_VERIFIED" else "BLOCKED"
+@@ -199,7 +223,7 @@
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("--task", choices=list(TASKS), required=True)
+-    parser.add_argument("--phase", choices=["controls", "science", "plots", "audit"], required=True)
++    parser.add_argument("--phase", choices=["controls", "science", "plots", "audit", "preflight", "data", "fit", "final"], required=True)
+     parser.add_argument("--repair-reason")
+     args = parser.parse_args()
+     work = ROOT / "workflow/work"

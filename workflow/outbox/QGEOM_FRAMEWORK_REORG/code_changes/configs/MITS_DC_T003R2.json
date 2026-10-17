@@ -1,0 +1,243 @@
+{
+  "task_id": "MITS_DC_T003R2",
+  "candidate_dependencies": [
+    [],
+    [
+      "xi_plus"
+    ],
+    [
+      "xi_minus"
+    ],
+    [
+      "xi_plus",
+      "xi_minus"
+    ]
+  ],
+  "warp": {
+    "kind": "asinh",
+    "scale": 0.18
+  },
+  "basis": {
+    "degree": 3,
+    "univariate_n_basis": 18,
+    "full_2d_n_basis": [
+      18,
+      18
+    ]
+  },
+  "domains": {
+    "xi_plus": [
+      -1.2,
+      7.2
+    ],
+    "xi_minus": [
+      -7.7,
+      0.8
+    ]
+  },
+  "lambda_s": [
+    0,
+    1e-08,
+    1e-07,
+    1e-06,
+    1e-05,
+    0.0001,
+    0.001
+  ],
+  "max_retained_condition": 10000.0,
+  "validation_relative_l2_max": 0.01,
+  "spectral_final_relative_l2_max": 0.02,
+  "final_response_each_block_max": 0.01,
+  "final_response_equal_block_rms_max": 0.005,
+  "final_models": [
+    "M7",
+    "M8"
+  ],
+  "mus": [
+    -1.5,
+    -0.8,
+    0.0,
+    0.8,
+    1.7
+  ],
+  "limits": {
+    "task_seconds": 65,
+    "per_command_seconds": 30,
+    "project_seconds": 600,
+    "threads": 2,
+    "workers": 1,
+    "repair_cycles": 2
+  },
+  "spectral_names": [
+    "xi_plus",
+    "xi_minus"
+  ],
+  "coefficient_names": [
+    "C_plus",
+    "C_minus",
+    "C_g"
+  ],
+  "class_names": [
+    "CONST",
+    "XI_PLUS",
+    "XI_MINUS",
+    "FULL_2D"
+  ],
+  "structures": [
+    "vpx2",
+    "vmx2",
+    "gxx"
+  ],
+  "temperature": 0.15,
+  "gamma": 0.18,
+  "grid_N": 64,
+  "quadrature": {
+    "order": 160,
+    "interval": [
+      -4,
+      4
+    ]
+  },
+  "models": [
+    {
+      "id": "M7",
+      "cx": 0.28,
+      "cy": -0.34,
+      "ax": 1.05,
+      "ay": 0.92,
+      "m": 3.65,
+      "bx": 1.0,
+      "by": 0.95,
+      "role": "final_test"
+    },
+    {
+      "id": "M8",
+      "cx": -0.18,
+      "cy": 0.27,
+      "ax": 0.88,
+      "ay": 1.18,
+      "m": 3.55,
+      "bx": 0.92,
+      "by": 1.05,
+      "role": "final_test"
+    }
+  ],
+  "jet_templates": [
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      -1,
+      0.6,
+      0.8
+    ],
+    [
+      1.1,
+      0.2,
+      0.1,
+      0.1
+    ],
+    [
+      -0.3,
+      0.9,
+      0.2,
+      -0.1
+    ],
+    [
+      0.2,
+      -0.1,
+      0.6,
+      0.8
+    ],
+    [
+      -0.8,
+      1.2,
+      0.7,
+      -0.4
+    ]
+  ],
+  "jet_subsets": [
+    [
+      0,
+      1,
+      2,
+      3
+    ],
+    [
+      4,
+      5,
+      6,
+      7
+    ]
+  ],
+  "tomography": {
+    "jets_per_point": 8,
+    "max_condition": 30,
+    "target_condition": 10,
+    "reconstruction_relative_l2_max": 1e-10,
+    "subset_coefficient_relative_discrepancy_max": 1e-08
+  },
+  "tomography_near_zero_norm": 1e-12,
+  "solver": {
+    "method": "augmented-design SVD least squares; lambda=0 minimum Euclidean norm",
+    "svd_cutoff": "machine epsilon times max(design shape)",
+    "objective": "||B theta - C/train_RMS||^2/(2 M) + lambda_s ||D theta||^2/2; restore physical scale",
+    "kkt": "||B.T(B theta-y)/M + lambda_s R theta|| / max(||B.T y/M||,1e-30)",
+    "tolerance": 1e-10,
+    "extra_ridge": 0,
+    "centering": false
+  },
+  "epsilon_C": "1e-8 * max(training RMS,1e-30)",
+  "near_zero_absolute_rms_max": 1e-06,
+  "selection_hierarchy": [
+    "fewest raw coordinates",
+    "minimum validation relative L2",
+    "fewest parameters",
+    "larger lambda for exact ties"
+  ],
+  "class_selection": "Minimum validation relative L2 among finite candidates with retained augmented-design condition <=1e4 and KKT<1e-10; exact ties prefer larger lambda",
+  "invariance": "All exposed train/validation rows; group by exact coordinate; population std; unweighted RMS over groups with >=2 rows; normalized by global coefficient RMS (floor 1e-30)",
+  "full_2d_reuse": "Reuse all 21 provenance-matched T003R full-2D path records and 7 physical coefficient tensors; apply new eligibility and class-selection rules without refitting",
+  "phases": [
+    "preflight",
+    "selection",
+    "spectral_test",
+    "test_m7",
+    "test_m8"
+  ],
+  "final_check_timing": "Evaluate the prescribed five blocks per model, retain all errors, and check all ten final thresholds at the end of M8; no selection or refit after exposure",
+  "surface_samples": {
+    "shape": [
+      81,
+      81
+    ],
+    "domain": [
+      [
+        -1.2,
+        7.2
+      ],
+      [
+        -7.7,
+        0.8
+      ]
+    ],
+    "timing": "Only after coefficient-function freeze",
+    "interpretation": "Frozen functions with gap>1 physical mask"
+  }
+}

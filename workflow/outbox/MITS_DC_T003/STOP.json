@@ -1,0 +1,5 @@
+{
+  "status": "FAILED",
+  "reason": "NO_ACCEPTABLE_VALIDATION_MODEL: preserve fixed path; no final exposure",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\src\\qgeom\\mits_dc_smooth_run.py\", line 248, in run\n    else:getattr(self,self.stage)()\n         ~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\src\\qgeom\\mits_dc_smooth_run.py\", line 194, in freeze\n    if selected is None:raise ScientificStop('NO_ACCEPTABLE_VALIDATION_MODEL: preserve fixed path; no final exposure')\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nqgeom.mits_dc_smooth_run.ScientificStop: NO_ACCEPTABLE_VALIDATION_MODEL: preserve fixed path; no final exposure\n"
+}

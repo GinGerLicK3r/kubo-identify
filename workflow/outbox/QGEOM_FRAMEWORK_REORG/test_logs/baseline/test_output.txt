@@ -1,0 +1,22 @@
+test_frozen_evidence_without_solves_or_training (test_evidence.FrozenEvidence.test_frozen_evidence_without_solves_or_training) ... ERROR
+test_missing_evidence_root_fails (test_evidence.FrozenEvidence.test_missing_evidence_root_fails) ... ok
+test_residual_accounts_for_imaginary_reference (test_evidence.FrozenEvidence.test_residual_accounts_for_imaginary_reference) ... ok
+test_saved_training_and_test_split (test_evidence.FrozenEvidence.test_saved_training_and_test_split) ... ok
+
+======================================================================
+ERROR: test_frozen_evidence_without_solves_or_training (test_evidence.FrozenEvidence.test_frozen_evidence_without_solves_or_training)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\tests\test_evidence.py", line 16, in test_frozen_evidence_without_solves_or_training
+    result = verify(ROOT)
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\src\qgeom\evidence.py", line 110, in verify
+    require(bool(candidates),'Executed snapshot exists: '+source.name)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\src\qgeom\evidence.py", line 68, in require
+    raise ValueError(description)
+ValueError: Executed snapshot exists: q1_function.py
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.629s
+
+FAILED (errors=1)

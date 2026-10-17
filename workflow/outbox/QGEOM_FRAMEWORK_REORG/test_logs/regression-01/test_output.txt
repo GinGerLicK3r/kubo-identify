@@ -1,0 +1,96 @@
+test_01_golden_behavior_preserved (test_framework.Framework.test_01_golden_behavior_preserved) ... ok
+test_02_multiband_reconstruction_hermiticity_metric_and_gauge (test_framework.Framework.test_02_multiband_reconstruction_hermiticity_metric_and_gauge) ... ok
+test_03_raw_matrix_labels_do_not_diagonalize (test_framework.Framework.test_03_raw_matrix_labels_do_not_diagonalize) ... ok
+test_04_q1_and_mits_end_to_end (test_framework.Framework.test_04_q1_and_mits_end_to_end) ... ok
+test_05_dependency_selection_and_smooth_prediction (test_framework.Framework.test_05_dependency_selection_and_smooth_prediction) ... ok
+test_06_all_result_roundtrips (test_framework.Framework.test_06_all_result_roundtrips) ... ERROR
+test_07_import_boundaries (test_framework.Framework.test_07_import_boundaries) ... ok
+test_08_t003r3_positive_and_signed_synthetic (test_framework.Framework.test_08_t003r3_positive_and_signed_synthetic) ... ok
+test_09_coverage_and_failures_not_hidden (test_framework.Framework.test_09_coverage_and_failures_not_hidden) ... ok
+test_10_split_and_candidate_caps (test_framework.Framework.test_10_split_and_candidate_caps) ... ok
+test_11_freeze_and_symbolic_status (test_framework.Framework.test_11_freeze_and_symbolic_status) ... ok
+test_frozen_evidence_without_solves_or_training (test_evidence.FrozenEvidence.test_frozen_evidence_without_solves_or_training) ... ERROR
+test_missing_evidence_root_fails (test_evidence.FrozenEvidence.test_missing_evidence_root_fails) ... ok
+test_residual_accounts_for_imaginary_reference (test_evidence.FrozenEvidence.test_residual_accounts_for_imaginary_reference) ... ok
+test_saved_training_and_test_split (test_evidence.FrozenEvidence.test_saved_training_and_test_split) ... ok
+
+======================================================================
+ERROR: test_06_all_result_roundtrips (test_framework.Framework.test_06_all_result_roundtrips)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\tests\test_framework.py", line 91, in test_06_all_result_roundtrips
+    tomography.save(p);restored=TomographyResult.load(p)
+    ~~~~~~~~~~~~~~~^^^
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\src\qgeom\discovery\tomography.py", line 19, in save
+    def save(self,path): save_record(path,'tomography',self.to_dict())
+                         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\src\qgeom\results\serialization.py", line 8, in save_record
+    Path(path).write_text(json.dumps(dict(schema_version=1,kind=kind,payload=jsonable(payload)),indent=2,allow_nan=False)+'\n',encoding='utf-8')
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\goose\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 555, in write_text
+    return PathBase.write_text(self, data, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\goose\AppData\Local\Programs\Python\Python313\Lib\pathlib\_abc.py", line 651, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\goose\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'C:\\Users\\goose\\AppData\\Local\\Packages\\sandbox.{bd624e84-8251-47ec-a7d6-d5b074a6c43b}\\AC\\Temp\\tmpc5t34vkv\\result.json'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\goose\AppData\Local\Programs\Python\Python313\Lib\shutil.py", line 631, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\goose\\AppData\\Local\\Packages\\sandbox.{bd624e84-8251-47ec-a7d6-d5b074a6c43b}\\AC\\Temp\\tmpc5t34vkv'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\tests\test_framework.py", line 89, in test_06_all_result_roundtrips
+    with tempfile.TemporaryDirectory() as tmp:
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\goose\AppData\Local\Programs\Python\Python313\Lib\tempfile.py", line 946, in __exit__
+    self.cleanup()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\goose\AppData\Local\Programs\Python\Python313\Lib\tempfile.py", line 950, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\goose\AppData\Local\Programs\Python\Python313\Lib\tempfile.py", line 930, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\goose\AppData\Local\Programs\Python\Python313\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "C:\Users\goose\AppData\Local\Programs\Python\Python313\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\goose\AppData\Local\Programs\Python\Python313\Lib\tempfile.py", line 902, in onexc
+    _resetperms(path)
+    ~~~~~~~~~~~^^^^^^
+  File "C:\Users\goose\AppData\Local\Programs\Python\Python313\Lib\tempfile.py", line 286, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\goose\AppData\Local\Programs\Python\Python313\Lib\tempfile.py", line 275, in _dont_follow_symlinks
+    func(path, *args, follow_symlinks=False)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\goose\\AppData\\Local\\Packages\\sandbox.{bd624e84-8251-47ec-a7d6-d5b074a6c43b}\\AC\\Temp\\tmpc5t34vkv'
+
+======================================================================
+ERROR: test_frozen_evidence_without_solves_or_training (test_evidence.FrozenEvidence.test_frozen_evidence_without_solves_or_training)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\tests\test_evidence.py", line 16, in test_frozen_evidence_without_solves_or_training
+    result = verify(ROOT)
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\src\qgeom\evidence.py", line 142, in verify
+    require(state['project_identity']['neural_network'] is False,'Current identity is sparse regression')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\src\qgeom\evidence.py", line 69, in require
+    raise ValueError(description)
+ValueError: Current identity is sparse regression
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.734s
+
+FAILED (errors=2)

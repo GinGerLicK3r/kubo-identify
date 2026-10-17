@@ -1,0 +1,228 @@
+{
+  "old_fd_fit_reused": true,
+  "old_fd_source": "MITS_DC_T001/SELECTION_FREEZE.json",
+  "old_fd": {
+    "scaled_coefficients": [
+      0.15353768048536892,
+      0.27264067273091497,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      7.276452140475564e-05,
+      0.005981943702890485,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "support": [
+      0,
+      1,
+      9,
+      10
+    ],
+    "rank": 4,
+    "singular_values": [
+      393.8876733433919,
+      271.51106865102685,
+      254.785609130343,
+      33.62341101357561
+    ],
+    "condition_number": 11.714685139599842,
+    "stationarity": 1.5141602774736346e-15,
+    "stationarity_denominator": 92773.60970570195,
+    "residual_sums": [
+      3.5187248451769195e-05
+    ],
+    "rcond": 1e-12,
+    "beta": [
+      3.141439100800583,
+      3.141475193633402,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.22942610710924832,
+      6.271761857906144,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "validation_errors": {
+      "M4_G0.18_U-1.5": {
+        "relative_l2": 0.00022533526355943375,
+        "absolute_rms": 1.0082665952965066e-05,
+        "maximum_absolute": 9.856928208793608e-05,
+        "reference_rms": 0.04474517567156414
+      },
+      "M4_G0.18_U0.0": {
+        "relative_l2": 0.0005879776602876146,
+        "absolute_rms": 3.4450213267104397e-06,
+        "maximum_absolute": 3.40986842138364e-05,
+        "reference_rms": 0.005859102410498514
+      },
+      "M4_G0.18_U1.7": {
+        "relative_l2": 4.508249144185369e-05,
+        "absolute_rms": 4.655106337755337e-05,
+        "maximum_absolute": 0.0002868856865738678,
+        "reference_rms": 1.0325752168686995
+      },
+      "M4_G0.4_U-1.5": {
+        "relative_l2": 0.0007524338676182431,
+        "absolute_rms": 2.415151447344855e-05,
+        "maximum_absolute": 0.00019574011511996892,
+        "reference_rms": 0.03209785671915306
+      },
+      "M4_G0.4_U0.0": {
+        "relative_l2": 0.0012382617265837238,
+        "absolute_rms": 1.343030453082044e-05,
+        "maximum_absolute": 0.0001097853232857604,
+        "reference_rms": 0.01084609516913173
+      },
+      "M4_G0.4_U1.7": {
+        "relative_l2": 4.533663762113245e-05,
+        "absolute_rms": 1.8051789588618637e-05,
+        "maximum_absolute": 0.0001024018691369033,
+        "reference_rms": 0.3981722186694383
+      }
+    },
+    "training_error": {
+      "relative_l2": 6.944554911876146e-05,
+      "absolute_rms": 2.184622625566236e-05,
+      "maximum_absolute": 0.0003032414581686238,
+      "reference_rms": 0.31458065394950374
+    },
+    "validation_aggregate": 0.0006455011464496848,
+    "acceptable": true,
+    "first_lambda": 4.020515049712131e-05,
+    "first_path_index": 23
+  },
+  "spectral_old_support": {
+    "scaled_coefficients": [
+      0.15354518537033915,
+      0.27265086678293127,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0060502184499150735,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "support": [
+      0,
+      1,
+      9,
+      10
+    ],
+    "rank": 4,
+    "singular_values": [
+      393.71652332747516,
+      271.5110461780124,
+      255.04980259018154,
+      33.625128415481505
+    ],
+    "condition_number": 11.708996868728754,
+    "stationarity": 1.4303213188781965e-15,
+    "stationarity_denominator": 92773.60981755645,
+    "residual_sums": [
+      2.5421871184964387e-25
+    ],
+    "rcond": 1e-12,
+    "beta": [
+      3.1415926535898264,
+      3.1415926535898016,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      6.283185307179554,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "validation_errors": {
+      "M4_G0.18_U-1.5": {
+        "relative_l2": 3.4586393973843304e-15,
+        "absolute_rms": 1.547574274205546e-16,
+        "maximum_absolute": 1.887379141862766e-15,
+        "reference_rms": 0.04474517567156414
+      },
+      "M4_G0.18_U0.0": {
+        "relative_l2": 8.368141409284798e-15,
+        "absolute_rms": 4.9029797502533e-17,
+        "maximum_absolute": 4.926614671774132e-16,
+        "reference_rms": 0.005859102410498514
+      },
+      "M4_G0.18_U1.7": {
+        "relative_l2": 1.0521808130239249e-14,
+        "absolute_rms": 1.0864558311932637e-14,
+        "maximum_absolute": 6.306066779870889e-14,
+        "reference_rms": 1.0325752168686995
+      },
+      "M4_G0.4_U-1.5": {
+        "relative_l2": 2.7613868048562702e-15,
+        "absolute_rms": 8.863459800843644e-17,
+        "maximum_absolute": 9.298117831235686e-16,
+        "reference_rms": 0.03209785671915306
+      },
+      "M4_G0.4_U0.0": {
+        "relative_l2": 6.6959797616738954e-15,
+        "absolute_rms": 7.262523374569505e-17,
+        "maximum_absolute": 5.689893001203927e-16,
+        "reference_rms": 0.01084609516913173
+      },
+      "M4_G0.4_U1.7": {
+        "relative_l2": 1.0274365135674952e-14,
+        "absolute_rms": 4.090966761491622e-15,
+        "maximum_absolute": 2.0872192862952943e-14,
+        "reference_rms": 0.3981722186694383
+      }
+    },
+    "training_error": {
+      "relative_l2": 5.574957137308251e-15,
+      "absolute_rms": 1.7537736619948827e-15,
+      "maximum_absolute": 3.4638958368304884e-14,
+      "reference_rms": 0.31458065394950374
+    },
+    "validation_aggregate": 7.645482374714806e-15
+  },
+  "r_D1": 0.0,
+  "denominator": 0.229426107109,
+  "category": "A",
+  "equally_good_or_better_sparse_validation": true,
+  "used_for_selection": false,
+  "original_executed_category": "B",
+  "reporting_correction": "reporting_correction.json"
+}

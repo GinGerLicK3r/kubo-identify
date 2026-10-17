@@ -1,0 +1,141 @@
+{
+  "design.npz": {
+    "path": "workflow/work/Q1_2B_ID001/cache/design.npz",
+    "sha256": "e443b724ab5bc7f9a92789b6e98efe4a0c216b42ccd68e2ad7f917e93ff97abf",
+    "bytes": 41028444,
+    "arrays": {
+      "diverse": {
+        "shape": [
+          65536,
+          8,
+          4
+        ],
+        "dtype": "float64"
+      },
+      "narrow": {
+        "shape": [
+          65536,
+          8,
+          4
+        ],
+        "dtype": "float64"
+      },
+      "scale": {
+        "shape": [
+          4
+        ],
+        "dtype": "float64"
+      },
+      "diverse_condition": {
+        "shape": [
+          65536
+        ],
+        "dtype": "float64"
+      },
+      "narrow_condition": {
+        "shape": [
+          65536
+        ],
+        "dtype": "float64"
+      },
+      "diverse_singular_values": {
+        "shape": [
+          65536,
+          4
+        ],
+        "dtype": "float64"
+      },
+      "narrow_singular_values": {
+        "shape": [
+          65536,
+          4
+        ],
+        "dtype": "float64"
+      },
+      "coarse": {
+        "shape": [
+          16384,
+          8,
+          4
+        ],
+        "dtype": "float64"
+      }
+    }
+  },
+  "recovery.npz": {
+    "path": "workflow/work/Q1_2B_ID001/cache/recovery.npz",
+    "sha256": "f36b4f96e60f130c7a873d78f3918e08bda98080c5dd0c11cecbbbf2e597d848",
+    "bytes": 44506940,
+    "arrays": {
+      "raw": {
+        "shape": [
+          6,
+          65536,
+          3
+        ],
+        "dtype": "float64"
+      },
+      "coefficients": {
+        "shape": [
+          6,
+          65536,
+          4
+        ],
+        "dtype": "float64"
+      },
+      "coarse_coefficients": {
+        "shape": [
+          6,
+          16384,
+          4
+        ],
+        "dtype": "float64"
+      },
+      "labels": {
+        "shape": [
+          6,
+          65536,
+          8
+        ],
+        "dtype": "float64"
+      },
+      "nested_indices": {
+        "shape": [
+          16384
+        ],
+        "dtype": "int64"
+      }
+    }
+  },
+  "transfer.npz": {
+    "path": "workflow/work/Q1_2B_ID001/cache/transfer.npz",
+    "sha256": "080521fc12d1c6a113d79e78a3608a077d36a1f6b270db2209086a04a5617304",
+    "bytes": 31997155,
+    "arrays": {
+      "geometry": {
+        "shape": [
+          4,
+          65536,
+          4
+        ],
+        "dtype": "float64"
+      },
+      "labels": {
+        "shape": [
+          4,
+          6,
+          65536
+        ],
+        "dtype": "float64"
+      },
+      "predictions": {
+        "shape": [
+          4,
+          6,
+          65536
+        ],
+        "dtype": "float64"
+      }
+    }
+  }
+}

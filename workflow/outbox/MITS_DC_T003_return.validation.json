@@ -1,0 +1,88 @@
+{
+  "status": "FAILED",
+  "archive": "D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\workflow\\outbox\\MITS_DC_T003_return.zip",
+  "sha256": "b9716d961e1bf91d7570c20fcabf5be069009e11b70d92679fb914a2c588f49e",
+  "bytes": 4963673,
+  "manifest_files": 147,
+  "all_hashes_verified": true,
+  "zip_crc_passed": true,
+  "prior_evidence_preserved": true,
+  "ledger_prefix_preserved": true,
+  "fresh_test_exposed": false,
+  "task_seconds": 54.599911300002304,
+  "project_seconds": 456.83118700007446,
+  "tests": [
+    {
+      "attempt": "controls-01",
+      "status": "CONTROL_VERIFIED",
+      "tests_run": 0,
+      "skipped": 0,
+      "failed": 0,
+      "errors": 0,
+      "passed": 0
+    },
+    {
+      "attempt": "preflight-01",
+      "status": "PASSED",
+      "tests_run": 11,
+      "skipped": 1,
+      "failed": 0,
+      "errors": 0,
+      "passed": 10
+    },
+    {
+      "attempt": "data-01",
+      "status": "PASSED",
+      "tests_run": 11,
+      "skipped": 5,
+      "failed": 0,
+      "errors": 0,
+      "passed": 6
+    },
+    {
+      "attempt": "fit-01",
+      "status": "PASSED",
+      "tests_run": 11,
+      "skipped": 5,
+      "failed": 0,
+      "errors": 0,
+      "passed": 6
+    },
+    {
+      "attempt": "groups_0-01",
+      "status": "PASSED",
+      "tests_run": 11,
+      "skipped": 5,
+      "failed": 0,
+      "errors": 0,
+      "passed": 6
+    },
+    {
+      "attempt": "groups_1-01",
+      "status": "PASSED",
+      "tests_run": 11,
+      "skipped": 5,
+      "failed": 0,
+      "errors": 0,
+      "passed": 6
+    },
+    {
+      "attempt": "groups_2-01",
+      "status": "PASSED",
+      "tests_run": 11,
+      "skipped": 5,
+      "failed": 0,
+      "errors": 0,
+      "passed": 6
+    },
+    {
+      "attempt": "freeze-01",
+      "status": "FAILED",
+      "tests_run": 11,
+      "skipped": 5,
+      "failed": 1,
+      "errors": 0,
+      "passed": 5
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "task_id": "MITS_DC_T003",
+  "version": "1.0",
+  "observable": "mitscherling_dc_symmetric_xx",
+  "units": "e=hbar=k_B=a=1",
+  "grid_N": 64,
+  "temperature": 0.15,
+  "gamma": 0.18,
+  "chemical_potentials": [
+    -1.5,
+    -0.8,
+    0.0,
+    0.8,
+    1.7
+  ],
+  "spectral_coordinates": [
+    "xi_bar",
+    "gap"
+  ],
+  "spectral_domain": {
+    "xi_bar": [
+      -2.6,
+      2.6
+    ],
+    "gap": [
+      1.0,
+      12.5
+    ]
+  },
+  "structures": [
+    "vpx2",
+    "vmx2",
+    "gxx",
+    "gyy",
+    "gxy"
+  ],
+  "spline": {
+    "degree": {
+      "xi_bar": 3,
+      "gap": 3
+    },
+    "n_basis": {
+      "xi_bar": 16,
+      "gap": 10
+    },
+    "smoothness_lambdas": [
+      1e-06,
+      1e-05,
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0
+    ],
+    "group_path_count": 17,
+    "group_path_min_ratio": 1e-05
+  },
+  "selection": {
+    "per_validation_block_relative_l2_max": 0.01,
+    "priority": [
+      "minimum_active_channels",
+      "minimum_equal_block_rms",
+      "larger_lambda_g"
+    ],
+    "tie_abs_error": 1e-06
+  },
+  "fresh_models": [
+    {
+      "id": "M7",
+      "cx": 0.28,
+      "cy": -0.34,
+      "ax": 1.05,
+      "ay": 0.92,
+      "m": 3.65,
+      "bx": 1.0,
+      "by": 0.95,
+      "role": "final_test"
+    },
+    {
+      "id": "M8",
+      "cx": -0.18,
+      "cy": 0.27,
+      "ax": 0.88,
+      "ay": 1.18,
+      "m": 3.55,
+      "bx": 0.92,
+      "by": 1.05,
+      "role": "final_test"
+    }
+  ],
+  "final_targets": {
+    "each_block_relative_l2_max": 0.01,
+    "equal_block_rms_max": 0.005
+  },
+  "limits": {
+    "task_scientific_seconds": 120,
+    "per_command_seconds": 35,
+    "project_cumulative_seconds": 600,
+    "threads": 2,
+    "workers": 1,
+    "repair_cycles": 2
+  },
+  "source_answer_comparison": false,
+  "symbolic_distillation": false,
+  "neural_network": false,
+  "models": [
+    {
+      "id": "M1",
+      "cx": 0.25,
+      "cy": -0.15,
+      "ax": 1.0,
+      "ay": 0.85,
+      "m": 3.0,
+      "bx": 0.9,
+      "by": 1.0,
+      "role": "train"
+    },
+    {
+      "id": "M2",
+      "cx": -0.2,
+      "cy": 0.3,
+      "ax": 0.8,
+      "ay": 1.15,
+      "m": 3.2,
+      "bx": 1.05,
+      "by": 0.8,
+      "role": "train"
+    },
+    {
+      "id": "M3",
+      "cx": 0.35,
+      "cy": 0.1,
+      "ax": 1.1,
+      "ay": 0.75,
+      "m": 3.4,
+      "bx": 0.85,
+      "by": 1.1,
+      "role": "train"
+    },
+    {
+      "id": "M4",
+      "cx": -0.3,
+      "cy": -0.22,
+      "ax": 0.9,
+      "ay": 1.05,
+      "m": 3.1,
+      "bx": 0.95,
+      "by": 0.9,
+      "role": "validation"
+    },
+    {
+      "id": "M5",
+      "cx": 0.15,
+      "cy": 0.32,
+      "ax": 1.2,
+      "ay": 0.9,
+      "m": 3.5,
+      "bx": 1.0,
+      "by": 0.85,
+      "role": "previously_exposed_diagnostic"
+    },
+    {
+      "id": "M6",
+      "cx": -0.35,
+      "cy": 0.18,
+      "ax": 0.78,
+      "ay": 1.22,
+      "m": 3.3,
+      "bx": 0.88,
+      "by": 1.02,
+      "role": "previously_exposed_diagnostic"
+    },
+    {
+      "id": "M7",
+      "cx": 0.28,
+      "cy": -0.34,
+      "ax": 1.05,
+      "ay": 0.92,
+      "m": 3.65,
+      "bx": 1.0,
+      "by": 0.95,
+      "role": "final_test"
+    },
+    {
+      "id": "M8",
+      "cx": -0.18,
+      "cy": 0.27,
+      "ax": 0.88,
+      "ay": 1.18,
+      "m": 3.55,
+      "bx": 0.92,
+      "by": 1.05,
+      "role": "final_test"
+    }
+  ],
+  "quadrature": {
+    "order": 160,
+    "interval": [
+      -4.0,
+      4.0
+    ]
+  },
+  "metric_backend": "spectral_projector",
+  "knots": "uniform clamped, physical fixed domains; no extrapolation or clipping",
+  "solver": {
+    "method": "deterministic FISTA with monotone restart and active-group Newton polishing",
+    "kkt_tolerance": 1e-08,
+    "max_iterations": 20000,
+    "newton_every": 50,
+    "backtracking_max": 40,
+    "kkt_normalization": "Euclidean norm of all block KKT residuals / max(norm(Z.T@y/M),lambda_g*norm(weights),1e-30)",
+    "active_rule": "Exact nonzero proximal blocks, certified by global KKT; zero structural columns inactive",
+    "quadratic_method": "Symmetric positive solve; minimum-norm lstsq fallback without extra ridge"
+  },
+  "numerical_tolerances": {
+    "metric": 1e-10,
+    "gauge": 1e-10,
+    "label_imaginary": 1e-10,
+    "label_negative": 1e-11,
+    "gap_min": 1.0,
+    "gap_tol": 1e-10,
+    "refit_reproduction": 1e-10
+  },
+  "phases": [
+    "preflight",
+    "data",
+    "fit",
+    "groups_0",
+    "groups_1",
+    "groups_2",
+    "freeze",
+    "diagnostics",
+    "test_m7",
+    "test_m8"
+  ],
+  "group_batches": [
+    [
+      0,
+      6
+    ],
+    [
+      6,
+      12
+    ],
+    [
+      12,
+      17
+    ]
+  ],
+  "gauge_seed": 20261018,
+  "surface_grid": {
+    "xi_bar": [
+      -2.4,
+      2.4,
+      81
+    ],
+    "gap": [
+      1.2,
+      12.0,
+      81
+    ]
+  }
+}

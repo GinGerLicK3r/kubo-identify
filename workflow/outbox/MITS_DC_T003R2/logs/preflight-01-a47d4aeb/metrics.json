@@ -1,0 +1,76 @@
+{
+  "task_id": "MITS_DC_T003R2",
+  "status": "RUNNING",
+  "completed_stages": [
+    "preflight"
+  ],
+  "checks": [
+    {
+      "stage": "preflight",
+      "name": "parent_tomography_complete",
+      "passed": true
+    },
+    {
+      "stage": "preflight",
+      "name": "parent_tomography_ranks",
+      "passed": true
+    },
+    {
+      "stage": "preflight",
+      "name": "parent_tomography_condition",
+      "passed": true
+    },
+    {
+      "stage": "preflight",
+      "name": "parent_tomography_reconstruction",
+      "passed": true
+    },
+    {
+      "stage": "preflight",
+      "name": "parent_subset_agreement",
+      "passed": true
+    },
+    {
+      "stage": "preflight",
+      "name": "reserved_targets_unexposed",
+      "passed": true
+    }
+  ],
+  "required_failures": [],
+  "events": [
+    {
+      "utc": "2026-10-17T20:13:05.235121+00:00",
+      "event": "SOURCE_CONFIGURATION_AND_REUSED_SPLIT_FROZEN",
+      "stage": "preflight",
+      "source_sha256": "b0a07ecc69c4056c37f2eb30dc846f0208473f48f2c4d54723b5e6744f62667f",
+      "split_sha256": "ed2ee9a69fc51aac3ea510ed75122bdc53a8e622622db940e0826ca89278b5a2"
+    },
+    {
+      "utc": "2026-10-17T20:13:05.243177+00:00",
+      "event": "PARENT_EVIDENCE_REUSED",
+      "stage": "preflight",
+      "tomography_points": 178,
+      "raw_labels_regenerated": 0,
+      "full_2d_path_results": 21
+    }
+  ],
+  "dependency_candidates": [],
+  "dependency_selection": [],
+  "invariance": [],
+  "spectral_checks": [],
+  "coefficient_spectral_test": [],
+  "response_errors": [],
+  "blocks": {},
+  "raw_train_validation_labels": 0,
+  "raw_spectral_final_labels": 0,
+  "raw_global_blocks": 0,
+  "source_answer_used": false,
+  "source_blind_claim": false,
+  "reused_tomography_points": 178,
+  "reused_full_2d_path_results": 21,
+  "parent_tomography_summary": {
+    "condition_max": 1.9814470858000914,
+    "reconstruction_relative_max": 8.359630818591218e-16,
+    "subset_discrepancy_max": 1.7447179861411923e-15
+  }
+}

@@ -1,0 +1,1058 @@
+{
+  "task_id": "QGEOM_FRAMEWORK_REORG",
+  "status": "READY_FOR_REVIEW",
+  "files": {
+    "AGENTS.md": {
+      "bytes": 12657,
+      "sha256": "dc0050e884118249f36eabcfd19e46c0ccb32e5247089c8314c5dfd9d3353823"
+    },
+    "commands.json": {
+      "bytes": 6682,
+      "sha256": "c5bfeb2c2762494b90a53b39973fa5701fcf72c8cdf1a89aab60a436132df16d"
+    },
+    "compatibility_shims.json": {
+      "bytes": 3315,
+      "sha256": "bd70177a09222bdcca079f2b6dc973348cc20ed97283e5c5e365c0e75a3f3406"
+    },
+    "final_tree.txt": {
+      "bytes": 7253,
+      "sha256": "8616b77a45b41b5fa039e6047b2c54b4a731c4a56afa8c58a8b907cfaa5d5116"
+    },
+    "github_change_summary.txt": {
+      "bytes": 94219,
+      "sha256": "fad531b08b887aaf951b1feb5e772e7694bfb1a88e3303e54a6aeaadc4960b76"
+    },
+    "git_head_before.txt": {
+      "bytes": 42,
+      "sha256": "58fa4d190f09e5baf95b810376f1838c07a3df0161ce6402955dc1fd7324746b"
+    },
+    "git_status_after.txt": {
+      "bytes": 88550,
+      "sha256": "cf1ccbec38f20e4058df2f53fa8772e977597448efb1d08fc16c6fdd6782946a"
+    },
+    "git_status_before.txt": {
+      "bytes": 4691,
+      "sha256": "7549120e44ce23c5d7b05153c9e26709a2db3af8908108341ec2cfde42f46676"
+    },
+    "handoff_sha256.txt": {
+      "bytes": 64,
+      "sha256": "4753234ad2c84e7ee6fd284963b1548ef4a746763eb0afed3db6df5db07add09"
+    },
+    "import_graph_after.json": {
+      "bytes": 27375,
+      "sha256": "7614a458bf4a6579232cbb29735b96e257f9e0c2a093e49e218863d9051a1683"
+    },
+    "import_graph_before.json": {
+      "bytes": 11589,
+      "sha256": "56bc6199a95313b334a543edd877a3c25da6c5b29d9a38f84d717f0e52af0517"
+    },
+    "intentionally_untouched_evidence.json": {
+      "bytes": 286905,
+      "sha256": "23453b259c829c7aaf42fcf876bc280819d540a179e30d567e7619559aa64bc7"
+    },
+    "metrics.json": {
+      "bytes": 11385,
+      "sha256": "3c58cefbed37d3276f538cba7e2ed2c86b1e1e3612ef17c986f989e747d0a300"
+    },
+    "moves.json": {
+      "bytes": 3162,
+      "sha256": "51b6edceb1ff29a2bb483ab48fb2699321835d9ae2fb109ff1aea05f714b46b6"
+    },
+    "preservation_audit.json": {
+      "bytes": 159,
+      "sha256": "d29ab09387728870e6000e44b06c7cc6ad86827b85fe59a84187f7d3684b5908"
+    },
+    "pyproject.toml": {
+      "bytes": 678,
+      "sha256": "c03c669e9da5a4d37ff37c7cf32e05367bace86e1a4d1e16bdf4141694f684cb"
+    },
+    "README.md": {
+      "bytes": 5247,
+      "sha256": "0627554b4979a43a60298e78e095b7bc1fedde2637f3e6b03b9302a0f8ba5860"
+    },
+    "refactor.diff": {
+      "bytes": 928168,
+      "sha256": "978d4b88c597d2711a9cd7860a260beb00a2afaad31b7e8c3130fad4cbee2abd"
+    },
+    "report.md": {
+      "bytes": 5540,
+      "sha256": "c9f0494a10d126431061144a79e0a5dcea999b3d91684065fa896404f7a0ccac"
+    },
+    "source_hashes.json": {
+      "bytes": 22077,
+      "sha256": "69d2534447f41d6b30c964086dca7c6a3ead1909eeb84ddca0c0934298aaf388"
+    },
+    "versions.json": {
+      "bytes": 293,
+      "sha256": "2ef22e42ccfbc985e271807b155dc652a882661f3bfc067de8fdf51e24208f1f"
+    },
+    "docs/adding_an_observable.md": {
+      "bytes": 3396,
+      "sha256": "0a78965005739dda56473548576059127c6a742d8681e0d757da386e0be1036b"
+    },
+    "docs/adding_structures.md": {
+      "bytes": 1961,
+      "sha256": "e14923e2337ece6f7c6f8e79836f678203517f35b47ff4aa5bbe4db4c0824f77"
+    },
+    "docs/architecture.md": {
+      "bytes": 5026,
+      "sha256": "139f4a5ac30c3c41bfbdbb325d4ec76c51b6553235172f07bb2691dd6b6daef7"
+    },
+    "docs/discovery_workflow.md": {
+      "bytes": 3722,
+      "sha256": "472ba750a7ae0dc2de8a9562a357f358831fbfffc69c010fd503f35dcdbcd79d"
+    },
+    "workflow/budget_ledger.csv": {
+      "bytes": 79615,
+      "sha256": "522b5791cebe210b457ed3948ffdaf094da35c775708677e4eb75eadd9623c9b"
+    },
+    "workflow/state.json": {
+      "bytes": 118141,
+      "sha256": "04e874a9d3b33d516653465cdf283931fe67a2a369781f967c23285ca2252595"
+    },
+    "test_logs/baseline/command.json": {
+      "bytes": 723,
+      "sha256": "62f70575ff7200221af79f791ab7d0525488c2857087957e6f2d701aa866d229"
+    },
+    "test_logs/baseline/result.json": {
+      "bytes": 792,
+      "sha256": "575bf91dbd99557a3407886793a53b6f3337b05318f6b019f832c5c36636a0ed"
+    },
+    "test_logs/baseline/test_output.txt": {
+      "bytes": 1584,
+      "sha256": "a0b9267ff2436b2b640b9ea6c3e0c3a60a657ae8f91cfbc58a32bea42a189164"
+    },
+    "test_logs/constant-api-check/command.json": {
+      "bytes": 763,
+      "sha256": "d3b0eea553bf3dc983aceb246844ae0e7c586782ebe58f8e95ebce28f30cc641"
+    },
+    "test_logs/constant-api-check/result.json": {
+      "bytes": 825,
+      "sha256": "e73a69eadee33985ebe127d773fd5c780f5e24b083c0597848bb6ff8c17a5750"
+    },
+    "test_logs/constant-api-check/test_output.txt": {
+      "bytes": 243,
+      "sha256": "7b51127c1a225c331d2723c7083af4db98760882cc87cb257c03afb3bb72363d"
+    },
+    "test_logs/example-dc/command.json": {
+      "bytes": 642,
+      "sha256": "60b0d884f46dd089cde8fa3f135131d5c27ededb1bd544bfa55d68882bab53b9"
+    },
+    "test_logs/example-dc/result.json": {
+      "bytes": 769,
+      "sha256": "907bdb5523f945504dfa6d2a4e660f699c5c40d05e60a3851cac68df31922e94"
+    },
+    "test_logs/example-dc/test_output.txt": {
+      "bytes": 1134,
+      "sha256": "6e047afd98947c7af67ef7dea505f68cdc56c6450d5969defdea13c1d5c5b008"
+    },
+    "test_logs/example-q1/command.json": {
+      "bytes": 638,
+      "sha256": "d1de2216adcb4911237109adbfd6ee7589de41bc8d720bde2093cc6ca1e006b5"
+    },
+    "test_logs/example-q1/result.json": {
+      "bytes": 764,
+      "sha256": "40c96fecd4352473c2b909f2cf3d572b5a4a993fd3f5d1a01410af52902195d3"
+    },
+    "test_logs/example-q1/test_output.txt": {
+      "bytes": 138,
+      "sha256": "a77612a54238569d4d51fd3e1c0d16085f46b0ddc8a4dc0e81c96510307b358a"
+    },
+    "test_logs/example-synthetic/command.json": {
+      "bytes": 655,
+      "sha256": "729b00b0e397fe6b913c1a48f00c2a7d209526346e0ea85dc83a751f18603b51"
+    },
+    "test_logs/example-synthetic/result.json": {
+      "bytes": 788,
+      "sha256": "54468c42d42529d81b80dede5249eb8fd237d75d09991080535f92df78d8009d"
+    },
+    "test_logs/example-synthetic/test_output.txt": {
+      "bytes": 709,
+      "sha256": "403b06e0867de454df0ca860b8a1fe51b9ff4b217dd6506d5c1203820534f408"
+    },
+    "test_logs/final-regression/command.json": {
+      "bytes": 724,
+      "sha256": "dbe7ea8dc3c3def5ec87e3f7039db5e010fbe8c12407a9c7c4c4f5b6902490d6"
+    },
+    "test_logs/final-regression/imports_after.json": {
+      "bytes": 27373,
+      "sha256": "b1cf9489c4939957e0c10b61d23bd83e1f274a36395ac752e34f5543c7f789e4"
+    },
+    "test_logs/final-regression/result.json": {
+      "bytes": 801,
+      "sha256": "ea381c000185686ce889003763241134e99dc7ee461c71bcf8a6e561aa8e5cd0"
+    },
+    "test_logs/final-regression/test_output.txt": {
+      "bytes": 2230,
+      "sha256": "7fd8775ba49d8e4f22494c795bb9c6150265ea2949a3a4a3389b0d6fdefcc161"
+    },
+    "test_logs/golden/command.json": {
+      "bytes": 641,
+      "sha256": "6041099e166f5a0c99b43514045b563a0c372e236a7dbf5e42bc5d9961419f7c"
+    },
+    "test_logs/golden/golden.json": {
+      "bytes": 31723,
+      "sha256": "ac4ea684a15b9879925a45b152d64122cf439ebcfce202bb995ad8ba2c9a69fc"
+    },
+    "test_logs/golden/result.json": {
+      "bytes": 762,
+      "sha256": "41635f75ac0a44f173fbdcbb942393f78a1ed0e05944b1cd0d027c1460c4acc0"
+    },
+    "test_logs/golden/test_output.txt": {
+      "bytes": 153,
+      "sha256": "e65846861c8ac8dab68cda88388a578da076150e746c763c2ffa53253d1214a0"
+    },
+    "test_logs/regression-01/command.json": {
+      "bytes": 724,
+      "sha256": "dbe7ea8dc3c3def5ec87e3f7039db5e010fbe8c12407a9c7c4c4f5b6902490d6"
+    },
+    "test_logs/regression-01/imports_after.json": {
+      "bytes": 27373,
+      "sha256": "b1cf9489c4939957e0c10b61d23bd83e1f274a36395ac752e34f5543c7f789e4"
+    },
+    "test_logs/regression-01/result.json": {
+      "bytes": 797,
+      "sha256": "aa198e483f2e204a4b5674cc8c94e0b38534448ee2e7c57010f9f8670f2b61b0"
+    },
+    "test_logs/regression-01/test_output.txt": {
+      "bytes": 7446,
+      "sha256": "498834a76b5ee05c668faf35cdea1dbba618774f01acce402352804d6f4d2fbf"
+    },
+    "test_logs/regression-02/command.json": {
+      "bytes": 724,
+      "sha256": "dbe7ea8dc3c3def5ec87e3f7039db5e010fbe8c12407a9c7c4c4f5b6902490d6"
+    },
+    "test_logs/regression-02/imports_after.json": {
+      "bytes": 27373,
+      "sha256": "b1cf9489c4939957e0c10b61d23bd83e1f274a36395ac752e34f5543c7f789e4"
+    },
+    "test_logs/regression-02/result.json": {
+      "bytes": 799,
+      "sha256": "f930ec328a831ef4b428fd0ab94c587fd8fb3a76a8750cb099486c14b82170d7"
+    },
+    "test_logs/regression-02/test_output.txt": {
+      "bytes": 2085,
+      "sha256": "c9e5aeb7042f8b67c6b851360ff557e8afbb5af90ca51d64b858eede8391dee6"
+    },
+    "code_changes/configs/MITS_DC_T001.json": {
+      "bytes": 6793,
+      "sha256": "5ebb027b55d83daf0551001396592758641fb322c079c47081be1f3c29e88820"
+    },
+    "code_changes/configs/MITS_DC_T002.json": {
+      "bytes": 6247,
+      "sha256": "90a2e2fdb24a75b2106c23bd1e8c72623a992b75042814b5380cf46ac54f6970"
+    },
+    "code_changes/configs/MITS_DC_T003.json": {
+      "bytes": 4986,
+      "sha256": "153e39578534580ad6d0f72228f8f3c6df1b28282ed6f2180b88060cdb3d78f1"
+    },
+    "code_changes/configs/MITS_DC_T003R.json": {
+      "bytes": 4968,
+      "sha256": "7b1c4b77a0ae56bd31f30c0e4694bdc40a1129b9395c61b6b641b4935af3e4c1"
+    },
+    "code_changes/configs/MITS_DC_T003R2.json": {
+      "bytes": 4671,
+      "sha256": "eda74d550d453c6421fe387a5429780e1889ba171a5aa55fc467f7d80b9c472d"
+    },
+    "code_changes/configs/MITS_DC_T003R3.json": {
+      "bytes": 5683,
+      "sha256": "a560127819621b1340653d3f0f760a1167e2ccec2a8eb8b4c974709917605038"
+    },
+    "code_changes/configs/Q1_2B_ID001.json": {
+      "bytes": 17897,
+      "sha256": "34ed8f3105ca5d2da20bd6b3a68445b4143b53dff9b118c4052728d70f1341f6"
+    },
+    "code_changes/configs/Q1_2B_NN001.json": {
+      "bytes": 3690,
+      "sha256": "ff5a568f0dba28905d6b8b4c16553edf0885789910e1152b132aa99d61690007"
+    },
+    "code_changes/configs/Q1_2B_NN002.json": {
+      "bytes": 39473,
+      "sha256": "60aa2e82abb588ad2f4eb2bece4fd079e2c1f8a1cbb370b6da694c5fc25a6e66"
+    },
+    "code_changes/configs/Q1_2B_T001.json": {
+      "bytes": 2278,
+      "sha256": "bc59332376b9ec2a47e16445e1cddcb74a1fd0807506da8134424e1c2bede20a"
+    },
+    "code_changes/configs/Q1_2B_T002.json": {
+      "bytes": 1646,
+      "sha256": "b2145e9ba89a8685311d2ac43a812b5cbea6943fa7bf0d3fc65d22ee48fc1a0f"
+    },
+    "code_changes/configs/Q1_2B_T003.json": {
+      "bytes": 2246,
+      "sha256": "f2de7c83e2ea53130f1fbb5fde18cc8df8b0aea3a9e425cbce07caf464847921"
+    },
+    "code_changes/configs/Q1_2B_T004.json": {
+      "bytes": 2114,
+      "sha256": "f95e63dac2fb07b8eaedd21bc3b89d8a323b7127397cd3592a02a1a8221d5d08"
+    },
+    "code_changes/configs/Q1_2B_T005.json": {
+      "bytes": 5743,
+      "sha256": "78b37be1649c58f1ba95438884d6da3f88ee11ed81c8e9d25b635c38a5179731"
+    },
+    "code_changes/configs/Q1_2B_T006.json": {
+      "bytes": 5199,
+      "sha256": "d22ca1be83996a48b55c8ee0bc7d200219e622821e7032468b925fc955a593a9"
+    },
+    "code_changes/docs/adding_an_observable.md": {
+      "bytes": 3396,
+      "sha256": "0a78965005739dda56473548576059127c6a742d8681e0d757da386e0be1036b"
+    },
+    "code_changes/docs/adding_structures.md": {
+      "bytes": 1961,
+      "sha256": "e14923e2337ece6f7c6f8e79836f678203517f35b47ff4aa5bbe4db4c0824f77"
+    },
+    "code_changes/docs/architecture.md": {
+      "bytes": 5026,
+      "sha256": "139f4a5ac30c3c41bfbdbb325d4ec76c51b6553235172f07bb2691dd6b6daef7"
+    },
+    "code_changes/docs/CLEANUP.md": {
+      "bytes": 2020,
+      "sha256": "b9dd7710cbb0bb028c4ff493863d42bc10b371d6af063e3e827d8fff3c0d21af"
+    },
+    "code_changes/docs/cleanup_verification.json": {
+      "bytes": 982,
+      "sha256": "53567161ac88040003d0bdb7d4a61b03078596ef9650a04d638df9605e539935"
+    },
+    "code_changes/docs/COEFFICIENT_TOMOGRAPHY.md": {
+      "bytes": 1675,
+      "sha256": "d0f7dfa4d2da88530c9bb6c8d8af99bd5be1327dfe5225ec6dbdec02b5260270"
+    },
+    "code_changes/docs/CONTINUOUS_COEFFICIENT_FUNCTIONS.md": {
+      "bytes": 1576,
+      "sha256": "cc5aac32712d154ebade9310e678b05fe5507d2f53e2988089d4fa1ad4a30be6"
+    },
+    "code_changes/docs/discovery_workflow.md": {
+      "bytes": 3722,
+      "sha256": "472ba750a7ae0dc2de8a9562a357f358831fbfffc69c010fd503f35dcdbcd79d"
+    },
+    "code_changes/docs/framework_module_moves.json": {
+      "bytes": 3317,
+      "sha256": "d2bc5d6b3b29cbd22ef49208e542ac5578a4fa95d891b5253ff8dfd058dc43fc"
+    },
+    "code_changes/docs/FUNCTION_COMPARISON.md": {
+      "bytes": 4858,
+      "sha256": "298e4af371a63f67cea0ac1ddf8074c60f493767775e66aa4a2b8c6b3d620df3"
+    },
+    "code_changes/docs/HISTORICAL_README_2026_10_17.md": {
+      "bytes": 10039,
+      "sha256": "5ea192c34314bfc879eabbebd000c5144d180e5eef65817f8a772e3b4d77866f"
+    },
+    "code_changes/docs/ISOSPECTRAL_IDENTIFIABILITY.md": {
+      "bytes": 4579,
+      "sha256": "a809f16a94ff0cca26388b7c8a0eab9ea4d9acf253aa677cca556445e0afa13f"
+    },
+    "code_changes/docs/MITSCHERLING_DC.md": {
+      "bytes": 4295,
+      "sha256": "e40239a5f8bc3ede17078d32c09bdf7361babc9badc4dcaa9c14a1928555c843"
+    },
+    "code_changes/docs/NEURAL_PILOT.md": {
+      "bytes": 7060,
+      "sha256": "126d9903ef765f1d70a9f25050015687473694c30c9809573ab512711325e1bb"
+    },
+    "code_changes/docs/PHYSICS.md": {
+      "bytes": 6473,
+      "sha256": "86e6535ca942153bef80c3e685dd2755f66a3fdb55efdd2279d262d6732dd2b9"
+    },
+    "code_changes/docs/SMOOTH_COEFFICIENT_DISCOVERY.md": {
+      "bytes": 5315,
+      "sha256": "f0d703675b3c6f4048fd83f3cc88460119ca327d895675907a7b4fc6ae936cf7"
+    },
+    "code_changes/docs/SPECTRAL_DEPENDENCY_SELECTION.md": {
+      "bytes": 1880,
+      "sha256": "cd03c24503651b0608908a9f49eb5cbfc9e61bc42c0779a2dcdc8dc723a10281"
+    },
+    "code_changes/docs/SPECTRAL_PROJECTOR_BACKEND.md": {
+      "bytes": 3903,
+      "sha256": "dcf900061eaf8e96aab9e2392935272f5ad92da7e4791196554ae4d719bd9880"
+    },
+    "code_changes/examples/mitscherling_dc.py": {
+      "bytes": 293,
+      "sha256": "ea50166fb7d92085d5f3141a0b3536796d1d3e3e2302837b5d2c6617bf30f3a5"
+    },
+    "code_changes/examples/q1_two_band.py": {
+      "bytes": 371,
+      "sha256": "f886a6f0954e6f1b45f1ca1385ca86bd66aa2ada5535c58aee34420ef9e38626"
+    },
+    "code_changes/examples/synthetic_function_discovery.py": {
+      "bytes": 3172,
+      "sha256": "ca310f5af22559c2ed3d6e698601351cfc5e19f355c2a1aa6d2d78981e1f1021"
+    },
+    "code_changes/scripts/package_framework_reorg.py": {
+      "bytes": 12330,
+      "sha256": "fcc0f584efd2fc4211989f5ba566eef7f1c75261cd40d21e43d57d84d7103309"
+    },
+    "code_changes/scripts/run_framework_checks.py": {
+      "bytes": 4909,
+      "sha256": "b1ee1eea1098d506f6a245eec475e12d5bcff2307f651192bc07cc253a4228a6"
+    },
+    "code_changes/scripts/run_support.py": {
+      "bytes": 5290,
+      "sha256": "6b0cdb55c6ade50e50fed29e04165c0dd4c46e01e50e7e1c2c1befac0a0528ff"
+    },
+    "code_changes/tests/framework_fixture.py": {
+      "bytes": 1939,
+      "sha256": "6e6fae58db90b8b0ab6074c263c02bdc7853d6315ec4163ef5516b1e66ec6765"
+    },
+    "code_changes/tests/test_evidence.py": {
+      "bytes": 1680,
+      "sha256": "e91ed58b26805f3ee9bb882cf8efc81b96f1d2b5672f4ca870ac39b4fec36a00"
+    },
+    "code_changes/tests/test_framework.py": {
+      "bytes": 14090,
+      "sha256": "0d5dd22715a0295e8f076b15380d6830b88a12a8e7dda730aed534b907a7462e"
+    },
+    "code_changes/tests/test_mits_dc.py": {
+      "bytes": 6082,
+      "sha256": "14a24b20d7059fcb0c10cf8c8cc616f5f7c5ef366581594e5709e5407a6cecd0"
+    },
+    "code_changes/tests/test_mits_dc_bias.py": {
+      "bytes": 8938,
+      "sha256": "c29f16006d6db600530f7e9eccd0fb4b6acdb4ec30469b701cabb6398bf19202"
+    },
+    "code_changes/tests/test_mits_dc_continuous.py": {
+      "bytes": 9340,
+      "sha256": "3b7be21058f97ebbf8007297f2b6885da69336bcce73f4bb086561975a4b3f50"
+    },
+    "code_changes/tests/test_mits_dc_dependencies.py": {
+      "bytes": 9227,
+      "sha256": "2cc9f6bc461f92727abe9fd475f5d18458ffcaf30073844013b06b9dddac1c14"
+    },
+    "code_changes/tests/test_mits_dc_smooth.py": {
+      "bytes": 10444,
+      "sha256": "153949abc623c26947151b40bdce6a09657f9dd7be21880de867ba0c746a9e91"
+    },
+    "code_changes/tests/test_mits_dc_tomography.py": {
+      "bytes": 8868,
+      "sha256": "cbddb82ccbd7123566880676c54074cf65c8046879b031b8664fa4b295b1462e"
+    },
+    "code_changes/tests/test_q1_2b.py": {
+      "bytes": 8425,
+      "sha256": "36b9777326581cf49de211c271030c8d2cc6a07a945b23e9649bf8e10551fe59"
+    },
+    "code_changes/tests/test_q1_discovery.py": {
+      "bytes": 6752,
+      "sha256": "fa7cebf3d8f8e835101135da64eeffdd370eddea9432bfb5f1b73e2eb0fb70cb"
+    },
+    "code_changes/tests/test_q1_finaltest.py": {
+      "bytes": 9049,
+      "sha256": "f9bd0613108b043aa61a2fa2d4f100537dfe84e1f66a814cf432967a5e3cab7f"
+    },
+    "code_changes/tests/test_q1_fit.py": {
+      "bytes": 10021,
+      "sha256": "8bc94d04c3e8cc12a72b8933cf1d73d5a2a2e2e7905eb7ca1fa33a97a2e7bf24"
+    },
+    "code_changes/tests/test_q1_function.py": {
+      "bytes": 6487,
+      "sha256": "7d2d8aeb92a3a1004f87bbdb4cc976731c822ee91494f98be8cb3f0dd9f58e6a"
+    },
+    "code_changes/tests/test_q1_identifiability.py": {
+      "bytes": 5887,
+      "sha256": "4f72696b51c5201182a0ec7c1a8820d9a175b0e58c31e7a8db33caa6fce47d87"
+    },
+    "code_changes/tests/test_q1_neural.py": {
+      "bytes": 6891,
+      "sha256": "322aa44b8c2302adab7cdb8eb769e8ff6bfa359460dd3d6c2e3b9c59ac1b1cd9"
+    },
+    "code_changes/tests/test_q1_refinement.py": {
+      "bytes": 6547,
+      "sha256": "b2567562cce8dbd85cd26e00be34444068aa07b72414f26a789bf97807408065"
+    },
+    "code_changes/tests/test_q1_transfer.py": {
+      "bytes": 5512,
+      "sha256": "4929cbcf090c26f43435f652f35618f7a14493610bc49da1283417de16dd3b69"
+    },
+    "code_changes/tests/fixtures/framework_golden.json": {
+      "bytes": 31723,
+      "sha256": "ac4ea684a15b9879925a45b152d64122cf439ebcfce202bb995ad8ba2c9a69fc"
+    },
+    "code_changes/src/qgeom/basis.py": {
+      "bytes": 242,
+      "sha256": "ab534087d6c0a3db300d8112adcd86273a428da4d6044dc593b89ee3f708e98a"
+    },
+    "code_changes/src/qgeom/coefficient_table.py": {
+      "bytes": 232,
+      "sha256": "8015b17d82cd9a6fccd4241f9996d3b39322d010334ed97876af47733dffb89f"
+    },
+    "code_changes/src/qgeom/continuous_coefficients.py": {
+      "bytes": 222,
+      "sha256": "91012c7c78cd1e1589db17e646f7fa24bda3ce7dec216b190fecbc72c62593fd"
+    },
+    "code_changes/src/qgeom/continuous_sampling.py": {
+      "bytes": 216,
+      "sha256": "c055593f98a48452b48db2700ff8aa858f49ada12ef869c8f32137bc691209dd"
+    },
+    "code_changes/src/qgeom/dc_features.py": {
+      "bytes": 248,
+      "sha256": "87f61d7cfff9eef03cb1f5607d22667eb01417bce49817d206071ccc433dc654"
+    },
+    "code_changes/src/qgeom/evidence.py": {
+      "bytes": 7600,
+      "sha256": "8c226f2df6aad64c38821a84df622ea520dc6a035492629079a5f1a41cf04070"
+    },
+    "code_changes/src/qgeom/functional_discovery.py": {
+      "bytes": 238,
+      "sha256": "fe9900f0199a4c610e73c7dd5643faac4c4bd9db0fabbdc1941af26323def986"
+    },
+    "code_changes/src/qgeom/kubo.py": {
+      "bytes": 210,
+      "sha256": "0e2a1fba16662daeaa6743ad957c0d7e04db234d1276d9f209e225e44fa9a1b7"
+    },
+    "code_changes/src/qgeom/mits_dc_bias_run.py": {
+      "bytes": 264,
+      "sha256": "f191d1d50e63a30fa66f700adf3a938c33952a08d534b0b4d75e1d1333a45c13"
+    },
+    "code_changes/src/qgeom/mits_dc_continuous_run.py": {
+      "bytes": 276,
+      "sha256": "d7c68f3dcf1c893c59017f5031bf9d6eb03c0d63705926b0c1948991c7cdca8e"
+    },
+    "code_changes/src/qgeom/mits_dc_dependencies_run.py": {
+      "bytes": 280,
+      "sha256": "63b9b04571f1241c91bfc2c5a332b84567d7ce259813e1e3def9c45441689c19"
+    },
+    "code_changes/src/qgeom/mits_dc_model.py": {
+      "bytes": 258,
+      "sha256": "1fc54a70f458515dd42f0e1848e71c18303c40e2e90fcfb7bfc8eb555a758b0e"
+    },
+    "code_changes/src/qgeom/mits_dc_run.py": {
+      "bytes": 254,
+      "sha256": "8431838de32000ced95c19c54fa9f4b81df0191af4f868f11b357208e216756e"
+    },
+    "code_changes/src/qgeom/mits_dc_smooth_run.py": {
+      "bytes": 268,
+      "sha256": "94781972e645317af734179f369f23501f7aab821c4adc96f2923e0253bdc7c8"
+    },
+    "code_changes/src/qgeom/mits_dc_tomography_run.py": {
+      "bytes": 276,
+      "sha256": "2f5aa2b7b33f0dcfaf66519fc4734b9a8a8e0eb97c2e18631dc0b7afdebe04b1"
+    },
+    "code_changes/src/qgeom/physics.py": {
+      "bytes": 200,
+      "sha256": "5b29f8299f1b3f7b8d1da3c4bbccdf52e9c587e99b3d3b9159b87294472d6943"
+    },
+    "code_changes/src/qgeom/q1_diagnostic.py": {
+      "bytes": 250,
+      "sha256": "adcbf536de78f7c17d1d663fc6d8069f0d69a61ac639887460c68e0e2299c41f"
+    },
+    "code_changes/src/qgeom/q1_discovery.py": {
+      "bytes": 248,
+      "sha256": "1f5a5f180aa984d1460ae09e126f66dab6a7ee3c6e963cc3f67380aee2dd475c"
+    },
+    "code_changes/src/qgeom/q1_discovery_fit.py": {
+      "bytes": 226,
+      "sha256": "ae7fa465d4d7528fa51a7984e4c4157eab10915e86fcf72ce0379b47500934db"
+    },
+    "code_changes/src/qgeom/q1_discovery_geometry.py": {
+      "bytes": 266,
+      "sha256": "fed1c82f3669555381e0702f6e23e2e96f56af13c750520ff0d01b82b9161561"
+    },
+    "code_changes/src/qgeom/q1_discovery_model.py": {
+      "bytes": 260,
+      "sha256": "a90abb4122980bc97e702e93818f0e05598cae547602543b771c1611dadcd1fb"
+    },
+    "code_changes/src/qgeom/q1_discovery_post.py": {
+      "bytes": 258,
+      "sha256": "e5cb082297cba9df54405f90d38d8421f8cc8974fc0e1b02d311c74b9e2dd24d"
+    },
+    "code_changes/src/qgeom/q1_evaluate.py": {
+      "bytes": 246,
+      "sha256": "1593c9a8bc5cef71eba862ab584f62eb0eb78c10ba5b00b85624383cc96831f6"
+    },
+    "code_changes/src/qgeom/q1_finaltest.py": {
+      "bytes": 248,
+      "sha256": "132f10804021a4467c21ea5c86f455b222629b2f04679975c1ef4199ee57a493"
+    },
+    "code_changes/src/qgeom/q1_fit.py": {
+      "bytes": 236,
+      "sha256": "b64a003ef8e5f1415713a19cf437ad9b12f6903544bd1c2ea57c6e641951f2b0"
+    },
+    "code_changes/src/qgeom/q1_fit_evaluate.py": {
+      "bytes": 254,
+      "sha256": "47ce79f2349d715e133a3ce3cc9078ba4b3e027d2ec038673db3d21f543b6a14"
+    },
+    "code_changes/src/qgeom/q1_function.py": {
+      "bytes": 246,
+      "sha256": "e0fc04241a4938431e121bd06249ace4a95d1a735e17bc6cd0c62a9dafafd265"
+    },
+    "code_changes/src/qgeom/q1_function_data.py": {
+      "bytes": 256,
+      "sha256": "89f1984856e7e1283a59dc370208874180b360a8ab9608c647435e972b85f445"
+    },
+    "code_changes/src/qgeom/q1_function_model.py": {
+      "bytes": 258,
+      "sha256": "a9952abdf0e88b4a0bd8193ded6ea9850e02905bbc307574fe0db65b842a8c97"
+    },
+    "code_changes/src/qgeom/q1_function_post.py": {
+      "bytes": 256,
+      "sha256": "e446efd4efe94a55458c726f95afe9f1c7e0080423dca73fc5bca101a3d4b837"
+    },
+    "code_changes/src/qgeom/q1_geometry.py": {
+      "bytes": 246,
+      "sha256": "184d445e0326cc40a3bdf541f25e697bb82f4acb2705417bd786d180b9992bb7"
+    },
+    "code_changes/src/qgeom/q1_identifiability.py": {
+      "bytes": 260,
+      "sha256": "63c288fe5486b4e872d59bca0bde10fd8823d858eb681a9b29e983d4fd542597"
+    },
+    "code_changes/src/qgeom/q1_identifiability_post.py": {
+      "bytes": 270,
+      "sha256": "9a1a6f34fce1f46151ce2cd30a64c6d7396eb76211d716c180450737cfca6ac7"
+    },
+    "code_changes/src/qgeom/q1_isospectral_model.py": {
+      "bytes": 264,
+      "sha256": "cfc24cdbcb2b4e4b77e46f54cd95b6882b9a2cf0434891964858691ab6577e35"
+    },
+    "code_changes/src/qgeom/q1_kernel.py": {
+      "bytes": 242,
+      "sha256": "cf00eea91c9cfa8cea719c5dbae45b23b5df69ac75894388530f524aee24975b"
+    },
+    "code_changes/src/qgeom/q1_neural.py": {
+      "bytes": 242,
+      "sha256": "85e70f664e4aa588c6e53f1cfce4713713eab7e3eac0aec4cce7d387dc210dfb"
+    },
+    "code_changes/src/qgeom/q1_neural_data.py": {
+      "bytes": 252,
+      "sha256": "60ecad67b99c0d2b05b9afdc834868b7bcfcdbeeee44ea8103b59edaa4de57c7"
+    },
+    "code_changes/src/qgeom/q1_neural_model.py": {
+      "bytes": 254,
+      "sha256": "809c3046a79c4e469d4327378e6c9d337e7a51781df61c217d10333df0b39a11"
+    },
+    "code_changes/src/qgeom/q1_neural_post.py": {
+      "bytes": 252,
+      "sha256": "a3ce1c5c051f73ffac8a6c1094c458712930f109f08eb56d3cf0ba732eedf74b"
+    },
+    "code_changes/src/qgeom/q1_refinement.py": {
+      "bytes": 250,
+      "sha256": "5583d93d3224a2bc85532b1ebea6f2a9340569482a2b3680f90ff82205803aa5"
+    },
+    "code_changes/src/qgeom/q1_transfer.py": {
+      "bytes": 246,
+      "sha256": "89320d68173ee0e067192c95bf3c1613f10c4ebe28fac5e986189c1e74f8f669"
+    },
+    "code_changes/src/qgeom/q1_transfer_diagnostic.py": {
+      "bytes": 268,
+      "sha256": "0093a3b47cdab1d2633e2b726fca01b5c1a2997cea8d03cbdb4fb41786fdf9cf"
+    },
+    "code_changes/src/qgeom/q1_transfer_model.py": {
+      "bytes": 258,
+      "sha256": "e9f474aab7b7b747f6d1dbf13e7f209f6c47875c21bdee2f5bdafd4545e0ebd9"
+    },
+    "code_changes/src/qgeom/quadrature.py": {
+      "bytes": 208,
+      "sha256": "77f11f373d9b0fe80dbe4427043996b3ea852199cb2dd4e85156bc380b93441b"
+    },
+    "code_changes/src/qgeom/smooth_coeff.py": {
+      "bytes": 222,
+      "sha256": "8c02350bf6e524b0b59bacd3d33de60e0f96d212e1c8bc5c14227d3dba82c81e"
+    },
+    "code_changes/src/qgeom/spectral.py": {
+      "bytes": 248,
+      "sha256": "2f74788584f1028b12c9e624b662bf4c837156bce4754ece4eecaab802e4a0a3"
+    },
+    "code_changes/src/qgeom/spectral_dependencies.py": {
+      "bytes": 218,
+      "sha256": "6c1d66fca28a1d109152090d7836e415a729b11acd70abe04722700d7c0c7f56"
+    },
+    "code_changes/src/qgeom/spline_basis.py": {
+      "bytes": 222,
+      "sha256": "84436761bd64ab5165280e2160926a5310140eb0720e19222f513762fb5d36fe"
+    },
+    "code_changes/src/qgeom/tomography.py": {
+      "bytes": 218,
+      "sha256": "ae7210ef873baa1363ecda892e979c70f9a873727713aa29710dbd48d3d86b3f"
+    },
+    "code_changes/src/qgeom/__init__.py": {
+      "bytes": 101,
+      "sha256": "e811dd997c694ee7ad237acfb4e36d8bbc2b0768a4267e059f8acb76a0477686"
+    },
+    "code_changes/src/qgeom/__main__.py": {
+      "bytes": 764,
+      "sha256": "4a12456266ae43928b913533da40f02634ea6c8851e1051a929a9a212f14519d"
+    },
+    "code_changes/src/qgeom/benchmarks/__init__.py": {
+      "bytes": 34,
+      "sha256": "a003a8f933a89e122dba84394b6e3be4222d7ae8ab8852784f656cff830e75ca"
+    },
+    "code_changes/src/qgeom/core/bands.py": {
+      "bytes": 1195,
+      "sha256": "e8a01c5c61444b3733a11756821ad1a25bf9a558509257a960543062d066217f"
+    },
+    "code_changes/src/qgeom/core/derivatives.py": {
+      "bytes": 201,
+      "sha256": "f6a87be951edae96a6c9dafb36d1387fa3c77a2f5869b8dd95855560f1eb60b2"
+    },
+    "code_changes/src/qgeom/core/domain.py": {
+      "bytes": 282,
+      "sha256": "ae08a35a53da3359614845234b4763232a105aae65a8d6141579ed4cd4308acd"
+    },
+    "code_changes/src/qgeom/core/model.py": {
+      "bytes": 1182,
+      "sha256": "7a6b227a7430957971708427a1422795f6af8afc690ddeea11916f3cb268ae7a"
+    },
+    "code_changes/src/qgeom/core/quadrature.py": {
+      "bytes": 514,
+      "sha256": "ec3bf951bccf5e0f5e7ac50bd1fc1db0fc4c1419efab0f9a0a20591615096cc1"
+    },
+    "code_changes/src/qgeom/core/two_band.py": {
+      "bytes": 290,
+      "sha256": "9c3b419ab947d9ddfd8dea7c049c29c989b29302f1205bd796ee345fed01068e"
+    },
+    "code_changes/src/qgeom/core/__init__.py": {
+      "bytes": 28,
+      "sha256": "b22d3f2697745e40e766aaedb0f446d1fc1b5dbd34235f21ec6979221dab86ba"
+    },
+    "code_changes/src/qgeom/discovery/coefficient_table.py": {
+      "bytes": 7256,
+      "sha256": "44eb0c7439870025a16bddca537642767a67aaec34d39e2e7051eb09437d0042"
+    },
+    "code_changes/src/qgeom/discovery/dependency.py": {
+      "bytes": 13048,
+      "sha256": "30c63dd151af7c56c3170ec9ccb74692133e401c8a4d5ff7a0e7d7e548eecf1b"
+    },
+    "code_changes/src/qgeom/discovery/functional_discovery.py": {
+      "bytes": 2846,
+      "sha256": "b5d44d187b6d9eda0991f830fb499b97db4d99c4b1a9645ca7b3c7157903fdbf"
+    },
+    "code_changes/src/qgeom/discovery/grammar.py": {
+      "bytes": 1438,
+      "sha256": "112483aa64a983d38954cdfbd578ad17ad1d36215785ee29aaebeaccd2d648eb"
+    },
+    "code_changes/src/qgeom/discovery/group_sparse.py": {
+      "bytes": 11101,
+      "sha256": "0aaf7f227d7dce86dce63eff0ff42aaedc8194cc767e24a948a6095573f8ae95"
+    },
+    "code_changes/src/qgeom/discovery/pipeline.py": {
+      "bytes": 5565,
+      "sha256": "6eea8b607410c5cab291f761ec2ac2a7e54247703b1534778fe575bd5db99467"
+    },
+    "code_changes/src/qgeom/discovery/smooth_coeff.py": {
+      "bytes": 10592,
+      "sha256": "e82c90fa9c13dec05b01895804f3ef6c1ed3b9681795d9ac7a5a5d500031e85e"
+    },
+    "code_changes/src/qgeom/discovery/sparse_baseline.py": {
+      "bytes": 3807,
+      "sha256": "35ce3c0fe95cc25a6e8d59f087513a68f4c812e4fbaa258e343d1e1e4de41b87"
+    },
+    "code_changes/src/qgeom/discovery/sparse_solvers.py": {
+      "bytes": 3220,
+      "sha256": "0bc859386c90eeeab296f018d253531ff7cce9926d3e946c9efb5a205d726933"
+    },
+    "code_changes/src/qgeom/discovery/spline_basis.py": {
+      "bytes": 1924,
+      "sha256": "27a77e8da5524e7a4fa0130665b5f0035506683e4dd8053b421a3719a21cb491"
+    },
+    "code_changes/src/qgeom/discovery/symbolic.py": {
+      "bytes": 398,
+      "sha256": "3b61cfebb86b096a1fa53517423d521bdc9ad380a0ebfff7b108fc82c6900c9c"
+    },
+    "code_changes/src/qgeom/discovery/tomography.py": {
+      "bytes": 5226,
+      "sha256": "ca8209106fd6f4c947f88a55df59c69c14d824a494b52f6f2247a933f76de3b2"
+    },
+    "code_changes/src/qgeom/discovery/__init__.py": {
+      "bytes": 139,
+      "sha256": "de5295bc613e44bd612af3c780a739f3b03f9ae491882f769403d1d767a4a917"
+    },
+    "code_changes/src/qgeom/geometry/projectors.py": {
+      "bytes": 3572,
+      "sha256": "763a06e986feed4b2cf1c49d05d45508bb525c85a428210a49c767930b973d78"
+    },
+    "code_changes/src/qgeom/geometry/structures.py": {
+      "bytes": 707,
+      "sha256": "afc7ddc06648e33d500f5126caf32dc9792e39ffcc08837519a3ba244144e7b7"
+    },
+    "code_changes/src/qgeom/geometry/__init__.py": {
+      "bytes": 250,
+      "sha256": "dc705edf72986dbfa53bde5f1d83b831c68869d086cef424ff58b6273c3b0c20"
+    },
+    "code_changes/src/qgeom/observables/base.py": {
+      "bytes": 291,
+      "sha256": "58025f2dc1a4b8a7f77c219d7e375bc51e77caf1b4bb3f0728ca4b40e4a5a67f"
+    },
+    "code_changes/src/qgeom/observables/dc_conductivity.py": {
+      "bytes": 1780,
+      "sha256": "b6ddeca13e609d178152a703631566263577d0597082e31d1090373993309923"
+    },
+    "code_changes/src/qgeom/observables/kubo.py": {
+      "bytes": 2714,
+      "sha256": "3bacbc859318283694ccdccdf36494e16608b42ba9f069c93443ddc4695dff7b"
+    },
+    "code_changes/src/qgeom/observables/__init__.py": {
+      "bytes": 125,
+      "sha256": "de55d1319b199e1da9b24dcd24b14f83b2d4e276f8454a7d5543feb0b61947e4"
+    },
+    "code_changes/src/qgeom/results/formula.py": {
+      "bytes": 2927,
+      "sha256": "cd0f6cb41a619ec9a70152b573a3588901dccd42fee34e2a9609c70149394f9d"
+    },
+    "code_changes/src/qgeom/results/serialization.py": {
+      "bytes": 589,
+      "sha256": "cdccc9a69c66a173f14d71b9f47329b6c74050bf0a717c954ad76a0b795cea8c"
+    },
+    "code_changes/src/qgeom/results/__init__.py": {
+      "bytes": 31,
+      "sha256": "f5729d898dd20f7833872bc669d492cb83e7962bcf2b76f9e1051c5bf497a103"
+    },
+    "code_changes/src/qgeom/validation/audits.py": {
+      "bytes": 2860,
+      "sha256": "9f051bfa291ff9a293ec56d6f2c6ee508dfcf6968a370066d5253408f6aa9fd4"
+    },
+    "code_changes/src/qgeom/validation/coverage.py": {
+      "bytes": 2984,
+      "sha256": "ea1341acdfb3f4365f94ec625a52877a01164250fce0e238454d02ce74ef5731"
+    },
+    "code_changes/src/qgeom/validation/freeze.py": {
+      "bytes": 1118,
+      "sha256": "36a6cdf0c3f499304b1b97de4ca814912520a1b588e4a00df931cf577703a543"
+    },
+    "code_changes/src/qgeom/validation/metrics.py": {
+      "bytes": 1096,
+      "sha256": "d7cda64bd5e1a7d42d21b9e516a449086703d381756b521cd0afcc859c45d624"
+    },
+    "code_changes/src/qgeom/validation/provenance.py": {
+      "bytes": 1104,
+      "sha256": "70ab476e7920beede8fe8764f3cd12feb544ecc2b8a4ab94348dbbebd14e42be"
+    },
+    "code_changes/src/qgeom/validation/sampling.py": {
+      "bytes": 3073,
+      "sha256": "bd060afaabb91777cbfe7d7d58254e0cf6f412acaea16816afba2b3097dcc664"
+    },
+    "code_changes/src/qgeom/validation/splits.py": {
+      "bytes": 737,
+      "sha256": "6f1aabce9e4dcbcbf825f90e6cc80c3f93098dfc6dc8728270f5ae0570047ebc"
+    },
+    "code_changes/src/qgeom/validation/__init__.py": {
+      "bytes": 34,
+      "sha256": "f1c026ff75781ac654492edff1e306834b479e996d1d1444b9b3637c54400282"
+    },
+    "code_changes/src/qgeom/benchmarks/mitscherling_dc/basis.py": {
+      "bytes": 927,
+      "sha256": "bc6f6a9b228ab267c053f046fb0bd3598c28ed9de8adc0c60714425797a7881b"
+    },
+    "code_changes/src/qgeom/benchmarks/mitscherling_dc/features.py": {
+      "bytes": 2736,
+      "sha256": "e7b39dcb07de61b5496699cc88d01a2114d47474757c4dd2200dd4e1fc074d92"
+    },
+    "code_changes/src/qgeom/benchmarks/mitscherling_dc/mits_dc_bias_run.py": {
+      "bytes": 16080,
+      "sha256": "eb4c936c604b60fba83533789749111f5332930c86c94e11c9d00d1fefc158b0"
+    },
+    "code_changes/src/qgeom/benchmarks/mitscherling_dc/mits_dc_continuous_run.py": {
+      "bytes": 23503,
+      "sha256": "dd0f220e981087f1fabd46c32adf12aa7364984dd8a3bc3bf0e861262692576c"
+    },
+    "code_changes/src/qgeom/benchmarks/mitscherling_dc/mits_dc_dependencies_run.py": {
+      "bytes": 17163,
+      "sha256": "690a3998e912282d0fea2784f4550e82ee1dcaa16518309c433e2a07f628e5bb"
+    },
+    "code_changes/src/qgeom/benchmarks/mitscherling_dc/mits_dc_model.py": {
+      "bytes": 1020,
+      "sha256": "6f58530eefd08b05d61d9a9edceec7fe888c985ca1026456afc55e5112af9991"
+    },
+    "code_changes/src/qgeom/benchmarks/mitscherling_dc/mits_dc_run.py": {
+      "bytes": 19046,
+      "sha256": "0c7f3c6b0acb128d896a96f3f182d3658ac71805fc3a77f09d7aab128cc967fd"
+    },
+    "code_changes/src/qgeom/benchmarks/mitscherling_dc/mits_dc_smooth_run.py": {
+      "bytes": 18936,
+      "sha256": "5c24dc763a480115d5b4f11b4c86dd34f524b28f53eb6ac7275a3d54cc17a800"
+    },
+    "code_changes/src/qgeom/benchmarks/mitscherling_dc/mits_dc_tomography_run.py": {
+      "bytes": 18990,
+      "sha256": "a71aa109c68deb04631838d09920df186d340073dd9966b33bea249b8366c7f3"
+    },
+    "code_changes/src/qgeom/benchmarks/mitscherling_dc/models.py": {
+      "bytes": 582,
+      "sha256": "6f14feea6d68710e3a5c1cd4fb43821efa5ac822aaf84d238254a699ddb58e26"
+    },
+    "code_changes/src/qgeom/benchmarks/mitscherling_dc/observable.py": {
+      "bytes": 348,
+      "sha256": "d04680feaa7c848fe6d4194d6e72fe0bbd47e835a4430ed0c67473b15566ed8b"
+    },
+    "code_changes/src/qgeom/benchmarks/mitscherling_dc/run.py": {
+      "bytes": 1250,
+      "sha256": "ee868bf3b2338d9a4440763827c0be0aeb58724f64feb69285e3a45886236316"
+    },
+    "code_changes/src/qgeom/benchmarks/mitscherling_dc/spectral.py": {
+      "bytes": 878,
+      "sha256": "3a0f39da8c695354187d19f298cdda3e634eb78c591f628093c18ce0446ccda4"
+    },
+    "code_changes/src/qgeom/benchmarks/mitscherling_dc/structures.py": {
+      "bytes": 973,
+      "sha256": "268c221d45c126fef7b339b650cd52ae01d444fabb0399d5920c362c582a831b"
+    },
+    "code_changes/src/qgeom/benchmarks/mitscherling_dc/tomography_design.py": {
+      "bytes": 887,
+      "sha256": "bbe77ed759bd081d84d1228f0131d1793efd51936e2552c7d64e925973baf6bf"
+    },
+    "code_changes/src/qgeom/benchmarks/mitscherling_dc/__init__.py": {
+      "bytes": 50,
+      "sha256": "dc761e116e3a9cf00f4cc260eb6f5f12f3c949979c04c7343b0ed60a2f61a26c"
+    },
+    "code_changes/src/qgeom/benchmarks/q1_two_band/models.py": {
+      "bytes": 804,
+      "sha256": "2fcf34a4f8bedbd22ae608fa18c68d8e407795e9a771789f1a32be63a55923f5"
+    },
+    "code_changes/src/qgeom/benchmarks/q1_two_band/observable.py": {
+      "bytes": 1075,
+      "sha256": "4a0d2f6c3ffcb06bb8cc0ac276e0322aaf07ee56c29ca0f9d347147fd029ae32"
+    },
+    "code_changes/src/qgeom/benchmarks/q1_two_band/q1_diagnostic.py": {
+      "bytes": 1000,
+      "sha256": "5634e2f3dddf293626b3d89f862afb80817b4e15bf426b7d120f4d2a190fc1e6"
+    },
+    "code_changes/src/qgeom/benchmarks/q1_two_band/q1_discovery.py": {
+      "bytes": 17212,
+      "sha256": "e2d2cdaeecd1e4538a88bba8f9f5f1b8d73fe7df11cb47eabc20038bc7d8a074"
+    },
+    "code_changes/src/qgeom/benchmarks/q1_two_band/q1_discovery_geometry.py": {
+      "bytes": 1773,
+      "sha256": "d4bd63990b36f1b038ee463b633e38869cf93275ada0e2607b633fac74e895a4"
+    },
+    "code_changes/src/qgeom/benchmarks/q1_two_band/q1_discovery_model.py": {
+      "bytes": 860,
+      "sha256": "29e7d0e4983ab7332af45351816fee5cd9e4266d145a0539c16b90b384bbbdf8"
+    },
+    "code_changes/src/qgeom/benchmarks/q1_two_band/q1_discovery_post.py": {
+      "bytes": 197,
+      "sha256": "a4f248479f43ed953236bc288876d901e39924d21d241efbb0ea939e0e910cba"
+    },
+    "code_changes/src/qgeom/benchmarks/q1_two_band/q1_evaluate.py": {
+      "bytes": 25529,
+      "sha256": "dea398ef99202309518e4088d9b9afce6fe5c04ee534c613cf98f49cee7928ec"
+    },
+    "code_changes/src/qgeom/benchmarks/q1_two_band/q1_finaltest.py": {
+      "bytes": 17118,
+      "sha256": "492da0d60c2b4806cd99f2c153505126c33f723e3eae2e24ecb6a0674b6f8642"
+    },
+    "code_changes/src/qgeom/benchmarks/q1_two_band/q1_fit.py": {
+      "bytes": 1298,
+      "sha256": "4b0b66ba3038573aa3e3b8e32f0c1da9e7980a08bf4004c97ece8ab9b50bb845"
+    },
+    "code_changes/src/qgeom/benchmarks/q1_two_band/q1_fit_evaluate.py": {
+      "bytes": 21113,
+      "sha256": "b14eeda0549cf27e7a52ef677d0c38161762e1a7fb2b6517145bff2dc733d4b8"
+    },
+    "code_changes/src/qgeom/benchmarks/q1_two_band/q1_function.py": {
+      "bytes": 14951,
+      "sha256": "a91d4f8241d0a767261e010f644a19ccaaee9d6ad5640a7e2c289525e43b33f9"
+    },
+    "code_changes/src/qgeom/benchmarks/q1_two_band/q1_function_data.py": {
+      "bytes": 8925,
+      "sha256": "19a6392be4dbf8531eeab9062254e6c3007b48a4cda1693e0c48d662077993d3"
+    },
+    "code_changes/src/qgeom/benchmarks/q1_two_band/q1_function_model.py": {
+      "bytes": 6816,
+      "sha256": "a790fe9a53243b9f7a6aa6dca1df721c15c64a7608cb865af6e5ecbcf1234b31"
+    },
+    "code_changes/src/qgeom/benchmarks/q1_two_band/q1_function_post.py": {
+      "bytes": 7434,
+      "sha256": "544f94cc9335afbc8166f6f868e83cf5b55fa70a084bf865ef09a40b3553981b"
+    },
+    "code_changes/src/qgeom/benchmarks/q1_two_band/q1_geometry.py": {
+      "bytes": 781,
+      "sha256": "2c829a91879229f72381ee28aae485b0a6371c62b25ae33bb35983fe61ddbf61"
+    },
+    "code_changes/src/qgeom/benchmarks/q1_two_band/q1_identifiability.py": {
+      "bytes": 18668,
+      "sha256": "e7e6d7d203501e092ef74f71b213a8fb6f71acbc128bc34369d3e9c711756e2d"
+    },
+    "code_changes/src/qgeom/benchmarks/q1_two_band/q1_identifiability_post.py": {
+      "bytes": 6034,
+      "sha256": "5ecef64f915b27b7a6d4dd98cf6b6d8b673cd44a4b42903e6a0009cd83124e31"
+    },
+    "code_changes/src/qgeom/benchmarks/q1_two_band/q1_isospectral_model.py": {
+      "bytes": 3155,
+      "sha256": "2d09cb6a02ae266fd43c9865a66ccf97e5540ee1a00712fa6f584aedf32ffc18"
+    },
+    "code_changes/src/qgeom/benchmarks/q1_two_band/q1_kernel.py": {
+      "bytes": 3022,
+      "sha256": "32e22a850e563d36ee5daa16c49017099f89adb374120cddbebdee8501273539"
+    },
+    "code_changes/src/qgeom/benchmarks/q1_two_band/q1_neural.py": {
+      "bytes": 20595,
+      "sha256": "f339d64acba6b27b3bc0b29c9dbfb7b39b45b48f6160e3967b01533823861896"
+    },
+    "code_changes/src/qgeom/benchmarks/q1_two_band/q1_neural_data.py": {
+      "bytes": 5268,
+      "sha256": "c6844876676661a8cdb0d8eb7e925bc94ee8b54767512be2b1fc58956599b81d"
+    },
+    "code_changes/src/qgeom/benchmarks/q1_two_band/q1_neural_model.py": {
+      "bytes": 2057,
+      "sha256": "aa1c88f1aed635ff787fa664af7ef660cb5ef3e1d496714cfb5c07536c8fb6b2"
+    },
+    "code_changes/src/qgeom/benchmarks/q1_two_band/q1_neural_post.py": {
+      "bytes": 5352,
+      "sha256": "3d6f0264b0e4322728dad50eb8bdf1c12a646f4f19c8aff1c6f05f1d301d3cbb"
+    },
+    "code_changes/src/qgeom/benchmarks/q1_two_band/q1_refinement.py": {
+      "bytes": 15523,
+      "sha256": "ab22efdb16f04dc8c9f3c9237c09b76cd23d703dbea9a6f47643f13058928962"
+    },
+    "code_changes/src/qgeom/benchmarks/q1_two_band/q1_transfer.py": {
+      "bytes": 16486,
+      "sha256": "98e2858b3c02a7b002a23829937dfa11c71ae8669ce5e6a9543c760904ca7f75"
+    },
+    "code_changes/src/qgeom/benchmarks/q1_two_band/q1_transfer_diagnostic.py": {
+      "bytes": 1068,
+      "sha256": "2f2ebbcf1d896d542648cb774198c1361b151770f715d07906062b737eae1424"
+    },
+    "code_changes/src/qgeom/benchmarks/q1_two_band/q1_transfer_model.py": {
+      "bytes": 986,
+      "sha256": "f705f5f46775433b46f86eaa6bb4602d7cb3ad877fcc4891e8a7ae674ed67a97"
+    },
+    "code_changes/src/qgeom/benchmarks/q1_two_band/run.py": {
+      "bytes": 778,
+      "sha256": "a6b1712fb92b3f777714193aec022a0e8e16994df7d3a1bb6d4786c5fd4c1a39"
+    },
+    "code_changes/src/qgeom/benchmarks/q1_two_band/structures.py": {
+      "bytes": 1202,
+      "sha256": "18712c368e2b7e0fa03944b11a9afa53dd891c9688650de7df9f127592a47d33"
+    },
+    "code_changes/src/qgeom/benchmarks/q1_two_band/__init__.py": {
+      "bytes": 46,
+      "sha256": "7b65414750727fb50cae9ea30dbb94f8dedd0b8b74c7c5a8fc88b90905860936"
+    },
+    "code_changes/examples/mitscherling_dc_metric/candidate_library.json": {
+      "bytes": 2144,
+      "sha256": "b94708a2aa44312defd00890fe8478c0e4e783af9ce7a868d35650ad2466e0fa"
+    },
+    "code_changes/examples/mitscherling_dc_metric/hamiltonian_condition_split.json": {
+      "bytes": 1929,
+      "sha256": "a35f5c6110c3c8ae16fb3d3b4b77f262cbbd71da8eead4f2b3b4acfee3486a00"
+    },
+    "code_changes/examples/mitscherling_dc_metric/README.md": {
+      "bytes": 2511,
+      "sha256": "6265d15b3a7aa0b25e9221f987a60192cccb5ad23f2ce970e2698f62bfb65974"
+    },
+    "code_changes/examples/mitscherling_dc_metric/run.py": {
+      "bytes": 902,
+      "sha256": "f46e84f9020e7bc2e58e624f71d5a165d5211d118f01c690b73d7eef5249d3e8"
+    },
+    "code_changes/docs/paper/build_pdf.py": {
+      "bytes": 2271,
+      "sha256": "25222f3b7a71afcde844681f7a4c641303358d1ecf62431cfb3d69915a3afef0"
+    },
+    "code_changes/docs/paper/figure_provenance.json": {
+      "bytes": 1408,
+      "sha256": "2442b392042eacb588dee74fbb97e68e2948efcdfcd7ba310bd4aa69f6ebb8a4"
+    },
+    "code_changes/docs/paper/make_figures.py": {
+      "bytes": 3607,
+      "sha256": "02e8e29e0237fffcde7a7b1cfb2b5b3ca21d98877c3ef728310f7aa34c951d19"
+    },
+    "code_changes/docs/paper/README.md": {
+      "bytes": 1687,
+      "sha256": "581fae97bea4ee36b3a911909041f73f1ea84e8fd6ade777aecce1fb22d279fc"
+    },
+    "before/workflow/budget_ledger.csv": {
+      "bytes": 73048,
+      "sha256": "93f1b3e10ebb59220e00f4955c8fd0c4aa4670847fe71dd6ecca7c50ee442ade"
+    },
+    "before/workflow/state.json": {
+      "bytes": 116670,
+      "sha256": "381fdd05cc9d1cd81e02e8ec36c7218ad80b9ac3e5dc2c1cb9830bb83a390412"
+    }
+  }
+}

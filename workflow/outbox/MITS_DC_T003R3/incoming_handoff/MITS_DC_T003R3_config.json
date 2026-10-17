@@ -1,0 +1,126 @@
+{
+  "task_id": "MITS_DC_T003R3",
+  "temperature": 0.15,
+  "gamma": 0.18,
+  "quadrature": {
+    "order": 160,
+    "interval": [
+      -4,
+      4
+    ]
+  },
+  "dependencies": {
+    "C_plus": [
+      "xi_plus"
+    ],
+    "C_minus": [
+      "xi_minus"
+    ],
+    "C_g": [
+      "xi_plus",
+      "xi_minus"
+    ]
+  },
+  "domains": {
+    "xi_plus": [
+      -1.5,
+      8.0
+    ],
+    "xi_minus": [
+      -8.2,
+      1.0
+    ],
+    "min_gap": 1.0
+  },
+  "warp": {
+    "kind": "asinh",
+    "scale": 0.18
+  },
+  "sampling": {
+    "univariate": {
+      "train": 49,
+      "validation": 48,
+      "spectral_final": 48
+    },
+    "cg_2d": {
+      "train_sobol": 320,
+      "train_boundary_anchors": 24,
+      "validation": 96,
+      "spectral_final": 96
+    },
+    "sobol_seed": 20261017
+  },
+  "target_transforms": [
+    "IDENTITY",
+    "LOG_POSITIVE"
+  ],
+  "basis": {
+    "degree": 3,
+    "univariate_n_basis": 24,
+    "full_2d_n_basis": [
+      20,
+      20
+    ]
+  },
+  "lambda_s": [
+    0,
+    1e-10,
+    1e-09,
+    1e-08,
+    1e-07,
+    1e-06,
+    1e-05,
+    0.0001
+  ],
+  "validation": {
+    "relative_l2_max": 0.005,
+    "stabilized_pointwise_q95_max": 0.02,
+    "relative_floor_fraction_train_rms": 1e-06,
+    "max_condition": 100000.0
+  },
+  "spectral_final": {
+    "relative_l2_max": 0.01,
+    "stabilized_pointwise_q95_max": 0.03
+  },
+  "final_models": [
+    {
+      "id": "M9",
+      "cx": 0.31,
+      "cy": 0.16,
+      "ax": 1.12,
+      "ay": 0.84,
+      "m": 3.85,
+      "bx": 1.08,
+      "by": 0.88
+    },
+    {
+      "id": "M10",
+      "cx": -0.22,
+      "cy": -0.29,
+      "ax": 0.94,
+      "ay": 1.09,
+      "m": 3.7,
+      "bx": 0.9,
+      "by": 1.1
+    }
+  ],
+  "mus": [
+    -1.5,
+    -0.8,
+    0.0,
+    0.8,
+    1.7
+  ],
+  "final_response": {
+    "each_block_relative_l2_max": 0.01,
+    "equal_block_rms_max": 0.005
+  },
+  "limits": {
+    "task_seconds": 75,
+    "per_command_seconds": 30,
+    "project_seconds": 600,
+    "threads": 2,
+    "workers": 1,
+    "repair_cycles": 2
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "base_commit": "f2ce675afe1b07170bcbbd4a4144618d31c70abf",
+  "incoming_archive_sha256": "54bdca35503fc22e3343c9c2d42cecea89c980d4e5b4e0a705d1787e0b632cab",
+  "supplied_config_sha256": "172916ffb21f245a67dd347a6bd18b7a5e35b982fed5ea0a8ceef0f70cc10c4b",
+  "config_sha256": "153e39578534580ad6d0f72228f8f3c6df1b28282ed6f2180b88060cdb3d78f1",
+  "ticket_sha256": "089a81870d3b22f7e7db7484c4c0a67cb7d8b7742de71bfe0adc8238d166eb05",
+  "executed_sources": {
+    "src/qgeom/__init__.py": "2628445fbc5753e0382b639dde96e81f3871475ffa5c84cfc1bf54371efd91bf",
+    "src/qgeom/spline_basis.py": "27a77e8da5524e7a4fa0130665b5f0035506683e4dd8053b421a3719a21cb491",
+    "src/qgeom/smooth_coeff.py": "1600a732fd27df96508f48b7762484fee1c2b35472a14076a6da06ac84845fb8",
+    "src/qgeom/functional_discovery.py": "17cccf21fa9ca3fd89e62998e21d900bf88ae08ce507545beb940a0b0377ceff",
+    "src/qgeom/mits_dc_smooth_run.py": "56817e589b71ce5296aba976fb1e80a22f8070bc9eaccadf3ebe178eec1e1669",
+    "src/qgeom/geometry.py": "f792c72efd822df7bec9a9027733a1e71bf05cc4b5096e2b8b84f18ecef6041d",
+    "src/qgeom/dc_features.py": "e04dcbe3e90b461173f24c9b691f46f7d32fddf1005770ebf561f8ace0fbf15c",
+    "src/qgeom/kubo.py": "3bacbc859318283694ccdccdf36494e16608b42ba9f069c93443ddc4695dff7b",
+    "src/qgeom/spectral.py": "3a0f39da8c695354187d19f298cdda3e634eb78c591f628093c18ce0446ccda4",
+    "src/qgeom/quadrature.py": "ec3bf951bccf5e0f5e7ac50bd1fc1db0fc4c1419efab0f9a0a20591615096cc1",
+    "src/qgeom/mits_dc_model.py": "83cb7ba335b500c212774f0b505c892f5161fb5e0e97f1d4e3f99d2ce384e8c8",
+    "src/qgeom/q1_discovery_model.py": "bfccb957bcd9efde8120c98dc0b175ef81c2d8ba289aed9993416ca00470e9d0",
+    "src/qgeom/q1_geometry.py": "97594d6dcf48e326d3406fecdb0d693be93b513345d9b6affe41c850de0afe3d",
+    "src/qgeom/physics.py": "12781c3bdb4c93eb43b9f1fc9e82c9df3981e90285f9698927b206d509e96648",
+    "tests/test_mits_dc_smooth.py": "153949abc623c26947151b40bdce6a09657f9dd7be21880de867ba0c746a9e91",
+    "scripts/run_task.py": "a5d9384fdb247623fc17d0d142288f4211cd03aff2c6bf82a654b4e2cadebceb",
+    "scripts/run_support.py": "6b0cdb55c6ade50e50fed29e04165c0dd4c46e01e50e7e1c2c1befac0a0528ff",
+    "scripts/prepare_mits_dc_smooth.py": "75dc5dc91b40e82b118cf2767d7460c33a7a0fd25d45c9d3030020dda063aa78",
+    "configs/MITS_DC_T003.json": "153e39578534580ad6d0f72228f8f3c6df1b28282ed6f2180b88060cdb3d78f1",
+    "workflow/inbox/MITS_DC_T003.md": "089a81870d3b22f7e7db7484c4c0a67cb7d8b7742de71bfe0adc8238d166eb05",
+    "src/qgeom/q1_function_model.py": "ec083b16f369f2e4d029238c02d878442d6c392495a9e67a565f9cca3d4242fe"
+  },
+  "source_manifest_sha256": "8b757855b81f52a3805078d1b15d5824485b22c050f258b5446a5437dc3861d0",
+  "parent_return_sha256": {
+    "MITS_DC_T001_return.zip": "b9a3f3621b2e9c149745124aa77fde151b5ed9509cc30fae081f2e07f8ea19f8",
+    "MITS_DC_T002_return.zip": "31d38183116a198d253dc0b23df25178a9bd8c7f5747f6446b4f31982a99b75b"
+  },
+  "state_before_sha256": "bfa0799dac571863031d59ad7f754e31f3fa60e4eaab4449b0d92a783e434089",
+  "state_after_sha256": "d6b5e3fb31ae923431a6b2783bfa27976c7c93c839e7af4ed2dff20a91a2c80e",
+  "ledger_before_sha256": "6d6e543031391268beea7077cd0487d925c2594fafdaf3206d89fa77f09c525c",
+  "ledger_after_sha256": "a5b43e05b799d05b9fd4aa8471f5c12d19f8cf2aff26172ee4b9b40dfa4976b5",
+  "versions": {
+    "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.2.2",
+    "scipy": "1.15.3",
+    "matplotlib": "3.10.1"
+  },
+  "protected_evidence_preserved": true,
+  "ledger_byte_prefix_preserved": true
+}

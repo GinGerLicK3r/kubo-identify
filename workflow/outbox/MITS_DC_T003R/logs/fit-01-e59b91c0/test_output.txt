@@ -1,0 +1,43 @@
+Traceback (most recent call last):
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\src\qgeom\mits_dc_tomography_run.py", line 286, in run
+    self.integrity(); getattr(self,self.stage)(); self.m['completed_stages'].append(self.stage)
+                      ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\src\qgeom\mits_dc_tomography_run.py", line 206, in fit
+    self.check('coefficient_validation',all(c['passed'] for c in checks),coefficients=checks,relative_limit=.01)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\src\qgeom\mits_dc_tomography_run.py", line 85, in check
+    raise ScientificStop('Required check failed: '+name)
+qgeom.mits_dc_tomography_run.ScientificStop: Required check failed: coefficient_validation
+
+test_01_stage_acceptance (test_mits_dc_tomography.TomographyTask.test_01_stage_acceptance) ... FAIL
+test_02_generic_tomography_and_failed_ranks (test_mits_dc_tomography.TomographyTask.test_02_generic_tomography_and_failed_ranks) ... skipped 'Generic tests already executed in preflight'
+test_03_local_geometry_and_phase (test_mits_dc_tomography.TomographyTask.test_03_local_geometry_and_phase) ... skipped 'Generic tests already executed in preflight'
+test_04_basis_domain_and_shared_roughness (test_mits_dc_tomography.TomographyTask.test_04_basis_domain_and_shared_roughness) ... skipped 'Generic tests already executed in preflight'
+test_05_generic_fit_scaling_and_serialization (test_mits_dc_tomography.TomographyTask.test_05_generic_fit_scaling_and_serialization) ... skipped 'Generic tests already executed in preflight'
+test_06_information_boundaries (test_mits_dc_tomography.TomographyTask.test_06_information_boundaries) ... skipped 'Generic tests already executed in preflight'
+test_07_split_and_exposure_gates (test_mits_dc_tomography.TomographyTask.test_07_split_and_exposure_gates) ... skipped 'Generic tests already executed in preflight'
+test_08_evidence_and_no_duplicate_calculation (test_mits_dc_tomography.TomographyTask.test_08_evidence_and_no_duplicate_calculation) ... ok
+
+======================================================================
+FAIL: test_01_stage_acceptance (test_mits_dc_tomography.TomographyTask.test_01_stage_acceptance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\tests\test_mits_dc_tomography.py", line 24, in test_01_stage_acceptance
+    self.assertIn(self.stage,self.m['completed_stages'],self.m.get('traceback'))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'fit' not found in ['preflight', 'tomography'] : Traceback (most recent call last):
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\src\qgeom\mits_dc_tomography_run.py", line 286, in run
+    self.integrity(); getattr(self,self.stage)(); self.m['completed_stages'].append(self.stage)
+                      ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\src\qgeom\mits_dc_tomography_run.py", line 206, in fit
+    self.check('coefficient_validation',all(c['passed'] for c in checks),coefficients=checks,relative_limit=.01)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\src\qgeom\mits_dc_tomography_run.py", line 85, in check
+    raise ScientificStop('Required check failed: '+name)
+qgeom.mits_dc_tomography_run.ScientificStop: Required check failed: coefficient_validation
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.434s
+
+FAILED (failures=1, skipped=6)

@@ -1,0 +1,16 @@
+{
+  "task_id": "MITS_DC_T002",
+  "kind": "reporting_only",
+  "original_category": "B",
+  "reported_category": "A",
+  "reason": "The executor added a support-cardinality <= T001 requirement not specified in the ticket. The 5-of-18 sparse model has better validation error, so the prescribed r_D1 rule gives A.",
+  "old_condition": "good=reg['selected']['validation_aggregate']<=old['validation_aggregate'] and len(reg['selected']['support'])<=len(old['support'])",
+  "corrected_condition": "good=reg['selected']['validation_aggregate']<=old['validation_aggregate']",
+  "coefficients_changed": false,
+  "selection_changed": false,
+  "thresholds_changed": false,
+  "numerical_rerun": false,
+  "executed_source_sha256": "4d180ef3342934d8d594945f7fbed0cca77ffe3066788cc7c927ce353b13ad03",
+  "current_source_sha256": "49a1fc576eff6716d55279bac02275daf49e5814caad782e3ded0f4cbe4d1a03",
+  "correction_validation": "Stdlib exact-text comparison proves this is the only post-execution source change; AST syntax passed. Current reporting line not numerically re-executed."
+}

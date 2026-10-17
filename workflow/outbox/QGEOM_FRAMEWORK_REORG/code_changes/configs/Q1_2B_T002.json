@@ -1,0 +1,32 @@
+{
+  "task_id": "Q1_2B_T002",
+  "version": "1.0",
+  "input_manifest": "workflow/inbox/Q1_2B_review_fit_proposal/INPUTS.json",
+  "case_order": ["C0", "CX", "CY"],
+  "grid_order_for_inputs": [32, 64, 128],
+  "row_order": "case C0,CX,CY; C-order flatten (kx axis 0, ky axis 1)",
+  "fit_fields": ["Phi_FD", "Y_K"],
+  "primary_fit_id": "FULL_N128",
+  "fit_order": [
+    {"fit_id": "FULL_N128", "N": 128, "columns": [0, 1, 2], "role": "primary"},
+    {"fit_id": "FULL_N64", "N": 64, "columns": [0, 1, 2], "role": "resolution_diagnostic"},
+    {"fit_id": "FULL_N32", "N": 32, "columns": [0, 1, 2], "role": "resolution_diagnostic"},
+    {"fit_id": "DROP_PHI1_N128", "N": 128, "columns": [1, 2], "role": "ablation"},
+    {"fit_id": "DROP_PHI2_N128", "N": 128, "columns": [0, 2], "role": "ablation"},
+    {"fit_id": "DROP_PHI3_N128", "N": 128, "columns": [0, 1], "role": "ablation"}
+  ],
+  "numerical_options": {
+    "dtype": "float64", "rcond": 1e-12, "minimum_column_rms": 1e-12,
+    "centering": false, "intercept": false, "label_scaling": false,
+    "coefficient_constraints": false, "algebra_tolerance": 1e-10,
+    "imaginary_tolerance": 1e-10, "prediction_denominator_floor": 1e-30
+  },
+  "descriptive_targets": {"max_absolute_coefficient_error": 0.05, "maximum_each_case_relative_l2": 0.02},
+  "limits": {
+    "fit_calls": 6, "unscaled_svd_calls": 3, "new_physics_evaluations": 0,
+    "task_seconds": 30, "command_seconds": 15, "project_seconds": 600,
+    "threads": 2, "workers": 1, "repair_cycles": 1,
+    "memory_target_bytes": 2147483648, "return_bytes": 5242880,
+    "new_task_artifact_bytes": 8388608, "project_artifact_bytes": 104857600
+  }
+}

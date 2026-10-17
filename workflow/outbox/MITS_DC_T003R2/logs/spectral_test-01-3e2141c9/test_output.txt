@@ -1,0 +1,19 @@
+SPECTRAL_FINAL_EXPOSURE_START {'dependency_freeze_sha256': '481d39ab58909db79d3db13b63f567462d1c4ce63b174c898a65c838217b5e39'}
+COEFFICIENT_FUNCTION_FROZEN {'sha256': 'ffc544258aed96e5a5a84651e34bf216efee5edc9d493c29337317de0ebd833c'}
+test_01_stage_acceptance (test_mits_dc_dependencies.DependencyTask.test_01_stage_acceptance) ... ok
+test_02_first_coordinate_selected (test_mits_dc_dependencies.DependencyTask.test_02_first_coordinate_selected) ... skipped 'Synthetic tests already executed in preflight'
+test_03_second_coordinate_selected (test_mits_dc_dependencies.DependencyTask.test_03_second_coordinate_selected) ... skipped 'Synthetic tests already executed in preflight'
+test_04_interaction_requires_full (test_mits_dc_dependencies.DependencyTask.test_04_interaction_requires_full) ... skipped 'Synthetic tests already executed in preflight'
+test_05_constant_selected (test_mits_dc_dependencies.DependencyTask.test_05_constant_selected) ... skipped 'Synthetic tests already executed in preflight'
+test_06_irrelevant_coordinate_invariance (test_mits_dc_dependencies.DependencyTask.test_06_irrelevant_coordinate_invariance) ... skipped 'Synthetic tests already executed in preflight'
+test_07_freeze_serialization_roundtrip (test_mits_dc_dependencies.DependencyTask.test_07_freeze_serialization_roundtrip) ... skipped 'Synthetic tests already executed in preflight'
+test_08_stability_gate (test_mits_dc_dependencies.DependencyTask.test_08_stability_gate) ... skipped 'Synthetic tests already executed in preflight'
+test_09_reserved_data_gates (test_mits_dc_dependencies.DependencyTask.test_09_reserved_data_gates) ... skipped 'Synthetic tests already executed in preflight'
+test_10_t003r_tomography_integrity (test_mits_dc_dependencies.DependencyTask.test_10_t003r_tomography_integrity) ... skipped 'Synthetic tests already executed in preflight'
+test_11_information_boundary (test_mits_dc_dependencies.DependencyTask.test_11_information_boundary) ... skipped 'Synthetic tests already executed in preflight'
+test_12_diagnostics_and_stage_evidence (test_mits_dc_dependencies.DependencyTask.test_12_diagnostics_and_stage_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.985s
+
+OK (skipped=10)

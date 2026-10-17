@@ -1,0 +1,19 @@
+MODEL_RESPONSE_BEGIN {'model': 'M1', 'N': 96, 'role': 'train'}
+MODEL_RESPONSE_BEGIN {'model': 'M4', 'N': 96, 'role': 'validation'}
+FINAL_TEST_EXPOSURE_START {'model': 'M5', 'freeze_sha256': '4e7e8070300e16775e6da7f931ad634212b2788f06004e09a1f4d5006d8f2246'}
+MODEL_RESPONSE_BEGIN {'model': 'M5', 'N': 64, 'role': 'final_test'}
+FINAL_TEST_EXPOSURE_START {'model': 'M6', 'freeze_sha256': '4e7e8070300e16775e6da7f931ad634212b2788f06004e09a1f4d5006d8f2246'}
+MODEL_RESPONSE_BEGIN {'model': 'M6', 'N': 64, 'role': 'final_test'}
+FINAL_TEST_COMPLETE {'summary': {'equal_block_relative_l2': 0.0010882498644344905, 'maximum_block_relative_l2': 0.0023409138995141763, 'all_goals_met': True}}
+STAGE_COMPLETE {'completed_stage': 'final'}
+test_01_stage_complete_and_numerical_quality (test_mits_dc.MitscherlingDC.test_01_stage_complete_and_numerical_quality) ... ok
+test_02_source_boundaries_and_raw_matrix_backend (test_mits_dc.MitscherlingDC.test_02_source_boundaries_and_raw_matrix_backend) ... ok
+test_03_quadrature_and_gap_protocol (test_mits_dc.MitscherlingDC.test_03_quadrature_and_gap_protocol) ... ok
+test_04_roles_and_freeze_chronology (test_mits_dc.MitscherlingDC.test_04_roles_and_freeze_chronology) ... ok
+test_05_frozen_fitting_and_saved_prediction_reproduction (test_mits_dc.MitscherlingDC.test_05_frozen_fitting_and_saved_prediction_reproduction) ... ok
+test_06_preserved_evidence_and_resources (test_mits_dc.MitscherlingDC.test_06_preserved_evidence_and_resources) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 19.510s
+
+OK
