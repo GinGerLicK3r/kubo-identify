@@ -1,3 +1,15 @@
+## QGEOM_BASELINE_NLOM_T001 closed for review
+
+Phase A passed; baseline local tag baseline-ulrich-t009-validated binds
+50b73ee6bb3c9f664af9e5172c5c0fd0161c2220. Research branch is
+research/nonlinear-orbital-magnetization. Phase B stopped as
+INCONCLUSIVE_ZERO_SIGNAL: all 24 perturbative cases and 412 other checks
+passed, but largest |kappa|=3.7956528352459167e-19 is below the 1e-8
+nonvacuity floor. No finite-field Floquet solves or repairs ran. Preserve
+STOP, failed predictions and all prior evidence. Read docs/research/nlom/RESULT.md.
+Task use 30.866096399957314 s; cumulative 949.9917683001678/1200.
+No rerun, new model, bulk calculation, push or next task is authorized.
+
 ## Authorized QGEOM_BASELINE_NLOM_T001
 
 The user supplied the v1.0 baseline and quantum orbital-moment handoff.
