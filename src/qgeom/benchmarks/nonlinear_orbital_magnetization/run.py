@@ -54,18 +54,27 @@ def guard(stage):
         raise PermissionError('Use the accounted task runner')
     if (WORK/'STOP.json').exists():raise PermissionError('Preserve scientific STOP')
     freeze=require_frozen_record(WORK/'CONSTRUCTION_FREEZE.json')
-    for path,digest in freeze['source_sha256'].items():
+    expected_sources=dict(freeze['source_sha256']);control_result='focused-controls/result.json'
+    if REVISION and (WORK/'REPAIR_01_FREEZE.json').exists():
+        repair=require_frozen_record(WORK/'REPAIR_01_FREEZE.json')
+        if repair['construction_freeze_sha256']!=sha(WORK/'CONSTRUCTION_FREEZE.json'):
+            raise PermissionError('Repair belongs to a different construction')
+        expected_sources.update(repair['source_overrides'])
+        control_result=repair['control_result']
+    for path,digest in expected_sources.items():
         if sha(ROOT/path)!=digest:raise PermissionError('Source changed after construction freeze: '+path)
     if (WORK/(stage.upper()+'_COMPLETE.json')).exists():raise PermissionError('Reuse completed stage')
     if REVISION:
         if stage=='prepare' and not (WORK/'NULL_COMPLETE.json').exists():raise PermissionError('Null audit must precede new models')
-        if stage=='primary' and not (WORK/'focused-controls/result.json').exists():raise PermissionError('Focused controls required')
-        if stage=='primary' and json.loads((WORK/'focused-controls/result.json').read_text())['status']!='PASSED':
+        if stage=='primary' and not (WORK/control_result).exists():raise PermissionError('Focused controls required')
+        if stage=='primary' and json.loads((WORK/control_result).read_text())['status']!='PASSED':
             raise PermissionError('Focused controls failed')
         if stage=='floquet':
             from .symmetry_revision import authorized_prediction_freeze
-            authorized_prediction_freeze(WORK/'PERTURBATIVE_PREDICTION_FREEZE.json',
+            approved=authorized_prediction_freeze(WORK/'PERTURBATIVE_PREDICTION_FREEZE.json',
                                          sha(WORK/'CONSTRUCTION_FREEZE.json'),sha(WORK/'MODEL_AND_CASE_FREEZE.json'))
+            repair_hash=sha(WORK/'REPAIR_01_FREEZE.json') if (WORK/'REPAIR_01_FREEZE.json').exists() else None
+            if approved.get('repair_freeze_sha256')!=repair_hash:raise PermissionError('Prediction repair identity differs')
         # Do not restart a partial scientific stage or overwrite attempted cases.
         started=WORK/(stage.upper()+'_STARTED.json')
         if started.exists():raise PermissionError('Partial stage requires reviewed resume; never repeat solved cases')
@@ -197,6 +206,7 @@ def primary():
         save(WORK/'STOP.json',dict(status='INCONCLUSIVE_ZERO_SIGNAL'));raise AssertionError('No nonzero calibration signal')
     freeze_record(WORK/'PERTURBATIVE_PREDICTION_FREEZE.json',dict(created_utc=utc(),cases=len(results),task_id=TASK,
         nonvacuity_passed=True,authorizes_floquet=True,construction_freeze_sha256=sha(WORK/'CONSTRUCTION_FREEZE.json'),
+        repair_freeze_sha256=sha(WORK/'REPAIR_01_FREEZE.json') if (WORK/'REPAIR_01_FREEZE.json').exists() else None,
         configuration_sha256=sha(ROOT/'configs'/f'{TASK}.json'),
         predictions_sha256=sha(WORK/'perturbative_predictions.json'),arrays={r['id']:r['array_sha256'] for r in results},
         case_freeze_sha256=sha(WORK/'MODEL_AND_CASE_FREEZE.json')))
