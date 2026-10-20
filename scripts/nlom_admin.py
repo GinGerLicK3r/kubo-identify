@@ -107,9 +107,39 @@ def baseline():
     save(p,s)
     print(head)
 
+def construction():
+    sys.path.insert(0,str(ROOT/'src'))
+    from qgeom.validation.freeze import freeze_record
+    paths=[p for p in (ROOT/'src').rglob('*.py')]
+    paths += [ROOT/'tests/test_nlom_construction.py',ROOT/'examples/finite_orbital_moment.py',
+              ROOT/'scripts/run_framework_checks.py',ROOT/'configs'/f'{TASK}.json']
+    paths += list((ROOT/'docs/research/nlom').glob('*.md'))
+    hashes={p.relative_to(ROOT).as_posix():digest(p) for p in paths}
+    for rel in hashes:
+        target=WORK/'source_frozen'/rel;target.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(ROOT/rel,target)
+    freeze_record(WORK/'CONSTRUCTION_FREEZE.json',dict(created_utc=datetime.now(timezone.utc).isoformat(),
+        git_commit=git('rev-parse','HEAD').strip(),source_sha256=hashes,
+        configuration_sha256=digest(ROOT/'configs'/f'{TASK}.json'),
+        gate_document_sha256=digest(INBOX/'VALIDATION_AND_STOP_GATES.md'),
+        microscopic_source_sha256=digest(INBOX/'MICROSCOPIC_CONSTRUCTION.md'),
+        information_regime='construction_informed_no_final_geometric_answer',
+        metadata=dict(representation_kind='finite_sample_total',coupling='embedded_straight_bond_peierls_plus_length_gauge',
+           response_order=2,output_frequency=0,input_frequencies=['+omega','-omega'],signed_charge=-1,hbar=1,
+           preparation='adiabatically_continued_gapped_occupied_projector',regulator='clean_off_resonant',
+           field_amplitude_convention='laboratory E0; Vplus includes 1/2; no density factorial',
+           filling='all E below 0',magnetic_origin='centered cells plus explicit orbital embedding',
+           included_contact_terms='both electric orderings; electric and mixed contact vertices vanish for this source',
+           excluded=['spin','atomic_orbital_moment','bulk_claim','geometry_discovery']),
+        stages=['synthetic controls','prepare two models/operator controls and 24-case freeze',
+                '24 perturbative responses plus prescribed origin/basis controls; prediction freeze',
+                '36 fixed finite-field Floquet solves; no answer-informed assignment','saved-evidence example']))
+    print('Construction/source/configuration freeze written before controls and production')
+
 if __name__=='__main__':
     action=sys.argv[1]
     if action=='activate':activate()
     elif action=='baseline':baseline()
+    elif action=='construction':construction()
     elif action=='preservation':preservation(sys.argv[2])
     else:raise ValueError(action)
