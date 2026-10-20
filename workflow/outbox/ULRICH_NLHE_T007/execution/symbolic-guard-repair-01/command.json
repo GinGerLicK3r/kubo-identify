@@ -1,0 +1,25 @@
+{
+  "command": [
+    "C:\\Users\\goose\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-B",
+    "scripts/verify_ulrich_t007_repair.py"
+  ],
+  "cwd": "D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery",
+  "timeout_seconds": 6.0,
+  "task_id": "ULRICH_NLHE_T007",
+  "task_limit_seconds": 45,
+  "project_limit_seconds": 900.0,
+  "environment": {
+    "OMP_NUM_THREADS": "2",
+    "OMP_THREAD_LIMIT": "2",
+    "OPENBLAS_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "VECLIB_MAXIMUM_THREADS": "2",
+    "NUMEXPR_NUM_THREADS": "2",
+    "BLIS_NUM_THREADS": "2",
+    "PYTHONPATH": "D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\src",
+    "CUDA_VISIBLE_DEVICES": "",
+    "QGEOM_TASK_ID": "ULRICH_NLHE_T007",
+    "QGEOM_ACCOUNTED_RUN": "4c495ae0539f4531968a6334b8640745"
+  }
+}

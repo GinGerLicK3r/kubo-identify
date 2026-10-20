@@ -1,0 +1,74 @@
+test_absolute_near_zero_branch_is_explicit (test_ulrich_response_span.ResponseSpanTests.test_absolute_near_zero_branch_is_explicit) ... ok
+test_calibration_only_scaling_and_physical_restoration (test_ulrich_response_span.ResponseSpanTests.test_calibration_only_scaling_and_physical_restoration) ... ok
+test_fixed_richardson_cancels_even_error_and_preserves_tensor_axes (test_ulrich_response_span.ResponseSpanTests.test_fixed_richardson_cancels_even_error_and_preserves_tensor_axes) ... ok
+test_freeze_absence_mutation_and_no_replacement (test_ulrich_response_span.ResponseSpanTests.test_freeze_absence_mutation_and_no_replacement) ... ERROR
+test_import_boundary_and_no_duplicate_solver_or_geometry (test_ulrich_response_span.ResponseSpanTests.test_import_boundary_and_no_duplicate_solver_or_geometry) ... ok
+test_two_scalar_raw_exchange_checks (test_ulrich_response_span.ResponseSpanTests.test_two_scalar_raw_exchange_checks) ... ok
+test_validation_requires_transfer_before_any_raw_call (test_ulrich_response_span.ResponseSpanTests.test_validation_requires_transfer_before_any_raw_call) ... ok
+
+======================================================================
+ERROR: test_freeze_absence_mutation_and_no_replacement (test_ulrich_response_span.ResponseSpanTests.test_freeze_absence_mutation_and_no_replacement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\tests\test_ulrich_response_span.py", line 52, in test_freeze_absence_mutation_and_no_replacement
+    freeze_record(path,dict(beta=[1.,-2.],indices=list(range(32))))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\src\qgeom\validation\freeze.py", line 36, in freeze_record
+    with path.open('x',encoding='utf-8') as stream:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\goose\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'C:\\Users\\goose\\AppData\\Local\\Packages\\sandbox.{480eb83a-d818-4ccf-a036-82b1efedea2f}\\AC\\Temp\\tmp1ut214v7\\freeze.json'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\goose\AppData\Local\Programs\Python\Python313\Lib\shutil.py", line 631, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\goose\\AppData\\Local\\Packages\\sandbox.{480eb83a-d818-4ccf-a036-82b1efedea2f}\\AC\\Temp\\tmp1ut214v7'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\tests\test_ulrich_response_span.py", line 49, in test_freeze_absence_mutation_and_no_replacement
+    with tempfile.TemporaryDirectory() as directory:
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\goose\AppData\Local\Programs\Python\Python313\Lib\tempfile.py", line 946, in __exit__
+    self.cleanup()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\goose\AppData\Local\Programs\Python\Python313\Lib\tempfile.py", line 950, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\goose\AppData\Local\Programs\Python\Python313\Lib\tempfile.py", line 930, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\goose\AppData\Local\Programs\Python\Python313\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "C:\Users\goose\AppData\Local\Programs\Python\Python313\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\goose\AppData\Local\Programs\Python\Python313\Lib\tempfile.py", line 902, in onexc
+    _resetperms(path)
+    ~~~~~~~~~~~^^^^^^
+  File "C:\Users\goose\AppData\Local\Programs\Python\Python313\Lib\tempfile.py", line 286, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\goose\AppData\Local\Programs\Python\Python313\Lib\tempfile.py", line 275, in _dont_follow_symlinks
+    func(path, *args, follow_symlinks=False)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\goose\\AppData\\Local\\Packages\\sandbox.{480eb83a-d818-4ccf-a036-82b1efedea2f}\\AC\\Temp\\tmp1ut214v7'
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.056s
+
+FAILED (errors=1)
+{
+  "task_id": "ULRICH_NLHE_T005",
+  "status": "FAILED",
+  "reason": "focused_tests",
+  "validation_opened": false,
+  "next_task_authorized": false,
+  "scientific_failure_preserved": true
+}

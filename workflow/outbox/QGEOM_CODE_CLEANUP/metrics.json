@@ -1,0 +1,87 @@
+{
+  "protected_evidence_files": 10907,
+  "modified_evidence_files": [],
+  "experimental_solver_files_unchanged": true,
+  "prior_task_states_unchanged": true,
+  "scientific_active_task_unchanged": true,
+  "ledger_prefix_preserved": true,
+  "tests": 28,
+  "examples": {
+    "q1": {
+      "status": "PASS",
+      "rows": 64,
+      "channels": 4,
+      "coordinates": [
+        "Delta",
+        "Sx",
+        "Sy"
+      ],
+      "scope": "Dataset construction only; the archived Q1 fit uses its fixed 12-term library"
+    },
+    "dc": {
+      "status": "PASS",
+      "rows": 16,
+      "coefficients": [
+        [
+          1.3107977632359238,
+          0.15442326817395785,
+          0.2937348128903084
+        ],
+        [
+          0.47285032238859404,
+          0.2842490275694424,
+          0.23023812761171314
+        ]
+      ],
+      "maximum_reconstruction_error": 4.652097424536643e-16,
+      "scope": "Local API example; no Brillouin-zone integration or new physical discovery"
+    },
+    "sparse": {
+      "status": "PASS",
+      "support": [
+        0,
+        1,
+        2
+      ],
+      "coefficients": [
+        2.000000000000001,
+        0.4999999999999986,
+        -0.7500000000000007,
+        0.0,
+        0.0
+      ],
+      "validation_relative_l2": 5.42893867731321e-16,
+      "formula": "(2) * 1 + (0.5) * x + (-0.75) * y",
+      "scope": "Synthetic candidate-library recovery, separate from the frozen Q1 experiment"
+    },
+    "function": {
+      "status": "PASS",
+      "dependency": {
+        "amplitude": [
+          "x"
+        ]
+      },
+      "relative_l2": 5.100633340396121e-16,
+      "serialization": "PASS",
+      "formula_status": "functional_learned",
+      "scope": "Synthetic smooth coefficient learning; no claim of an analytical identity"
+    },
+    "rational": {
+      "status": "PASS",
+      "backend": "monomial",
+      "degrees": [
+        2,
+        2
+      ],
+      "development_relative_l2": 4.478748384433292e-16,
+      "numerical_pole_screen": true,
+      "serialization": "PASS",
+      "scope": "Synthetic numerical recovery; experimental stabilized backend is not used"
+    }
+  },
+  "local_scientific_test_seconds": 11.730814399954397,
+  "cumulative_seconds": 874.8128276000917,
+  "project_remaining_seconds": 25.187172399908263,
+  "task_limit_seconds": 30,
+  "project_limit_seconds": 900
+}

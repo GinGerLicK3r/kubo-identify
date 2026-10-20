@@ -1,0 +1,28 @@
+{
+  "command": [
+    "C:\\Users\\goose\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-B",
+    "scripts/run_ulrich_t004.py",
+    "grid",
+    "U1",
+    "64"
+  ],
+  "cwd": "D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery",
+  "timeout_seconds": 24.0,
+  "task_id": "ULRICH_NLHE_T004",
+  "task_limit_seconds": 70,
+  "project_limit_seconds": 900.0,
+  "environment": {
+    "OMP_NUM_THREADS": "2",
+    "OMP_THREAD_LIMIT": "2",
+    "OPENBLAS_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "VECLIB_MAXIMUM_THREADS": "2",
+    "NUMEXPR_NUM_THREADS": "2",
+    "BLIS_NUM_THREADS": "2",
+    "PYTHONPATH": "D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\src",
+    "CUDA_VISIBLE_DEVICES": "",
+    "QGEOM_TASK_ID": "ULRICH_NLHE_T004",
+    "QGEOM_ACCOUNTED_RUN": "e588f3116b4d4fbd9591e573bfb4ac66"
+  }
+}

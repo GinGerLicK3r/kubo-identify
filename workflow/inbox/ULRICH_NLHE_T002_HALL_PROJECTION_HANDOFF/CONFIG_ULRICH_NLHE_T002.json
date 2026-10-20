@@ -1,0 +1,113 @@
+{
+  "task_id": "ULRICH_NLHE_T002",
+  "version": "1.0",
+  "status": "PROPOSED",
+  "raw_source": "Ulrich et al. PRB 113 L201107 (2026) main Eq.(2), S1; S8 normalized spectral density provisional",
+  "units": "e=hbar=kB=1",
+  "response_order_E": 2,
+  "spatial_q_order": 0,
+  "tensor_dimension": 2,
+  "axis_map": {
+    "x": 0,
+    "y": 1
+  },
+  "tensor_components": [
+    "x;xx",
+    "x;xy",
+    "x;yy",
+    "y;xx",
+    "y;xy",
+    "y;yy"
+  ],
+  "target": "Hall[y;x,x]",
+  "projection": {
+    "require_input_symmetric": true,
+    "ohmic_formula": "(sigma[a,b,c]+sigma[b,c,a]+sigma[c,a,b])/3",
+    "hall": "sigma-ohmic",
+    "component_identity": "Hall[y,xx]=(2/3)*(sigma[y,xx]-sigma[x,xy])"
+  },
+  "physical_parameters": {
+    "temperature": 0.0,
+    "base_gamma": 0.18,
+    "spectral_normalization": "unit_integral_S8_provisional",
+    "grid_N": [
+      12,
+      20
+    ],
+    "calibration": {
+      "U1": [
+        -2.9,
+        -3.35
+      ],
+      "U2": [
+        -3.05,
+        -3.5
+      ],
+      "UI": [
+        -3.0
+      ]
+    },
+    "optional_extra": {
+      "model": "U1",
+      "N": 12,
+      "mu": -2.9,
+      "gamma": 0.28
+    }
+  },
+  "model_source": "reuse_exact_T001_control_models_and_hamiltonian_derivatives",
+  "frozen_algebra_seeds": {
+    "random_tensor_seed": 20261018,
+    "n_random_fields_per_dim": 8,
+    "explicit_2d_fields": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0.5
+      ],
+      [
+        -0.3,
+        1.4
+      ]
+    ]
+  },
+  "gates": {
+    "tensor_projector_normalized_max": 1e-12,
+    "raw_component_exchange_relative_or_absolute_max": 1e-11,
+    "tensor_reconstruction_normalized_max": 1e-12,
+    "hall_power_contraction_normalized_max": 1e-11,
+    "independent_xxy_eigenbasis_relative_max": 1e-10,
+    "independent_xxy_eigenbasis_absolute_max": 1e-11,
+    "orbital_covariance_relative_max": 1e-10,
+    "energy_shift_relative_max": 1e-10,
+    "inversion_absolute_floor": 1e-11,
+    "inversion_scale_factor": 1e-10,
+    "min_gap_at_calibration_points": 1.0,
+    "signal_relative_min": 1e-08,
+    "signal_scale_floor": 1e-10
+  },
+  "budget": {
+    "task_scientific_command_seconds": 100,
+    "per_command_seconds": 30,
+    "existing_cumulative_ceiling_seconds": 900,
+    "online_last_accepted_seconds": 710.4351668002038,
+    "max_threads": 2,
+    "max_workers": 1,
+    "max_repair_cycles": 2
+  },
+  "prohibited": [
+    "geometric_final_answer_as_label",
+    "tomography",
+    "regression",
+    "symbolic_search",
+    "finite_temperature_repair",
+    "large_BZ_sweep",
+    "github_push"
+  ]
+}

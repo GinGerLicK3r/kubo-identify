@@ -1,0 +1,57 @@
+{
+  "task_id": "ULRICH_NLHE_T007R_SOLVER_AUDIT",
+  "version": "1.0",
+  "status": "PROPOSED",
+  "input_archive_sha256": "6cf58fb7ddba182897ce058b28da72de0929937ef54f2fca93f0731fe3f619a3",
+  "exposed_table_sha256": "2b8ce9a074af9d84a088d554d4861ff0f058026214d16f8721773d3ac5c4b0bf",
+  "split": {
+    "train_ids": [
+      0,
+      95
+    ],
+    "exposed_development_ids": [
+      96,
+      127
+    ],
+    "reserved_closed_ids": [
+      128,
+      159
+    ]
+  },
+  "shortlist": {
+    "pairs_per_nonzero_channel": 3,
+    "order": [
+      "train_relative_l2",
+      "parameter_count",
+      "p_plus_q",
+      "p",
+      "q"
+    ],
+    "existing_degree_pairs_only": true
+  },
+  "comparators": [
+    "monomial_longer_iteration_control",
+    "weighted_orthogonal_stabilized"
+  ],
+  "max_iterations_per_fit": 20,
+  "max_real_fits": 48,
+  "max_synthetic_fits": 6,
+  "coefficient_gates": {
+    "relative_l2": 1e-08,
+    "maximum_stabilized_relative": 1e-06,
+    "floor_fraction_train_rms": 1e-08
+  },
+  "new_physics": false,
+  "reserved_predictions": false,
+  "new_final_freeze": false,
+  "constant_recognition": false,
+  "limits": {
+    "task_seconds": 30,
+    "command_seconds": 15,
+    "project_seconds": 900,
+    "threads": 2,
+    "workers": 1,
+    "repairs": 1
+  },
+  "reviewed_cumulative_seconds": 856.4008809001372
+}

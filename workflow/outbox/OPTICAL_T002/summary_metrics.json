@@ -1,0 +1,177 @@
+{
+  "task_id": "OPTICAL_T002",
+  "version": "1.0",
+  "status": "FAILED",
+  "failed_stage": "spectral_final",
+  "failure_kind": "scientific_gate",
+  "failure": "all_fresh_jet_responses_pass",
+  "generic_test_methods_passed": 10,
+  "numerical_and_provenance_checks": 1404,
+  "checks_passed": 1403,
+  "failed_checks": [
+    {
+      "name": "all_fresh_jet_responses_pass",
+      "passed": false
+    }
+  ],
+  "completed_stages": [
+    "prepare",
+    "train",
+    "fit"
+  ],
+  "spectral_coefficients_passed": true,
+  "tomography_cases": 1228,
+  "measured_spectra_including_center_controls": 614,
+  "coefficient_entries": 7368,
+  "all_full_and_half_ranks_six": true,
+  "maximum_full_or_half_scaled_condition": 11.490269055283063,
+  "maximum_physical_reconstruction_relative_l2": 1.509650094877986e-14,
+  "maximum_physical_subset_relative_disagreement": 9.760164457742554e-14,
+  "maximum_center_shift_tested_error": 0.0,
+  "active_channels": {
+    "real_absorptive_xx": "g_xx",
+    "imag_absorptive_xy": "Omega_xy"
+  },
+  "active_validation": [
+    {
+      "target": "real_absorptive_xx",
+      "channel": "g_xx",
+      "active": true,
+      "passed": true,
+      "selected": {
+        "coefficient": "g_xx",
+        "transform": "LOG_FIXED_SIGN",
+        "lambda_s": 1e-09,
+        "finite": true,
+        "relative_l2": 0.004617989123217381,
+        "absolute_rms": 0.05644475331016948,
+        "pointwise_median": 0.00020802334609705385,
+        "pointwise_q95": 0.0018925656579498443,
+        "pointwise_max": 0.13542471704742953,
+        "sign_violations": 0,
+        "train_rms": 9.33120088080333,
+        "tau": 1e-06,
+        "retained_condition": 16319.708135523151,
+        "kkt_normalized": 1.3603133594186399e-15,
+        "rank": 240,
+        "parameter_count": 240,
+        "eligible": true,
+        "acceptable": true,
+        "exclusion_reason": null,
+        "parameter_index": 6
+      }
+    },
+    {
+      "target": "imag_absorptive_xy",
+      "channel": "Omega_xy",
+      "active": true,
+      "passed": true,
+      "selected": {
+        "coefficient": "Omega_xy",
+        "transform": "LOG_FIXED_SIGN",
+        "lambda_s": 1e-07,
+        "finite": true,
+        "relative_l2": 0.0035601948681514136,
+        "absolute_rms": 0.02174805402487307,
+        "pointwise_median": 0.0019384453648631102,
+        "pointwise_q95": 0.039759789303569264,
+        "pointwise_max": 0.32816600633747817,
+        "sign_violations": 0,
+        "train_rms": 4.662838466995599,
+        "tau": 1e-06,
+        "retained_condition": 1959.4173330703493,
+        "kkt_normalized": 1.6484423078703787e-15,
+        "rank": 240,
+        "parameter_count": 240,
+        "eligible": true,
+        "acceptable": true,
+        "exclusion_reason": null,
+        "parameter_index": 7
+      }
+    }
+  ],
+  "active_spectral_test": [
+    {
+      "target": "real_absorptive_xx",
+      "channel": "g_xx",
+      "active": true,
+      "passed": true,
+      "finite": true,
+      "relative_l2": 0.001357146633968241,
+      "absolute_rms": 0.013628106166903122,
+      "pointwise_median": 9.025637927672197e-05,
+      "pointwise_q95": 0.0014282666280423012,
+      "pointwise_max": 0.010472441653419028,
+      "sign_violations": 0,
+      "train_rms": 9.33120088080333,
+      "tau": 1e-06
+    },
+    {
+      "target": "imag_absorptive_xy",
+      "channel": "Omega_xy",
+      "active": true,
+      "passed": true,
+      "finite": true,
+      "relative_l2": 0.0015212894863827996,
+      "absolute_rms": 0.007634104005318473,
+      "pointwise_median": 0.0015651210612302293,
+      "pointwise_q95": 0.03717211485032257,
+      "pointwise_max": 0.07322224382279756,
+      "sign_violations": 0,
+      "train_rms": 4.662838466995599,
+      "tau": 1e-06
+    }
+  ],
+  "fitted_candidates": 20,
+  "rejected_candidates": 15,
+  "nonfinite_candidates": 1,
+  "fresh_jet_blocks": 16,
+  "fresh_jet_blocks_passed": 15,
+  "failed_fresh_jet_blocks": [
+    {
+      "target": "real_absorptive_xx",
+      "id": "spectral_final_073",
+      "Delta": 2.3749337181448937,
+      "omega": 2.2711314004659653,
+      "channels": [
+        "g_xx",
+        "g_yy",
+        "g_xy",
+        "Omega_xy",
+        "v_lower_x_sq",
+        "v_upper_x_sq"
+      ],
+      "passed": false,
+      "relative_l2": 0.010472441653418518,
+      "absolute_norm": 0.06154291203723089,
+      "absolute_rms": 0.015385728009307723,
+      "reference_norm": 5.876653608964386,
+      "near_zero_norm": 1e-12,
+      "metric": "relative_l2",
+      "tested_value": 0.010472441653418518
+    }
+  ],
+  "worst_fresh_jet_relative_l2_by_target": {
+    "real_absorptive_xx": 0.010472441653418518,
+    "imag_absorptive_xy": 0.009564967259009932
+  },
+  "spectral_final_points_exposed": 96,
+  "independent_jet_spectra_exposed": 8,
+  "continuous_function_freeze_created": false,
+  "periodic_models_exposed": [],
+  "periodic_final_blocks": 0,
+  "scientific_subprocess_seconds": 48.22833600000013,
+  "project_cumulative_seconds": 636.3232064001332,
+  "project_ceiling_seconds": 900,
+  "project_remaining_seconds": 263.67679359986676,
+  "task_remaining_seconds": 26.771663999999873,
+  "repair_cycles": 0,
+  "failed_commands": 1,
+  "source_answer_compared": false,
+  "scientific_acceptance": false,
+  "not_reached": [
+    "continuous_function_freeze",
+    "periodic_final_response_tests"
+  ],
+  "next_task_authorized": false
+}

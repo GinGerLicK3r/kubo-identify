@@ -1,0 +1,248 @@
+{
+  "task_id": "OPTICAL_SYMBOLIC_T001",
+  "version": "1.0",
+  "status": "READY_FOR_REVIEW",
+  "validity_status": "prospectively_tested",
+  "scope": "two independent scalar functions at eta=0.12 for the specified absorptive interband kernel",
+  "generic_tests_passed": 13,
+  "existing_smoke_tests_passed": 4,
+  "selected": {
+    "CL": {
+      "id": "rational_p3_q4_recognized",
+      "p": 3,
+      "q": 4,
+      "operation_count": 30,
+      "fitted_constant_count": 24,
+      "train_relative_l2": 6.774365210283269e-10,
+      "development_relative_l2": 6.342010214742177e-10,
+      "condition": 66107297.97754121,
+      "pole_screen": {
+        "passed": true,
+        "checks": [
+          {
+            "passed": true,
+            "finite": true,
+            "minimum_relative_denominator": 0.00028039370156296943,
+            "sign_change": false,
+            "tolerance": 1e-10,
+            "kind": "numerical pole screen; not a nonvanishing proof"
+          }
+        ],
+        "probe_count": 3465,
+        "kind": "numerical pole screen, not a proof"
+      },
+      "expression": "(((-27/15625*Delta)+(-3/25*Delta*Delta*Delta)+(-3/25*Delta*omega*omega))/((-1/2*Delta*Delta*Delta*Delta)+(-1/2*omega*omega*omega*omega)+(-9/625*Delta*Delta)+(-9/625*omega*omega)+(Delta*Delta*omega*omega)+-10/96451))",
+      "latex": "\\frac{- \\frac{3 \\Delta^{3}}{25} - \\frac{3 \\Delta \\omega^{2}}{25} - \\frac{27 \\Delta}{15625}}{- \\frac{\\Delta^{4}}{2} + \\Delta^{2} \\omega^{2} - \\frac{9 \\Delta^{2}}{625} - \\frac{\\omega^{4}}{2} - \\frac{9 \\omega^{2}}{625} - \\frac{10}{96451}}",
+      "response_maximum": 2.697594957940419e-09,
+      "response_train_maximum": 3.430310384478035e-09,
+      "rank": [
+        24,
+        24,
+        24
+      ]
+    },
+    "CH": {
+      "id": "rational_p3_q4_recognized",
+      "p": 3,
+      "q": 4,
+      "operation_count": 24,
+      "fitted_constant_count": 24,
+      "train_relative_l2": 6.770972061822282e-10,
+      "development_relative_l2": 6.339695712486368e-10,
+      "condition": 65979370.75625299,
+      "pole_screen": {
+        "passed": true,
+        "checks": [
+          {
+            "passed": true,
+            "finite": true,
+            "minimum_relative_denominator": 0.00028039370156296943,
+            "sign_change": false,
+            "tolerance": 1e-10,
+            "kind": "numerical pole screen; not a nonvanishing proof"
+          }
+        ],
+        "probe_count": 3465,
+        "kind": "numerical pole screen, not a proof"
+      },
+      "expression": "((3/25*Delta*Delta*omega)/((-1/2*Delta*Delta*Delta*Delta)+(-1/2*omega*omega*omega*omega)+(-9/625*Delta*Delta)+(-9/625*omega*omega)+(Delta*Delta*omega*omega)+-10/96451))",
+      "latex": "\\frac{3 \\Delta^{2} \\omega}{25 \\left(- \\frac{\\Delta^{4}}{2} + \\Delta^{2} \\omega^{2} - \\frac{9 \\Delta^{2}}{625} - \\frac{\\omega^{4}}{2} - \\frac{9 \\omega^{2}}{625} - \\frac{10}{96451}\\right)}",
+      "response_maximum": 2.6975953078482214e-09,
+      "response_train_maximum": 3.4303102910532075e-09,
+      "rank": [
+        24,
+        24,
+        24
+      ]
+    }
+  },
+  "search_counts": {
+    "CL_trees": {
+      "records": 12000,
+      "accepted": 0,
+      "rank_rejected": [],
+      "frontier_records": 4
+    },
+    "CL_rational": {
+      "records": 69,
+      "accepted": 7,
+      "rank_rejected": [
+        "rational_p4_q5"
+      ],
+      "frontier_records": 19
+    },
+    "CH_trees": {
+      "records": 12000,
+      "accepted": 0,
+      "rank_rejected": [],
+      "frontier_records": 3
+    },
+    "CH_rational": {
+      "records": 69,
+      "accepted": 6,
+      "rank_rejected": [
+        "rational_p4_q5"
+      ],
+      "frontier_records": 21
+    }
+  },
+  "prospective": {
+    "spectral_final": {
+      "passed": true,
+      "blocks": 192,
+      "maximum": 2.151550440639187e-09,
+      "equal_block_RMS": 5.224121945937171e-10,
+      "coefficient_errors": [
+        {
+          "target": "real_absorptive_xx",
+          "channel": 0,
+          "finite": true,
+          "relative_l2": 6.24282141620495e-10,
+          "absolute_rms": 1.051631958697709e-08,
+          "maximum_stabilized_relative": 2.1515511129848604e-09,
+          "pointwise_floor": 1.1688341788428784e-07,
+          "passed": true
+        },
+        {
+          "target": "real_absorptive_xx",
+          "channel": 1,
+          "inactive": true,
+          "contribution_RMS": 2.2578525541907253e-16,
+          "threshold": 5.3130967179849494e-08,
+          "passed": true
+        },
+        {
+          "target": "real_absorptive_xx",
+          "channel": 2,
+          "inactive": true,
+          "contribution_RMS": 1.3001247406720024e-16,
+          "threshold": 5.3130967179849494e-08,
+          "passed": true
+        },
+        {
+          "target": "real_absorptive_xx",
+          "channel": 3,
+          "inactive": true,
+          "contribution_RMS": 1.367713258472132e-16,
+          "threshold": 5.3130967179849494e-08,
+          "passed": true
+        },
+        {
+          "target": "real_absorptive_xx",
+          "channel": 4,
+          "inactive": true,
+          "contribution_RMS": 1.4350104492405513e-16,
+          "threshold": 5.3130967179849494e-08,
+          "passed": true
+        },
+        {
+          "target": "real_absorptive_xx",
+          "channel": 5,
+          "inactive": true,
+          "contribution_RMS": 1.250382442749285e-16,
+          "threshold": 5.3130967179849494e-08,
+          "passed": true
+        },
+        {
+          "target": "imag_absorptive_xy",
+          "channel": 3,
+          "finite": true,
+          "relative_l2": 6.240325759067493e-10,
+          "absolute_rms": 5.253416195683722e-09,
+          "maximum_stabilized_relative": 2.1515506821272312e-09,
+          "pointwise_floor": 5.8409641940639134e-08,
+          "passed": true
+        },
+        {
+          "target": "imag_absorptive_xy",
+          "channel": 0,
+          "inactive": true,
+          "contribution_RMS": 2.368262507392527e-16,
+          "threshold": 3.892746504529167e-08,
+          "passed": true
+        },
+        {
+          "target": "imag_absorptive_xy",
+          "channel": 1,
+          "inactive": true,
+          "contribution_RMS": 3.449611295909422e-16,
+          "threshold": 3.892746504529167e-08,
+          "passed": true
+        },
+        {
+          "target": "imag_absorptive_xy",
+          "channel": 2,
+          "inactive": true,
+          "contribution_RMS": 2.63573310323138e-16,
+          "threshold": 3.892746504529167e-08,
+          "passed": true
+        },
+        {
+          "target": "imag_absorptive_xy",
+          "channel": 4,
+          "inactive": true,
+          "contribution_RMS": 1.7517910563446306e-16,
+          "threshold": 3.892746504529167e-08,
+          "passed": true
+        },
+        {
+          "target": "imag_absorptive_xy",
+          "channel": 5,
+          "inactive": true,
+          "contribution_RMS": 1.3301826115203243e-16,
+          "threshold": 3.892746504529167e-08,
+          "passed": true
+        }
+      ],
+      "discovery_sha256": "401df5ac74345279a28a6b6c61bdb99d2f534e87ea4f6b4b50348021b48f8437"
+    },
+    "fresh_jet": {
+      "passed": true,
+      "blocks": 48,
+      "maximum": 1.8056957996540664e-09,
+      "equal_block_RMS": 5.811338546566708e-10,
+      "coefficient_errors": [],
+      "discovery_sha256": "401df5ac74345279a28a6b6c61bdb99d2f534e87ea4f6b4b50348021b48f8437"
+    },
+    "periodic_final": {
+      "passed": true,
+      "blocks": 20,
+      "maximum": 7.808182528735569e-10,
+      "equal_block_RMS": 4.1120676726011296e-10,
+      "coefficient_errors": [],
+      "discovery_sha256": "401df5ac74345279a28a6b6c61bdb99d2f534e87ea4f6b4b50348021b48f8437"
+    }
+  },
+  "scientific_subprocess_seconds": 45.916013800073415,
+  "scientific_commands": 10,
+  "repair_cycles": 0,
+  "project_cumulative_seconds": 708.8632171001938,
+  "project_ceiling_seconds": 900,
+  "project_remaining_seconds": 191.13678289980624,
+  "task_unused_seconds": 64.08398619992658,
+  "analytically_verified": false,
+  "source_answer_compared": false,
+  "historical_evidence_preserved": true,
+  "next_task_authorized": false,
+  "github_push_performed": false
+}

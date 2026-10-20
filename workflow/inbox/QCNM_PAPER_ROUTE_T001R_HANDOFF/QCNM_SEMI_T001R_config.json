@@ -1,0 +1,116 @@
+{
+  "task_id": "QCNM_SEMI_T001R",
+  "version": "1.0",
+  "mode": "paper_micro_construction_only",
+  "paper": {
+    "doi": "10.1103/4kmy-59l9",
+    "arxiv": "2602.03597v1",
+    "supplement_sha256": "45dd4d641fe6214fae802f0aeebbe7d76e9da5253dc58e23edfc56d27c8b96cd",
+    "allowed_equations": [
+      "main_eq1",
+      "SI.A_S1_S20",
+      "SI.B_S28",
+      "SII_S35_S42"
+    ],
+    "forbidden_answer_equations": [
+      "main_eq2",
+      "main_eq3",
+      "main_eq6",
+      "main_eq7",
+      "main_eq8",
+      "SIII_final"
+    ]
+  },
+  "observable": "m1_zx_source_defined_then_RTA_tau_linear_m1_f1",
+  "assumptions": {
+    "electron_charge": -1,
+    "spinless_TR": true,
+    "uniform_static_E_x": true,
+    "auxiliary_B_z": true,
+    "units": "e=hbar=kB=a=1",
+    "T": 0.2,
+    "mu": 2.4,
+    "tau": 0.7,
+    "unintegrated_m2_not_assumed": true
+  },
+  "controls": {
+    "model_ids": [
+      "S1_PHS_TR",
+      "S2_PHS_TR"
+    ],
+    "models": [
+      {
+        "id": "S1_PHS_TR",
+        "d0": {},
+        "dx": {
+          "constant": 0.45,
+          "cos_x": 0.8,
+          "cos_x_plus_y": 0.22
+        },
+        "dy": {
+          "sin_y": 0.65,
+          "sin_2x_plus_y": 0.18
+        },
+        "dz": {
+          "constant": 2.45,
+          "cos_x": 0.37,
+          "cos_y": 0.26,
+          "cos_x_minus_y": 0.11
+        },
+        "role": "calibration"
+      },
+      {
+        "id": "S2_PHS_TR",
+        "d0": {},
+        "dx": {
+          "constant": 0.35,
+          "cos_x": 0.67,
+          "cos_x_plus_y": -0.19
+        },
+        "dy": {
+          "sin_y": 0.8,
+          "sin_2x_plus_y": -0.12
+        },
+        "dz": {
+          "constant": 2.65,
+          "cos_x": 0.42,
+          "cos_y": 0.21,
+          "cos_x_minus_y": -0.13
+        },
+        "role": "calibration"
+      }
+    ],
+    "N_first": 24,
+    "N_optional_refinement": 48,
+    "max_fixed_k_per_model": 4,
+    "minimum_gap": 1.0,
+    "E_steps": [
+      0.001,
+      0.002
+    ],
+    "B_steps": [
+      0.001,
+      0.002
+    ],
+    "freeze_before_numeric": true
+  },
+  "allowed_geometry_primitive_families_for_future": [
+    "g_ij",
+    "Omega_ij",
+    "partial_l_g_ij",
+    "partial_l_Omega_ij"
+  ],
+  "perform_tomography": false,
+  "perform_symbolic_regression": false,
+  "compare_final_paper_formula": false,
+  "budget": {
+    "project_cumulative_max_seconds": 900,
+    "reviewed_prior_seconds": 708.8632171001938,
+    "task_scientific_max_seconds": 45,
+    "per_command_seconds": 20,
+    "threads": 2,
+    "workers": 1,
+    "repair_cycles": 1
+  },
+  "return_name": "QCNM_SEMI_T001R_return.zip"
+}

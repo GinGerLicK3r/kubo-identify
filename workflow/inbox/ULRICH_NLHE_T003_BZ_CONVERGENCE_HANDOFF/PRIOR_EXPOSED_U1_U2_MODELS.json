@@ -1,0 +1,55 @@
+{
+  "provenance": "exact T001 config as archived in accepted T002 return; U1/U2 only, no formula answer",
+  "sha256_of_archived_T001_config": "65ddd0b821dc78a176a3432a1553e91d58d948e14db481ea90ad3db67f068fda",
+  "hamiltonian_form": {
+    "d0": "a*sin(kx)+b*sin(ky)+c*cos(kx+ky)",
+    "dx": "tx*sin(kx)+u*sin(kx+ky)",
+    "dy": "ty*sin(ky)+v*sin(kx-ky)",
+    "dz": "m+zx*cos(kx)+zy*cos(ky)+zm*cos(kx+ky)"
+  },
+  "calibration_models": [
+    {
+      "id": "U1",
+      "params": {
+        "a": 0.26,
+        "b": -0.13,
+        "c": 0.08,
+        "tx": 1.0,
+        "ty": 0.8,
+        "u": 0.12,
+        "v": 0.19,
+        "m": 2.95,
+        "zx": 0.85,
+        "zy": 0.7,
+        "zm": 0.21
+      },
+      "mus": [
+        -2.9,
+        -3.35
+      ]
+    },
+    {
+      "id": "U2",
+      "params": {
+        "a": -0.18,
+        "b": 0.23,
+        "c": -0.07,
+        "tx": 0.87,
+        "ty": 1.16,
+        "u": -0.16,
+        "v": 0.11,
+        "m": 3.25,
+        "zx": 0.88,
+        "zy": 0.74,
+        "zm": -0.19
+      },
+      "mus": [
+        -3.05,
+        -3.5
+      ]
+    }
+  ],
+  "temperature": 0.0,
+  "gamma": 0.18,
+  "exposure": "all four model/mu conditions already exposed in T001/T002"
+}

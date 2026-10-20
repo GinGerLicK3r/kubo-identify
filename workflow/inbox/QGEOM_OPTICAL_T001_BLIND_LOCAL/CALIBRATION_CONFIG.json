@@ -1,0 +1,70 @@
+{
+  "task_id": "OPTICAL_T001",
+  "source_blind": true,
+  "q_order": 0,
+  "bands": 2,
+  "units": "e=hbar=a=1",
+  "targets": [
+    "real_absorptive_xx",
+    "imag_absorptive_xy"
+  ],
+  "spectral_exposed": [
+    {
+      "E_lower": -1.2,
+      "E_upper": 1.2,
+      "omega": 0.8,
+      "eta": 0.12
+    },
+    {
+      "E_lower": -1.2,
+      "E_upper": 1.2,
+      "omega": 2.2,
+      "eta": 0.12
+    },
+    {
+      "E_lower": -1.7,
+      "E_upper": 1.7,
+      "omega": 1.0,
+      "eta": 0.12
+    },
+    {
+      "E_lower": -1.7,
+      "E_upper": 1.7,
+      "omega": 3.1,
+      "eta": 0.12
+    }
+  ],
+  "geometry_structures": [
+    "g_xx",
+    "g_yy",
+    "g_xy",
+    "Omega_xy",
+    "v_lower_x_sq",
+    "v_upper_x_sq"
+  ],
+  "local_jets": {
+    "count": 16,
+    "seed": 20261018,
+    "min_rank": 6,
+    "scaled_condition_max": 100
+  },
+  "periodic_control": {
+    "grid_N": 12,
+    "m": 3.4,
+    "tx": 1,
+    "ty": 0.9,
+    "orientation_pair_ty": -0.9
+  },
+  "numerical_limits": {
+    "per_command_seconds": 8,
+    "task_scientific_seconds": 10,
+    "project_ceiling_seconds": 600,
+    "threads": 2,
+    "workers": 1,
+    "repair_cycles": 1
+  },
+  "train_splines": false,
+  "symbolic_fit": false,
+  "paper_answer_compare": false,
+  "new_final_test_models": false
+}

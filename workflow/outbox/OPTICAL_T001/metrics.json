@@ -1,0 +1,3267 @@
+{
+  "task_id": "OPTICAL_T001",
+  "version": "1.0",
+  "status": "READY_FOR_REVIEW",
+  "checks": [
+    {
+      "name": "config_hash",
+      "passed": true
+    },
+    {
+      "name": "source_hash:configs/OPTICAL_T001.json",
+      "passed": true
+    },
+    {
+      "name": "source_hash:scripts/run_framework_checks.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:scripts/run_support.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/__main__.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/basis.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/mitscherling_dc/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/mitscherling_dc/basis.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/mitscherling_dc/features.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/mitscherling_dc/mits_dc_bias_run.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/mitscherling_dc/mits_dc_continuous_run.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/mitscherling_dc/mits_dc_dependencies_run.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/mitscherling_dc/mits_dc_model.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/mitscherling_dc/mits_dc_run.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/mitscherling_dc/mits_dc_smooth_run.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/mitscherling_dc/mits_dc_tomography_run.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/mitscherling_dc/models.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/mitscherling_dc/observable.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/mitscherling_dc/run.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/mitscherling_dc/spectral.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/mitscherling_dc/structures.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/mitscherling_dc/tomography_design.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/optical_tensor/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/optical_tensor/calibration.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/optical_tensor/models.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/optical_tensor/observable.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/optical_tensor/structures.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/q1_two_band/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/q1_two_band/models.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/q1_two_band/observable.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/q1_two_band/q1_diagnostic.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/q1_two_band/q1_discovery.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/q1_two_band/q1_discovery_geometry.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/q1_two_band/q1_discovery_model.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/q1_two_band/q1_discovery_post.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/q1_two_band/q1_evaluate.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/q1_two_band/q1_finaltest.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/q1_two_band/q1_fit.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/q1_two_band/q1_fit_evaluate.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/q1_two_band/q1_function.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/q1_two_band/q1_function_data.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/q1_two_band/q1_function_model.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/q1_two_band/q1_function_post.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/q1_two_band/q1_geometry.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/q1_two_band/q1_identifiability.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/q1_two_band/q1_identifiability_post.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/q1_two_band/q1_isospectral_model.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/q1_two_band/q1_kernel.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/q1_two_band/q1_neural.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/q1_two_band/q1_neural_data.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/q1_two_band/q1_neural_model.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/q1_two_band/q1_neural_post.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/q1_two_band/q1_refinement.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/q1_two_band/q1_transfer.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/q1_two_band/q1_transfer_diagnostic.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/q1_two_band/q1_transfer_model.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/q1_two_band/run.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/q1_two_band/structures.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/xiang_2024_ff/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/xiang_2024_ff/calibration.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/xiang_2024_ff/models.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/xiang_2024_ff/observable.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/benchmarks/xiang_2024_ff/structures.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/coefficient_table.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/continuous_coefficients.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/continuous_sampling.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/core/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/core/bands.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/core/derivatives.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/core/domain.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/core/model.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/core/quadrature.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/core/two_band.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/dc_features.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/discovery/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/discovery/coefficient_table.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/discovery/dependency.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/discovery/functional_discovery.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/discovery/grammar.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/discovery/group_sparse.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/discovery/pipeline.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/discovery/smooth_coeff.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/discovery/sparse_baseline.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/discovery/sparse_solvers.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/discovery/spline_basis.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/discovery/symbolic.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/discovery/tomography.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/evidence.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/functional_discovery.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/geometry/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/geometry/projectors.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/geometry/structures.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/kubo.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/mits_dc_bias_run.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/mits_dc_continuous_run.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/mits_dc_dependencies_run.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/mits_dc_model.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/mits_dc_run.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/mits_dc_smooth_run.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/mits_dc_tomography_run.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/observables/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/observables/base.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/observables/dc_conductivity.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/observables/harmonics.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/observables/kubo.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/observables/liouville.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/observables/optical.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/physics.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/q1_diagnostic.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/q1_discovery.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/q1_discovery_fit.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/q1_discovery_geometry.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/q1_discovery_model.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/q1_discovery_post.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/q1_evaluate.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/q1_finaltest.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/q1_fit.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/q1_fit_evaluate.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/q1_function.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/q1_function_data.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/q1_function_model.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/q1_function_post.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/q1_geometry.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/q1_identifiability.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/q1_identifiability_post.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/q1_isospectral_model.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/q1_kernel.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/q1_neural.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/q1_neural_data.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/q1_neural_model.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/q1_neural_post.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/q1_refinement.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/q1_transfer.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/q1_transfer_diagnostic.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/q1_transfer_model.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/quadrature.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/results/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/results/formula.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/results/serialization.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/smooth_coeff.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/spectral.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/spectral_dependencies.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/spline_basis.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/tomography.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/validation/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/validation/audits.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/validation/coverage.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/validation/freeze.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/validation/metrics.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/validation/provenance.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/validation/sampling.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:src/qgeom/validation/splits.py",
+      "passed": true
+    },
+    {
+      "name": "source_hash:tests/test_optical_calibration.py",
+      "passed": true
+    },
+    {
+      "name": "thread_caps",
+      "passed": true
+    },
+    {
+      "name": "transitive_import_audit",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "name": "audit_detects_indirect_geometry_leak",
+      "passed": true
+    },
+    {
+      "name": "audit_detects_benchmark_leak",
+      "passed": true
+    },
+    {
+      "name": "positive_column_scales",
+      "passed": true,
+      "spectrum": 0
+    },
+    {
+      "name": "positive_column_scales",
+      "passed": true,
+      "spectrum": 1
+    },
+    {
+      "name": "positive_column_scales",
+      "passed": true,
+      "spectrum": 2
+    },
+    {
+      "name": "positive_column_scales",
+      "passed": true,
+      "spectrum": 3
+    },
+    {
+      "name": "all_frozen_designs_rank_and_condition",
+      "passed": true
+    },
+    {
+      "name": "H_hermiticity",
+      "passed": true,
+      "context": "fixed_jet_0",
+      "value": 0.0
+    },
+    {
+      "name": "J_hermiticity",
+      "passed": true,
+      "context": "fixed_jet_0",
+      "value": 0.0
+    },
+    {
+      "name": "eigensystem_residual",
+      "passed": true,
+      "context": "fixed_jet_0",
+      "value": 0.0
+    },
+    {
+      "name": "orthogonality",
+      "passed": true,
+      "context": "fixed_jet_0",
+      "value": 0.0
+    },
+    {
+      "name": "ordered_pair_count",
+      "passed": true,
+      "context": "fixed_jet_0"
+    },
+    {
+      "name": "global_gap_and_filling",
+      "passed": true,
+      "context": "fixed_jet_0",
+      "minimum_gap": 2.4
+    },
+    {
+      "name": "fixed_occupations",
+      "passed": true,
+      "context": "fixed_jet_0"
+    },
+    {
+      "name": "absorptive_hermiticity",
+      "passed": true,
+      "context": "fixed_jet_0",
+      "value": 0.0
+    },
+    {
+      "name": "absorptive_diagonal_real",
+      "passed": true,
+      "context": "fixed_jet_0"
+    },
+    {
+      "name": "real_label",
+      "passed": true,
+      "context": "fixed_jet_0",
+      "target": "real_absorptive_xx",
+      "imaginary_error": 0.0
+    },
+    {
+      "name": "real_label",
+      "passed": true,
+      "context": "fixed_jet_0",
+      "target": "imag_absorptive_xy",
+      "imaginary_error": 0.0
+    },
+    {
+      "name": "raw_gauge",
+      "passed": true,
+      "value": 2.710268576900088e-16,
+      "limit": 1e-11,
+      "context": "fixed_jet_0"
+    },
+    {
+      "name": "brute_force_current_trace",
+      "passed": true,
+      "value": 2.498103158624074e-16,
+      "limit": 1e-11
+    },
+    {
+      "name": "ordered_pair_lower_upper",
+      "passed": true,
+      "value": 2.0734009104390027e-16,
+      "limit": 1e-11
+    },
+    {
+      "name": "ordered_pair_upper_lower",
+      "passed": true,
+      "value": 5.02796818871337e-17,
+      "limit": 1e-11
+    },
+    {
+      "name": "both_ordered_terms_nonzero",
+      "passed": true
+    },
+    {
+      "name": "ordered_pair_sum",
+      "passed": true,
+      "value": 0.0,
+      "limit": 1e-11
+    },
+    {
+      "name": "invalid_input_guards",
+      "passed": true
+    },
+    {
+      "name": "immutable_freeze_guard",
+      "passed": true
+    },
+    {
+      "name": "H_hermiticity",
+      "passed": true,
+      "context": "Optical_orientation_plus",
+      "value": 0.0
+    },
+    {
+      "name": "J_hermiticity",
+      "passed": true,
+      "context": "Optical_orientation_plus",
+      "value": 0.0
+    },
+    {
+      "name": "eigensystem_residual",
+      "passed": true,
+      "context": "Optical_orientation_plus",
+      "value": 2.7672270610002823e-15
+    },
+    {
+      "name": "orthogonality",
+      "passed": true,
+      "context": "Optical_orientation_plus",
+      "value": 6.478303859856248e-16
+    },
+    {
+      "name": "ordered_pair_count",
+      "passed": true,
+      "context": "Optical_orientation_plus"
+    },
+    {
+      "name": "global_gap_and_filling",
+      "passed": true,
+      "context": "Optical_orientation_plus",
+      "minimum_gap": 2.8
+    },
+    {
+      "name": "fixed_occupations",
+      "passed": true,
+      "context": "Optical_orientation_plus"
+    },
+    {
+      "name": "absorptive_hermiticity",
+      "passed": true,
+      "context": "Optical_orientation_plus",
+      "value": 0.0
+    },
+    {
+      "name": "absorptive_diagonal_real",
+      "passed": true,
+      "context": "Optical_orientation_plus"
+    },
+    {
+      "name": "real_label",
+      "passed": true,
+      "context": "Optical_orientation_plus",
+      "target": "real_absorptive_xx",
+      "imaginary_error": 0.0
+    },
+    {
+      "name": "real_label",
+      "passed": true,
+      "context": "Optical_orientation_plus",
+      "target": "imag_absorptive_xy",
+      "imaginary_error": 0.0
+    },
+    {
+      "name": "raw_gauge",
+      "passed": true,
+      "value": 2.700474386263046e-16,
+      "limit": 1e-11,
+      "context": "Optical_orientation_plus"
+    },
+    {
+      "name": "H_hermiticity",
+      "passed": true,
+      "context": "Optical_orientation_minus",
+      "value": 0.0
+    },
+    {
+      "name": "J_hermiticity",
+      "passed": true,
+      "context": "Optical_orientation_minus",
+      "value": 0.0
+    },
+    {
+      "name": "eigensystem_residual",
+      "passed": true,
+      "context": "Optical_orientation_minus",
+      "value": 2.7672270610002823e-15
+    },
+    {
+      "name": "orthogonality",
+      "passed": true,
+      "context": "Optical_orientation_minus",
+      "value": 6.478303859856248e-16
+    },
+    {
+      "name": "ordered_pair_count",
+      "passed": true,
+      "context": "Optical_orientation_minus"
+    },
+    {
+      "name": "global_gap_and_filling",
+      "passed": true,
+      "context": "Optical_orientation_minus",
+      "minimum_gap": 2.8
+    },
+    {
+      "name": "fixed_occupations",
+      "passed": true,
+      "context": "Optical_orientation_minus"
+    },
+    {
+      "name": "absorptive_hermiticity",
+      "passed": true,
+      "context": "Optical_orientation_minus",
+      "value": 0.0
+    },
+    {
+      "name": "absorptive_diagonal_real",
+      "passed": true,
+      "context": "Optical_orientation_minus"
+    },
+    {
+      "name": "real_label",
+      "passed": true,
+      "context": "Optical_orientation_minus",
+      "target": "real_absorptive_xx",
+      "imaginary_error": 0.0
+    },
+    {
+      "name": "real_label",
+      "passed": true,
+      "context": "Optical_orientation_minus",
+      "target": "imag_absorptive_xy",
+      "imaginary_error": 0.0
+    },
+    {
+      "name": "raw_gauge",
+      "passed": true,
+      "value": 2.558207107603955e-16,
+      "limit": 1e-11,
+      "context": "Optical_orientation_minus"
+    },
+    {
+      "name": "orientation_isospectral",
+      "passed": true,
+      "value": 0.0,
+      "limit": 1e-11
+    },
+    {
+      "name": "orientation_tensor_transpose",
+      "passed": true,
+      "value": 7.345940173122465e-17,
+      "limit": 1e-11
+    },
+    {
+      "name": "orientation_longitudinal_even",
+      "passed": true,
+      "value": 2.1674014368359085e-16,
+      "limit": 1e-11
+    },
+    {
+      "name": "orientation_hall_odd",
+      "passed": true,
+      "value": 2.8087639881302474e-15,
+      "limit": 1e-11
+    },
+    {
+      "name": "orientation_curvature_odd",
+      "passed": true,
+      "value": 0.0,
+      "limit": 1e-11
+    },
+    {
+      "name": "orientation_other_channels_even",
+      "passed": true,
+      "value": 0.0,
+      "limit": 1e-11
+    },
+    {
+      "name": "projector_curvature_gauge",
+      "passed": true,
+      "value": 4.606438969123742e-16,
+      "limit": 1e-11
+    },
+    {
+      "name": "H_hermiticity",
+      "passed": true,
+      "context": "real_absorptive_xx_0",
+      "value": 0.0
+    },
+    {
+      "name": "J_hermiticity",
+      "passed": true,
+      "context": "real_absorptive_xx_0",
+      "value": 0.0
+    },
+    {
+      "name": "eigensystem_residual",
+      "passed": true,
+      "context": "real_absorptive_xx_0",
+      "value": 0.0
+    },
+    {
+      "name": "orthogonality",
+      "passed": true,
+      "context": "real_absorptive_xx_0",
+      "value": 0.0
+    },
+    {
+      "name": "ordered_pair_count",
+      "passed": true,
+      "context": "real_absorptive_xx_0"
+    },
+    {
+      "name": "global_gap_and_filling",
+      "passed": true,
+      "context": "real_absorptive_xx_0",
+      "minimum_gap": 2.4
+    },
+    {
+      "name": "fixed_occupations",
+      "passed": true,
+      "context": "real_absorptive_xx_0"
+    },
+    {
+      "name": "absorptive_hermiticity",
+      "passed": true,
+      "context": "real_absorptive_xx_0",
+      "value": 0.0
+    },
+    {
+      "name": "absorptive_diagonal_real",
+      "passed": true,
+      "context": "real_absorptive_xx_0"
+    },
+    {
+      "name": "real_label",
+      "passed": true,
+      "context": "real_absorptive_xx_0",
+      "target": "real_absorptive_xx",
+      "imaginary_error": 0.0
+    },
+    {
+      "name": "real_label",
+      "passed": true,
+      "context": "real_absorptive_xx_0",
+      "target": "imag_absorptive_xy",
+      "imaginary_error": 0.0
+    },
+    {
+      "name": "raw_gauge",
+      "passed": true,
+      "value": 1.955389542469181e-16,
+      "limit": 1e-11,
+      "context": "real_absorptive_xx_0"
+    },
+    {
+      "name": "same_frozen_six_channels",
+      "passed": true,
+      "target": "real_absorptive_xx",
+      "spectrum": 0
+    },
+    {
+      "name": "H_hermiticity",
+      "passed": true,
+      "context": "real_absorptive_xx_1",
+      "value": 0.0
+    },
+    {
+      "name": "J_hermiticity",
+      "passed": true,
+      "context": "real_absorptive_xx_1",
+      "value": 0.0
+    },
+    {
+      "name": "eigensystem_residual",
+      "passed": true,
+      "context": "real_absorptive_xx_1",
+      "value": 0.0
+    },
+    {
+      "name": "orthogonality",
+      "passed": true,
+      "context": "real_absorptive_xx_1",
+      "value": 0.0
+    },
+    {
+      "name": "ordered_pair_count",
+      "passed": true,
+      "context": "real_absorptive_xx_1"
+    },
+    {
+      "name": "global_gap_and_filling",
+      "passed": true,
+      "context": "real_absorptive_xx_1",
+      "minimum_gap": 2.4
+    },
+    {
+      "name": "fixed_occupations",
+      "passed": true,
+      "context": "real_absorptive_xx_1"
+    },
+    {
+      "name": "absorptive_hermiticity",
+      "passed": true,
+      "context": "real_absorptive_xx_1",
+      "value": 0.0
+    },
+    {
+      "name": "absorptive_diagonal_real",
+      "passed": true,
+      "context": "real_absorptive_xx_1"
+    },
+    {
+      "name": "real_label",
+      "passed": true,
+      "context": "real_absorptive_xx_1",
+      "target": "real_absorptive_xx",
+      "imaginary_error": 0.0
+    },
+    {
+      "name": "real_label",
+      "passed": true,
+      "context": "real_absorptive_xx_1",
+      "target": "imag_absorptive_xy",
+      "imaginary_error": 0.0
+    },
+    {
+      "name": "raw_gauge",
+      "passed": true,
+      "value": 2.0750965560241586e-16,
+      "limit": 1e-11,
+      "context": "real_absorptive_xx_1"
+    },
+    {
+      "name": "same_frozen_six_channels",
+      "passed": true,
+      "target": "real_absorptive_xx",
+      "spectrum": 1
+    },
+    {
+      "name": "H_hermiticity",
+      "passed": true,
+      "context": "real_absorptive_xx_2",
+      "value": 0.0
+    },
+    {
+      "name": "J_hermiticity",
+      "passed": true,
+      "context": "real_absorptive_xx_2",
+      "value": 0.0
+    },
+    {
+      "name": "eigensystem_residual",
+      "passed": true,
+      "context": "real_absorptive_xx_2",
+      "value": 0.0
+    },
+    {
+      "name": "orthogonality",
+      "passed": true,
+      "context": "real_absorptive_xx_2",
+      "value": 0.0
+    },
+    {
+      "name": "ordered_pair_count",
+      "passed": true,
+      "context": "real_absorptive_xx_2"
+    },
+    {
+      "name": "global_gap_and_filling",
+      "passed": true,
+      "context": "real_absorptive_xx_2",
+      "minimum_gap": 3.4
+    },
+    {
+      "name": "fixed_occupations",
+      "passed": true,
+      "context": "real_absorptive_xx_2"
+    },
+    {
+      "name": "absorptive_hermiticity",
+      "passed": true,
+      "context": "real_absorptive_xx_2",
+      "value": 0.0
+    },
+    {
+      "name": "absorptive_diagonal_real",
+      "passed": true,
+      "context": "real_absorptive_xx_2"
+    },
+    {
+      "name": "real_label",
+      "passed": true,
+      "context": "real_absorptive_xx_2",
+      "target": "real_absorptive_xx",
+      "imaginary_error": 0.0
+    },
+    {
+      "name": "real_label",
+      "passed": true,
+      "context": "real_absorptive_xx_2",
+      "target": "imag_absorptive_xy",
+      "imaginary_error": 0.0
+    },
+    {
+      "name": "raw_gauge",
+      "passed": true,
+      "value": 1.7584030871824942e-16,
+      "limit": 1e-11,
+      "context": "real_absorptive_xx_2"
+    },
+    {
+      "name": "same_frozen_six_channels",
+      "passed": true,
+      "target": "real_absorptive_xx",
+      "spectrum": 2
+    },
+    {
+      "name": "H_hermiticity",
+      "passed": true,
+      "context": "real_absorptive_xx_3",
+      "value": 0.0
+    },
+    {
+      "name": "J_hermiticity",
+      "passed": true,
+      "context": "real_absorptive_xx_3",
+      "value": 0.0
+    },
+    {
+      "name": "eigensystem_residual",
+      "passed": true,
+      "context": "real_absorptive_xx_3",
+      "value": 0.0
+    },
+    {
+      "name": "orthogonality",
+      "passed": true,
+      "context": "real_absorptive_xx_3",
+      "value": 0.0
+    },
+    {
+      "name": "ordered_pair_count",
+      "passed": true,
+      "context": "real_absorptive_xx_3"
+    },
+    {
+      "name": "global_gap_and_filling",
+      "passed": true,
+      "context": "real_absorptive_xx_3",
+      "minimum_gap": 3.4
+    },
+    {
+      "name": "fixed_occupations",
+      "passed": true,
+      "context": "real_absorptive_xx_3"
+    },
+    {
+      "name": "absorptive_hermiticity",
+      "passed": true,
+      "context": "real_absorptive_xx_3",
+      "value": 0.0
+    },
+    {
+      "name": "absorptive_diagonal_real",
+      "passed": true,
+      "context": "real_absorptive_xx_3"
+    },
+    {
+      "name": "real_label",
+      "passed": true,
+      "context": "real_absorptive_xx_3",
+      "target": "real_absorptive_xx",
+      "imaginary_error": 0.0
+    },
+    {
+      "name": "real_label",
+      "passed": true,
+      "context": "real_absorptive_xx_3",
+      "target": "imag_absorptive_xy",
+      "imaginary_error": 0.0
+    },
+    {
+      "name": "raw_gauge",
+      "passed": true,
+      "value": 1.9128762639021917e-16,
+      "limit": 1e-11,
+      "context": "real_absorptive_xx_3"
+    },
+    {
+      "name": "same_frozen_six_channels",
+      "passed": true,
+      "target": "real_absorptive_xx",
+      "spectrum": 3
+    },
+    {
+      "name": "fixed_tomography_shapes",
+      "passed": true,
+      "target": "real_absorptive_xx"
+    },
+    {
+      "name": "tomography_gates",
+      "passed": true,
+      "target": "real_absorptive_xx",
+      "spectrum": 0,
+      "physical_residual": 1.2482963954432095e-16,
+      "physical_subset": 8.661948962780691e-16
+    },
+    {
+      "name": "tomography_gates",
+      "passed": true,
+      "target": "real_absorptive_xx",
+      "spectrum": 1,
+      "physical_residual": 3.1490258892426537e-16,
+      "physical_subset": 9.615047655441352e-16
+    },
+    {
+      "name": "tomography_gates",
+      "passed": true,
+      "target": "real_absorptive_xx",
+      "spectrum": 2,
+      "physical_residual": 2.961800370191636e-16,
+      "physical_subset": 6.754430115167483e-16
+    },
+    {
+      "name": "tomography_gates",
+      "passed": true,
+      "target": "real_absorptive_xx",
+      "spectrum": 3,
+      "physical_residual": 4.80468268368835e-16,
+      "physical_subset": 1.0696168826906836e-15
+    },
+    {
+      "name": "H_hermiticity",
+      "passed": true,
+      "context": "imag_absorptive_xy_0",
+      "value": 0.0
+    },
+    {
+      "name": "J_hermiticity",
+      "passed": true,
+      "context": "imag_absorptive_xy_0",
+      "value": 0.0
+    },
+    {
+      "name": "eigensystem_residual",
+      "passed": true,
+      "context": "imag_absorptive_xy_0",
+      "value": 0.0
+    },
+    {
+      "name": "orthogonality",
+      "passed": true,
+      "context": "imag_absorptive_xy_0",
+      "value": 0.0
+    },
+    {
+      "name": "ordered_pair_count",
+      "passed": true,
+      "context": "imag_absorptive_xy_0"
+    },
+    {
+      "name": "global_gap_and_filling",
+      "passed": true,
+      "context": "imag_absorptive_xy_0",
+      "minimum_gap": 2.4
+    },
+    {
+      "name": "fixed_occupations",
+      "passed": true,
+      "context": "imag_absorptive_xy_0"
+    },
+    {
+      "name": "absorptive_hermiticity",
+      "passed": true,
+      "context": "imag_absorptive_xy_0",
+      "value": 0.0
+    },
+    {
+      "name": "absorptive_diagonal_real",
+      "passed": true,
+      "context": "imag_absorptive_xy_0"
+    },
+    {
+      "name": "real_label",
+      "passed": true,
+      "context": "imag_absorptive_xy_0",
+      "target": "real_absorptive_xx",
+      "imaginary_error": 0.0
+    },
+    {
+      "name": "real_label",
+      "passed": true,
+      "context": "imag_absorptive_xy_0",
+      "target": "imag_absorptive_xy",
+      "imaginary_error": 0.0
+    },
+    {
+      "name": "raw_gauge",
+      "passed": true,
+      "value": 1.955389542469181e-16,
+      "limit": 1e-11,
+      "context": "imag_absorptive_xy_0"
+    },
+    {
+      "name": "same_frozen_six_channels",
+      "passed": true,
+      "target": "imag_absorptive_xy",
+      "spectrum": 0
+    },
+    {
+      "name": "H_hermiticity",
+      "passed": true,
+      "context": "imag_absorptive_xy_1",
+      "value": 0.0
+    },
+    {
+      "name": "J_hermiticity",
+      "passed": true,
+      "context": "imag_absorptive_xy_1",
+      "value": 0.0
+    },
+    {
+      "name": "eigensystem_residual",
+      "passed": true,
+      "context": "imag_absorptive_xy_1",
+      "value": 0.0
+    },
+    {
+      "name": "orthogonality",
+      "passed": true,
+      "context": "imag_absorptive_xy_1",
+      "value": 0.0
+    },
+    {
+      "name": "ordered_pair_count",
+      "passed": true,
+      "context": "imag_absorptive_xy_1"
+    },
+    {
+      "name": "global_gap_and_filling",
+      "passed": true,
+      "context": "imag_absorptive_xy_1",
+      "minimum_gap": 2.4
+    },
+    {
+      "name": "fixed_occupations",
+      "passed": true,
+      "context": "imag_absorptive_xy_1"
+    },
+    {
+      "name": "absorptive_hermiticity",
+      "passed": true,
+      "context": "imag_absorptive_xy_1",
+      "value": 0.0
+    },
+    {
+      "name": "absorptive_diagonal_real",
+      "passed": true,
+      "context": "imag_absorptive_xy_1"
+    },
+    {
+      "name": "real_label",
+      "passed": true,
+      "context": "imag_absorptive_xy_1",
+      "target": "real_absorptive_xx",
+      "imaginary_error": 0.0
+    },
+    {
+      "name": "real_label",
+      "passed": true,
+      "context": "imag_absorptive_xy_1",
+      "target": "imag_absorptive_xy",
+      "imaginary_error": 0.0
+    },
+    {
+      "name": "raw_gauge",
+      "passed": true,
+      "value": 2.0750965560241586e-16,
+      "limit": 1e-11,
+      "context": "imag_absorptive_xy_1"
+    },
+    {
+      "name": "same_frozen_six_channels",
+      "passed": true,
+      "target": "imag_absorptive_xy",
+      "spectrum": 1
+    },
+    {
+      "name": "H_hermiticity",
+      "passed": true,
+      "context": "imag_absorptive_xy_2",
+      "value": 0.0
+    },
+    {
+      "name": "J_hermiticity",
+      "passed": true,
+      "context": "imag_absorptive_xy_2",
+      "value": 0.0
+    },
+    {
+      "name": "eigensystem_residual",
+      "passed": true,
+      "context": "imag_absorptive_xy_2",
+      "value": 0.0
+    },
+    {
+      "name": "orthogonality",
+      "passed": true,
+      "context": "imag_absorptive_xy_2",
+      "value": 0.0
+    },
+    {
+      "name": "ordered_pair_count",
+      "passed": true,
+      "context": "imag_absorptive_xy_2"
+    },
+    {
+      "name": "global_gap_and_filling",
+      "passed": true,
+      "context": "imag_absorptive_xy_2",
+      "minimum_gap": 3.4
+    },
+    {
+      "name": "fixed_occupations",
+      "passed": true,
+      "context": "imag_absorptive_xy_2"
+    },
+    {
+      "name": "absorptive_hermiticity",
+      "passed": true,
+      "context": "imag_absorptive_xy_2",
+      "value": 0.0
+    },
+    {
+      "name": "absorptive_diagonal_real",
+      "passed": true,
+      "context": "imag_absorptive_xy_2"
+    },
+    {
+      "name": "real_label",
+      "passed": true,
+      "context": "imag_absorptive_xy_2",
+      "target": "real_absorptive_xx",
+      "imaginary_error": 0.0
+    },
+    {
+      "name": "real_label",
+      "passed": true,
+      "context": "imag_absorptive_xy_2",
+      "target": "imag_absorptive_xy",
+      "imaginary_error": 0.0
+    },
+    {
+      "name": "raw_gauge",
+      "passed": true,
+      "value": 1.7584030871824942e-16,
+      "limit": 1e-11,
+      "context": "imag_absorptive_xy_2"
+    },
+    {
+      "name": "same_frozen_six_channels",
+      "passed": true,
+      "target": "imag_absorptive_xy",
+      "spectrum": 2
+    },
+    {
+      "name": "H_hermiticity",
+      "passed": true,
+      "context": "imag_absorptive_xy_3",
+      "value": 0.0
+    },
+    {
+      "name": "J_hermiticity",
+      "passed": true,
+      "context": "imag_absorptive_xy_3",
+      "value": 0.0
+    },
+    {
+      "name": "eigensystem_residual",
+      "passed": true,
+      "context": "imag_absorptive_xy_3",
+      "value": 0.0
+    },
+    {
+      "name": "orthogonality",
+      "passed": true,
+      "context": "imag_absorptive_xy_3",
+      "value": 0.0
+    },
+    {
+      "name": "ordered_pair_count",
+      "passed": true,
+      "context": "imag_absorptive_xy_3"
+    },
+    {
+      "name": "global_gap_and_filling",
+      "passed": true,
+      "context": "imag_absorptive_xy_3",
+      "minimum_gap": 3.4
+    },
+    {
+      "name": "fixed_occupations",
+      "passed": true,
+      "context": "imag_absorptive_xy_3"
+    },
+    {
+      "name": "absorptive_hermiticity",
+      "passed": true,
+      "context": "imag_absorptive_xy_3",
+      "value": 0.0
+    },
+    {
+      "name": "absorptive_diagonal_real",
+      "passed": true,
+      "context": "imag_absorptive_xy_3"
+    },
+    {
+      "name": "real_label",
+      "passed": true,
+      "context": "imag_absorptive_xy_3",
+      "target": "real_absorptive_xx",
+      "imaginary_error": 0.0
+    },
+    {
+      "name": "real_label",
+      "passed": true,
+      "context": "imag_absorptive_xy_3",
+      "target": "imag_absorptive_xy",
+      "imaginary_error": 0.0
+    },
+    {
+      "name": "raw_gauge",
+      "passed": true,
+      "value": 1.9128762639021917e-16,
+      "limit": 1e-11,
+      "context": "imag_absorptive_xy_3"
+    },
+    {
+      "name": "same_frozen_six_channels",
+      "passed": true,
+      "target": "imag_absorptive_xy",
+      "spectrum": 3
+    },
+    {
+      "name": "fixed_tomography_shapes",
+      "passed": true,
+      "target": "imag_absorptive_xy"
+    },
+    {
+      "name": "tomography_gates",
+      "passed": true,
+      "target": "imag_absorptive_xy",
+      "spectrum": 0,
+      "physical_residual": 6.798008398826547e-16,
+      "physical_subset": 2.324131540389847e-15
+    },
+    {
+      "name": "tomography_gates",
+      "passed": true,
+      "target": "imag_absorptive_xy",
+      "spectrum": 1,
+      "physical_residual": 8.559523350188244e-16,
+      "physical_subset": 2.921330070936974e-15
+    },
+    {
+      "name": "tomography_gates",
+      "passed": true,
+      "target": "imag_absorptive_xy",
+      "spectrum": 2,
+      "physical_residual": 1.1828781524292699e-15,
+      "physical_subset": 6.2509231921698105e-15
+    },
+    {
+      "name": "tomography_gates",
+      "passed": true,
+      "target": "imag_absorptive_xy",
+      "spectrum": 3,
+      "physical_residual": 5.788204945440358e-16,
+      "physical_subset": 8.222551193077846e-16
+    },
+    {
+      "name": "fixed_case_count",
+      "passed": true
+    },
+    {
+      "name": "same_common_builder",
+      "passed": true
+    },
+    {
+      "name": "same_common_tomography",
+      "passed": true
+    },
+    {
+      "name": "existing_q1_smoke",
+      "passed": true,
+      "value": 0.0,
+      "limit": 1e-11
+    },
+    {
+      "name": "existing_q1_shape",
+      "passed": true
+    },
+    {
+      "name": "existing_dc_smoke",
+      "passed": true
+    },
+    {
+      "name": "existing_xiang_band_smoke",
+      "passed": true,
+      "value": 0.0,
+      "limit": 1e-11
+    },
+    {
+      "name": "existing_xiang_orbital_smoke",
+      "passed": true,
+      "value": 0.0,
+      "limit": 1e-11
+    }
+  ],
+  "events": [
+    {
+      "event": "FROZEN",
+      "utc": "2026-10-18T04:44:49.855711+00:00",
+      "file": "CONVENTIONS_FREEZE.json",
+      "file_sha256": "bfa5a93c6afede5c97732d34b584ff628ecb24142e0d21433c440ddb259c1d89",
+      "payload_sha256": "df858c24243b34a71863b1bf82739eff0a3f10fab93127434fd9bbd84daacc3e"
+    },
+    {
+      "event": "FROZEN",
+      "utc": "2026-10-18T04:44:49.871356+00:00",
+      "file": "LOCAL_DESIGN_FREEZE.json",
+      "file_sha256": "5cd71e6eab6e2019e273f86d3d6897bca3b0e8c2fa315091ec998ae8586ccf7b",
+      "payload_sha256": "e0bd7b33d689a6160f1511095b0fad67ac454774457bdbcf8684b023b0b9abdf"
+    },
+    {
+      "event": "FROZEN",
+      "utc": "2026-10-18T04:44:49.885097+00:00",
+      "file": "PERIODIC_CONTROL_FREEZE.json",
+      "file_sha256": "05bf91aea19878d7ed87769614faab61a37a859c490d68241fdc0660cf8f0dab",
+      "payload_sha256": "b8485f19f1034502f2a663790ee10effc5b5cf7eed0527a812cc79afb83ee2b0"
+    },
+    {
+      "event": "RAW_LABEL_START",
+      "utc": "2026-10-18T04:44:49.888464+00:00",
+      "designs_frozen": true
+    },
+    {
+      "event": "PERIODIC_DIAGNOSTIC_START",
+      "utc": "2026-10-18T04:44:49.907411+00:00"
+    },
+    {
+      "event": "TOMOGRAPHY_START",
+      "utc": "2026-10-18T04:44:49.918042+00:00",
+      "design_sha256": "5cd71e6eab6e2019e273f86d3d6897bca3b0e8c2fa315091ec998ae8586ccf7b"
+    }
+  ],
+  "completed_stages": [
+    "design_freeze",
+    "raw_integrity",
+    "periodic",
+    "tomography",
+    "existing_smokes"
+  ],
+  "raw_optical_tensor_checks": [
+    {
+      "name": "absorptive_hermiticity",
+      "context": "fixed_jet_0",
+      "absolute_norm": 0.0,
+      "tested_value": 0.0,
+      "metric": "maximum_matrix_Frobenius",
+      "limit": 1e-11,
+      "passed": true
+    },
+    {
+      "name": "brute_force_current_trace",
+      "absolute_norm": 1.1862261865335482e-16,
+      "reference_norm": 0.47485076124194475,
+      "relative_l2": 2.498103158624074e-16,
+      "tested_value": 2.498103158624074e-16,
+      "metric": "relative_l2",
+      "near_zero_norm": 1e-12,
+      "limit": 1e-11,
+      "passed": true
+    },
+    {
+      "name": "ordered_pair_lower_upper",
+      "absolute_norm": 1.1443916996305594e-16,
+      "reference_norm": 0.5519394217822816,
+      "relative_l2": 2.0734009104390027e-16,
+      "tested_value": 2.0734009104390027e-16,
+      "metric": "relative_l2",
+      "near_zero_norm": 1e-12,
+      "limit": 1e-11,
+      "passed": true
+    },
+    {
+      "name": "ordered_pair_upper_lower",
+      "absolute_norm": 1.3904866443919908e-17,
+      "reference_norm": 0.2765504060891461,
+      "relative_l2": 5.02796818871337e-17,
+      "tested_value": 5.02796818871337e-17,
+      "metric": "relative_l2",
+      "near_zero_norm": 1e-12,
+      "limit": 1e-11,
+      "passed": true
+    },
+    {
+      "name": "ordered_pair_sum",
+      "absolute_norm": 0.0,
+      "reference_norm": 0.47485076124194486,
+      "relative_l2": 0.0,
+      "tested_value": 0.0,
+      "metric": "relative_l2",
+      "near_zero_norm": 1e-12,
+      "limit": 1e-11,
+      "passed": true
+    },
+    {
+      "name": "absorptive_hermiticity",
+      "context": "Optical_orientation_plus",
+      "absolute_norm": 0.0,
+      "tested_value": 0.0,
+      "metric": "maximum_matrix_Frobenius",
+      "limit": 1e-11,
+      "passed": true
+    },
+    {
+      "name": "absorptive_hermiticity",
+      "context": "Optical_orientation_minus",
+      "absolute_norm": 0.0,
+      "tested_value": 0.0,
+      "metric": "maximum_matrix_Frobenius",
+      "limit": 1e-11,
+      "passed": true
+    },
+    {
+      "name": "orientation_isospectral",
+      "absolute_norm": 0.0,
+      "reference_norm": 62.272947577579785,
+      "relative_l2": 0.0,
+      "tested_value": 0.0,
+      "metric": "relative_l2",
+      "near_zero_norm": 1e-12,
+      "limit": 1e-11,
+      "passed": true
+    },
+    {
+      "name": "orientation_tensor_transpose",
+      "absolute_norm": 4.6301957632912155e-17,
+      "reference_norm": 0.6303067618536164,
+      "relative_l2": 7.345940173122465e-17,
+      "tested_value": 7.345940173122465e-17,
+      "metric": "relative_l2",
+      "near_zero_norm": 1e-12,
+      "limit": 1e-11,
+      "passed": true
+    },
+    {
+      "name": "orientation_longitudinal_even",
+      "absolute_norm": 4.793649741966194e-18,
+      "reference_norm": 0.022117036837274718,
+      "relative_l2": 2.1674014368359085e-16,
+      "tested_value": 2.1674014368359085e-16,
+      "metric": "relative_l2",
+      "near_zero_norm": 1e-12,
+      "limit": 1e-11,
+      "passed": true
+    },
+    {
+      "name": "orientation_hall_odd",
+      "absolute_norm": 2.412418356820756e-17,
+      "reference_norm": 0.00858889663572861,
+      "relative_l2": 2.8087639881302474e-15,
+      "tested_value": 2.8087639881302474e-15,
+      "metric": "relative_l2",
+      "near_zero_norm": 1e-12,
+      "limit": 1e-11,
+      "passed": true
+    },
+    {
+      "name": "orientation_curvature_odd",
+      "absolute_norm": 0.0,
+      "reference_norm": 0.4054513531100109,
+      "relative_l2": 0.0,
+      "tested_value": 0.0,
+      "metric": "relative_l2",
+      "near_zero_norm": 1e-12,
+      "limit": 1e-11,
+      "passed": true
+    },
+    {
+      "name": "orientation_other_channels_even",
+      "absolute_norm": 0.0,
+      "reference_norm": 9.998823724405234,
+      "relative_l2": 0.0,
+      "tested_value": 0.0,
+      "metric": "relative_l2",
+      "near_zero_norm": 1e-12,
+      "limit": 1e-11,
+      "passed": true
+    },
+    {
+      "name": "absorptive_hermiticity",
+      "context": "real_absorptive_xx_0",
+      "absolute_norm": 0.0,
+      "tested_value": 0.0,
+      "metric": "maximum_matrix_Frobenius",
+      "limit": 1e-11,
+      "passed": true
+    },
+    {
+      "name": "absorptive_hermiticity",
+      "context": "real_absorptive_xx_1",
+      "absolute_norm": 0.0,
+      "tested_value": 0.0,
+      "metric": "maximum_matrix_Frobenius",
+      "limit": 1e-11,
+      "passed": true
+    },
+    {
+      "name": "absorptive_hermiticity",
+      "context": "real_absorptive_xx_2",
+      "absolute_norm": 0.0,
+      "tested_value": 0.0,
+      "metric": "maximum_matrix_Frobenius",
+      "limit": 1e-11,
+      "passed": true
+    },
+    {
+      "name": "absorptive_hermiticity",
+      "context": "real_absorptive_xx_3",
+      "absolute_norm": 0.0,
+      "tested_value": 0.0,
+      "metric": "maximum_matrix_Frobenius",
+      "limit": 1e-11,
+      "passed": true
+    },
+    {
+      "name": "absorptive_hermiticity",
+      "context": "imag_absorptive_xy_0",
+      "absolute_norm": 0.0,
+      "tested_value": 0.0,
+      "metric": "maximum_matrix_Frobenius",
+      "limit": 1e-11,
+      "passed": true
+    },
+    {
+      "name": "absorptive_hermiticity",
+      "context": "imag_absorptive_xy_1",
+      "absolute_norm": 0.0,
+      "tested_value": 0.0,
+      "metric": "maximum_matrix_Frobenius",
+      "limit": 1e-11,
+      "passed": true
+    },
+    {
+      "name": "absorptive_hermiticity",
+      "context": "imag_absorptive_xy_2",
+      "absolute_norm": 0.0,
+      "tested_value": 0.0,
+      "metric": "maximum_matrix_Frobenius",
+      "limit": 1e-11,
+      "passed": true
+    },
+    {
+      "name": "absorptive_hermiticity",
+      "context": "imag_absorptive_xy_3",
+      "absolute_norm": 0.0,
+      "tested_value": 0.0,
+      "metric": "maximum_matrix_Frobenius",
+      "limit": 1e-11,
+      "passed": true
+    },
+    {
+      "name": "existing_q1_smoke",
+      "absolute_norm": 0.0,
+      "reference_norm": 0.025758115332251814,
+      "relative_l2": 0.0,
+      "tested_value": 0.0,
+      "metric": "relative_l2",
+      "near_zero_norm": 1e-12,
+      "limit": 1e-11,
+      "passed": true
+    },
+    {
+      "name": "existing_xiang_band_smoke",
+      "absolute_norm": 0.0,
+      "reference_norm": 0.026620414168360803,
+      "relative_l2": 0.0,
+      "tested_value": 0.0,
+      "metric": "relative_l2",
+      "near_zero_norm": 1e-12,
+      "limit": 1e-11,
+      "passed": true
+    },
+    {
+      "name": "existing_xiang_orbital_smoke",
+      "absolute_norm": 0.0,
+      "reference_norm": 0.026620414168360793,
+      "relative_l2": 0.0,
+      "tested_value": 0.0,
+      "metric": "relative_l2",
+      "near_zero_norm": 1e-12,
+      "limit": 1e-11,
+      "passed": true
+    }
+  ],
+  "gauge_diagnostics": [
+    {
+      "name": "raw_gauge",
+      "absolute_norm": 1.2869730969111293e-16,
+      "reference_norm": 0.47485076124194486,
+      "relative_l2": 2.710268576900088e-16,
+      "tested_value": 2.710268576900088e-16,
+      "metric": "relative_l2",
+      "near_zero_norm": 1e-12,
+      "limit": 1e-11,
+      "context": "fixed_jet_0",
+      "passed": true
+    },
+    {
+      "name": "raw_gauge",
+      "absolute_norm": 1.7021272658740926e-16,
+      "reference_norm": 0.6303067618536164,
+      "relative_l2": 2.700474386263046e-16,
+      "tested_value": 2.700474386263046e-16,
+      "metric": "relative_l2",
+      "near_zero_norm": 1e-12,
+      "limit": 1e-11,
+      "context": "Optical_orientation_plus",
+      "passed": true
+    },
+    {
+      "name": "raw_gauge",
+      "absolute_norm": 1.612455238144755e-16,
+      "reference_norm": 0.6303067618536164,
+      "relative_l2": 2.558207107603955e-16,
+      "tested_value": 2.558207107603955e-16,
+      "metric": "relative_l2",
+      "near_zero_norm": 1e-12,
+      "limit": 1e-11,
+      "context": "Optical_orientation_minus",
+      "passed": true
+    },
+    {
+      "name": "projector_curvature_gauge",
+      "absolute_norm": 1.867686913049905e-16,
+      "reference_norm": 0.4054513531100109,
+      "relative_l2": 4.606438969123742e-16,
+      "tested_value": 4.606438969123742e-16,
+      "metric": "relative_l2",
+      "near_zero_norm": 1e-12,
+      "limit": 1e-11,
+      "passed": true
+    },
+    {
+      "name": "raw_gauge",
+      "absolute_norm": 2.7618083495121243e-16,
+      "reference_norm": 1.4124082641991798,
+      "relative_l2": 1.955389542469181e-16,
+      "tested_value": 1.955389542469181e-16,
+      "metric": "relative_l2",
+      "near_zero_norm": 1e-12,
+      "limit": 1e-11,
+      "context": "real_absorptive_xx_0",
+      "passed": true
+    },
+    {
+      "name": "raw_gauge",
+      "absolute_norm": 2.166946687313541e-15,
+      "reference_norm": 10.44263063818758,
+      "relative_l2": 2.0750965560241586e-16,
+      "tested_value": 2.0750965560241586e-16,
+      "metric": "relative_l2",
+      "near_zero_norm": 1e-12,
+      "limit": 1e-11,
+      "context": "real_absorptive_xx_1",
+      "passed": true
+    },
+    {
+      "name": "raw_gauge",
+      "absolute_norm": 1.1764288039917809e-16,
+      "reference_norm": 0.6690324946351088,
+      "relative_l2": 1.7584030871824942e-16,
+      "tested_value": 1.7584030871824942e-16,
+      "metric": "relative_l2",
+      "near_zero_norm": 1e-12,
+      "limit": 1e-11,
+      "context": "real_absorptive_xx_2",
+      "passed": true
+    },
+    {
+      "name": "raw_gauge",
+      "absolute_norm": 1.0164591446737235e-15,
+      "reference_norm": 5.313773629038541,
+      "relative_l2": 1.9128762639021917e-16,
+      "tested_value": 1.9128762639021917e-16,
+      "metric": "relative_l2",
+      "near_zero_norm": 1e-12,
+      "limit": 1e-11,
+      "context": "real_absorptive_xx_3",
+      "passed": true
+    },
+    {
+      "name": "raw_gauge",
+      "absolute_norm": 2.7618083495121243e-16,
+      "reference_norm": 1.4124082641991798,
+      "relative_l2": 1.955389542469181e-16,
+      "tested_value": 1.955389542469181e-16,
+      "metric": "relative_l2",
+      "near_zero_norm": 1e-12,
+      "limit": 1e-11,
+      "context": "imag_absorptive_xy_0",
+      "passed": true
+    },
+    {
+      "name": "raw_gauge",
+      "absolute_norm": 2.166946687313541e-15,
+      "reference_norm": 10.44263063818758,
+      "relative_l2": 2.0750965560241586e-16,
+      "tested_value": 2.0750965560241586e-16,
+      "metric": "relative_l2",
+      "near_zero_norm": 1e-12,
+      "limit": 1e-11,
+      "context": "imag_absorptive_xy_1",
+      "passed": true
+    },
+    {
+      "name": "raw_gauge",
+      "absolute_norm": 1.1764288039917809e-16,
+      "reference_norm": 0.6690324946351088,
+      "relative_l2": 1.7584030871824942e-16,
+      "tested_value": 1.7584030871824942e-16,
+      "metric": "relative_l2",
+      "near_zero_norm": 1e-12,
+      "limit": 1e-11,
+      "context": "imag_absorptive_xy_2",
+      "passed": true
+    },
+    {
+      "name": "raw_gauge",
+      "absolute_norm": 1.0164591446737235e-15,
+      "reference_norm": 5.313773629038541,
+      "relative_l2": 1.9128762639021917e-16,
+      "tested_value": 1.9128762639021917e-16,
+      "metric": "relative_l2",
+      "near_zero_norm": 1e-12,
+      "limit": 1e-11,
+      "context": "imag_absorptive_xy_3",
+      "passed": true
+    }
+  ],
+  "design_rank_condition": [
+    {
+      "spectrum": 0,
+      "subset": "full",
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "rank": 6,
+      "condition": 7.960229087897787,
+      "singular_values": [
+        7.687143448699933,
+        4.43851131740802,
+        2.7357476325285153,
+        2.424654798404531,
+        1.7063447695414238,
+        0.9656937462248373
+      ],
+      "column_scales": [
+        0.13439612181629926,
+        0.12902337375531772,
+        0.07875985666363193,
+        0.19722509501078575,
+        0.5862051902244463,
+        0.544607032651276
+      ],
+      "passed": true
+    },
+    {
+      "spectrum": 0,
+      "subset": "half_A",
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rank": 6,
+      "condition": 11.490269055283049,
+      "singular_values": [
+        5.647813942994155,
+        2.748503875073317,
+        1.8896174027257258,
+        1.5509993700659617,
+        0.7609105822881194,
+        0.4915301735599809
+      ],
+      "column_scales": [
+        0.13439612181629926,
+        0.12902337375531772,
+        0.07875985666363193,
+        0.19722509501078575,
+        0.5862051902244463,
+        0.544607032651276
+      ],
+      "passed": true
+    },
+    {
+      "spectrum": 0,
+      "subset": "half_B",
+      "indices": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "rank": 6,
+      "condition": 9.43189676476955,
+      "singular_values": [
+        5.260842033787292,
+        3.603906043195155,
+        2.278982713123753,
+        1.5283796445847975,
+        1.1160964065749808,
+        0.5577713756831848
+      ],
+      "column_scales": [
+        0.13439612181629926,
+        0.12902337375531772,
+        0.07875985666363193,
+        0.19722509501078575,
+        0.5862051902244463,
+        0.544607032651276
+      ],
+      "passed": true
+    },
+    {
+      "spectrum": 1,
+      "subset": "full",
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "rank": 6,
+      "condition": 7.960229087897787,
+      "singular_values": [
+        7.687143448699933,
+        4.43851131740802,
+        2.7357476325285153,
+        2.424654798404531,
+        1.7063447695414238,
+        0.9656937462248373
+      ],
+      "column_scales": [
+        0.13439612181629926,
+        0.12902337375531772,
+        0.07875985666363193,
+        0.19722509501078575,
+        0.5862051902244463,
+        0.544607032651276
+      ],
+      "passed": true
+    },
+    {
+      "spectrum": 1,
+      "subset": "half_A",
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rank": 6,
+      "condition": 11.490269055283049,
+      "singular_values": [
+        5.647813942994155,
+        2.748503875073317,
+        1.8896174027257258,
+        1.5509993700659617,
+        0.7609105822881194,
+        0.4915301735599809
+      ],
+      "column_scales": [
+        0.13439612181629926,
+        0.12902337375531772,
+        0.07875985666363193,
+        0.19722509501078575,
+        0.5862051902244463,
+        0.544607032651276
+      ],
+      "passed": true
+    },
+    {
+      "spectrum": 1,
+      "subset": "half_B",
+      "indices": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "rank": 6,
+      "condition": 9.43189676476955,
+      "singular_values": [
+        5.260842033787292,
+        3.603906043195155,
+        2.278982713123753,
+        1.5283796445847975,
+        1.1160964065749808,
+        0.5577713756831848
+      ],
+      "column_scales": [
+        0.13439612181629926,
+        0.12902337375531772,
+        0.07875985666363193,
+        0.19722509501078575,
+        0.5862051902244463,
+        0.544607032651276
+      ],
+      "passed": true
+    },
+    {
+      "spectrum": 2,
+      "subset": "full",
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "rank": 6,
+      "condition": 7.960229087897787,
+      "singular_values": [
+        7.687143448699933,
+        4.438511317408019,
+        2.735747632528515,
+        2.4246547984045295,
+        1.7063447695414249,
+        0.9656937462248373
+      ],
+      "column_scales": [
+        0.0669655416662529,
+        0.06428846304763235,
+        0.03924366560402421,
+        0.09827132761783094,
+        0.5862051902244463,
+        0.544607032651276
+      ],
+      "passed": true
+    },
+    {
+      "spectrum": 2,
+      "subset": "half_A",
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rank": 6,
+      "condition": 11.490269055283045,
+      "singular_values": [
+        5.647813942994154,
+        2.7485038750733164,
+        1.8896174027257255,
+        1.5509993700659614,
+        0.7609105822881187,
+        0.49153017355998097
+      ],
+      "column_scales": [
+        0.0669655416662529,
+        0.06428846304763235,
+        0.03924366560402421,
+        0.09827132761783094,
+        0.5862051902244463,
+        0.544607032651276
+      ],
+      "passed": true
+    },
+    {
+      "spectrum": 2,
+      "subset": "half_B",
+      "indices": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "rank": 6,
+      "condition": 9.431896764769546,
+      "singular_values": [
+        5.260842033787292,
+        3.603906043195154,
+        2.2789827131237534,
+        1.5283796445847975,
+        1.1160964065749805,
+        0.5577713756831851
+      ],
+      "column_scales": [
+        0.0669655416662529,
+        0.06428846304763235,
+        0.03924366560402421,
+        0.09827132761783094,
+        0.5862051902244463,
+        0.544607032651276
+      ],
+      "passed": true
+    },
+    {
+      "spectrum": 3,
+      "subset": "full",
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "rank": 6,
+      "condition": 7.960229087897787,
+      "singular_values": [
+        7.687143448699933,
+        4.438511317408019,
+        2.735747632528515,
+        2.4246547984045295,
+        1.7063447695414249,
+        0.9656937462248373
+      ],
+      "column_scales": [
+        0.0669655416662529,
+        0.06428846304763235,
+        0.03924366560402421,
+        0.09827132761783094,
+        0.5862051902244463,
+        0.544607032651276
+      ],
+      "passed": true
+    },
+    {
+      "spectrum": 3,
+      "subset": "half_A",
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rank": 6,
+      "condition": 11.490269055283045,
+      "singular_values": [
+        5.647813942994154,
+        2.7485038750733164,
+        1.8896174027257255,
+        1.5509993700659614,
+        0.7609105822881187,
+        0.49153017355998097
+      ],
+      "column_scales": [
+        0.0669655416662529,
+        0.06428846304763235,
+        0.03924366560402421,
+        0.09827132761783094,
+        0.5862051902244463,
+        0.544607032651276
+      ],
+      "passed": true
+    },
+    {
+      "spectrum": 3,
+      "subset": "half_B",
+      "indices": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "rank": 6,
+      "condition": 9.431896764769546,
+      "singular_values": [
+        5.260842033787292,
+        3.603906043195154,
+        2.2789827131237534,
+        1.5283796445847975,
+        1.1160964065749805,
+        0.5577713756831851
+      ],
+      "column_scales": [
+        0.0669655416662529,
+        0.06428846304763235,
+        0.03924366560402421,
+        0.09827132761783094,
+        0.5862051902244463,
+        0.544607032651276
+      ],
+      "passed": true
+    }
+  ],
+  "tomography_calibration": [
+    {
+      "target": "real_absorptive_xx",
+      "spectrum": 0,
+      "E_lower": -1.2,
+      "E_upper": 1.2,
+      "omega": 0.8,
+      "eta": 0.12,
+      "rank": 6,
+      "condition": 7.960229087897784,
+      "reconstruction_relative_l2": 1.1542595631432448e-16,
+      "reconstruction_absolute_rms": 2.1711131584506077e-18,
+      "label_norm": 0.07523829917556145,
+      "coefficient_norm": 0.018809574793890366,
+      "subset_ranks": [
+        6,
+        6
+      ],
+      "subset_conditions": [
+        11.490269055283044,
+        9.43189676476955
+      ],
+      "subset_relative_discrepancy": 8.273561549901207e-16,
+      "subset_absolute_discrepancy": 1.5562217478472225e-17,
+      "subset_metric": "relative",
+      "near_zero_norm": 1e-12,
+      "accepted": true,
+      "physical_reconstruction": {
+        "absolute_norm": 9.391969766013115e-18,
+        "reference_norm": 0.07523829917556145,
+        "relative_l2": 1.2482963954432095e-16,
+        "tested_value": 1.2482963954432095e-16,
+        "metric": "relative_l2",
+        "near_zero_norm": 1e-12
+      },
+      "physical_subset_disagreement": {
+        "absolute_norm": 1.2122937379025246e-16,
+        "reference_norm": 0.13995623191865927,
+        "relative_l2": 8.661948962780691e-16,
+        "tested_value": 8.661948962780691e-16,
+        "metric": "relative_l2",
+        "near_zero_norm": 1e-12
+      },
+      "coefficients": [
+        0.1399562319186593,
+        -3.723268581339989e-18,
+        1.0022600706628376e-18,
+        6.8743169653759626e-18,
+        5.256496551573072e-19,
+        -1.9677743847036675e-18
+      ],
+      "subset_coefficients": [
+        [
+          0.13995623191865939,
+          -9.35621153127996e-18,
+          -3.524551343066628e-17,
+          2.7205677437465373e-17,
+          1.952921137025669e-18,
+          -1.3102780705101774e-17
+        ],
+        [
+          0.13995623191865927,
+          2.6458346229929453e-18,
+          5.267847157841375e-18,
+          4.16959047230654e-18,
+          3.9330745797109544e-18,
+          -5.986207294270156e-18
+        ]
+      ],
+      "columns": [
+        "g_xx",
+        "g_yy",
+        "g_xy",
+        "Omega_xy",
+        "v_lower_x_sq",
+        "v_upper_x_sq"
+      ],
+      "column_scales": [
+        0.13439612181629926,
+        0.12902337375531772,
+        0.07875985666363193,
+        0.19722509501078575,
+        0.5862051902244463,
+        0.544607032651276
+      ]
+    },
+    {
+      "target": "real_absorptive_xx",
+      "spectrum": 1,
+      "E_lower": -1.2,
+      "E_upper": 1.2,
+      "omega": 2.2,
+      "eta": 0.12,
+      "rank": 6,
+      "condition": 7.960229087897784,
+      "reconstruction_relative_l2": 3.320156479049934e-16,
+      "reconstruction_absolute_rms": 2.368389951639684e-16,
+      "label_norm": 2.8533473847803714,
+      "coefficient_norm": 0.7133368461950927,
+      "subset_ranks": [
+        6,
+        6
+      ],
+      "subset_conditions": [
+        11.490269055283044,
+        9.43189676476955
+      ],
+      "subset_relative_discrepancy": 9.704285643821518e-16,
+      "subset_absolute_discrepancy": 6.922424515739957e-16,
+      "subset_metric": "relative",
+      "near_zero_norm": 1e-12,
+      "accepted": true,
+      "physical_reconstruction": {
+        "absolute_norm": 8.98526478567621e-16,
+        "reference_norm": 2.8533473847803714,
+        "relative_l2": 3.1490258892426537e-16,
+        "tested_value": 3.1490258892426537e-16,
+        "metric": "relative_l2",
+        "near_zero_norm": 1e-12
+      },
+      "physical_subset_disagreement": {
+        "absolute_norm": 5.103397090522476e-15,
+        "reference_norm": 5.30771897696665,
+        "relative_l2": 9.615047655441352e-16,
+        "tested_value": 9.615047655441352e-16,
+        "metric": "relative_l2",
+        "near_zero_norm": 1e-12
+      },
+      "coefficients": [
+        5.307718976966647,
+        -1.0531361133938146e-15,
+        8.537563747979173e-16,
+        -7.684028827034276e-17,
+        5.577788660772497e-17,
+        8.050951001796711e-17
+      ],
+      "subset_coefficients": [
+        [
+          5.307718976966647,
+          5.878743272827552e-16,
+          -1.8320016068654978e-15,
+          8.064360168478853e-16,
+          1.114435424696716e-16,
+          -5.2490840424084915e-16
+        ],
+        [
+          5.30771897696665,
+          -2.6129632552301422e-15,
+          -2.092818305482972e-16,
+          2.805791123528539e-16,
+          4.347232925043435e-16,
+          -1.2083984922628982e-16
+        ]
+      ],
+      "columns": [
+        "g_xx",
+        "g_yy",
+        "g_xy",
+        "Omega_xy",
+        "v_lower_x_sq",
+        "v_upper_x_sq"
+      ],
+      "column_scales": [
+        0.13439612181629926,
+        0.12902337375531772,
+        0.07875985666363193,
+        0.19722509501078575,
+        0.5862051902244463,
+        0.544607032651276
+      ]
+    },
+    {
+      "target": "real_absorptive_xx",
+      "spectrum": 2,
+      "E_lower": -1.7,
+      "E_upper": 1.7,
+      "omega": 1.0,
+      "eta": 0.12,
+      "rank": 6,
+      "condition": 7.960229087897792,
+      "reconstruction_relative_l2": 2.982769130209986e-16,
+      "reconstruction_absolute_rms": 1.83194879065918e-18,
+      "label_norm": 0.024567087973452525,
+      "coefficient_norm": 0.006141771993363131,
+      "subset_ranks": [
+        6,
+        6
+      ],
+      "subset_conditions": [
+        11.490269055283042,
+        9.431896764769542
+      ],
+      "subset_relative_discrepancy": 9.118223305799596e-16,
+      "subset_absolute_discrepancy": 5.600204852879095e-18,
+      "subset_metric": "relative",
+      "near_zero_norm": 1e-12,
+      "accepted": true,
+      "physical_reconstruction": {
+        "absolute_norm": 7.276281025430218e-18,
+        "reference_norm": 0.024567087973452525,
+        "relative_l2": 2.961800370191636e-16,
+        "tested_value": 2.961800370191636e-16,
+        "metric": "relative_l2",
+        "near_zero_norm": 1e-12
+      },
+      "physical_subset_disagreement": {
+        "absolute_norm": 6.194853155853734e-17,
+        "reference_norm": 0.09171540826135449,
+        "relative_l2": 6.754430115167483e-16,
+        "tested_value": 6.754430115167483e-16,
+        "metric": "relative_l2",
+        "near_zero_norm": 1e-12
+      },
+      "coefficients": [
+        0.0917154082613545,
+        -8.81770799515582e-18,
+        -1.3101495114099972e-17,
+        -5.736686079802575e-18,
+        2.6837123798913876e-18,
+        4.070845340362689e-20
+      ],
+      "subset_coefficients": [
+        [
+          0.09171540826135449,
+          -3.967809268344475e-18,
+          -6.083382767182414e-17,
+          2.3980729369660886e-17,
+          1.9382229807429082e-18,
+          -4.8387076231338955e-18
+        ],
+        [
+          0.09171540826135449,
+          -2.379333442796893e-17,
+          -5.911660524586049e-18,
+          5.134140274563172e-18,
+          2.7508402819186627e-18,
+          3.6624924602312555e-18
+        ]
+      ],
+      "columns": [
+        "g_xx",
+        "g_yy",
+        "g_xy",
+        "Omega_xy",
+        "v_lower_x_sq",
+        "v_upper_x_sq"
+      ],
+      "column_scales": [
+        0.0669655416662529,
+        0.06428846304763235,
+        0.03924366560402421,
+        0.09827132761783094,
+        0.5862051902244463,
+        0.544607032651276
+      ]
+    },
+    {
+      "target": "real_absorptive_xx",
+      "spectrum": 3,
+      "E_lower": -1.7,
+      "E_upper": 1.7,
+      "omega": 3.1,
+      "eta": 0.12,
+      "rank": 6,
+      "condition": 7.960229087897792,
+      "reconstruction_relative_l2": 4.625251550402083e-16,
+      "reconstruction_absolute_rms": 1.2134387614522639e-16,
+      "label_norm": 1.0494034741498781,
+      "coefficient_norm": 0.2623508685374695,
+      "subset_ranks": [
+        6,
+        6
+      ],
+      "subset_conditions": [
+        11.490269055283042,
+        9.431896764769542
+      ],
+      "subset_relative_discrepancy": 1.0417378277319163e-15,
+      "subset_absolute_discrepancy": 2.73300823893805e-16,
+      "subset_metric": "relative",
+      "near_zero_norm": 1e-12,
+      "accepted": true,
+      "physical_reconstruction": {
+        "absolute_norm": 5.042050700450315e-16,
+        "reference_norm": 1.0494034741498781,
+        "relative_l2": 4.80468268368835e-16,
+        "tested_value": 4.80468268368835e-16,
+        "metric": "relative_l2",
+        "near_zero_norm": 1e-12
+      },
+      "physical_subset_disagreement": {
+        "absolute_norm": 4.1904375174741044e-15,
+        "reference_norm": 3.917699491553288,
+        "relative_l2": 1.0696168826906836e-15,
+        "tested_value": 1.0696168826906836e-15,
+        "metric": "relative_l2",
+        "near_zero_norm": 1e-12
+      },
+      "coefficients": [
+        3.9176994915532872,
+        -3.899978591246151e-19,
+        -1.1908079737008245e-15,
+        2.9100417867888526e-16,
+        9.366357591445488e-17,
+        8.226719455807172e-17
+      ],
+      "subset_coefficients": [
+        [
+          3.917699491553288,
+          1.1540991674911276e-16,
+          -3.366733033547394e-15,
+          1.5895689027526709e-15,
+          4.8260747003442143e-17,
+          -1.1062863170262121e-16
+        ],
+        [
+          3.917699491553288,
+          -2.0450986200239107e-15,
+          -8.944228064314017e-17,
+          1.4430018996390756e-16,
+          1.0297372267678206e-16,
+          1.3337876457990136e-16
+        ]
+      ],
+      "columns": [
+        "g_xx",
+        "g_yy",
+        "g_xy",
+        "Omega_xy",
+        "v_lower_x_sq",
+        "v_upper_x_sq"
+      ],
+      "column_scales": [
+        0.0669655416662529,
+        0.06428846304763235,
+        0.03924366560402421,
+        0.09827132761783094,
+        0.5862051902244463,
+        0.544607032651276
+      ]
+    },
+    {
+      "target": "imag_absorptive_xy",
+      "spectrum": 0,
+      "E_lower": -1.2,
+      "E_upper": 1.2,
+      "omega": 0.8,
+      "eta": 0.12,
+      "rank": 6,
+      "condition": 7.960229087897784,
+      "reconstruction_relative_l2": 7.259502514441157e-16,
+      "reconstruction_absolute_rms": 5.998000050593207e-18,
+      "label_norm": 0.033049096896992744,
+      "coefficient_norm": 0.008262274224248184,
+      "subset_ranks": [
+        6,
+        6
+      ],
+      "subset_conditions": [
+        11.490269055283044,
+        9.43189676476955
+      ],
+      "subset_relative_discrepancy": 2.6091012267878932e-15,
+      "subset_absolute_discrepancy": 2.1557109814543928e-17,
+      "subset_metric": "relative",
+      "near_zero_norm": 1e-12,
+      "accepted": true,
+      "physical_reconstruction": {
+        "absolute_norm": 2.2466803827938906e-17,
+        "reference_norm": 0.033049096896992744,
+        "relative_l2": 6.798008398826547e-16,
+        "tested_value": 6.798008398826547e-16,
+        "metric": "relative_l2",
+        "near_zero_norm": 1e-12
+      },
+      "physical_subset_disagreement": {
+        "absolute_norm": 9.73639390001315e-17,
+        "reference_norm": 0.04189261120039694,
+        "relative_l2": 2.324131540389847e-15,
+        "tested_value": 2.324131540389847e-15,
+        "metric": "relative_l2",
+        "near_zero_norm": 1e-12
+      },
+      "coefficients": [
+        -4.045584803310789e-17,
+        -1.6806290843728907e-17,
+        -3.3038216728583087e-17,
+        -0.04189261120039689,
+        1.294668715657856e-18,
+        7.963188923267124e-19
+      ],
+      "subset_coefficients": [
+        [
+          -1.2138636369065475e-17,
+          -4.369635619369516e-17,
+          -1.9272293091673468e-17,
+          -0.04189261120039688,
+          -2.3488989555506817e-17,
+          7.963188923267124e-18
+        ],
+        [
+          4.837658500820785e-17,
+          0.0,
+          -2.4778662546437317e-17,
+          -0.04189261120039694,
+          -1.84952673665408e-18,
+          -1.0153065877165582e-17
+        ]
+      ],
+      "columns": [
+        "g_xx",
+        "g_yy",
+        "g_xy",
+        "Omega_xy",
+        "v_lower_x_sq",
+        "v_upper_x_sq"
+      ],
+      "column_scales": [
+        0.13439612181629926,
+        0.12902337375531772,
+        0.07875985666363193,
+        0.19722509501078575,
+        0.5862051902244463,
+        0.544607032651276
+      ]
+    },
+    {
+      "target": "imag_absorptive_xy",
+      "spectrum": 1,
+      "E_lower": -1.2,
+      "E_upper": 1.2,
+      "omega": 2.2,
+      "eta": 0.12,
+      "rank": 6,
+      "condition": 7.960229087897784,
+      "reconstruction_relative_l2": 8.23061919077844e-16,
+      "reconstruction_absolute_rms": 4.28589054586641e-16,
+      "label_norm": 2.082900664712229,
+      "coefficient_norm": 0.5207251661780574,
+      "subset_ranks": [
+        6,
+        6
+      ],
+      "subset_conditions": [
+        11.490269055283044,
+        9.43189676476955
+      ],
+      "subset_relative_discrepancy": 2.274081098162387e-15,
+      "subset_absolute_discrepancy": 1.1841712577429883e-15,
+      "subset_metric": "relative",
+      "near_zero_norm": 1e-12,
+      "accepted": true,
+      "physical_reconstruction": {
+        "absolute_norm": 1.7828636875726936e-15,
+        "reference_norm": 2.082900664712229,
+        "relative_l2": 8.559523350188244e-16,
+        "tested_value": 8.559523350188244e-16,
+        "metric": "relative_l2",
+        "near_zero_norm": 1e-12
+      },
+      "physical_subset_disagreement": {
+        "absolute_norm": 7.713065553683322e-15,
+        "reference_norm": 2.640258158575511,
+        "relative_l2": 2.921330070936974e-15,
+        "tested_value": 2.921330070936974e-15,
+        "metric": "relative_l2",
+        "near_zero_norm": 1e-12
+      },
+      "coefficients": [
+        -8.094305316566993e-16,
+        -2.58144627359676e-15,
+        -7.929172014859941e-16,
+        -2.640258158575511,
+        4.971527868126168e-16,
+        -3.057864546534576e-16
+      ],
+      "subset_coefficients": [
+        [
+          -1.8087115256110685e-15,
+          -1.50584365959811e-15,
+          -3.3478726284964197e-15,
+          -2.64025815857551,
+          -6.865443246459945e-16,
+          1.0192881821781919e-16
+        ],
+        [
+          3.5423841395539858e-15,
+          -3.65704888759541e-15,
+          1.4096305804195451e-15,
+          -2.640258158575511,
+          6.036855268438917e-16,
+          -2.930453523762302e-16
+        ]
+      ],
+      "columns": [
+        "g_xx",
+        "g_yy",
+        "g_xy",
+        "Omega_xy",
+        "v_lower_x_sq",
+        "v_upper_x_sq"
+      ],
+      "column_scales": [
+        0.13439612181629926,
+        0.12902337375531772,
+        0.07875985666363193,
+        0.19722509501078575,
+        0.5862051902244463,
+        0.544607032651276
+      ]
+    },
+    {
+      "target": "imag_absorptive_xy",
+      "spectrum": 2,
+      "E_lower": -1.7,
+      "E_upper": 1.7,
+      "omega": 1.0,
+      "eta": 0.12,
+      "rank": 6,
+      "condition": 7.960229087897792,
+      "reconstruction_relative_l2": 1.0931598999256925e-15,
+      "reconstruction_absolute_rms": 2.6640628397396853e-18,
+      "label_norm": 0.00974811769045233,
+      "coefficient_norm": 0.0024370294226130837,
+      "subset_ranks": [
+        6,
+        6
+      ],
+      "subset_conditions": [
+        11.490269055283042,
+        9.431896764769542
+      ],
+      "subset_relative_discrepancy": 5.014772431190592e-15,
+      "subset_absolute_discrepancy": 1.2221147962520419e-17,
+      "subset_metric": "relative",
+      "near_zero_norm": 1e-12,
+      "accepted": true,
+      "physical_reconstruction": {
+        "absolute_norm": 1.1530835443345332e-17,
+        "reference_norm": 0.00974811769045233,
+        "relative_l2": 1.1828781524292699e-15,
+        "tested_value": 1.1828781524292699e-15,
+        "metric": "relative_l2",
+        "near_zero_norm": 1e-12
+      },
+      "physical_subset_disagreement": {
+        "absolute_norm": 1.550165659413382e-16,
+        "reference_norm": 0.02479898747364533,
+        "relative_l2": 6.2509231921698105e-15,
+        "tested_value": 6.2509231921698105e-15,
+        "metric": "relative_l2",
+        "near_zero_norm": 1e-12
+      },
+      "coefficients": [
+        3.5126127345405577e-17,
+        -5.059393806080891e-17,
+        -1.933921077601956e-17,
+        -0.02479898747364531,
+        9.2476336832704e-19,
+        -1.990797230816781e-18
+      ],
+      "subset_coefficients": [
+        [
+          3.6034936448246276e-17,
+          -9.781494691756389e-17,
+          -2.1411269073450226e-17,
+          -0.02479898747364526,
+          -3.606577136475457e-18,
+          1.2940182000309077e-18
+        ],
+        [
+          4.65752005692433e-18,
+          3.0356362836485344e-17,
+          2.0029896875163115e-17,
+          -0.02479898747364533,
+          7.398106946616321e-19,
+          -6.868250446317895e-18
+        ]
+      ],
+      "columns": [
+        "g_xx",
+        "g_yy",
+        "g_xy",
+        "Omega_xy",
+        "v_lower_x_sq",
+        "v_upper_x_sq"
+      ],
+      "column_scales": [
+        0.0669655416662529,
+        0.06428846304763235,
+        0.03924366560402421,
+        0.09827132761783094,
+        0.5862051902244463,
+        0.544607032651276
+      ]
+    },
+    {
+      "target": "imag_absorptive_xy",
+      "spectrum": 3,
+      "E_lower": -1.7,
+      "E_upper": 1.7,
+      "omega": 3.1,
+      "eta": 0.12,
+      "rank": 6,
+      "condition": 7.960229087897792,
+      "reconstruction_relative_l2": 5.80306375649746e-16,
+      "reconstruction_absolute_rms": 1.1115774511683548e-16,
+      "label_norm": 0.766200405724487,
+      "coefficient_norm": 0.19155010143112178,
+      "subset_ranks": [
+        6,
+        6
+      ],
+      "subset_conditions": [
+        11.490269055283042,
+        9.431896764769542
+      ],
+      "subset_relative_discrepancy": 8.947027758580553e-16,
+      "subset_absolute_discrepancy": 1.713804074663167e-16,
+      "subset_metric": "relative",
+      "near_zero_norm": 1e-12,
+      "accepted": true,
+      "physical_reconstruction": {
+        "absolute_norm": 4.4349249776128846e-16,
+        "reference_norm": 0.766200405724487,
+        "relative_l2": 5.788204945440358e-16,
+        "tested_value": 5.788204945440358e-16,
+        "metric": "relative_l2",
+        "near_zero_norm": 1e-12
+      },
+      "physical_subset_disagreement": {
+        "absolute_norm": 1.6027365796683003e-15,
+        "reference_norm": 1.9491962312348556,
+        "relative_l2": 8.222551193077846e-16,
+        "tested_value": 8.222551193077846e-16,
+        "metric": "relative_l2",
+        "near_zero_norm": 1e-12
+      },
+      "coefficients": [
+        4.013611535338331e-16,
+        -6.476024071783541e-16,
+        -2.6964385310564413e-15,
+        -1.9491962312348547,
+        -4.7347884458344455e-17,
+        -3.1852755693068496e-17
+      ],
+      "subset_coefficients": [
+        [
+          -2.4202405856774764e-16,
+          -2.1586746905945136e-16,
+          -7.07262565523001e-16,
+          -1.9491962312348545,
+          6.510334113022363e-17,
+          -8.918771594059179e-17
+        ],
+        [
+          6.093982427785772e-16,
+          2.1586746905945136e-16,
+          -8.840782069037512e-17,
+          -1.9491962312348556,
+          4.7347884458344455e-17,
+          -2.930453523762302e-16
+        ]
+      ],
+      "columns": [
+        "g_xx",
+        "g_yy",
+        "g_xy",
+        "Omega_xy",
+        "v_lower_x_sq",
+        "v_upper_x_sq"
+      ],
+      "column_scales": [
+        0.0669655416662529,
+        0.06428846304763235,
+        0.03924366560402421,
+        0.09827132761783094,
+        0.5862051902244463,
+        0.544607032651276
+      ]
+    }
+  ],
+  "periodic_diagnostics": [
+    {
+      "model": "Optical_orientation_plus",
+      "N": 12,
+      "omega": 0.8,
+      "eta": 0.12,
+      "minimum_gap": 2.8,
+      "maximum_absorptive_hermiticity": 0.0,
+      "response_norm": 0.6303067618536164
+    },
+    {
+      "model": "Optical_orientation_minus",
+      "N": 12,
+      "omega": 0.8,
+      "eta": 0.12,
+      "minimum_gap": 2.8,
+      "maximum_absorptive_hermiticity": 0.0,
+      "response_norm": 0.6303067618536164
+    }
+  ],
+  "source_answer_compared": false,
+  "learned_coefficient_functions": 0,
+  "final_test_exposure": false,
+  "optional_liouvillian_equivalence": "Not asserted or used for optical validation; old Xiang smoke is separate."
+}

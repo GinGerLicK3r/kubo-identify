@@ -1,0 +1,224 @@
+{
+  "task_id": "ULRICH_NLHE_T004",
+  "version": "1.0",
+  "stage": "structural_identifiability_only",
+  "physics": {
+    "observable": "nonlinear_Hall_yxx",
+    "hall_projection": "(2/3)*(raw_yxx-raw_xxy)",
+    "T": 0.0,
+    "gamma": 0.18,
+    "units": "e=hbar=k_B=1",
+    "normalization": "provisional_S8"
+  },
+  "exposed_cases": [
+    {
+      "model": "U1",
+      "mu": -2.9
+    },
+    {
+      "model": "U1",
+      "mu": -3.35
+    },
+    {
+      "model": "U2",
+      "mu": -3.05
+    },
+    {
+      "model": "U2",
+      "mu": -3.5
+    }
+  ],
+  "grids": [
+    64,
+    96
+  ],
+  "use_cached_raw_kubo_only": true,
+  "compute_new_raw_kubo_labels": false,
+  "canonical_geometry_band": "lower",
+  "tensor_templates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4[-]",
+    "G4[+]",
+    "G5[-]",
+    "G5[+]",
+    "G6[-]",
+    "G6[+]",
+    "O1",
+    "O2",
+    "O3[-]",
+    "O3[+]",
+    "O4[-]",
+    "O4[+]",
+    "D1[-]",
+    "D1[+]",
+    "D2[-]",
+    "D2[+]"
+  ],
+  "tensor_component": "hall_yxx",
+  "dimension": 2,
+  "max_geometry_derivative_order": 1,
+  "local_jet_probes": {
+    "spectral_anchors": [
+      [
+        -2.0,
+        1.5
+      ],
+      [
+        -0.4,
+        2.5
+      ],
+      [
+        -3.0,
+        0.2
+      ]
+    ],
+    "jets_per_anchor": 64,
+    "seed": 20261019,
+    "geometry_only": true,
+    "half_sets": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ]
+    ],
+    "finite_difference_steps": [
+      0.001,
+      0.0005
+    ],
+    "pauli_random_generator": {
+      "J_x,J_y": {
+        "coefficient_distribution": "iid_standard_normal",
+        "scale": 0.5,
+        "components": [
+          "identity",
+          "sigma_x",
+          "sigma_y",
+          "sigma_z"
+        ]
+      },
+      "H_xx,H_xy,H_yy": {
+        "coefficient_distribution": "iid_standard_normal",
+        "scale": 0.35,
+        "components": [
+          "identity",
+          "sigma_x",
+          "sigma_y",
+          "sigma_z"
+        ]
+      },
+      "center_H": "diag(xi_minus,xi_plus)",
+      "Hermitian": true,
+      "exchange_hessian_symmetry": "H_xy=H_yx",
+      "no_rejection_or_posthoc_design_tuning": true
+    }
+  },
+  "geometry_derivative_steps": [
+    "2*pi/64",
+    "2*pi/96",
+    "pi/96"
+  ],
+  "rank": {
+    "relative_singular_threshold": 1e-10,
+    "condition_warning": 100.0,
+    "no_centering": true,
+    "rms_scaling": true
+  },
+  "ibp": {
+    "scalar_prefactors": [
+      "gap",
+      "band_center"
+    ],
+    "vector_field_families": [
+      "delta_l_a_F_g_bc",
+      "sym_delta_l_b_F_g_ac",
+      "sym_delta_l_b_F_Omega_ac"
+    ],
+    "direct_divergence_bz_mean_abs_floor": 1e-12,
+    "direct_divergence_mean_over_rms_max": 1e-10
+  },
+  "prohibitions": [
+    "new_Kubo_evals",
+    "formula_fit",
+    "tomography_training",
+    "symbolic_search",
+    "source_final_formula",
+    "new_hamiltonians",
+    "reclassify_T003"
+  ],
+  "budget": {
+    "latest_reviewed_cumulative_seconds": 721.28623,
+    "project_ceiling_seconds": 900.0,
+    "task_max_seconds": 70.0,
+    "per_command_seconds": 25.0,
+    "threads": 2,
+    "workers": 1,
+    "repair_cycles": 2
+  },
+  "return_archive": "ULRICH_NLHE_T004_return.zip"
+}

@@ -1,0 +1,138 @@
+{
+  "task_id": "OPTICAL_T003_METHOD_DEV",
+  "version": "1.0",
+  "status": "PROPOSED",
+  "scope": "method_development_exposed_data_only",
+  "data": {
+    "train_npz": "train_pooled.npz",
+    "train_count": 736,
+    "development_npz": "validation_new_tomography.npz",
+    "development_count": 128,
+    "active_target": "imag_absorptive_xy",
+    "active_column_index": 3,
+    "source_label_index": 1,
+    "new_kubo_calls": 0
+  },
+  "raw_spectral_domain": {
+    "Delta": [
+      1.8,
+      8.2
+    ],
+    "omega": [
+      0.35,
+      7.4
+    ],
+    "eta": 0.12
+  },
+  "chart": {
+    "u1": "asinh(Delta/1.0)",
+    "u2": "asinh((omega-Delta)/eta)",
+    "map_to_chebyshev": [
+      -1,
+      1
+    ],
+    "map_to_bernstein": [
+      0,
+      1
+    ],
+    "warp_once": true
+  },
+  "positive_rational": {
+    "numerator_denominator_degrees": [
+      [
+        [
+          3,
+          6
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      [
+        [
+          4,
+          10
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    ],
+    "fixed_denominator_coefficient": {
+      "index": [
+        0,
+        0
+      ],
+      "value": 1.0
+    },
+    "other_denominator_bounds": [
+      0.05,
+      20.0
+    ],
+    "ridge_lambdas": [
+      1e-06,
+      0.0001
+    ],
+    "fit_passes": 2,
+    "transforms": [
+      "IDENTITY",
+      "LOG_FIXED_SIGN"
+    ],
+    "max_candidates": 8
+  },
+  "shepard": {
+    "power": 2,
+    "rho": [
+      0.05,
+      0.12,
+      0.25
+    ],
+    "transforms": [
+      "IDENTITY",
+      "LOG_FIXED_SIGN"
+    ],
+    "centers": "all_736_train_only",
+    "max_candidates": 6
+  },
+  "development_targets": {
+    "max_physical_response_error_strict": 0.008,
+    "equal_spectrum_rms_strict": 0.004,
+    "near_zero_fallback": "reuse_T002R_train_only_floor",
+    "serialization_rtol_or_scaled_abs": 1e-10
+  },
+  "reserved_exposure": {
+    "t002r_spectral_final_96": "sealed",
+    "independent_jet_24": "sealed",
+    "OPT_F1": "sealed",
+    "OPT_F2": "sealed",
+    "allow_new_label_generation": false
+  },
+  "baseline": {
+    "hall_basis": [
+      16,
+      28
+    ],
+    "hall_transform": "IDENTITY",
+    "hall_lambda": 1e-07,
+    "hall_previous_max_error": 0.02134957533,
+    "longitudinal_control_basis": [
+      12,
+      20
+    ],
+    "longitudinal_control_transform": "LOG_FIXED_SIGN",
+    "longitudinal_control_lambda": 1e-09
+  },
+  "budget": {
+    "last_reviewed_cumulative_seconds": 650.4062388,
+    "cumulative_ceiling_seconds": 900,
+    "task_scientific_seconds_max": 75,
+    "per_command_seconds_max": 30,
+    "threads_max": 2,
+    "workers_max": 1,
+    "repair_cycles_max": 2
+  },
+  "outcome_label": "PROMISING_EXPOSED_DEVELOPMENT_ONLY",
+  "return_archive": "OPTICAL_T003_METHOD_DEV_return.zip"
+}

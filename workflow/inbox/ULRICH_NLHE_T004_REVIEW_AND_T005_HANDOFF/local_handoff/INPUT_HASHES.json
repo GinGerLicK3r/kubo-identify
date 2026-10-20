@@ -1,0 +1,20 @@
+{
+  "T004_archive_sha256": "78fdfa853280724efcd897ed0d1e4232c48acbd597121c6e8442d444f9b63163",
+  "T004_relative_inputs": {
+    "local_jets.npz": "3d65c51b8a419b207bb8ad1c055c5079742226c6b778726ff97066912d8b85e0",
+    "local_jet_candidates_h0.001.npz": "e52afde8555464561d209a88b10e4d8ab04f87d2f8bc179d352075b822b9ff4a",
+    "local_jet_candidates_h0.0005.npz": "9b841cd094ebc6035fb62602091ce96cf50882169870f3a6489ab3155cb758a3",
+    "canonical_basis_mapping.json": "2bc2e2b8b71296321bd219c2f95df3cb28eeafc27180b726e4c876c9481d72bb",
+    "local_jet_manifest.json": "91a7f811ab576727920fc8e5d0491bca8baa5922073e598a5a09b6df7402602a",
+    "T004_GRAMMAR_FREEZE.json": "0972125770beab064d4e70a0092e8cca860cdc28d0dee196127418e3b3b38aed"
+  },
+  "baseline_scientific_sources": {
+    "src/qgeom/observables/nonlinear_dc.py": "386d06b82c3e7a856c54cd2c07cf386850135b8d2607a090ac3b0f33ce902df3",
+    "src/qgeom/observables/tensor_projection.py": "ad2130f0c8a763abf5c570d8b4301f11afed22337ebb2e8d01bcc4c009d939fe",
+    "src/qgeom/geometry/projectors.py": "2d711a35abeafc96153836a94b180887a71574bff2ce9568043176e1777efc6a",
+    "src/qgeom/geometry/band_jets.py": "2d44c36b3b8c887da01388a457bfa1627f02c1b8c581daf661884fdeff00769d",
+    "src/qgeom/discovery/tomography.py": "ca8209106fd6f4c947f88a55df59c69c14d824a494b52f6f2247a933f76de3b2",
+    "src/qgeom/benchmarks/ulrich_nlhe/identifiability_grammar.py": "1147c654b9a85828695d491993d1c248cfc0c55694d6fc2210896467339abf46"
+  },
+  "policy": "Verify against current live source; preserve newer work and resolve material drift rather than overwrite it."
+}

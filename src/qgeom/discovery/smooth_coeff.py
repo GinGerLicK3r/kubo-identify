@@ -5,6 +5,7 @@ import numpy as np
 from qgeom.validation.coverage import CoverageGuard, CoverageError
 from qgeom.validation.metrics import continuous_metrics
 from qgeom.discovery.coefficient_table import SmoothCoefficientTableModel
+from qgeom.discovery.coordinate_charts import AffineMonotoneChart
 
 
 
@@ -16,6 +17,7 @@ from qgeom.discovery.coefficient_table import SmoothCoefficientTableModel
 class ContinuousCoefficientFunction:
     def __init__(self,specification):
         self.specification=specification
+        self.chart=AffineMonotoneChart.from_dict(specification['coordinate_chart']) if specification.get('coordinate_chart') else None
         if not specification['dependency']:
             if not np.isfinite(specification['constant_value']): raise ValueError('Nonfinite constant coefficient')
             self.guard=None;self.model=None
@@ -29,12 +31,14 @@ class ContinuousCoefficientFunction:
 
     def predict(self,spectral):
         if self.guard is None:
-            size=len(np.atleast_1d(next(iter(spectral.values())))) if spectral else 1
+            size=len(np.broadcast_arrays(*[np.atleast_1d(v) for v in spectral.values()])[0]) if spectral else 1
             return np.full(size,self.specification['constant_value'])
+        if self.chart is not None: spectral=self.chart.forward(spectral)
         self.guard.coordinates(spectral)
         result=self.model.predict({n:np.atleast_1d(spectral[n]) for n in self.guard.dependency})[:,0]
-        if self.specification['transform']=='LOG_POSITIVE':
-            with np.errstate(over='ignore',under='ignore',invalid='ignore'): result=np.exp(self.specification['log_scale']+result)
+        if self.specification['transform'] in ('LOG_POSITIVE','LOG_FIXED_SIGN'):
+            with np.errstate(over='ignore',under='ignore',invalid='ignore'):
+                result=self.specification.get('fixed_sign',1.)*np.exp(self.specification['log_scale']+result)
         return result
 
     def to_dict(self): return self.specification
@@ -66,6 +70,29 @@ class CoefficientFitError(ValueError):
 SmoothCoefficientFunction=ContinuousCoefficientFunction
 
 
+def rerank_coefficient_candidates(result,validation_evaluator,selection_key,kkt_tolerance=1e-10):
+    """Rerank an existing fitted pool without fitting or using coefficient q95 gates.
+
+    The caller supplies a frozen validation-only evaluator of a serialized
+    coefficient specification. Legacy fit results and their selections are not
+    mutated. Every evaluable candidate, including numerical rejects, is retained.
+    """
+    rows=[]
+    for original in result['candidates']:
+        row=dict(original)
+        if row.get('parameter_index') is None:
+            row.update(response_acceptable=False,response_validation=None)
+        else:
+            row['response_validation']=validation_evaluator(result['parameters'][row['parameter_index']])
+            row['kkt_passed']=bool(np.isfinite(row['kkt_normalized']) and row['kkt_normalized']<kkt_tolerance)
+            row['response_acceptable']=bool(row['eligible'] and row['kkt_passed'] and row['response_validation']['acceptable'])
+        rows.append(row)
+    passed=[r for r in rows if r['response_acceptable']]
+    selected=min(passed,key=selection_key) if passed else None
+    return dict(candidates=rows,parameters=result['parameters'],selected=selected,
+                specification=result['parameters'][selected['parameter_index']] if selected else None)
+
+
 class ContinuousCoefficientModel:
     def __init__(self,spectral_names,coefficient_names,components):
         self.spectral_names=list(spectral_names); self.coefficient_names=list(coefficient_names); self.components=components
@@ -86,39 +113,52 @@ def fit_coefficient_function(raw_coordinates,measured_coefficients,dependency,ta
     """Fit a fixed path and select only on continuous validation metrics."""
     c=np.asarray(measured_coefficients,dtype=float); vc=np.asarray(validation['coefficients'],dtype=float)
     if c.ndim!=1 or not np.isfinite(c).all(): raise ValueError('Invalid training coefficients')
-    deps=list(dependency); domain=[spline_config['domains'][n] for n in deps]
+    raw_deps=list(dependency);deps=list(dependency); domain=[spline_config['domains'][n] for n in deps]
     if not deps:
         return _fit_constant(c,vc,target_transforms,spline_config,name)
-    train=np.column_stack([raw_coordinates[n] for n in deps])
-    guard=CoverageGuard(deps,domain,train,spline_config['warp_scale'],constraints,warp=spline_config.get('coordinate_warp','asinh'))
-    guard.coordinates(raw_coordinates); guard.coordinates(validation['spectral'])
+    chart=AffineMonotoneChart.from_dict(spline_config['coordinate_chart']) if spline_config.get('coordinate_chart') else None
+    fit_coordinates=raw_coordinates;val_coordinates=validation['spectral']
+    if chart is not None:
+        if raw_deps!=chart.raw_names or spline_config.get('coordinate_warp')!='identity':
+            raise ValueError('Chart requires matching raw dependencies and identity spline warp')
+        fit_coordinates=chart.forward(raw_coordinates);val_coordinates=chart.forward(validation['spectral'])
+        deps=chart.output_names;domain=chart.image_domains().tolist()
+    train=np.column_stack([fit_coordinates[n] for n in deps])
+    guard=CoverageGuard(deps,domain,train,spline_config['warp_scale'],constraints,warp=spline_config.get('coordinate_warp','asinh'),
+                        support_policy='declared_domain' if chart else 'observed_box')
+    guard.coordinates(fit_coordinates); guard.coordinates(val_coordinates)
     train_rms=float(np.sqrt(np.mean(c*c))); records=[]; parameter_sets=[]
     for transform in target_transforms:
-        if transform not in ('IDENTITY','LOG_POSITIVE'): raise ValueError('Unknown target transform')
-        if transform=='LOG_POSITIVE' and not np.all(c>0):
+        if transform not in ('IDENTITY','LOG_POSITIVE','LOG_FIXED_SIGN'): raise ValueError('Unknown target transform')
+        floor=float(spline_config.get('log_noise_floor',0.))
+        if not np.isfinite(floor) or floor<0: raise ValueError('Invalid training noise floor')
+        signed=transform=='LOG_FIXED_SIGN';logged=transform in ('LOG_POSITIVE','LOG_FIXED_SIGN')
+        sign=float(np.sign(c[0])) if signed else 1.
+        if (transform=='LOG_POSITIVE' and not np.all(c>0)) or (signed and not (np.all(np.abs(c)>floor) and np.all(sign*c>0))):
             records.append(dict(coefficient=name,transform=transform,lambda_s=None,eligible=False,acceptable=False,
-                                exclusion_reason='nonpositive_training_coefficient',finite=True))
+                                exclusion_reason='nonpositive_training_coefficient' if not signed else 'training_sign_or_noise_floor',finite=True,log_noise_floor=floor))
             continue
-        log_scale=float(np.mean(np.log(c))) if transform=='LOG_POSITIVE' else 0.
-        target=np.log(c)-log_scale if transform=='LOG_POSITIVE' else c
+        log_scale=float(np.mean(np.log(np.abs(c)))) if logged else 0.
+        target=np.log(np.abs(c))-log_scale if logged else c
         # Validation targets do not set a transform parameter or training normalization.
-        transformed_validation=np.log(vc)-log_scale if transform=='LOG_POSITIVE' and np.all(vc>0) else vc
+        transformed_validation=np.log(np.abs(vc))-log_scale if logged and np.all(sign*vc>0) else vc
         model=SmoothCoefficientTableModel(deps,[name],domain,energy_scale=spline_config['warp_scale'],
             degree=spline_config['degree'],n_basis=spline_config['counts'],coordinate_warp=guard.warp)
-        fit=model.fit({n:raw_coordinates[n] for n in deps},target[:,None],
-            dict(spectral={n:validation['spectral'][n] for n in deps},coefficients=transformed_validation[:,None]),spline_config['lambda_s'])
+        fit=model.fit({n:fit_coordinates[n] for n in deps},target[:,None],
+            dict(spectral={n:val_coordinates[n] for n in deps},coefficients=transformed_validation[:,None]),spline_config['lambda_s'])
         for index,lam in enumerate(spline_config['lambda_s']):
             theta=fit['candidates'][index,:,0]
-            spec=dict(name=name,dependency=deps,transform=transform,lambda_s=lam,log_scale=log_scale,
-                geometric_mean_scale=float(np.exp(log_scale)) if transform=='LOG_POSITIVE' else None,
+            spec=dict(name=name,dependency=raw_deps,transform=transform,lambda_s=lam,log_scale=log_scale,
+                geometric_mean_scale=float(np.exp(log_scale)) if logged else None,fixed_sign=sign,log_noise_floor=floor,
+                coordinate_chart=chart.to_dict() if chart else None,
                 physical_training_rms=train_rms,transformed_training_rms=float(model.train_rms[0]),theta=theta.tolist(),
-                coverage=guard.to_dict(),nearest_training_support=guard.nearest(validation['spectral']),
+                coverage=guard.to_dict(),nearest_training_support=guard.nearest(val_coordinates),
                 spline=dict(degree=spline_config['degree'],counts=spline_config['counts'],knots=[k.tolist() for k in model.knots]))
             function=ContinuousCoefficientFunction(spec); prediction=function.predict(validation['spectral'])
             metrics=continuous_metrics(prediction,vc,train_rms,spline_config['tau'])
             solver=fit['path'][index]
             numerical=metrics['finite'] and solver['retained_condition']<=spline_config['max_condition']
-            if transform=='LOG_POSITIVE': numerical=numerical and bool(np.all(prediction>0)) and metrics['sign_violations']==0
+            if logged: numerical=numerical and bool(np.all(sign*prediction>0)) and bool(np.all(sign*vc>0)) and metrics['sign_violations']==0
             accepted=numerical and metrics['relative_l2']<spline_config['validation_relative_max'] and metrics['pointwise_q95']<spline_config['validation_q95_max']
             record=dict(coefficient=name,transform=transform,lambda_s=lam,**metrics,retained_condition=solver['retained_condition'],
                 kkt_normalized=solver['kkt_normalized'],rank=solver['rank'],parameter_count=solver['design_columns'],
@@ -137,21 +177,25 @@ def _fit_constant(values,validation,transforms,config,name):
         raise ValueError('Require nonempty finite constant training/validation targets')
     rms=float(np.sqrt(np.mean(values**2)));records=[];parameters=[]
     for transform in transforms:
-        if transform not in ('IDENTITY','LOG_POSITIVE'): raise ValueError('Unknown target transform')
-        if transform=='LOG_POSITIVE' and not np.all(values>0):
+        if transform not in ('IDENTITY','LOG_POSITIVE','LOG_FIXED_SIGN'): raise ValueError('Unknown target transform')
+        signed=transform=='LOG_FIXED_SIGN';logged=transform in ('LOG_POSITIVE','LOG_FIXED_SIGN')
+        sign=float(np.sign(values[0])) if signed else 1.
+        floor=float(config.get('log_noise_floor',0.))
+        if (transform=='LOG_POSITIVE' and not np.all(values>0)) or (signed and not (np.all(np.abs(values)>floor) and np.all(sign*values>0))):
             records.append(dict(coefficient=name,transform=transform,eligible=False,acceptable=False,
-                                exclusion_reason='nonpositive_training_coefficient'))
+                                exclusion_reason='training_sign_or_noise_floor' if signed else 'nonpositive_training_coefficient'))
             continue
-        transformed=np.log(values) if transform=='LOG_POSITIVE' else values
-        mean=float(np.mean(transformed));constant=float(np.exp(mean)) if transform=='LOG_POSITIVE' else mean
+        transformed=np.log(np.abs(values)) if logged else values
+        mean=float(np.mean(transformed));constant=sign*float(np.exp(mean)) if logged else mean
         metrics=continuous_metrics(np.full(len(validation),constant),validation,rms,config['tau'])
         acceptable=metrics['finite'] and metrics['relative_l2']<config['validation_relative_max'] and metrics['pointwise_q95']<config['validation_q95_max']
-        if transform=='LOG_POSITIVE': acceptable=acceptable and metrics['sign_violations']==0 and constant>0
+        if logged: acceptable=acceptable and metrics['sign_violations']==0 and sign*constant>0 and np.all(sign*validation>0)
         record=dict(coefficient=name,transform=transform,lambda_s=0.,**metrics,retained_condition=1.,rank=1,parameter_count=1,
                     kkt_normalized=float(abs(np.mean(mean-transformed))/max(1.,abs(mean))),eligible=metrics['finite'],
                     acceptable=bool(acceptable),exclusion_reason=None,parameter_index=len(parameters))
         records.append(record)
-        parameters.append(dict(name=name,dependency=[],transform=transform,constant_value=constant,physical_training_rms=rms))
+        parameters.append(dict(name=name,dependency=[],transform=transform,constant_value=constant,physical_training_rms=rms,
+                               fixed_sign=sign,log_noise_floor=floor,geometric_mean_scale=float(np.exp(mean)) if logged else None))
     eligible=[r for r in records if r['acceptable']]
     selected=min(eligible,key=lambda r:(r['pointwise_q95'],r['relative_l2'],r['transform']!='IDENTITY')) if eligible else None
     return dict(candidates=records,selected=selected,specification=parameters[selected['parameter_index']] if selected else None,parameters=parameters)

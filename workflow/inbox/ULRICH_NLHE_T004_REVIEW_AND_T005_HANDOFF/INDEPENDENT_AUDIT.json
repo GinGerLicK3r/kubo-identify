@@ -1,0 +1,99 @@
+{
+  "archive_sha256": "78fdfa853280724efcd897ed0d1e4232c48acbd597121c6e8442d444f9b63163",
+  "crc_error": null,
+  "manifest_files_verified": 297,
+  "execution_manifest_files_verified": 183,
+  "protected_scientific_files_verified": 172,
+  "manifest_errors": [],
+  "source_errors": [],
+  "rank_designs_recalculated": 24,
+  "ranks": [
+    11
+  ],
+  "canonical_ranks": [
+    11
+  ],
+  "maximum_rank_spectrum_disagreement": 2.8421709430404007e-13,
+  "maximum_canonical_map_error": 2.220446049250313e-16,
+  "geometry_reconstructions": [
+    {
+      "design": "U1_N64",
+      "projection_maxabs": 0.0,
+      "scalar_extraction_maxabs": 0.0,
+      "full_canonical_map_maxabs": 1.6653345369377348e-16,
+      "primitive_to_tensor_maxabs": 0.0
+    },
+    {
+      "design": "U1_N96",
+      "projection_maxabs": 0.0,
+      "scalar_extraction_maxabs": 0.0,
+      "full_canonical_map_maxabs": 1.6653345369377348e-16,
+      "primitive_to_tensor_maxabs": 0.0
+    },
+    {
+      "design": "U2_N64",
+      "projection_maxabs": 0.0,
+      "scalar_extraction_maxabs": 0.0,
+      "full_canonical_map_maxabs": 2.220446049250313e-16,
+      "primitive_to_tensor_maxabs": 0.0
+    },
+    {
+      "design": "U2_N96",
+      "projection_maxabs": 0.0,
+      "scalar_extraction_maxabs": 0.0,
+      "full_canonical_map_maxabs": 2.220446049250313e-16,
+      "primitive_to_tensor_maxabs": 0.0
+    }
+  ],
+  "IBP_components_recalculated": 192,
+  "maximum_IBP_mean": 1.734723475976807e-18,
+  "maximum_IBP_pointwise_value": 1.1049433450833617,
+  "raw_caches_recalculated": 8,
+  "task_seconds": 56.97627079999074,
+  "cumulative_seconds": 778.2625008002343,
+  "remaining_seconds": 121.7374991997657,
+  "ledger_prefix_preserved": true,
+  "imports": {
+    "geometry/band_jets.py": [
+      "numpy",
+      "projectors"
+    ],
+    "validation/structural_identifiability.py": [
+      "numpy",
+      "scipy.linalg"
+    ],
+    "validation/ibp_equivalence.py": [
+      "numpy"
+    ],
+    "benchmarks/ulrich_nlhe/identifiability_grammar.py": [
+      "numpy",
+      "qgeom.observables.tensor_projection"
+    ],
+    "benchmarks/ulrich_nlhe/identifiability_run.py": [
+      "csv",
+      "datetime",
+      "hashlib",
+      "json",
+      "os",
+      "pathlib",
+      "sys",
+      "traceback",
+      "unittest",
+      "numpy",
+      "qgeom.core.model",
+      "qgeom.core.bands",
+      "qgeom.geometry.band_jets",
+      "qgeom.geometry.projectors",
+      "qgeom.validation.freeze",
+      "qgeom.validation.provenance",
+      "qgeom.validation.structural_identifiability",
+      "qgeom.validation.ibp_equivalence",
+      "qgeom.observables.tensor_projection",
+      "models",
+      "identifiability_grammar"
+    ]
+  },
+  "limits": "Audit of saved arrays and source only; no new Kubo labels, Hamiltonian eigensolves, source-physics experiments, response fitting, or local test-suite execution. Historical protected output hashes outside this packet were not independently checked.",
+  "prospectively_added_batch_driver_verified": true,
+  "grammar_freeze_sha256_verified": true
+}

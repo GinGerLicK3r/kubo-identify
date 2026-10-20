@@ -1,0 +1,284 @@
+{
+  "task_id": "ULRICH_NLHE_T003",
+  "version": "1.0",
+  "status": "INCONCLUSIVE_INTEGRATED_SIGNAL",
+  "checkpoint_accepted": false,
+  "tests_passed": 7,
+  "pipeline_checks_passed": 178,
+  "spot_residuals": 16,
+  "numerical_cases_passed": 4,
+  "resolved_nonzero_cases": 0,
+  "required_resolved_cases": 1,
+  "new_grid_cases": 24,
+  "historical_grid_cases_reused": 8,
+  "maximum_full_tensor_spot_absolute_error": 8.673617379884035e-19,
+  "maximum_full_tensor_spot_relative_error": 1.8479406556947206e-16,
+  "maximum_mean_projection_absolute_error": 3.5605199344423966e-16,
+  "minimum_gap": 2.8800000000000003,
+  "all_new_arrays_finite": true,
+  "physics_check_failures": 0,
+  "repairs_used": 0,
+  "scientific_test_seconds": 6.42045400000643,
+  "task_limit_seconds": 125,
+  "scientific_commands": 8,
+  "project_cumulative_seconds": 721.2862300002436,
+  "project_ceiling_seconds": 900,
+  "project_remaining_seconds": 178.71376999975644,
+  "case_classifications": [
+    {
+      "model": "U1",
+      "mu": -2.9,
+      "classification": "CONVERGED_CANCELLATION_DOMINATED",
+      "complete": true,
+      "missing": [],
+      "sequence": [
+        {
+          "N": 32,
+          "mean": -0.006620068442089974,
+          "rms": 1.3143427378553014
+        },
+        {
+          "N": 48,
+          "mean": -0.004820519914040866,
+          "rms": 1.3349442736399717
+        },
+        {
+          "N": 64,
+          "mean": -0.004714789998529647,
+          "rms": 1.33939858471652
+        },
+        {
+          "N": 96,
+          "mean": -0.004714244377354564,
+          "rms": 1.3395299981767557
+        },
+        {
+          "N": 128,
+          "mean": -0.004714247055015297,
+          "rms": 1.3395293529306955
+        }
+      ],
+      "I64": -0.004714789998529647,
+      "I96": -0.004714244377354564,
+      "I96_shift": -0.004714245183745521,
+      "I128": -0.004714247055015297,
+      "R128": 1.3395293529306955,
+      "epsilon": 0.0013395293529306956,
+      "drift_128_96": 2.677660733765852e-09,
+      "shift_drift": 8.06390957480696e-10,
+      "drift_96_64": 5.456211750829582e-07,
+      "drift_64_48": 0.0001057299155112195,
+      "adjacent_absolute_changes": [
+        0.0017995485280491077,
+        0.0001057299155112195,
+        5.456211750829582e-07,
+        2.677660733765852e-09
+      ],
+      "change_ratios": [
+        0.058753578391043115,
+        0.005160518406212664,
+        0.0049075454840232895
+      ],
+      "unshifted_passed": true,
+      "shifted_passed": true,
+      "numerical_gates_passed": true,
+      "resolved_nonzero": false,
+      "signal_interpretation": "CANCELLATION_DOMINATED",
+      "sign_stable": true,
+      "earlier_sign_disagreement": false
+    },
+    {
+      "model": "U1",
+      "mu": -3.35,
+      "classification": "CONVERGED_CANCELLATION_DOMINATED",
+      "complete": true,
+      "missing": [],
+      "sequence": [
+        {
+          "N": 32,
+          "mean": -0.009801383987914466,
+          "rms": 2.3250465561171456
+        },
+        {
+          "N": 48,
+          "mean": -0.003911499187758744,
+          "rms": 2.369997538800774
+        },
+        {
+          "N": 64,
+          "mean": -0.0038157458238617555,
+          "rms": 2.3692947151961516
+        },
+        {
+          "N": 96,
+          "mean": -0.0037935094593274663,
+          "rms": 2.369228233174564
+        },
+        {
+          "N": 128,
+          "mean": -0.003793631125920228,
+          "rms": 2.3692265128618195
+        }
+      ],
+      "I64": -0.0038157458238617555,
+      "I96": -0.0037935094593274663,
+      "I96_shift": -0.0037937515106123876,
+      "I128": -0.003793631125920228,
+      "R128": 2.3692265128618195,
+      "epsilon": 0.0023692265128618197,
+      "drift_128_96": 1.2166659276151987e-07,
+      "shift_drift": 2.420512849213123e-07,
+      "drift_96_64": 2.223636453428917e-05,
+      "drift_64_48": 9.575336389698857e-05,
+      "adjacent_absolute_changes": [
+        0.005889884800155722,
+        9.575336389698857e-05,
+        2.223636453428917e-05,
+        1.2166659276151987e-07
+      ],
+      "change_ratios": [
+        0.016257255811600417,
+        0.2322254135970726,
+        0.005471514580268109
+      ],
+      "unshifted_passed": true,
+      "shifted_passed": true,
+      "numerical_gates_passed": true,
+      "resolved_nonzero": false,
+      "signal_interpretation": "CANCELLATION_DOMINATED",
+      "sign_stable": true,
+      "earlier_sign_disagreement": false
+    },
+    {
+      "model": "U2",
+      "mu": -3.05,
+      "classification": "CONVERGED_CANCELLATION_DOMINATED",
+      "complete": true,
+      "missing": [],
+      "sequence": [
+        {
+          "N": 32,
+          "mean": -0.003335772394815653,
+          "rms": 2.4348167942175674
+        },
+        {
+          "N": 48,
+          "mean": 0.00024401070628164248,
+          "rms": 2.48826943669199
+        },
+        {
+          "N": 64,
+          "mean": 2.067745920197872e-05,
+          "rms": 2.4810972589090703
+        },
+        {
+          "N": 96,
+          "mean": 3.052601827307735e-05,
+          "rms": 2.4815178904603807
+        },
+        {
+          "N": 128,
+          "mean": 3.0505589588766813e-05,
+          "rms": 2.4815149951253406
+        }
+      ],
+      "I64": 2.067745920197872e-05,
+      "I96": 3.052601827307735e-05,
+      "I96_shift": 3.052445071294627e-05,
+      "I128": 3.0505589588766813e-05,
+      "R128": 2.4815149951253406,
+      "epsilon": 0.002481514995125341,
+      "drift_128_96": 2.0428684310539347e-08,
+      "shift_drift": 1.5675601310836127e-09,
+      "drift_96_64": 9.848559071098631e-06,
+      "drift_64_48": 0.00022333324707966376,
+      "adjacent_absolute_changes": [
+        0.0035797831010972955,
+        0.00022333324707966376,
+        9.848559071098631e-06,
+        2.0428684310539347e-08
+      ],
+      "change_ratios": [
+        0.062387368388661976,
+        0.04409804272261181,
+        0.0020742815434279032
+      ],
+      "unshifted_passed": true,
+      "shifted_passed": true,
+      "numerical_gates_passed": true,
+      "resolved_nonzero": false,
+      "signal_interpretation": "CANCELLATION_DOMINATED",
+      "sign_stable": true,
+      "earlier_sign_disagreement": true
+    },
+    {
+      "model": "U2",
+      "mu": -3.5,
+      "classification": "CONVERGED_CANCELLATION_DOMINATED",
+      "complete": true,
+      "missing": [],
+      "sequence": [
+        {
+          "N": 32,
+          "mean": 0.0018018723072403178,
+          "rms": 1.811683930240826
+        },
+        {
+          "N": 48,
+          "mean": 0.0029660179643609267,
+          "rms": 1.8084276987857961
+        },
+        {
+          "N": 64,
+          "mean": 0.0030143084843663893,
+          "rms": 1.8070503310721087
+        },
+        {
+          "N": 96,
+          "mean": 0.003010997268525927,
+          "rms": 1.807207213887697
+        },
+        {
+          "N": 128,
+          "mean": 0.0030109993236304864,
+          "rms": 1.8072074021533675
+        }
+      ],
+      "I64": 0.0030143084843663893,
+      "I96": 0.003010997268525927,
+      "I96_shift": 0.003010997252452352,
+      "I128": 0.0030109993236304864,
+      "R128": 1.8072074021533675,
+      "epsilon": 0.0018072074021533676,
+      "drift_128_96": 2.0551045596187145e-09,
+      "shift_drift": 1.607357476285376e-11,
+      "drift_96_64": 3.311215840462456e-06,
+      "drift_64_48": 4.829052000546261e-05,
+      "adjacent_absolute_changes": [
+        0.001164145657120609,
+        4.829052000546261e-05,
+        3.311215840462456e-06,
+        2.0551045596187145e-09
+      ],
+      "change_ratios": [
+        0.04148151024752702,
+        0.06856865157152774,
+        0.0006206495313611726
+      ],
+      "unshifted_passed": true,
+      "shifted_passed": true,
+      "numerical_gates_passed": true,
+      "resolved_nonzero": false,
+      "signal_interpretation": "CANCELLATION_DOMINATED",
+      "sign_stable": true,
+      "earlier_sign_disagreement": false
+    }
+  ],
+  "geometric_expression_claimed": false,
+  "normalization": "provisional_S8_unit_integral",
+  "finite_temperature_validated": false,
+  "optional_UI_executed": false,
+  "new_final_holdouts": [],
+  "next_task_authorized": false,
+  "github_push_performed": false
+}

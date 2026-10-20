@@ -1,0 +1,25 @@
+{
+  "input_archive": {
+    "name": "ULRICH_NLHE_T005_return.zip",
+    "sha256": "b195647ece629d04e5835a97a3ca9317048c7d94c1f2a7807ae9366ca4e90a3c"
+  },
+  "paths_are_archive_relative_not_live_repo_paths": true,
+  "required_files": {
+    "T004_inputs/local_jets.npz": "3d65c51b8a419b207bb8ad1c055c5079742226c6b778726ff97066912d8b85e0",
+    "T004_inputs/local_jet_candidates_h0.001.npz": "e52afde8555464561d209a88b10e4d8ab04f87d2f8bc179d352075b822b9ff4a",
+    "T004_inputs/local_jet_candidates_h0.0005.npz": "9b841cd094ebc6035fb62602091ce96cf50882169870f3a6489ab3155cb758a3",
+    "T004_inputs/canonical_basis_mapping.json": "2bc2e2b8b71296321bd219c2f95df3cb28eeafc27180b726e4c876c9481d72bb",
+    "features.npz": "b0041c4194318608ac30521711a32d40e417adfb4dca0157d3f41069f3f9b1bb",
+    "T005_DESIGN_FREEZE.json": "79876314dd6270a96da4417e0da340cf980dc345c6c987e88e57ad15a7826bf4",
+    "T005_COEFFICIENT_FREEZE.json": "38532b7a2f052451e3bb11cb7a72ab1501960e0090ceb4b6c1c185f307d59565",
+    "REPAIR_01_FREEZE.json": "a0616e91fecca61801c3c512f4c41acf469dfad9349d9332b13aa204460b5b20",
+    "summary_metrics.json": "4f63e4092063c69fe6892bc91dea0215e8a570401d95bb194697e77a42ec962a"
+  },
+  "protected_effective_sources": {
+    "src/qgeom/observables/nonlinear_dc.py": "386d06b82c3e7a856c54cd2c07cf386850135b8d2607a090ac3b0f33ce902df3",
+    "src/qgeom/observables/tensor_projection.py": "ad2130f0c8a763abf5c570d8b4301f11afed22337ebb2e8d01bcc4c009d939fe",
+    "src/qgeom/discovery/tomography.py": "ca8209106fd6f4c947f88a55df59c69c14d824a494b52f6f2247a933f76de3b2",
+    "src/qgeom/geometry/band_jets.py": "2d44c36b3b8c887da01388a457bfa1627f02c1b8c581daf661884fdeff00769d",
+    "src/qgeom/benchmarks/ulrich_nlhe/identifiability_grammar.py": "1147c654b9a85828695d491993d1c248cfc0c55694d6fc2210896467339abf46"
+  }
+}

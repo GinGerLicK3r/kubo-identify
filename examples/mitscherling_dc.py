@@ -1,7 +1,5 @@
-"""Sixteen local labels, not a Brillouin-zone integration or research rerun."""
-from qgeom.benchmarks.mitscherling_dc.run import smoke
+"""Small dc API example; see qgeom.demos for the implementation."""
+from qgeom.__main__ import main
 
-
-if __name__=='__main__':
-    data,result=smoke()
-    print({'accepted':result.accepted,'coefficients':result.coefficients.tolist(),'checks':result.checks})
+if __name__ == "__main__":
+    raise SystemExit(main(["demo", "dc"]))

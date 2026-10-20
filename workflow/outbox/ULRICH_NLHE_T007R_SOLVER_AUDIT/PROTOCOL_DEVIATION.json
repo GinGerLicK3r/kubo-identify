@@ -1,0 +1,14 @@
+{
+  "task_id": "ULRICH_NLHE_T007R_SOLVER_AUDIT",
+  "kind": "control_batch_continued_after_required_control_failure",
+  "trigger": "B S2 recurrence reconstruction 4.146605218086191e-10 exceeded frozen 1e-10",
+  "subsequent_work": "B S3 synthetic control executed in the same predeclared batch",
+  "subsequent_fit_seconds": 0.008817699970677495,
+  "physical_fits_after_failure": 0,
+  "budget_fully_accounted": true,
+  "settings_changed": false,
+  "repair": "Immediate break after first failed B control, added after execution; not rerun because failure closes task and six-fit cap is consumed",
+  "new_scientific_runs_after_failure": 0,
+  "repair_cycles_consumed": 1,
+  "scientific_failure_not_repaired": true
+}

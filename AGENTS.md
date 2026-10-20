@@ -1,4 +1,333 @@
+## Authorized repository cleanup and GitHub update
+
+The cleanup is verified: 28 core tests and five examples passed, using 11.730814399954397 accounted seconds. See workflow/outbox/QGEOM_CODE_CLEANUP/report.md. The experimental solver and all earlier scientific task states remain unchanged. Current numerical work is closed; reuse these checks. Large duplicate return archives remain local and are indexed in workflow/ARTIFACT_INDEX.json; the Git update includes source and compact reports.
+
+The user requested a code summary, simplification, working core examples and a GitHub push, then clarified that the experimental stabilized solver and its T007R failure must be preserved. QGEOM_CODE_CLEANUP is a separate maintenance task; it does not reopen any scientific ticket. Use current_code_cleanup_task and the accounted runner, up to 30 seconds total / 15 per command within the unchanged 900-second cumulative ceiling. Preserve existing scientific task states, archived outbox bytes and failure evidence. Push the existing feature/two-band-workflow branch without force or merge. No new experiment, reserved-data access or experimental solver repair is authorized.
+
+## Subsequently authorized ULRICH_NLHE_T007R solver audit
+
+T007R is closed as NUMERICAL_IMPLEMENTATION_INCONCLUSIVE: S2 recurrence reconstruction failed (4.146605218086191e-10 > 1e-10); zero real-table fits ran. Six synthetic attempts consumed 6.681132300000172 seconds. Preserve the extra S3 continuation and untested fail-fast repair in the return. No remaining allowance is available for automatic continuation.
+
+The user supplied ULRICH_NLHE_T007R_SOLVER_AUDIT_HANDOFF.zip and authorized implementation only. Read current_ulrich_solver_audit_task in live state. The cap is 30 additional accounted seconds, 15 per command, two threads, one worker, one repair; project ceiling remains 900. Use run_framework_checks.py with --task ULRICH_NLHE_T007R_SOLVER_AUDIT. Use only the frozen TRAIN shortlist and six prescribed synthetic controls. Preserve T007 and all previous failures. No new physics, reserved points, constant recognition, agents, installs, commit/push or next task. Stop after the return.
+
 # Canonical machine learning program
+
+## Subsequently authorized Ulrich data-only symbolic search
+
+Wen forwarded ULRICH_NLHE_T007_SYMBOLIC_HANDOFF.zip and requested implementation.
+Only T007 v1.0 is authorized. Read its inbox, live state and append-only ledger.
+T006 has scoped coefficient-table acceptance; preserve all prior results/failures.
+Use IDs 0..95 for independent channel fits, 96..127 for exposed development only.
+IDs 128..159 remain parameter-only: no responses, geometry, coefficient targets,
+model predictions or diagnostics. Use the existing rational solver and AST, the
+frozen 71-pair schedule, complete degree tiers, explicit 41x41 center/gap screen,
+training-only zero proposals and the original strict quality/stability gates.
+No joint channel fit, source formula, new Kubo/geometry/tomography, neural/spline
+training, final test, installs, subagents, commit or push. Use the T007 accounted
+runner: 45 scientific/test seconds, 20 per command, two threads, one worker,
+one diagnosed repair, unchanged 900-second cumulative ceiling. Return partial
+results if bounded search fails. Package ULRICH_NLHE_T007_return.zip <=10 MiB,
+retain <=25 MiB new task-local data, then stop. No next stage is authorized.
+
+T007 completed PARTIAL_CANDIDATES: G3/G6[-]/G6[+] pass numerical-zero criteria,
+but all eight nonzero searches exhausted 71 pairs without a valid expression.
+All 568 degree pairs, 71 rank/condition rejections and partial ASTs are retained.
+No response assembly or global candidate freeze exists; all 32 reserved spectra
+remain unpredicted and unevaluated. No new physics or coefficient tomography.
+One optional-recognition eligibility guard was repaired after eight rejected
+diagnostic-model proposals; no proposal was adopted and no search was repeated.
+Nine unique tests passed, eleven executions; the repair verification command
+timed out after passing results were saved. Preserve its FAILED ledger record.
+Task 16.542617300001/45 seconds; cumulative 856.400880900137/900. Read
+docs/ULRICH_NLHE_SYMBOLIC_SEARCH.md, current_ulrich_symbolic_task and the return.
+Prior states/failures remain unchanged. Stop for review. No next task or push.
+
+## Subsequently authorized Ulrich spectral coefficient table
+
+Wen forwarded ULRICH_NLHE_T006_SPECTRAL_TABLE_HANDOFF.zip and requested
+implementation on 2026-10-19. Only ULRICH_NLHE_T006 v1.0 is authorized.
+Read the inbox, live state and append-only ledger. T005 has scoped online
+acceptance; preserve its local outcome, T004 underdetermination, T003 signal
+status and all failures. Reuse the first T004 64-probe bank and cached T005
+Richardson features through the prescribed affine transformation. Independently
+check exactly 12 transformed probes at nine geometry locations before responses.
+Freeze 160 Sobol parameter rows: 96 future-function training, 32 development,
+32 reserved spectral finals UNEVALUATED. Measure at most the first 128 rows,
+in batches <=4, with per-row calibration/coefficients freeze/transfer/withheld
+stage gates. Keep all 11 channels and use unchanged raw/projector/tomography APIs.
+Use --task ULRICH_NLHE_T006: 60 scientific/test seconds, 30 per command, 900
+cumulative ceiling, two threads, one worker, one diagnosed repair. Caps: 49152
+production scalar components, 72 eigenbasis controls, 408 small solves. Stop
+at the first decisive primary failure. No functions, symbolic/neural/spline
+fits, fresh BZ grids, reserved spectral responses, source answer, installs,
+subagents, commit or push. Return ULRICH_NLHE_T006_return.zip <=10 MiB,
+new task-local data target <=25 MiB, preserve partial/failure data, then stop.
+
+T006 completed COEFFICIENT_TABLE_READY. The 128 spectra (96 future-function
+training, 32 development) pass every primary gate; worst response-withheld
+relative L2 2.32522767122e-12, below 1e-8. All 32 reserved spectra
+remain parameter-only UNEVALUATED. Six tests and 3180 pipeline checks passed.
+All eight unextrapolated diagnostic calibration failures are preserved.
+Counts: 49152 raw scalar components, 72 eigenbasis controls, 408 solves and
+108 geometry locations. No repair; one prospectively hashed execution driver
+omitted duplicate array packing, preserving all per-spectrum gates and data.
+Task 58.081303399988/60 seconds; cumulative 839.858263600136/900.
+Read docs/ULRICH_NLHE_SPECTRAL_TABLE.md and current_ulrich_spectral_table_task.
+No coefficient-function fitting, symbolic search or neural training occurred.
+T003/T004/T005 results, normalization caveats and prior failures are unchanged.
+Measured responses are now exposed; these are known-geometry controls, not new
+geometry-family final tests. Stop for review. No next task or push authorized.
+
+## Subsequently authorized Ulrich fixed-spectrum response-span test
+
+Wen forwarded ULRICH_NLHE_T004_REVIEW_AND_T005_HANDOFF.zip and requested
+implementation on 2026-10-19. Only ULRICH_NLHE_T005 v1.0 is authorized.
+The scoped online review accepts the T004 audit while preserving its local
+UNDERDETERMINED_BASIS outcome and T003 INCONCLUSIVE_INTEGRATED_SIGNAL.
+Read the T005 inbox, live state and append-only ledger. Reuse exact T004 jets,
+canonical map and both cached feature steps. Freeze design before raw labels;
+calibrate only indices 0..31, freeze coefficients, pass x;yy transfer, then open
+response-withheld indices 32..63. Primary features are the prescribed Richardson
+combination; diagnostic backends cannot replace it. Use existing raw evaluator,
+projector and generic tomography; preserve all earlier scientific source.
+Use --task ULRICH_NLHE_T005: 60 scientific/test seconds, 30 per command,
+900 cumulative ceiling, two CPU threads, one worker, one diagnosed repair.
+Caps: 192 production probes, 1152 scalar components, 54 eigenbasis checks,
+27 coefficient solves. Stop on failed scientific gates; no settings changes,
+new geometry/BZ grids, source answer, spectral learning, symbolic search,
+installs, subagents, commit, push or next task. Return ULRICH_NLHE_T005_return.zip
+(target <=10 MiB) with failures, exposures and cumulative accounting. Stop.
+
+T005 completed RESPONSE_SPAN_SUPPORTED on the fixed three spectra. Worst
+response-withheld relative L2 2.10947490666e-12, below 1e-8;
+primary calibration, subset and x;yy transfer gates passed. Both unextrapolated
+diagnostic backends miss the calibration accuracy target; preserve their failures.
+Seven unique tests passed after one temporary-directory fixture repair; original
+failed test/STOP and immutable design/source snapshot remain. Counts: 192 jets,
+1152 production scalar components, 54 eigenbasis checks, 27 solves, two synthetic
+raw checks, no new geometry. All local jet responses are now exposed, not fresh
+tests after tuning. Task 3.514459399914/60 seconds; cumulative 781.776960200148/900.
+Read docs/ULRICH_NLHE_RESPONSE_SPAN.md and current_ulrich_response_span_task.
+T003 and T004 local statuses remain unchanged. No spectral-function learning,
+symbolic search, additional task, commit or push is authorized. Stop for review.
+
+## Subsequently authorized Ulrich structural identifiability
+
+Wen supplied ULRICH_NLHE_T004_IDENTIFIABILITY_HANDOFF.zip and explicitly replied
+"Implement T004" on 2026-10-19. Only T004 v1.0 is authorized: freeze the exact
+19 tensor templates, independent projector geometry, fixed-spectrum geometry-only
+jets and six smooth periodic IBP fields before rank evaluation. Reuse all eight
+T003 N64/N96 raw label caches; zero new Kubo evaluations, coefficient fits,
+tomography solves, symbolic work, source-answer comparison or fresh holdouts.
+Compute geometry only once for each U1/U2 N64/N96 pair, independently of mu.
+Read the T004 inbox, live state and append-only ledger. Use the accounted runner
+--task ULRICH_NLHE_T004: 70 seconds task, 25 per command, 900 cumulative ceiling,
+two threads, one worker, at most two diagnosed repairs. No installs, agents or
+GitHub push. Preserve T003's INCONCLUSIVE_INTEGRATED_SIGNAL decision. Stop on
+essential geometry failure, preserve all data, and return ULRICH_NLHE_T004_return.zip.
+
+T004 completed UNDERDETERMINED_BASIS: all fixed designs have rank 11/19, with
+eight pointwise tensor-algebra relations and a canonical map retained. Five
+tests and 311 checks passed, including geometry and six periodic IBP fields.
+The reduced span is structurally plausible; Kubo response coverage is untested.
+Eight T003 caches reused, zero new Kubo labels or coefficient fits. T003's
+INCONCLUSIVE_INTEGRATED_SIGNAL remains unchanged. No numerical repair; one
+prospective execution batching adjustment, no settings change. Task use
+56.976270799991/70 seconds; cumulative 778.262500800234/900. Read
+docs/ULRICH_NLHE_IDENTIFIABILITY.md, current_ulrich_identifiability_task and the
+return packet. Preserve all earlier evidence. No next task or push authorized.
+
+## Subsequently authorized Ulrich BZ convergence
+
+Wen supplied ULRICH_NLHE_T003_BZ_CONVERGENCE_HANDOFF.zip on 2026-10-19 and
+requested execution. Only ULRICH_NLHE_T003 v1.0 is authorized: reuse unchanged
+T001 raw physics, T002 projector and exact exposed U1/U2 models/mu at T=0,
+Gamma=.18. Freeze before new samples; evaluate N32/48/64/96/128 and half-cell
+shifted N96 only. Reuse N12/N20 evidence; no new final holdouts, geometry,
+fitting, symbolic search, finite-T repair, parameter/threshold tuning, installs,
+agents, push or merge. Read the new inbox and current_ulrich_bz_task.
+Use the accounted runner --task ULRICH_NLHE_T003: 125 seconds task, 35 per
+command, 900 cumulative ceiling, two threads, one worker, two diagnosed repairs.
+Preserve successful chunks and failures. Reconcile stale top-level workflow
+pointers prospectively with history, without altering previous snapshots.
+Return ULRICH_NLHE_T003_return.zip with per-case convergence and cancellation
+classifications, preserved normalization caveats and updated accounting. Stop.
+
+T003 completed INCONCLUSIVE_INTEGRATED_SIGNAL. All four cases passed both
+quadrature gates and have stable N64/N96/N128 signs, but all four are
+CONVERGED_CANCELLATION_DOMINATED under the unchanged abs(I128)>5*epsilon rule.
+Seven tests and 178 pipeline checks passed; all 24 new grid cases completed.
+No repair or parameter/threshold tuning occurred. Preserve the negative signal
+decision and all coarse sign flips. Task use 6.420454000006 seconds;
+cumulative 721.286230000244/900. Top-level active/latest-return/status pointers
+are reconciled with recorded history. Read docs/ULRICH_NLHE_BZ_CONVERGENCE.md,
+current_ulrich_bz_task and the return. No next task, geometry or push authorized.
+
+## Subsequently authorized Ulrich Hall projection and chat continuation
+
+Wen supplied ULRICH_NLHE_T002_HALL_PROJECTION_HANDOFF.zip and requested
+implementation in this chat and canonical repository, recovering work from
+"Review course schedule and files". The three completed QCNM/QCNM revision/
+Ulrich T001 packets already match byte-for-byte here. T002 had preflight and
+two unexecuted staged drafts only; preserve their recovered originals.
+Only ULRICH_NLHE_T002 v1.0 is now authorized. Read its inbox and
+current_ulrich_hall_task. Reuse T001's unchanged T=0 raw matrix backend, model
+parameters and cached y;xx grid labels; add the generic quadratic-tensor
+Ohmic/Hall projector and the prescribed complete-tensor calibration controls.
+Freeze seeds, fields, points and gates before response evaluation. Use
+--task ULRICH_NLHE_T002: 100 scientific/test seconds, 30 per command, two
+threads, one worker, two diagnosed repairs, cumulative ceiling unchanged at 900.
+Stop on a failed correctness gate. No finite-T repair, larger mesh sweep,
+geometric answer lookup, tomography, fitting, symbolic search, new holdout,
+dependency install, subagent, next task, GitHub push or merge. Earlier QCNM
+gates remain closed. Preserve all prior evidence and report inherited
+normalization and BZ-convergence limitations. Package the return and stop.
+
+ULRICH_NLHE_T002 completed READY_FOR_REVIEW. Six unique tests (seven executions
+including one isolated mutation-test repair) and 765 pipeline checks passed.
+The complete raw/Ohmic/Hall tensor is saved for eleven fixed conditions. All
+T001 y;xx grid labels were reused exactly. The missing-exchange test was repaired
+to retain the full contact; preserve its original compound mutation, original
+source/freeze and the separate REPAIR_01_FREEZE.json. No response rerun occurred.
+Hall means change sign between N12 and N20 in all four active U1/U2 conditions;
+no BZ convergence is established. Finite-T and normalization limitations remain.
+U1/U2/UI remain exposed calibration only. Task use is 4.430609200033359 seconds;
+cumulative use is 714.8657760002371/900, with one repair. Read
+docs/ULRICH_NLHE_HALL_PROJECTION.md and the T002 return. No next task or push
+is authorized; retain the recovered other-chat drafts and closed QCNM gates.
+
+## Subsequently authorized independent symbolic discovery
+
+Wen supplied OPTICAL_SYMBOLIC_T001_HANDOFF.zip and requested implementation.
+Only OPTICAL_SYMBOLIC_T001 v1.0 is authorized. Read the nested supplied inbox
+ticket, configs/OPTICAL_SYMBOLIC_T001.json and current_optical_symbolic_task.
+Independently search the two measured coefficient tables using generic raw-variable
+arithmetic trees and total-degree rational reconstruction. Reuse the hash-verified
+736 TRAIN and 128 exposed DEVELOPMENT rows. Do not use a source-answer function.
+Only an immutable discovery freeze with BOTH coefficients passing opens the
+original T002R reserved spectral, independent-jet and periodic stages in order.
+Use --task OPTICAL_SYMBOLIC_T001: 110 scientific/test seconds, 30 per command,
+two threads, one worker, one repair, unchanged cumulative ceiling 900 seconds.
+Preserve all prior STOPs, evidence and accounting. No installs, subagents, automatic
+GitHub push, other task or analytical proof. Package the return and stop.
+
+OPTICAL_SYMBOLIC_T001 completed READY_FOR_REVIEW. Independent raw-variable
+rational searches identified C_L and C_H candidates with degrees (3,4); the
+two 12000-expression tree searches found no passing candidate. All 13 generic
+tests and four post-freeze preservation smokes passed. Both formulas were frozen
+before the 96 spectral, 24 independent-jet and OPT_F1/OPT_F2 tests. All 260
+prospective response blocks passed 1e-6; periodic worst error is 7.80818e-10.
+Those reserved datasets/families are now exposed and cannot be reused as fresh
+tests after tuning. The formulas are fixed-eta numerically tested candidates,
+not exact identities; bounded rational recognition retained approximate constants.
+Read docs/OPTICAL_SYMBOLIC_DISCOVERY.md and the symbolic return. Consumption:
+45.916013800073415 seconds; cumulative 708.8632171001938/900. Preserve old STOPs,
+the discovery freeze and all rejected candidates. No next task or push authorized.
+
+## Subsequently authorized optical method development
+
+Wen forwarded OPTICAL_T003_METHOD_DEV_HANDOFF.zip on 2026-10-18 and requested
+implementation, authorizing OPTICAL_T003_METHOD_DEV v1.0 only. Read its inbox
+ticket and current_optical_method_task. This is exposed-data method development:
+fit the 8 prescribed positive-denominator rational and 6 Shepard Hall candidates
+using the saved 736 TRAIN rows; compare on the already exposed 128 DEVELOPMENT
+rows and unchanged saved spline baselines. Zero new Kubo/geometry/Hamiltonian
+evaluations are permitted. Preserve all old STOPs and reserved exposure status.
+Use --task OPTICAL_T003_METHOD_DEV in the accounted runner: 75 total seconds,
+30 per command, two threads, one worker, at most two implementation repairs;
+cumulative ceiling stays 900. A promising method is development evidence only,
+never authorization to open sealed tests. No source answer, new data, symbolic
+step, dependency install, subagents, GitHub push or merge. Package and stop.
+
+OPTICAL_T003_METHOD_DEV completed and FAILED its exposed-development targets.
+All 14 candidates and 16 rational weighted solves completed; 10 synthetic and
+integrity tests passed. Best new Hall candidate A2/LOG_FIXED_SIGN/ridge=1e-6
+has max response error 8.0293321902% and RMS 1.7976623133%, worse than the
+unchanged spline baseline (2.1349575326% max). No method was nominated.
+Only the two allowlisted exposed NPZ datasets were used; zero Kubo or fresh
+Hamiltonian evaluations occurred. All reserved tests remain sealed. Preserve
+the STOP and every candidate, including large errors. Task use was
+12.540964499930851 seconds; cumulative use is 662.9472033001203/900 seconds.
+Read the method-development return and docs/OPTICAL_FUNCTION_DISCOVERY.md.
+No further calculation, new method, source-answer comparison or push is authorized.
+
+## Subsequently authorized robust optical revision
+
+Wen forwarded OPTICAL_T002R_ROBUST_HANDOFF.zip on 2026-10-18 and requested
+implementation, authorizing OPTICAL_T002R v1.0 only. Read its inbox ticket and
+current_optical_robust_task in live state. This separate task preserves the T002
+STOP and all prior evidence. Reuse only its 416 TRAIN and 96 VALIDATION spectra
+as exposed training data; freeze all new splits prospectively. Keep the same raw
+observable, six channels, chart, tomography and sealed OPT_F1/OPT_F2 definitions.
+Use generic worst-case response validation over the prescribed spline path.
+The cap is 120 scientific-command seconds, 35 per command, two threads, one
+worker and one repair; cumulative ceiling remains 900. Use the accounted runner
+with --task OPTICAL_T002R. Stop at failed gates and package the return. No source
+answer, symbolic/nonlinear work, new observable, dependency install, subagents,
+GitHub push or merge is authorized. Old exposed finals are not tuning data.
+
+OPTICAL_T002R completed its fixed path and FAILED fresh validation. All nine
+generic tests and 704 new target/spectrum tomography cases passed. Six of 18
+longitudinal candidates passed; none of 18 Hall candidates passed the strict
+0.8% worst-response gate. Best Hall maximum error is 2.1349575326% (RMS
+0.3061495048%). No selection or continuous-function freeze was created. All 96
+new reserved spectra, 24 independent-jet probes and OPT_F1/OPT_F2 remain sealed.
+New training/validation data are exposed; preserve them and the scientific STOP.
+Consumption was 14.083032400056254 seconds, bringing cumulative use to
+650.4062388001895/900. Unused budget does not permit retuning or a next task.
+Read docs/OPTICAL_FUNCTION_DISCOVERY.md and the OPTICAL_T002R return.
+
+## Subsequently authorized optical functional checkpoint
+
+On 2026-10-18 Wen forwarded OPTICAL_T002_BLIND_FUNCTIONAL_HANDOFF.zip and the
+matching standalone ticket, requesting implementation and 300 more calculation
+seconds. The explicit increase changes the cumulative ceiling from 600 to 900;
+retain the ticket's tighter 75-second T002 cap, 25-second command limit, two
+threads, one worker and one repair. The consumed 588.0948704001331 seconds are
+preserved. Read current_optical_function_task and its budget authorization.
+Only OPTICAL_T002 is authorized: unchanged optical labels, all six channels,
+training-only activity, generic chart/signed-log spline path, and strictly
+stage-gated reserved tests. Use the existing accounted runner, do not rerun
+T001 or old experiments, and do not read a paper answer, change fixed settings,
+start symbolic/nonlinear work, push or merge. Stop after the return packet.
+
+OPTICAL_T002 completed its authorized execution and FAILED the fresh-jet gate.
+Read docs/OPTICAL_FUNCTION_DISCOVERY.md and its return report. All 10 generic
+tests and all tomography/validation/reserved coefficient gates passed, but
+one longitudinal fresh-bank response had relative L2 0.010472441653418518,
+above the strict 0.01 limit. The selection freeze is preserved; no continuous
+function freeze exists. All 96 spectral-final points and the eight independent
+jet probes are exposed. OPT_F1/OPT_F2 features and responses remain unopened.
+The task used 48.22833600000013 seconds; cumulative use is
+636.3232064001332/900 seconds. Preserve the scientific STOP, failed candidates,
+all earlier evidence, and accounting. No rerun, repair of this scientific
+failure, periodic evaluation, retuning, next task, push or merge is authorized.
+
+## Subsequently authorized source-restricted optical calibration
+
+On 2026-10-18 Wen supplied QGEOM_OPTICAL_T001_BLIND_LOCAL.zip and requested
+implementation, authorizing OPTICAL_T001 version 1.0 only. Read current_optical_task
+in live state and workflow/inbox/QGEOM_OPTICAL_T001_BLIND_LOCAL/. Use the existing
+accounted runner with --task OPTICAL_T001: 10 additional scientific/test seconds,
+8 seconds per command, one repair, one worker, two threads, cumulative ceiling 600.
+The new uniform interband optical tensor is a separate benchmark in this same
+framework, not a revival of the retired absorption workflow. All six prescribed
+channels remain in both calibration targets. Do not search for a paper answer,
+transfer old learned coefficients, train functions, generate fresh final tests,
+push or merge. Preserve all earlier branches/evidence and stop after the return.
+
+## Subsequently authorized Xiang calibration
+
+Wen supplied xiang2024_reorg_handoff_v2.zip on 2026-10-17 and requested
+implementation, authorizing XIANG_FF_T001 version 2.0 only. Read
+current_calibration_task in live state and the corresponding inbox ticket.
+The task adds finite-frequency linear Liouville calibration through the existing
+framework, with a 16-second scientific/test cap, 10 seconds per command, one
+repair cycle and the existing 600-second cumulative project ceiling. Use the
+existing accounted runner with --task XIANG_FF_T001; never unrestricted tests.
+Preserve all previous evidence and the Q1/DC scientific branches. Source-answer
+comparison, function fitting, new final tests, GitHub push and merge are outside
+this task. Stop after its return packet; unused time is not new authorization.
 
 ## Subsequently authorized framework reorganization
 
@@ -191,3 +520,85 @@ Framework reorganization completed locally: READY_FOR_REVIEW, 18 suite checks pl
 three small examples passed. Prior evidence is unchanged; scientific acceptance and
 exposure status are preserved. The remaining cumulative budget is recorded in live
 state. GitHub publication of this return is authorized; no next physics task is.
+
+
+## Subsequently authorized QCNM semiclassical source audit
+
+Wen forwarded QCNM_SEMICLASSICAL_T001_HANDOFF.zip on 2026-10-18 and requested
+implementation, authorizing QCNM_SEMI_T001 v1.0 only. Wen separately permitted
+restricted operator-level source lookup/download. Read its inbox ticket,
+current_qcnm_semiclassical_task and workflow/outbox/QCNM_SEMI_T001/report.md.
+
+The actual supplement was retrieved, but Gate 0 ended BLOCKED_MICROSCOPIC_MOMENT:
+the audited packet and center are B-field constructions, while the ticket requires
+an independently specified centered electric-field packet. Order completeness
+also remains unresolved. Intermediate geometric reorganizations encountered in
+the source audit are logged and quarantined; no source-final response formula
+was used to generate labels or candidates. Stages 1--4 never opened.
+
+No scientific source changes, numerical/test commands, labels, tomography,
+new holdouts, dependency installs, symbolic searches or GitHub operations occurred.
+Task scientific use is 0/90 seconds; cumulative use remains
+708.8632171001938/900. Preserve all old evidence, STOPs, budgets and exposures.
+An independently specified electric packet/center and order justification, or
+explicit revised target, is needed before resuming. Unused budget is not a new
+task authorization. No push or merge is authorized.
+
+
+## Subsequently authorized QCNM paper-route revision
+
+Wen forwarded QCNM_PAPER_ROUTE_T001R_HANDOFF.zip on 2026-10-18, authorizing
+QCNM_SEMI_T001R v1.0. This revises the prior source gate to allow SI.A magnetic
+wave packets and the SI.B mixed-field route; do not reimpose the old direct
+electric-packet prerequisite. Read its inbox ticket, current_qcnm_paper_route_task
+and workflow/outbox/QCNM_SEMI_T001R/report.md.
+
+The source was locally available and hash verified. The permitted equations,
+conditional operator algebra, RTA expansion and TR proof were recorded. Gate A
+remains BLOCKED_MICROSCOPIC_MOMENT: the stated positive EB energy shift and positive
+S28 moment correction have an unresolved signed correspondence to the source's
+delta epsilon=-m.B convention, including held-fixed center/reference variables.
+This is not a conclusion that the published physical response is false. Wen
+explicitly chose to keep the numerical gate closed rather than implement literal
+S28 as a flagged sector. No numerical/source-label implementation is authorized
+by unused budget; resolve the operator/energy mapping at scientific review first.
+
+No scientific source, tests, old returns, old QCNM task field, frozen evidence,
+holdouts or cumulative budget values changed. Task use 0/45 seconds; cumulative
+708.8632171001938/900. Ledger unchanged. Source-assisted exposure is logged;
+historical source blindness and full physical quadratic magnetization are not
+claimed. No dependency installation, subagent, source-final comparison, fitting,
+symbolic search, next task, push or merge was performed or authorized.
+
+
+## Subsequently authorized Ulrich nonlinear DC Kubo calibration
+
+Wen forwarded ULRICH_NLHE_KUBO_T001_HANDOFF.zip and explicitly answered
+"Implement the handoff" on 2026-10-18. Only ULRICH_NLHE_KUBO_T001 v1.0 is
+authorized. Read its inbox, configs/ULRICH_NLHE_KUBO_T001.json,
+current_ulrich_nlhe_task, docs/ULRICH_NLHE_SOURCE_NORMALIZATION.md and the
+pre-numerical design freeze. The provisional S8 unit-integral spectral density
+is explicit; the printed main/S1 pi^2 discrepancy is not silently rescaled.
+Keep the source's ordered full matrix trace, input exchange and Hessian contact.
+No geometric answer, fitting, lifetime expansion, new final holdouts or old
+physics replay. Use --task ULRICH_NLHE_KUBO_T001 in the existing accounted
+runner: 60 additional scientific/test seconds, 20 per command, two CPU threads,
+one worker, at most two diagnosed repairs, cumulative ceiling unchanged at 900.
+No installs, subagents, GPU/cloud, next task, push or merge. Preserve all prior
+QCNM/optical/Xiang/Mitscherling/Q1 evidence and budgets. Stop and package on a
+failed correctness gate; finite-T convergence may instead remain an explicit
+optional limitation. Local numerical completion is not scientific acceptance.
+
+
+ULRICH_NLHE_KUBO_T001 completed READY_FOR_REVIEW for T=0 matrix-label correctness
+only: ten focused tests and the prescribed 11 zero-T grid rows completed;
+worst raw/eigenbasis spot relative error 1.29439e-14.
+The provisional S8 normalization is explicit. Finite-T GL96 versus GL128 FAILED
+convergence (relative 0.662069); finite-T is unvalidated, and
+N12/N20 BZ averages are mesh sensitive rather than converged. Preserve every
+negative result and all old evidence. Task use 1.571949700010s;
+cumulative 710.435166800204/900. Read docs/ULRICH_NLHE_KUBO.md
+and its immutable return. U1/U2/UI are exposed calibration models, never fresh
+final tests. No numerical rerun, next task, fitting, final-answer comparison,
+push or merge is authorized by unused budget. The separate QCNM gates remain
+closed and unchanged.

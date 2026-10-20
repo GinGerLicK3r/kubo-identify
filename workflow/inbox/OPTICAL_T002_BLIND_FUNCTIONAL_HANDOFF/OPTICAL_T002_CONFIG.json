@@ -1,0 +1,199 @@
+{
+  "task_id": "OPTICAL_T002",
+  "version": "1.0",
+  "status": "PROPOSED",
+  "source_answer_comparison": false,
+  "symbolic_distillation": false,
+  "new_observable": false,
+  "source": {
+    "existing_module": "qgeom.observables.optical",
+    "q_order": 0,
+    "bands": 2,
+    "units": "e=hbar=a=1",
+    "occupations": [
+      1,
+      0
+    ],
+    "mu": 0,
+    "temperature": 0,
+    "eta": 0.12,
+    "targets": [
+      "real_absorptive_xx",
+      "imag_absorptive_xy"
+    ]
+  },
+  "structures": [
+    "g_xx",
+    "g_yy",
+    "g_xy",
+    "Omega_xy",
+    "v_lower_x_sq",
+    "v_upper_x_sq"
+  ],
+  "spectral": {
+    "gap": [
+      1.8,
+      8.2
+    ],
+    "omega": [
+      0.35,
+      7.4
+    ],
+    "eta": 0.12,
+    "train": {
+      "base_sobol": 256,
+      "focused": 128,
+      "boundary_anchors": 32
+    },
+    "validation": {
+      "base_sobol": 64,
+      "focused": 32
+    },
+    "spectral_final": {
+      "base_sobol": 64,
+      "focused": 32
+    },
+    "seeds": {
+      "train_base": 20261021,
+      "validation_base": 20261022,
+      "final_base": 20261023,
+      "train_focused": 20261024,
+      "validation_focused": 20261025,
+      "final_focused": 20261026
+    },
+    "focused_gap": [
+      2.0,
+      6.8
+    ],
+    "focused_detuning": [
+      -0.72,
+      0.72
+    ]
+  },
+  "tomography": {
+    "jets": 16,
+    "bank_seed": 20261018,
+    "subsets": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    ],
+    "full_and_half_rank": 6,
+    "scaled_condition_max": 100,
+    "reconstruction_relative_l2_max": 1e-10,
+    "subset_coefficient_discrepancy_max": 1e-08
+  },
+  "activity": {
+    "noise_multiplier": 100,
+    "relative_to_largest_contribution": 1e-08,
+    "only_training": true
+  },
+  "chart": {
+    "kind": "invertible_affine_asinh",
+    "gap_reference": 1.0,
+    "detuning_scale": 0.12,
+    "x1": "Delta / 1.0",
+    "x2": "(omega-Delta) / eta",
+    "warp": "asinh"
+  },
+  "smooth": {
+    "degree": 3,
+    "n_basis": [
+      12,
+      20
+    ],
+    "lambda_s": [
+      0,
+      1e-09,
+      1e-07,
+      1e-05,
+      0.001
+    ],
+    "transforms": [
+      "IDENTITY",
+      "LOG_FIXED_SIGN"
+    ],
+    "tau": 1e-06,
+    "max_condition": 100000.0,
+    "validation_relative_l2_max": 0.01,
+    "validation_q95_max": 0.05,
+    "spectral_final_relative_l2_max": 0.015,
+    "spectral_final_q95_max": 0.075
+  },
+  "independent_jet_final": {
+    "seed": 20261031,
+    "count": 16,
+    "first_lexicographic_spectra": 8,
+    "response_error_max": 0.01
+  },
+  "final_periodic": {
+    "grid_N": 32,
+    "frequencies": [
+      1.35,
+      2.45,
+      3.7,
+      5.1,
+      6.6
+    ],
+    "target_error_max": 0.01,
+    "equal_block_rms_max": 0.005,
+    "models": [
+      {
+        "id": "OPT_F1",
+        "a": 0.12,
+        "b": -0.09,
+        "tx": 0.85,
+        "ty": 1.05,
+        "u": 0.12,
+        "v": -0.11,
+        "m": 2.18,
+        "zx": 0.48,
+        "zy": 0.45,
+        "zm": 0.1
+      },
+      {
+        "id": "OPT_F2",
+        "a": -0.14,
+        "b": 0.07,
+        "tx": 1.1,
+        "ty": 0.82,
+        "u": -0.1,
+        "v": 0.14,
+        "m": 2.35,
+        "zx": 0.52,
+        "zy": 0.5,
+        "zm": 0.09
+      }
+    ]
+  },
+  "budget": {
+    "accepted_previous_cumulative_seconds": 588.094870400133,
+    "current_project_ceiling_seconds": 600,
+    "currently_remaining_seconds": 11.905129599867,
+    "proposed_ceiling_seconds": 700,
+    "ceiling_extension_approved": false,
+    "proposed_task_max_seconds_if_approved": 75,
+    "per_command_seconds": 25,
+    "threads": 2,
+    "workers": 1,
+    "repair_cycles": 1
+  },
+  "return_filename": "OPTICAL_T002_return.zip"
+}

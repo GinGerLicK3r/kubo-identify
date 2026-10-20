@@ -60,6 +60,16 @@ def quantum_metric_from_projector_derivatives(dP_i, dP_j):
     return .5*np.einsum('...ij,...ji->...', dP_i, dP_j).real
 
 
+def berry_curvature_from_projector_derivatives(projector,dP_i,dP_j):
+    """Omega_ij = i Tr(P [dP_i,dP_j]), with A_i=i<u|partial_i u>.
+
+    This convention is -2 Im <partial_i u|(1-P)|partial_j u>.
+    It is a geometric primitive only; no response or spectral coefficient enters.
+    """
+    p,a,b=map(np.asarray,(projector,dP_i,dP_j))
+    return (1j*np.einsum('...ij,...ji->...',p,a@b-b@a)).real
+
+
 def quantum_metric_from_interband_matrix_elements(energies, vectors, dH_i, dH_j,
                                                  band_index, gap_tol=1e-10):
     """Independent matrix-element implementation, without forming dP."""

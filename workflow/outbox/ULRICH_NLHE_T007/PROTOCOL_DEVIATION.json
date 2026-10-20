@@ -1,0 +1,23 @@
+{
+  "task_id": "ULRICH_NLHE_T007",
+  "kind": "implementation_protocol_deviation",
+  "reason": "Diagnostic fallback serialization called the optional constant recognizer on rejected models. The ticket permits recognition on eligible finalists only.",
+  "affected_channels": [
+    "G1",
+    "G4[-]",
+    "G4[+]",
+    "O1",
+    "O3[-]",
+    "O3[+]",
+    "D1[-]",
+    "D1[+]"
+  ],
+  "attempts": 8,
+  "replacements_adopted": 0,
+  "search_results_affected": false,
+  "coefficient_searches_to_repeat": 0,
+  "scientific_thresholds_unchanged": true,
+  "remedy": "Guard recognition by numerical eligibility; retain original model/AST and all deviation evidence. Verify with a targeted synthetic test and affected legacy regressions only.",
+  "original_executed_source_snapshot": "executed_source/",
+  "repair_cycles_used": 1
+}

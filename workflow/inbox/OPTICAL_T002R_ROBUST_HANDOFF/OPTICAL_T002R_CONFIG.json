@@ -1,0 +1,257 @@
+{
+  "chart": {
+    "detuning_scale": 0.12,
+    "gap_reference": 1.0,
+    "kind": "invertible_affine_asinh",
+    "warp": "asinh",
+    "x1": "Delta / 1.0",
+    "x2": "(omega-Delta) / eta"
+  },
+  "execution": {
+    "authorized_task_scientific_seconds": 120,
+    "current_project_ceiling_seconds": 900,
+    "last_reviewed_cumulative_seconds": 636.3232064001332,
+    "no_auto_push": true,
+    "per_command_timeout_seconds": 35,
+    "repair_cycles_max": 1,
+    "requires_authoritative_ledger_reconciliation": true,
+    "threads_max": 2,
+    "workers": 1
+  },
+  "expected_return": "OPTICAL_T002R_return.zip",
+  "final_periodic": {
+    "equal_block_rms_max": 0.005,
+    "frequencies": [
+      1.35,
+      2.45,
+      3.7,
+      5.1,
+      6.6
+    ],
+    "grid_N": 32,
+    "models": [
+      {
+        "a": 0.12,
+        "b": -0.09,
+        "id": "OPT_F1",
+        "m": 2.18,
+        "tx": 0.85,
+        "ty": 1.05,
+        "u": 0.12,
+        "v": -0.11,
+        "zm": 0.1,
+        "zx": 0.48,
+        "zy": 0.45
+      },
+      {
+        "a": -0.14,
+        "b": 0.07,
+        "id": "OPT_F2",
+        "m": 2.35,
+        "tx": 1.1,
+        "ty": 0.82,
+        "u": -0.1,
+        "v": 0.14,
+        "zm": 0.09,
+        "zx": 0.52,
+        "zy": 0.5
+      }
+    ],
+    "target_error_max": 0.01
+  },
+  "fresh_jet_final": {
+    "equal_block_RMS_strict_max": 0.005,
+    "per_block_R_strict_max": 0.01
+  },
+  "fresh_spectral_final": {
+    "coefficient_relative_l2_strict_max": 0.01,
+    "per_block_R_strict_max": 0.01
+  },
+  "new_design": {
+    "additional_train": {
+      "broad_focus": 64,
+      "seeds": [
+        20261121,
+        20261122,
+        20261123
+      ],
+      "tight_focus": 64,
+      "uniform": 96
+    },
+    "broad_focus": {
+      "Delta": [
+        2.0,
+        6.8
+      ],
+      "omega_minus_Delta": [
+        -0.72,
+        0.72
+      ]
+    },
+    "duplicate_round_decimals": 14,
+    "fresh_jet_final": {
+      "bank_seed": 20261204,
+      "bank_size": 16,
+      "spectra_per_component": 8,
+      "total_spectra": 24
+    },
+    "fresh_spectral_final": {
+      "broad_focus": 32,
+      "seeds": [
+        20261127,
+        20261128,
+        20261129
+      ],
+      "tight_focus": 32,
+      "uniform": 32
+    },
+    "fresh_validation": {
+      "broad_focus": 40,
+      "seeds": [
+        20261124,
+        20261125,
+        20261126
+      ],
+      "tight_focus": 40,
+      "uniform": 48
+    },
+    "reuse_as_new_train": {
+      "old_train": 416,
+      "old_validation": 96
+    },
+    "sobol_scramble": true,
+    "tight_focus": {
+      "Delta": [
+        2.0,
+        6.8
+      ],
+      "omega_minus_Delta": [
+        -0.24,
+        0.24
+      ]
+    },
+    "uniform_domain": {
+      "Delta": [
+        1.8,
+        8.2
+      ],
+      "omega": [
+        0.35,
+        7.4
+      ]
+    }
+  },
+  "prior_exposed": {
+    "OPTICAL_T002_SPECTRAL_FINAL": 96,
+    "OPTICAL_T002_TRAIN": 416,
+    "OPTICAL_T002_VALIDATION": 96,
+    "prior_independent_jet_spectra": 8,
+    "prior_periodic_final_models_exposed": []
+  },
+  "raw_spectral_domain": {
+    "Delta": [
+      1.8,
+      8.2
+    ],
+    "eta": 0.12,
+    "omega": [
+      0.35,
+      7.4
+    ]
+  },
+  "revises": "OPTICAL_T002",
+  "smooth_candidates": {
+    "basis_counts": [
+      [
+        12,
+        20
+      ],
+      [
+        14,
+        24
+      ],
+      [
+        16,
+        28
+      ]
+    ],
+    "degree": 3,
+    "lambda_s": [
+      1e-09,
+      1e-07,
+      1e-05
+    ],
+    "maximum_candidates_per_active_coefficient": 18,
+    "maximum_condition": 100000,
+    "tau": 1e-06,
+    "transforms": [
+      "IDENTITY",
+      "LOG_FIXED_SIGN"
+    ]
+  },
+  "source": {
+    "bands": 2,
+    "eta": 0.12,
+    "existing_module": "qgeom.observables.optical",
+    "mu": 0,
+    "occupations": [
+      1,
+      0
+    ],
+    "q_order": 0,
+    "targets": [
+      "real_absorptive_xx",
+      "imag_absorptive_xy"
+    ],
+    "temperature": 0,
+    "units": "e=hbar=a=1"
+  },
+  "source_answer_comparison": false,
+  "status": "PROPOSED",
+  "structures": [
+    "g_xx",
+    "g_yy",
+    "g_xy",
+    "Omega_xy",
+    "v_lower_x_sq",
+    "v_upper_x_sq"
+  ],
+  "symbolic_distillation": false,
+  "task_id": "OPTICAL_T002R",
+  "tomography": {
+    "bank_seed": 20261018,
+    "full_and_half_rank": 6,
+    "jets": 16,
+    "reconstruction_relative_l2_max": 1e-10,
+    "scaled_condition_max": 100,
+    "subset_coefficient_discrepancy_max": 1e-08,
+    "subsets": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    ]
+  },
+  "train_only_zero_response_floor_multiplier": 1e-10,
+  "validation": {
+    "equal_spectrum_RMS_strict_max": 0.004,
+    "per_block_R_strict_max": 0.008
+  },
+  "version": "1.0"
+}

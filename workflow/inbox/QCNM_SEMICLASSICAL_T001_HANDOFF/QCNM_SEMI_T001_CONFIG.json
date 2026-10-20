@@ -1,0 +1,115 @@
+{
+  "task_id": "QCNM_SEMI_T001",
+  "version": "1.0",
+  "status": "PROPOSED",
+  "scientific_scope": {
+    "construction": "semiclassical_wavepacket_plus_steady_Boltzmann_RTA",
+    "observable": "orbital_magnetization_Mz",
+    "field_component": [
+      "x",
+      "x"
+    ],
+    "field_order": 2,
+    "spatial_field_q": 0,
+    "allowed_geometry": [
+      "metric",
+      "berry_curvature",
+      "metric_first_derivative",
+      "curvature_first_derivative"
+    ],
+    "source_final_formula_allowed": false
+  },
+  "pilot": {
+    "units": "e=hbar=kB=a=1",
+    "electron_charge": -1,
+    "temperature": 0.2,
+    "chemical_potential": 2.4,
+    "tau": 0.7,
+    "field_steps": [
+      -0.002,
+      -0.001,
+      0,
+      0.001,
+      0.002
+    ],
+    "grids": [
+      24,
+      48
+    ],
+    "minimum_direct_gap": 1.0,
+    "bz": "[-pi,pi)^2 periodic",
+    "spinless_time_reversal": true
+  },
+  "models": [
+    {
+      "id": "S1_PHS_TR",
+      "d0": {},
+      "dx": {
+        "constant": 0.45,
+        "cos_x": 0.8,
+        "cos_x_plus_y": 0.22
+      },
+      "dy": {
+        "sin_y": 0.65,
+        "sin_2x_plus_y": 0.18
+      },
+      "dz": {
+        "constant": 2.45,
+        "cos_x": 0.37,
+        "cos_y": 0.26,
+        "cos_x_minus_y": 0.11
+      },
+      "role": "calibration"
+    },
+    {
+      "id": "S2_PHS_TR",
+      "d0": {},
+      "dx": {
+        "constant": 0.35,
+        "cos_x": 0.67,
+        "cos_x_plus_y": -0.19
+      },
+      "dy": {
+        "sin_y": 0.8,
+        "sin_2x_plus_y": -0.12
+      },
+      "dz": {
+        "constant": 2.65,
+        "cos_x": 0.42,
+        "cos_y": 0.21,
+        "cos_x_minus_y": -0.13
+      },
+      "role": "calibration"
+    }
+  ],
+  "fixed_field_representation": "E_x^2 coefficient of source-defined band-orbital-moment-times-distribution magnetization; full vs truncated perturbative order must be audited before extraction",
+  "geometry": {
+    "primitive_count_2D": 12,
+    "max_scalar_channels": 36,
+    "derivative_order": 1,
+    "candidate_family_only": [
+      "g_ij",
+      "Omega_ij",
+      "d_l_g_ij",
+      "d_l_Omega_ij"
+    ],
+    "forbid_named_christoffel_feature": true
+  },
+  "tomography": {
+    "minimum_full_rank": "effective_support_rank",
+    "conditioning_must_report": true,
+    "allowed_only_after_raw_gates": true
+  },
+  "limits": {
+    "project_cumulative_seconds": 900,
+    "last_reviewed_consumed_seconds": 708.8632171001938,
+    "task_new_scientific_seconds_max": 90,
+    "command_timeout_seconds_max": 30,
+    "threads": 2,
+    "workers": 1,
+    "repair_cycles_max": 1
+  },
+  "no_new_symbolic_stage": true,
+  "holdouts_not_opened": true,
+  "git_push": false
+}

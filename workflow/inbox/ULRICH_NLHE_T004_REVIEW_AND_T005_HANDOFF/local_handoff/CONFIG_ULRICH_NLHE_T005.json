@@ -1,0 +1,231 @@
+{
+  "task_id": "ULRICH_NLHE_T005",
+  "version": "1.0",
+  "status": "PROPOSED",
+  "physics": {
+    "T": 0.0,
+    "mu": 0.0,
+    "gamma": 0.18,
+    "normalization": "provisional_S8_unit_integral",
+    "primary_component": [
+      1,
+      0,
+      0
+    ],
+    "transfer_component": [
+      0,
+      1,
+      1
+    ],
+    "all_raw_components": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "spectral_anchors": [
+      [
+        -2.0,
+        1.5
+      ],
+      [
+        -0.4,
+        2.5
+      ],
+      [
+        -3.0,
+        0.2
+      ]
+    ]
+  },
+  "probes": {
+    "source": "T004 local_jets.npz",
+    "per_anchor": 64,
+    "calibration_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "response_withheld_indices": [
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63
+    ],
+    "calibration_stability_subsets": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ]
+    ],
+    "new_jets": 0
+  },
+  "canonical_order": [
+    "G1",
+    "G3",
+    "G4[-]",
+    "G4[+]",
+    "G6[-]",
+    "G6[+]",
+    "O1",
+    "O3[-]",
+    "O3[+]",
+    "D1[-]",
+    "D1[+]"
+  ],
+  "features": {
+    "cached_steps": [
+      0.001,
+      0.0005
+    ],
+    "primary": "(4*Phi_hhalf-Phi_h)/3",
+    "estimated_truncation_order": 4,
+    "exact_derivative_claimed": false
+  },
+  "scaling": "primary-calibration-only column RMS and target RMS, without centering",
+  "gates": {
+    "rank_relative_threshold": 1e-10,
+    "required_rank": 11,
+    "max_scaled_condition": 100.0,
+    "primary_relative_L2": 1e-08,
+    "coefficient_subset_relative_discrepancy": 1e-06,
+    "near_zero_signal_RMS": 1e-10,
+    "near_zero_prediction_absolute_RMS": 1e-12,
+    "raw_diagnostic_relative_L2": 1e-10,
+    "raw_diagnostic_maxabs_alternative": 1e-12
+  },
+  "limits": {
+    "task_seconds": 60,
+    "command_seconds": 30,
+    "project_ceiling_seconds": 900,
+    "threads": 2,
+    "workers": 1,
+    "repair_cycles": 1,
+    "max_production_probes": 192,
+    "max_raw_component_evaluations": 1152,
+    "max_eigenbasis_component_checks": 54,
+    "max_coefficient_solves": 27,
+    "new_geometry_grids": 0,
+    "working_memory_advisory_GiB": 2,
+    "return_target_MiB": 10
+  },
+  "expected_coefficients": null,
+  "published_answer_usage": false,
+  "symbolic_search": false,
+  "function_learning": false
+}

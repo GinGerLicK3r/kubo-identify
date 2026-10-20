@@ -10,12 +10,30 @@ from qgeom.discovery.sparse_baseline import response_error
 
 @dataclass
 class DiscoveryDataset:
+    """Aligned pointwise arrays; each row has one group and one split role."""
     raw_labels: np.ndarray
     structure_matrix: np.ndarray
     spectral_coordinates: dict
     group_ids: list
     split_ids: list
     provenance: dict
+
+    def __post_init__(self):
+        self.raw_labels = np.asarray(self.raw_labels)
+        self.structure_matrix = np.asarray(self.structure_matrix)
+        if self.raw_labels.ndim != 1 or not self.raw_labels.size:
+            raise ValueError('Labels must be a nonempty one-dimensional array')
+        rows = len(self.raw_labels)
+        if self.structure_matrix.ndim != 2 or self.structure_matrix.shape[0] != rows or not self.structure_matrix.shape[1]:
+            raise ValueError('Structures must have shape (label rows, channels)')
+        if not np.isfinite(self.raw_labels).all() or not np.isfinite(self.structure_matrix).all():
+            raise ValueError('Labels and structures must be finite')
+        if len(self.group_ids) != rows or len(self.split_ids) != rows:
+            raise ValueError('Each label needs a group and split ID')
+        self.spectral_coordinates = {name: np.asarray(value) for name, value in self.spectral_coordinates.items()}
+        if not self.spectral_coordinates or any(value.shape != (rows,) or not np.isfinite(value).all()
+                                                for value in self.spectral_coordinates.values()):
+            raise ValueError('Each spectral coordinate must be a finite array matching the label rows')
 
 
 def build_discovery_dataset(model,observable,grammar,states,config,band_state_builder=diagonalize_state):
@@ -42,6 +60,15 @@ def build_discovery_dataset(model,observable,grammar,states,config,band_state_bu
 
 
 def fit_smooth_coefficients(coordinates,coefficients,dependencies,split_ids,configs,target_transforms=('IDENTITY','LOG_POSITIVE')):
+    """Fit each supplied channel on TRAIN; select on validation, never final targets."""
+    if not coefficients:
+        raise ValueError('At least one coefficient column is required')
+    names=set(coefficients)
+    if names-set(dependencies) or names-set(configs):
+        raise ValueError('Each coefficient needs dependencies and a learner configuration')
+    rows=len(next(iter(coefficients.values())))
+    if any(np.asarray(v).shape != (rows,) for v in (*coefficients.values(), *coordinates.values())):
+        raise ValueError('Coefficient and coordinate columns must have the same one-dimensional shape')
     names=list(coefficients);split=validate_split(split_ids,len(coefficients[names[0]]))
     take=lambda indices:{n:np.asarray(v)[indices] for n,v in coordinates.items()}
     components={};diagnostics={}

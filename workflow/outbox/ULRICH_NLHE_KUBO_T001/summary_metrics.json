@@ -1,0 +1,30 @@
+{
+  "status": "READY_FOR_REVIEW",
+  "scope": "T0 raw nonlinear DC matrix-label backend; provisional S8 normalization",
+  "tests_passed": 10,
+  "primary_pilot_rows": 11,
+  "operator_checks": 6,
+  "worst_spot_label_backend_relative": 1.2943853939310725e-14,
+  "worst_spot_label_backend_absolute": 5.755396159656812e-13,
+  "worst_spot_resolvent_relative": 2.321365735544532e-15,
+  "worst_covariance_relative": 1.2589227786521745e-14,
+  "inversion_mean_absolute_max": 7.697546304067751e-15,
+  "minimum_grid_gap": 2.8800000000000003,
+  "derivative_ratio_min": 3.9996041233700748,
+  "derivative_ratio_max": 4.001595306347741,
+  "finite_T_validated": false,
+  "finite_T_GL96_GL128": {
+    "status": "FINITE_T_NOT_CONVERGED",
+    "required_comparison": "GL96_vs_GL128",
+    "relative_error": 0.6620693642205145,
+    "absolute_error": 26.71978179624527,
+    "passed": false,
+    "interpretation": "Finite T is not validated if convergence gate fails; retain T0 result and report limitation. No larger quadrature authorized."
+  },
+  "BZ_integrals_converged": false,
+  "source_geometric_answer_compared": false,
+  "coefficient_fit_performed": false,
+  "prior_return_archives_preserved": 24,
+  "task_seconds": 1.571949700010009,
+  "project_seconds": 710.4351668002038
+}

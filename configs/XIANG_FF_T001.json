@@ -1,0 +1,200 @@
+{
+  "task_id": "XIANG_FF_T001",
+  "version": "2.0",
+  "supersedes": "XIANG_FF_T001 version 1.0",
+  "scientific_scope": {
+    "observable": "linear_ac_density_matrix_current",
+    "q": [
+      0,
+      0
+    ],
+    "components": [
+      "xx_sine_div_omega",
+      "sym_xy_sine_div_omega"
+    ],
+    "bands": 2,
+    "dimension": 2,
+    "mu": 0,
+    "T": 0,
+    "lower_filled": true,
+    "upper_empty": true,
+    "e": 1,
+    "hbar": 1,
+    "eta_primary": 0,
+    "frequency_to_gap_max": 0.6
+  },
+  "response_convention": {
+    "field": "E0*cos(omega*t)",
+    "complex_harmonic": "Re[chi(omega)*exp(-i*omega*t)]",
+    "cosine": "Re[chi]",
+    "sine": "Im[chi]",
+    "target": "sine/omega"
+  },
+  "periodic_model_definition": {
+    "d0": "a*sin(kx)+b*sin(ky)+c*sin(kx+ky)",
+    "dx": "tx*sin(kx)+u*sin(kx+ky)",
+    "dy": "ty*sin(ky)+v*sin(kx-ky)",
+    "dz": "m+zx*cos(kx)+zy*cos(ky)+zm*cos(kx+ky)",
+    "models": [
+      {
+        "id": "XCal1",
+        "m": 3.5,
+        "zx": 1.0,
+        "zy": 0.8,
+        "zm": 0.15,
+        "a": 0.12,
+        "b": -0.07,
+        "c": 0.04,
+        "tx": 1.0,
+        "ty": 0.9,
+        "u": 0.14,
+        "v": -0.11
+      },
+      {
+        "id": "XCal2",
+        "m": 3.65,
+        "zx": 0.8,
+        "zy": 1.0,
+        "zm": -0.2,
+        "a": -0.1,
+        "b": 0.08,
+        "c": -0.06,
+        "tx": 0.8,
+        "ty": 1.1,
+        "u": -0.12,
+        "v": 0.16
+      },
+      {
+        "id": "XCal3",
+        "m": 3.8,
+        "zx": 1.1,
+        "zy": 0.75,
+        "zm": 0.16,
+        "a": 0.07,
+        "b": 0.1,
+        "c": 0.09,
+        "tx": 1.2,
+        "ty": 0.75,
+        "u": 0.19,
+        "v": 0.13
+      }
+    ]
+  },
+  "periodic_pilot": {
+    "N": 24,
+    "grid": "[-pi,pi) uniform endpoint excluded",
+    "omega_over_observed_min_gap": [
+      0.1,
+      0.35,
+      0.6
+    ]
+  },
+  "tomography": {
+    "spectral_triplets": [
+      [
+        -1.4,
+        1.7,
+        0.31
+      ],
+      [
+        -1.4,
+        1.7,
+        1.24
+      ],
+      [
+        -2.0,
+        1.3,
+        0.33
+      ],
+      [
+        -2.0,
+        1.3,
+        1.32
+      ],
+      [
+        -1.7,
+        2.4,
+        0.41
+      ],
+      [
+        -1.7,
+        2.4,
+        1.64
+      ],
+      [
+        -2.2,
+        2.8,
+        0.5
+      ],
+      [
+        -2.2,
+        2.8,
+        2.0
+      ]
+    ],
+    "jet_candidates_seed": 20261017,
+    "candidate_bank_count": 64,
+    "chosen_jet_count": 12,
+    "pre_label_criterion": "structure_design_condition_only",
+    "subsets": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    ],
+    "channels_xx": [
+      "gxx",
+      "trace_metric",
+      "v_plus_x_squared",
+      "v_minus_x_squared"
+    ],
+    "channels_sym_xy": [
+      "gxy",
+      "v_plus_x_v_plus_y",
+      "v_minus_x_v_minus_y"
+    ],
+    "scaled_max_condition": 25.0,
+    "reconstruction_relative_l2_max": 1e-10,
+    "subset_discrepancy_relative_max": 1e-08
+  },
+  "qa": {
+    "raw_backend_relative_l2_max": 1e-10,
+    "metric_backend_relative_l2_max": 1e-10,
+    "phase_relative_max": 1e-10,
+    "gauge_relative_max": 1e-10,
+    "hermiticity_max": 1e-12,
+    "safe_min_gap": 2.0
+  },
+  "budget": {
+    "previous_cumulative_scientific_test_seconds": 579.4306394,
+    "project_total_seconds": 600,
+    "this_task_max_seconds": 16,
+    "per_command_seconds": 10,
+    "threads": 2,
+    "workers": 1,
+    "repair_cycles": 1
+  },
+  "must_not_run": [
+    "neural",
+    "spline_coefficient_training",
+    "symbolic_distillation",
+    "lasso",
+    "q_derivative",
+    "q2_hall",
+    "full_old_experiments",
+    "git_push"
+  ],
+  "expected_return": "XIANG_FF_T001_return.zip"
+}

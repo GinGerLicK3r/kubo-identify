@@ -1,0 +1,120 @@
+test_01_golden_behavior_preserved (test_framework.Framework.test_01_golden_behavior_preserved) ... ok
+test_02_multiband_reconstruction_hermiticity_metric_and_gauge (test_framework.Framework.test_02_multiband_reconstruction_hermiticity_metric_and_gauge) ... ok
+test_03_raw_matrix_labels_do_not_diagonalize (test_framework.Framework.test_03_raw_matrix_labels_do_not_diagonalize) ... ok
+test_04_q1_and_mits_end_to_end (test_framework.Framework.test_04_q1_and_mits_end_to_end) ... ok
+test_05_dependency_selection_and_smooth_prediction (test_framework.Framework.test_05_dependency_selection_and_smooth_prediction) ... ok
+test_06_all_result_roundtrips (test_framework.Framework.test_06_all_result_roundtrips) ... ok
+test_07_import_boundaries (test_framework.Framework.test_07_import_boundaries) ... ok
+test_08_t003r3_positive_and_signed_synthetic (test_framework.Framework.test_08_t003r3_positive_and_signed_synthetic) ... ok
+test_09_coverage_and_failures_not_hidden (test_framework.Framework.test_09_coverage_and_failures_not_hidden) ... ok
+test_10_split_and_candidate_caps (test_framework.Framework.test_10_split_and_candidate_caps) ... ok
+test_11_freeze_and_symbolic_status (test_framework.Framework.test_11_freeze_and_symbolic_status) ... ok
+test_12_identity_warp_and_public_fit_api (test_framework.Framework.test_12_identity_warp_and_public_fit_api) ... ok
+test_13_verification_exposure_order_and_failure (test_framework.Framework.test_13_verification_exposure_order_and_failure) ... ok
+test_14_saved_t003r3_model_compatibility_without_refit (test_framework.Framework.test_14_saved_t003r3_model_compatibility_without_refit) ... ok
+test_15_constant_dependency_and_unused_final_targets (test_framework.Framework.test_15_constant_dependency_and_unused_final_targets) ... ok
+test_frozen_evidence_without_solves_or_training (test_evidence.FrozenEvidence.test_frozen_evidence_without_solves_or_training) ... ok
+test_missing_evidence_root_fails (test_evidence.FrozenEvidence.test_missing_evidence_root_fails) ... ok
+test_residual_accounts_for_imaginary_reference (test_evidence.FrozenEvidence.test_residual_accounts_for_imaginary_reference) ... ok
+test_saved_training_and_test_split (test_evidence.FrozenEvidence.test_saved_training_and_test_split) ... ok
+test_all_documented_examples_pass (test_public_api.PublicExamples.test_all_documented_examples_pass) ... ok
+test_bad_cli_input_exits_nonzero (test_public_api.PublicExamples.test_bad_cli_input_exits_nonzero) ... ok
+test_dataset_and_local_tomography (test_public_api.PublicExamples.test_dataset_and_local_tomography) ... ok
+test_rational_prediction_without_experimental_backend (test_public_api.PublicExamples.test_rational_prediction_without_experimental_backend) ... ok
+test_smooth_selection_prediction_and_serialization (test_public_api.PublicExamples.test_smooth_selection_prediction_and_serialization) ... ok
+test_sparse_support_and_coefficient_recovery (test_public_api.PublicExamples.test_sparse_support_and_coefficient_recovery) ... ok
+test_aligned_arrays_are_normalized (test_public_api.InputContracts.test_aligned_arrays_are_normalized) ... ok
+test_invalid_coefficient_tables_raise_clear_errors (test_public_api.InputContracts.test_invalid_coefficient_tables_raise_clear_errors) ... ok
+test_invalid_data_rejected_before_fitting (test_public_api.InputContracts.test_invalid_data_rejected_before_fitting) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 6.053s
+
+OK
+{
+  "status": "PASS",
+  "tests": 28,
+  "failures": [],
+  "errors": [],
+  "examples": {
+    "q1": {
+      "status": "PASS",
+      "rows": 64,
+      "channels": 4,
+      "coordinates": [
+        "Delta",
+        "Sx",
+        "Sy"
+      ],
+      "scope": "Dataset construction only; the archived Q1 fit uses its fixed 12-term library"
+    },
+    "dc": {
+      "status": "PASS",
+      "rows": 16,
+      "coefficients": [
+        [
+          1.3107977632359238,
+          0.15442326817395785,
+          0.2937348128903084
+        ],
+        [
+          0.47285032238859404,
+          0.2842490275694424,
+          0.23023812761171314
+        ]
+      ],
+      "maximum_reconstruction_error": 4.652097424536643e-16,
+      "scope": "Local API example; no Brillouin-zone integration or new physical discovery"
+    },
+    "sparse": {
+      "status": "PASS",
+      "support": [
+        0,
+        1,
+        2
+      ],
+      "coefficients": [
+        2.000000000000001,
+        0.4999999999999986,
+        -0.7500000000000007,
+        0.0,
+        0.0
+      ],
+      "validation_relative_l2": 5.42893867731321e-16,
+      "formula": "(2) * 1 + (0.5) * x + (-0.75) * y",
+      "scope": "Synthetic candidate-library recovery, separate from the frozen Q1 experiment"
+    },
+    "function": {
+      "status": "PASS",
+      "dependency": {
+        "amplitude": [
+          "x"
+        ]
+      },
+      "relative_l2": 5.100633340396121e-16,
+      "serialization": "PASS",
+      "formula_status": "functional_learned",
+      "scope": "Synthetic smooth coefficient learning; no claim of an analytical identity"
+    },
+    "rational": {
+      "status": "PASS",
+      "backend": "monomial",
+      "degrees": [
+        2,
+        2
+      ],
+      "development_relative_l2": 4.478748384433292e-16,
+      "numerical_pole_screen": true,
+      "serialization": "PASS",
+      "scope": "Synthetic numerical recovery; experimental stabilized backend is not used"
+    }
+  },
+  "versions": {
+    "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+    "numpy": "2.2.2",
+    "scipy": "1.15.3",
+    "platform": "Windows-11-10.0.26100-SP0"
+  },
+  "historical_experiment_tests_run": 0,
+  "experimental_stabilized_fits": 0
+}

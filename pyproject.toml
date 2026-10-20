@@ -22,4 +22,4 @@ neural = ["torch>=2.7", "matplotlib"]
 where = ["src"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests/test_evidence.py", "tests/test_framework.py"]
+testpaths = ["tests/test_evidence.py", "tests/test_framework.py", "tests/test_public_api.py"]

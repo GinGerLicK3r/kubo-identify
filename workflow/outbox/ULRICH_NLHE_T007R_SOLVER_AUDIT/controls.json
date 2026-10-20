@@ -1,0 +1,287 @@
+{
+  "task_id": "ULRICH_NLHE_T007R_SOLVER_AUDIT",
+  "controls": [
+    {
+      "backend": "A",
+      "control": "S1",
+      "p": 2,
+      "q": 4,
+      "train_metrics": {
+        "finite": true,
+        "relative_l2": 1.042334937137446e-15,
+        "absolute_rms": 1.4801504856255625e-14,
+        "maximum_stabilized_relative": 1.1874611686504947e-14,
+        "pointwise_floor": 1.420033458429864e-07
+      },
+      "development_metrics": {
+        "finite": true,
+        "relative_l2": 9.761467504502511e-16,
+        "absolute_rms": 1.3637565870403214e-14,
+        "maximum_stabilized_relative": 7.572417543784696e-15,
+        "pointwise_floor": 1.420033458429864e-07
+      },
+      "pole_screen": {
+        "passed": true,
+        "finite": true,
+        "minimum_relative_denominator": 0.1817385491320184,
+        "sign_change": false,
+        "tolerance": 1e-10,
+        "kind": "numerical pole screen; not a nonvanishing proof",
+        "prediction_finite": true,
+        "points": 1809
+      },
+      "original_coefficient_gates": true,
+      "numerical_candidate": true,
+      "selected_iteration": 15,
+      "selection_role": "TRAIN",
+      "nonmonotone_steps": 10,
+      "stagnating_steps": 19,
+      "possible_two_step_cycles": 0,
+      "model_sha256": "1e58ee6097d8be64221cdb783431bc1fc420fa459b72fec3245dae64664210f5",
+      "model_checks": {
+        "serialization": true,
+        "arbitrary_names": true,
+        "train_only_affine": true,
+        "invalid_domain": "checked_by_adapter"
+      },
+      "passed": true,
+      "elapsed_seconds": 0.34271349996561185
+    },
+    {
+      "backend": "A",
+      "control": "S2",
+      "p": 1,
+      "q": 8,
+      "train_metrics": {
+        "finite": true,
+        "relative_l2": 9.674245107416086e-16,
+        "absolute_rms": 2.4504667501232446e-13,
+        "maximum_stabilized_relative": 3.207669863415523e-15,
+        "pointwise_floor": 2.532979806605029e-06
+      },
+      "development_metrics": {
+        "finite": true,
+        "relative_l2": 2.26176667552041e-15,
+        "absolute_rms": 5.511024376213871e-13,
+        "maximum_stabilized_relative": 5.895361597220349e-15,
+        "pointwise_floor": 2.532979806605029e-06
+      },
+      "pole_screen": {
+        "passed": true,
+        "finite": true,
+        "minimum_relative_denominator": 0.03302890024061144,
+        "sign_change": false,
+        "tolerance": 1e-10,
+        "kind": "numerical pole screen; not a nonvanishing proof",
+        "prediction_finite": true,
+        "points": 1809
+      },
+      "original_coefficient_gates": true,
+      "numerical_candidate": true,
+      "selected_iteration": 0,
+      "selection_role": "TRAIN",
+      "nonmonotone_steps": 12,
+      "stagnating_steps": 19,
+      "possible_two_step_cycles": 0,
+      "model_sha256": "1d9354c9ab69b7d65ddd48d8b2e40f3ffc78c3488a21529b2f3928b5ddb498a5",
+      "model_checks": {
+        "serialization": true,
+        "arbitrary_names": true,
+        "train_only_affine": true,
+        "invalid_domain": "checked_by_adapter"
+      },
+      "passed": true,
+      "elapsed_seconds": 0.09076670004287735
+    },
+    {
+      "backend": "A",
+      "control": "S3",
+      "p": 1,
+      "q": 2,
+      "train_metrics": {
+        "finite": true,
+        "relative_l2": 2.617104599225094e-16,
+        "absolute_rms": 7.968604463592819e-17,
+        "maximum_stabilized_relative": 1.9995794780734634e-14,
+        "pointwise_floor": 3.0448169576226593e-09
+      },
+      "development_metrics": {
+        "finite": true,
+        "relative_l2": 2.8490323290711624e-16,
+        "absolute_rms": 8.773654453232549e-17,
+        "maximum_stabilized_relative": 9.083054660455105e-16,
+        "pointwise_floor": 3.0448169576226593e-09
+      },
+      "pole_screen": {
+        "passed": true,
+        "finite": true,
+        "minimum_relative_denominator": 0.9999999999999989,
+        "sign_change": false,
+        "tolerance": 1e-10,
+        "kind": "numerical pole screen; not a nonvanishing proof",
+        "prediction_finite": true,
+        "points": 1809
+      },
+      "original_coefficient_gates": true,
+      "numerical_candidate": true,
+      "selected_iteration": 11,
+      "selection_role": "TRAIN",
+      "nonmonotone_steps": 8,
+      "stagnating_steps": 19,
+      "possible_two_step_cycles": 0,
+      "model_sha256": "d5cd4a10b05cdc05ba537df80477b6b3e2e1a12aca7be421814bf87435f608c5",
+      "model_checks": {
+        "serialization": true,
+        "arbitrary_names": true,
+        "train_only_affine": true,
+        "invalid_domain": "checked_by_adapter"
+      },
+      "passed": true,
+      "elapsed_seconds": 0.007230100047308952
+    },
+    {
+      "backend": "B",
+      "control": "S1",
+      "p": 2,
+      "q": 4,
+      "train_metrics": {
+        "finite": true,
+        "relative_l2": 4.1623358037512886e-16,
+        "absolute_rms": 5.9106561065473905e-15,
+        "maximum_stabilized_relative": 2.586198762729173e-15,
+        "pointwise_floor": 1.420033458429864e-07
+      },
+      "development_metrics": {
+        "finite": true,
+        "relative_l2": 4.60104712179213e-16,
+        "absolute_rms": 6.428037912058509e-15,
+        "maximum_stabilized_relative": 2.427149666775687e-15,
+        "pointwise_floor": 1.420033458429864e-07
+      },
+      "pole_screen": {
+        "passed": true,
+        "finite": true,
+        "minimum_relative_denominator": 0.022954448240675007,
+        "sign_change": false,
+        "tolerance": 1e-10,
+        "kind": "numerical pole screen; not a nonvanishing proof",
+        "prediction_finite": true,
+        "points": 1809
+      },
+      "original_coefficient_gates": true,
+      "numerical_candidate": true,
+      "selected_iteration": 12,
+      "selection_role": "TRAIN",
+      "nonmonotone_steps": 10,
+      "stagnating_steps": 19,
+      "possible_two_step_cycles": 0,
+      "model_sha256": "5e84c26431adb0e6fe00dc0bd1d8ef4620d0e02e8945c688860430bfdbd05175",
+      "model_checks": {
+        "serialization": true,
+        "arbitrary_names": true,
+        "train_only_affine": true,
+        "invalid_domain": "passed"
+      },
+      "passed": true,
+      "elapsed_seconds": 0.06366929999785498
+    },
+    {
+      "backend": "B",
+      "control": "S2",
+      "p": 1,
+      "q": 8,
+      "passed": false,
+      "error": "RationalSolveRejected('No finite stabilized TRAIN iterate')",
+      "traceback": "Traceback (most recent call last):\n  File \"D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\src\\qgeom\\benchmarks\\ulrich_nlhe\\solver_audit_run.py\", line 113, in controls\n    model=run_fit(backend,c,y[:96],p,q,{})\n  File \"D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\src\\qgeom\\benchmarks\\ulrich_nlhe\\solver_audit_run.py\", line 55, in run_fit\n    else:model=fit_stabilized(c,y,p,q,max_steps=20,domain_conditions=domain)\n               ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\src\\qgeom\\discovery\\stabilized_rational.py\", line 150, in fit_stabilized\n    if best is None:raise RationalSolveRejected('No finite stabilized TRAIN iterate',history)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nqgeom.discovery.rational_reconstruction.RationalSolveRejected: No finite stabilized TRAIN iterate\n",
+      "solver": [
+        {
+          "iteration": 0,
+          "weight_policy": "neutral_ones",
+          "basis_orthogonality": 3.726922740976461e-16,
+          "recurrence_reconstruction": 4.146605218086191e-10,
+          "rejected_reason": "Basis numerical invariant failed",
+          "elapsed_seconds": 0.0010414000134915113
+        }
+      ],
+      "elapsed_seconds": 0.006758400006219745
+    },
+    {
+      "backend": "B",
+      "control": "S3",
+      "p": 1,
+      "q": 2,
+      "train_metrics": {
+        "finite": true,
+        "relative_l2": 3.489077957951941e-16,
+        "absolute_rms": 1.062360373283951e-16,
+        "maximum_stabilized_relative": 6.352646306445782e-14,
+        "pointwise_floor": 3.0448169576226593e-09
+      },
+      "development_metrics": {
+        "finite": true,
+        "relative_l2": 3.691504573709969e-16,
+        "absolute_rms": 1.136806529423198e-16,
+        "maximum_stabilized_relative": 3.580912298503339e-15,
+        "pointwise_floor": 3.0448169576226593e-09
+      },
+      "pole_screen": {
+        "passed": true,
+        "finite": true,
+        "minimum_relative_denominator": 0.0640710390740866,
+        "sign_change": false,
+        "tolerance": 1e-10,
+        "kind": "numerical pole screen; not a nonvanishing proof",
+        "prediction_finite": true,
+        "points": 1809
+      },
+      "original_coefficient_gates": true,
+      "numerical_candidate": true,
+      "selected_iteration": 18,
+      "selection_role": "TRAIN",
+      "nonmonotone_steps": 10,
+      "stagnating_steps": 19,
+      "possible_two_step_cycles": 0,
+      "model_sha256": "073f3aee704cc19e509e6149ca3799fe91c1e659f0ad9d7553954104fa3643fa",
+      "model_checks": {
+        "serialization": true,
+        "arbitrary_names": true,
+        "train_only_affine": true,
+        "invalid_domain": "passed"
+      },
+      "passed": true,
+      "elapsed_seconds": 0.008817699970677495
+    }
+  ],
+  "basis": [
+    {
+      "degree": 2,
+      "errors": {
+        "orthogonality": 3.2885718420227885e-16,
+        "recurrence": 2.056562339843496e-16,
+        "monomial_span": 4.994687444586652e-16,
+        "distinct_point_polynomial": 2.735188288202261e-16
+      },
+      "passed": true
+    },
+    {
+      "degree": 8,
+      "errors": {
+        "orthogonality": 3.05877046300391e-16,
+        "recurrence": 1.0145856184725495e-15,
+        "monomial_span": 1.0844412432283101e-14,
+        "distinct_point_polynomial": 1.7452414966684123e-15
+      },
+      "passed": true
+    }
+  ],
+  "synthetic_fits": 6,
+  "passed": false,
+  "reserved_access_test": true,
+  "recognition_guard_evidence": {
+    "unchanged_ast": true,
+    "caller_sha256": "3a3ed984aab26f79df976649465b7e610033cc28c94a269c9b2c6a10152f050a",
+    "reused_log": "workflow/outbox/ULRICH_NLHE_T007/execution/symbolic-guard-repair-01/test_output.txt",
+    "reused_log_sha256": "eabc2f2e269123f022168d4d017a871e54b0fdc4b34aebaf5b626bcd15a7defc",
+    "process_timeout_preserved": true
+  }
+}

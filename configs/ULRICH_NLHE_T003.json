@@ -1,0 +1,90 @@
+{
+  "task_id": "ULRICH_NLHE_T003",
+  "version": "1.0",
+  "status": "PROPOSED",
+  "source_basis": "T001 raw Green-function matrix trace plus T002 algebraic tensor projector; spectral unit_integral_S8 provisional",
+  "units": "e=hbar=kB=1",
+  "temperature": 0.0,
+  "gamma": 0.18,
+  "model_source": "reuse_exact_configs/ULRICH_NLHE_KUBO_T001.json with archived params",
+  "controls": [
+    {
+      "model_id": "U1",
+      "mu": -2.9,
+      "exposure": "already_exposed"
+    },
+    {
+      "model_id": "U1",
+      "mu": -3.35,
+      "exposure": "already_exposed"
+    },
+    {
+      "model_id": "U2",
+      "mu": -3.05,
+      "exposure": "already_exposed"
+    },
+    {
+      "model_id": "U2",
+      "mu": -3.5,
+      "exposure": "already_exposed"
+    }
+  ],
+  "historical_grids": [
+    12,
+    20
+  ],
+  "primary_grids": [
+    32,
+    48,
+    64,
+    96,
+    128
+  ],
+  "shifted_meshes": [
+    {
+      "N": 96,
+      "shift_x": 0.5,
+      "shift_y": 0.5
+    }
+  ],
+  "pointwise_raw_components": [
+    "y;xx",
+    "x;xy"
+  ],
+  "target": "Hall[y;xx]=(2/3)*(sigma[y;xx]-sigma[x;xy])",
+  "bz_normalization": "arithmetic_mean_on_endpoint_excluded_-pi_pi_square",
+  "numerical_acceptance": {
+    "BZ_grid_epsilon": "max(0.01*abs(I128),0.001*RMS128,1e-10)",
+    "unshifted_drift": "abs(I128-I96)<=epsilon",
+    "N96_shifted_drift": "abs(I96_shift-I96)<=epsilon",
+    "resolved_nonzero": "abs(I128)>5*epsilon",
+    "sign_stable_for_resolved": [
+      "N64",
+      "N96",
+      "N128"
+    ],
+    "minimum_resolved_cases": 1,
+    "maximum_failed_cases": 0,
+    "full_tensor_spot_check_rel": 1e-10,
+    "full_tensor_spot_check_abs": 1e-11,
+    "BZ_linear_projection_abs": 1e-11,
+    "minimum_direct_gap": 1.0
+  },
+  "budget": {
+    "last_reviewed_cumulative_seconds": 714.8657760002371,
+    "existing_cumulative_ceiling_seconds": 900.0,
+    "task_scientific_test_seconds": 125.0,
+    "per_command_seconds": 35.0,
+    "max_threads": 2,
+    "max_workers": 1,
+    "max_repair_cycles": 2
+  },
+  "requirements": {
+    "freeze_before_new_samples": true,
+    "new_hamiltonians_allowed": false,
+    "new_geometry_learning_allowed": false,
+    "finite_temperature_allowed": false,
+    "github_push_allowed": false,
+    "expected_return": "ULRICH_NLHE_T003_return.zip"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "task_id": "ULRICH_NLHE_KUBO_T001",
+  "version": "1.0",
+  "status": "proposed",
+  "source_doi": "10.1103/4z8z-4kch",
+  "units": "e=hbar=k_B=1",
+  "external_q_order": 0,
+  "electric_field_order": 2,
+  "observable": {
+    "a": "y",
+    "b": "x",
+    "c": "x",
+    "symmetrize_inputs": true,
+    "contact_vertex_required": true,
+    "spectral_normalization": "unit_integral",
+    "temperature": 0.0,
+    "gamma": 0.18
+  },
+  "hamiltonian_form": {
+    "d0": "a*sin(kx)+b*sin(ky)+c*cos(kx+ky)",
+    "dx": "tx*sin(kx)+u*sin(kx+ky)",
+    "dy": "ty*sin(ky)+v*sin(kx-ky)",
+    "dz": "m+zx*cos(kx)+zy*cos(ky)+zm*cos(kx+ky)"
+  },
+  "calibration_models": [
+    {
+      "id": "U1",
+      "params": {
+        "a": 0.26,
+        "b": -0.13,
+        "c": 0.08,
+        "tx": 1.0,
+        "ty": 0.8,
+        "u": 0.12,
+        "v": 0.19,
+        "m": 2.95,
+        "zx": 0.85,
+        "zy": 0.7,
+        "zm": 0.21
+      },
+      "mus": [
+        -2.9,
+        -3.35
+      ]
+    },
+    {
+      "id": "U2",
+      "params": {
+        "a": -0.18,
+        "b": 0.23,
+        "c": -0.07,
+        "tx": 0.87,
+        "ty": 1.16,
+        "u": -0.16,
+        "v": 0.11,
+        "m": 3.25,
+        "zx": 0.88,
+        "zy": 0.74,
+        "zm": -0.19
+      },
+      "mus": [
+        -3.05,
+        -3.5
+      ]
+    }
+  ],
+  "inversion_null_model": {
+    "id": "UI",
+    "d0": "0.09*cos(kx+ky)",
+    "dx": "0.25*cos(kx)",
+    "dy": "0.35*cos(ky)",
+    "dz": "3.0+0.65*cos(kx)+0.55*cos(ky)",
+    "mu": -3.0
+  },
+  "grid_N": [
+    12,
+    20
+  ],
+  "base_gamma": 0.18,
+  "extra_gamma_run": {
+    "model_id": "U1",
+    "N": 12,
+    "gamma": 0.28,
+    "mu": -2.9
+  },
+  "finite_temperature_optional": {
+    "model_id": "U1",
+    "N": 12,
+    "gamma": 0.18,
+    "mu": -2.9,
+    "T": 0.1,
+    "integral_range": [
+      -5.0,
+      5.0
+    ],
+    "quadrature_orders": [
+      64,
+      96,
+      128
+    ]
+  },
+  "numeric_gates": {
+    "matrix_backend_relative": 1e-10,
+    "matrix_backend_absolute": 1e-11,
+    "unitary_covariance_relative": 1e-10,
+    "energy_shift_relative": 1e-10,
+    "inversion_normalized": 1e-10,
+    "finite_temperature_quad_relative": 1e-05,
+    "finite_temperature_quad_absolute": 1e-08
+  },
+  "limits": {
+    "task_scientific_command_seconds": 60,
+    "per_command_seconds": 20,
+    "cumulative_project_seconds": 900,
+    "threads": 2,
+    "workers": 1,
+    "repair_cycles": 2
+  },
+  "symbolic_discovery": false,
+  "geometry_feature_fit": false,
+  "new_final_holdouts": false
+}

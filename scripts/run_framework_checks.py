@@ -15,12 +15,15 @@ TASK = 'QGEOM_FRAMEWORK_REORG'
 
 def run():
     parser = argparse.ArgumentParser()
+    parser.add_argument('--task',default=TASK,choices=(TASK,'XIANG_FF_T001','OPTICAL_T001','OPTICAL_T002','OPTICAL_T002R','OPTICAL_T003_METHOD_DEV','OPTICAL_SYMBOLIC_T001','ULRICH_NLHE_KUBO_T001','ULRICH_NLHE_T002','ULRICH_NLHE_T003','ULRICH_NLHE_T004','ULRICH_NLHE_T005','ULRICH_NLHE_T006','ULRICH_NLHE_T007','ULRICH_NLHE_T007R_SOLVER_AUDIT','QGEOM_CODE_CLEANUP'))
+    parser.add_argument('--timeout',type=float)
     parser.add_argument('label')
     parser.add_argument('command', nargs=argparse.REMAINDER)
     args = parser.parse_args()
     command = [sys.executable, '-B'] + args.command
     state = json.loads(STATE.read_text())
-    task = state['per_task_consumption'][TASK]
+    task_id=args.task
+    task = state['per_task_consumption'][task_id]
     with (ROOT/'workflow/budget_ledger.csv').open(newline='',encoding='utf-8') as stream:
         rows=list(csv.DictReader(stream))
     started={r['command_id'] for r in rows if r['status']=='STARTED'}
@@ -30,18 +33,210 @@ def run():
         sum(float(r['elapsed_seconds']) for r in rows if r['status']!='STARTED'))
     if state.get('unreconciled_runs'):
         raise RuntimeError('Reconcile prior run before proceeding')
-    timeout = min(15., 600 - state['cumulative_numerical_subprocess_seconds'])
+    task_rows=[r for r in rows if r['task_id']==task_id and r['status']!='STARTED']
+    task['numerical_subprocess_seconds']=max(task['numerical_subprocess_seconds'],sum(float(r['elapsed_seconds']) for r in task_rows))
+    ceiling=600.
+    if task_id=='QGEOM_CODE_CLEANUP':
+        ceiling=float(state['project_numerical_ceiling_seconds'])
+        if ceiling!=900 or state['current_code_cleanup_task']['task_id']!=task_id:
+            raise RuntimeError('Missing code-cleanup authorization')
+        if task['status']!='IMPLEMENTING':
+            raise RuntimeError('Cleanup closed; reuse saved checks')
+        remaining=min(30.-task['numerical_subprocess_seconds'],ceiling-state['cumulative_numerical_subprocess_seconds'])
+        requested=args.timeout if args.timeout is not None else min(15.,remaining-.2)
+        if requested<=0 or requested>15 or requested+.05>remaining:
+            raise RuntimeError('BUDGET_STOP: cleanup command exceeds remaining budget')
+        timeout=requested
+    elif task_id=='ULRICH_NLHE_T007R_SOLVER_AUDIT':
+        ceiling=float(state['project_numerical_ceiling_seconds'])
+        if ceiling!=900 or state['current_ulrich_solver_audit_task']['task_id']!=task_id:
+            raise RuntimeError('Missing separate solver-audit authorization')
+        if task['status']!='IMPLEMENTING' or (ROOT/'workflow/work'/task_id/'STOP.json').exists():
+            raise RuntimeError('Task closed/stopped; reuse existing evidence')
+        repairs=max(sum(r['status']!='PASSED' for r in task_rows),task.get('repair_cycles_consumed',0))
+        if repairs>1:raise RuntimeError('Solver-audit repair allowance exhausted')
+        remaining=min(30.-task['numerical_subprocess_seconds'],ceiling-state['cumulative_numerical_subprocess_seconds'])
+        requested=args.timeout if args.timeout is not None else min(14.,remaining-.2)
+        if requested<=0 or requested>15 or requested+.05>remaining:
+            raise RuntimeError('BUDGET_STOP: solver-audit command exceeds remaining budget')
+        task['repair_cycles_consumed']=repairs;timeout=requested
+    elif task_id=='ULRICH_NLHE_T007':
+        ceiling=float(state['project_numerical_ceiling_seconds'])
+        if ceiling!=900 or state['current_ulrich_symbolic_task']['task_id']!=task_id:
+            raise RuntimeError('Missing separate data-only symbolic authorization')
+        if task['status']!='IMPLEMENTING' or (ROOT/'workflow/work'/task_id/'STOP.json').exists():
+            raise RuntimeError('Task closed/stopped; reuse existing evidence')
+        repairs=max(sum(r['status']!='PASSED' for r in task_rows),task.get('repair_cycles_consumed',0))
+        if repairs>1:raise RuntimeError('Symbolic task repair allowance exhausted')
+        remaining=min(45.-task['numerical_subprocess_seconds'],ceiling-state['cumulative_numerical_subprocess_seconds'])
+        requested=args.timeout if args.timeout is not None else min(19.,remaining-.2)
+        if requested<=0 or requested>20 or requested+.05>remaining:
+            raise RuntimeError('BUDGET_STOP: symbolic command exceeds remaining budget')
+        task['repair_cycles_consumed']=repairs;timeout=requested
+    elif task_id=='ULRICH_NLHE_T006':
+        ceiling=float(state['project_numerical_ceiling_seconds'])
+        if ceiling!=900 or state['current_ulrich_spectral_table_task']['task_id']!=task_id:
+            raise RuntimeError('Missing separate spectral-table authorization')
+        if task['status']!='IMPLEMENTING' or (ROOT/'workflow/work'/task_id/'STOP.json').exists():
+            raise RuntimeError('Task closed/stopped; reuse existing evidence')
+        repairs=max(sum(r['status']!='PASSED' for r in task_rows),task.get('repair_cycles_consumed',0))
+        if repairs>1:raise RuntimeError('Spectral-table repair allowance exhausted')
+        remaining=min(60.-task['numerical_subprocess_seconds'],ceiling-state['cumulative_numerical_subprocess_seconds'])
+        requested=args.timeout if args.timeout is not None else min(29.,remaining-.2)
+        if requested<=0 or requested>30 or requested+.05>remaining:
+            raise RuntimeError('BUDGET_STOP: spectral-table command exceeds remaining budget')
+        task['repair_cycles_consumed']=repairs;timeout=requested
+    elif task_id=='ULRICH_NLHE_T005':
+        ceiling=float(state['project_numerical_ceiling_seconds'])
+        if ceiling!=900 or state['current_ulrich_response_span_task']['task_id']!=task_id:
+            raise RuntimeError('Missing separate response-span authorization')
+        if task['status']!='IMPLEMENTING':raise RuntimeError('Task closed; reuse existing evidence')
+        scientific_stop=ROOT/'workflow/work'/task_id/'STOP.json'
+        if scientific_stop.exists():raise RuntimeError('Scientific STOP preserved; no automatic continuation')
+        failed=sum(r['status']!='PASSED' for r in task_rows)
+        repairs=max(failed,task.get('repair_cycles_consumed',0))
+        if repairs>1:raise RuntimeError('Response-span repair allowance exhausted')
+        remaining=min(60.-task['numerical_subprocess_seconds'],ceiling-state['cumulative_numerical_subprocess_seconds'])
+        requested=args.timeout if args.timeout is not None else min(29.,remaining-.2)
+        if requested<=0 or requested>30 or requested+.05>remaining:
+            raise RuntimeError('BUDGET_STOP: response-span command exceeds remaining budget')
+        task['repair_cycles_consumed']=repairs;timeout=requested
+    elif task_id=='ULRICH_NLHE_T004':
+        ceiling=float(state['project_numerical_ceiling_seconds'])
+        if ceiling!=900 or state['current_ulrich_identifiability_task']['task_id']!=task_id:
+            raise RuntimeError('Missing separate structural-audit authorization')
+        if task['status']!='IMPLEMENTING':raise RuntimeError('Task closed; reuse existing evidence')
+        failed=sum(r['status']!='PASSED' for r in task_rows)
+        repairs=max(failed,task.get('repair_cycles_consumed',0))
+        if repairs>2:raise RuntimeError('Structural-audit repair allowance exhausted')
+        remaining=min(70.-task['numerical_subprocess_seconds'],ceiling-state['cumulative_numerical_subprocess_seconds'])
+        requested=args.timeout if args.timeout is not None else min(24.,remaining-.2)
+        if requested<=0 or requested>25 or requested+.05>remaining:
+            raise RuntimeError('BUDGET_STOP: structural-audit command exceeds remaining budget')
+        task['repair_cycles_consumed']=repairs;timeout=requested
+    elif task_id=='ULRICH_NLHE_T003':
+        ceiling=float(state['project_numerical_ceiling_seconds'])
+        if ceiling!=900 or state['current_ulrich_bz_task']['task_id']!=task_id:
+            raise RuntimeError('Missing separate BZ-convergence authorization')
+        if task['status'] in ('READY_FOR_REVIEW','FAILED','BUDGET_STOP','BLOCKED','INCONCLUSIVE_GRID','INCONCLUSIVE_INTEGRATED_SIGNAL'):
+            raise RuntimeError('Task closed; reuse existing evidence')
+        failed=sum(r['status']!='PASSED' for r in task_rows)
+        repairs=max(failed,task.get('repair_cycles_consumed',0))
+        if repairs>2: raise RuntimeError('BZ-convergence repair allowance exhausted')
+        remaining=min(125.-task['numerical_subprocess_seconds'],ceiling-state['cumulative_numerical_subprocess_seconds'])
+        requested=args.timeout if args.timeout is not None else min(34.,remaining-.2)
+        if requested<=0 or requested>35 or requested+.05>remaining:
+            raise RuntimeError('BUDGET_STOP: BZ-convergence command exceeds remaining budget')
+        task['repair_cycles_consumed']=repairs;timeout=requested
+    elif task_id=='ULRICH_NLHE_T002':
+        ceiling=float(state['project_numerical_ceiling_seconds'])
+        if ceiling!=900 or state['current_ulrich_hall_task']['task_id']!=task_id:
+            raise RuntimeError('Missing separate Hall-projection authorization')
+        if task['status'] in ('READY_FOR_REVIEW','FAILED','BUDGET_STOP','BLOCKED','INCONCLUSIVE_SIGNAL'):
+            raise RuntimeError('Task closed; reuse existing evidence')
+        failed=sum(r['status']!='PASSED' for r in task_rows)
+        repairs=max(failed,task.get('repair_cycles_consumed',0))
+        if repairs>2: raise RuntimeError('Hall-projection repair allowance exhausted')
+        remaining=min(100.-task['numerical_subprocess_seconds'],ceiling-state['cumulative_numerical_subprocess_seconds'])
+        requested=args.timeout if args.timeout is not None else min(29.,remaining-.2)
+        if requested<=0 or requested>30 or requested+.05>remaining:
+            raise RuntimeError('BUDGET_STOP: Hall-projection command exceeds remaining budget')
+        task['repair_cycles_consumed']=repairs;timeout=requested
+    elif task_id=='ULRICH_NLHE_KUBO_T001':
+        ceiling=float(state['project_numerical_ceiling_seconds'])
+        authorization=state['current_ulrich_nlhe_task']
+        if ceiling!=900 or authorization['task_id']!=task_id or authorization['source_gate']['status']!='PASS_PROVISIONAL_UNIT_INTEGRAL':
+            raise RuntimeError('Missing nonlinear-DC task/source authorization')
+        if task['status'] in ('READY_FOR_REVIEW','FAILED','BUDGET_STOP','BLOCKED'):
+            raise RuntimeError('Task closed; preserve existing evidence')
+        failed=sum(r['status']!='PASSED' for r in task_rows)
+        if failed>2: raise RuntimeError('Nonlinear-DC repair allowance exhausted')
+        remaining=min(60.-task['numerical_subprocess_seconds'],ceiling-state['cumulative_numerical_subprocess_seconds'])
+        requested=args.timeout if args.timeout is not None else min(19.,remaining-.2)
+        if requested<=0 or requested>20 or requested+.05>remaining:
+            raise RuntimeError('BUDGET_STOP: nonlinear-DC command exceeds remaining budget')
+        task['repair_cycles_consumed']=failed;timeout=requested
+    elif task_id=='OPTICAL_SYMBOLIC_T001':
+        ceiling=float(state['project_numerical_ceiling_seconds'])
+        if ceiling!=900 or state['current_optical_symbolic_task']['task_id']!=task_id:
+            raise RuntimeError('Missing independent symbolic-task authorization')
+        if task['status'] in ('READY_FOR_REVIEW','FAILED_NOT_IDENTIFIED','FAILED','BUDGET_STOP','BLOCKED'):
+            raise RuntimeError('Task closed; reuse existing evidence')
+        failed=sum(r['status']!='PASSED' for r in task_rows)
+        if failed>1: raise RuntimeError('Symbolic repair allowance exhausted')
+        remaining=min(110.-task['numerical_subprocess_seconds'],ceiling-state['cumulative_numerical_subprocess_seconds'])
+        requested=args.timeout if args.timeout is not None else min(29.,remaining-.2)
+        if requested<=0 or requested>30 or requested+.05>remaining:
+            raise RuntimeError('BUDGET_STOP: symbolic timeout exceeds remaining budget')
+        task['repair_cycles_consumed']=failed;timeout=requested
+    elif task_id=='OPTICAL_T003_METHOD_DEV':
+        ceiling=float(state['project_numerical_ceiling_seconds'])
+        if ceiling!=900 or state['current_optical_method_task']['task_id']!=task_id:
+            raise RuntimeError('Missing separate method-development authorization')
+        if task['status'] in ('READY_FOR_REVIEW','FAILED','BUDGET_STOP','BLOCKED'):
+            raise RuntimeError('Task closed; reuse existing evidence')
+        failed=sum(r['status']!='PASSED' for r in task_rows)
+        if failed>2: raise RuntimeError('Method-development repair allowance exhausted')
+        remaining=min(75.-task['numerical_subprocess_seconds'],ceiling-state['cumulative_numerical_subprocess_seconds'])
+        requested=args.timeout if args.timeout is not None else min(29.,remaining-.2)
+        if requested<=0 or requested>30 or requested+.05>remaining:
+            raise RuntimeError('BUDGET_STOP: method-development timeout exceeds remaining budget')
+        task['repair_cycles_consumed']=failed;timeout=requested
+    elif task_id=='OPTICAL_T002R':
+        ceiling=float(state['project_numerical_ceiling_seconds'])
+        if ceiling!=900 or state['current_optical_robust_task']['task_id']!=task_id:
+            raise RuntimeError('Missing separate T002R authorization')
+        if task['status'] in ('READY_FOR_REVIEW','FAILED','BUDGET_STOP','BLOCKED'):
+            raise RuntimeError('Task closed; reuse existing evidence')
+        failed=sum(r['status']!='PASSED' for r in task_rows)
+        if failed>1: raise RuntimeError('T002R repair allowance exhausted')
+        remaining=min(120.-task['numerical_subprocess_seconds'],ceiling-state['cumulative_numerical_subprocess_seconds'])
+        requested=args.timeout if args.timeout is not None else min(34.,remaining-.2)
+        if requested<=0 or requested>35 or requested+.05>remaining:
+            raise RuntimeError('BUDGET_STOP: T002R timeout exceeds remaining budget')
+        task['repair_cycles_consumed']=failed;timeout=requested
+    elif task_id=='OPTICAL_T002':
+        ceiling=float(state['project_numerical_ceiling_seconds'])
+        authorization=state['current_optical_function_task']['budget_authorization']
+        if ceiling!=authorization['new_ceiling_seconds'] or ceiling!=900:
+            raise RuntimeError('Missing explicit T002 budget authorization')
+        failed=sum(r['status']!='PASSED' for r in task_rows)
+        if failed>1: raise RuntimeError('T002 repair allowance exhausted')
+        if task['status'] in ('READY_FOR_REVIEW','FAILED','BUDGET_STOP','BLOCKED'):
+            raise RuntimeError('Task closed; reuse existing evidence')
+        remaining=min(75.-task['numerical_subprocess_seconds'],ceiling-state['cumulative_numerical_subprocess_seconds'])
+        requested=args.timeout if args.timeout is not None else min(24.,remaining-.2)
+        if requested<=0 or requested>25 or requested+.05>remaining:
+            raise RuntimeError('BUDGET_STOP: T002 timeout exceeds remaining budget')
+        task['repair_cycles_consumed']=failed;timeout=requested
+    elif task_id in ('XIANG_FF_T001','OPTICAL_T001'):
+        limits=({'task':16.,'command':10.,'repairs':1} if task_id=='XIANG_FF_T001'
+                else {'task':10.,'command':8.,'repairs':1})
+        if any(r['status']=='PASSED' for r in task_rows): raise RuntimeError('Reuse completed task results; no further calculation authorized')
+        if len(task_rows)>limits['repairs']: raise RuntimeError('Task repair/rerun allowance exhausted')
+        remaining=min(limits['task']-task['numerical_subprocess_seconds'],600-state['cumulative_numerical_subprocess_seconds'])
+        requested=args.timeout if args.timeout is not None else min(limits['command'],remaining-.1)
+        if requested<=0 or requested>limits['command'] or requested+.05>remaining:
+            raise RuntimeError('BUDGET_STOP: planned timeout exceeds live remaining allowance')
+        # Reserve overhead for job shutdown/accounting rather than exceed a hard cap.
+        timeout=requested
+        task['repair_cycles_consumed']=len(task_rows)
+    else:
+        timeout = min(15., 600 - state['cumulative_numerical_subprocess_seconds'])
     if timeout < 1:
         raise RuntimeError('Cumulative budget exhausted')
-    output = ROOT / 'workflow/work' / TASK / args.label
+    output = ROOT / 'workflow/work' / task_id / args.label
     output.mkdir(parents=True, exist_ok=False)
     identifier = uuid.uuid4().hex
     env = dict(os.environ, **THREAD_ENV, PYTHONPATH=str(ROOT/'src'), CUDA_VISIBLE_DEVICES='')
     env['QGEOM_REORG_OUTPUT'] = str(output)
+    env['QGEOM_TASK_ID']=task_id
+    env['QGEOM_OUTPUT_DIR']=str(output)
+    env['QGEOM_ACCOUNTED_RUN']=identifier
     start = utc_now()
-    row = dict(task_id=TASK, attempt_id=args.label, command_id=identifier,
+    row = dict(task_id=task_id, attempt_id=args.label, command_id=identifier,
                command=subprocess.list2cmdline(command), start_utc=start, end_utc='',
-               elapsed_seconds=0, status='STARTED', repair_cycle=0, threads=2, workers=1,
+               elapsed_seconds=0, status='STARTED', repair_cycle=task.get('repair_cycles_consumed',0), threads=2, workers=1,
                peak_memory_bytes='', task_cumulative_seconds=task['numerical_subprocess_seconds'],
                project_cumulative_seconds=state['cumulative_numerical_subprocess_seconds'],
                ai_usage_value='', ai_usage_unit='', notes=json.dumps({'timeout_seconds':timeout}))
@@ -49,7 +244,8 @@ def run():
     state['unreconciled_runs'] = [identifier]
     save_json(STATE, state)
     save_json(output/'command.json', dict(command=command,cwd=str(ROOT),timeout_seconds=timeout,
-                                       environment={k:env[k] for k in (*THREAD_ENV,'PYTHONPATH','CUDA_VISIBLE_DEVICES')}))
+                                       task_id=task_id,task_limit_seconds=task.get('task_limit_seconds'),project_limit_seconds=ceiling,
+                                       environment={k:env[k] for k in (*THREAD_ENV,'PYTHONPATH','CUDA_VISIBLE_DEVICES','QGEOM_TASK_ID','QGEOM_ACCOUNTED_RUN')}))
     clock = time.perf_counter()
     error = None
     code = -1
@@ -75,7 +271,7 @@ def run():
     task['numerical_subprocess_seconds'] += elapsed
     task['test_commands'] = task.get('test_commands',0)+1
     state['cumulative_numerical_subprocess_seconds'] += elapsed
-    state['remaining_project_seconds'] = 600-state['cumulative_numerical_subprocess_seconds']
+    state['remaining_project_seconds'] = state['project_numerical_ceiling_seconds']-state['cumulative_numerical_subprocess_seconds']
     # Preserve legacy field spelling used by the project runner.
     state['remaining_numerical_subprocess_seconds'] = state['remaining_project_seconds']
     state['unreconciled_runs'] = []
@@ -86,7 +282,7 @@ def run():
     append_event(row)
     save_json(STATE,state)
     save_json(output/'result.json',row)
-    print((output/'test_output.txt').read_text() if (output/'test_output.txt').exists() else error)
+    print((output/'test_output.txt').read_text(encoding='utf-8') if (output/'test_output.txt').exists() else error)
     print(json.dumps(row,indent=2))
     return 0 if row['status']=='PASSED' else 1
 

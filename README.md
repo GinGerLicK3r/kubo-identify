@@ -1,67 +1,98 @@
 # Kubo identify · qgeom
 
-A physics-informed framework for identifying quantum-geometric response formulas from independently generated microscopic/Kubo data.
-
-This is the same `GinGerLicK3r/kubo-identify` repository and Q1_2B project. Its Nguyen–Kozii reduced static interband Kubo/LASSO baseline is preserved. The Mitscherling DC studies supply a second benchmark and reusable coefficient-learning machinery. The retired susceptibility and optical-absorption demos are not this program.
-
-The supported class is noninteracting band-theory observables admitting a finite linear combination of supplied local gauge-invariant structures with smooth spectral coefficients. Users still specify the Hamiltonian, microscopic observable, structures, spectral coordinates and experimental splits. This is not an autonomous solver for arbitrary physics.
+Discover coefficient functions that connect independent microscopic responses to
+supplied quantum-geometric structures:
 
 ```text
-Hamiltonian -> raw microscopic observable -> labels ---------+
-           -> bands/projectors -> structures ----------------+
-                                                            v
-             tomography -> dependency selection -> smooth functions
-                                                            v
-                    freeze -> independent new-model verification
+Hamiltonian → independent response labels ─┐
+            → projector geometry ─────────┤
+                                          ↓
+                     tomography → coefficient learning → frozen verification
 ```
 
-Symbolic distillation is an explicit, unimplemented extension point. A fitted spline is numerical evidence, not an exact identity or analytical proof.
+The canonical project is the two-band Q1_2B Kubo-to-geometry workflow. Its sparse
+baseline uses a fixed 12-term candidate library, LASSO selection and an OLS refit.
+The same library also supports local coefficient tomography, smooth functions and
+bounded rational fitting. Users supply the observable, structures, coordinates
+and data splits; the software does not invent an arbitrary physical theory.
 
-## Getting started
+## Start here
 
-Python 3.10+ and NumPy are required; functional APIs additionally use SciPy. The implementation used Python 3.13.1, NumPy 2.2.2 and SciPy 1.15.3. No dependency was installed for this refactor. Torch is confined to historical neural pilots.
+Python 3.10+ is required. From a checkout:
 
-From the repository root with dependencies already available:
-
-```powershell
-$env:PYTHONPATH = "$PWD/src"
-python -B examples/q1_two_band.py
-python -B examples/mitscherling_dc.py
-python -B examples/synthetic_function_discovery.py
-python -B -m unittest discover -s tests -p test_framework.py -v
-python -B -m qgeom verify
+```sh
+python -m pip install -e ".[functional]"
+python -m qgeom demo all
 ```
 
-These examples use an 8×8 Q1 grid, sixteen local DC labels, and a small synthetic task. In the budget-managed Windows working checkout, use the accounted commands in [discovery_workflow.md](docs/discovery_workflow.md). Avoid unrestricted test discovery: historical `test_q1*.py` and `test_mits_dc*.py` files are stage-gated research executors.
+The command runs five small, deterministic software examples. Each prints `PASS`
+only after checking its result and exits nonzero on failure.
 
-## Package
-
-| Layer under `src/qgeom/` | Responsibility |
+| Command | What it demonstrates |
 |---|---|
-| `core/` | General model protocol, domains, bands and derivative helpers |
-| `observables/` | Independent raw microscopic labels |
-| `geometry/` | Projector derivatives, metrics and coefficient-free structures |
-| `discovery/` | Bounded grammar, tomography, dependency selection, splines, sparse baseline |
-| `validation/` | Coverage, metrics, splits, freeze/exposure, provenance and import audits |
-| `results/` | Versioned JSON and numerical formula objects |
-| `benchmarks/q1_two_band/` | Q1 models, q-linear kernel, structures and historical executors |
-| `benchmarks/mitscherling_dc/` | DC models, local jets, structures and historical executors |
+| `python -m qgeom demo q1` | Independent Q1 labels and four structural channels on an 8×8 grid |
+| `python -m qgeom demo dc` | Local tomography of three coefficients from sixteen DC samples |
+| `python -m qgeom demo sparse` | LASSO selects three of five synthetic terms; OLS recovers their coefficients |
+| `python -m qgeom demo function` | Tomography → input selection → smooth function → serialized prediction |
+| `python -m qgeom demo rational` | A scalar rational fit from samples, checked at distinct coordinates |
 
-Old public paths remain deprecated compatibility imports to one authoritative implementation. Read the [architecture](docs/architecture.md), [module map](docs/framework_module_moves.json), [adding an observable](docs/adding_an_observable.md), and [adding structures](docs/adding_structures.md).
+Implementation: [qgeom/demos.py](src/qgeom/demos.py). The short scripts in
+[examples/](examples/) use these same implementations. The examples are software
+checks, not repetitions of the archived experiments or fresh scientific tests.
 
-## Preserved scientific evidence
+For the budget-managed research checkout, run checks through the authorized
+[accounted runner](docs/discovery_workflow.md#accounted-maintenance-checks).
 
-| Study | Saved outcome; no research rerun in this refactor |
+## Understand and use the code
+
+Read the [code guide](docs/CODE_GUIDE.md) for the main functions, array shapes,
+learning choices and a map from each example to its implementation.
+
+| Directory | Responsibility |
 |---|---|
-| [Q1 sparse baseline](docs/paper/README.md) | Twelve candidates, LASSO support `[0,3,7]`, OLS refit; frozen H7/H8 errors 0.0800653% / 0.100702% |
-| [NN001](docs/NEURAL_PILOT.md) | Neural pilot failed its 1% response goal; reliable coefficient recovery not established |
-| [NN002](docs/FUNCTION_COMPARISON.md) | Controlled spline/MultKAN comparison; neural recovery depended on seed |
-| [Identifiability](docs/ISOSPECTRAL_IDENTIFIABILITY.md) | Matched spectra and different geometry improve tomography |
-| [DC T003](docs/SMOOTH_COEFFICIENT_DISCOVERY.md) | Response-level smooth discovery failed validation |
-| [DC T003R](docs/COEFFICIENT_TOMOGRAPHY.md) | Tomography passed; one coefficient validation gate failed |
-| [DC T003R2](docs/SPECTRAL_DEPENDENCY_SELECTION.md) | Discrete coefficient tests passed; global transfer failed |
-| [DC T003R3](docs/CONTINUOUS_COEFFICIENT_FUNCTIONS.md) | Continuous/log-positive functions passed fixed tests: 0.205864% equal-block RMS, 0.384592% worst global error |
+| `src/qgeom/core/` | Hamiltonian interface, bands and numerical helpers |
+| `src/qgeom/observables/` | Independent microscopic response labels |
+| `src/qgeom/geometry/` | Projector derivatives and coefficient-free structures |
+| `src/qgeom/discovery/` | Tomography, sparse selection, smooth and rational fitting |
+| `src/qgeom/validation/` | Errors, domains, splits, provenance and freeze/exposure rules |
+| `src/qgeom/results/` | Serializable numerical formula results |
+| `src/qgeom/benchmarks/` | Q1, DC, Xiang, optical and Ulrich experiment adapters |
 
-T003R3 remains **READY_FOR_REVIEW**, not scientifically accepted. All previously used final models and targets remain exposed. Reorganization creates no new scientific acceptance or test reservation. Frozen packets under `workflow/outbox/` retain original bytes, failures, source snapshots and chronology. The append-only [budget ledger](workflow/budget_ledger.csv) and [live state](workflow/state.json) remain authoritative.
+Generic code does not import a benchmark. Raw labels do not import geometry or
+learners. Historical flat import paths remain compatibility aliases to one
+implementation. See [architecture](docs/architecture.md) for the detailed boundaries.
 
-The [physics supplement](output/pdf/two_band_kubo_geometry_supplement.pdf) documents the sparse baseline. The [archived README](docs/HISTORICAL_README_2026_10_17.md) preserves the earlier narrative. The API/refactor return is [QGEOM_FRAMEWORK_REORG](workflow/outbox/QGEOM_FRAMEWORK_REORG/report.md).
+## Verify supported behavior
+
+```sh
+python scripts/check_core.py
+python -m qgeom summary
+python -m qgeom verify
+```
+
+The explicit core suite covers the five examples, saved Q1 evidence, model
+serialization, invalid inputs, geometry checks and exposure ordering. It does not
+discover or run historical ticket test files. Evidence commands require the
+repository's saved Q1 packets; examples do not require the experiment archives.
+
+The cleanup's recorded local run passed **28 tests and all five examples**.
+See [the check report](workflow/outbox/QGEOM_CODE_CLEANUP/report.md).
+
+## Scientific status and limitations
+
+- The preserved Q1 sparse model uses support `[0,3,7]`; frozen H7/H8 response errors
+  were 0.0800653% and 0.100702%. These Hamiltonians are already exposed.
+- Successful software examples do not establish an exact physical identity or
+  authorize new experiments. The earlier neural, optical and DC outcomes retain
+  their original scope and failures.
+- The experimental stabilized rational solver is **not a supported example
+  backend**. T007R remains `NUMERICAL_IMPLEMENTATION_INCONCLUSIVE`; its failed
+  recurrence check, subsequent extra control and untested fail-fast repair are
+  preserved. This cleanup does not repair or rerun it.
+
+The [research history](docs/RESEARCH_STATUS_HISTORY.md) links the individual studies.
+[Live state](workflow/state.json) and the append-only [budget ledger](workflow/budget_ledger.csv)
+are authoritative. [Artifact index](workflow/ARTIFACT_INDEX.json) records return
+archive hashes; compact reports are published, while large duplicate ZIPs remain local.
+
+GitHub development is on `feature/two-band-workflow`; `main` is unchanged.

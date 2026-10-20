@@ -13,7 +13,8 @@ flowchart TD
     T --> D[Bounded dependency selection]
     D --> S[Smooth coefficient functions]
     S --> F[Freeze and independent verification]
-    S -. future interface .-> X[Symbolic distillation]
+    T --> X[Bounded symbolic distillation]
+    X --> F
 ```
 
 `core.model.HamiltonianModel` supplies `hamiltonian(k, params)`, `derivative(k, axis, params)` and `ModelMetadata`. Band count is optional; the reconstruction/metric test uses three bands. `core.two_band.matrix` is a helper, not a protocol restriction. Q1 additionally requires benchmark-specific second derivatives.
@@ -40,6 +41,24 @@ Historical executors moved into benchmark packages and resolve their deeper repo
 
 `validation.audits` checks transitive imports including literal compatibility aliases and package exports. Generic layers cannot import benchmarks; raw labels cannot reach geometry/discovery; structural paths cannot reach raw implementations. Dynamic plugins are outside the supported API.
 
+`observables.tensor_projection` is pure, dimension-independent tensor algebra.
+It validates a real input-symmetric quadratic tensor and separates its fully
+symmetric Ohmic part from the complementary Hall part. The Ulrich adapter
+assembles all six independent 2D components through the existing matrix
+observable and applies this projector pointwise. It does not remove selected
+microscopic terms or import a geometric answer. See the
+[T002 calibration](ULRICH_NLHE_HALL_PROJECTION.md) for the conditional T=0 result.
+
 ## Technical debt and scope
 
-Only Q1 and symmetric longitudinal two-band DC adapters are validated here. Hall, optical, nonlinear and interacting observables need separate backend validation and authorization. Neural implementations remain historical benchmark experiments. Generic symbolic distillation raises `NotImplementedError`. JSON supports concrete smooth models, not arbitrary executable callables. Historical executors and experimental tests remain stage-gated rather than becoming unrestricted public commands.
+The Q1/DC evidence is preserved. Separately authorized Xiang and optical adapters
+have their own numerical evidence and source conventions. Nonlinear/interacting
+extensions still require separate authorization. Neural implementations remain
+historical benchmark experiments. `SymbolicExpressionSearch` now supplies a generic
+arithmetic-AST and raw-polynomial rational backend; the old
+`UnimplementedSymbolicDistiller` remains as a compatibility placeholder.
+`SymbolicCandidate` serializes its AST, named variables, domain restrictions,
+constants, numerical diagnostics and validity status without executable strings.
+It is a separate result type from the unchanged smooth `FormulaResult`.
+See [the symbolic pilot](OPTICAL_SYMBOLIC_DISCOVERY.md) for the bounded search,
+prospective tests and limitations. Historical executors remain stage-gated.

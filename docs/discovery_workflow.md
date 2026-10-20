@@ -13,6 +13,10 @@ Users supply model, raw observable, structures, spectral coordinates and splits.
 
 ## Exact local commands
 
+The commands below record the earlier framework-reorganization run. That task
+is closed; they are not authorization to repeat it. Current examples share the
+`python -m qgeom demo` entry point described in the [code guide](CODE_GUIDE.md).
+
 Executed from `D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery`:
 
 ```powershell
@@ -29,3 +33,18 @@ The runner refuses existing output labels, caps commands at 15 seconds or remain
 For a portable checkout outside this experiment ledger, set `PYTHONPATH=src` and run the three examples or explicit `test_framework.py` directly. `python -m qgeom verify` checks frozen Q1 evidence without new eigensolves or fits. Unrestricted discovery would invoke historical research tests requiring ticket-specific environments.
 
 The return preserves baseline/first-regression failures and passing output, commands, environment and import graphs. Pre-refactor Q1/DC fixtures compare exactly. Executed Q1 definitions are checked with moved imports normalized. The original scientific ledger remains a byte-identical prefix so later authorized tasks can append entries.
+
+## Accounted maintenance checks
+
+The separately authorized QGEOM_CODE_CLEANUP keeps scientific tickets closed and
+uses the existing cumulative ceiling. Its actual core verification command was:
+
+```powershell
+python -B scripts/run_framework_checks.py --task QGEOM_CODE_CLEANUP --timeout 15 core-checks-01 scripts/check_core.py
+```
+
+The saved run passed 28 tests, including all five `qgeom demo` examples. The runner
+records the interpreter, thread settings, complete output and elapsed time in
+the cleanup report. Reuse the saved results once the maintenance task is closed.
+For CI or an independent checkout, `python scripts/check_core.py` runs exactly
+the supported core classes and avoids historical experiment discovery.

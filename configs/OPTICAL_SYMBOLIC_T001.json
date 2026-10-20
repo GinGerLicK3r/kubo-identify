@@ -1,0 +1,147 @@
+{
+  "task_id": "OPTICAL_SYMBOLIC_T001",
+  "version": "1.0",
+  "status": "PROPOSED",
+  "objective": "independent_compact_symbolic_function_discovery",
+  "raw_inputs": [
+    "Delta",
+    "omega"
+  ],
+  "fixed_parameters": {
+    "eta": 0.12
+  },
+  "datasets": {
+    "train": {
+      "path": "workflow/outbox/OPTICAL_T002R/train_pooled.npz",
+      "sha256": "31fcc1f4e35da6baa98216878a524bc39537d03629ddff4bf51a6a0e60192638",
+      "rows": 736,
+      "role": "EXPOSED_TRAIN"
+    },
+    "development": {
+      "path": "workflow/outbox/OPTICAL_T002R/validation_new_tomography.npz",
+      "sha256": "3dc7ad729cbab72e0a778d301cec7f6cc04a037c9146090c461663e786757d69",
+      "rows": 128,
+      "role": "EXPOSED_DEVELOPMENT"
+    }
+  },
+  "coefficients": {
+    "C_L": {
+      "array": "coefficients_0",
+      "column": 0,
+      "label_array": "labels_0",
+      "active_structure_column": 0
+    },
+    "C_H": {
+      "array": "coefficients_1",
+      "column": 3,
+      "label_array": "labels_1",
+      "active_structure_column": 3
+    }
+  },
+  "structure_columns": [
+    "g_xx",
+    "g_yy",
+    "g_xy",
+    "Omega_xy",
+    "v_lower_x_sq",
+    "v_upper_x_sq"
+  ],
+  "expression_tree": {
+    "operators": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "literals": [
+      0,
+      1,
+      -1,
+      2,
+      -2,
+      0.5,
+      -0.5
+    ],
+    "max_binary_ops": 4,
+    "beam_width": 96,
+    "max_unique_evaluated": 12000,
+    "seed": 20261018
+  },
+  "rational_reconstruction": {
+    "polynomial_variables": [
+      "Delta",
+      "omega"
+    ],
+    "degree_type": "total_degree",
+    "p_max": 5,
+    "q_max": 5,
+    "p_plus_q_max": 9,
+    "unknown_parameter_max": 55,
+    "maximum_weighted_refinements": 2,
+    "constant_rationalization_max_denominator": 100000,
+    "numeric_domain_probe_mesh": [
+      51,
+      51
+    ]
+  },
+  "raw_coordinate_domain": {
+    "Delta": [
+      1.8,
+      8.2
+    ],
+    "omega": [
+      0.35,
+      7.4
+    ]
+  },
+  "exposed_acceptance": {
+    "coefficient_relative_l2_max": 1e-08,
+    "per_spectrum_response_max": 1e-06
+  },
+  "fresh_spectral": {
+    "count": 96,
+    "coefficient_relative_l2_max": 1e-07,
+    "per_spectrum_response_max": 1e-06
+  },
+  "fresh_jet": {
+    "spectra": 24,
+    "bank_seed": 20261204,
+    "per_block_relative_l2_max": 1e-06
+  },
+  "final_periodic": {
+    "models": [
+      "OPT_F1",
+      "OPT_F2"
+    ],
+    "grid_N": 32,
+    "frequencies": [
+      1.35,
+      2.45,
+      3.7,
+      5.1,
+      6.6
+    ],
+    "targets": [
+      "real_absorptive_xx",
+      "imag_absorptive_xy"
+    ],
+    "per_block_relative_l2_max": 1e-06
+  },
+  "holdout_stage_gate": "discovery_freeze_for_both_coefficients",
+  "budget": {
+    "last_reviewed_cumulative_seconds": 662.9472033,
+    "cumulative_ceiling_seconds": 900,
+    "task_scientific_seconds_max": 110,
+    "per_command_seconds_max": 30,
+    "threads_max": 2,
+    "workers": 1,
+    "repair_cycles_max": 1
+  },
+  "forbidden": {
+    "source_answer_functions": true,
+    "neural_training": true,
+    "new_undesignated_spectra": true,
+    "auto_git_push": true
+  },
+  "return_archive": "OPTICAL_SYMBOLIC_T001_return.zip"
+}

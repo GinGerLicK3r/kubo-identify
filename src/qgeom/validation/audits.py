@@ -31,9 +31,11 @@ def boundary_violations(graph):
     violations=[]
     generic=('qgeom.core','qgeom.observables','qgeom.geometry','qgeom.discovery','qgeom.validation','qgeom.results')
     raw=('qgeom.observables','qgeom.benchmarks.q1_two_band.observable','qgeom.benchmarks.q1_two_band.q1_kernel',
-         'qgeom.benchmarks.mitscherling_dc.observable')
+         'qgeom.benchmarks.mitscherling_dc.observable','qgeom.benchmarks.xiang_2024_ff.observable',
+         'qgeom.benchmarks.optical_tensor.observable')
     structural=('qgeom.geometry','qgeom.benchmarks.q1_two_band.structures','qgeom.benchmarks.q1_two_band.q1_geometry',
-                'qgeom.benchmarks.mitscherling_dc.structures')
+                'qgeom.benchmarks.mitscherling_dc.structures','qgeom.benchmarks.xiang_2024_ff.structures',
+                'qgeom.benchmarks.optical_tensor.structures')
     def beneath(name,roots): return any(name==r or name.startswith(r+'.') for r in roots)
     for start in graph:
         seen=set();pending=list(graph[start])
@@ -44,7 +46,7 @@ def boundary_violations(graph):
         for node in seen:
             if beneath(start,generic) and beneath(node,('qgeom.benchmarks',)):
                 violations.append((start,node,'generic imports benchmark'))
-            if beneath(start,raw) and beneath(node,('qgeom.geometry','qgeom.discovery','qgeom.benchmarks.q1_two_band.structures','qgeom.benchmarks.mitscherling_dc.structures')):
+            if beneath(start,raw) and beneath(node,('qgeom.geometry','qgeom.discovery','qgeom.benchmarks.q1_two_band.structures','qgeom.benchmarks.mitscherling_dc.structures','qgeom.benchmarks.xiang_2024_ff.structures','qgeom.benchmarks.optical_tensor.structures')):
                 violations.append((start,node,'raw label imports structural/learning path'))
             if beneath(start,structural) and beneath(node,raw):
                 violations.append((start,node,'structural path imports raw labels'))
