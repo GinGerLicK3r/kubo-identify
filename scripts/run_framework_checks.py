@@ -15,7 +15,7 @@ TASK = 'QGEOM_FRAMEWORK_REORG'
 
 def run():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--task',default=TASK,choices=(TASK,'XIANG_FF_T001','OPTICAL_T001','OPTICAL_T002','OPTICAL_T002R','OPTICAL_T003_METHOD_DEV','OPTICAL_SYMBOLIC_T001','ULRICH_NLHE_KUBO_T001','ULRICH_NLHE_T002','ULRICH_NLHE_T003','ULRICH_NLHE_T004','ULRICH_NLHE_T005','ULRICH_NLHE_T006','ULRICH_NLHE_T007','ULRICH_NLHE_T007R_SOLVER_AUDIT','QGEOM_CODE_CLEANUP'))
+    parser.add_argument('--task',default=TASK,choices=(TASK,'XIANG_FF_T001','OPTICAL_T001','OPTICAL_T002','OPTICAL_T002R','OPTICAL_T003_METHOD_DEV','OPTICAL_SYMBOLIC_T001','ULRICH_NLHE_KUBO_T001','ULRICH_NLHE_T002','ULRICH_NLHE_T003','ULRICH_NLHE_T004','ULRICH_NLHE_T005','ULRICH_NLHE_T006','ULRICH_NLHE_T007','ULRICH_NLHE_T007R_SOLVER_AUDIT','QGEOM_CODE_CLEANUP','ULRICH_NLHE_T007S_STRUCTURED_SPECTRAL','ULRICH_NLHE_T007S_CACHE_REPAIR','ULRICH_NLHE_T008','ULRICH_NLHE_T009'))
     parser.add_argument('--timeout',type=float)
     parser.add_argument('label')
     parser.add_argument('command', nargs=argparse.REMAINDER)
@@ -36,7 +36,62 @@ def run():
     task_rows=[r for r in rows if r['task_id']==task_id and r['status']!='STARTED']
     task['numerical_subprocess_seconds']=max(task['numerical_subprocess_seconds'],sum(float(r['elapsed_seconds']) for r in task_rows))
     ceiling=600.
-    if task_id=='QGEOM_CODE_CLEANUP':
+    if task_id=='ULRICH_NLHE_T009':
+        ceiling=float(state['project_numerical_ceiling_seconds'])
+        if ceiling!=1200 or state['current_ulrich_geometry_task']['task_id']!=task_id:
+            raise RuntimeError('Missing amended T009 authorization')
+        task_work=ROOT/'workflow/work'/task_id
+        allowed_repair=(task.get('repair_cycles_consumed')==1 and (task_work/'REPAIR_01_FREEZE.json').exists()
+                        and not (task_work/'STOP_AFTER_REPAIR.json').exists())
+        if task['status']!='IMPLEMENTING' or ((task_work/'STOP.json').exists() and not allowed_repair):
+            raise RuntimeError('T009 closed/stopped; preserve and reuse evidence')
+        repairs=max(sum(r['status']!='PASSED' for r in task_rows),task.get('repair_cycles_consumed',0))
+        if repairs>1:raise RuntimeError('T009 implementation repair allowance exhausted')
+        remaining=min(180.-task['numerical_subprocess_seconds'],ceiling-state['cumulative_numerical_subprocess_seconds'])
+        requested=args.timeout if args.timeout is not None else min(40.,remaining-.3)
+        if requested<=0 or requested>45 or requested+.05>remaining:
+            raise RuntimeError('BUDGET_STOP: T009 command exceeds remaining allowance')
+        task['repair_cycles_consumed']=repairs;timeout=requested
+    elif task_id=='ULRICH_NLHE_T008':
+        ceiling=float(state['project_numerical_ceiling_seconds'])
+        if ceiling!=900 or state['current_ulrich_reserved_task']['task_id']!=task_id:
+            raise RuntimeError('Missing reserved-spectra authorization')
+        if task['status']!='IMPLEMENTING' or (ROOT/'workflow/work'/task_id/'STOP.json').exists():
+            raise RuntimeError('T008 closed/stopped; reuse saved evidence')
+        repairs=max(sum(r['status']!='PASSED' for r in task_rows),task.get('repair_cycles_consumed',0))
+        if repairs>1:raise RuntimeError('T008 repair allowance exhausted')
+        remaining=min(15.-task['numerical_subprocess_seconds'],ceiling-state['cumulative_numerical_subprocess_seconds'])
+        requested=args.timeout if args.timeout is not None else min(7.,remaining-.3)
+        if requested<=0 or requested>8 or requested+.05>remaining:
+            raise RuntimeError('BUDGET_STOP: T008 command exceeds remaining allowance')
+        task['repair_cycles_consumed']=repairs;timeout=requested
+    elif task_id=='ULRICH_NLHE_T007S_CACHE_REPAIR':
+        ceiling=float(state['project_numerical_ceiling_seconds'])
+        if ceiling!=900 or state['current_ulrich_cache_repair_task']['task_id']!=task_id:
+            raise RuntimeError('Missing cache-repair authorization')
+        if task['status']!='IMPLEMENTING' or (ROOT/'workflow/work'/task_id/'STOP.json').exists():
+            raise RuntimeError('Cache repair closed/stopped; reuse evidence')
+        repairs=max(sum(r['status']!='PASSED' for r in task_rows),task.get('repair_cycles_consumed',0))
+        if repairs>1:raise RuntimeError('Cache-repair allowance exhausted')
+        remaining=min(12.-task['numerical_subprocess_seconds'],ceiling-state['cumulative_numerical_subprocess_seconds'])
+        requested=args.timeout if args.timeout is not None else min(7.,remaining-.3)
+        if requested<=0 or requested>8 or requested+.05>remaining:
+            raise RuntimeError('BUDGET_STOP: cache-repair command exceeds remaining allowance')
+        task['repair_cycles_consumed']=repairs;timeout=requested
+    elif task_id=='ULRICH_NLHE_T007S_STRUCTURED_SPECTRAL':
+        ceiling=float(state['project_numerical_ceiling_seconds'])
+        if ceiling!=900 or state['current_ulrich_structured_task']['task_id']!=task_id:
+            raise RuntimeError('Missing structured-spectral authorization')
+        if task['status']!='IMPLEMENTING' or (ROOT/'workflow/work'/task_id/'STOP.json').exists():
+            raise RuntimeError('Task closed/stopped; reuse evidence')
+        repairs=max(sum(r['status']!='PASSED' for r in task_rows),task.get('repair_cycles_consumed',0))
+        if repairs>1:raise RuntimeError('Structured-spectral repair allowance exhausted')
+        remaining=min(30.-task['numerical_subprocess_seconds'],ceiling-state['cumulative_numerical_subprocess_seconds'])
+        requested=args.timeout if args.timeout is not None else min(9.,remaining-.3)
+        if requested<=0 or requested>10 or requested+.05>remaining:
+            raise RuntimeError('BUDGET_STOP: structured-spectral timeout exceeds remaining budget')
+        task['repair_cycles_consumed']=repairs;timeout=requested
+    elif task_id=='QGEOM_CODE_CLEANUP':
         ceiling=float(state['project_numerical_ceiling_seconds'])
         if ceiling!=900 or state['current_code_cleanup_task']['task_id']!=task_id:
             raise RuntimeError('Missing code-cleanup authorization')

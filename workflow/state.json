@@ -1,9 +1,9 @@
 {
   "project": "CMU10749_quantum_geometric_formula_discovery",
-  "state_version": 72,
+  "state_version": 80,
   "created_date": "2026-10-14",
-  "scientific_status": "NUMERICAL_IMPLEMENTATION_INCONCLUSIVE",
-  "active_task_id": "ULRICH_NLHE_T007R_SOLVER_AUDIT",
+  "scientific_status": "NEW_GEOMETRY_TRANSFER_PASS",
+  "active_task_id": "ULRICH_NLHE_T009",
   "proposed_next_task_id": null,
   "authorized_task_ids": [
     "CP1_T001",
@@ -40,7 +40,11 @@
     "ULRICH_NLHE_T005",
     "ULRICH_NLHE_T006",
     "ULRICH_NLHE_T007R_SOLVER_AUDIT",
-    "QGEOM_CODE_CLEANUP"
+    "QGEOM_CODE_CLEANUP",
+    "ULRICH_NLHE_T007S_STRUCTURED_SPECTRAL",
+    "ULRICH_NLHE_T007S_CACHE_REPAIR",
+    "ULRICH_NLHE_T008",
+    "ULRICH_NLHE_T009"
   ],
   "accepted_checkpoints": [
     1,
@@ -48,10 +52,10 @@
     3,
     4
   ],
-  "latest_return_path": "workflow/outbox/ULRICH_NLHE_T007R_SOLVER_AUDIT/report.md",
+  "latest_return_path": "workflow/outbox/ULRICH_NLHE_T009/report.md",
   "repository_version_or_hash": "sha256:4357e9470a9babf9c203e012f46ec24fb7a2967cf554a2ce19219b3ce94926d0",
   "source_brief_sha256": "7f8194975b9cc940d9ae9512bc39a0ada2d2e04f939a33a8941ce7007efda671",
-  "cumulative_numerical_subprocess_seconds": 874.8128276000917,
+  "cumulative_numerical_subprocess_seconds": 919.1256719002105,
   "per_task_consumption": {
     "CP1_T001": {
       "numerical_subprocess_seconds": 15.985624800047436,
@@ -673,6 +677,43 @@
       "examples_passed": 5,
       "stopped_for_review": true,
       "return_path": "workflow/outbox/QGEOM_CODE_CLEANUP/report.md"
+    },
+    "ULRICH_NLHE_T007S_STRUCTURED_SPECTRAL": {
+      "status": "NUMERICAL_IMPLEMENTATION_INCONCLUSIVE",
+      "task_limit_seconds": 30,
+      "numerical_subprocess_seconds": 3.8175431999843568,
+      "repair_cycles_consumed": 1,
+      "test_commands": 4,
+      "remaining_seconds": 26.182456800015643,
+      "repair_cycles_remaining": 0,
+      "no_further_execution_authorized": true
+    },
+    "ULRICH_NLHE_T007S_CACHE_REPAIR": {
+      "status": "CANDIDATE_FROZEN_ON_EXPOSED_DATA",
+      "task_limit_seconds": 12,
+      "numerical_subprocess_seconds": 5.333257600024808,
+      "repair_cycles_consumed": 0,
+      "test_commands": 2,
+      "remaining_seconds": 6.666742399975192,
+      "no_further_execution_authorized": true
+    },
+    "ULRICH_NLHE_T008": {
+      "status": "PROSPECTIVE_SPECTRAL_PASS",
+      "task_limit_seconds": 15,
+      "numerical_subprocess_seconds": 6.124671300058253,
+      "repair_cycles_consumed": 0,
+      "test_commands": 2,
+      "remaining_seconds": 8.875328699941747,
+      "no_further_execution_authorized": true
+    },
+    "ULRICH_NLHE_T009": {
+      "status": "NEW_GEOMETRY_TRANSFER_PASS",
+      "task_limit_seconds": 180,
+      "numerical_subprocess_seconds": 29.037372200051323,
+      "repair_cycles_consumed": 1,
+      "test_commands": 11,
+      "remaining_seconds": 150.96262779994868,
+      "no_further_execution_authorized": true
     }
   },
   "unreconciled_runs": [],
@@ -1732,7 +1773,7 @@
   "historical_metadata": {
     "setup_note": "Only workspace reading and project-folder preparation were requested on 2026-10-14. CP1_T001 remains proposed; no scientific implementation, numerical tests, or experiments have run."
   },
-  "project_numerical_ceiling_seconds": 900,
+  "project_numerical_ceiling_seconds": 1200,
   "current_summary": "MITS_DC_T003R3 continuous-domain/log-positive coefficient learning passed all fixed gates and ten fresh M9/M10 blocks: 0.205864% equal-block RMS, 0.384592% worst. READY_FOR_REVIEW, not scientific acceptance. M9/M10 and new spectral-final points exposed. Stop.",
   "measured_evidence_by_task": {
     "CP1_T001": {
@@ -5612,8 +5653,8 @@
     "github_branch": "feature/two-band-workflow",
     "scientific_acceptance_changed": false
   },
-  "remaining_project_seconds": 25.187172399908263,
-  "remaining_numerical_subprocess_seconds": 25.187172399908263,
+  "remaining_project_seconds": 280.8743280997895,
+  "remaining_numerical_subprocess_seconds": 280.8743280997895,
   "maintenance_return_path": "workflow/outbox/QGEOM_FRAMEWORK_REORG_return.zip",
   "current_calibration_task": {
     "task_id": "XIANG_FF_T001",
@@ -8780,5 +8821,773 @@
     "scientific_test_seconds": 11.730814399954397,
     "return_path": "workflow/outbox/QGEOM_CODE_CLEANUP/report.md",
     "publication_branch": "feature/two-band-workflow"
+  },
+  "previous_active_task_before_structured_spectral": "ULRICH_NLHE_T007R_SOLVER_AUDIT",
+  "current_ulrich_structured_task": {
+    "task_id": "ULRICH_NLHE_T007S_STRUCTURED_SPECTRAL",
+    "version": "1.0",
+    "status": "NUMERICAL_IMPLEMENTATION_INCONCLUSIVE",
+    "task_limit_seconds": 30,
+    "per_command_seconds": 10,
+    "threads": 2,
+    "workers": 1,
+    "repairs_allowed": 1,
+    "no_new_physics": true,
+    "reserved_access_allowed": false,
+    "next_task_authorized": false,
+    "push_authorized": false,
+    "completed_utc": "2026-10-20T02:29:40.175098+00:00",
+    "scientific_seconds": 3.8175431999843568,
+    "summary": {
+      "task_id": "ULRICH_NLHE_T007S_STRUCTURED_SPECTRAL",
+      "status": "NUMERICAL_IMPLEMENTATION_INCONCLUSIVE",
+      "phase_A": "PASSED",
+      "phase_B": "PASSED",
+      "phase_C": "COMPLETED",
+      "phase_D": "FAILED_INPUT_LAYOUT_BEFORE_RESPONSE_ASSEMBLY",
+      "completed_tiers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "physical_fits": 989,
+      "subset_fits": 16,
+      "channels": {
+        "1": {
+          "status": "NUMERICALLY_ZERO_CANDIDATE",
+          "zero": true,
+          "eligible": true,
+          "channel": "G3"
+        },
+        "4": {
+          "status": "NUMERICALLY_ZERO_CANDIDATE",
+          "zero": true,
+          "eligible": true,
+          "channel": "G6[-]"
+        },
+        "5": {
+          "status": "NUMERICALLY_ZERO_CANDIDATE",
+          "zero": true,
+          "eligible": true,
+          "channel": "G6[+]"
+        },
+        "9": {
+          "id": "e3_0_p02",
+          "status": "STABLE_CANDIDATE",
+          "eligible": true,
+          "zero": false,
+          "parameters": 6,
+          "selection": {
+            "train": {
+              "finite": true,
+              "relative_l2": 1.0244928581885934e-11,
+              "absolute_rms": 1.0433864542454839e-10,
+              "maximum_stabilized_relative": 2.1943773527077076e-10,
+              "pointwise_floor": 1.018441901186404e-07
+            },
+            "development": {
+              "finite": true,
+              "relative_l2": 9.817978790667796e-12,
+              "absolute_rms": 1.2132564613065505e-10,
+              "maximum_stabilized_relative": 5.86979340063003e-11,
+              "pointwise_floor": 1.018441901186404e-07
+            }
+          },
+          "stability": {
+            "performed": true,
+            "passed": true,
+            "overlapping": true,
+            "subsets": [
+              [
+                0,
+                79
+              ],
+              [
+                16,
+                95
+              ]
+            ],
+            "relative_agreement": 4.141342997819621e-12,
+            "versus_full_train": [
+              4.27139743347982e-12,
+              1.8922704466804247e-12
+            ]
+          },
+          "conversion_passed": true,
+          "stable_model_path": "channels/09/model.json"
+        },
+        "10": {
+          "id": "e0_3_p02",
+          "status": "STABLE_CANDIDATE",
+          "eligible": true,
+          "zero": false,
+          "parameters": 6,
+          "selection": {
+            "train": {
+              "finite": true,
+              "relative_l2": 1.9462798663167365e-12,
+              "absolute_rms": 1.9854249721819078e-11,
+              "maximum_stabilized_relative": 7.98089725032666e-11,
+              "pointwise_floor": 1.0201127836456801e-07
+            },
+            "development": {
+              "finite": true,
+              "relative_l2": 1.8961023967261005e-12,
+              "absolute_rms": 2.0386334920690502e-11,
+              "maximum_stabilized_relative": 1.6154144021733483e-10,
+              "pointwise_floor": 1.0201127836456801e-07
+            }
+          },
+          "stability": {
+            "performed": true,
+            "passed": true,
+            "overlapping": true,
+            "subsets": [
+              [
+                0,
+                79
+              ],
+              [
+                16,
+                95
+              ]
+            ],
+            "relative_agreement": 1.3189254189980656e-12,
+            "versus_full_train": [
+              1.2343767233852342e-12,
+              1.7691575708559198e-13
+            ]
+          },
+          "conversion_passed": true,
+          "stable_model_path": "channels/10/model.json"
+        },
+        "7": {
+          "id": "e3_1_p04",
+          "status": "STABLE_CANDIDATE",
+          "eligible": true,
+          "zero": false,
+          "parameters": 15,
+          "selection": {
+            "train": {
+              "finite": true,
+              "relative_l2": 5.165559933988877e-13,
+              "absolute_rms": 1.887231122299711e-12,
+              "maximum_stabilized_relative": 3.7695855295165935e-11,
+              "pointwise_floor": 3.6534879982360013e-08
+            },
+            "development": {
+              "finite": true,
+              "relative_l2": 1.3824330991665317e-13,
+              "absolute_rms": 6.147681174494861e-13,
+              "maximum_stabilized_relative": 1.1736450345111593e-11,
+              "pointwise_floor": 3.6534879982360013e-08
+            }
+          },
+          "stability": {
+            "performed": true,
+            "passed": true,
+            "overlapping": true,
+            "subsets": [
+              [
+                0,
+                79
+              ],
+              [
+                16,
+                95
+              ]
+            ],
+            "relative_agreement": 4.708416447686192e-12,
+            "versus_full_train": [
+              4.592453488893973e-12,
+              7.795204572017353e-13
+            ]
+          },
+          "conversion_passed": true,
+          "stable_model_path": "channels/07/model.json"
+        },
+        "8": {
+          "id": "e1_3_p04",
+          "status": "STABLE_CANDIDATE",
+          "eligible": true,
+          "zero": false,
+          "parameters": 15,
+          "selection": {
+            "train": {
+              "finite": true,
+              "relative_l2": 1.9651531712176498e-12,
+              "absolute_rms": 7.194369381490553e-12,
+              "maximum_stabilized_relative": 4.1689535588882043e-11,
+              "pointwise_floor": 3.66097131097052e-08
+            },
+            "development": {
+              "finite": true,
+              "relative_l2": 3.0165512767268486e-12,
+              "absolute_rms": 1.1606079754511152e-11,
+              "maximum_stabilized_relative": 4.942184186868027e-11,
+              "pointwise_floor": 3.66097131097052e-08
+            }
+          },
+          "stability": {
+            "performed": true,
+            "passed": true,
+            "overlapping": true,
+            "subsets": [
+              [
+                0,
+                79
+              ],
+              [
+                16,
+                95
+              ]
+            ],
+            "relative_agreement": 1.76371149579998e-12,
+            "versus_full_train": [
+              1.1778422473820724e-12,
+              1.7839328065850221e-12
+            ]
+          },
+          "conversion_passed": true,
+          "stable_model_path": "channels/08/model.json"
+        },
+        "2": {
+          "id": "e3_1_p05",
+          "status": "STABLE_CANDIDATE",
+          "eligible": true,
+          "zero": false,
+          "parameters": 21,
+          "selection": {
+            "train": {
+              "finite": true,
+              "relative_l2": 4.39486237904834e-11,
+              "absolute_rms": 6.052985699736911e-11,
+              "maximum_stabilized_relative": 2.246251170041924e-10,
+              "pointwise_floor": 1.3772867447666515e-08
+            },
+            "development": {
+              "finite": true,
+              "relative_l2": 1.4043089529678763e-10,
+              "absolute_rms": 1.3053482528385026e-10,
+              "maximum_stabilized_relative": 1.9643858523236568e-10,
+              "pointwise_floor": 1.3772867447666515e-08
+            }
+          },
+          "stability": {
+            "performed": true,
+            "passed": true,
+            "overlapping": true,
+            "subsets": [
+              [
+                0,
+                79
+              ],
+              [
+                16,
+                95
+              ]
+            ],
+            "relative_agreement": 1.0361537612937944e-09,
+            "versus_full_train": [
+              8.096257393847892e-11,
+              1.0018012130380787e-09
+            ]
+          },
+          "conversion_passed": true,
+          "stable_model_path": "channels/02/model.json"
+        },
+        "3": {
+          "id": "e1_3_p05",
+          "status": "STABLE_CANDIDATE",
+          "eligible": true,
+          "zero": false,
+          "parameters": 21,
+          "selection": {
+            "train": {
+              "finite": true,
+              "relative_l2": 1.9540465550566002e-11,
+              "absolute_rms": 2.6906736158770178e-11,
+              "maximum_stabilized_relative": 1.2781016889568616e-09,
+              "pointwise_floor": 1.3769751846056098e-08
+            },
+            "development": {
+              "finite": true,
+              "relative_l2": 5.786149076030222e-11,
+              "absolute_rms": 5.069964527255424e-11,
+              "maximum_stabilized_relative": 3.2495984561380333e-09,
+              "pointwise_floor": 1.3769751846056098e-08
+            }
+          },
+          "stability": {
+            "performed": true,
+            "passed": true,
+            "overlapping": true,
+            "subsets": [
+              [
+                0,
+                79
+              ],
+              [
+                16,
+                95
+              ]
+            ],
+            "relative_agreement": 2.961629983247076e-10,
+            "versus_full_train": [
+              1.867542783134772e-10,
+              1.6380034630522422e-10
+            ]
+          },
+          "conversion_passed": true,
+          "stable_model_path": "channels/03/model.json"
+        },
+        "6": {
+          "id": "e2_2_p05",
+          "status": "STABLE_CANDIDATE",
+          "eligible": true,
+          "zero": false,
+          "parameters": 21,
+          "selection": {
+            "train": {
+              "finite": true,
+              "relative_l2": 8.251768043214984e-13,
+              "absolute_rms": 1.2249870657153806e-13,
+              "maximum_stabilized_relative": 1.3715114005500081e-11,
+              "pointwise_floor": 1.4845146631607348e-09
+            },
+            "development": {
+              "finite": true,
+              "relative_l2": 2.7000428500895834e-12,
+              "absolute_rms": 2.3936498657890925e-13,
+              "maximum_stabilized_relative": 1.0400163057701027e-11,
+              "pointwise_floor": 1.4845146631607348e-09
+            }
+          },
+          "stability": {
+            "performed": true,
+            "passed": true,
+            "overlapping": true,
+            "subsets": [
+              [
+                0,
+                79
+              ],
+              [
+                16,
+                95
+              ]
+            ],
+            "relative_agreement": 1.2493989571878188e-12,
+            "versus_full_train": [
+              1.4151689864142072e-12,
+              1.244096200716316e-12
+            ]
+          },
+          "conversion_passed": true,
+          "stable_model_path": "channels/06/model.json"
+        },
+        "0": {
+          "id": "e2_2_p06",
+          "status": "STABLE_CANDIDATE",
+          "eligible": true,
+          "zero": false,
+          "parameters": 28,
+          "selection": {
+            "train": {
+              "finite": true,
+              "relative_l2": 1.4159297842758156e-11,
+              "absolute_rms": 5.835035624990787e-12,
+              "maximum_stabilized_relative": 1.3980399244767409e-09,
+              "pointwise_floor": 4.120992219946234e-09
+            },
+            "development": {
+              "finite": true,
+              "relative_l2": 8.476969754499959e-11,
+              "absolute_rms": 2.6784321169264198e-11,
+              "maximum_stabilized_relative": 3.7313396715676e-10,
+              "pointwise_floor": 4.120992219946234e-09
+            }
+          },
+          "stability": {
+            "performed": true,
+            "passed": true,
+            "overlapping": true,
+            "subsets": [
+              [
+                0,
+                79
+              ],
+              [
+                16,
+                95
+              ]
+            ],
+            "relative_agreement": 6.012401178550592e-10,
+            "versus_full_train": [
+              1.622991255053675e-10,
+              4.927376056429452e-10
+            ]
+          },
+          "conversion_passed": true,
+          "stable_model_path": "channels/00/model.json"
+        }
+      },
+      "new_physics_evaluations": 0,
+      "reserved_targets_loaded": 0,
+      "reserved_predictions": 0,
+      "synthetic_matrix_fixtures": 3,
+      "mandatory_controls_passed": 8,
+      "failure": {
+        "status": "NUMERICAL_IMPLEMENTATION_INCONCLUSIVE",
+        "error": "FileNotFoundError(2, 'No such file or directory')",
+        "traceback": "Traceback (most recent call last):\n  File \"D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\src\\qgeom\\benchmarks\\ulrich_nlhe\\structured_spectral_run.py\", line 303, in main\n    if sys.argv[1:] == ['responses']:return responses()\n                                            ~~~~~~~~~^^\n  File \"D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\src\\qgeom\\benchmarks\\ulrich_nlhe\\structured_spectral_run.py\", line 255, in responses\n    with np.load(TABLE/'measured_tensors.npz',allow_pickle=False) as z:\n         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\goose\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\numpy\\lib\\_npyio_impl.py\", line 451, in load\n    fid = stack.enter_context(open(os.fspath(file), \"rb\"))\n                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'D:\\\\Machine Learning And Quantum Geometry\\\\quantum_geometry_discovery\\\\workflow\\\\outbox\\\\ULRICH_NLHE_T006\\\\measured_tensors.npz'\n"
+      },
+      "repair_cycles_consumed": 1,
+      "failed_commands": 2,
+      "coefficient_candidates": 8,
+      "numerical_zero_candidates": 3,
+      "rank_condition_rejections": 55,
+      "denominator_choices": 25,
+      "candidate_pairs_per_channel": 300,
+      "maximum_train_relative_l2": 4.39486237904834e-11,
+      "maximum_development_relative_l2": 1.4043089529678763e-10,
+      "maximum_pointwise_relative": 3.2495984561380333e-09,
+      "maximum_subset_agreement": 1.0361537612937944e-09,
+      "maximum_raw_conversion_relative": 2.7327460086150122e-11,
+      "assembled_response_blocks": 0,
+      "global_candidate_freeze": false,
+      "scientific_test_control_seconds": 3.8175431999843568,
+      "task_limit_seconds": 30,
+      "task_remaining_seconds": 26.182456800015643,
+      "project_cumulative_seconds": 878.6303708000761,
+      "project_limit_seconds": 900,
+      "project_remaining_seconds": 21.369629199923907,
+      "no_further_execution_authorized": true,
+      "next_task_authorized": false,
+      "git_push_performed": false,
+      "ai_usage": "unavailable; not inferred from local compute time"
+    },
+    "return_path": "workflow/outbox/ULRICH_NLHE_T007S/report.md",
+    "packet_path": "workflow/outbox/ULRICH_NLHE_T007S_return.zip",
+    "stop_for_review": true
+  },
+  "previous_active_task_before_cache_repair": "ULRICH_NLHE_T007S_STRUCTURED_SPECTRAL",
+  "current_ulrich_cache_repair_task": {
+    "task_id": "ULRICH_NLHE_T007S_CACHE_REPAIR",
+    "version": "1.0",
+    "status": "CANDIDATE_FROZEN_ON_EXPOSED_DATA",
+    "task_limit_seconds": 12,
+    "per_command_seconds": 8,
+    "threads": 2,
+    "workers": 1,
+    "repairs_allowed": 1,
+    "no_refitting": true,
+    "no_new_physics": true,
+    "reserved_closed": true,
+    "push_authorized": false,
+    "next_task_authorized": false,
+    "summary": {
+      "task_id": "ULRICH_NLHE_T007S_CACHE_REPAIR",
+      "status": "CANDIDATE_FROZEN_ON_EXPOSED_DATA",
+      "controls_passed": 7,
+      "refits": 0,
+      "searches": 0,
+      "new_physical_evaluations": 0,
+      "reserved_evaluations": 0,
+      "replay_started": true,
+      "response_blocks": 512,
+      "response_values": 16384,
+      "response_blocks_passed": 512,
+      "raw_files_loaded": 256,
+      "maximum_response_relative_l2": 8.47099924510209e-11,
+      "maximum_response_absolute_rms": 3.43002469000802e-10,
+      "maximum_response_absolute_residual": 9.642917575547472e-10,
+      "maximum_candidate_replay_relative_l2": 0.0,
+      "maximum_zero_replay_absolute": 0.0,
+      "maximum_projection_absolute": 0.0,
+      "maximum_fine_richardson_sensitivity_rms": 1.15150206298879e-08,
+      "all_input_hashes_unchanged": true,
+      "candidate_freeze_created": true,
+      "repairs_used": 0,
+      "scientific_test_control_seconds": 5.333257600024808,
+      "task_limit_seconds": 12,
+      "per_command_limit_seconds": 8,
+      "project_cumulative_seconds": 883.9636284001009,
+      "project_limit_seconds": 900,
+      "project_remaining_seconds": 16.0363715998991,
+      "repair_cycles_consumed": 0,
+      "no_more_execution_authorized": true,
+      "prospective": false,
+      "analytically_verified": false,
+      "exact_constants": false,
+      "git_push_performed": false,
+      "ai_usage": "unavailable; subprocess timing is not AI usage"
+    },
+    "completed_utc": "2026-10-20T03:10:53.031720+00:00",
+    "return_path": "workflow/outbox/ULRICH_NLHE_T007S_CACHE_REPAIR/report.md",
+    "packet_path": "workflow/outbox/ULRICH_NLHE_T007S_CACHE_REPAIR_return.zip",
+    "stop_for_review": true
+  },
+  "latest_ulrich_structured_candidate_freeze": {
+    "task_id": "ULRICH_NLHE_T007S_CACHE_REPAIR",
+    "path": "workflow/outbox/ULRICH_NLHE_T007S_CACHE_REPAIR/STRUCTURED_CANDIDATE_FREEZE.json",
+    "sha256": "914cac858a5834e6e4be9745d2d168d943b665a9921a32278dbb0fc4d40c4fea",
+    "prospective": false,
+    "accepted_by_advisor": false
+  },
+  "previous_active_task_before_T008": "ULRICH_NLHE_T007S_CACHE_REPAIR",
+  "current_ulrich_reserved_task": {
+    "task_id": "ULRICH_NLHE_T008",
+    "version": "1.0",
+    "status": "PROSPECTIVE_SPECTRAL_PASS",
+    "task_limit_seconds": 15,
+    "per_command_seconds": 8,
+    "threads": 2,
+    "workers": 1,
+    "repairs_allowed": 1,
+    "permitted_ids": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159
+    ],
+    "no_refitting": true,
+    "push_authorized": false,
+    "next_task_authorized": false,
+    "source_acceptance": "workflow/inbox/ULRICH_NLHE_T008/PRIOR_ACCEPTANCE.md",
+    "summary": {
+      "task_id": "ULRICH_NLHE_T008",
+      "status": "PROSPECTIVE_SPECTRAL_PASS",
+      "controls_passed": true,
+      "completed_batches": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "completed_ids": [
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159
+      ],
+      "refits": 0,
+      "symbolic_searches": 0,
+      "tomography_fits": 0,
+      "new_geometry_generation": 0,
+      "raw_component_attempts": 24,
+      "raw_scalar_component_attempts": 12288,
+      "prospective_result_freeze": true,
+      "response_blocks": 128,
+      "target_values": 4096,
+      "blocks_passed": 128,
+      "aggregate_absolute_rms": 1.1427459004508727e-11,
+      "aggregate_relative_l2": 1.2694542633081777e-11,
+      "maximum_relative_l2": 2.476141423670207e-11,
+      "maximum_absolute_rms": 5.7632252206513776e-11,
+      "maximum_absolute_residual": 1.5787193774485786e-10,
+      "maximum_tensor_normalized": 1.511322981318259e-16,
+      "maximum_geometry_sensitivity_rms": 1.2331873182704186e-08
+    },
+    "completed_utc": "2026-10-20T03:37:52.201333+00:00",
+    "return_path": "workflow/outbox/ULRICH_NLHE_T008/report.md",
+    "packet_path": "workflow/outbox/ULRICH_NLHE_T008_return.zip",
+    "exposed_ids": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159
+    ],
+    "stop_for_review": true
+  },
+  "latest_ulrich_prospective_result_freeze": {
+    "task_id": "ULRICH_NLHE_T008",
+    "path": "workflow/outbox/ULRICH_NLHE_T008/T008_PROSPECTIVE_RESULT_FREEZE.json",
+    "sha256": "d645f8b5833e06fb1c9a0df6220b7273a9c22628eceafd3bc81f7518c73a75be",
+    "prospective": true,
+    "accepted_by_advisor": false,
+    "unchanged_candidate_file_sha256": "914cac858a5834e6e4be9745d2d168d943b665a9921a32278dbb0fc4d40c4fea"
+  },
+  "previous_active_task_before_T009": "ULRICH_NLHE_T008",
+  "current_ulrich_geometry_task": {
+    "task_id": "ULRICH_NLHE_T009",
+    "version": "1.0",
+    "status": "NEW_GEOMETRY_TRANSFER_PASS",
+    "task_limit_seconds": 180,
+    "per_command_seconds": 45,
+    "threads": 2,
+    "workers": 1,
+    "repairs_allowed": 1,
+    "no_refitting": true,
+    "next_task_authorized": false,
+    "push_authorized": false,
+    "budget_amendment": "workflow/work/ULRICH_NLHE_T009/BUDGET_AMENDMENT.json",
+    "repair_authorization": "workflow/work/ULRICH_NLHE_T009/REPAIR_01_FREEZE.json",
+    "summary": {
+      "task_id": "ULRICH_NLHE_T009",
+      "status": "NEW_GEOMETRY_TRANSFER_PASS",
+      "completed_batches": [
+        "LOCAL_anchor0",
+        "LOCAL_anchor1",
+        "LOCAL_anchor2",
+        "UG9_A_N32",
+        "UG9_A_N64",
+        "UG9_B_N32",
+        "UG9_B_N64"
+      ],
+      "refits": 0,
+      "searches": 0,
+      "tomography": 0,
+      "raw_vector_calls": 42,
+      "raw_scalar_components": 184896,
+      "target_predictions": 61632,
+      "result_freeze": true,
+      "failure": {
+        "status": "IMPLEMENTATION_BLOCKED",
+        "error": "ValueError('operands could not be broadcast together with shapes (1,64) (2,) ')",
+        "traceback": "Traceback (most recent call last):\n  File \"D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\src\\qgeom\\benchmarks\\ulrich_nlhe\\geometry_transfer_run.py\", line 421, in main\n    execute_batch(sys.argv[2]);summarize()\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\src\\qgeom\\benchmarks\\ulrich_nlhe\\geometry_transfer_run.py\", line 284, in execute_batch\n    coeff=coefficients(shifted,cfg)\n  File \"D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\src\\qgeom\\benchmarks\\ulrich_nlhe\\geometry_transfer_run.py\", line 100, in coefficients\n    values.append(predict_factored(model,coords))\n                  ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\src\\qgeom\\discovery\\factored_reconstruction.py\", line 99, in predict_factored\n    return (basis(x,model['center'],model['scale'],model['p']) @ np.asarray(model['numerator_coefficients']))/(d/model['denominator_normalization'])\n            ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\src\\qgeom\\discovery\\factored_reconstruction.py\", line 49, in basis\n    u = (x-np.asarray(center))/np.asarray(scale)\n         ~^~~~~~~~~~~~~~~~~~~\nValueError: operands could not be broadcast together with shapes (1,64) (2,) \n"
+      },
+      "repair_cycles_consumed": 1,
+      "response_gate_rows": 132,
+      "passed_response_rows": 132,
+      "distinct_target_values": 61632,
+      "aggregate_absolute_rms": 8.456435450909154e-12,
+      "aggregate_relative_l2": 1.8981124086375367e-11,
+      "maximum_relative_l2": 1.7015532590731375e-10,
+      "maximum_absolute_rms": 2.5837110144330196e-11,
+      "maximum_absolute_residual": 1.698148288653556e-10,
+      "maximum_tensor_normalized": 4.995561512563034e-16,
+      "maximum_geometry_sensitivity_rms": 7.819894467520183e-07
+    },
+    "stop_for_review": true,
+    "completed_utc": "2026-10-20T15:32:05.881045+00:00",
+    "return_path": "workflow/outbox/ULRICH_NLHE_T009/report.md",
+    "packet_path": "workflow/outbox/ULRICH_NLHE_T009_return.zip",
+    "exposed_batches": [
+      "LOCAL_anchor0",
+      "LOCAL_anchor1",
+      "LOCAL_anchor2",
+      "UG9_A_N32",
+      "UG9_A_N64",
+      "UG9_B_N32",
+      "UG9_B_N64"
+    ]
+  },
+  "latest_ulrich_new_geometry_result_freeze": {
+    "task_id": "ULRICH_NLHE_T009",
+    "path": "workflow/outbox/ULRICH_NLHE_T009/T009_NEW_GEOMETRY_RESULT_FREEZE.json",
+    "sha256": "9e720efc9a9f01351a5de6d95c73daa5a5e1b834d86a75f1503162c2c2b79d42",
+    "candidate": {
+      "path": "workflow/outbox/ULRICH_NLHE_T007S_CACHE_REPAIR/STRUCTURED_CANDIDATE_FREEZE.json",
+      "file_sha256": "914cac858a5834e6e4be9745d2d168d943b665a9921a32278dbb0fc4d40c4fea",
+      "payload_sha256": "674f33786fcee0bc7c827f85007215e6b3ce235292cdab39537d121d449e5531"
+    },
+    "accepted_by_advisor": false,
+    "claims": {
+      "new_geometry_probes": true,
+      "new_periodic_Hamiltonian_families": true,
+      "spectral_extrapolation": false,
+      "arbitrary_Gamma": false,
+      "finite_T": false,
+      "integrated_continuum_conductivity": false,
+      "analytically_verified": false,
+      "construction_informed_no_final_answer": true
+    }
   }
 }

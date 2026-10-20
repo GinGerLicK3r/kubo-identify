@@ -1,0 +1,149 @@
+{
+  "task_id": "ULRICH_NLHE_T007S_STRUCTURED_SPECTRAL",
+  "version": "1.0",
+  "information_regime": "construction_informed_no_final_answer",
+  "target": {
+    "temperature": 0.0,
+    "gamma": 0.18,
+    "chemical_potential": 0.0,
+    "external_q": 0,
+    "field_order": 2,
+    "projection": "source_defined_hall",
+    "normalization": "provisional_S8_unit_integral",
+    "pointwise_not_integrated": true
+  },
+  "canonical_order": [
+    "G1",
+    "G3",
+    "G4[-]",
+    "G4[+]",
+    "G6[-]",
+    "G6[+]",
+    "O1",
+    "O3[-]",
+    "O3[+]",
+    "D1[-]",
+    "D1[+]"
+  ],
+  "splits": {
+    "train_inclusive": [
+      0,
+      95
+    ],
+    "exposed_development_inclusive": [
+      96,
+      127
+    ],
+    "reserved_forbidden_inclusive": [
+      128,
+      159
+    ]
+  },
+  "physical_domain": {
+    "center_bounds": [
+      -2.5,
+      2.5
+    ],
+    "gap_bounds": [
+      1.5,
+      4.5
+    ],
+    "screen_shape": [
+      41,
+      41
+    ]
+  },
+  "raw_graph_file": "RAW_CONSTRUCTION_DECLARATION.json",
+  "affine_basis": {
+    "source": "T006 feature_reconstruction.json",
+    "base_gap": 3.5,
+    "degrees": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      2,
+      2
+    ],
+    "inheritance_certificate_required": true
+  },
+  "search": {
+    "factor_family": "all_divisors_of_verified_envelope",
+    "denominator_candidates_max": 128,
+    "numerator_total_degrees": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "max_numerator_parameters": 80,
+    "minimum_training_residual_dof": 12,
+    "max_candidate_fits_per_channel": 512,
+    "numerator_basis": "direct_total_degree_Chebyshev",
+    "coordinate_transform": "train_affine_only",
+    "row_weight_floor_train_rms": 1e-06,
+    "column_scaling": "weighted_train_rms",
+    "solver": "SVD_or_QR_no_normal_equations",
+    "svd_relative_cutoff": 1e-12,
+    "condition_max": 10000000000.0,
+    "unknown_constants_rounding": false,
+    "joint_channel_fit": false,
+    "reuse_cached_baseline_only": true,
+    "retained_old_stabilized_solver": "quarantined"
+  },
+  "gates": {
+    "train_and_development_relative_l2": 1e-08,
+    "maximum_stabilized_pointwise_relative": 1e-06,
+    "pointwise_floor_train_rms": 1e-08,
+    "subset_prediction_agreement_relative_l2": 1e-06,
+    "subset_id_ranges": [
+      [
+        0,
+        79
+      ],
+      [
+        16,
+        95
+      ]
+    ],
+    "subset_minimum_residual_dof": 8,
+    "subset_max_parameters": 72,
+    "response_per_block_relative_l2": 1e-08,
+    "near_zero_response_rms": 1e-10,
+    "near_zero_response_absolute_rms": 1e-12,
+    "synthetic_relative_l2": 1e-10,
+    "serialization_relative": 1e-12,
+    "raw_expression_conversion_relative": 1e-10
+  },
+  "limits": {
+    "task_scientific_seconds": 30,
+    "per_command_seconds": 10,
+    "cumulative_ceiling_seconds": 900,
+    "latest_reviewed_cumulative_seconds": 863.0820132001373,
+    "threads": 2,
+    "workers": 1,
+    "implementation_repairs": 1,
+    "physical_label_evaluations": 0,
+    "physical_eigensolves": 0,
+    "synthetic_matrix_word_fixtures_max": 6,
+    "reserved_evaluations": 0,
+    "new_retained_task_data_mib": 25,
+    "return_zip_target_mib": 10
+  },
+  "prospective_test_authorized": false,
+  "exact_identity_claim_authorized": false,
+  "source_oracle_audit_authorized_locally": false
+}

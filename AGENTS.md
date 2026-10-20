@@ -1,3 +1,101 @@
+## Subsequently authorized ULRICH_NLHE_T009 new geometry verification
+
+T009 completed NEW_GEOMETRY_TRANSFER_PASS. All 132 response blocks passed on
+96 fresh local jets and UG9_A/UG9_B at both prescribed grids and three offsets:
+61,632 predictions, worst relative L2 1.7015532590731375e-10. One diagnosed
+adapter shape repair was used before any raw call; its original failure,
+STOP and code are preserved. No scientific settings or candidate changed.
+Task use: 29.037372200051323 seconds, cumulative 919.1256719002105 / 1200.
+Read docs/ULRICH_NLHE_NEW_GEOMETRY.md and the T009 return. These geometries
+are now exposed. Stop for review; no further calculation or push is authorized.
+
+The user forwarded T009 v1.0 and requested its test. Read its inbox, live
+current_ulrich_geometry_task and ledger. The supplied bounded amendment raises
+the cumulative ceiling from 900 to 1200 seconds; retain all consumed time
+(890.0882997001592 seconds at activation). T009 allows 180 new scientific/test
+seconds, 45 per command, two threads, one worker, one diagnosed implementation
+repair. Use explicit Python313 and the accounted T009 runner. No subagents,
+installs, commit or push. Test only the prescribed local jets and UG9_A/UG9_B
+families with the immutable accepted candidate, unchanged gates and physics.
+Freeze inputs and predictions before responses; preserve failures and stop
+later batches on scientific failure. No fits, search, tomography or source
+answer comparison. Return ULRICH_NLHE_T009_return.zip and stop for review.
+All earlier tasks, failures, source snapshots and candidate identities remain
+preserved. Earlier spectral IDs 0..159 are exposed.
+
+## Subsequently authorized ULRICH_NLHE_T008 reserved spectral verification
+
+T008 completed PROSPECTIVE_SPECTRAL_PASS: IDs 128..159 are now exposed.
+All 128 blocks / 4,096 predictions pass; worst relative L2 is
+2.476141423670207e-11. The same candidate passed on the existing 64-jet bank
+at fixed T=0, Gamma=0.18; this does not establish new geometry generalization
+or an exact identity. No refits or repairs occurred. Task use:
+6.124671300058253 seconds; cumulative 890.0882997001592 / 900.
+Read docs/ULRICH_NLHE_RESERVED_SPECTRA.md and the T008 return. Preserve the
+original candidate and every prior failure. The task is closed for review;
+no rerun, further task, commit or push is authorized.
+
+The user forwarded T008 v1.0 and authorized this test only. Read
+current_ulrich_reserved_task, its supplied identities and live ledger. The
+accepted cache-repair candidate is immutable. This new task alone may evaluate
+IDs 128..159 after its verification plan and preflight controls pass. Keep old
+guards, STOPs, candidates and failures unchanged. Four fixed eight-spectrum
+batches must freeze predictions before independent unchanged raw Kubo calls.
+No fits, tomography, source-answer comparison, new geometry or substitutions.
+Use Python313 explicitly and the accounted T008 runner: 15 seconds total,
+8 per command, two threads, one worker, one diagnosed implementation repair,
+unchanged 900-second ceiling. Starting cumulative: 883.9636284001009 seconds.
+Preserve partial exposure and completed batches; stop at a scientific failure.
+Return ULRICH_NLHE_T008_return.zip and stop. No agents, installs, commit, push,
+additional spectra or automatic next task.
+
+## Subsequently authorized ULRICH_NLHE_T007S cache repair
+
+The repair completed CANDIDATE_FROZEN_ON_EXPOSED_DATA. Seven cache controls passed;
+all 512 response blocks (16,384 values) pass, worst relative L2
+8.47099924510209e-11. Candidate replay and saved Hall-projection discrepancies
+are zero. No refits, new physics or reserved access. Task use:
+5.333257600024808 seconds; cumulative 883.9636284001009 / 900. See the new repair
+outbox, freeze and docs/ULRICH_NLHE_CACHE_REPAIR.md. The original T007S failed
+status/STOP and all prior evidence remain unchanged. Stop for review.
+
+The user forwarded ULRICH_NLHE_T007S_CACHE_REPAIR v1.0 and authorized the repair.
+Use its separate workspace and current_ulrich_cache_repair_task. Reuse immutable
+T007S candidates and T006 per-group raw caches. Only cache-schema controls and
+exposed-response replay are allowed: no fits, new physics or reserved IDs 128..159.
+Use Python313 explicitly and the accounted runner: 12 task seconds, 8 per command,
+two threads, one worker, one diagnosed repair/retest, unchanged 900-second ceiling.
+At activation 878.6303708000761 seconds were consumed. Preserve every old STOP,
+failed state, source snapshot and candidate byte. A new candidate freeze belongs
+only to this repair workspace after all gates pass. No agents, installs, commit,
+push or prospective verification. Return ULRICH_NLHE_T007S_CACHE_REPAIR_return.zip
+and stop.
+
+## Subsequently authorized ULRICH_NLHE_T007S structured spectral task
+
+T007S is closed as NUMERICAL_IMPLEMENTATION_INCONCLUSIVE. All eight mandatory
+control bundles passed; eight nonzero candidates and three numerical zeros are
+saved, with 989 primary fits and 16 subset fits. Response validation failed before
+assembly because the adapter requested an absent aggregate tensor cache; the
+existing per-group raw caches remain intact. The single repair was already used
+to correct the initial Python interpreter invocation. Preserve both failures;
+do not repair or rerun automatically. Task use is 3.8175431999843568 seconds;
+cumulative use is 878.6303708000761 / 900. Return is in
+workflow/outbox/ULRICH_NLHE_T007S_return.zip. No global candidate freeze exists.
+
+The user forwarded the T007S v1.0 handoff and authorized implementation only.
+Read current_ulrich_structured_task and the append-only ledger. This changes the
+information regime to construction_informed_no_final_answer: raw propagator
+factor bookkeeping is allowed, final coefficient formulas and geometric trace
+contractions are forbidden. Freeze factors and schedule before target access.
+Use the accounted runner with task ULRICH_NLHE_T007S_STRUCTURED_SPECTRAL:
+30 task seconds / 10 per command, within the unchanged 900-second project cap
+(25.187172399908263 seconds available at activation), two threads, one worker,
+one diagnosed implementation repair. Stop at the first required-control failure.
+Reuse T006/T007 caches; preserve all earlier source and failure evidence.
+No new physics, geometry, reserved IDs 128..159, agents, installs, commit or push.
+Return ULRICH_NLHE_T007S_return.zip and stop; no following task is authorized.
+
 ## Authorized repository cleanup and GitHub update
 
 The cleanup is verified: 28 core tests and five examples passed, using 11.730814399954397 accounted seconds. See workflow/outbox/QGEOM_CODE_CLEANUP/report.md. The experimental solver and all earlier scientific task states remain unchanged. Current numerical work is closed; reuse these checks. Large duplicate return archives remain local and are indexed in workflow/ARTIFACT_INDEX.json; the Git update includes source and compact reports.

@@ -1,0 +1,462 @@
+{
+  "task_id": "ULRICH_NLHE_T009",
+  "version": "1.0",
+  "mode": "frozen_candidate_new_geometry_verification_only",
+  "settings": {
+    "temperature": 0.0,
+    "chemical_potential": 0.0,
+    "gamma": 0.18,
+    "external_q": 0,
+    "units": "e=hbar=kB=1",
+    "normalization": "provisional_S8_unit_integral"
+  },
+  "canonical_order": [
+    "G1",
+    "G3",
+    "G4[-]",
+    "G4[+]",
+    "G6[-]",
+    "G6[+]",
+    "O1",
+    "O3[-]",
+    "O3[+]",
+    "D1[-]",
+    "D1[+]"
+  ],
+  "spectral_domain": {
+    "band_center": [
+      -2.5,
+      2.5
+    ],
+    "gap": [
+      1.5,
+      4.5
+    ]
+  },
+  "raw_components": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      1
+    ]
+  ],
+  "targets": {
+    "yxx": [
+      1,
+      0,
+      0
+    ],
+    "xyy": [
+      0,
+      1,
+      1
+    ]
+  },
+  "new_local_probes": {
+    "seed": 2026102009,
+    "rng": "numpy.random.Generator(numpy.random.PCG64(seed))",
+    "spectral_anchors": [
+      [
+        -2.0,
+        1.5
+      ],
+      [
+        -0.4,
+        2.5
+      ],
+      [
+        -3.0,
+        0.2
+      ]
+    ],
+    "count_per_anchor": 32,
+    "draw_order": "For each anchor in listed order: uniform(-1,1,size=(32,2,4)) for J; then uniform(-1,1,size=(32,3,4)) for Hessian.",
+    "pauli_order": [
+      "I",
+      "sigma_x",
+      "sigma_y",
+      "sigma_z"
+    ],
+    "first_scales": [
+      [
+        0.25,
+        0.65,
+        0.35,
+        0.45
+      ],
+      [
+        0.3,
+        0.4,
+        0.75,
+        0.25
+      ]
+    ],
+    "second_component_order": [
+      "xx",
+      "xy",
+      "yy"
+    ],
+    "second_scales": [
+      [
+        0.3,
+        0.3,
+        0.2,
+        0.4
+      ],
+      [
+        0.2,
+        0.35,
+        0.25,
+        0.3
+      ],
+      [
+        0.25,
+        0.2,
+        0.4,
+        0.3
+      ]
+    ],
+    "halves": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ]
+    ],
+    "resampling_allowed": false
+  },
+  "periodic_models": [
+    {
+      "id": "UG9_A",
+      "texture": "normalized_fourier_vector",
+      "d_constant": [
+        0.0,
+        0.0,
+        2.1
+      ],
+      "d_terms": {
+        "x": [
+          [
+            1.0,
+            "sin",
+            1,
+            0
+          ],
+          [
+            0.23,
+            "sin",
+            1,
+            1
+          ]
+        ],
+        "y": [
+          [
+            0.9,
+            "sin",
+            0,
+            1
+          ],
+          [
+            0.17,
+            "cos",
+            2,
+            -1
+          ]
+        ],
+        "z": [
+          [
+            0.31,
+            "cos",
+            1,
+            0
+          ],
+          [
+            -0.27,
+            "cos",
+            0,
+            1
+          ],
+          [
+            0.12,
+            "sin",
+            1,
+            -2
+          ]
+        ]
+      },
+      "norm_lower_bound": 1.4
+    },
+    {
+      "id": "UG9_B",
+      "texture": "normalized_fourier_vector",
+      "d_constant": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "d_terms": {
+        "x": [
+          [
+            1.0,
+            "sin",
+            1,
+            1
+          ]
+        ],
+        "y": [
+          [
+            1.0,
+            "sin",
+            1,
+            2
+          ]
+        ],
+        "z": [
+          [
+            1.0,
+            "cos",
+            1,
+            1
+          ],
+          [
+            1.0,
+            "cos",
+            1,
+            2
+          ]
+        ]
+      },
+      "norm_lower_bound": 1.0
+    }
+  ],
+  "common_periodic_spectrum": {
+    "c0_terms": [
+      [
+        0.2,
+        "sin",
+        1,
+        0
+      ],
+      [
+        -0.16,
+        "cos",
+        0,
+        1
+      ],
+      [
+        0.09,
+        "sin",
+        1,
+        1
+      ]
+    ],
+    "r_constant": 1.4,
+    "r_terms": [
+      [
+        0.18,
+        "cos",
+        1,
+        0
+      ],
+      [
+        0.11,
+        "sin",
+        0,
+        1
+      ],
+      [
+        0.07,
+        "cos",
+        1,
+        -1
+      ]
+    ],
+    "center_offsets": [
+      -1.1,
+      0.0,
+      1.1
+    ]
+  },
+  "periodic_sampling": {
+    "domain": [
+      [
+        -3.141592653589793,
+        3.141592653589793
+      ],
+      [
+        -3.141592653589793,
+        3.141592653589793
+      ]
+    ],
+    "grid_sizes": [
+      32,
+      64
+    ],
+    "fractional_cell_shift": [
+      0.25,
+      0.375
+    ],
+    "axis_order": "meshgrid(indexing=ij), final coordinate axis (kx,ky)",
+    "quadrants": "q00: i<N/2,j<N/2; q01: i<N/2,j>=N/2; q10: i>=N/2,j<N/2; q11: i>=N/2,j>=N/2"
+  },
+  "geometry": {
+    "base_step": 0.001,
+    "fine_step": 0.0005,
+    "primary": "(4*Phi_fine-Phi_coarse)/3",
+    "derivatives": "local centered shifts of whole-model spectral-projector geometry, NOT BZ-grid rolls",
+    "canonical_band": "lower (ascending energies index 0)",
+    "no_old_base_feature_reuse": true
+  },
+  "derivative_wiring_control": {
+    "points": [
+      [
+        -2.6,
+        -2.3
+      ],
+      [
+        -1.7,
+        0.4
+      ],
+      [
+        -0.8,
+        2.2
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.35,
+        -0.75
+      ],
+      [
+        1.1,
+        1.9
+      ],
+      [
+        2.4,
+        -1.3
+      ],
+      [
+        2.8,
+        2.6
+      ]
+    ],
+    "first_difference_steps": [
+      0.0001,
+      5e-05
+    ],
+    "tolerance": 2e-07,
+    "normalization": "Frobenius norm of difference divided by max(1,Frobenius norm of analytic reference)",
+    "source": "finite differences of H for first derivatives, finite differences of analytic first derivative for Hessian"
+  },
+  "gates": {
+    "response_relative_l2_max": 1e-08,
+    "raw_rms_near_zero": 1e-10,
+    "absolute_rms_near_zero_max": 1e-12,
+    "tensor_normalized_max": 1e-12,
+    "geometry_algebra_normalized_max": 1e-10,
+    "Hermiticity_absolute_max": 1e-12,
+    "local_stencil_minimum_gap": 1.0,
+    "nonvacuous_signal": "For each geometry family and target, at least one predefined block must use the relative branch. Otherwise classify signal-insufficient, even if all absolute residuals pass."
+  },
+  "counts": {
+    "local_probes": 96,
+    "local_response_blocks": 12,
+    "periodic_points_including_offsets": 30720,
+    "periodic_fullgrid_response_blocks": 24,
+    "periodic_quadrant_guard_blocks": 96,
+    "distinct_target_predictions": 61632,
+    "main_raw_scalar_components": 184896,
+    "response_gate_rows_total": 132,
+    "maximum_response_fits": 0
+  },
+  "batch_order": [
+    "LOCAL_anchor0",
+    "LOCAL_anchor1",
+    "LOCAL_anchor2",
+    "UG9_A_N32",
+    "UG9_A_N64",
+    "UG9_B_N32",
+    "UG9_B_N64"
+  ],
+  "exposure_policy": "Prediction files and candidate hashes frozen before any raw-response call for the batch. Stop after a failed batch; all rows evaluated together in a failing batch are exposed.",
+  "limits": {
+    "previous_ceiling_seconds": 900,
+    "new_project_ceiling_seconds": 1200,
+    "latest_reviewed_consumed_seconds": 890.0882997001592,
+    "task_seconds_max": 180,
+    "command_seconds_max": 45,
+    "threads": 2,
+    "workers": 1,
+    "diagnosed_implementation_repairs_max": 1,
+    "target_archive_size_MiB": 60,
+    "new_task_local_retained_data_MiB": 160
+  },
+  "claims": {
+    "new_geometry_probes": true,
+    "new_periodic_Hamiltonian_families": true,
+    "spectral_extrapolation": false,
+    "arbitrary_Gamma": false,
+    "finite_T": false,
+    "integrated_continuum_conductivity": false,
+    "analytically_verified": false,
+    "construction_informed_no_final_answer": true
+  }
+}
