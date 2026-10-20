@@ -1,0 +1,132 @@
+{
+  "status": "live_evidence_index_with_attributed_acceptance",
+  "not_a_new_acceptance_decision": true,
+  "benchmarks": [
+    {
+      "id": "q1_two_band",
+      "source": "Q1_2B_T006_review/Q1_2B_T006_REVIEW.md",
+      "limits": [
+        "supplied geometric/spectral library",
+        "reduced interband paramagnetic representation",
+        "not full physical conductivity",
+        "preserve later function-learning evidence separately if present"
+      ],
+      "handoff_asserted_status": "accepted_fixed_library_first_order_static_response",
+      "original_review_found_locally": [],
+      "acceptance_provenance": "Supplied handoff seed; no new local acceptance decision",
+      "local_evidence": {
+        "workflow/outbox/Q1_2B_T006/report.md": "f28e66438b881ed8666affae16c6759e3bae0e121c1d0f9ca18d6b78e14d8f90",
+        "workflow/outbox/Q1_2B_T006/REPORT.md": "f28e66438b881ed8666affae16c6759e3bae0e121c1d0f9ca18d6b78e14d8f90"
+      },
+      "review_note": "Original review missing locally"
+    },
+    {
+      "id": "mitscherling_dc",
+      "source": "MITS_DC_T003R3_ONLINE_REVIEW.md",
+      "limits": [
+        "fixed T and Gamma",
+        "splines are numerical functions, not automatically symbolic identities",
+        "source history not strictly blind"
+      ],
+      "handoff_asserted_status": "accepted_continuous_function_learning_and_new_Hamiltonian_transfer",
+      "original_review_found_locally": [],
+      "acceptance_provenance": "Supplied handoff seed; no new local acceptance decision",
+      "local_evidence": {
+        "docs/MITSCHERLING_DC.md": "e40239a5f8bc3ede17078d32c09bdf7361babc9badc4dcaa9c14a1928555c843",
+        "workflow/outbox/MITS_DC_T003R3/report.md": "ed150421320531170f259d93fa71642ba3900cf889d2c36219cf574cbc8e1d44",
+        "workflow/outbox/MITS_DC_T003R3/REPORT.md": "ed150421320531170f259d93fa71642ba3900cf889d2c36219cf574cbc8e1d44"
+      },
+      "review_note": "Original review missing locally"
+    },
+    {
+      "id": "optical_symbolic",
+      "source": "OPTICAL_SYMBOLIC_T001_ONLINE_REVIEW.md",
+      "limits": [
+        "fixed eta",
+        "interband absorptive kernel only",
+        "one recognized rational constant not exact",
+        "no full conductivity claim"
+      ],
+      "handoff_asserted_status": "accepted_numerical_symbolic_candidate_and_prospective_transfer",
+      "original_review_found_locally": [],
+      "acceptance_provenance": "Supplied handoff seed; no new local acceptance decision",
+      "local_evidence": {
+        "docs/OPTICAL_SYMBOLIC_DISCOVERY.md": "cd1e7e3a300077390895a77b70ce02a029f281ee10234789951441829f074484",
+        "workflow/outbox/OPTICAL_SYMBOLIC_T001/report.md": "676d150bf9762baa39e34f87c27e66635651fd20ed3597bd2f7f537ce6a08451",
+        "workflow/outbox/OPTICAL_SYMBOLIC_T001/REPORT.md": "676d150bf9762baa39e34f87c27e66635651fd20ed3597bd2f7f537ce6a08451"
+      },
+      "review_note": "Original review missing locally"
+    },
+    {
+      "id": "xiang_2024_ff",
+      "source": "xiang_t001_review/XIANG_FF_T001_ONLINE_REVIEW.md",
+      "limits": [
+        "continuous symbolic functional recovery not completed in this branch"
+      ],
+      "handoff_asserted_status": "accepted_raw_observable_and_tomography_calibration_only",
+      "original_review_found_locally": [],
+      "acceptance_provenance": "Supplied handoff seed; no new local acceptance decision",
+      "local_evidence": {
+        "docs/XIANG_FINITE_FREQUENCY.md": "dbce0f3c48fa658ca9d8fd328b63dc35d0489eefe8de7f072ed04c05bbcbf067",
+        "workflow/outbox/XIANG_FF_T001/report.md": "a89a057fe44f9c59d09cd5135e834bcddbe7bc5562ae520e5cd61ab931a7a75d",
+        "workflow/outbox/XIANG_FF_T001/REPORT.md": "a89a057fe44f9c59d09cd5135e834bcddbe7bc5562ae520e5cd61ab931a7a75d"
+      },
+      "review_note": "Original review missing locally"
+    },
+    {
+      "id": "ulrich_nlhe",
+      "source": "ULRICH_NLHE_T009_INDEPENDENT_REVIEW/ULRICH_NLHE_T009_ONLINE_REVIEW.md",
+      "candidate_sha256": "914cac858a5834e6e4be9745d2d168d943b665a9921a32278dbb0fc4d40c4fea",
+      "candidate_payload_sha256": "674f33786fcee0bc7c827f85007215e6b3ce235292cdab39537d121d449e5531",
+      "limits": [
+        "T=0 Gamma=.18",
+        "pointwise chosen basis",
+        "provisional normalization",
+        "fitted floating constants",
+        "not continuum-integrated theorem"
+      ],
+      "handoff_asserted_status": "accepted_construction_informed_numerical_symbolic_spectral_and_geometry_transfer",
+      "original_review_found_locally": [],
+      "acceptance_provenance": "Supplied handoff seed; no new local acceptance decision",
+      "local_evidence": {
+        "docs/ULRICH_NLHE_NEW_GEOMETRY.md": "a9f345d02a1db3001259485bb2de535a81c557499198c7dba96c662bcf5b942e",
+        "workflow/outbox/ULRICH_NLHE_T009/report.md": "a2bcfe0cd4ff5783596b8f2e52cf8fa59ff9965b718558f5775fdee914617561",
+        "workflow/outbox/ULRICH_NLHE_T009/REPORT.md": "a2bcfe0cd4ff5783596b8f2e52cf8fa59ff9965b718558f5775fdee914617561"
+      },
+      "review_note": "Original review missing locally"
+    },
+    {
+      "id": "qcnm_semiclassical",
+      "source": "QCNM_SEMI_T001R_ONLINE_REVIEW.md",
+      "limits": [
+        "no accepted moment label",
+        "no implemented successful semiclassical adapter",
+        "do not relabel as solved"
+      ],
+      "handoff_asserted_status": "held_blocked_microscopic_moment",
+      "original_review_found_locally": [],
+      "acceptance_provenance": "Supplied handoff seed; no new local acceptance decision",
+      "local_evidence": {
+        "workflow/outbox/QCNM_SEMI_T001R/report.md": "f5713e076fa1cd60d65514831749ef939c16148d9bac51bee301f369864f697d",
+        "workflow/outbox/QCNM_SEMI_T001R/REPORT.md": "f5713e076fa1cd60d65514831749ef939c16148d9bac51bee301f369864f697d"
+      },
+      "review_note": "Original review missing locally"
+    },
+    {
+      "id": "quantum_nonlinear_orbital_moment",
+      "source": "this_handoff",
+      "limits": [
+        "new branch",
+        "no new result yet",
+        "bulk geometry representation pending"
+      ],
+      "handoff_asserted_status": "proposed_finite_sample_calibration",
+      "original_review_found_locally": [],
+      "acceptance_provenance": "Supplied handoff seed; no new local acceptance decision",
+      "local_evidence": {
+        "docs/research/nonlinear_orbital_magnetization_scope.md": "e37a431f6276fd37bd8fa7d988f13b37b9b89618a95b41e60f941b58ada58a14"
+      },
+      "review_note": "Original review missing locally"
+    }
+  ]
+}

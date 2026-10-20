@@ -1,9 +1,9 @@
 {
   "project": "CMU10749_quantum_geometric_formula_discovery",
-  "state_version": 80,
+  "state_version": 81,
   "created_date": "2026-10-14",
-  "scientific_status": "NEW_GEOMETRY_TRANSFER_PASS",
-  "active_task_id": "ULRICH_NLHE_T009",
+  "scientific_status": "IMPLEMENTING",
+  "active_task_id": "QGEOM_BASELINE_NLOM_T001",
   "proposed_next_task_id": null,
   "authorized_task_ids": [
     "CP1_T001",
@@ -44,7 +44,8 @@
     "ULRICH_NLHE_T007S_STRUCTURED_SPECTRAL",
     "ULRICH_NLHE_T007S_CACHE_REPAIR",
     "ULRICH_NLHE_T008",
-    "ULRICH_NLHE_T009"
+    "ULRICH_NLHE_T009",
+    "QGEOM_BASELINE_NLOM_T001"
   ],
   "accepted_checkpoints": [
     1,
@@ -55,7 +56,7 @@
   "latest_return_path": "workflow/outbox/ULRICH_NLHE_T009/report.md",
   "repository_version_or_hash": "sha256:4357e9470a9babf9c203e012f46ec24fb7a2967cf554a2ce19219b3ce94926d0",
   "source_brief_sha256": "7f8194975b9cc940d9ae9512bc39a0ada2d2e04f939a33a8941ce7007efda671",
-  "cumulative_numerical_subprocess_seconds": 919.1256719002105,
+  "cumulative_numerical_subprocess_seconds": 923.2897414002056,
   "per_task_consumption": {
     "CP1_T001": {
       "numerical_subprocess_seconds": 15.985624800047436,
@@ -714,6 +715,23 @@
       "test_commands": 11,
       "remaining_seconds": 150.96262779994868,
       "no_further_execution_authorized": true
+    },
+    "QGEOM_BASELINE_NLOM_T001": {
+      "numerical_subprocess_seconds": 4.164069499995094,
+      "task_limit_seconds": 200,
+      "command_limit_seconds": 45,
+      "phase_seconds": {
+        "A": 4.164069499995094,
+        "B": 0.0
+      },
+      "phase_limits": {
+        "A": 30,
+        "B": 170
+      },
+      "repair_cycles_consumed": 0,
+      "repair_cycles_limit": 2,
+      "status": "IMPLEMENTING",
+      "test_commands": 1
     }
   },
   "unreconciled_runs": [],
@@ -5653,8 +5671,8 @@
     "github_branch": "feature/two-band-workflow",
     "scientific_acceptance_changed": false
   },
-  "remaining_project_seconds": 280.8743280997895,
-  "remaining_numerical_subprocess_seconds": 280.8743280997895,
+  "remaining_project_seconds": 276.71025859979443,
+  "remaining_numerical_subprocess_seconds": 276.71025859979443,
   "maintenance_return_path": "workflow/outbox/QGEOM_FRAMEWORK_REORG_return.zip",
   "current_calibration_task": {
     "task_id": "XIANG_FF_T001",
@@ -9589,5 +9607,15 @@
       "analytically_verified": false,
       "construction_informed_no_final_answer": true
     }
+  },
+  "current_nlom_task": {
+    "task_id": "QGEOM_BASELINE_NLOM_T001",
+    "version": "1.0",
+    "phase": "A",
+    "handoff_sha256": "bfe719625de0220364d794261b49dad05d0c0b12ef5044b9ba68ce745baad602",
+    "starting_cumulative_seconds": 919.1256719002105,
+    "instructions": "Preserve baseline, then only fixed finite-sample calibration; local commits, no push.",
+    "information_regime": "construction_informed_no_final_geometric_answer",
+    "accepted_by_advisor": false
   }
 }

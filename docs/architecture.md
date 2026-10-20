@@ -62,3 +62,16 @@ constants, numerical diagnostics and validity status without executable strings.
 It is a separate result type from the unchanged smooth `FormulaResult`.
 See [the symbolic pilot](OPTICAL_SYMBOLIC_DISCOVERY.md) for the bounded search,
 prospective tests and limitations. Historical executors remain stage-gated.
+
+## Consolidated baseline and finite samples
+
+The [benchmark registry](status/validated_benchmarks.md) distinguishes actual
+numerical evidence, attributed online review and outstanding limitations.
+Ulrich now has a factored spectral candidate verified on the reserved spectra
+and two new geometry families; the earlier stabilized-solver failure remains.
+This does not promote fitted constants to exact mathematics.
+
+The [orbital-moment research branch](research/nonlinear_orbital_magnetization_scope.md)
+uses physical positions in a finite open Hilbert space. Its representation
+is finite_sample_total, separate from RawObservable.evaluate_pointwise.
+No finite-site label is passed through the pointwise discovery stack.

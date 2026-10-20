@@ -15,7 +15,8 @@ TASK = 'QGEOM_FRAMEWORK_REORG'
 
 def run():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--task',default=TASK,choices=(TASK,'XIANG_FF_T001','OPTICAL_T001','OPTICAL_T002','OPTICAL_T002R','OPTICAL_T003_METHOD_DEV','OPTICAL_SYMBOLIC_T001','ULRICH_NLHE_KUBO_T001','ULRICH_NLHE_T002','ULRICH_NLHE_T003','ULRICH_NLHE_T004','ULRICH_NLHE_T005','ULRICH_NLHE_T006','ULRICH_NLHE_T007','ULRICH_NLHE_T007R_SOLVER_AUDIT','QGEOM_CODE_CLEANUP','ULRICH_NLHE_T007S_STRUCTURED_SPECTRAL','ULRICH_NLHE_T007S_CACHE_REPAIR','ULRICH_NLHE_T008','ULRICH_NLHE_T009'))
+    parser.add_argument('--task',default=TASK,choices=(TASK,'XIANG_FF_T001','OPTICAL_T001','OPTICAL_T002','OPTICAL_T002R','OPTICAL_T003_METHOD_DEV','OPTICAL_SYMBOLIC_T001','ULRICH_NLHE_KUBO_T001','ULRICH_NLHE_T002','ULRICH_NLHE_T003','ULRICH_NLHE_T004','ULRICH_NLHE_T005','ULRICH_NLHE_T006','ULRICH_NLHE_T007','ULRICH_NLHE_T007R_SOLVER_AUDIT','QGEOM_CODE_CLEANUP','ULRICH_NLHE_T007S_STRUCTURED_SPECTRAL','ULRICH_NLHE_T007S_CACHE_REPAIR','ULRICH_NLHE_T008','ULRICH_NLHE_T009','QGEOM_BASELINE_NLOM_T001'))
+    parser.add_argument('--phase',choices=('A','B'))
     parser.add_argument('--timeout',type=float)
     parser.add_argument('label')
     parser.add_argument('command', nargs=argparse.REMAINDER)
@@ -36,7 +37,33 @@ def run():
     task_rows=[r for r in rows if r['task_id']==task_id and r['status']!='STARTED']
     task['numerical_subprocess_seconds']=max(task['numerical_subprocess_seconds'],sum(float(r['elapsed_seconds']) for r in task_rows))
     ceiling=600.
-    if task_id=='ULRICH_NLHE_T009':
+    if task_id=='QGEOM_BASELINE_NLOM_T001':
+        ceiling=float(state['project_numerical_ceiling_seconds'])
+        authorization=state['current_nlom_task']
+        task_work=ROOT/'workflow/work'/task_id
+        if ceiling!=1200 or authorization['task_id']!=task_id or args.phase!=authorization['phase']:
+            raise RuntimeError('Missing NLOM phase authorization')
+        failures=[r for r in task_rows if r['status']!='PASSED']
+        repair=task.get('repair_cycles_consumed',0)
+        if task['status']!='IMPLEMENTING' or repair>2:
+            raise RuntimeError('NLOM task closed or repair limit exhausted')
+        if failures:
+            record=task_work/f'REPAIR_{repair:02d}_FREEZE.json'
+            if not record.exists() or failures[-1]['command_id'] not in record.read_text(encoding='utf-8'):
+                raise RuntimeError('Failed NLOM run needs diagnosed prospective repair freeze')
+        if (task_work/'STOP.json').exists():
+            raise RuntimeError('NLOM scientific STOP; no continuation')
+        phase_used=sum(float(r['elapsed_seconds']) for r in task_rows if r['attempt_id'].startswith(args.phase+'-'))
+        task['phase_seconds'][args.phase]=max(task['phase_seconds'][args.phase],phase_used)
+        if not args.label.startswith(args.phase+'-'):raise ValueError('Label must start with phase prefix')
+        remaining=min(200.-task['numerical_subprocess_seconds'],
+                      task['phase_limits'][args.phase]-task['phase_seconds'][args.phase],
+                      ceiling-state['cumulative_numerical_subprocess_seconds'])
+        requested=args.timeout if args.timeout is not None else min(44.,remaining-.3)
+        if requested<=0 or requested>45 or requested+.05>remaining:
+            raise RuntimeError('BUDGET_STOP: NLOM command exceeds remaining task/phase/project allowance')
+        timeout=requested
+    elif task_id=='ULRICH_NLHE_T009':
         ceiling=float(state['project_numerical_ceiling_seconds'])
         if ceiling!=1200 or state['current_ulrich_geometry_task']['task_id']!=task_id:
             raise RuntimeError('Missing amended T009 authorization')
@@ -324,6 +351,8 @@ def run():
             job.close()
     elapsed = time.perf_counter()-clock
     task['numerical_subprocess_seconds'] += elapsed
+    if task_id=='QGEOM_BASELINE_NLOM_T001':
+        task['phase_seconds'][args.phase] += elapsed
     task['test_commands'] = task.get('test_commands',0)+1
     state['cumulative_numerical_subprocess_seconds'] += elapsed
     state['remaining_project_seconds'] = state['project_numerical_ceiling_seconds']-state['cumulative_numerical_subprocess_seconds']

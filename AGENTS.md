@@ -1,3 +1,16 @@
+## Authorized QGEOM_BASELINE_NLOM_T001
+
+The user supplied the v1.0 baseline and quantum orbital-moment handoff.
+Only this task is active: Phase A local preservation and baseline tag, then
+Phase B the fixed finite-sample calibration on a separate research branch.
+Use the accounted runner with --phase A/B: 200 seconds total, A<=30, B<=170,
+45 per command, within the unchanged 1200-second cumulative ceiling.
+Starting consumption 919.1256719002105 seconds. CPU two threads, one worker,
+at most two diagnosed repairs. Preserve failures, source/evidence and old
+zero-frequency guards. No agents, installs, fits, historical reruns, bulk
+extension, push or merge. Local scoped commits/tag are authorized.
+Read workflow/inbox/QGEOM_BASELINE_NLOM_T001 and current_nlom_task.
+
 ## Subsequently authorized ULRICH_NLHE_T009 new geometry verification
 
 T009 completed NEW_GEOMETRY_TRANSFER_PASS. All 132 response blocks passed on
