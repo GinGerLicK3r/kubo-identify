@@ -1,3 +1,15 @@
+## Authorized QGEOM_NLOM_T001R symmetry calibration
+
+The user forwarded T001R v1.0. Stay on research/nonlinear-orbital-magnetization.
+Use saved original arrays for the null-symmetry audit, then only the fixed
+signed scalar hopping, 48 cases, and gated 36-solve Floquet schedule.
+Read current_nlom_revision_task and workflow/inbox/QGEOM_NLOM_T001R.
+Use the accounted runner: 150 task seconds, 45 per command, unchanged
+1200 project ceiling; starting use 949.9917683001678 seconds. Two threads,
+one worker, one diagnosed repair. Preserve old STOPs, baseline tag and
+generic solvers. No agents, installs, parameter search, ML, bulk response,
+push or next task. Local scoped commits are authorized.
+
 ## QGEOM_BASELINE_NLOM_T001 closed for review
 
 Phase A passed; baseline local tag baseline-ulrich-t009-validated binds

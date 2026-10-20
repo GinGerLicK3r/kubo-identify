@@ -1,0 +1,176 @@
+{
+  "task_id": "QGEOM_NLOM_T001R",
+  "version": "1.0",
+  "authorization": "only_when_forwarded_by_user",
+  "regime": {
+    "temperature": 0,
+    "chemical_potential": 0,
+    "signed_charge": -1,
+    "hbar": 1,
+    "lattice_constant": 1,
+    "spin": false,
+    "intra_orbital_moment": false,
+    "preparation": "adiabatic_off_resonant_occupied_projector",
+    "representation": "finite_sample_total"
+  },
+  "git": {
+    "stay_on": "research/nonlinear-orbital-magnetization",
+    "preserve_baseline_commit": "50b73ee6bb3c9f664af9e5172c5c0fd0161c2220",
+    "preserve_tag": "baseline-ulrich-t009-validated",
+    "expected_prior_head": "69bb59eead8e260ddec044587c91ca27029862be",
+    "local_scoped_commits": true,
+    "push": false
+  },
+  "parent_lattice": {
+    "dimensions": 2,
+    "orbitals_per_cell": 2,
+    "positions": [
+      [
+        -0.17,
+        -0.06
+      ],
+      [
+        0.17,
+        0.06
+      ]
+    ],
+    "onsite": "m*sigma_z+t0*sigma_x",
+    "hopping_entry_convention": "H[R+delta,a;R,b]=T_delta[a,b]; add Hermitian conjugate",
+    "Tx": "(bx*sigma_z+ux*sigma_x+i*lx*sigma_y)/2",
+    "Ty": "(by*sigma_z+uy*sigma_x+i*ly*sigma_y)/2",
+    "bloch_convention": "H(k)=Hcell+sum(T_delta*exp(-i k.delta)+T_delta^dagger*exp(+i k.delta))",
+    "parameters": {
+      "m": 3.0,
+      "t0": 0.45,
+      "bx": 0.35,
+      "by": 0.27,
+      "ux": 0.3,
+      "uy": 0.18,
+      "lx": 0.65,
+      "ly": -0.45
+    },
+    "bond_path": "straight_segment_between_embedded_orbitals",
+    "orbital_basis": "real_spinless",
+    "flavor": "proposed_calibration_not_material_fit"
+  },
+  "finite_samples": {
+    "sizes": [
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "boundary": "open",
+    "center_cell_coordinates": true,
+    "filling": "all_E_below_zero",
+    "expected_occupied_rank": "Lx*Ly",
+    "min_gap": 0.5,
+    "cell_area": 1
+  },
+  "drive": {
+    "frequencies_over_gap": [
+      0.17,
+      0.27,
+      0.37
+    ],
+    "polarizations": [
+      "x_linear",
+      "y_linear",
+      "circular_plus",
+      "circular_minus"
+    ],
+    "fourier": "exp(-i omega t)",
+    "primary_case_count": 48,
+    "circular_E": "E0*(cos(omega*t), h*sin(omega*t))",
+    "Vplus_circular": "(Dx+i*h*Dy)/2"
+  },
+  "controls": {
+    "magnetic_derivative_steps": [
+      0.0001,
+      5e-05
+    ],
+    "origin_shift": [
+      0.43,
+      -0.28
+    ],
+    "unitary_seed": 20261020,
+    "unitary_frequency_over_gap": 0.27
+  },
+  "floquet": {
+    "size": [
+      2,
+      2
+    ],
+    "frequency_over_gap": 0.27,
+    "polarizations": [
+      "x_linear",
+      "circular_plus",
+      "circular_minus"
+    ],
+    "sideband_cutoffs": [
+      1,
+      2
+    ],
+    "dimensionless_drive_sizes": [
+      0.002,
+      0.001,
+      0.0005
+    ],
+    "amplitude_definition": "E0=eps*g/max(norm2(Dx),norm2(Dy),1)",
+    "amplitude_signs": [
+      1,
+      -1
+    ],
+    "finite_amplitude_eigensolves_max": 36,
+    "central_subspace_overlap_min": 0.95,
+    "never_occupy_by_quasienergy_sign": true,
+    "relative_comparison_tolerance": 5e-05,
+    "absolute_floor_factor_moment_norm": 1e-09,
+    "scalar_sign": 1
+  },
+  "limits": {
+    "project_ceiling_seconds": 1200,
+    "latest_reviewed_consumed_seconds": 949.9917683001678,
+    "task_scientific_seconds": 150,
+    "per_command_seconds": 45,
+    "threads": 2,
+    "workers": 1,
+    "repair_cycles_total": 1,
+    "memory_target_GiB_advisory": 2
+  },
+  "excluded": [
+    "bulk_claim",
+    "semiclassical_QCNM_resumption",
+    "q2_response",
+    "spin_response",
+    "tomography",
+    "regression",
+    "symbolic_search",
+    "high_resolution_sweep",
+    "automatic_push"
+  ],
+  "scalar_hopping": {
+    "tx": 0.22,
+    "ty": -0.13,
+    "signs": [
+      1,
+      -1
+    ],
+    "entry": "s*t_i*I2/2 added to directed T_i; include every new bond in Peierls source"
+  },
+  "nonvacuity": {
+    "size": [
+      2,
+      2
+    ],
+    "frequency_over_gap": 0.27,
+    "scalar_sign": 1,
+    "both_circular_helicities_required": true,
+    "real_moment_floor_factor": 1e-08,
+    "route_disagreement_factor": 100
+  }
+}

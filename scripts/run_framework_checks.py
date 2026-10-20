@@ -15,7 +15,7 @@ TASK = 'QGEOM_FRAMEWORK_REORG'
 
 def run():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--task',default=TASK,choices=(TASK,'XIANG_FF_T001','OPTICAL_T001','OPTICAL_T002','OPTICAL_T002R','OPTICAL_T003_METHOD_DEV','OPTICAL_SYMBOLIC_T001','ULRICH_NLHE_KUBO_T001','ULRICH_NLHE_T002','ULRICH_NLHE_T003','ULRICH_NLHE_T004','ULRICH_NLHE_T005','ULRICH_NLHE_T006','ULRICH_NLHE_T007','ULRICH_NLHE_T007R_SOLVER_AUDIT','QGEOM_CODE_CLEANUP','ULRICH_NLHE_T007S_STRUCTURED_SPECTRAL','ULRICH_NLHE_T007S_CACHE_REPAIR','ULRICH_NLHE_T008','ULRICH_NLHE_T009','QGEOM_BASELINE_NLOM_T001'))
+    parser.add_argument('--task',default=TASK,choices=(TASK,'XIANG_FF_T001','OPTICAL_T001','OPTICAL_T002','OPTICAL_T002R','OPTICAL_T003_METHOD_DEV','OPTICAL_SYMBOLIC_T001','ULRICH_NLHE_KUBO_T001','ULRICH_NLHE_T002','ULRICH_NLHE_T003','ULRICH_NLHE_T004','ULRICH_NLHE_T005','ULRICH_NLHE_T006','ULRICH_NLHE_T007','ULRICH_NLHE_T007R_SOLVER_AUDIT','QGEOM_CODE_CLEANUP','ULRICH_NLHE_T007S_STRUCTURED_SPECTRAL','ULRICH_NLHE_T007S_CACHE_REPAIR','ULRICH_NLHE_T008','ULRICH_NLHE_T009','QGEOM_BASELINE_NLOM_T001','QGEOM_NLOM_T001R'))
     parser.add_argument('--phase',choices=('A','B'))
     parser.add_argument('--timeout',type=float)
     parser.add_argument('label')
@@ -37,7 +37,26 @@ def run():
     task_rows=[r for r in rows if r['task_id']==task_id and r['status']!='STARTED']
     task['numerical_subprocess_seconds']=max(task['numerical_subprocess_seconds'],sum(float(r['elapsed_seconds']) for r in task_rows))
     ceiling=600.
-    if task_id=='QGEOM_BASELINE_NLOM_T001':
+    if task_id=='QGEOM_NLOM_T001R':
+        ceiling=float(state['project_numerical_ceiling_seconds'])
+        if ceiling!=1200 or state['current_nlom_revision_task']['task_id']!=task_id:
+            raise RuntimeError('Missing T001R authorization')
+        task_work=ROOT/'workflow/work'/task_id
+        if task['status']!='IMPLEMENTING' or (task_work/'STOP.json').exists():
+            raise RuntimeError('T001R closed/stopped; preserve and reuse evidence')
+        repair=task.get('repair_cycles_consumed',0)
+        if repair>1:raise RuntimeError('T001R repair allowance exhausted')
+        failures=[r for r in task_rows if r['status']!='PASSED']
+        if failures:
+            record=task_work/'REPAIR_01_FREEZE.json'
+            if repair!=1 or not record.exists() or failures[-1]['command_id'] not in record.read_text(encoding='utf-8'):
+                raise RuntimeError('Failed T001R run needs a diagnosed prospective implementation repair')
+        remaining=min(150.-task['numerical_subprocess_seconds'],ceiling-state['cumulative_numerical_subprocess_seconds'])
+        requested=args.timeout if args.timeout is not None else min(44.,remaining-.3)
+        if requested<=0 or requested>45 or requested+.05>remaining:
+            raise RuntimeError('BUDGET_STOP: T001R command exceeds task/project allowance')
+        timeout=requested
+    elif task_id=='QGEOM_BASELINE_NLOM_T001':
         ceiling=float(state['project_numerical_ceiling_seconds'])
         authorization=state['current_nlom_task']
         task_work=ROOT/'workflow/work'/task_id
