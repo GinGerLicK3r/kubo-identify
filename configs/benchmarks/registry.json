@@ -118,18 +118,32 @@
       "original_review_found_locally": [],
       "acceptance_provenance": "Supplied handoff seed; no new local acceptance decision",
       "local_evidence": {
-        "docs/research/nonlinear_orbital_magnetization_scope.md": "e37a431f6276fd37bd8fa7d988f13b37b9b89618a95b41e60f941b58ada58a14"
+        "docs/research/nonlinear_orbital_magnetization_scope.md": "e37a431f6276fd37bd8fa7d988f13b37b9b89618a95b41e60f941b58ada58a14",
+        "docs/research/nlom/REVISION_RESULT.md": "3b5d19817dc10d32daaa15fee19deaa80dcbe0199c45ca036256a56294c8fad1"
       },
       "review_note": "Original review missing locally",
       "latest_local_outcome": {
-        "task_id": "QGEOM_BASELINE_NLOM_T001",
-        "status": "INCONCLUSIVE_ZERO_SIGNAL",
-        "primary_cases": 24,
-        "floquet_eigensolves": 0,
-        "report": "docs/research/nlom/RESULT.md",
+        "task_id": "QGEOM_NLOM_T001R",
+        "status": "NONZERO_FINITE_SAMPLE_CALIBRATION_PASS",
+        "primary_cases": 48,
+        "floquet_eigensolves": 36,
+        "report": "docs/research/nlom/REVISION_RESULT.md",
         "accepted": false,
-        "nonzero_calibration_established": false
-      }
+        "nonzero_calibration_established": true,
+        "representation_kind": "finite_sample_total",
+        "bulk_formula_established": false
+      },
+      "previous_local_outcomes": [
+        {
+          "task_id": "QGEOM_BASELINE_NLOM_T001",
+          "status": "INCONCLUSIVE_ZERO_SIGNAL",
+          "primary_cases": 24,
+          "floquet_eigensolves": 0,
+          "report": "docs/research/nlom/RESULT.md",
+          "accepted": false,
+          "nonzero_calibration_established": false
+        }
+      ]
     }
   ]
 }

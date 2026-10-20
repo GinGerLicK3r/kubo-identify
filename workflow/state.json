@@ -1,8 +1,8 @@
 {
   "project": "CMU10749_quantum_geometric_formula_discovery",
-  "state_version": 83,
+  "state_version": 84,
   "created_date": "2026-10-14",
-  "scientific_status": "IMPLEMENTING",
+  "scientific_status": "NONZERO_FINITE_SAMPLE_CALIBRATION_PASS",
   "active_task_id": "QGEOM_NLOM_T001R",
   "proposed_next_task_id": null,
   "authorized_task_ids": [
@@ -54,10 +54,10 @@
     3,
     4
   ],
-  "latest_return_path": "workflow/outbox/QGEOM_BASELINE_NLOM_T001/report.md",
+  "latest_return_path": "workflow/outbox/QGEOM_NLOM_T001R/report.md",
   "repository_version_or_hash": "sha256:4357e9470a9babf9c203e012f46ec24fb7a2967cf554a2ce19219b3ce94926d0",
   "source_brief_sha256": "7f8194975b9cc940d9ae9512bc39a0ada2d2e04f939a33a8941ce7007efda671",
-  "cumulative_numerical_subprocess_seconds": 949.9917683001678,
+  "cumulative_numerical_subprocess_seconds": 969.2099177001347,
   "per_task_consumption": {
     "CP1_T001": {
       "numerical_subprocess_seconds": 15.985624800047436,
@@ -737,13 +737,15 @@
       "scientific_stop_reason": "Prescribed models produced no signal above frozen floor"
     },
     "QGEOM_NLOM_T001R": {
-      "status": "IMPLEMENTING",
-      "numerical_subprocess_seconds": 0.0,
+      "status": "NONZERO_FINITE_SAMPLE_CALIBRATION_PASS",
+      "numerical_subprocess_seconds": 19.218149399966933,
       "task_limit_seconds": 150,
       "command_limit_seconds": 45,
-      "repair_cycles_consumed": 0,
+      "repair_cycles_consumed": 1,
       "repair_cycles_limit": 1,
-      "test_commands": 0
+      "test_commands": 6,
+      "remaining_task_seconds": 130.78185060003307,
+      "no_further_execution_authorized": true
     }
   },
   "unreconciled_runs": [],
@@ -5683,8 +5685,8 @@
     "github_branch": "feature/two-band-workflow",
     "scientific_acceptance_changed": false
   },
-  "remaining_project_seconds": 250.0082316998322,
-  "remaining_numerical_subprocess_seconds": 250.0082316998322,
+  "remaining_project_seconds": 230.79008229986528,
+  "remaining_numerical_subprocess_seconds": 230.79008229986528,
   "maintenance_return_path": "workflow/outbox/QGEOM_FRAMEWORK_REORG_return.zip",
   "current_calibration_task": {
     "task_id": "XIANG_FF_T001",
@@ -9649,6 +9651,17 @@
     "handoff_sha256": "c23d8fc82faca0002691761055a194084a9f8c9d9b0e1a1409bdf6c0e5a57280",
     "prior_task_status_preserved": "INCONCLUSIVE_ZERO_SIGNAL",
     "information_regime": "source_symmetry_diagnosis_no_final_geometric_answer",
-    "accepted_by_advisor": false
+    "accepted_by_advisor": false,
+    "status": "NONZERO_FINITE_SAMPLE_CALIBRATION_PASS",
+    "primary_cases": 48,
+    "floquet_eigensolves": 36,
+    "null_saved_densities": 24,
+    "repairs_used": 1,
+    "prediction_freeze_sha256": "f5bc599a444d70df12d099e4c089619b2f43e294d1ec12457c729a4f13569612",
+    "construction_freeze_sha256": "7a98b83cfe971486d88307f4daeec7e5f3050ee310f52272e67a050408ebd881",
+    "repair_freeze_sha256": "1eb7f0399bc11e5a6a49e2a22e83ea0ad0f2f5af6b525b121af55b5d4ba9eee2",
+    "code_commit": "a417525bdea13203770fce64f01cce329f375268",
+    "closed_for_review": true,
+    "no_further_work_authorized": true
   }
 }

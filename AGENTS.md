@@ -1,3 +1,15 @@
+## QGEOM_NLOM_T001R completed for review
+
+NONZERO_FINITE_SAMPLE_CALIBRATION_PASS: saved-null symmetry verified;
+48 signed-model cases and 36 independent Floquet solves passed all
+1070 scientific table checks. Circular reference |Re kappa|=9.648356747714345e-7.
+Final Floquet relative error 1.0776622407895949e-5; acceptance used the
+1e-9 absolute floor. One diagnosed mock-fixture permission repair was used;
+all generic solvers and previous failures/STOPs remain unchanged.
+Task use 19.218149399966933 seconds; cumulative 969.2099177001347/1200.
+Read docs/research/nlom/REVISION_RESULT.md and the return packet.
+Finite-sample calibration only. No rerun, bulk/ML task or push is authorized.
+
 ## Authorized QGEOM_NLOM_T001R symmetry calibration
 
 The user forwarded T001R v1.0. Stay on research/nonlinear-orbital-magnetization.
