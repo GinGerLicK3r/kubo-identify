@@ -1,6 +1,6 @@
 # Project brief: Kubo correlators → quantum geometry (10-749 final project)
 
-*Version 4.1, 2026-10-20. Updated after reviewing the collaborator's branch `feature/two-band-workflow` and the course guidelines. The master copy lives in the claude.ai Project "AI Neural net for Quantum geometry". A copy goes in the repo as `docs/PROJECT_BRIEF.md`. When they differ, the Project copy wins.*
+*Version 5, 2026-10-20 (Phase 0 complete). Updated after reviewing the collaborator's branch `feature/two-band-workflow` and the course guidelines. The master copy lives in the claude.ai Project "AI Neural net for Quantum geometry". A copy goes in the repo as `docs/PROJECT_BRIEF.md`. When they differ, the Project copy wins.*
 
 ## 1. Team, repository and logistics
 - **Team:** two physics PhD students.
@@ -75,7 +75,13 @@ Both PDFs are stored in this Project, not in the repo. The essentials:
   - the branch's Kubo label matches an independent implementation to ~1e−15, including a Chern-phase case;
   - `qgeom verify` passes;
   - 26 of 28 core tests pass; the 2 failures are bitwise roundoff of order 4e−14 across platforms.
-- **The common accuracy floor** of all these studies is finite-difference geometry (~3–8e−4 in g). With exact derivatives, an independent rebuild reached ~5e−12. That makes exact higher-derivative geometry the user's first, high-value contribution.
+- **The common accuracy floor** of all these studies is finite-difference geometry (~3–8e−4 in g).
+- **Phase 0 result (user's lane, `feature/phu-phase0`, 2026-10-20).**
+    - New modules: exact projector jets (∂ⁿP to any order and for any band count) plus the Table I Hermitian forms.
+    - The unchanged Q1 LASSO pipeline then recovers [M] Eq. (14) with coefficients (1, −1, −1) to 1.2e−14.
+    - Six fresh held-out Hamiltonians, PHU_X1–X6 (two Chern-phase, two small-gap down to 0.20), are reproduced to ≤ 7.3e−15, against 1e−3 for finite differences.
+    - The FD rerun reproduces T005 to 2.2e−15. PHU_X1–X6 have now been seen.
+    - Details: `docs/results/phu_phase0.md` and the Project doc "Phase 0 report".
 
 ## 5. Course framing this suggests
 - **Baselines** already exist: sparse regression (LASSO / OLS) over a supplied library, and the classical analytic derivation in [M].
@@ -102,8 +108,8 @@ Both PDFs are stored in this Project, not in the repo. The essentials:
 ## 7. Plan and timeline
 | When | Phase | Content |
 |---|---|---|
-| Now → 23 Oct noon (midway), then → ~1 Nov | **0: setup + exact geometry + Q1 rerun** | Local Claude Code setup (`CLAUDE.local.md`, docs). Design and implement exact projector derivatives up to 3rd order, giving the Table I objects (g, Ω, Γ, Im Q, T, Γ̃, Λ, Λ̃) as `StructuralChannel`s. Rerun the Q1 sparse baseline with exact geometry on fresh held-out Hamiltonians. Expected: 0.1% → ~1e−10. **For the midway report**, use the quick periodic-FFT route for the Q1 rerun first, and the general exact method after. |
-| ~2 – 15 Nov | **1: q², two-band interband (midpoint current)** | Labels from [M] Eq. (12), expanded to second order in q. Hall channel with q ∥ x first ([M] Eq. 15), then the full tensor ([M] Eq. 13). Library from tangent blocks times energy coordinates. Fit with the collaborator's learners. Compare **blind** with Eqs. (13)/(15), including the term where [M] differs in sign from Kozii et al., PRL 2021. |
+| **Done 20 Oct** | **0: setup + exact geometry + Q1 rerun** | Local Claude Code setup (`CLAUDE.local.md`, docs). Design and implement exact projector derivatives up to 3rd order, giving the Table I objects (g, Ω, Γ, Im Q, T, Γ̃, Λ, Λ̃) as `StructuralChannel`s. Rerun the Q1 sparse baseline with exact geometry on fresh held-out Hamiltonians. Expected: 0.1% → ~1e−10. **For the midway report**, use the quick periodic-FFT route for the Q1 rerun first, and the general exact method after. |
+| 21 Oct – ~8 Nov | **1: q², two-band interband (midpoint current)** | Labels from [M] Eq. (12), expanded to second order in q. Hall channel with q ∥ x first ([M] Eq. 15), then the full tensor ([M] Eq. 13). Library from tangent blocks times energy coordinates. Fit with the collaborator's learners. Compare **blind** with Eqs. (13)/(15), including the term where [M] differs in sign from Kozii et al., PRL 2021. |
 | ~16 – 29 Nov | **2: intraband to q⁴ (two-band)** | Pointwise q-expansion coefficients of F^{VV}_ij[k,q], orders q⁰ to q⁴ ([H] pp. 12–14), fitted order by order. Λ, Λ̃ and the rank-5 forms enter as needed. This is the new-form discovery demonstration. |
 | stretch | **3: multiband** | [M] Table II two-state objects and three-band AAA structures; the q-linear part of [M] Eq. (23). |
 | ~30 Nov – 7 Dec | **Final presentation + report** | Presentation in the last week of class; report due 11 Dec, aiming to finish by about 5–7 Dec. |

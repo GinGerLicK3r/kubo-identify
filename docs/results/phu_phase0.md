@@ -113,9 +113,12 @@ Relative error of the frozen prediction **[R]** (`heldout.*`):
   model tested. That includes topologically nontrivial bands (C = −1) and gaps 15× smaller
   than the training data. The learner finds it from a 12-term library without being told.
   This is numerical evidence of an exact identity, not a proof.
-- The earlier ~0.1% residual, and the "non-faithful" coefficient shapes seen in NN001 and
-  ID001, all sit on the same finite-difference floor. FD errors grow sharply as the gap
-  shrinks: 14% on PHU_X3. Exact geometry is gap-independent here.
+- The earlier ~0.1% residual of T005/T006 sits on the finite-difference floor. ID001's
+  error is dominated by finite differences (as its own doc notes); NN001's 1.2–2.2% error
+  is ~10× the FD floor, so it is likely mainly an optimization or identifiability limit.
+  Rerunning NN001/NN002 on exact features would separate the two causes.
+  FD errors grow sharply as the gap shrinks: 14% on PHU_X3. Exact geometry is
+  gap-independent here.
 - **FFT is not enough for small gaps.** On N = 256 it is excellent for gaps ≳ 1, but
   only 7.8e−4 at gap 0.20. P varies on a momentum scale ~ gap/velocity, so the grid would
   have to resolve that scale. This is the limit anticipated in the design note, and the
