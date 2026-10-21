@@ -1,0 +1,298 @@
+{
+ "study": "phu/q1_exact_geometry",
+ "version": "1.0",
+ "date": "2026-10-20",
+ "status": "Exploratory study in the user's lane; not a ticket; does not use the accounted runner or budget.",
+ "purpose": "Rerun the T005 Q1 sparse baseline (same family, labels, 12-term library, LASSO path, OLS refit) with exact geometry features instead of finite differences.",
+ "N": 256,
+ "E0": 1,
+ "development_source": {
+  "path": "configs/Q1_2B_T005.json",
+  "sha256": "78b37be1649c58f1ba95438884d6da3f88ee11ed81c8e9d25b635c38a5179731",
+  "note": "H1-H6 parameters, splits, library and fit settings copied read-only from the T005 config. All six are previously exposed development data."
+ },
+ "development_models": [
+  {
+   "case_id": "H1",
+   "s": 0.85,
+   "tx": 0.9,
+   "ty": 1.1,
+   "u": 0.15,
+   "v": -0.1,
+   "m": 3.35,
+   "zx": 0.9,
+   "zy": 0.75,
+   "zm": 0.2,
+   "a": 0.16,
+   "b": -0.11,
+   "c": 0.08
+  },
+  {
+   "case_id": "H2",
+   "s": 1.1,
+   "tx": 1.15,
+   "ty": 0.85,
+   "u": -0.18,
+   "v": 0.12,
+   "m": 3.5,
+   "zx": 0.8,
+   "zy": 1.0,
+   "zm": -0.25,
+   "a": -0.12,
+   "b": 0.15,
+   "c": 0.1
+  },
+  {
+   "case_id": "H3",
+   "s": 0.95,
+   "tx": 0.8,
+   "ty": 1.2,
+   "u": 0.2,
+   "v": 0.18,
+   "m": 3.8,
+   "zx": 1.0,
+   "zy": 0.7,
+   "zm": 0.3,
+   "a": 0.1,
+   "b": 0.14,
+   "c": -0.09
+  },
+  {
+   "case_id": "H4",
+   "s": 1.2,
+   "tx": 1.05,
+   "ty": 0.95,
+   "u": -0.12,
+   "v": -0.16,
+   "m": 3.2,
+   "zx": 0.75,
+   "zy": 0.8,
+   "zm": 0.15,
+   "a": 0.14,
+   "b": 0.09,
+   "c": 0.11
+  },
+  {
+   "case_id": "H5",
+   "s": 0.9,
+   "tx": 1.2,
+   "ty": 0.9,
+   "u": 0.1,
+   "v": 0.22,
+   "m": 3.6,
+   "zx": 0.95,
+   "zy": 0.85,
+   "zm": -0.2,
+   "a": 0.13,
+   "b": -0.16,
+   "c": 0.07
+  },
+  {
+   "case_id": "H6",
+   "s": 1.15,
+   "tx": 0.85,
+   "ty": 1.15,
+   "u": -0.22,
+   "v": 0.08,
+   "m": 3.9,
+   "zx": 0.7,
+   "zy": 1.05,
+   "zm": 0.25,
+   "a": -0.15,
+   "b": 0.12,
+   "c": 0.09
+  }
+ ],
+ "splits": {
+  "training": [
+   "H1",
+   "H2",
+   "H3",
+   "H4"
+  ],
+  "validation": [
+   "H5",
+   "H6"
+  ]
+ },
+ "library": {
+  "names": [
+   "Mx_m1",
+   "Mx_0",
+   "Mx_p1",
+   "My_m1",
+   "My_0",
+   "My_p1",
+   "Dx_m1",
+   "Dx_0",
+   "Dx_p1",
+   "Dy_m1",
+   "Dy_0",
+   "Dy_p1"
+  ],
+  "definition": "block-major (Mx=Sx*gxy, My=Sy*gxx, Dx=d_x gxy, Dy=d_y gxx) x weight-minor (1/gap, 1, gap); E0=1; same as T005 with the geometry source replaced"
+ },
+ "geometry_methods": {
+  "exact": "qgeom.geometry.projector_jets (analytic H jets) + hermitian_forms: primary result",
+  "fft": "qgeom.geometry.periodic_fft on the full N=256 grid: independent cross-check",
+  "fd": "collaborator q1_geometry finite differences: reproduction of T005 on development data only, and diagnostic on held-out"
+ },
+ "fit_options": {
+  "lasso_points": 31,
+  "lasso_decades": 5,
+  "lasso": {
+   "kkt_normalized_tolerance": 1e-09,
+   "max_sweeps": 20000,
+   "polish_every": 5
+  },
+  "ridge": {
+   "relative_penalties": [
+    1e-08,
+    1e-07,
+    1e-06,
+    1e-05,
+    0.0001,
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0
+   ]
+  },
+  "selection": {
+   "response_relative_limit": 0.01,
+   "tie_tolerance": 1e-12
+  }
+ },
+ "fit_function": "qgeom.discovery.sparse_baseline.discover_formula (unchanged)",
+ "heldout": {
+  "file": "heldout.json",
+  "seed": 20261021,
+  "prefix": "PHU_X",
+  "rule": "Generated once by generate_heldout.py and committed before any held-out label, feature or prediction is evaluated; never used for tuning.",
+  "ranges": {
+   "s": {
+    "magnitude": [
+     0.85,
+     1.2
+    ],
+    "random_sign": false
+   },
+   "tx": {
+    "magnitude": [
+     0.8,
+     1.2
+    ],
+    "random_sign": false
+   },
+   "ty": {
+    "magnitude": [
+     0.8,
+     1.2
+    ],
+    "random_sign": false
+   },
+   "u": {
+    "magnitude": [
+     0.08,
+     0.22
+    ],
+    "random_sign": true
+   },
+   "v": {
+    "magnitude": [
+     0.08,
+     0.22
+    ],
+    "random_sign": true
+   },
+   "zx": {
+    "magnitude": [
+     0.7,
+     1.05
+    ],
+    "random_sign": false
+   },
+   "zy": {
+    "magnitude": [
+     0.7,
+     1.05
+    ],
+    "random_sign": false
+   },
+   "zm": {
+    "magnitude": [
+     0.15,
+     0.3
+    ],
+    "random_sign": true
+   },
+   "a": {
+    "magnitude": [
+     0.07,
+     0.17
+    ],
+    "random_sign": true
+   },
+   "b": {
+    "magnitude": [
+     0.07,
+     0.17
+    ],
+    "random_sign": true
+   },
+   "c": {
+    "magnitude": [
+     0.07,
+     0.17
+    ],
+    "random_sign": true
+   }
+  },
+  "ranges_note": "Spans the H1-H8 parameter ranges of T005/T006, with random signs where H1-H8 use both signs.",
+  "categories": [
+   {
+    "name": "normal_gap",
+    "count": 2,
+    "m_range": [
+     3.2,
+     3.9
+    ],
+    "min_gap_floor": 0.5
+   },
+   {
+    "name": "small_gap",
+    "count": 2,
+    "gap_target": [
+     0.2,
+     0.4
+    ],
+    "min_gap_floor": 0.15,
+    "m_rule": "m = largest critical mass + target/(2 s), trivial side"
+   },
+   {
+    "name": "chern",
+    "count": 2,
+    "min_gap_floor": 0.2,
+    "m_rule": "m uniform in the middle half between the two largest critical masses; accepted only if |C| = 1"
+   }
+  ]
+ },
+ "selection_freeze": "Selected support and coefficients are written to results/selection_freeze_<method>.json (with SHA-256) before held-out data are loaded.",
+ "expectation": {
+  "support": [
+   0,
+   3,
+   7
+  ],
+  "coefficients": [
+   1,
+   -1,
+   -1
+  ],
+  "coefficient_tolerance": 1e-08,
+  "heldout_relative_l2": 1e-09,
+  "note": "From the brief; the frozen FD result was ~1e-3. Report what is actually reached."
+ }
+}
