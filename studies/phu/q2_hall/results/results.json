@@ -1,0 +1,3235 @@
+{
+ "config_sha256": "4f7c55568894483aea72b1f5f95d80a0aeb177eb594093c1377af0aee8ccc008",
+ "library_sha256": "5c35202116d5ec4db1e2a99f90aea0b3ea4409f0bbdf4f2f841d51b3756f1a49",
+ "git_commit": "13ffcd58bf12f2e2afa673753348a82b923761ab",
+ "versions": {
+  "python": "3.12.7",
+  "numpy": "2.5.4",
+  "platform": "macOS-15.2-arm64-arm-64bit"
+ },
+ "development": {
+  "H1": {
+   "min_gap": 3.23,
+   "label_imag_over_real": 5.2182687601109185e-17,
+   "label_rms": 0.008685982367778825
+  },
+  "H2": {
+   "min_gap": 3.190000000000002,
+   "label_imag_over_real": 5.0680339530148934e-17,
+   "label_rms": 0.033599107480218555
+  },
+  "H3": {
+   "min_gap": 4.56,
+   "label_imag_over_real": 7.177152553472823e-17,
+   "label_rms": 0.007223404648428018
+  },
+  "H4": {
+   "min_gap": 4.319999999999999,
+   "label_imag_over_real": 7.423041518757664e-17,
+   "label_rms": 0.011079796151445004
+  },
+  "PHU_X1": {
+   "min_gap": 3.4282364999999997,
+   "label_imag_over_real": 6.280482977672984e-17,
+   "label_rms": 0.0059974071787896755
+  },
+  "PHU_X3": {
+   "min_gap": 0.20408460000000028,
+   "label_imag_over_real": 4.296226272594895e-17,
+   "label_rms": 60.58187402948392
+  },
+  "PHU_X5": {
+   "min_gap": 1.8833919999999997,
+   "label_imag_over_real": 8.436175254404282e-17,
+   "label_rms": 0.12160651607613931
+  },
+  "PHU_R1": {
+   "min_gap": 3.3641861599999996,
+   "label_imag_over_real": 5.794627480284457e-17,
+   "label_rms": 0.006186221284437283
+  },
+  "PHU_R2": {
+   "min_gap": 4.049176160000001,
+   "label_imag_over_real": 6.555000778271228e-17,
+   "label_rms": 0.012303747025486277
+  },
+  "PHU_R3": {
+   "min_gap": 3.2871428799999998,
+   "label_imag_over_real": 1.0297140495021467e-16,
+   "label_rms": 0.005610391642635836
+  },
+  "PHU_R5": {
+   "min_gap": 0.3396114000000003,
+   "label_imag_over_real": 3.7902851088264836e-17,
+   "label_rms": 12.358958432006704
+  },
+  "PHU_R6": {
+   "min_gap": 0.3247274799999998,
+   "label_imag_over_real": 5.188966848667398e-17,
+   "label_rms": 16.41030791059182
+  },
+  "PHU_R8": {
+   "min_gap": 1.7134437519306904,
+   "label_imag_over_real": 8.07440525156235e-17,
+   "label_rms": 0.31809096563169437
+  },
+  "PHU_R9": {
+   "min_gap": 1.0145704799999995,
+   "label_imag_over_real": 5.094511853398984e-17,
+   "label_rms": 0.6162845691394406
+  },
+  "H5": {
+   "min_gap": 2.8799999999999994,
+   "label_imag_over_real": 5.565971831929283e-17,
+   "label_rms": 0.023278117420259703
+  },
+  "H6": {
+   "min_gap": 5.52,
+   "label_imag_over_real": 7.079295892110654e-17,
+   "label_rms": 0.006616630334122779
+  },
+  "PHU_X2": {
+   "min_gap": 4.476588660000001,
+   "label_imag_over_real": 6.331247657332873e-17,
+   "label_rms": 0.008729956763203347
+  },
+  "PHU_X4": {
+   "min_gap": 0.2924448000000005,
+   "label_imag_over_real": 4.7698056213840295e-17,
+   "label_rms": 13.141840838638569
+  },
+  "PHU_X6": {
+   "min_gap": 1.4004238800000002,
+   "label_imag_over_real": 8.283491580396304e-17,
+   "label_rms": 0.3404918967326398
+  },
+  "PHU_R4": {
+   "min_gap": 3.8138024400000003,
+   "label_imag_over_real": 4.6504331083452555e-17,
+   "label_rms": 0.008043456027614934
+  },
+  "PHU_R7": {
+   "min_gap": 0.3627345599999994,
+   "label_imag_over_real": 2.932752308411044e-17,
+   "label_rms": 4.591949619438924
+  },
+  "PHU_R10": {
+   "min_gap": 0.6504960399999997,
+   "label_imag_over_real": 4.942032035807239e-17,
+   "label_rms": 1.324164086448732
+  }
+ },
+ "fits": {
+  "main": {
+   "columns": 36,
+   "selected": {
+    "support": [
+     2,
+     3,
+     4,
+     7,
+     10,
+     11,
+     13,
+     15,
+     16,
+     17,
+     19,
+     22,
+     24,
+     26,
+     27,
+     28,
+     30,
+     32,
+     33,
+     34
+    ],
+    "size": 20,
+    "terms": {
+     "dxdx_Omega_xy": {
+      "coefficient": "-0.12499999999999777",
+      "nearest": {
+       "p": -1,
+       "q": 8,
+       "value": -0.125,
+       "deviation": 2.2343238370581275e-15
+      }
+     },
+     "dx_T_xxy": {
+      "coefficient": "-6.49230407606395e-14",
+      "nearest": {
+       "p": 0,
+       "q": 1,
+       "value": 0.0,
+       "deviation": -6.49230407606395e-14
+      }
+     },
+     "dy_T_xxx": {
+      "coefficient": "1.272167545338472e-15",
+      "nearest": {
+       "p": 0,
+       "q": 1,
+       "value": 0.0,
+       "deviation": 1.272167545338472e-15
+      }
+     },
+     "g_xx*Omega_xy": {
+      "coefficient": "0.5000000000000029",
+      "nearest": {
+       "p": 1,
+       "q": 2,
+       "value": 0.5,
+       "deviation": 2.886579864025407e-15
+      }
+     },
+     "vVx/D | dx_Omega_xy": {
+      "coefficient": "0.16666666666672114",
+      "nearest": {
+       "p": 1,
+       "q": 6,
+       "value": 0.16666666666666666,
+       "deviation": 5.448419493347956e-14
+      }
+     },
+     "vVx/D | T_xxy": {
+      "coefficient": "-0.25000000000015754",
+      "nearest": {
+       "p": -1,
+       "q": 4,
+       "value": -0.25,
+       "deviation": -1.5754064719430971e-13
+      }
+     },
+     "vVy/D | T_xxx": {
+      "coefficient": "0.24999999999996753",
+      "nearest": {
+       "p": 1,
+       "q": 4,
+       "value": 0.25,
+       "deviation": -3.247402347028583e-14
+      }
+     },
+     "vCx/D | dy_g_xx": {
+      "coefficient": "-2.3129725610959906e-16",
+      "nearest": {
+       "p": 0,
+       "q": 1,
+       "value": 0.0,
+       "deviation": -2.3129725610959906e-16
+      }
+     },
+     "vCx/D | dx_Omega_xy": {
+      "coefficient": "0.3333333333334361",
+      "nearest": {
+       "p": 1,
+       "q": 3,
+       "value": 0.3333333333333333,
+       "deviation": 1.028066520802895e-13
+      }
+     },
+     "vCx/D | T_xxy": {
+      "coefficient": "0.24999999999959419",
+      "nearest": {
+       "p": 1,
+       "q": 4,
+       "value": 0.25,
+       "deviation": -4.0581427107611034e-13
+      }
+     },
+     "vCy/D | T_xxx": {
+      "coefficient": "-0.2500000000000199",
+      "nearest": {
+       "p": -1,
+       "q": 4,
+       "value": -0.25,
+       "deviation": -1.9872992140790302e-14
+      }
+     },
+     "wVxy/D | g_xx": {
+      "coefficient": "8.634569491882991e-16",
+      "nearest": {
+       "p": 0,
+       "q": 1,
+       "value": 0.0,
+       "deviation": 8.634569491882991e-16
+      }
+     },
+     "wCxx/D | Omega_xy": {
+      "coefficient": "0.5000000000000234",
+      "nearest": {
+       "p": 1,
+       "q": 2,
+       "value": 0.5,
+       "deviation": 2.3425705819590803e-14
+      }
+     },
+     "vVx*vVx/D^2 | g_xy": {
+      "coefficient": "-1.3577454928097488e-14",
+      "nearest": {
+       "p": 0,
+       "q": 1,
+       "value": 0.0,
+       "deviation": -1.3577454928097488e-14
+      }
+     },
+     "vVx*vVx/D^2 | Omega_xy": {
+      "coefficient": "-2.0316210669175445e-13",
+      "nearest": {
+       "p": 0,
+       "q": 1,
+       "value": 0.0,
+       "deviation": -2.0316210669175445e-13
+      }
+     },
+     "vVx*vVy/D^2 | g_xx": {
+      "coefficient": "-3.8335997069896136e-14",
+      "nearest": {
+       "p": 0,
+       "q": 1,
+       "value": 0.0,
+       "deviation": -3.8335997069896136e-14
+      }
+     },
+     "vVx*vCx/D^2 | Omega_xy": {
+      "coefficient": "-0.5000000000000139",
+      "nearest": {
+       "p": -1,
+       "q": 2,
+       "value": -0.5,
+       "deviation": -1.3877787807814457e-14
+      }
+     },
+     "vVy*vCx/D^2 | g_xx": {
+      "coefficient": "-3.5155256721332576e-14",
+      "nearest": {
+       "p": 0,
+       "q": 1,
+       "value": 0.0,
+       "deviation": -3.5155256721332576e-14
+      }
+     },
+     "vCx*vCx/D^2 | g_xy": {
+      "coefficient": "1.3326000980025146e-14",
+      "nearest": {
+       "p": 0,
+       "q": 1,
+       "value": 0.0,
+       "deviation": 1.3326000980025146e-14
+      }
+     },
+     "vCx*vCx/D^2 | Omega_xy": {
+      "coefficient": "-0.49999999999973554",
+      "nearest": {
+       "p": -1,
+       "q": 2,
+       "value": -0.5,
+       "deviation": 2.644551244657123e-13
+      }
+     }
+    },
+    "validation_errors": {
+     "H5": 1.9412963186923967e-14,
+     "H6": 3.335879455336222e-14,
+     "PHU_X2": 3.4022988652968635e-14,
+     "PHU_X4": 9.929015418947444e-15,
+     "PHU_X6": 1.5480182756959827e-14,
+     "PHU_R4": 3.387753631925548e-14,
+     "PHU_R7": 1.1284042183136258e-14,
+     "PHU_R10": 1.2261548075031238e-14
+    },
+    "training_relative_l2": 8.905359497952647e-15
+   },
+   "freeze_sha256": "cf80406d2fafc90ebb3d3ae4c40f48942abb02f9632d5885aa5db584f3a60396",
+   "solver_failure": null,
+   "path_options": {
+    "lasso_points": 61,
+    "lasso_decades": 10,
+    "rule": null
+   },
+   "lasso_path": [
+    {
+     "path_index": 1,
+     "lambda_over_max": 0.6812920690579612,
+     "size": 2,
+     "terms": [
+      "dxdx_Omega_xy",
+      "g_xx*Omega_xy"
+     ]
+    },
+    {
+     "path_index": 10,
+     "lambda_over_max": 0.021544346900318832,
+     "size": 4,
+     "terms": [
+      "dxdx_Omega_xy",
+      "g_xx*Omega_xy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 13,
+     "lambda_over_max": 0.006812920690579615,
+     "size": 5,
+     "terms": [
+      "dxdx_Omega_xy",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 16,
+     "lambda_over_max": 0.0021544346900318843,
+     "size": 7,
+     "terms": [
+      "dxdx_Omega_xy",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vCy/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy"
+     ]
+    },
+    {
+     "path_index": 18,
+     "lambda_over_max": 0.001,
+     "size": 8,
+     "terms": [
+      "dxdx_Omega_xy",
+      "dx_T_xxy",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vCy/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy"
+     ]
+    },
+    {
+     "path_index": 20,
+     "lambda_over_max": 0.00046415888336127773,
+     "size": 10,
+     "terms": [
+      "dxdx_Omega_xy",
+      "dx_T_xxy",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVx*vCy/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 23,
+     "lambda_over_max": 0.0001467799267622069,
+     "size": 10,
+     "terms": [
+      "dxdx_Omega_xy",
+      "dx_T_xxy",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "vCx/D | dx_g_xy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 24,
+     "lambda_over_max": 0.0001,
+     "size": 10,
+     "terms": [
+      "dxdx_Omega_xy",
+      "dx_T_xxy",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "vCx/D | dx_g_xy",
+      "vCx/D | dy_g_xx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vCx*vCx/D^2 | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 25,
+     "lambda_over_max": 6.812920690579608e-05,
+     "size": 11,
+     "terms": [
+      "dxdx_Omega_xy",
+      "dx_T_xxy",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "vCx/D | dy_g_xx",
+      "vCx/D | T_xxy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^2 | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 26,
+     "lambda_over_max": 4.641588833612782e-05,
+     "size": 12,
+     "terms": [
+      "dxdx_Omega_xy",
+      "dx_T_xxy",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "vVy/D | T_xxx",
+      "vCx/D | dy_g_xx",
+      "vCx/D | T_xxy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^2 | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 27,
+     "lambda_over_max": 3.1622776601683795e-05,
+     "size": 14,
+     "terms": [
+      "dxdx_Omega_xy",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "vVy/D | T_xxx",
+      "vCx/D | T_xxy",
+      "wVxy/D | g_xx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy",
+      "vCx*vCy/D^2 | g_xx"
+     ]
+    },
+    {
+     "path_index": 28,
+     "lambda_over_max": 2.1544346900318823e-05,
+     "size": 17,
+     "terms": [
+      "dxdx_Omega_xy",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "vVx/D | T_xxy",
+      "vVy/D | T_xxx",
+      "vCx/D | dy_g_xx",
+      "vCx/D | T_xxy",
+      "vCy/D | T_xxx",
+      "wVxy/D | g_xx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy",
+      "vCx*vCy/D^2 | g_xx"
+     ]
+    },
+    {
+     "path_index": 29,
+     "lambda_over_max": 1.4677992676220705e-05,
+     "size": 16,
+     "terms": [
+      "dxdx_Omega_xy",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "vVx/D | T_xxy",
+      "vVy/D | T_xxx",
+      "vCx/D | dy_g_xx",
+      "vCx/D | T_xxy",
+      "vCy/D | T_xxx",
+      "wVxy/D | g_xx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 30,
+     "lambda_over_max": 1e-05,
+     "size": 15,
+     "terms": [
+      "dxdx_Omega_xy",
+      "g_xx*Omega_xy",
+      "vVx/D | T_xxy",
+      "vVy/D | T_xxx",
+      "vCx/D | dy_g_xx",
+      "vCx/D | T_xxy",
+      "vCy/D | T_xxx",
+      "wVxy/D | g_xx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 31,
+     "lambda_over_max": 6.8129206905796085e-06,
+     "size": 16,
+     "terms": [
+      "dxdx_Omega_xy",
+      "g_xx*Omega_xy",
+      "vVx/D | T_xxy",
+      "vVy/D | T_xxx",
+      "vCx/D | dy_g_xx",
+      "vCx/D | T_xxy",
+      "vCy/D | T_xxx",
+      "wVxy/D | g_xx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVx*vCy/D^2 | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 32,
+     "lambda_over_max": 4.641588833612782e-06,
+     "size": 18,
+     "terms": [
+      "dxdx_Omega_xy",
+      "g_xx*Omega_xy",
+      "vVx/D | dx_Omega_xy",
+      "vVx/D | T_xxy",
+      "vVy/D | T_xxx",
+      "vCx/D | dy_g_xx",
+      "vCx/D | T_xxy",
+      "vCy/D | T_xxx",
+      "wVxy/D | g_xx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVx*vCx/D^2 | Omega_xy",
+      "vVx*vCy/D^2 | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 33,
+     "lambda_over_max": 3.162277660168379e-06,
+     "size": 19,
+     "terms": [
+      "dxdx_Omega_xy",
+      "dx_T_xxy",
+      "g_xx*Omega_xy",
+      "vVx/D | dx_Omega_xy",
+      "vVx/D | T_xxy",
+      "vVy/D | T_xxx",
+      "vCx/D | dy_g_xx",
+      "vCx/D | T_xxy",
+      "vCy/D | T_xxx",
+      "wVxy/D | g_xx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVx*vCx/D^2 | Omega_xy",
+      "vVx*vCy/D^2 | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 34,
+     "lambda_over_max": 2.1544346900318822e-06,
+     "size": 18,
+     "terms": [
+      "dxdx_Omega_xy",
+      "dx_T_xxy",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "vVx/D | dx_Omega_xy",
+      "vVx/D | T_xxy",
+      "vVy/D | T_xxx",
+      "vCx/D | dy_g_xx",
+      "vCx/D | T_xxy",
+      "vCy/D | T_xxx",
+      "wVxy/D | g_xx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 35,
+     "lambda_over_max": 1.4677992676220705e-06,
+     "size": 18,
+     "terms": [
+      "dxdx_Omega_xy",
+      "dx_T_xxy",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "vVx/D | dx_Omega_xy",
+      "vVy/D | T_xxx",
+      "vCx/D | dy_g_xx",
+      "vCx/D | dx_Omega_xy",
+      "vCx/D | T_xxy",
+      "vCy/D | T_xxx",
+      "wVxy/D | g_xx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 36,
+     "lambda_over_max": 1e-06,
+     "size": 20,
+     "terms": [
+      "dxdx_Omega_xy",
+      "dx_T_xxy",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "vVx/D | dx_Omega_xy",
+      "vVx/D | T_xxy",
+      "vVy/D | T_xxx",
+      "vCx/D | dy_g_xx",
+      "vCx/D | dx_Omega_xy",
+      "vCx/D | T_xxy",
+      "vCy/D | T_xxx",
+      "wVxy/D | g_xx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVx*vCx/D^2 | Omega_xy",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 49,
+     "lambda_over_max": 6.812920690579622e-09,
+     "size": 21,
+     "terms": [
+      "dxdx_Omega_xy",
+      "dx_T_xxy",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "vVx/D | dx_Omega_xy",
+      "vVx/D | T_xxy",
+      "vVy/D | T_xxx",
+      "vCx/D | dy_g_xx",
+      "vCx/D | dx_Omega_xy",
+      "vCx/D | T_xxy",
+      "vCy/D | T_xxx",
+      "wVxy/D | g_xx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVx*vCx/D^2 | Omega_xy",
+      "vVx*vCy/D^2 | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 52,
+     "lambda_over_max": 2.1544346900318866e-09,
+     "size": 24,
+     "terms": [
+      "dxdx_Omega_xy",
+      "dx_T_xxy",
+      "dy_T_xxx",
+      "g_xx*g_xy",
+      "g_xx*Omega_xy",
+      "vVx/D | dx_g_xy",
+      "vVx/D | dx_Omega_xy",
+      "vVx/D | T_xxy",
+      "vVy/D | T_xxx",
+      "vCx/D | dy_g_xx",
+      "vCx/D | dx_Omega_xy",
+      "vCx/D | T_xxy",
+      "vCy/D | T_xxx",
+      "wVxx/D | g_xy",
+      "wVxx/D | Omega_xy",
+      "wVxy/D | g_xx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVx*vCx/D^2 | Omega_xy",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 53,
+     "lambda_over_max": 1.4677992676220676e-09,
+     "size": 23,
+     "terms": [
+      "dxdx_Omega_xy",
+      "dx_T_xxy",
+      "dy_T_xxx",
+      "g_xx*g_xy",
+      "g_xx*Omega_xy",
+      "vVx/D | dx_g_xy",
+      "vVx/D | dx_Omega_xy",
+      "vVx/D | T_xxy",
+      "vVy/D | T_xxx",
+      "vCx/D | dy_g_xx",
+      "vCx/D | dx_Omega_xy",
+      "vCx/D | T_xxy",
+      "vCy/D | dx_g_xx",
+      "vCy/D | T_xxx",
+      "wVxy/D | g_xx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVx*vCx/D^2 | Omega_xy",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 54,
+     "lambda_over_max": 1e-09,
+     "size": 25,
+     "terms": [
+      "dxdy_g_xx",
+      "dxdx_Omega_xy",
+      "dx_T_xxy",
+      "dy_T_xxx",
+      "g_xx*g_xy",
+      "g_xx*Omega_xy",
+      "vVx/D | dx_g_xy",
+      "vVx/D | dy_g_xx",
+      "vVx/D | dx_Omega_xy",
+      "vVx/D | T_xxy",
+      "vVy/D | T_xxx",
+      "vCx/D | dy_g_xx",
+      "vCx/D | dx_Omega_xy",
+      "vCx/D | T_xxy",
+      "vCy/D | dx_g_xx",
+      "vCy/D | T_xxx",
+      "wVxx/D | g_xy",
+      "wVxy/D | g_xx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVx*vCx/D^2 | Omega_xy",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 55,
+     "lambda_over_max": 6.812920690579622e-10,
+     "size": 28,
+     "terms": [
+      "dxdy_g_xx",
+      "dxdx_Omega_xy",
+      "dx_T_xxy",
+      "dy_T_xxx",
+      "g_xx*g_xy",
+      "g_xx*Omega_xy",
+      "vVx/D | dx_g_xy",
+      "vVx/D | dy_g_xx",
+      "vVx/D | dx_Omega_xy",
+      "vVx/D | T_xxy",
+      "vVy/D | T_xxx",
+      "vCx/D | dy_g_xx",
+      "vCx/D | dx_Omega_xy",
+      "vCx/D | T_xxy",
+      "vCy/D | dx_g_xx",
+      "vCy/D | T_xxx",
+      "wVxx/D | g_xy",
+      "wVxy/D | g_xx",
+      "wCxx/D | g_xy",
+      "wCxx/D | Omega_xy",
+      "wCxy/D | g_xx",
+      "vVx*vVx/D^2 | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVx*vCx/D^2 | Omega_xy",
+      "vVx*vCy/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 56,
+     "lambda_over_max": 4.6415888336127727e-10,
+     "size": 30,
+     "terms": [
+      "dxdx_g_xy",
+      "dxdy_g_xx",
+      "dxdx_Omega_xy",
+      "dx_T_xxy",
+      "dy_T_xxx",
+      "g_xx*g_xy",
+      "g_xx*Omega_xy",
+      "vVx/D | dx_g_xy",
+      "vVx/D | dy_g_xx",
+      "vVx/D | dx_Omega_xy",
+      "vVx/D | T_xxy",
+      "vVy/D | dx_g_xx",
+      "vVy/D | T_xxx",
+      "vCx/D | dy_g_xx",
+      "vCx/D | dx_Omega_xy",
+      "vCx/D | T_xxy",
+      "vCy/D | dx_g_xx",
+      "vCy/D | T_xxx",
+      "wVxx/D | g_xy",
+      "wVxy/D | g_xx",
+      "wCxx/D | g_xy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vCx/D^2 | g_xy",
+      "vVx*vCx/D^2 | Omega_xy",
+      "vVx*vCy/D^2 | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy",
+      "vCx*vCy/D^2 | g_xx"
+     ]
+    },
+    {
+     "path_index": 57,
+     "lambda_over_max": 3.1622776601683795e-10,
+     "size": 33,
+     "terms": [
+      "dxdx_g_xy",
+      "dxdy_g_xx",
+      "dxdx_Omega_xy",
+      "dx_T_xxy",
+      "dy_T_xxx",
+      "Lambda_x,xxy",
+      "g_xx*g_xy",
+      "g_xx*Omega_xy",
+      "vVx/D | dx_g_xy",
+      "vVx/D | dy_g_xx",
+      "vVx/D | dx_Omega_xy",
+      "vVx/D | T_xxy",
+      "vVy/D | dx_g_xx",
+      "vVy/D | T_xxx",
+      "vCx/D | dx_g_xy",
+      "vCx/D | dy_g_xx",
+      "vCx/D | dx_Omega_xy",
+      "vCx/D | T_xxy",
+      "vCy/D | dx_g_xx",
+      "vCy/D | T_xxx",
+      "wVxx/D | g_xy",
+      "wVxy/D | g_xx",
+      "wCxx/D | g_xy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVx*vCx/D^2 | g_xy",
+      "vVx*vCx/D^2 | Omega_xy",
+      "vVx*vCy/D^2 | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy",
+      "vCx*vCy/D^2 | g_xx"
+     ]
+    },
+    {
+     "path_index": 60,
+     "lambda_over_max": 1e-10,
+     "size": 34,
+     "terms": [
+      "dxdx_g_xy",
+      "dxdy_g_xx",
+      "dxdx_Omega_xy",
+      "dx_T_xxy",
+      "dy_T_xxx",
+      "Lambda_x,xxy",
+      "g_xx*g_xy",
+      "g_xx*Omega_xy",
+      "vVx/D | dx_g_xy",
+      "vVx/D | dy_g_xx",
+      "vVx/D | dx_Omega_xy",
+      "vVx/D | T_xxy",
+      "vVy/D | dx_g_xx",
+      "vVy/D | T_xxx",
+      "vCx/D | dx_g_xy",
+      "vCx/D | dy_g_xx",
+      "vCx/D | dx_Omega_xy",
+      "vCx/D | T_xxy",
+      "vCy/D | dx_g_xx",
+      "vCy/D | T_xxx",
+      "wVxx/D | g_xy",
+      "wVxx/D | Omega_xy",
+      "wVxy/D | g_xx",
+      "wCxx/D | g_xy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVx*vCx/D^2 | g_xy",
+      "vVx*vCx/D^2 | Omega_xy",
+      "vVx*vCy/D^2 | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy"
+     ]
+    }
+   ],
+   "lambda_max": 16.29159220726115,
+   "one_percent_rule": {
+    "support": [
+     2,
+     3,
+     4,
+     7,
+     10,
+     11,
+     13,
+     15,
+     16,
+     17,
+     19,
+     22,
+     24,
+     26,
+     27,
+     28,
+     30,
+     32,
+     33,
+     34
+    ],
+    "size": 20,
+    "terms": {
+     "dxdx_Omega_xy": {
+      "coefficient": "-0.12499999999999777",
+      "nearest": {
+       "p": -1,
+       "q": 8,
+       "value": -0.125,
+       "deviation": 2.2343238370581275e-15
+      }
+     },
+     "dx_T_xxy": {
+      "coefficient": "-6.49230407606395e-14",
+      "nearest": {
+       "p": 0,
+       "q": 1,
+       "value": 0.0,
+       "deviation": -6.49230407606395e-14
+      }
+     },
+     "dy_T_xxx": {
+      "coefficient": "1.272167545338472e-15",
+      "nearest": {
+       "p": 0,
+       "q": 1,
+       "value": 0.0,
+       "deviation": 1.272167545338472e-15
+      }
+     },
+     "g_xx*Omega_xy": {
+      "coefficient": "0.5000000000000029",
+      "nearest": {
+       "p": 1,
+       "q": 2,
+       "value": 0.5,
+       "deviation": 2.886579864025407e-15
+      }
+     },
+     "vVx/D | dx_Omega_xy": {
+      "coefficient": "0.16666666666672114",
+      "nearest": {
+       "p": 1,
+       "q": 6,
+       "value": 0.16666666666666666,
+       "deviation": 5.448419493347956e-14
+      }
+     },
+     "vVx/D | T_xxy": {
+      "coefficient": "-0.25000000000015754",
+      "nearest": {
+       "p": -1,
+       "q": 4,
+       "value": -0.25,
+       "deviation": -1.5754064719430971e-13
+      }
+     },
+     "vVy/D | T_xxx": {
+      "coefficient": "0.24999999999996753",
+      "nearest": {
+       "p": 1,
+       "q": 4,
+       "value": 0.25,
+       "deviation": -3.247402347028583e-14
+      }
+     },
+     "vCx/D | dy_g_xx": {
+      "coefficient": "-2.3129725610959906e-16",
+      "nearest": {
+       "p": 0,
+       "q": 1,
+       "value": 0.0,
+       "deviation": -2.3129725610959906e-16
+      }
+     },
+     "vCx/D | dx_Omega_xy": {
+      "coefficient": "0.3333333333334361",
+      "nearest": {
+       "p": 1,
+       "q": 3,
+       "value": 0.3333333333333333,
+       "deviation": 1.028066520802895e-13
+      }
+     },
+     "vCx/D | T_xxy": {
+      "coefficient": "0.24999999999959419",
+      "nearest": {
+       "p": 1,
+       "q": 4,
+       "value": 0.25,
+       "deviation": -4.0581427107611034e-13
+      }
+     },
+     "vCy/D | T_xxx": {
+      "coefficient": "-0.2500000000000199",
+      "nearest": {
+       "p": -1,
+       "q": 4,
+       "value": -0.25,
+       "deviation": -1.9872992140790302e-14
+      }
+     },
+     "wVxy/D | g_xx": {
+      "coefficient": "8.634569491882991e-16",
+      "nearest": {
+       "p": 0,
+       "q": 1,
+       "value": 0.0,
+       "deviation": 8.634569491882991e-16
+      }
+     },
+     "wCxx/D | Omega_xy": {
+      "coefficient": "0.5000000000000234",
+      "nearest": {
+       "p": 1,
+       "q": 2,
+       "value": 0.5,
+       "deviation": 2.3425705819590803e-14
+      }
+     },
+     "vVx*vVx/D^2 | g_xy": {
+      "coefficient": "-1.3577454928097488e-14",
+      "nearest": {
+       "p": 0,
+       "q": 1,
+       "value": 0.0,
+       "deviation": -1.3577454928097488e-14
+      }
+     },
+     "vVx*vVx/D^2 | Omega_xy": {
+      "coefficient": "-2.0316210669175445e-13",
+      "nearest": {
+       "p": 0,
+       "q": 1,
+       "value": 0.0,
+       "deviation": -2.0316210669175445e-13
+      }
+     },
+     "vVx*vVy/D^2 | g_xx": {
+      "coefficient": "-3.8335997069896136e-14",
+      "nearest": {
+       "p": 0,
+       "q": 1,
+       "value": 0.0,
+       "deviation": -3.8335997069896136e-14
+      }
+     },
+     "vVx*vCx/D^2 | Omega_xy": {
+      "coefficient": "-0.5000000000000139",
+      "nearest": {
+       "p": -1,
+       "q": 2,
+       "value": -0.5,
+       "deviation": -1.3877787807814457e-14
+      }
+     },
+     "vVy*vCx/D^2 | g_xx": {
+      "coefficient": "-3.5155256721332576e-14",
+      "nearest": {
+       "p": 0,
+       "q": 1,
+       "value": 0.0,
+       "deviation": -3.5155256721332576e-14
+      }
+     },
+     "vCx*vCx/D^2 | g_xy": {
+      "coefficient": "1.3326000980025146e-14",
+      "nearest": {
+       "p": 0,
+       "q": 1,
+       "value": 0.0,
+       "deviation": 1.3326000980025146e-14
+      }
+     },
+     "vCx*vCx/D^2 | Omega_xy": {
+      "coefficient": "-0.49999999999973554",
+      "nearest": {
+       "p": -1,
+       "q": 2,
+       "value": -0.5,
+       "deviation": 2.644551244657123e-13
+      }
+     }
+    },
+    "validation_errors": {
+     "H5": 1.9412963186923967e-14,
+     "H6": 3.335879455336222e-14,
+     "PHU_X2": 3.4022988652968635e-14,
+     "PHU_X4": 9.929015418947444e-15,
+     "PHU_X6": 1.5480182756959827e-14,
+     "PHU_R4": 3.387753631925548e-14,
+     "PHU_R7": 1.1284042183136258e-14,
+     "PHU_R10": 1.2261548075031238e-14
+    },
+    "training_relative_l2": 8.905359497952647e-15
+   },
+   "full_ols": {
+    "validation_errors": {
+     "H5": 1.8583166506067618e-14,
+     "H6": 2.7357056020749115e-14,
+     "PHU_X2": 1.109362905021586e-14,
+     "PHU_X4": 5.9313080073157226e-15,
+     "PHU_X6": 1.1851802864511491e-14,
+     "PHU_R4": 1.291633582352652e-14,
+     "PHU_R7": 9.50366762140898e-15,
+     "PHU_R10": 7.0380530324116924e-15
+    },
+    "training_relative_l2": 3.4304425884921923e-15,
+    "condition_number": 8291.181293938933,
+    "rank": 36,
+    "beta": {
+     "dxdx_g_xy": "-1.1637103901273211e-14",
+     "dxdy_g_xx": "1.2991265246582644e-15",
+     "dxdx_Omega_xy": "-0.12499999999999276",
+     "dx_T_xxy": "-2.809570447455577e-14",
+     "dy_T_xxx": "3.8049628104483785e-14",
+     "Lambda_x,xxy": "-5.3258568572294754e-15",
+     "g_xx*g_xy": "-7.017841746168337e-14",
+     "g_xx*Omega_xy": "0.5000000000000515",
+     "vVx/D | dx_g_xy": "2.2548378184574543e-13",
+     "vVx/D | dy_g_xx": "-2.112487719265233e-16",
+     "vVx/D | dx_Omega_xy": "0.16666666666667032",
+     "vVx/D | T_xxy": "-0.2500000000002259",
+     "vVy/D | dx_g_xx": "1.688411732523954e-14",
+     "vVy/D | T_xxx": "0.24999999999996472",
+     "vCx/D | dx_g_xy": "1.3262697904824906e-13",
+     "vCx/D | dy_g_xx": "-4.447478067499682e-15",
+     "vCx/D | dx_Omega_xy": "0.3333333333334312",
+     "vCx/D | T_xxy": "0.24999999999955266",
+     "vCy/D | dx_g_xx": "-3.0097116480005056e-14",
+     "vCy/D | T_xxx": "-0.24999999999992792",
+     "wVxx/D | g_xy": "2.8064617517155807e-13",
+     "wVxx/D | Omega_xy": "8.293210444678192e-14",
+     "wVxy/D | g_xx": "1.5784929554489196e-13",
+     "wCxx/D | g_xy": "1.9496606761215165e-13",
+     "wCxx/D | Omega_xy": "0.5000000000001066",
+     "wCxy/D | g_xx": "1.5164737645395684e-13",
+     "vVx*vVx/D^2 | g_xy": "-6.783509707209851e-13",
+     "vVx*vVx/D^2 | Omega_xy": "-1.314362866360566e-13",
+     "vVx*vVy/D^2 | g_xx": "-3.329135453140076e-13",
+     "vVx*vCx/D^2 | g_xy": "-1.4994670899911477e-13",
+     "vVx*vCx/D^2 | Omega_xy": "-0.5000000000001705",
+     "vVx*vCy/D^2 | g_xx": "2.6527257882106447e-13",
+     "vVy*vCx/D^2 | g_xx": "-2.0550091677311736e-13",
+     "vCx*vCx/D^2 | g_xy": "3.9998574744754844e-13",
+     "vCx*vCx/D^2 | Omega_xy": "-0.49999999999981976",
+     "vCx*vCy/D^2 | g_xx": "3.0263792705820794e-14"
+    }
+   },
+   "refits": [
+    {
+     "size": 2,
+     "terms": [
+      "dxdx_Omega_xy",
+      "g_xx*Omega_xy"
+     ],
+     "validation_aggregate": 0.09689941082335747
+    },
+    {
+     "size": 4,
+     "terms": [
+      "dxdx_Omega_xy",
+      "g_xx*Omega_xy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy"
+     ],
+     "validation_aggregate": 0.19220291182229998
+    },
+    {
+     "size": 5,
+     "terms": [
+      "dxdx_Omega_xy",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy"
+     ],
+     "validation_aggregate": 0.20976193642952476
+    },
+    {
+     "size": 7,
+     "terms": [
+      "dxdx_Omega_xy",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vCy/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy"
+     ],
+     "validation_aggregate": 0.2102614114415088
+    },
+    {
+     "size": 8,
+     "terms": [
+      "dxdx_Omega_xy",
+      "dx_T_xxy",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vCy/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy"
+     ],
+     "validation_aggregate": 0.21325749427945673
+    },
+    {
+     "size": 10,
+     "terms": [
+      "dxdx_Omega_xy",
+      "dx_T_xxy",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVx*vCy/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy"
+     ],
+     "validation_aggregate": 0.1472688299720828
+    },
+    {
+     "size": 10,
+     "terms": [
+      "dxdx_Omega_xy",
+      "dx_T_xxy",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "vCx/D | dx_g_xy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy"
+     ],
+     "validation_aggregate": 0.1482253894013494
+    },
+    {
+     "size": 10,
+     "terms": [
+      "dxdx_Omega_xy",
+      "dx_T_xxy",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "vCx/D | dx_g_xy",
+      "vCx/D | dy_g_xx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vCx*vCx/D^2 | Omega_xy"
+     ],
+     "validation_aggregate": 0.14869453879786804
+    },
+    {
+     "size": 11,
+     "terms": [
+      "dxdx_Omega_xy",
+      "dx_T_xxy",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "vCx/D | dy_g_xx",
+      "vCx/D | T_xxy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^2 | Omega_xy"
+     ],
+     "validation_aggregate": 0.04030587044347353
+    },
+    {
+     "size": 12,
+     "terms": [
+      "dxdx_Omega_xy",
+      "dx_T_xxy",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "vVy/D | T_xxx",
+      "vCx/D | dy_g_xx",
+      "vCx/D | T_xxy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^2 | Omega_xy"
+     ],
+     "validation_aggregate": 0.04013098758834839
+    },
+    {
+     "size": 14,
+     "terms": [
+      "dxdx_Omega_xy",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "vVy/D | T_xxx",
+      "vCx/D | T_xxy",
+      "wVxy/D | g_xx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy",
+      "vCx*vCy/D^2 | g_xx"
+     ],
+     "validation_aggregate": 0.0626481338170258
+    },
+    {
+     "size": 17,
+     "terms": [
+      "dxdx_Omega_xy",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "vVx/D | T_xxy",
+      "vVy/D | T_xxx",
+      "vCx/D | dy_g_xx",
+      "vCx/D | T_xxy",
+      "vCy/D | T_xxx",
+      "wVxy/D | g_xx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy",
+      "vCx*vCy/D^2 | g_xx"
+     ],
+     "validation_aggregate": 0.029604635654552278
+    },
+    {
+     "size": 16,
+     "terms": [
+      "dxdx_Omega_xy",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "vVx/D | T_xxy",
+      "vVy/D | T_xxx",
+      "vCx/D | dy_g_xx",
+      "vCx/D | T_xxy",
+      "vCy/D | T_xxx",
+      "wVxy/D | g_xx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy"
+     ],
+     "validation_aggregate": 0.029792233025618158
+    },
+    {
+     "size": 15,
+     "terms": [
+      "dxdx_Omega_xy",
+      "g_xx*Omega_xy",
+      "vVx/D | T_xxy",
+      "vVy/D | T_xxx",
+      "vCx/D | dy_g_xx",
+      "vCx/D | T_xxy",
+      "vCy/D | T_xxx",
+      "wVxy/D | g_xx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy"
+     ],
+     "validation_aggregate": 0.04514373338573649
+    },
+    {
+     "size": 16,
+     "terms": [
+      "dxdx_Omega_xy",
+      "g_xx*Omega_xy",
+      "vVx/D | T_xxy",
+      "vVy/D | T_xxx",
+      "vCx/D | dy_g_xx",
+      "vCx/D | T_xxy",
+      "vCy/D | T_xxx",
+      "wVxy/D | g_xx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVx*vCy/D^2 | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy"
+     ],
+     "validation_aggregate": 0.04237424128665411
+    },
+    {
+     "size": 18,
+     "terms": [
+      "dxdx_Omega_xy",
+      "g_xx*Omega_xy",
+      "vVx/D | dx_Omega_xy",
+      "vVx/D | T_xxy",
+      "vVy/D | T_xxx",
+      "vCx/D | dy_g_xx",
+      "vCx/D | T_xxy",
+      "vCy/D | T_xxx",
+      "wVxy/D | g_xx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVx*vCx/D^2 | Omega_xy",
+      "vVx*vCy/D^2 | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy"
+     ],
+     "validation_aggregate": 0.07264727185183532
+    },
+    {
+     "size": 19,
+     "terms": [
+      "dxdx_Omega_xy",
+      "dx_T_xxy",
+      "g_xx*Omega_xy",
+      "vVx/D | dx_Omega_xy",
+      "vVx/D | T_xxy",
+      "vVy/D | T_xxx",
+      "vCx/D | dy_g_xx",
+      "vCx/D | T_xxy",
+      "vCy/D | T_xxx",
+      "wVxy/D | g_xx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVx*vCx/D^2 | Omega_xy",
+      "vVx*vCy/D^2 | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy"
+     ],
+     "validation_aggregate": 0.04071831344931984
+    },
+    {
+     "size": 18,
+     "terms": [
+      "dxdx_Omega_xy",
+      "dx_T_xxy",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "vVx/D | dx_Omega_xy",
+      "vVx/D | T_xxy",
+      "vVy/D | T_xxx",
+      "vCx/D | dy_g_xx",
+      "vCx/D | T_xxy",
+      "vCy/D | T_xxx",
+      "wVxy/D | g_xx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy"
+     ],
+     "validation_aggregate": 0.037304703933236295
+    },
+    {
+     "size": 18,
+     "terms": [
+      "dxdx_Omega_xy",
+      "dx_T_xxy",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "vVx/D | dx_Omega_xy",
+      "vVy/D | T_xxx",
+      "vCx/D | dy_g_xx",
+      "vCx/D | dx_Omega_xy",
+      "vCx/D | T_xxy",
+      "vCy/D | T_xxx",
+      "wVxy/D | g_xx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy"
+     ],
+     "validation_aggregate": 0.030517028283892262
+    },
+    {
+     "size": 20,
+     "terms": [
+      "dxdx_Omega_xy",
+      "dx_T_xxy",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "vVx/D | dx_Omega_xy",
+      "vVx/D | T_xxy",
+      "vVy/D | T_xxx",
+      "vCx/D | dy_g_xx",
+      "vCx/D | dx_Omega_xy",
+      "vCx/D | T_xxy",
+      "vCy/D | T_xxx",
+      "wVxy/D | g_xx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVx*vCx/D^2 | Omega_xy",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy"
+     ],
+     "validation_aggregate": 2.3480896789354304e-14
+    },
+    {
+     "size": 21,
+     "terms": [
+      "dxdx_Omega_xy",
+      "dx_T_xxy",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "vVx/D | dx_Omega_xy",
+      "vVx/D | T_xxy",
+      "vVy/D | T_xxx",
+      "vCx/D | dy_g_xx",
+      "vCx/D | dx_Omega_xy",
+      "vCx/D | T_xxy",
+      "vCy/D | T_xxx",
+      "wVxy/D | g_xx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVx*vCx/D^2 | Omega_xy",
+      "vVx*vCy/D^2 | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy"
+     ],
+     "validation_aggregate": 1.1335413132091926e-14
+    },
+    {
+     "size": 24,
+     "terms": [
+      "dxdx_Omega_xy",
+      "dx_T_xxy",
+      "dy_T_xxx",
+      "g_xx*g_xy",
+      "g_xx*Omega_xy",
+      "vVx/D | dx_g_xy",
+      "vVx/D | dx_Omega_xy",
+      "vVx/D | T_xxy",
+      "vVy/D | T_xxx",
+      "vCx/D | dy_g_xx",
+      "vCx/D | dx_Omega_xy",
+      "vCx/D | T_xxy",
+      "vCy/D | T_xxx",
+      "wVxx/D | g_xy",
+      "wVxx/D | Omega_xy",
+      "wVxy/D | g_xx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVx*vCx/D^2 | Omega_xy",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy"
+     ],
+     "validation_aggregate": 2.0804908164841265e-14
+    },
+    {
+     "size": 23,
+     "terms": [
+      "dxdx_Omega_xy",
+      "dx_T_xxy",
+      "dy_T_xxx",
+      "g_xx*g_xy",
+      "g_xx*Omega_xy",
+      "vVx/D | dx_g_xy",
+      "vVx/D | dx_Omega_xy",
+      "vVx/D | T_xxy",
+      "vVy/D | T_xxx",
+      "vCx/D | dy_g_xx",
+      "vCx/D | dx_Omega_xy",
+      "vCx/D | T_xxy",
+      "vCy/D | dx_g_xx",
+      "vCy/D | T_xxx",
+      "wVxy/D | g_xx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVx*vCx/D^2 | Omega_xy",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy"
+     ],
+     "validation_aggregate": 9.366869716182728e-15
+    },
+    {
+     "size": 25,
+     "terms": [
+      "dxdy_g_xx",
+      "dxdx_Omega_xy",
+      "dx_T_xxy",
+      "dy_T_xxx",
+      "g_xx*g_xy",
+      "g_xx*Omega_xy",
+      "vVx/D | dx_g_xy",
+      "vVx/D | dy_g_xx",
+      "vVx/D | dx_Omega_xy",
+      "vVx/D | T_xxy",
+      "vVy/D | T_xxx",
+      "vCx/D | dy_g_xx",
+      "vCx/D | dx_Omega_xy",
+      "vCx/D | T_xxy",
+      "vCy/D | dx_g_xx",
+      "vCy/D | T_xxx",
+      "wVxx/D | g_xy",
+      "wVxy/D | g_xx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVx*vCx/D^2 | Omega_xy",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy"
+     ],
+     "validation_aggregate": 1.5414810888106517e-14
+    },
+    {
+     "size": 28,
+     "terms": [
+      "dxdy_g_xx",
+      "dxdx_Omega_xy",
+      "dx_T_xxy",
+      "dy_T_xxx",
+      "g_xx*g_xy",
+      "g_xx*Omega_xy",
+      "vVx/D | dx_g_xy",
+      "vVx/D | dy_g_xx",
+      "vVx/D | dx_Omega_xy",
+      "vVx/D | T_xxy",
+      "vVy/D | T_xxx",
+      "vCx/D | dy_g_xx",
+      "vCx/D | dx_Omega_xy",
+      "vCx/D | T_xxy",
+      "vCy/D | dx_g_xx",
+      "vCy/D | T_xxx",
+      "wVxx/D | g_xy",
+      "wVxy/D | g_xx",
+      "wCxx/D | g_xy",
+      "wCxx/D | Omega_xy",
+      "wCxy/D | g_xx",
+      "vVx*vVx/D^2 | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVx*vCx/D^2 | Omega_xy",
+      "vVx*vCy/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy"
+     ],
+     "validation_aggregate": 1.1479268295803237e-14
+    },
+    {
+     "size": 30,
+     "terms": [
+      "dxdx_g_xy",
+      "dxdy_g_xx",
+      "dxdx_Omega_xy",
+      "dx_T_xxy",
+      "dy_T_xxx",
+      "g_xx*g_xy",
+      "g_xx*Omega_xy",
+      "vVx/D | dx_g_xy",
+      "vVx/D | dy_g_xx",
+      "vVx/D | dx_Omega_xy",
+      "vVx/D | T_xxy",
+      "vVy/D | dx_g_xx",
+      "vVy/D | T_xxx",
+      "vCx/D | dy_g_xx",
+      "vCx/D | dx_Omega_xy",
+      "vCx/D | T_xxy",
+      "vCy/D | dx_g_xx",
+      "vCy/D | T_xxx",
+      "wVxx/D | g_xy",
+      "wVxy/D | g_xx",
+      "wCxx/D | g_xy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vCx/D^2 | g_xy",
+      "vVx*vCx/D^2 | Omega_xy",
+      "vVx*vCy/D^2 | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy",
+      "vCx*vCy/D^2 | g_xx"
+     ],
+     "validation_aggregate": 6.536645869847138e-14
+    },
+    {
+     "size": 33,
+     "terms": [
+      "dxdx_g_xy",
+      "dxdy_g_xx",
+      "dxdx_Omega_xy",
+      "dx_T_xxy",
+      "dy_T_xxx",
+      "Lambda_x,xxy",
+      "g_xx*g_xy",
+      "g_xx*Omega_xy",
+      "vVx/D | dx_g_xy",
+      "vVx/D | dy_g_xx",
+      "vVx/D | dx_Omega_xy",
+      "vVx/D | T_xxy",
+      "vVy/D | dx_g_xx",
+      "vVy/D | T_xxx",
+      "vCx/D | dx_g_xy",
+      "vCx/D | dy_g_xx",
+      "vCx/D | dx_Omega_xy",
+      "vCx/D | T_xxy",
+      "vCy/D | dx_g_xx",
+      "vCy/D | T_xxx",
+      "wVxx/D | g_xy",
+      "wVxy/D | g_xx",
+      "wCxx/D | g_xy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVx*vCx/D^2 | g_xy",
+      "vVx*vCx/D^2 | Omega_xy",
+      "vVx*vCy/D^2 | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy",
+      "vCx*vCy/D^2 | g_xx"
+     ],
+     "validation_aggregate": 3.5990693773121786e-13
+    },
+    {
+     "size": 34,
+     "terms": [
+      "dxdx_g_xy",
+      "dxdy_g_xx",
+      "dxdx_Omega_xy",
+      "dx_T_xxy",
+      "dy_T_xxx",
+      "Lambda_x,xxy",
+      "g_xx*g_xy",
+      "g_xx*Omega_xy",
+      "vVx/D | dx_g_xy",
+      "vVx/D | dy_g_xx",
+      "vVx/D | dx_Omega_xy",
+      "vVx/D | T_xxy",
+      "vVy/D | dx_g_xx",
+      "vVy/D | T_xxx",
+      "vCx/D | dx_g_xy",
+      "vCx/D | dy_g_xx",
+      "vCx/D | dx_Omega_xy",
+      "vCx/D | T_xxy",
+      "vCy/D | dx_g_xx",
+      "vCy/D | T_xxx",
+      "wVxx/D | g_xy",
+      "wVxx/D | Omega_xy",
+      "wVxy/D | g_xx",
+      "wCxx/D | g_xy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVy/D^2 | g_xx",
+      "vVx*vCx/D^2 | g_xy",
+      "vVx*vCx/D^2 | Omega_xy",
+      "vVx*vCy/D^2 | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^2 | g_xy",
+      "vCx*vCx/D^2 | Omega_xy"
+     ],
+     "validation_aggregate": 6.016150921878672e-13
+    }
+   ]
+  },
+  "control": {
+   "columns": 108,
+   "selected": null,
+   "freeze_sha256": "b747fe09bc195df208a0b073088d200abfdf7bbc392cd23149b1bea398768906",
+   "solver_failure": "LASSO KKT failed at fixed path point 31",
+   "path_options": {
+    "lasso_points": 31,
+    "lasso_decades": 5,
+    "rule": null
+   },
+   "lasso_path": [
+    {
+     "path_index": 1,
+     "lambda_over_max": 0.6812920690579612,
+     "size": 3,
+     "terms": [
+      "1/D | dxdx_Omega_xy",
+      "dxdx_Omega_xy",
+      "1/D | g_xx*Omega_xy"
+     ]
+    },
+    {
+     "path_index": 2,
+     "lambda_over_max": 0.4641588833612779,
+     "size": 4,
+     "terms": [
+      "1/D | dxdx_Omega_xy",
+      "dxdx_Omega_xy",
+      "1/D | g_xx*Omega_xy",
+      "g_xx*Omega_xy"
+     ]
+    },
+    {
+     "path_index": 8,
+     "lambda_over_max": 0.046415888336127795,
+     "size": 4,
+     "terms": [
+      "1/D | dxdx_Omega_xy",
+      "dxdx_Omega_xy",
+      "g_xx*Omega_xy",
+      "wCxx/D^2 | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 9,
+     "lambda_over_max": 0.03162277660168379,
+     "size": 4,
+     "terms": [
+      "1/D | dxdx_Omega_xy",
+      "dxdx_Omega_xy",
+      "g_xx*Omega_xy",
+      "vVx*vVx/D^3 | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 10,
+     "lambda_over_max": 0.021544346900318832,
+     "size": 4,
+     "terms": [
+      "1/D | dxdx_Omega_xy",
+      "dxdx_Omega_xy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^3 | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 11,
+     "lambda_over_max": 0.014677992676220698,
+     "size": 6,
+     "terms": [
+      "1/D | dxdx_Omega_xy",
+      "dxdx_Omega_xy",
+      "D | g_xx*Omega_xy",
+      "wCxx/D | Omega_xy",
+      "wCxx | Omega_xy",
+      "vVx*vVx/D^3 | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 12,
+     "lambda_over_max": 0.01,
+     "size": 7,
+     "terms": [
+      "1/D | dxdx_Omega_xy",
+      "dxdx_Omega_xy",
+      "D | g_xx*Omega_xy",
+      "wCxx/D | Omega_xy",
+      "wCxx | Omega_xy",
+      "vVx*vVx/D^3 | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 14,
+     "lambda_over_max": 0.004641588833612777,
+     "size": 8,
+     "terms": [
+      "1/D | dxdx_Omega_xy",
+      "dxdx_Omega_xy",
+      "1/D | dx_T_xxy",
+      "dy_T_xxx",
+      "D | g_xx*Omega_xy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^3 | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 17,
+     "lambda_over_max": 0.0014677992676220691,
+     "size": 9,
+     "terms": [
+      "1/D | dxdx_Omega_xy",
+      "dxdx_Omega_xy",
+      "1/D | dx_T_xxy",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "D | g_xx*Omega_xy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^3 | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 18,
+     "lambda_over_max": 0.001,
+     "size": 9,
+     "terms": [
+      "1/D | dxdx_Omega_xy",
+      "dxdx_Omega_xy",
+      "1/D | dx_T_xxy",
+      "1/D | dy_T_xxx",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "D | g_xx*Omega_xy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 19,
+     "lambda_over_max": 0.0006812920690579615,
+     "size": 10,
+     "terms": [
+      "1/D | dxdx_Omega_xy",
+      "dxdx_Omega_xy",
+      "1/D | dx_T_xxy",
+      "1/D | dy_T_xxx",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "D | g_xx*Omega_xy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVx/D | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 20,
+     "lambda_over_max": 0.00046415888336127773,
+     "size": 11,
+     "terms": [
+      "1/D | dxdx_Omega_xy",
+      "dxdx_Omega_xy",
+      "1/D | dx_T_xxy",
+      "1/D | dy_T_xxx",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "D | g_xx*Omega_xy",
+      "vCx/D^2 | dx_g_xy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVx/D | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 21,
+     "lambda_over_max": 0.00031622776601683794,
+     "size": 11,
+     "terms": [
+      "dxdx_Omega_xy",
+      "1/D | dx_T_xxy",
+      "1/D | dy_T_xxx",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "D | g_xx*Omega_xy",
+      "vCx/D^2 | dx_g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVx/D | Omega_xy",
+      "vVx*vCy/D | g_xx",
+      "vCx*vCx/D^3 | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 22,
+     "lambda_over_max": 0.00021544346900318845,
+     "size": 15,
+     "terms": [
+      "dxdx_Omega_xy",
+      "1/D | dx_T_xxy",
+      "1/D | dy_T_xxx",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "D | g_xx*Omega_xy",
+      "vVy | T_xxx",
+      "vCx/D | dx_g_xy",
+      "vCx/D^2 | dy_g_xx",
+      "vCy | T_xxx",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVx/D | Omega_xy",
+      "vVx*vCy/D | g_xx",
+      "vCx*vCx/D^3 | Omega_xy",
+      "vCx*vCx/D^2 | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 23,
+     "lambda_over_max": 0.0001467799267622069,
+     "size": 18,
+     "terms": [
+      "dxdx_Omega_xy",
+      "1/D | dx_T_xxy",
+      "dx_T_xxy",
+      "1/D | dy_T_xxx",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "D | g_xx*Omega_xy",
+      "vCx/D | dx_g_xy",
+      "vCy | T_xxx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVx/D | Omega_xy",
+      "vVx*vVy/D | g_xx",
+      "vVx*vCy/D | g_xx",
+      "vVy*vCx/D^3 | g_xx",
+      "vCx*vCx/D^3 | Omega_xy",
+      "vCx*vCx/D^2 | Omega_xy",
+      "vCx*vCx/D | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 24,
+     "lambda_over_max": 0.0001,
+     "size": 17,
+     "terms": [
+      "dxdx_Omega_xy",
+      "1/D | dx_T_xxy",
+      "dx_T_xxy",
+      "1/D | dy_T_xxx",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "D | g_xx*Omega_xy",
+      "vCx/D | dx_g_xy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVx/D | Omega_xy",
+      "vVx*vVy/D | g_xx",
+      "vVx*vCy/D | g_xx",
+      "vVy*vCx/D^3 | g_xx",
+      "vCx*vCx/D^3 | Omega_xy",
+      "vCx*vCx/D^2 | Omega_xy",
+      "vCx*vCx/D | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 25,
+     "lambda_over_max": 6.812920690579608e-05,
+     "size": 17,
+     "terms": [
+      "dxdx_Omega_xy",
+      "1/D | dx_T_xxy",
+      "dx_T_xxy",
+      "1/D | dy_T_xxx",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "D | g_xx*Omega_xy",
+      "vCx/D | dy_g_xx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVx/D | Omega_xy",
+      "vVx*vVy/D | g_xx",
+      "vVx*vCy/D | g_xx",
+      "vVy*vCx/D^3 | g_xx",
+      "vCx*vCx/D^3 | Omega_xy",
+      "vCx*vCx/D^2 | Omega_xy",
+      "vCx*vCx/D | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 26,
+     "lambda_over_max": 4.641588833612782e-05,
+     "size": 20,
+     "terms": [
+      "dxdx_Omega_xy",
+      "1/D | dx_T_xxy",
+      "dx_T_xxy",
+      "1/D | dy_T_xxx",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "D | g_xx*Omega_xy",
+      "vVy/D^2 | T_xxx",
+      "vCx | dy_g_xx",
+      "vCx/D | T_xxy",
+      "vCx | T_xxy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVx/D | Omega_xy",
+      "vVx*vVy/D | g_xx",
+      "vVx*vCy/D | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^3 | Omega_xy",
+      "vCx*vCx/D^2 | Omega_xy",
+      "vCx*vCx/D | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 27,
+     "lambda_over_max": 3.1622776601683795e-05,
+     "size": 20,
+     "terms": [
+      "dxdx_Omega_xy",
+      "1/D | dx_T_xxy",
+      "1/D | dy_T_xxx",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "D | g_xx*Omega_xy",
+      "vVy/D^2 | T_xxx",
+      "vCx/D | T_xxy",
+      "vCx | T_xxy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVx/D | Omega_xy",
+      "vVx*vVy/D | g_xx",
+      "vVx*vCy/D | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vVy*vCx/D | g_xx",
+      "vCx*vCx/D^3 | Omega_xy",
+      "vCx*vCx/D^2 | Omega_xy",
+      "vCx*vCx/D | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 28,
+     "lambda_over_max": 2.1544346900318823e-05,
+     "size": 25,
+     "terms": [
+      "dxdx_Omega_xy",
+      "1/D | dx_T_xxy",
+      "D | dx_T_xxy",
+      "dy_T_xxx",
+      "D | dy_T_xxx",
+      "g_xx*Omega_xy",
+      "D | g_xx*Omega_xy",
+      "vVy/D^2 | T_xxx",
+      "vVy/D | T_xxx",
+      "vCx/D^2 | T_xxy",
+      "vCx/D | T_xxy",
+      "vCx | T_xxy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | g_xy",
+      "vVx*vVx/D | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVx/D | Omega_xy",
+      "vVx*vVy/D | g_xx",
+      "vVx*vCy/D | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vVy*vCx/D | g_xx",
+      "vCx*vCx/D | g_xy",
+      "vCx*vCx/D^3 | Omega_xy",
+      "vCx*vCx/D^2 | Omega_xy",
+      "vCx*vCx/D | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 29,
+     "lambda_over_max": 1.4677992676220705e-05,
+     "size": 25,
+     "terms": [
+      "dxdx_Omega_xy",
+      "D | dx_T_xxy",
+      "dy_T_xxx",
+      "D | dy_T_xxx",
+      "g_xx*Omega_xy",
+      "D | g_xx*Omega_xy",
+      "vVy/D^2 | T_xxx",
+      "vVy/D | T_xxx",
+      "vCx/D^2 | T_xxy",
+      "vCx/D | T_xxy",
+      "vCx | T_xxy",
+      "vCy/D | T_xxx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | g_xy",
+      "vVx*vVx/D | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVx/D | Omega_xy",
+      "vVx*vVy/D | g_xx",
+      "vVx*vCy/D | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vVy*vCx/D | g_xx",
+      "vCx*vCx/D | g_xy",
+      "vCx*vCx/D^3 | Omega_xy",
+      "vCx*vCx/D^2 | Omega_xy",
+      "vCx*vCx/D | Omega_xy"
+     ]
+    },
+    {
+     "path_index": 30,
+     "lambda_over_max": 1e-05,
+     "size": 25,
+     "terms": [
+      "dxdx_Omega_xy",
+      "D | dx_T_xxy",
+      "dy_T_xxx",
+      "D | dy_T_xxx",
+      "g_xx*Omega_xy",
+      "D | g_xx*Omega_xy",
+      "vVy/D^2 | T_xxx",
+      "vVy/D | T_xxx",
+      "vCx/D^2 | T_xxy",
+      "vCx/D | T_xxy",
+      "vCx | T_xxy",
+      "vCy/D | T_xxx",
+      "wVxy/D^2 | g_xx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVx/D | Omega_xy",
+      "vVx*vVy/D | g_xx",
+      "vVx*vCy/D | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vVy*vCx/D | g_xx",
+      "vCx*vCx/D | g_xy",
+      "vCx*vCx/D^3 | Omega_xy",
+      "vCx*vCx/D^2 | Omega_xy",
+      "vCx*vCx/D | Omega_xy"
+     ]
+    }
+   ],
+   "lambda_max": 16.3642796170937,
+   "one_percent_rule": null,
+   "full_ols": {
+    "validation_errors": {
+     "H5": 1.4731415791168373e-12,
+     "H6": 2.6459767294756846e-12,
+     "PHU_X2": 1.9101463012324714e-12,
+     "PHU_X4": 6.662838597382963e-13,
+     "PHU_X6": 2.1811222121908592e-13,
+     "PHU_R4": 8.693456180656307e-13,
+     "PHU_R7": 9.419877215508493e-13,
+     "PHU_R10": 3.492023057860479e-13
+    },
+    "training_relative_l2": 6.957579416355649e-15,
+    "condition_number": 1120267.8320917676,
+    "rank": 108,
+    "beta": {
+     "1/D | dxdx_g_xy": "2.108392889263668e-12",
+     "dxdx_g_xy": "-7.556715194461402e-13",
+     "D | dxdx_g_xy": "8.49212151989347e-13",
+     "1/D | dxdy_g_xx": "-5.236030345430117e-13",
+     "dxdy_g_xx": "-1.497124171691438e-13",
+     "D | dxdy_g_xx": "-6.780014370627714e-13",
+     "1/D | dxdx_Omega_xy": "-6.264341003860047e-14",
+     "dxdx_Omega_xy": "-0.12499999999992907",
+     "D | dxdx_Omega_xy": "-3.6706959546193616e-14",
+     "1/D | dx_T_xxy": "6.619886150717594e-12",
+     "dx_T_xxy": "-2.660296473978206e-12",
+     "D | dx_T_xxy": "3.9402279492261184e-13",
+     "1/D | dy_T_xxx": "1.0717193909047352e-12",
+     "dy_T_xxx": "-6.827389531041949e-13",
+     "D | dy_T_xxx": "3.650316202238547e-15",
+     "1/D | Lambda_x,xxy": "-6.154837402961072e-13",
+     "Lambda_x,xxy": "6.232025695847656e-14",
+     "D | Lambda_x,xxy": "1.3575227821718596e-13",
+     "1/D | g_xx*g_xy": "2.238080084318681e-12",
+     "g_xx*g_xy": "9.916205972004394e-13",
+     "D | g_xx*g_xy": "3.733598746143332e-13",
+     "1/D | g_xx*Omega_xy": "5.163106276751862e-13",
+     "g_xx*Omega_xy": "0.5000000000004984",
+     "D | g_xx*Omega_xy": "-1.3680692568356442e-13",
+     "vVx/D^2 | dx_g_xy": "-7.213754810016251e-12",
+     "vVx/D | dx_g_xy": "1.9620259137149538e-12",
+     "vVx | dx_g_xy": "-2.8492100993197944e-12",
+     "vVx/D^2 | dy_g_xx": "9.523729626758613e-13",
+     "vVx/D | dy_g_xx": "-1.0784625484452453e-12",
+     "vVx | dy_g_xx": "3.500544277680899e-12",
+     "vVx/D^2 | dx_Omega_xy": "5.020626718094348e-14",
+     "vVx/D | dx_Omega_xy": "0.16666666666688185",
+     "vVx | dx_Omega_xy": "2.0579489661020428e-13",
+     "vVx/D^2 | T_xxy": "-1.93276656608049e-11",
+     "vVx/D | T_xxy": "-0.24999999999372766",
+     "vVx | T_xxy": "-6.98967922798848e-13",
+     "vVy/D^2 | dx_g_xx": "-1.972873152035758e-12",
+     "vVy/D | dx_g_xx": "1.9606391273012842e-12",
+     "vVy | dx_g_xx": "-3.6905538536656353e-13",
+     "vVy/D^2 | T_xxx": "-1.9261025017908108e-12",
+     "vVy/D | T_xxx": "0.24999999999786324",
+     "vVy | T_xxx": "1.7967696279059439e-12",
+     "vCx/D^2 | dx_g_xy": "7.710514439658615e-12",
+     "vCx/D | dx_g_xy": "-2.0430665621556083e-12",
+     "vCx | dx_g_xy": "2.201841912108662e-12",
+     "vCx/D^2 | dy_g_xx": "-8.674126523942343e-13",
+     "vCx/D | dy_g_xx": "-3.4730959116164653e-13",
+     "vCx | dy_g_xx": "-2.1331044672972065e-12",
+     "vCx/D^2 | dx_Omega_xy": "1.812485968112862e-13",
+     "vCx/D | dx_Omega_xy": "0.3333333333327277",
+     "vCx | dx_Omega_xy": "-2.6635299586208513e-14",
+     "vCx/D^2 | T_xxy": "1.849685660739545e-11",
+     "vCx/D | T_xxy": "0.24999999998960712",
+     "vCx | T_xxy": "3.1123854675571367e-12",
+     "vCy/D^2 | dx_g_xx": "1.79993354654685e-12",
+     "vCy/D | dx_g_xx": "-1.5731032519055055e-12",
+     "vCy | dx_g_xx": "2.0830244708025954e-13",
+     "vCy/D^2 | T_xxx": "2.0694209911761607e-12",
+     "vCy/D | T_xxx": "-0.2499999999989529",
+     "vCy | T_xxx": "-8.563390092533542e-13",
+     "wVxx/D^2 | g_xy": "-3.235763819075674e-12",
+     "wVxx/D | g_xy": "-1.06747052373943e-12",
+     "wVxx | g_xy": "2.5349497053156983e-13",
+     "wVxx/D^2 | Omega_xy": "3.248366859268187e-13",
+     "wVxx/D | Omega_xy": "-1.2787702910178298e-13",
+     "wVxx | Omega_xy": "-7.713394197279354e-14",
+     "wVxy/D^2 | g_xx": "-1.7412736543484426e-12",
+     "wVxy/D | g_xx": "4.632435164447305e-12",
+     "wVxy | g_xx": "-7.398600082681287e-13",
+     "wCxx/D^2 | g_xy": "4.027817865175095e-12",
+     "wCxx/D | g_xy": "-2.1044101833398593e-13",
+     "wCxx | g_xy": "2.525311113280274e-13",
+     "wCxx/D^2 | Omega_xy": "-4.238832750555706e-13",
+     "wCxx/D | Omega_xy": "0.5000000000002689",
+     "wCxx | Omega_xy": "3.231476621811022e-14",
+     "wCxy/D^2 | g_xx": "6.84822313706004e-13",
+     "wCxy/D | g_xx": "-3.3811012182478863e-12",
+     "wCxy | g_xx": "1.0201279224804313e-12",
+     "vVx*vVx/D^3 | g_xy": "-1.848401989731887e-11",
+     "vVx*vVx/D^2 | g_xy": "3.17050125498906e-11",
+     "vVx*vVx/D | g_xy": "-2.1434776064675935e-11",
+     "vVx*vVx/D^3 | Omega_xy": "1.0096828737706618e-12",
+     "vVx*vVx/D^2 | Omega_xy": "1.866354132098565e-12",
+     "vVx*vVx/D | Omega_xy": "-2.6736548285266627e-12",
+     "vVx*vVy/D^3 | g_xx": "8.424353647849228e-12",
+     "vVx*vVy/D^2 | g_xx": "1.646299295950847e-12",
+     "vVx*vVy/D | g_xx": "-7.081357276144052e-12",
+     "vVx*vCx/D^3 | g_xy": "-4.1223512504571125e-11",
+     "vVx*vCx/D^2 | g_xy": "4.891298085666116e-11",
+     "vVx*vCx/D | g_xy": "-3.795440164600769e-11",
+     "vVx*vCx/D^3 | Omega_xy": "-6.553490735833755e-13",
+     "vVx*vCx/D^2 | Omega_xy": "-0.4999999999910355",
+     "vVx*vCx/D | Omega_xy": "-5.440187038674851e-12",
+     "vVx*vCy/D^3 | g_xx": "-1.923705768357821e-12",
+     "vVx*vCy/D^2 | g_xx": "2.656353393955065e-13",
+     "vVx*vCy/D | g_xx": "-3.1150866777760217e-12",
+     "vVy*vCx/D^3 | g_xx": "-3.1311776464099172e-12",
+     "vVy*vCx/D^2 | g_xx": "3.2817356184286062e-12",
+     "vVy*vCx/D | g_xx": "-3.987246818131216e-12",
+     "vCx*vCx/D^3 | g_xy": "-1.687751406286308e-11",
+     "vCx*vCx/D^2 | g_xy": "2.855590576063351e-11",
+     "vCx*vCx/D | g_xy": "-2.0568085292533832e-11",
+     "vCx*vCx/D^3 | Omega_xy": "1.6668653980647452e-12",
+     "vCx*vCx/D^2 | Omega_xy": "-0.4999999999989514",
+     "vCx*vCx/D | Omega_xy": "-2.971471012573976e-12",
+     "vCx*vCy/D^3 | g_xx": "8.295168061754588e-12",
+     "vCx*vCy/D^2 | g_xx": "1.2969626160783505e-12",
+     "vCx*vCy/D | g_xx": "-6.812197186173159e-12"
+    }
+   },
+   "refits": [
+    {
+     "size": 3,
+     "terms": [
+      "1/D | dxdx_Omega_xy",
+      "dxdx_Omega_xy",
+      "1/D | g_xx*Omega_xy"
+     ],
+     "validation_aggregate": 0.18409479771968326
+    },
+    {
+     "size": 4,
+     "terms": [
+      "1/D | dxdx_Omega_xy",
+      "dxdx_Omega_xy",
+      "1/D | g_xx*Omega_xy",
+      "g_xx*Omega_xy"
+     ],
+     "validation_aggregate": 0.09561863705817597
+    },
+    {
+     "size": 4,
+     "terms": [
+      "1/D | dxdx_Omega_xy",
+      "dxdx_Omega_xy",
+      "g_xx*Omega_xy",
+      "wCxx/D^2 | Omega_xy"
+     ],
+     "validation_aggregate": 0.09533741930687491
+    },
+    {
+     "size": 4,
+     "terms": [
+      "1/D | dxdx_Omega_xy",
+      "dxdx_Omega_xy",
+      "g_xx*Omega_xy",
+      "vVx*vVx/D^3 | Omega_xy"
+     ],
+     "validation_aggregate": 0.10075089594014927
+    },
+    {
+     "size": 4,
+     "terms": [
+      "1/D | dxdx_Omega_xy",
+      "dxdx_Omega_xy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^3 | Omega_xy"
+     ],
+     "validation_aggregate": 0.1057530227808371
+    },
+    {
+     "size": 6,
+     "terms": [
+      "1/D | dxdx_Omega_xy",
+      "dxdx_Omega_xy",
+      "D | g_xx*Omega_xy",
+      "wCxx/D | Omega_xy",
+      "wCxx | Omega_xy",
+      "vVx*vVx/D^3 | Omega_xy"
+     ],
+     "validation_aggregate": 1.066114044434549
+    },
+    {
+     "size": 7,
+     "terms": [
+      "1/D | dxdx_Omega_xy",
+      "dxdx_Omega_xy",
+      "D | g_xx*Omega_xy",
+      "wCxx/D | Omega_xy",
+      "wCxx | Omega_xy",
+      "vVx*vVx/D^3 | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy"
+     ],
+     "validation_aggregate": 0.19054950161108802
+    },
+    {
+     "size": 8,
+     "terms": [
+      "1/D | dxdx_Omega_xy",
+      "dxdx_Omega_xy",
+      "1/D | dx_T_xxy",
+      "dy_T_xxx",
+      "D | g_xx*Omega_xy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^3 | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy"
+     ],
+     "validation_aggregate": 0.2424502979154001
+    },
+    {
+     "size": 9,
+     "terms": [
+      "1/D | dxdx_Omega_xy",
+      "dxdx_Omega_xy",
+      "1/D | dx_T_xxy",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "D | g_xx*Omega_xy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^3 | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy"
+     ],
+     "validation_aggregate": 0.21614863110278673
+    },
+    {
+     "size": 9,
+     "terms": [
+      "1/D | dxdx_Omega_xy",
+      "dxdx_Omega_xy",
+      "1/D | dx_T_xxy",
+      "1/D | dy_T_xxx",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "D | g_xx*Omega_xy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy"
+     ],
+     "validation_aggregate": 0.25147752212308516
+    },
+    {
+     "size": 10,
+     "terms": [
+      "1/D | dxdx_Omega_xy",
+      "dxdx_Omega_xy",
+      "1/D | dx_T_xxy",
+      "1/D | dy_T_xxx",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "D | g_xx*Omega_xy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVx/D | Omega_xy"
+     ],
+     "validation_aggregate": 0.2367649104585425
+    },
+    {
+     "size": 11,
+     "terms": [
+      "1/D | dxdx_Omega_xy",
+      "dxdx_Omega_xy",
+      "1/D | dx_T_xxy",
+      "1/D | dy_T_xxx",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "D | g_xx*Omega_xy",
+      "vCx/D^2 | dx_g_xy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVx/D | Omega_xy"
+     ],
+     "validation_aggregate": 0.23106105675851285
+    },
+    {
+     "size": 11,
+     "terms": [
+      "dxdx_Omega_xy",
+      "1/D | dx_T_xxy",
+      "1/D | dy_T_xxx",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "D | g_xx*Omega_xy",
+      "vCx/D^2 | dx_g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVx/D | Omega_xy",
+      "vVx*vCy/D | g_xx",
+      "vCx*vCx/D^3 | Omega_xy"
+     ],
+     "validation_aggregate": 0.21738647668899685
+    },
+    {
+     "size": 15,
+     "terms": [
+      "dxdx_Omega_xy",
+      "1/D | dx_T_xxy",
+      "1/D | dy_T_xxx",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "D | g_xx*Omega_xy",
+      "vVy | T_xxx",
+      "vCx/D | dx_g_xy",
+      "vCx/D^2 | dy_g_xx",
+      "vCy | T_xxx",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVx/D | Omega_xy",
+      "vVx*vCy/D | g_xx",
+      "vCx*vCx/D^3 | Omega_xy",
+      "vCx*vCx/D^2 | Omega_xy"
+     ],
+     "validation_aggregate": 0.167211879025861
+    },
+    {
+     "size": 18,
+     "terms": [
+      "dxdx_Omega_xy",
+      "1/D | dx_T_xxy",
+      "dx_T_xxy",
+      "1/D | dy_T_xxx",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "D | g_xx*Omega_xy",
+      "vCx/D | dx_g_xy",
+      "vCy | T_xxx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVx/D | Omega_xy",
+      "vVx*vVy/D | g_xx",
+      "vVx*vCy/D | g_xx",
+      "vVy*vCx/D^3 | g_xx",
+      "vCx*vCx/D^3 | Omega_xy",
+      "vCx*vCx/D^2 | Omega_xy",
+      "vCx*vCx/D | Omega_xy"
+     ],
+     "validation_aggregate": 0.11960180076694665
+    },
+    {
+     "size": 17,
+     "terms": [
+      "dxdx_Omega_xy",
+      "1/D | dx_T_xxy",
+      "dx_T_xxy",
+      "1/D | dy_T_xxx",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "D | g_xx*Omega_xy",
+      "vCx/D | dx_g_xy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVx/D | Omega_xy",
+      "vVx*vVy/D | g_xx",
+      "vVx*vCy/D | g_xx",
+      "vVy*vCx/D^3 | g_xx",
+      "vCx*vCx/D^3 | Omega_xy",
+      "vCx*vCx/D^2 | Omega_xy",
+      "vCx*vCx/D | Omega_xy"
+     ],
+     "validation_aggregate": 0.12450248071388038
+    },
+    {
+     "size": 17,
+     "terms": [
+      "dxdx_Omega_xy",
+      "1/D | dx_T_xxy",
+      "dx_T_xxy",
+      "1/D | dy_T_xxx",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "D | g_xx*Omega_xy",
+      "vCx/D | dy_g_xx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVx/D | Omega_xy",
+      "vVx*vVy/D | g_xx",
+      "vVx*vCy/D | g_xx",
+      "vVy*vCx/D^3 | g_xx",
+      "vCx*vCx/D^3 | Omega_xy",
+      "vCx*vCx/D^2 | Omega_xy",
+      "vCx*vCx/D | Omega_xy"
+     ],
+     "validation_aggregate": 0.12542893894742663
+    },
+    {
+     "size": 20,
+     "terms": [
+      "dxdx_Omega_xy",
+      "1/D | dx_T_xxy",
+      "dx_T_xxy",
+      "1/D | dy_T_xxx",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "D | g_xx*Omega_xy",
+      "vVy/D^2 | T_xxx",
+      "vCx | dy_g_xx",
+      "vCx/D | T_xxy",
+      "vCx | T_xxy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVx/D | Omega_xy",
+      "vVx*vVy/D | g_xx",
+      "vVx*vCy/D | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vCx*vCx/D^3 | Omega_xy",
+      "vCx*vCx/D^2 | Omega_xy",
+      "vCx*vCx/D | Omega_xy"
+     ],
+     "validation_aggregate": 0.059355835991104895
+    },
+    {
+     "size": 20,
+     "terms": [
+      "dxdx_Omega_xy",
+      "1/D | dx_T_xxy",
+      "1/D | dy_T_xxx",
+      "dy_T_xxx",
+      "g_xx*Omega_xy",
+      "D | g_xx*Omega_xy",
+      "vVy/D^2 | T_xxx",
+      "vCx/D | T_xxy",
+      "vCx | T_xxy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVx/D | Omega_xy",
+      "vVx*vVy/D | g_xx",
+      "vVx*vCy/D | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vVy*vCx/D | g_xx",
+      "vCx*vCx/D^3 | Omega_xy",
+      "vCx*vCx/D^2 | Omega_xy",
+      "vCx*vCx/D | Omega_xy"
+     ],
+     "validation_aggregate": 0.058808359520372486
+    },
+    {
+     "size": 25,
+     "terms": [
+      "dxdx_Omega_xy",
+      "1/D | dx_T_xxy",
+      "D | dx_T_xxy",
+      "dy_T_xxx",
+      "D | dy_T_xxx",
+      "g_xx*Omega_xy",
+      "D | g_xx*Omega_xy",
+      "vVy/D^2 | T_xxx",
+      "vVy/D | T_xxx",
+      "vCx/D^2 | T_xxy",
+      "vCx/D | T_xxy",
+      "vCx | T_xxy",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | g_xy",
+      "vVx*vVx/D | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVx/D | Omega_xy",
+      "vVx*vVy/D | g_xx",
+      "vVx*vCy/D | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vVy*vCx/D | g_xx",
+      "vCx*vCx/D | g_xy",
+      "vCx*vCx/D^3 | Omega_xy",
+      "vCx*vCx/D^2 | Omega_xy",
+      "vCx*vCx/D | Omega_xy"
+     ],
+     "validation_aggregate": 0.13712789850497778
+    },
+    {
+     "size": 25,
+     "terms": [
+      "dxdx_Omega_xy",
+      "D | dx_T_xxy",
+      "dy_T_xxx",
+      "D | dy_T_xxx",
+      "g_xx*Omega_xy",
+      "D | g_xx*Omega_xy",
+      "vVy/D^2 | T_xxx",
+      "vVy/D | T_xxx",
+      "vCx/D^2 | T_xxy",
+      "vCx/D | T_xxy",
+      "vCx | T_xxy",
+      "vCy/D | T_xxx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D^2 | g_xy",
+      "vVx*vVx/D | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVx/D | Omega_xy",
+      "vVx*vVy/D | g_xx",
+      "vVx*vCy/D | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vVy*vCx/D | g_xx",
+      "vCx*vCx/D | g_xy",
+      "vCx*vCx/D^3 | Omega_xy",
+      "vCx*vCx/D^2 | Omega_xy",
+      "vCx*vCx/D | Omega_xy"
+     ],
+     "validation_aggregate": 0.09399513911740397
+    },
+    {
+     "size": 25,
+     "terms": [
+      "dxdx_Omega_xy",
+      "D | dx_T_xxy",
+      "dy_T_xxx",
+      "D | dy_T_xxx",
+      "g_xx*Omega_xy",
+      "D | g_xx*Omega_xy",
+      "vVy/D^2 | T_xxx",
+      "vVy/D | T_xxx",
+      "vCx/D^2 | T_xxy",
+      "vCx/D | T_xxy",
+      "vCx | T_xxy",
+      "vCy/D | T_xxx",
+      "wVxy/D^2 | g_xx",
+      "wCxx/D | Omega_xy",
+      "vVx*vVx/D | g_xy",
+      "vVx*vVx/D^2 | Omega_xy",
+      "vVx*vVx/D | Omega_xy",
+      "vVx*vVy/D | g_xx",
+      "vVx*vCy/D | g_xx",
+      "vVy*vCx/D^2 | g_xx",
+      "vVy*vCx/D | g_xx",
+      "vCx*vCx/D | g_xy",
+      "vCx*vCx/D^3 | Omega_xy",
+      "vCx*vCx/D^2 | Omega_xy",
+      "vCx*vCx/D | Omega_xy"
+     ],
+     "validation_aggregate": 0.07859456939202435
+    }
+   ]
+  },
+  "main_pruned": {
+   "columns": 36,
+   "selected": {
+    "support": [
+     2,
+     7,
+     10,
+     11,
+     13,
+     16,
+     17,
+     19,
+     24,
+     30,
+     34
+    ],
+    "size": 11,
+    "terms": {
+     "dxdx_Omega_xy": {
+      "coefficient": "-0.12500000000000225",
+      "nearest": {
+       "p": -1,
+       "q": 8,
+       "value": -0.125,
+       "deviation": -2.248201624865942e-15
+      }
+     },
+     "g_xx*Omega_xy": {
+      "coefficient": "0.49999999999999256",
+      "nearest": {
+       "p": 1,
+       "q": 2,
+       "value": 0.5,
+       "deviation": -7.438494264988549e-15
+      }
+     },
+     "vVx/D | dx_Omega_xy": {
+      "coefficient": "0.1666666666666689",
+      "nearest": {
+       "p": 1,
+       "q": 6,
+       "value": 0.16666666666666666,
+       "deviation": 2.248201624865942e-15
+      }
+     },
+     "vVx/D | T_xxy": {
+      "coefficient": "-0.2499999999998982",
+      "nearest": {
+       "p": -1,
+       "q": 4,
+       "value": -0.25,
+       "deviation": 1.0180745135812685e-13
+      }
+     },
+     "vVy/D | T_xxx": {
+      "coefficient": "0.24999999999998193",
+      "nearest": {
+       "p": 1,
+       "q": 4,
+       "value": 0.25,
+       "deviation": -1.8068879725774423e-14
+      }
+     },
+     "vCx/D | dx_Omega_xy": {
+      "coefficient": "0.3333333333333172",
+      "nearest": {
+       "p": 1,
+       "q": 3,
+       "value": 0.3333333333333333,
+       "deviation": -1.609823385706477e-14
+      }
+     },
+     "vCx/D | T_xxy": {
+      "coefficient": "0.250000000000122",
+      "nearest": {
+       "p": 1,
+       "q": 4,
+       "value": 0.25,
+       "deviation": 1.220135104063047e-13
+      }
+     },
+     "vCy/D | T_xxx": {
+      "coefficient": "-0.2499999999999968",
+      "nearest": {
+       "p": -1,
+       "q": 4,
+       "value": -0.25,
+       "deviation": 3.191891195797325e-15
+      }
+     },
+     "wCxx/D | Omega_xy": {
+      "coefficient": "0.5000000000000016",
+      "nearest": {
+       "p": 1,
+       "q": 2,
+       "value": 0.5,
+       "deviation": 1.5543122344752192e-15
+      }
+     },
+     "vVx*vCx/D^2 | Omega_xy": {
+      "coefficient": "-0.4999999999999276",
+      "nearest": {
+       "p": -1,
+       "q": 2,
+       "value": -0.5,
+       "deviation": 7.238654120556021e-14
+      }
+     },
+     "vCx*vCx/D^2 | Omega_xy": {
+      "coefficient": "-0.5000000000000331",
+      "nearest": {
+       "p": -1,
+       "q": 2,
+       "value": -0.5,
+       "deviation": -3.3084646133829665e-14
+      }
+     }
+    },
+    "validation_errors": {
+     "H5": 1.2593878607437962e-14,
+     "H6": 1.3991830011530929e-14,
+     "PHU_X2": 1.2004930937867764e-14,
+     "PHU_X4": 8.449282210504438e-15,
+     "PHU_X6": 9.884253300804535e-15,
+     "PHU_R4": 1.2659917949585489e-14,
+     "PHU_R7": 9.248265473295217e-15,
+     "PHU_R10": 9.512086801880703e-15
+    },
+    "training_relative_l2": 8.12073561582166e-15
+   },
+   "freeze_sha256": "7499fd17cf93c310ab48cc8049ab910ca3a878916997f3b89d637e4004b13b6d",
+   "solver_failure": null,
+   "path_options": {
+    "lasso_points": null,
+    "lasso_decades": null,
+    "rule": "drop |beta_j| s_j < 1e-08 x max; full OLS of discover_formula on the rest"
+   },
+   "lasso_path": [],
+   "lambda_max": 1.0,
+   "one_percent_rule": null,
+   "full_ols": {
+    "validation_errors": {
+     "H5": 1.2593878607437962e-14,
+     "H6": 1.3991830011530929e-14,
+     "PHU_X2": 1.2004930937867764e-14,
+     "PHU_X4": 8.449282210504438e-15,
+     "PHU_X6": 9.884253300804535e-15,
+     "PHU_R4": 1.2659917949585489e-14,
+     "PHU_R7": 9.248265473295217e-15,
+     "PHU_R10": 9.512086801880703e-15
+    },
+    "training_relative_l2": 8.12073561582166e-15,
+    "condition_number": 1856.435061771442,
+    "rank": 11,
+    "beta": {
+     "dxdx_g_xy": "np.float64(0.0)",
+     "dxdy_g_xx": "np.float64(0.0)",
+     "dxdx_Omega_xy": "np.float64(-0.12500000000000225)",
+     "dx_T_xxy": "np.float64(0.0)",
+     "dy_T_xxx": "np.float64(0.0)",
+     "Lambda_x,xxy": "np.float64(0.0)",
+     "g_xx*g_xy": "np.float64(0.0)",
+     "g_xx*Omega_xy": "np.float64(0.49999999999999256)",
+     "vVx/D | dx_g_xy": "np.float64(0.0)",
+     "vVx/D | dy_g_xx": "np.float64(0.0)",
+     "vVx/D | dx_Omega_xy": "np.float64(0.1666666666666689)",
+     "vVx/D | T_xxy": "np.float64(-0.2499999999998982)",
+     "vVy/D | dx_g_xx": "np.float64(0.0)",
+     "vVy/D | T_xxx": "np.float64(0.24999999999998193)",
+     "vCx/D | dx_g_xy": "np.float64(0.0)",
+     "vCx/D | dy_g_xx": "np.float64(0.0)",
+     "vCx/D | dx_Omega_xy": "np.float64(0.3333333333333172)",
+     "vCx/D | T_xxy": "np.float64(0.250000000000122)",
+     "vCy/D | dx_g_xx": "np.float64(0.0)",
+     "vCy/D | T_xxx": "np.float64(-0.2499999999999968)",
+     "wVxx/D | g_xy": "np.float64(0.0)",
+     "wVxx/D | Omega_xy": "np.float64(0.0)",
+     "wVxy/D | g_xx": "np.float64(0.0)",
+     "wCxx/D | g_xy": "np.float64(0.0)",
+     "wCxx/D | Omega_xy": "np.float64(0.5000000000000016)",
+     "wCxy/D | g_xx": "np.float64(0.0)",
+     "vVx*vVx/D^2 | g_xy": "np.float64(0.0)",
+     "vVx*vVx/D^2 | Omega_xy": "np.float64(0.0)",
+     "vVx*vVy/D^2 | g_xx": "np.float64(0.0)",
+     "vVx*vCx/D^2 | g_xy": "np.float64(0.0)",
+     "vVx*vCx/D^2 | Omega_xy": "np.float64(-0.4999999999999276)",
+     "vVx*vCy/D^2 | g_xx": "np.float64(0.0)",
+     "vVy*vCx/D^2 | g_xx": "np.float64(0.0)",
+     "vCx*vCx/D^2 | g_xy": "np.float64(0.0)",
+     "vCx*vCx/D^2 | Omega_xy": "np.float64(-0.5000000000000331)",
+     "vCx*vCy/D^2 | g_xx": "np.float64(0.0)"
+    }
+   },
+   "refits": []
+  }
+ },
+ "heldout_sha256": "c6e3e2e9dd862ade9f9b74c2f7656e0deb15bf9737bc64ea085cba1b9b90a1a1",
+ "heldout": {
+  "PHU_Y1": {
+   "category": "normal_gap",
+   "characterization": {
+    "min_gap": 3.1370505600000005,
+    "chern": -7.152855318181765e-18,
+    "insulating_at_mu0": true
+   },
+   "label_imag_over_real": 6.96129090027817e-17,
+   "main": {
+    "relative_l2": 3.4584690276724565e-14,
+    "absolute_rms": 4.506196334077804e-16,
+    "maximum_absolute": 3.635980509101792e-15,
+    "reference_rms": 0.0130294540677453
+   },
+   "min_gap": 3.13705056,
+   "main_pruned": {
+    "relative_l2": 1.3643703221404786e-14,
+    "absolute_rms": 1.777700044372423e-16,
+    "maximum_absolute": 1.8318712760896907e-15,
+    "reference_rms": 0.0130294540677453
+   }
+  },
+  "PHU_Y2": {
+   "category": "normal_gap",
+   "characterization": {
+    "min_gap": 2.3168895999999997,
+    "chern": -2.724897264069244e-17,
+    "insulating_at_mu0": true
+   },
+   "label_imag_over_real": 8.475588331868498e-17,
+   "main": {
+    "relative_l2": 1.903488890591012e-14,
+    "absolute_rms": 1.608232722392662e-15,
+    "maximum_absolute": 2.3314683517128287e-14,
+    "reference_rms": 0.0844886844542247
+   },
+   "min_gap": 2.3168896000000005,
+   "main_pruned": {
+    "relative_l2": 1.0444245222735981e-14,
+    "absolute_rms": 8.824205389862837e-16,
+    "maximum_absolute": 1.4654943925052066e-14,
+    "reference_rms": 0.0844886844542247
+   }
+  },
+  "PHU_Y3": {
+   "category": "small_gap",
+   "characterization": {
+    "min_gap": 0.18560838,
+    "chern": 2.4157263331420508e-11,
+    "insulating_at_mu0": true
+   },
+   "label_imag_over_real": 2.7581155701918706e-17,
+   "main": {
+    "relative_l2": 8.91878004007909e-15,
+    "absolute_rms": 3.2991226748175724e-13,
+    "maximum_absolute": 2.5011104298755527e-11,
+    "reference_rms": 36.99073931627411
+   },
+   "min_gap": 0.18560838000000007,
+   "main_pruned": {
+    "relative_l2": 8.287892882251217e-15,
+    "absolute_rms": 3.065752850885614e-13,
+    "maximum_absolute": 2.3646862246096134e-11,
+    "reference_rms": 36.99073931627411
+   }
+  },
+  "PHU_Y4": {
+   "category": "small_gap",
+   "characterization": {
+    "min_gap": 0.18426440000000008,
+    "chern": 2.2668194445808847e-09,
+    "insulating_at_mu0": true
+   },
+   "label_imag_over_real": 4.668265029643544e-17,
+   "main": {
+    "relative_l2": 8.685323556037695e-15,
+    "absolute_rms": 5.70212210875559e-13,
+    "maximum_absolute": 6.09362792396309e-11,
+    "reference_rms": 65.65238556704796
+   },
+   "min_gap": 0.18426439999999994,
+   "main_pruned": {
+    "relative_l2": 8.341116556686234e-15,
+    "absolute_rms": 5.476142002392601e-13,
+    "maximum_absolute": 6.002678657150255e-11,
+    "reference_rms": 65.65238556704796
+   }
+  },
+  "PHU_Y5": {
+   "category": "chern",
+   "characterization": {
+    "min_gap": 0.8295235199999997,
+    "chern": -0.9999999999999999,
+    "insulating_at_mu0": true
+   },
+   "label_imag_over_real": 5.185004486343659e-17,
+   "main": {
+    "relative_l2": 9.469265227878189e-15,
+    "absolute_rms": 1.1345997086520778e-14,
+    "maximum_absolute": 2.3447910280083306e-13,
+    "reference_rms": 1.1981919202260147
+   },
+   "min_gap": 0.8295235199999997,
+   "main_pruned": {
+    "relative_l2": 7.968052286268933e-15,
+    "absolute_rms": 9.547255869345841e-15,
+    "maximum_absolute": 2.2382096176443156e-13,
+    "reference_rms": 1.1981919202260147
+   }
+  },
+  "PHU_Y6": {
+   "category": "chern",
+   "characterization": {
+    "min_gap": 0.7634577600000001,
+    "chern": -0.9999999999999996,
+    "insulating_at_mu0": true
+   },
+   "label_imag_over_real": 3.354999050778677e-17,
+   "main": {
+    "relative_l2": 1.4125805634242748e-14,
+    "absolute_rms": 1.4038023035349255e-14,
+    "maximum_absolute": 3.58824108395537e-13,
+    "reference_rms": 0.9937856571747893
+   },
+   "min_gap": 0.7634577600000001,
+   "main_pruned": {
+    "relative_l2": 1.0269474930868836e-14,
+    "absolute_rms": 1.02056568930135e-14,
+    "maximum_absolute": 2.806644149354328e-13,
+    "reference_rms": 0.9937856571747893
+   }
+  }
+ },
+ "heldout_aggregate": {
+  "main": 1.8269339746535226e-14,
+  "main_pruned": 1.0020381415717746e-14
+ },
+ "seconds": 153.3585605410044
+}
