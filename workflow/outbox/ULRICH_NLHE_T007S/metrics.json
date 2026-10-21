@@ -1,0 +1,441 @@
+{
+  "task_id": "ULRICH_NLHE_T007S_STRUCTURED_SPECTRAL",
+  "status": "NUMERICAL_IMPLEMENTATION_INCONCLUSIVE",
+  "phase_A": "PASSED",
+  "phase_B": "PASSED",
+  "phase_C": "COMPLETED",
+  "phase_D": "FAILED_INPUT_LAYOUT_BEFORE_RESPONSE_ASSEMBLY",
+  "completed_tiers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "physical_fits": 989,
+  "subset_fits": 16,
+  "channels": {
+    "1": {
+      "status": "NUMERICALLY_ZERO_CANDIDATE",
+      "zero": true,
+      "eligible": true,
+      "channel": "G3"
+    },
+    "4": {
+      "status": "NUMERICALLY_ZERO_CANDIDATE",
+      "zero": true,
+      "eligible": true,
+      "channel": "G6[-]"
+    },
+    "5": {
+      "status": "NUMERICALLY_ZERO_CANDIDATE",
+      "zero": true,
+      "eligible": true,
+      "channel": "G6[+]"
+    },
+    "9": {
+      "id": "e3_0_p02",
+      "status": "STABLE_CANDIDATE",
+      "eligible": true,
+      "zero": false,
+      "parameters": 6,
+      "selection": {
+        "train": {
+          "finite": true,
+          "relative_l2": 1.0244928581885934e-11,
+          "absolute_rms": 1.0433864542454839e-10,
+          "maximum_stabilized_relative": 2.1943773527077076e-10,
+          "pointwise_floor": 1.018441901186404e-07
+        },
+        "development": {
+          "finite": true,
+          "relative_l2": 9.817978790667796e-12,
+          "absolute_rms": 1.2132564613065505e-10,
+          "maximum_stabilized_relative": 5.86979340063003e-11,
+          "pointwise_floor": 1.018441901186404e-07
+        }
+      },
+      "stability": {
+        "performed": true,
+        "passed": true,
+        "overlapping": true,
+        "subsets": [
+          [
+            0,
+            79
+          ],
+          [
+            16,
+            95
+          ]
+        ],
+        "relative_agreement": 4.141342997819621e-12,
+        "versus_full_train": [
+          4.27139743347982e-12,
+          1.8922704466804247e-12
+        ]
+      },
+      "conversion_passed": true,
+      "stable_model_path": "channels/09/model.json"
+    },
+    "10": {
+      "id": "e0_3_p02",
+      "status": "STABLE_CANDIDATE",
+      "eligible": true,
+      "zero": false,
+      "parameters": 6,
+      "selection": {
+        "train": {
+          "finite": true,
+          "relative_l2": 1.9462798663167365e-12,
+          "absolute_rms": 1.9854249721819078e-11,
+          "maximum_stabilized_relative": 7.98089725032666e-11,
+          "pointwise_floor": 1.0201127836456801e-07
+        },
+        "development": {
+          "finite": true,
+          "relative_l2": 1.8961023967261005e-12,
+          "absolute_rms": 2.0386334920690502e-11,
+          "maximum_stabilized_relative": 1.6154144021733483e-10,
+          "pointwise_floor": 1.0201127836456801e-07
+        }
+      },
+      "stability": {
+        "performed": true,
+        "passed": true,
+        "overlapping": true,
+        "subsets": [
+          [
+            0,
+            79
+          ],
+          [
+            16,
+            95
+          ]
+        ],
+        "relative_agreement": 1.3189254189980656e-12,
+        "versus_full_train": [
+          1.2343767233852342e-12,
+          1.7691575708559198e-13
+        ]
+      },
+      "conversion_passed": true,
+      "stable_model_path": "channels/10/model.json"
+    },
+    "7": {
+      "id": "e3_1_p04",
+      "status": "STABLE_CANDIDATE",
+      "eligible": true,
+      "zero": false,
+      "parameters": 15,
+      "selection": {
+        "train": {
+          "finite": true,
+          "relative_l2": 5.165559933988877e-13,
+          "absolute_rms": 1.887231122299711e-12,
+          "maximum_stabilized_relative": 3.7695855295165935e-11,
+          "pointwise_floor": 3.6534879982360013e-08
+        },
+        "development": {
+          "finite": true,
+          "relative_l2": 1.3824330991665317e-13,
+          "absolute_rms": 6.147681174494861e-13,
+          "maximum_stabilized_relative": 1.1736450345111593e-11,
+          "pointwise_floor": 3.6534879982360013e-08
+        }
+      },
+      "stability": {
+        "performed": true,
+        "passed": true,
+        "overlapping": true,
+        "subsets": [
+          [
+            0,
+            79
+          ],
+          [
+            16,
+            95
+          ]
+        ],
+        "relative_agreement": 4.708416447686192e-12,
+        "versus_full_train": [
+          4.592453488893973e-12,
+          7.795204572017353e-13
+        ]
+      },
+      "conversion_passed": true,
+      "stable_model_path": "channels/07/model.json"
+    },
+    "8": {
+      "id": "e1_3_p04",
+      "status": "STABLE_CANDIDATE",
+      "eligible": true,
+      "zero": false,
+      "parameters": 15,
+      "selection": {
+        "train": {
+          "finite": true,
+          "relative_l2": 1.9651531712176498e-12,
+          "absolute_rms": 7.194369381490553e-12,
+          "maximum_stabilized_relative": 4.1689535588882043e-11,
+          "pointwise_floor": 3.66097131097052e-08
+        },
+        "development": {
+          "finite": true,
+          "relative_l2": 3.0165512767268486e-12,
+          "absolute_rms": 1.1606079754511152e-11,
+          "maximum_stabilized_relative": 4.942184186868027e-11,
+          "pointwise_floor": 3.66097131097052e-08
+        }
+      },
+      "stability": {
+        "performed": true,
+        "passed": true,
+        "overlapping": true,
+        "subsets": [
+          [
+            0,
+            79
+          ],
+          [
+            16,
+            95
+          ]
+        ],
+        "relative_agreement": 1.76371149579998e-12,
+        "versus_full_train": [
+          1.1778422473820724e-12,
+          1.7839328065850221e-12
+        ]
+      },
+      "conversion_passed": true,
+      "stable_model_path": "channels/08/model.json"
+    },
+    "2": {
+      "id": "e3_1_p05",
+      "status": "STABLE_CANDIDATE",
+      "eligible": true,
+      "zero": false,
+      "parameters": 21,
+      "selection": {
+        "train": {
+          "finite": true,
+          "relative_l2": 4.39486237904834e-11,
+          "absolute_rms": 6.052985699736911e-11,
+          "maximum_stabilized_relative": 2.246251170041924e-10,
+          "pointwise_floor": 1.3772867447666515e-08
+        },
+        "development": {
+          "finite": true,
+          "relative_l2": 1.4043089529678763e-10,
+          "absolute_rms": 1.3053482528385026e-10,
+          "maximum_stabilized_relative": 1.9643858523236568e-10,
+          "pointwise_floor": 1.3772867447666515e-08
+        }
+      },
+      "stability": {
+        "performed": true,
+        "passed": true,
+        "overlapping": true,
+        "subsets": [
+          [
+            0,
+            79
+          ],
+          [
+            16,
+            95
+          ]
+        ],
+        "relative_agreement": 1.0361537612937944e-09,
+        "versus_full_train": [
+          8.096257393847892e-11,
+          1.0018012130380787e-09
+        ]
+      },
+      "conversion_passed": true,
+      "stable_model_path": "channels/02/model.json"
+    },
+    "3": {
+      "id": "e1_3_p05",
+      "status": "STABLE_CANDIDATE",
+      "eligible": true,
+      "zero": false,
+      "parameters": 21,
+      "selection": {
+        "train": {
+          "finite": true,
+          "relative_l2": 1.9540465550566002e-11,
+          "absolute_rms": 2.6906736158770178e-11,
+          "maximum_stabilized_relative": 1.2781016889568616e-09,
+          "pointwise_floor": 1.3769751846056098e-08
+        },
+        "development": {
+          "finite": true,
+          "relative_l2": 5.786149076030222e-11,
+          "absolute_rms": 5.069964527255424e-11,
+          "maximum_stabilized_relative": 3.2495984561380333e-09,
+          "pointwise_floor": 1.3769751846056098e-08
+        }
+      },
+      "stability": {
+        "performed": true,
+        "passed": true,
+        "overlapping": true,
+        "subsets": [
+          [
+            0,
+            79
+          ],
+          [
+            16,
+            95
+          ]
+        ],
+        "relative_agreement": 2.961629983247076e-10,
+        "versus_full_train": [
+          1.867542783134772e-10,
+          1.6380034630522422e-10
+        ]
+      },
+      "conversion_passed": true,
+      "stable_model_path": "channels/03/model.json"
+    },
+    "6": {
+      "id": "e2_2_p05",
+      "status": "STABLE_CANDIDATE",
+      "eligible": true,
+      "zero": false,
+      "parameters": 21,
+      "selection": {
+        "train": {
+          "finite": true,
+          "relative_l2": 8.251768043214984e-13,
+          "absolute_rms": 1.2249870657153806e-13,
+          "maximum_stabilized_relative": 1.3715114005500081e-11,
+          "pointwise_floor": 1.4845146631607348e-09
+        },
+        "development": {
+          "finite": true,
+          "relative_l2": 2.7000428500895834e-12,
+          "absolute_rms": 2.3936498657890925e-13,
+          "maximum_stabilized_relative": 1.0400163057701027e-11,
+          "pointwise_floor": 1.4845146631607348e-09
+        }
+      },
+      "stability": {
+        "performed": true,
+        "passed": true,
+        "overlapping": true,
+        "subsets": [
+          [
+            0,
+            79
+          ],
+          [
+            16,
+            95
+          ]
+        ],
+        "relative_agreement": 1.2493989571878188e-12,
+        "versus_full_train": [
+          1.4151689864142072e-12,
+          1.244096200716316e-12
+        ]
+      },
+      "conversion_passed": true,
+      "stable_model_path": "channels/06/model.json"
+    },
+    "0": {
+      "id": "e2_2_p06",
+      "status": "STABLE_CANDIDATE",
+      "eligible": true,
+      "zero": false,
+      "parameters": 28,
+      "selection": {
+        "train": {
+          "finite": true,
+          "relative_l2": 1.4159297842758156e-11,
+          "absolute_rms": 5.835035624990787e-12,
+          "maximum_stabilized_relative": 1.3980399244767409e-09,
+          "pointwise_floor": 4.120992219946234e-09
+        },
+        "development": {
+          "finite": true,
+          "relative_l2": 8.476969754499959e-11,
+          "absolute_rms": 2.6784321169264198e-11,
+          "maximum_stabilized_relative": 3.7313396715676e-10,
+          "pointwise_floor": 4.120992219946234e-09
+        }
+      },
+      "stability": {
+        "performed": true,
+        "passed": true,
+        "overlapping": true,
+        "subsets": [
+          [
+            0,
+            79
+          ],
+          [
+            16,
+            95
+          ]
+        ],
+        "relative_agreement": 6.012401178550592e-10,
+        "versus_full_train": [
+          1.622991255053675e-10,
+          4.927376056429452e-10
+        ]
+      },
+      "conversion_passed": true,
+      "stable_model_path": "channels/00/model.json"
+    }
+  },
+  "new_physics_evaluations": 0,
+  "reserved_targets_loaded": 0,
+  "reserved_predictions": 0,
+  "synthetic_matrix_fixtures": 3,
+  "mandatory_controls_passed": 8,
+  "failure": {
+    "status": "NUMERICAL_IMPLEMENTATION_INCONCLUSIVE",
+    "error": "FileNotFoundError(2, 'No such file or directory')",
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\src\\qgeom\\benchmarks\\ulrich_nlhe\\structured_spectral_run.py\", line 303, in main\n    if sys.argv[1:] == ['responses']:return responses()\n                                            ~~~~~~~~~^^\n  File \"D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\src\\qgeom\\benchmarks\\ulrich_nlhe\\structured_spectral_run.py\", line 255, in responses\n    with np.load(TABLE/'measured_tensors.npz',allow_pickle=False) as z:\n         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\goose\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\numpy\\lib\\_npyio_impl.py\", line 451, in load\n    fid = stack.enter_context(open(os.fspath(file), \"rb\"))\n                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'D:\\\\Machine Learning And Quantum Geometry\\\\quantum_geometry_discovery\\\\workflow\\\\outbox\\\\ULRICH_NLHE_T006\\\\measured_tensors.npz'\n"
+  },
+  "repair_cycles_consumed": 1,
+  "failed_commands": 2,
+  "coefficient_candidates": 8,
+  "numerical_zero_candidates": 3,
+  "rank_condition_rejections": 55,
+  "denominator_choices": 25,
+  "candidate_pairs_per_channel": 300,
+  "maximum_train_relative_l2": 4.39486237904834e-11,
+  "maximum_development_relative_l2": 1.4043089529678763e-10,
+  "maximum_pointwise_relative": 3.2495984561380333e-09,
+  "maximum_subset_agreement": 1.0361537612937944e-09,
+  "maximum_raw_conversion_relative": 2.7327460086150122e-11,
+  "assembled_response_blocks": 0,
+  "global_candidate_freeze": false,
+  "scientific_test_control_seconds": 3.8175431999843568,
+  "task_limit_seconds": 30,
+  "task_remaining_seconds": 26.182456800015643,
+  "project_cumulative_seconds": 878.6303708000761,
+  "project_limit_seconds": 900,
+  "project_remaining_seconds": 21.369629199923907,
+  "no_further_execution_authorized": true,
+  "next_task_authorized": false,
+  "git_push_performed": false,
+  "ai_usage": "unavailable; not inferred from local compute time"
+}

@@ -15,7 +15,7 @@ TASK = 'QGEOM_FRAMEWORK_REORG'
 
 def run():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--task',default=TASK,choices=(TASK,'XIANG_FF_T001','OPTICAL_T001','OPTICAL_T002','OPTICAL_T002R','OPTICAL_T003_METHOD_DEV','OPTICAL_SYMBOLIC_T001','ULRICH_NLHE_KUBO_T001','ULRICH_NLHE_T002','ULRICH_NLHE_T003','ULRICH_NLHE_T004','ULRICH_NLHE_T005','ULRICH_NLHE_T006','ULRICH_NLHE_T007','ULRICH_NLHE_T007R_SOLVER_AUDIT','QGEOM_CODE_CLEANUP','ULRICH_NLHE_T007S_STRUCTURED_SPECTRAL','ULRICH_NLHE_T007S_CACHE_REPAIR','ULRICH_NLHE_T008','ULRICH_NLHE_T009','QGEOM_BASELINE_NLOM_T001','QGEOM_NLOM_T001R'))
+    parser.add_argument('--task',default=TASK,choices=(TASK,'XIANG_FF_T001','OPTICAL_T001','OPTICAL_T002','OPTICAL_T002R','OPTICAL_T003_METHOD_DEV','OPTICAL_SYMBOLIC_T001','ULRICH_NLHE_KUBO_T001','ULRICH_NLHE_T002','ULRICH_NLHE_T003','ULRICH_NLHE_T004','ULRICH_NLHE_T005','ULRICH_NLHE_T006','ULRICH_NLHE_T007','ULRICH_NLHE_T007R_SOLVER_AUDIT','QGEOM_CODE_CLEANUP','ULRICH_NLHE_T007S_STRUCTURED_SPECTRAL','ULRICH_NLHE_T007S_CACHE_REPAIR','ULRICH_NLHE_T008','ULRICH_NLHE_T009','QGEOM_BASELINE_NLOM_T001','QGEOM_NLOM_T001R','QGEOM_EXAMPLES_PUBLICATION_20261021'))
     parser.add_argument('--phase',choices=('A','B'))
     parser.add_argument('--timeout',type=float)
     parser.add_argument('label')
@@ -37,7 +37,21 @@ def run():
     task_rows=[r for r in rows if r['task_id']==task_id and r['status']!='STARTED']
     task['numerical_subprocess_seconds']=max(task['numerical_subprocess_seconds'],sum(float(r['elapsed_seconds']) for r in task_rows))
     ceiling=600.
-    if task_id=='QGEOM_NLOM_T001R':
+    if task_id=='QGEOM_EXAMPLES_PUBLICATION_20261021':
+        ceiling=float(state['project_numerical_ceiling_seconds'])
+        authorization=state['current_examples_publication_task']
+        if ceiling!=1200 or authorization['task_id']!=task_id:
+            raise RuntimeError('Missing examples-publication authorization')
+        if task['status']!='IMPLEMENTING':
+            raise RuntimeError('Publication checks closed; reuse saved output')
+        if args.command[:2]!=['scripts/check_published_examples.py','--root'] or len(args.command)!=3:
+            raise RuntimeError('This maintenance task permits only the published-example check')
+        remaining=min(30.-task['numerical_subprocess_seconds'],ceiling-state['cumulative_numerical_subprocess_seconds'])
+        requested=args.timeout if args.timeout is not None else min(15.,remaining-.2)
+        if requested<=0 or requested>15 or requested+.05>remaining:
+            raise RuntimeError('BUDGET_STOP: publication check exceeds remaining allowance')
+        timeout=requested
+    elif task_id=='QGEOM_NLOM_T001R':
         ceiling=float(state['project_numerical_ceiling_seconds'])
         if ceiling!=1200 or state['current_nlom_revision_task']['task_id']!=task_id:
             raise RuntimeError('Missing T001R authorization')

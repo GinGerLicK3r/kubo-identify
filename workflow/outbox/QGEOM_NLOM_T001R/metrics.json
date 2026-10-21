@@ -1,0 +1,210 @@
+{
+  "task_id": "QGEOM_NLOM_T001R",
+  "status": "NONZERO_FINITE_SAMPLE_CALIBRATION_PASS",
+  "primary_cases": 48,
+  "floquet_eigensolves": 36,
+  "representation_kind": "finite_sample_total",
+  "source_answer_consulted": false,
+  "numerical_only": true,
+  "bulk_formula_claim": false,
+  "regression_or_training": false,
+  "scientific_check_tables": {
+    "floquet_checks": {
+      "count": 120,
+      "passed": 120,
+      "maximum_value": 0.00011093207224122104,
+      "largest_gate_fraction": 0.02358057729126777
+    },
+    "null_symmetry_checks": {
+      "count": 34,
+      "passed": 34,
+      "maximum_value": 1.2233248649106722e-15,
+      "largest_gate_fraction": 0.0012233248649106722
+    },
+    "operator_checks": {
+      "count": 68,
+      "passed": 68,
+      "maximum_value": 2.2036866736915532e-10,
+      "largest_gate_fraction": 0.007742731473389043
+    },
+    "response_checks": {
+      "count": 480,
+      "passed": 480,
+      "maximum_value": 9.270102801148923e-16,
+      "largest_gate_fraction": 9.270102801148922e-06
+    },
+    "signed_model_checks": {
+      "count": 20,
+      "passed": 20,
+      "maximum_value": 1.205768001995643e-15,
+      "largest_gate_fraction": 0.001205768001995643
+    },
+    "signed_response_checks": {
+      "count": 24,
+      "passed": 24,
+      "maximum_value": 2.168404344971009e-19,
+      "largest_gate_fraction": 2.9756820289410005e-07
+    },
+    "symmetry_origin_checks": {
+      "count": 324,
+      "passed": 324,
+      "maximum_value": 1.725918931942121e-15,
+      "largest_gate_fraction": 0.001712782388382108
+    }
+  },
+  "total_scientific_checks": 1070,
+  "old_null_response_solves": 0,
+  "null_saved_models": 2,
+  "null_saved_densities": 24,
+  "reference_nonvacuity": [
+    {
+      "case": "2x2_s+1_0.27_circular_plus",
+      "real_magnitude": 9.648356747714345e-07,
+      "floor": 1e-08,
+      "route_disagreement": 1.1175138439439026e-19,
+      "route_floor": 1.1175138439439025e-17,
+      "passed": true
+    },
+    {
+      "case": "2x2_s+1_0.27_circular_minus",
+      "real_magnitude": 9.648356747714345e-07,
+      "floor": 1e-08,
+      "route_disagreement": 1.1175138439439026e-19,
+      "route_floor": 1.1175138439439025e-17,
+      "passed": true
+    }
+  ],
+  "floquet_comparisons": [
+    {
+      "case": "x_linear_M1",
+      "check": "consecutive_extrapolations",
+      "error_branch": "absolute_floor",
+      "absolute_error": 0.0,
+      "relative_error": null,
+      "relative_allowance": 0.0,
+      "absolute_allowance": 1e-09,
+      "perturbative": 0.0
+    },
+    {
+      "case": "x_linear_M2",
+      "check": "consecutive_extrapolations",
+      "error_branch": "absolute_floor",
+      "absolute_error": 0.0,
+      "relative_error": null,
+      "relative_allowance": 0.0,
+      "absolute_allowance": 1e-09,
+      "perturbative": 0.0
+    },
+    {
+      "case": "x_linear",
+      "check": "M1_vs_M2_final",
+      "error_branch": "absolute_floor",
+      "absolute_error": 0.0,
+      "relative_error": null,
+      "relative_allowance": 0.0,
+      "absolute_allowance": 1e-09,
+      "perturbative": 0.0
+    },
+    {
+      "case": "x_linear",
+      "check": "M2_vs_perturbative",
+      "error_branch": "absolute_floor",
+      "absolute_error": 0.0,
+      "relative_error": null,
+      "relative_allowance": 0.0,
+      "absolute_allowance": 1e-09,
+      "perturbative": 0.0
+    },
+    {
+      "case": "circular_plus_M1",
+      "check": "consecutive_extrapolations",
+      "error_branch": "absolute_floor",
+      "absolute_error": 8.202967192512427e-12,
+      "relative_error": 8.501931890584038e-06,
+      "relative_allowance": 4.824178373857173e-11,
+      "absolute_allowance": 1e-09,
+      "perturbative": -9.648356747714345e-07
+    },
+    {
+      "case": "circular_plus_M2",
+      "check": "consecutive_extrapolations",
+      "error_branch": "absolute_floor",
+      "absolute_error": 8.88832025474094e-12,
+      "relative_error": 9.21226327669377e-06,
+      "relative_allowance": 4.824178373857173e-11,
+      "absolute_allowance": 1e-09,
+      "perturbative": -9.648356747714345e-07
+    },
+    {
+      "case": "circular_plus",
+      "check": "M1_vs_M2_final",
+      "error_branch": "absolute_floor",
+      "absolute_error": 2.358057729126777e-11,
+      "relative_error": 2.4439993159305505e-05,
+      "relative_allowance": 4.824178373857173e-11,
+      "absolute_allowance": 1e-09,
+      "perturbative": -9.648356747714345e-07
+    },
+    {
+      "case": "circular_plus",
+      "check": "M2_vs_perturbative",
+      "error_branch": "absolute_floor",
+      "absolute_error": 1.039766975267925e-11,
+      "relative_error": 1.0776622407895949e-05,
+      "relative_allowance": 4.824178373857173e-11,
+      "absolute_allowance": 1e-09,
+      "perturbative": -9.648356747714345e-07
+    },
+    {
+      "case": "circular_minus_M1",
+      "check": "consecutive_extrapolations",
+      "error_branch": "absolute_floor",
+      "absolute_error": 8.202967192512427e-12,
+      "relative_error": 8.501931890584038e-06,
+      "relative_allowance": 4.824178373857173e-11,
+      "absolute_allowance": 1e-09,
+      "perturbative": 9.648356747714345e-07
+    },
+    {
+      "case": "circular_minus_M2",
+      "check": "consecutive_extrapolations",
+      "error_branch": "absolute_floor",
+      "absolute_error": 8.88832025474094e-12,
+      "relative_error": 9.21226327669377e-06,
+      "relative_allowance": 4.824178373857173e-11,
+      "absolute_allowance": 1e-09,
+      "perturbative": 9.648356747714345e-07
+    },
+    {
+      "case": "circular_minus",
+      "check": "M1_vs_M2_final",
+      "error_branch": "absolute_floor",
+      "absolute_error": 2.358057729126777e-11,
+      "relative_error": 2.4439993159305505e-05,
+      "relative_allowance": 4.824178373857173e-11,
+      "absolute_allowance": 1e-09,
+      "perturbative": 9.648356747714345e-07
+    },
+    {
+      "case": "circular_minus",
+      "check": "M2_vs_perturbative",
+      "error_branch": "absolute_floor",
+      "absolute_error": 1.039766975267925e-11,
+      "relative_error": 1.0776622407895949e-05,
+      "relative_allowance": 4.824178373857173e-11,
+      "absolute_allowance": 1e-09,
+      "perturbative": 9.648356747714345e-07
+    }
+  ],
+  "final_circular_max_absolute_error": 1.039766975267925e-11,
+  "final_circular_max_relative_error": 1.0776622407895949e-05,
+  "comparison_gate_branch": "absolute_floor",
+  "enforced_relative_accuracy_claim": false,
+  "minimum_occupied_tracking_overlap": 0.9999722661342733,
+  "successful_focused_tests": 5,
+  "failed_test_attempts": 1,
+  "repair_cycles_consumed": 1,
+  "repair_scope": "Mock-fixture file location and provenance-aware retry gate; no generic solver or physics changes",
+  "original_zero_outcome_preserved": true,
+  "newly_trained_model": false
+}

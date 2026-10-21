@@ -30,9 +30,12 @@ The other examples use the same command interface:
 | `function` | `select_dependencies`, `fit_smooth_coefficients` | Select only `x`; predict and serialize correctly |
 | `rational` | `fit_rational`, `predict_rational` | Recover a synthetic degree-(2,2) ratio at distinct points |
 
-All implementations are in [`demos.py`](../src/qgeom/demos.py). Files under
-[`examples/`](../examples/) are small compatibility entry points, not copies of the
-algorithms. `qgeom.__main__` parses commands and delegates to these functions.
+These five numerical demos are implemented in [`demos.py`](../src/qgeom/demos.py).
+Their files under [`examples/`](../examples/) are small compatibility entry points,
+not copies of the algorithms. `qgeom.__main__` parses commands and delegates to
+these functions. The two separate saved-evidence readers are
+`examples/finite_orbital_moment.py` and `examples/mitscherling_dc_metric/run.py`;
+they read published records and never launch historical experiments.
 
 ## Core functions and array shapes
 
@@ -81,6 +84,32 @@ threshold. A numerical fit does not automatically become an analytical identity.
 The T007R stabilized solver remains experimental and failed its S2 recurrence
 check. Its files and archived result are unchanged by this cleanup. There is no
 fallback that silently substitutes it into successful examples.
+
+## Finite-sample quantum response
+
+Finite open systems use physical site positions and full matrices, separately
+from the pointwise Bloch-model discovery interface. The reusable sequence is:
+
+| Module under `src/qgeom/` | Operation |
+|---|---|
+| `core/embedded_lattice.py` | Represent positions and construct an open lattice |
+| `observables/magnetic_source.py` | Differentiate a full Peierls source and independently assemble the current moment |
+| `observables/liouville.py` | Solve nonzero-frequency matrix commutators with explicit spectral guards |
+| `observables/perturbative_density.py` | Construct the occupied projector and static second-order density with fixed preparation |
+| `validation/floquet_reference.py` | Check finite-field response independently through Sambe states and occupied-state tracking |
+
+`benchmarks/nonlinear_orbital_magnetization/` supplies the particular models,
+drives, symmetry checks and fixed schedules. These modules do not invent a bulk
+geometric decomposition. The original T001 nonzero-signal check failed; the
+subsequent T001R signed-scalar models passed their prescribed calibration. Both
+results remain visible in [the research reports](research/nlom/REVISION_RESULT.md).
+
+The saved orbital-moment example deliberately displays the original zero-signal
+record. It verifies the freeze and prediction hash from files included in Git,
+so a clean checkout needs no local `workflow/work` directory. An integrity pass
+does not change the scientific outcome or open a new Floquet calculation.
+
+## Research execution and extension
 
 `workflow/outbox/` contains immutable scientific evidence. `workflow/work/` holds
 ignored local working files. Benchmark executors and ticket test files preserve

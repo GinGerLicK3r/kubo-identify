@@ -1,0 +1,163 @@
+{
+  "status": "PASS",
+  "checkout": "D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\tmp\\publish-20261021",
+  "examples": {
+    "q1": {
+      "status": "PASS",
+      "script": "examples/q1_two_band.py",
+      "details": {
+        "status": "PASS",
+        "rows": 64,
+        "channels": 4,
+        "coordinates": [
+          "Delta",
+          "Sx",
+          "Sy"
+        ],
+        "scope": "Dataset construction only; the archived Q1 fit uses its fixed 12-term library"
+      },
+      "stdout": "{\n  \"q1\": {\n    \"status\": \"PASS\",\n    \"rows\": 64,\n    \"channels\": 4,\n    \"coordinates\": [\n      \"Delta\",\n      \"Sx\",\n      \"Sy\"\n    ],\n    \"scope\": \"Dataset construction only; the archived Q1 fit uses its fixed 12-term library\"\n  }\n}\n"
+    },
+    "dc": {
+      "status": "PASS",
+      "script": "examples/mitscherling_dc.py",
+      "details": {
+        "status": "PASS",
+        "rows": 16,
+        "coefficients": [
+          [
+            1.3107977632359238,
+            0.15442326817395785,
+            0.2937348128903084
+          ],
+          [
+            0.47285032238859404,
+            0.2842490275694424,
+            0.23023812761171314
+          ]
+        ],
+        "maximum_reconstruction_error": 4.652097424536643e-16,
+        "scope": "Local API example; no Brillouin-zone integration or new physical discovery"
+      },
+      "stdout": "{\n  \"dc\": {\n    \"status\": \"PASS\",\n    \"rows\": 16,\n    \"coefficients\": [\n      [\n        1.3107977632359238,\n        0.15442326817395785,\n        0.2937348128903084\n      ],\n      [\n        0.47285032238859404,\n        0.2842490275694424,\n        0.23023812761171314\n      ]\n    ],\n    \"maximum_reconstruction_error\": 4.652097424536643e-16,\n    \"scope\": \"Local API example; no Brillouin-zone integration or new physical discovery\"\n  }\n}\n"
+    },
+    "sparse": {
+      "status": "PASS",
+      "script": "examples/sparse_coefficients.py",
+      "details": {
+        "status": "PASS",
+        "support": [
+          0,
+          1,
+          2
+        ],
+        "coefficients": [
+          2.000000000000001,
+          0.4999999999999986,
+          -0.7500000000000007,
+          0.0,
+          0.0
+        ],
+        "validation_relative_l2": 5.42893867731321e-16,
+        "formula": "(2) * 1 + (0.5) * x + (-0.75) * y",
+        "scope": "Synthetic candidate-library recovery, separate from the frozen Q1 experiment"
+      },
+      "stdout": "{\n  \"sparse\": {\n    \"status\": \"PASS\",\n    \"support\": [\n      0,\n      1,\n      2\n    ],\n    \"coefficients\": [\n      2.000000000000001,\n      0.4999999999999986,\n      -0.7500000000000007,\n      0.0,\n      0.0\n    ],\n    \"validation_relative_l2\": 5.42893867731321e-16,\n    \"formula\": \"(2) * 1 + (0.5) * x + (-0.75) * y\",\n    \"scope\": \"Synthetic candidate-library recovery, separate from the frozen Q1 experiment\"\n  }\n}\n"
+    },
+    "function": {
+      "status": "PASS",
+      "script": "examples/synthetic_function_discovery.py",
+      "details": {
+        "status": "PASS",
+        "dependency": {
+          "amplitude": [
+            "x"
+          ]
+        },
+        "relative_l2": 5.100633340396121e-16,
+        "serialization": "PASS",
+        "formula_status": "functional_learned",
+        "scope": "Synthetic smooth coefficient learning; no claim of an analytical identity"
+      },
+      "stdout": "{\n  \"function\": {\n    \"status\": \"PASS\",\n    \"dependency\": {\n      \"amplitude\": [\n        \"x\"\n      ]\n    },\n    \"relative_l2\": 5.100633340396121e-16,\n    \"serialization\": \"PASS\",\n    \"formula_status\": \"functional_learned\",\n    \"scope\": \"Synthetic smooth coefficient learning; no claim of an analytical identity\"\n  }\n}\n"
+    },
+    "rational": {
+      "status": "PASS",
+      "script": "examples/rational_coefficients.py",
+      "details": {
+        "status": "PASS",
+        "backend": "monomial",
+        "degrees": [
+          2,
+          2
+        ],
+        "development_relative_l2": 4.478748384433292e-16,
+        "numerical_pole_screen": true,
+        "serialization": "PASS",
+        "scope": "Synthetic numerical recovery; experimental stabilized backend is not used"
+      },
+      "stdout": "{\n  \"rational\": {\n    \"status\": \"PASS\",\n    \"backend\": \"monomial\",\n    \"degrees\": [\n      2,\n      2\n    ],\n    \"development_relative_l2\": 4.478748384433292e-16,\n    \"numerical_pole_screen\": true,\n    \"serialization\": \"PASS\",\n    \"scope\": \"Synthetic numerical recovery; experimental stabilized backend is not used\"\n  }\n}\n"
+    },
+    "finite_orbital_evidence": {
+      "status": "PASS",
+      "script": "examples/finite_orbital_moment.py",
+      "details": {
+        "status": "PASS",
+        "evidence_status": "INCONCLUSIVE_ZERO_SIGNAL",
+        "representation_kind": "finite_sample_total",
+        "saved_case_count": 24,
+        "new_calculation": false,
+        "example": [
+          {
+            "model": "2x2",
+            "polarization": "x_linear",
+            "omega": 1.4707526220911957,
+            "kappa_real": 0.0,
+            "kappa_imag": -3.3881317890172014e-20
+          },
+          {
+            "model": "2x2",
+            "polarization": "y_linear",
+            "omega": 1.4707526220911957,
+            "kappa_real": 0.0,
+            "kappa_imag": 5.421010862427522e-20
+          },
+          {
+            "model": "2x2",
+            "polarization": "circular_plus",
+            "omega": 1.4707526220911957,
+            "kappa_real": 2.0117032497289633e-20,
+            "kappa_imag": 1.9651164376299768e-19
+          },
+          {
+            "model": "2x2",
+            "polarization": "circular_minus",
+            "omega": 1.4707526220911957,
+            "kappa_real": -2.0117032497289633e-20,
+            "kappa_imag": 1.9651164376299768e-19
+          }
+        ]
+      },
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"evidence_status\": \"INCONCLUSIVE_ZERO_SIGNAL\",\n  \"representation_kind\": \"finite_sample_total\",\n  \"saved_case_count\": 24,\n  \"new_calculation\": false,\n  \"example\": [\n    {\n      \"model\": \"2x2\",\n      \"polarization\": \"x_linear\",\n      \"omega\": 1.4707526220911957,\n      \"kappa_real\": 0.0,\n      \"kappa_imag\": -3.3881317890172014e-20\n    },\n    {\n      \"model\": \"2x2\",\n      \"polarization\": \"y_linear\",\n      \"omega\": 1.4707526220911957,\n      \"kappa_real\": 0.0,\n      \"kappa_imag\": 5.421010862427522e-20\n    },\n    {\n      \"model\": \"2x2\",\n      \"polarization\": \"circular_plus\",\n      \"omega\": 1.4707526220911957,\n      \"kappa_real\": 2.0117032497289633e-20,\n      \"kappa_imag\": 1.9651164376299768e-19\n    },\n    {\n      \"model\": \"2x2\",\n      \"polarization\": \"circular_minus\",\n      \"omega\": 1.4707526220911957,\n      \"kappa_real\": -2.0117032497289633e-20,\n      \"kappa_imag\": 1.9651164376299768e-19\n    }\n  ]\n}\n"
+    },
+    "saved_dc_formula": {
+      "status": "PASS",
+      "script": "examples/mitscherling_dc_metric/run.py",
+      "details": {
+        "new_calculation": false,
+        "claim": "Empirically recovered from the supplied candidate library; not exact or proved"
+      },
+      "stdout": "Empirically recovered from the supplied candidate library; not exact or proved\n(3.1414391008) * Ipp_vpx2 + (3.14147519363) * Imm_vmx2 + (0.229426107109) * Ipm_D1_gxx + (6.27176185791) * Ipm_D2_gxx\n"
+    }
+  },
+  "expected_entry_points": 7,
+  "registered_demos": 5,
+  "saved_evidence_readers": 2,
+  "historical_experiments_run": 0,
+  "experimental_stabilized_solver_runs": 0,
+  "versions": {
+    "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+    "numpy": "2.2.2",
+    "scipy": "1.15.3"
+  }
+}

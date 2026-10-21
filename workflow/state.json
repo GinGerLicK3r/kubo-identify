@@ -1,6 +1,6 @@
 {
   "project": "CMU10749_quantum_geometric_formula_discovery",
-  "state_version": 84,
+  "state_version": 86,
   "created_date": "2026-10-14",
   "scientific_status": "NONZERO_FINITE_SAMPLE_CALIBRATION_PASS",
   "active_task_id": "QGEOM_NLOM_T001R",
@@ -57,7 +57,7 @@
   "latest_return_path": "workflow/outbox/QGEOM_NLOM_T001R/report.md",
   "repository_version_or_hash": "sha256:4357e9470a9babf9c203e012f46ec24fb7a2967cf554a2ce19219b3ce94926d0",
   "source_brief_sha256": "7f8194975b9cc940d9ae9512bc39a0ada2d2e04f939a33a8941ce7007efda671",
-  "cumulative_numerical_subprocess_seconds": 969.2099177001347,
+  "cumulative_numerical_subprocess_seconds": 973.607988700138,
   "per_task_consumption": {
     "CP1_T001": {
       "numerical_subprocess_seconds": 15.985624800047436,
@@ -746,6 +746,16 @@
       "test_commands": 6,
       "remaining_task_seconds": 130.78185060003307,
       "no_further_execution_authorized": true
+    },
+    "QGEOM_EXAMPLES_PUBLICATION_20261021": {
+      "status": "VERIFIED_CLOSED",
+      "numerical_subprocess_seconds": 4.398071000003256,
+      "task_limit_seconds": 30,
+      "command_limit_seconds": 15,
+      "repair_cycles_consumed": 0,
+      "test_commands": 1,
+      "no_further_execution_authorized": true,
+      "examples_passed": 7
     }
   },
   "unreconciled_runs": [],
@@ -5685,8 +5695,8 @@
     "github_branch": "feature/two-band-workflow",
     "scientific_acceptance_changed": false
   },
-  "remaining_project_seconds": 230.79008229986528,
-  "remaining_numerical_subprocess_seconds": 230.79008229986528,
+  "remaining_project_seconds": 226.39201129986202,
+  "remaining_numerical_subprocess_seconds": 226.39201129986202,
   "maintenance_return_path": "workflow/outbox/QGEOM_FRAMEWORK_REORG_return.zip",
   "current_calibration_task": {
     "task_id": "XIANG_FF_T001",
@@ -9663,5 +9673,26 @@
     "code_commit": "a417525bdea13203770fce64f01cce329f375268",
     "closed_for_review": true,
     "no_further_work_authorized": true
+  },
+  "current_examples_publication_task": {
+    "task_id": "QGEOM_EXAMPLES_PUBLICATION_20261021",
+    "status": "VERIFIED_CLOSED",
+    "scope": "Reuse existing generalization, summarize code, verify public examples and publish a new branch",
+    "user_request": "Summarize the code, make them general, I think we already did it, but don't it again, and make sure all existing four examples work, then push to a new branch and push to online repository.",
+    "task_limit_seconds": 30,
+    "command_limit_seconds": 15,
+    "project_ceiling_seconds": 1200,
+    "starting_cumulative_seconds": 969.2099177001347,
+    "publication_branch": "feature/framework-examples-2026-10-21",
+    "push_authorized": true,
+    "merge_authorized": false,
+    "scientific_task_reopened": false,
+    "registered_public_demos": 5,
+    "saved_evidence_readers": 2,
+    "registered_demos_passed": 5,
+    "saved_evidence_readers_passed": 2,
+    "return_path": "workflow/outbox/QGEOM_EXAMPLES_PUBLICATION_20261021/report.md",
+    "scientific_seconds": 4.398071000003256,
+    "generic_source_unchanged": true
   }
 }

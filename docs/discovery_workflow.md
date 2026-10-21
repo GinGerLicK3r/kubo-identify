@@ -48,3 +48,13 @@ records the interpreter, thread settings, complete output and elapsed time in
 the cleanup report. Reuse the saved results once the maintenance task is closed.
 For CI or an independent checkout, `python scripts/check_core.py` runs exactly
 the supported core classes and avoids historical experiment discovery.
+
+The 2026-10-21 publication maintenance uses its own
+`QGEOM_EXAMPLES_PUBLICATION_20261021` record, with a 30-second task ceiling and
+15-second command ceiling inside the unchanged 1200-second project budget.
+`scripts/check_published_examples.py --root CHECKOUT` executes all five example
+scripts once, then checks both saved-evidence readers. A Git-only export makes
+missing published inputs visible; ignored local caches cannot hide a dependency.
+The saved output and actual accounted command are in the publication report.
+This maintenance does not reopen any research ticket or repair the experimental
+stabilized solver.

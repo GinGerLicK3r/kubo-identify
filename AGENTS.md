@@ -1,3 +1,26 @@
+## Authorized example verification and new-branch publication — 2026-10-21
+
+Verification is complete: all five demos and both saved-evidence readers passed
+from a Git-only export in 4.398071000003 accounted seconds.
+All generic source and prior scientific states/evidence are unchanged. The task
+is closed; reuse its checks. Cumulative consumption is 973.607988700138/1200.
+Read workflow/outbox/QGEOM_EXAMPLES_PUBLICATION_20261021/report.md.
+
+The user requested a code summary, reuse of the existing generalization,
+verification of the examples and publication to a new GitHub branch. This is
+QGEOM_EXAMPLES_PUBLICATION_20261021, a separate maintenance task. Preserve all
+scientific results, closed task statuses, failed checks and archived bytes.
+The new request authorizes commits and a non-force push of
+feature/framework-examples-2026-10-21; it supersedes earlier task-specific
+no-push restrictions for this publication only. Do not merge or push main.
+
+Generalization is already implemented; avoid another refactor. Verify the five
+registered public demos and two saved-evidence readers from Git-only files.
+Use the accounted runner with 30 task seconds / 15 per command inside the
+unchanged 1200-second project ceiling (969.2099177001347 seconds used at entry).
+No historical research replay, new dataset, training, solver repair or dependency
+installation. Scientific acceptance and the pending T001R review remain unchanged.
+
 ## QGEOM_NLOM_T001R completed for review
 
 NONZERO_FINITE_SAMPLE_CALIBRATION_PASS: saved-null symmetry verified;

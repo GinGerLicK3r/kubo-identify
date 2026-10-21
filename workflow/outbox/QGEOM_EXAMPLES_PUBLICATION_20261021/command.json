@@ -1,0 +1,27 @@
+{
+  "command": [
+    "C:\\Users\\goose\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-B",
+    "scripts/check_published_examples.py",
+    "--root",
+    "D:/Machine Learning And Quantum Geometry/quantum_geometry_discovery/tmp/publish-20261021"
+  ],
+  "cwd": "D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery",
+  "timeout_seconds": 15.0,
+  "task_id": "QGEOM_EXAMPLES_PUBLICATION_20261021",
+  "task_limit_seconds": 30,
+  "project_limit_seconds": 1200.0,
+  "environment": {
+    "OMP_NUM_THREADS": "2",
+    "OMP_THREAD_LIMIT": "2",
+    "OPENBLAS_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "VECLIB_MAXIMUM_THREADS": "2",
+    "NUMEXPR_NUM_THREADS": "2",
+    "BLIS_NUM_THREADS": "2",
+    "PYTHONPATH": "D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\src",
+    "CUDA_VISIBLE_DEVICES": "",
+    "QGEOM_TASK_ID": "QGEOM_EXAMPLES_PUBLICATION_20261021",
+    "QGEOM_ACCOUNTED_RUN": "20eb9729caf64daca9ca23a90eae42e7"
+  }
+}

@@ -56,11 +56,30 @@ learning choices and a map from each example to its implementation.
 | `src/qgeom/discovery/` | Tomography, sparse selection, smooth and rational fitting |
 | `src/qgeom/validation/` | Errors, domains, splits, provenance and freeze/exposure rules |
 | `src/qgeom/results/` | Serializable numerical formula results |
-| `src/qgeom/benchmarks/` | Q1, DC, Xiang, optical and Ulrich experiment adapters |
+| `src/qgeom/benchmarks/` | Q1, DC, Xiang, optical, Ulrich and finite-sample orbital-moment adapters |
 
 Generic code does not import a benchmark. Raw labels do not import geometry or
 learners. Historical flat import paths remain compatibility aliases to one
 implementation. See [architecture](docs/architecture.md) for the detailed boundaries.
+
+The generic layers and compatibility imports are already established. Adding an
+observable means implementing its microscopic evaluator and supplying structures
+and a bounded experiment configuration; it does not require another framework
+refactor. Finite open-sample moments have a separate matrix interface described
+in the [code guide](docs/CODE_GUIDE.md#finite-sample-quantum-response).
+
+Two additional scripts inspect published evidence without generating labels:
+
+```sh
+python examples/finite_orbital_moment.py
+python examples/mitscherling_dc_metric/run.py
+```
+
+The first verifies the saved **original T001 zero-signal** prediction record;
+its `PASS` means evidence integrity, not a successful nonzero calibration.
+The second prints the archived DC library fit. Both work without local working
+caches. The separate [T001R report](docs/research/nlom/REVISION_RESULT.md) records
+the later nonzero finite-sample calibration, still awaiting scientific review.
 
 ## Verify supported behavior
 
@@ -95,4 +114,7 @@ The [research history](docs/RESEARCH_STATUS_HISTORY.md) links the individual stu
 are authoritative. [Artifact index](workflow/ARTIFACT_INDEX.json) records return
 archive hashes; compact reports are published, while large duplicate ZIPs remain local.
 
-GitHub development is on `feature/two-band-workflow`; `main` is unchanged.
+This verified publication snapshot is on `feature/framework-examples-2026-10-21`.
+It preserves the earlier framework generalization and local research history;
+`main` is unchanged. The [publication check report](workflow/outbox/QGEOM_EXAMPLES_PUBLICATION_20261021/report.md)
+records the current clean-checkout example results and cumulative accounting.

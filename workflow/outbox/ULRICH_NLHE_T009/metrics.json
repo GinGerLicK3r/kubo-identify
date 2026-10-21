@@ -1,0 +1,36 @@
+{
+  "task_id": "ULRICH_NLHE_T009",
+  "status": "NEW_GEOMETRY_TRANSFER_PASS",
+  "completed_batches": [
+    "LOCAL_anchor0",
+    "LOCAL_anchor1",
+    "LOCAL_anchor2",
+    "UG9_A_N32",
+    "UG9_A_N64",
+    "UG9_B_N32",
+    "UG9_B_N64"
+  ],
+  "refits": 0,
+  "searches": 0,
+  "tomography": 0,
+  "raw_vector_calls": 42,
+  "raw_scalar_components": 184896,
+  "target_predictions": 61632,
+  "result_freeze": true,
+  "failure": {
+    "status": "IMPLEMENTATION_BLOCKED",
+    "error": "ValueError('operands could not be broadcast together with shapes (1,64) (2,) ')",
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\src\\qgeom\\benchmarks\\ulrich_nlhe\\geometry_transfer_run.py\", line 421, in main\n    execute_batch(sys.argv[2]);summarize()\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\src\\qgeom\\benchmarks\\ulrich_nlhe\\geometry_transfer_run.py\", line 284, in execute_batch\n    coeff=coefficients(shifted,cfg)\n  File \"D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\src\\qgeom\\benchmarks\\ulrich_nlhe\\geometry_transfer_run.py\", line 100, in coefficients\n    values.append(predict_factored(model,coords))\n                  ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\src\\qgeom\\discovery\\factored_reconstruction.py\", line 99, in predict_factored\n    return (basis(x,model['center'],model['scale'],model['p']) @ np.asarray(model['numerator_coefficients']))/(d/model['denominator_normalization'])\n            ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\src\\qgeom\\discovery\\factored_reconstruction.py\", line 49, in basis\n    u = (x-np.asarray(center))/np.asarray(scale)\n         ~^~~~~~~~~~~~~~~~~~~\nValueError: operands could not be broadcast together with shapes (1,64) (2,) \n"
+  },
+  "repair_cycles_consumed": 1,
+  "response_gate_rows": 132,
+  "passed_response_rows": 132,
+  "distinct_target_values": 61632,
+  "aggregate_absolute_rms": 8.456435450909154e-12,
+  "aggregate_relative_l2": 1.8981124086375367e-11,
+  "maximum_relative_l2": 1.7015532590731375e-10,
+  "maximum_absolute_rms": 2.5837110144330196e-11,
+  "maximum_absolute_residual": 1.698148288653556e-10,
+  "maximum_tensor_normalized": 4.995561512563034e-16,
+  "maximum_geometry_sensitivity_rms": 7.819894467520183e-07
+}

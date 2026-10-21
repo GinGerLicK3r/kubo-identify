@@ -39,10 +39,11 @@ MITS_DC_T001 --phase controls`, then `preflight`, `data`, `fit`, and `final`, us
 the configured Python 3.13 interpreter. Each phase ran under a 45-second timeout,
 two numerical threads, one process, and the cumulative 150/600-second ledger.
 
-`python examples/mitscherling_dc_metric/run.py` orchestrates prepared, authorized
-stages and reuses completed stages. On this completed checkout it reads and
-prints the frozen formula without rerunning calculations. A clean replay needs
-explicit authorization and reconciled accounting; do not remove the guards.
+`python examples/mitscherling_dc_metric/run.py` reads the published metrics and
+prints the saved claim and formula. It works from a clean checkout without
+ignored local caches and never launches a scientific stage. The original
+experiment remains closed; a separately authorized replay would use the
+accounted task runner with its unchanged guards.
 
 Full N64 datasets and predictions are in the review packet. Larger refinement
 and band caches remain local with shapes, dtypes and hashes in its cache manifest.

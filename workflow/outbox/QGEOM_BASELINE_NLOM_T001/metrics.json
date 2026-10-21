@@ -1,0 +1,48 @@
+{
+  "task_id": "QGEOM_BASELINE_NLOM_T001",
+  "version": "1.0",
+  "status": "INCONCLUSIVE_ZERO_SIGNAL",
+  "phase_A": "PASS",
+  "phase_B": "INCONCLUSIVE_ZERO_SIGNAL",
+  "primary_cases": 24,
+  "generic_controls_passed": 8,
+  "baseline_smoke_tests_passed": 4,
+  "checks": {
+    "operator_checks": {
+      "count": 34,
+      "passed": 34,
+      "maximum_value": 2.151299622186682e-10,
+      "largest_fraction_of_gate": 0.005831989341360798
+    },
+    "response_checks": {
+      "count": 216,
+      "passed": 216,
+      "maximum_value": 1.1342719906470074e-15,
+      "largest_fraction_of_gate": 1.1342719906470073e-05
+    },
+    "symmetry_origin_checks": {
+      "count": 162,
+      "passed": 162,
+      "maximum_value": 1.92165458165793e-15,
+      "largest_fraction_of_gate": 0.0016458109247771099
+    }
+  },
+  "largest_absolute_kappa": 3.7956528352459167e-19,
+  "largest_circular_absolute_kappa": 3.7956528352459167e-19,
+  "largest_route_difference": 6.457486099150292e-19,
+  "nonzero_signal_floor": 1e-08,
+  "nonvacuity_passed": false,
+  "floquet_eigensolves": 0,
+  "floquet_validation": "NOT_RUN",
+  "repairs_used": 0,
+  "representation_kind": "finite_sample_total",
+  "raw_prediction_freeze_status": "failed stage preservation only",
+  "claims": {
+    "nonzero_calibration": false,
+    "bulk_formula": false,
+    "geometric_formula": false,
+    "final_answer_consulted": false,
+    "old_experiments_rerun": false,
+    "regression_or_training": false
+  }
+}
