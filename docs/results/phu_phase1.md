@@ -12,7 +12,77 @@ before any label was fitted. The comparison with [M] is left to the Project chat
 - **[L]** `label_checks.py` → `results/label_checks.json`;
 - **[K]** `rank_test.py` → `results/rank_test.json`;
 - **[F]** `fit.py` → `results/results.json`, with the full fit records in `results/fit_*.json`;
-- **[C]** `control_analysis.py` → `results/control_analysis.json`.
+- **[C]** `control_analysis.py` → `results/control_analysis.json`;
+- **[I]** `identity_scan.py` → `results/identity_scan.json`.
+
+> ## ★ Highlight: Λ̃ reduces to g, Ω and T; Λ reduces only partly
+>
+> **What was found.** Exact linear identities expressing the rank-4 symplectic form Λ̃
+> through ∂∂Ω, ∂T and g·Ω. There are no normal-bundle objects (no g̃KK or Ω̃K
+> contractions) and no inverse metric. Every 2D component of Λ̃ is covered. The same
+> identities hold for two-, three- and four-band models.
+>
+> **How it was found.** These identities come from the **rank test of the library**
+> (Task C), not from the fit to the Kubo label. Only geometric columns enter; no labels
+> are involved, so the blind rule is unaffected. Null vectors of the column matrix are
+> computed over many Hamiltonians, then row-reduced so each relation expresses one Λ̃
+> (or Λ) component. **[K]** found the three {x,x,x,y} relations; **[I]** then scanned all
+> five 2D index contents, separately on two-band data (the 22 development models,
+> 360,448 k-points) and on multiband data (six random 3- and 4-band models, 13,824
+> k-points).
+>
+> | Index content | Identity (exact rational coefficients) | Max coefficient deviation | Relative residual (two-band / multiband) | Holds for |
+> |---|---|---|---|---|
+> | {x,x,x,x} | Λ̃_{x,xxx} = −2 ∂_x T_xxx | 2.4e−15 | 5.2e−15 / 4.6e−15 | 2, 3, 4 bands |
+> | {x,x,x,y} | Λ̃_{y,xxx} = −1/2 ∂_x∂_x Ω_xy − 3 ∂_x T_xxy + ∂_y T_xxx + 6 g_xx Ω_xy | 5.5e−14 | 4.5e−15 / 1.7e−15 | 2, 3, 4 bands |
+> | {x,x,x,y} | Λ̃_{x,xxy} = 1/6 ∂_x∂_x Ω_xy − ∂_x T_xxy − ∂_y T_xxx − 2 g_xx Ω_xy | 3.5e−14 | 5.8e−15 / 2.0e−15 | 2, 3, 4 bands |
+> | {x,x,x,y} | Λ_{y,xxx} = Λ_{x,xxy} + ∂_x∂_x g_xy − ∂_x∂_y g_xx | 8.0e−15 | 1.7e−14 / 6.5e−15 | 2, 3, 4 bands |
+> | {x,x,y,y} | Λ̃_{y,xxy} = −1/3 ∂_x∂_y Ω_xy − 2 ∂_x T_xyy + 4 g_xy Ω_xy | 1.1e−14 | 5.3e−15 / 9.5e−16 | 2, 3, 4 bands |
+> | {x,x,y,y} | Λ̃_{x,xyy} = 1/3 ∂_x∂_y Ω_xy − 2 ∂_y T_xxy − 4 g_xy Ω_xy | 1.5e−14 | 6.3e−15 / 1.5e−15 | 2, 3, 4 bands |
+> | {x,x,y,y} | Λ_{y,xxy} = Λ_{x,xyy} + 1/2 ∂_x∂_x g_yy − 1/2 ∂_y∂_y g_xx | 6.7e−15 | 1.5e−14 / 2.4e−15 | 2, 3, 4 bands |
+> | {x,y,y,y} | Λ̃_{y,xyy} = −1/6 ∂_y∂_y Ω_xy − ∂_x T_yyy − ∂_y T_xyy + 2 g_yy Ω_xy | 1.9e−14 | 3.2e−15 / 1.6e−15 | 2, 3, 4 bands |
+> | {x,y,y,y} | Λ̃_{x,yyy} = 1/2 ∂_y∂_y Ω_xy + ∂_x T_yyy − 3 ∂_y T_xyy − 6 g_yy Ω_xy | 2.1e−14 | 2.3e−15 / 1.1e−15 | 2, 3, 4 bands |
+> | {x,y,y,y} | Λ_{y,xyy} = Λ_{x,yyy} + ∂_x∂_y g_yy − ∂_y∂_y g_xy | 1.2e−14 | 1.2e−14 / 8.7e−15 | 2, 3, 4 bands |
+> | {y,y,y,y} | Λ̃_{y,yyy} = −2 ∂_y T_yyy | 1.9e−14 | 9.5e−15 / 8.2e−15 | 2, 3, 4 bands |
+> | {x,x,y,y} | *sanity check:* Ω_xy² = 4 (g_xx g_yy − g_xy²), i.e. det g = Ω²/4 | 1.4e−14 | 2.5e−15 / — | two bands only (correctly absent for 3, 4 bands) |
+>
+> **How to read the columns.**
+> - Notation: Λ̃_{a,ijk} has the derivative-free index a first, as in the sheet; ∂_x T_xxy = ∂_x(T_xxy).
+> - *Max coefficient deviation*: the largest |c_fitted − p/q| over the relation's
+>   coefficients, i.e. the rounding error to the exact fraction.
+> - *Relative residual*: ‖LHS − RHS‖/‖LHS‖ over all k-points of that family, with the
+>   fitted (unrounded) coefficients.
+> - In every index content the scaled singular values drop by 11–13 orders of magnitude
+>   at the relation, from ≥ 6.4e−4 to ≤ 4.2e−15. The rank is unambiguous.
+>
+> **Unrounded coefficients, {x,x,x,y} (from [K], two-band, 22 models):**
+>
+> | Relation | Coefficients as computed (left to right as in the table) |
+> |---|---|
+> | Λ̃_{y,xxx} | −0.49999999999997874, −2.999999999999841, 0.9999999999999365, 6.000000000000132 |
+> | Λ̃_{x,xxy} | 0.16666666666666188, −1.0000000000001459, −0.9999999999999829, −2.0000000000000417 |
+> | Λ_{y,xxx} | 1.0000000000000047 (Λ_{x,xxy}), 1.0000000000000222, −0.9999999999999977 |
+>
+> Data residuals: 1.7e−14, 1.2e−14 and 5.1e−14. On random 3-/4-band models: ≤ 4.0e−14,
+> ≤ 3.6e−14 and ≤ 7.7e−14 (`rank_test.json`, `multiband_relative_violation`). Full-precision
+> values for every relation are in `identity_scan.json` (`relations[].equals`).
+>
+> **What this does and does not show.**
+> - **Λ̃ is fully reducible** in 2D. Each of its 8 independent components (a ∈ {x,y},
+>   ijk symmetric) is an exact rational combination of ∂∂Ω, ∂T and g·Ω.
+> - **Λ is only partly reducible.** Only the antisymmetric differences Λ_{y,·} − Λ_{x,·}
+>   reduce, to ∂∂g. The five components Λ_{x,xxx}, Λ_{x,xxy}, Λ_{x,xyy}, Λ_{x,yyy} and
+>   Λ_{y,yyy} stay independent of every other block in this library. That is consistent with
+>   Λ carrying information outside the tangent blocks, as the g̃KK term of [M] Eq. (10) suggests.
+> - **Scope of the library.** It holds only polynomial order-4 blocks: ∂∂g, ∂∂Ω, ∂T, Λ, Λ̃,
+>   and products of two of g, Ω. It has no inverse-metric contractions such as g^{bd}ΓΓ,
+>   and no Tr[∂∂P ∂∂P]-type objects. So "Λ does not reduce" holds only within this basis.
+> - **Numerical evidence, not a proof.** The evidence is to roundoff on two random model
+>   families and is 2D only. The analytic derivation, and how this relates to your notes,
+>   is yours to do.
+> - These identities are why three Λ/Λ̃ columns were dropped from the fitting library (§3).
+>   They also mean the fitted q² formula (§4) can be rewritten with Λ̃ in place of some
+>   ∂∂Ω, ∂T and g·Ω terms.
 
 ## 1. Headline
 
@@ -79,6 +149,8 @@ columns, and the mixed q_x q_y target gives 52.
 
 - **Not two-band artifacts.** All three relations also hold on random 3- and 4-band models
   (≤ 7.7e−14, `multiband_relative_violation`). Whether they are known is for the user to judge.
+- **See the Highlight above** for these identities in full, for every 2D index content
+  (`identity_scan.py`).
 - **Basis choice.** Following the preference order, the three dependent Λ/Λ̃ columns were
   dropped. The frozen library has **36 columns** (`library_frozen.json`, SHA-256
   `5c352021…1a49`, commit 13ffcd5), plus a Δ^r control library of 108 columns.
@@ -175,7 +247,20 @@ held-out evaluation. The refit gives validation ≤ 1.4e−14 and training 8.1e�
 - **Evidence, not proof.** The result is numerical evidence for an exact pointwise identity
   in this library and basis, not a proof. It has not been compared with [M].
 
-## 6. For the collaborator's review
+## 6. Not yet checked: the user's own expressions for Λ and Λ̃
+
+[M] Eq. (10) (Λ through ∂Γ, g_bd Γ^b Γ^d and g̃_{b′d′} K^{b′} K^{d′}) and [M] Eq. (11) (Λ̃)
+have **not** been verified numerically. Eq. (11) is deliberately not transcribed in the
+conventions sheet. Eq. (10) needs normal-bundle objects (excluded from the Phase 0 code)
+and the inverse metric. Three definitional points must be settled with the user first:
+1. **The normal index a′.** Is it a complex basis of 1 − P (one state for two bands), or a
+   real basis of the normal directions (N and its i-rotated partner)? K^{a′} depends on
+   the phase of |a′⟩, so g̃KK is basis-independent only for a suitably complete real basis.
+2. **The inverse metric.** For two bands det g = Ω²/4 (rediscovered in the Highlight), so g
+   is singular wherever Ω = 0 and Γ^b = g^{bc}Γ_c is undefined there. What happens at such points?
+3. **The exact form of Eq. (11)** as the user wants it tested.
+
+## 7. For the collaborator's review
 - **New generic code** (new files only):
   - `src/qgeom/observables/q_kernel.py`, a raw observable;
   - `src/qgeom/geometry/library_generator.py`;
