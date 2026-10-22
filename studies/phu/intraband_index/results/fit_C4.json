@@ -1,0 +1,222 @@
+{
+ "order": 4,
+ "git_commit": "4cc21b0a55cffd6b203ca23bba579a03889305b7",
+ "config_sha256": "3578909abd1dd4eae95d5090cfa29dabb76d971debf00a0c5f08e5172203303d",
+ "library_sha256": "c3573c00f65c90e4133b5d2afbc2fb37a1b319f74abf95a05912fdd9442a5bed",
+ "versions": {
+  "python": "3.12.7",
+  "numpy": "2.5.4"
+ },
+ "columns": 424,
+ "training_rows": 482880,
+ "label_other_part": {
+  "PHU_A1": 2.299173023454067e-16,
+  "PHU_A2": 2.915970179447939e-16,
+  "PHU_A3": 2.9293614550872327e-16,
+  "PHU_A5": 1.0127750150090699e-15,
+  "PHU_A7": 2.8442640754923806e-16,
+  "PHU_A8": 4.381430564616186e-16,
+  "PHU_A9": 7.362366976252165e-16,
+  "PHU_A11": 6.507069885590106e-16,
+  "PHU_B1": 4.630344387160844e-16,
+  "PHU_B3": 4.620060280506356e-16,
+  "PHU_B4": 5.002173413027912e-16,
+  "PHU_B5": 3.2257752364851567e-16,
+  "PHU_A4": 2.4135431565620017e-16,
+  "PHU_A6": 6.277675084832419e-16,
+  "PHU_A10": 2.8107102446586796e-16,
+  "PHU_A12": 3.8035363413364627e-16,
+  "PHU_B2": 4.33888667436587e-16,
+  "PHU_B6": 9.970038406516728e-16
+ },
+ "full_ols": {
+  "condition_number": 12446.331349279477,
+  "rank": 424,
+  "validation": {
+   "PHU_A4": 1.9382412248924906e-13,
+   "PHU_A6": 9.431689730773413e-14,
+   "PHU_A10": 9.438550199943219e-14,
+   "PHU_A12": 2.756431798221291e-13,
+   "PHU_B2": 1.1836691060827509e-13,
+   "PHU_B6": 7.116925563896667e-14
+  },
+  "training": 6.774502474258022e-14,
+  "max_scaled_weight_energy_order_ge_2": 3.053287546605141e-14
+ },
+ "pruned": {
+  "size": 22,
+  "condition_number": 253.34833811440762,
+  "rank": 22,
+  "validation": {
+   "PHU_A4": 1.8528683971492815e-14,
+   "PHU_A6": 5.287136023615616e-14,
+   "PHU_A10": 5.913529768069335e-15,
+   "PHU_A12": 4.677659863359319e-14,
+   "PHU_B2": 2.7140270917518663e-14,
+   "PHU_B6": 2.078677719730658e-14
+  },
+  "training": 2.4636731739615772e-14,
+  "acceptable": true,
+  "terms": [
+   {
+    "name": "\u0394 \u0394 \u03a9_hi \u03a9_kj g_lm  (+ i\u2194j)",
+    "code": "Delta*Delta | Omega_hi*Omega_hj*g_hh [sym]",
+    "coefficient": "-0.12500000000000663",
+    "fraction": "-1/8",
+    "deviation": -6.63358257213531e-15
+   },
+   {
+    "name": "\u0394 \u0394 \u03a9_hi \u2202_k\u2202_l \u03a9_mj  (+ i\u2194j)",
+    "code": "Delta*Delta | Omega_hi*dhh_Omega_hj [sym]",
+    "coefficient": "0.010416666666666664",
+    "fraction": "1/96",
+    "deviation": -1.734723475976807e-18
+   },
+   {
+    "name": "\u0394 \u0394 \u03a9_hi \u2202_k T_lmj  (+ i\u2194j)",
+    "code": "Delta*Delta | Omega_hi*dh_T_hhj [sym]",
+    "coefficient": "0.06250000000000057",
+    "fraction": "1/16",
+    "deviation": 5.689893001203927e-16
+   },
+   {
+    "name": "\u0394 \u0394 \u03a9_hi \u2202_j T_klm  (+ i\u2194j)",
+    "code": "Delta*Delta | Omega_hi*dj_T_hhh [sym]",
+    "coefficient": "-0.020833333333333173",
+    "fraction": "-1/48",
+    "deviation": 1.5959455978986625e-16
+   },
+   {
+    "name": "\u0394 \u0394 \u2202_h g_ki \u2202_l g_mj  (+ i\u2194j)",
+    "code": "Delta*Delta | dh_g_hi*dh_g_hj [sym]",
+    "coefficient": "0.0625000000000011",
+    "fraction": "1/16",
+    "deviation": 1.096345236817342e-15
+   },
+   {
+    "name": "\u0394 \u0394 \u2202_h g_ki \u2202_j g_lm  (+ i\u2194j)",
+    "code": "Delta*Delta | dh_g_hi*dj_g_hh [sym]",
+    "coefficient": "-0.06249999999999992",
+    "fraction": "-1/16",
+    "deviation": 8.326672684688674e-17
+   },
+   {
+    "name": "\u0394 \u0394 \u2202_i g_hk \u2202_j g_lm  (+ i\u2194j)",
+    "code": "Delta*Delta | di_g_hh*dj_g_hh [sym]",
+    "coefficient": "0.015624999999999847",
+    "fraction": "1/64",
+    "deviation": -1.5265566588595902e-16
+   },
+   {
+    "name": "\u0394 \u2202_i \u0394 \u03a9_hj T_klm  (+ i\u2194j)",
+    "code": "Delta*di_Delta | Omega_hj*T_hhh [sym]",
+    "coefficient": "0.12499999999999377",
+    "fraction": "1/8",
+    "deviation": -6.231126725708691e-15
+   },
+   {
+    "name": "\u0394 \u2202_i \u0394 g_hk \u2202_l g_mj  (+ i\u2194j)",
+    "code": "Delta*di_Delta | g_hh*dh_g_hj [sym]",
+    "coefficient": "0.12499999999999907",
+    "fraction": "1/8",
+    "deviation": -9.298117831235686e-16
+   },
+   {
+    "name": "\u0394 \u2202_i \u0394 g_hk \u2202_j g_lm  (+ i\u2194j)",
+    "code": "Delta*di_Delta | g_hh*dj_g_hh [sym]",
+    "coefficient": "-0.06250000000000043",
+    "fraction": "-1/16",
+    "deviation": -4.3021142204224816e-16
+   },
+   {
+    "name": "\u0394 v^V_i \u2202_h \u039b_{k,lmj}  (+ i\u2194j)",
+    "code": "Delta*di_epsV | dh_Lambda_h,hhj [sym]",
+    "coefficient": "-0.020833333333333304",
+    "fraction": "-1/48",
+    "deviation": 2.7755575615628914e-17
+   },
+   {
+    "name": "\u0394 v^V_i \u2202_j \u039b_{h,klm}  (+ i\u2194j)",
+    "code": "Delta*di_epsV | dj_Lambda_h,hhh [sym]",
+    "coefficient": "0.005208333333333241",
+    "fraction": "1/192",
+    "deviation": -9.194034422677078e-17
+   },
+   {
+    "name": "\u0394 v^V_i \u03a9_hj T_klm  (+ i\u2194j)",
+    "code": "Delta*di_epsV | Omega_hj*T_hhh [sym]",
+    "coefficient": "0.12500000000000916",
+    "fraction": "1/8",
+    "deviation": 9.159339953157541e-15
+   },
+   {
+    "name": "\u0394 v^V_i g_hk \u2202_l g_mj  (+ i\u2194j)",
+    "code": "Delta*di_epsV | g_hh*dh_g_hj [sym]",
+    "coefficient": "0.2500000000000092",
+    "fraction": "1/4",
+    "deviation": 9.2148511043888e-15
+   },
+   {
+    "name": "\u0394 v^V_i g_hk \u2202_j g_lm  (+ i\u2194j)",
+    "code": "Delta*di_epsV | g_hh*dj_g_hh [sym]",
+    "coefficient": "-0.12500000000000497",
+    "fraction": "-1/8",
+    "deviation": -4.9682480351975755e-15
+   },
+   {
+    "name": "\u0394 v^V_i g_hj \u2202_k g_lm  (+ i\u2194j)",
+    "code": "Delta*di_epsV | g_hj*dh_g_hh [sym]",
+    "coefficient": "-0.1250000000000034",
+    "fraction": "-1/8",
+    "deviation": -3.3861802251067274e-15
+   },
+   {
+    "name": "\u0394 v^V_i \u2202_h\u2202_k\u2202_l g_mj  (+ i\u2194j)",
+    "code": "Delta*di_epsV | dhhh_g_hj [sym]",
+    "coefficient": "-0.01041666666666669",
+    "fraction": "-1/96",
+    "deviation": -2.42861286636753e-17
+   },
+   {
+    "name": "\u0394 v^V_i \u2202_h\u2202_k\u2202_j g_lm  (+ i\u2194j)",
+    "code": "Delta*di_epsV | dhhj_g_hh [sym]",
+    "coefficient": "0.013020833333333327",
+    "fraction": "5/384",
+    "deviation": -6.938893903907228e-18
+   },
+   {
+    "name": "\u2202_i \u0394 \u2202_j \u0394 g_hk g_lm  (+ i\u2194j)",
+    "code": "di_Delta*dj_Delta | g_hh*g_hh [sym]",
+    "coefficient": "0.06249999999999968",
+    "fraction": "1/16",
+    "deviation": -3.191891195797325e-16
+   },
+   {
+    "name": "\u2202_i \u0394 v^V_j \u039b_{h,klm}  (+ i\u2194j)",
+    "code": "di_Delta*dj_epsV | Lambda_h,hhh [sym]",
+    "coefficient": "-0.07291666666666592",
+    "fraction": "-7/96",
+    "deviation": 7.494005416219807e-16
+   },
+   {
+    "name": "\u2202_i \u0394 v^V_j \u2202_h\u2202_k g_lm  (+ i\u2194j)",
+    "code": "di_Delta*dj_epsV | dhh_g_hh [sym]",
+    "coefficient": "0.0156250000000001",
+    "fraction": "1/64",
+    "deviation": 1.0061396160665481e-16
+   },
+   {
+    "name": "v^V_i v^V_j \u039b_{h,klm}  (+ i\u2194j)",
+    "code": "di_epsV*dj_epsV | Lambda_h,hhh [sym]",
+    "coefficient": "-0.0833333333333334",
+    "fraction": "-1/12",
+    "deviation": -6.938893903907228e-17
+   }
+  ]
+ },
+ "freeze_sha256": "47f379f2a89315054e742fb340bdd1c592bb65c8c3733df1bb51d3d8ee62c8eb",
+ "seconds": {
+  "data": 651.8956495419843,
+  "total": 656.1001844999846
+ }
+}

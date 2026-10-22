@@ -1,0 +1,63 @@
+{
+ "order": 1,
+ "codes": [
+  "Delta*Delta | dh_Omega_ij [anti]",
+  "Delta*Delta | di_g_hj [anti]",
+  "Delta*dh_Delta | Omega_ij [anti]",
+  "Delta*di_Delta | Omega_hj [anti]",
+  "Delta*di_Delta | g_hj [anti]",
+  "Delta*dh_epsV | Omega_ij [anti]",
+  "Delta*di_epsV | Omega_hj [anti]",
+  "Delta*di_epsV | g_hj [anti]",
+  "di_Delta*dhj_Delta | 1 [anti]",
+  "di_Delta*dhj_epsV | 1 [anti]",
+  "dhi_Delta*dj_epsV | 1 [anti]",
+  "di_epsV*dhj_epsV | 1 [anti]"
+ ],
+ "names": [
+  "\u0394 \u0394 \u2202_h \u03a9_ij  (\u2212 i\u2194j)",
+  "\u0394 \u0394 \u2202_i g_hj  (\u2212 i\u2194j)",
+  "\u0394 \u2202_h \u0394 \u03a9_ij  (\u2212 i\u2194j)",
+  "\u0394 \u2202_i \u0394 \u03a9_hj  (\u2212 i\u2194j)",
+  "\u0394 \u2202_i \u0394 g_hj  (\u2212 i\u2194j)",
+  "\u0394 v^V_h \u03a9_ij  (\u2212 i\u2194j)",
+  "\u0394 v^V_i \u03a9_hj  (\u2212 i\u2194j)",
+  "\u0394 v^V_i g_hj  (\u2212 i\u2194j)",
+  "\u2202_i \u0394 \u2202_h\u2202_j \u0394  (\u2212 i\u2194j)",
+  "\u2202_i \u0394 \u2202_h v^V_j  (\u2212 i\u2194j)",
+  "\u2202_h\u2202_i \u0394 v^V_j  (\u2212 i\u2194j)",
+  "v^V_i \u2202_h v^V_j  (\u2212 i\u2194j)"
+ ],
+ "support": [
+  6
+ ],
+ "beta": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  1.0000000000000009,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "beta_full": [
+  -1.7986765950228015e-17,
+  -2.2763902086526373e-16,
+  2.937443537467608e-16,
+  -1.2847163725122748e-15,
+  2.5192126298576425e-16,
+  3.155322099318093e-16,
+  0.9999999999999998,
+  -1.3566486780971846e-16,
+  -1.1114715547730568e-15,
+  -4.4539650001809764e-17,
+  -1.423669184401007e-16,
+  1.4363501771379584e-16
+ ],
+ "heldout_file_read": false
+}

@@ -1,0 +1,169 @@
+{
+ "order": 2,
+ "git_commit": "4cc21b0a55cffd6b203ca23bba579a03889305b7",
+ "config_sha256": "3578909abd1dd4eae95d5090cfa29dabb76d971debf00a0c5f08e5172203303d",
+ "library_sha256": "c3573c00f65c90e4133b5d2afbc2fb37a1b319f74abf95a05912fdd9442a5bed",
+ "versions": {
+  "python": "3.12.7",
+  "numpy": "2.5.4"
+ },
+ "columns": 66,
+ "training_rows": 217728,
+ "label_other_part": {
+  "PHU_A1": 2.269262993399126e-16,
+  "PHU_A2": 2.3458301975595395e-16,
+  "PHU_A3": 3.0532911508799446e-16,
+  "PHU_A5": 2.8673759000925934e-16,
+  "PHU_A7": 2.1405918949657226e-16,
+  "PHU_A8": 2.590403561347899e-16,
+  "PHU_A9": 3.538479889229717e-16,
+  "PHU_A11": 3.651391039361948e-16,
+  "PHU_B1": 3.4530313799399617e-16,
+  "PHU_B3": 2.7397424893108895e-16,
+  "PHU_B4": 3.332147141418096e-16,
+  "PHU_B5": 3.319897426695079e-16,
+  "PHU_A4": 2.15063963658244e-16,
+  "PHU_A6": 3.089521308733167e-16,
+  "PHU_A10": 2.610463614965261e-16,
+  "PHU_A12": 5.068433062672002e-16,
+  "PHU_B2": 3.3328688484239783e-16,
+  "PHU_B6": 3.30582276408278e-16
+ },
+ "full_ols": {
+  "condition_number": 142.66345405384604,
+  "rank": 66,
+  "validation": {
+   "PHU_A4": 8.372428365275176e-15,
+   "PHU_A6": 5.449113636506742e-15,
+   "PHU_A10": 4.3612566071025194e-15,
+   "PHU_A12": 4.770869273526758e-15,
+   "PHU_B2": 3.574422425327989e-15,
+   "PHU_B6": 4.6870521569125474e-15
+  },
+  "training": 4.198195428910649e-15,
+  "max_scaled_weight_energy_order_ge_2": 5.093714573717285e-16
+ },
+ "pruned": {
+  "size": 5,
+  "condition_number": 6.5473870241242,
+  "rank": 5,
+  "validation": {
+   "PHU_A4": 8.361116130373385e-15,
+   "PHU_A6": 4.1992833504220186e-15,
+   "PHU_A10": 4.2215706807244626e-15,
+   "PHU_A12": 2.9800238272827828e-15,
+   "PHU_B2": 3.4208693664719904e-15,
+   "PHU_B6": 5.932859600175604e-15
+  },
+  "training": 4.773333934358236e-15,
+  "acceptable": true,
+  "terms": [
+   {
+    "name": "\u0394 \u0394 \u03a9_hi \u03a9_kj  (+ i\u2194j)",
+    "code": "Delta*Delta | Omega_hi*Omega_hj [sym]",
+    "coefficient": "0.25000000000000006",
+    "fraction": "1/4",
+    "deviation": 5.551115123125783e-17
+   },
+   {
+    "name": "\u0394 v^V_i \u2202_h g_kj  (+ i\u2194j)",
+    "code": "Delta*di_epsV | dh_g_hj [sym]",
+    "coefficient": "-0.49999999999999845",
+    "fraction": "-1/2",
+    "deviation": 1.5543122344752192e-15
+   },
+   {
+    "name": "\u0394 v^V_i \u2202_j g_hk  (+ i\u2194j)",
+    "code": "Delta*di_epsV | dj_g_hh [sym]",
+    "coefficient": "0.2499999999999992",
+    "fraction": "1/4",
+    "deviation": -8.049116928532385e-16
+   },
+   {
+    "name": "\u2202_i \u0394 v^V_j g_hk  (+ i\u2194j)",
+    "code": "di_Delta*dj_epsV | g_hh [sym]",
+    "coefficient": "-0.5000000000000072",
+    "fraction": "-1/2",
+    "deviation": -7.216449660063518e-15
+   },
+   {
+    "name": "v^V_i v^V_j g_hk  (+ i\u2194j)",
+    "code": "di_epsV*dj_epsV | g_hh [sym]",
+    "coefficient": "-0.999999999999994",
+    "fraction": "-1",
+    "deviation": 5.995204332975845e-15
+   }
+  ]
+ },
+ "lasso": {
+  "selected_size": 6,
+  "selected_validation": 1.2535241244324884e-14,
+  "contains_pruned_support": true,
+  "selected_minus_pruned": [
+   "v^V_h v^V_i g_kj  (+ i\u2194j)"
+  ],
+  "path": [
+   {
+    "index": 1,
+    "lambda_over_max": 0.6812920690579612,
+    "size": 3
+   },
+   {
+    "index": 4,
+    "lambda_over_max": 0.2154434690031884,
+    "size": 4
+   },
+   {
+    "index": 7,
+    "lambda_over_max": 0.06812920690579612,
+    "size": 5
+   },
+   {
+    "index": 8,
+    "lambda_over_max": 0.046415888336127795,
+    "size": 6
+   },
+   {
+    "index": 42,
+    "lambda_over_max": 1e-07,
+    "size": 8
+   },
+   {
+    "index": 45,
+    "lambda_over_max": 3.162277660168379e-08,
+    "size": 13
+   },
+   {
+    "index": 46,
+    "lambda_over_max": 2.1544346900318822e-08,
+    "size": 18
+   },
+   {
+    "index": 47,
+    "lambda_over_max": 1.4677992676220705e-08,
+    "size": 25
+   },
+   {
+    "index": 48,
+    "lambda_over_max": 1e-08,
+    "size": 29
+   },
+   {
+    "index": 50,
+    "lambda_over_max": 4.641588833612773e-09,
+    "size": 40
+   },
+   {
+    "index": 53,
+    "lambda_over_max": 1.4677992676220676e-09,
+    "size": 54
+   }
+  ],
+  "failure": null
+ },
+ "freeze_sha256": "1d092233df4444e0d2fc8b15a9945abe3e451cc2b9f8e36083ca22c5204ad302",
+ "seconds": {
+  "data": 18.93577841698425,
+  "total": 19.849505207996117
+ }
+}

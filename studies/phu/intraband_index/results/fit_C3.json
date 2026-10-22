@@ -1,0 +1,124 @@
+{
+ "order": 3,
+ "git_commit": "4cc21b0a55cffd6b203ca23bba579a03889305b7",
+ "config_sha256": "3578909abd1dd4eae95d5090cfa29dabb76d971debf00a0c5f08e5172203303d",
+ "library_sha256": "c3573c00f65c90e4133b5d2afbc2fb37a1b319f74abf95a05912fdd9442a5bed",
+ "versions": {
+  "python": "3.12.7",
+  "numpy": "2.5.4"
+ },
+ "columns": 116,
+ "training_rows": 152768,
+ "label_other_part": {
+  "PHU_A1": 2.985597907964141e-16,
+  "PHU_A2": 4.973123336491064e-16,
+  "PHU_A3": 3.6458798014711525e-16,
+  "PHU_A5": 4.727565066752889e-16,
+  "PHU_A7": 4.4115796585497556e-16,
+  "PHU_A8": 6.169463972564956e-16,
+  "PHU_A9": 7.420082390240323e-16,
+  "PHU_A11": 8.060093472983835e-16,
+  "PHU_B1": 4.3562615211904486e-16,
+  "PHU_B3": 7.425144942424313e-16,
+  "PHU_B4": 4.3564891166193285e-16,
+  "PHU_B5": 6.824522103513991e-16,
+  "PHU_A4": 4.1984628975740716e-16,
+  "PHU_A6": 2.635769765036349e-16,
+  "PHU_A10": 3.3042902972593794e-16,
+  "PHU_A12": 7.287297468629533e-16,
+  "PHU_B2": 4.3581196121178296e-16,
+  "PHU_B6": 4.0850746521195146e-16
+ },
+ "full_ols": {
+  "condition_number": 382.12806392949176,
+  "rank": 116,
+  "validation": {
+   "PHU_A4": 8.068011913459228e-15,
+   "PHU_A6": 9.81059560404284e-15,
+   "PHU_A10": 1.2894736751741721e-14,
+   "PHU_A12": 1.087027484088037e-14,
+   "PHU_B2": 7.792584107312114e-15,
+   "PHU_B6": 5.5170103906622164e-15
+  },
+  "training": 7.221339186703382e-15,
+  "max_scaled_weight_energy_order_ge_2": 5.239704290154386e-16
+ },
+ "pruned": {
+  "size": 8,
+  "condition_number": 10.846175714926874,
+  "rank": 8,
+  "validation": {
+   "PHU_A4": 2.306844100245383e-15,
+   "PHU_A6": 4.903258531308994e-15,
+   "PHU_A10": 2.644320442424901e-15,
+   "PHU_A12": 4.773482890289916e-15,
+   "PHU_B2": 3.504015300572206e-15,
+   "PHU_B6": 2.7988766686399818e-15
+  },
+  "training": 4.284331466800234e-15,
+  "acceptable": true,
+  "terms": [
+   {
+    "name": "\u0394 \u0394 \u03a9_hi \u2202_k g_lj  (\u2212 i\u2194j)",
+    "code": "Delta*Delta | Omega_hi*dh_g_hj [anti]",
+    "coefficient": "0.25000000000000283",
+    "fraction": "1/4",
+    "deviation": 2.831068712794149e-15
+   },
+   {
+    "name": "\u0394 \u0394 \u03a9_hi \u2202_j g_kl  (\u2212 i\u2194j)",
+    "code": "Delta*Delta | Omega_hi*dj_g_hh [anti]",
+    "coefficient": "-0.12500000000000233",
+    "fraction": "-1/8",
+    "deviation": -2.3314683517128287e-15
+   },
+   {
+    "name": "\u0394 \u2202_i \u0394 \u03a9_hj g_kl  (\u2212 i\u2194j)",
+    "code": "Delta*di_Delta | Omega_hj*g_hh [anti]",
+    "coefficient": "-0.24999999999999786",
+    "fraction": "-1/4",
+    "deviation": 2.1371793224034263e-15
+   },
+   {
+    "name": "\u0394 v^V_i \u03a9_hj g_kl  (\u2212 i\u2194j)",
+    "code": "Delta*di_epsV | Omega_hj*g_hh [anti]",
+    "coefficient": "-0.750000000000002",
+    "fraction": "-3/4",
+    "deviation": -1.9984014443252818e-15
+   },
+   {
+    "name": "\u0394 v^V_i \u2202_h\u2202_k \u03a9_lj  (\u2212 i\u2194j)",
+    "code": "Delta*di_epsV | dhh_Omega_hj [anti]",
+    "coefficient": "0.020833333333333252",
+    "fraction": "1/48",
+    "deviation": -7.979727989493313e-17
+   },
+   {
+    "name": "\u0394 v^V_i \u2202_h T_klj  (\u2212 i\u2194j)",
+    "code": "Delta*di_epsV | dh_T_hhj [anti]",
+    "coefficient": "0.12499999999999964",
+    "fraction": "1/8",
+    "deviation": -3.608224830031759e-16
+   },
+   {
+    "name": "\u0394 v^V_i \u2202_j T_hkl  (\u2212 i\u2194j)",
+    "code": "Delta*di_epsV | dj_T_hhh [anti]",
+    "coefficient": "-0.04166666666666638",
+    "fraction": "-1/24",
+    "deviation": 2.8449465006019636e-16
+   },
+   {
+    "name": "\u2202_i \u0394 v^V_j T_hkl  (\u2212 i\u2194j)",
+    "code": "di_Delta*dj_epsV | T_hhh [anti]",
+    "coefficient": "-0.24999999999999958",
+    "fraction": "-1/4",
+    "deviation": 4.163336342344337e-16
+   }
+  ]
+ },
+ "freeze_sha256": "b3f4310ba8a515aaa04a2ea64a3b6a8174707814e4f4d44a4b0809f062ecf6a2",
+ "seconds": {
+  "data": 66.01272937498288,
+  "total": 66.3208795839746
+ }
+}

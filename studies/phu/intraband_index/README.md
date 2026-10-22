@@ -23,3 +23,7 @@ Run from this folder with the project environment active, e.g. `python label_che
 Task B: `library_rank.py` → `results/library_rank.json` (relations, kept columns), rendered by
 `summarize_rank.py` → `results/library_rank.md`; logs `results/log_library_rank_*.txt`. Library
 generator: `src/qgeom/geometry/index_library.py` (tests: `tests/test_phu_index_library.py`).
+
+Task C: `library_freeze.py` → `library_frozen.json` (commit 4cc21b0, with `config.json`, before any
+fit); `fit.py` → `results/fit_C<n>.json`, `results/selection_freeze_C<n>.json`, `results/fits/C2_lasso.json`,
+logs `results/log_fit_*.txt`; `formulas.py` → `results/formulas.md`. Held-out PHU_W1–W6 not yet read.
