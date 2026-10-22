@@ -1,6 +1,7 @@
 """Phase 2 Task E: identify F^(n)_{ij,x...x} order by order on the frozen libraries, then test once.
 
 python fit.py 0 1 2     (orders to run; from this folder)
+python fit.py 3 --ols-only   (skip the LASSO and use the OLS fallback directly; see config amendments)
 
 Per order n: Stage A builds labels (route b of the intraband observable) and frozen-library columns
 on the 34 development models (N from config.json), fits Re F^(n)_xx, Re F^(n)_xy, Re F^(n)_yy and
@@ -35,6 +36,29 @@ def library_columns(name, kind):
     wanted = FROZEN[name]['columns' if kind == 'main' else 'control_columns']
     pool = {c.name: c for c in generate_intraband_library(target, delta_powers=(0,) if kind == 'main' else (-1, 0, 1))}
     return [pool[w] for w in wanted]
+
+
+def ols_fallback(train, valid, names):
+    """Full OLS (sparse_solvers.regress, unchanged) and one pruning pass, in discover_formula's record format."""
+    x = np.concatenate([b['X'] for b in train.values()])
+    y = np.concatenate([b['y'] for b in train.values()]).real
+    scales = np.sqrt(np.mean(x*x, axis=0))
+    z = x/scales
+
+    def augment(fit):
+        beta = np.asarray(fit['scaled_coefficients'])/scales
+        errors = {c: response_error(b['X']@beta, b['y']) for c, b in valid.items()}
+        fit.update(beta=beta.tolist(), validation_errors=errors, training_error=response_error(z@np.asarray(fit['scaled_coefficients']), y),
+                   validation_aggregate=float(np.sqrt(np.mean([e['relative_l2']**2 for e in errors.values()]))),
+                   acceptable=all(e['relative_l2'] < CONFIG['fit_options']['selection']['response_relative_limit'] for e in errors.values()),
+                   first_lambda=0.)
+        return fit
+    full = augment(solvers.regress(z, y, list(range(len(names)))))
+    weight = np.abs(np.asarray(full['beta']))*scales
+    kept = [int(j) for j in np.flatnonzero(weight >= PRUNE_TOL*weight.max())]
+    pruned = augment(solvers.regress(z, y, kept))
+    return dict(method='ols_prune', column_names=names, scales=scales.tolist(), full_ols=full, selected=pruned,
+                refits=[pruned], lasso=[], lambda_max=1.)
 
 
 def evaluate_model(p, n_grid, order, libraries):
@@ -100,16 +124,29 @@ def run_order(n):
             names = [c.name for c in libraries[key]]
             train = {c: dict(X=data[c][1][key], y=target_label(data[c][0], spec)) for c in splits['training']}
             valid = {c: dict(X=data[c][1][key], y=target_label(data[c][0], spec)) for c in splits['validation']}
-            failure, options = None, CONFIG['fit_options']
+            failure, options, result = None, CONFIG['fit_options'], None
+            if '--ols-only' in sys.argv:
+                failure = 'LASSO skipped (--ols-only): discover_formula failed on the smallest library of this order (n3_xx, n4_xx main)'
             try:
+                if '--ols-only' in sys.argv:
+                    raise ArithmeticError('skipped')
                 result = discover_formula(train, valid, SimpleNamespace(names=names), options)
             except ArithmeticError as exc:
-                failure, options = str(exc), dict(CONFIG['fit_options'], **T005_PATH)
-                result = discover_formula(train, valid, SimpleNamespace(names=names), options)
+                if '--ols-only' not in sys.argv:
+                    failure, options = str(exc), dict(CONFIG['fit_options'], **T005_PATH)
+                    try:
+                        result = discover_formula(train, valid, SimpleNamespace(names=names), options)
+                    except ArithmeticError as exc2:
+                        failure += ' | T005 path: '+str(exc2)
+            method = 'discover_formula'
+            if result is None or result['selected'] is None:
+                if result is not None:
+                    failure = (failure or '')+' | no acceptable support on the path'
+                result, method = ols_fallback(train, valid, names), 'ols_prune'
             write(HERE/'results'/'fits'/f'{tname}_{kind}.json', result)
             chosen = result['selected']
             entry = summarize(result, names, chosen)
-            entry.update(solver_failure=failure, columns=len(names))
+            entry.update(solver_failure=failure, columns=len(names), method=method)
             one_pct = solvers.select([dict(r, acceptable=all(e['relative_l2'] < 0.01 for e in r['validation_errors'].values()))
                                       for r in result['refits']], 1e-12)
             entry['one_percent_rule_size'] = len(one_pct['support']) if one_pct else None
@@ -117,17 +154,18 @@ def run_order(n):
             freeze = dict(target=tname, library=kind, names=names, beta=chosen['beta'] if chosen else None,
                           support=chosen['support'] if chosen else None, heldout_file_read=False)
             if kind == 'main' and chosen is not None:
-                scales = np.sqrt(np.mean(np.concatenate([train[c]['X'] for c in train])**2, axis=0))
+                # Pruning diagnostic: drop scaled weight < PRUNE_TOL x max, plain OLS refit (sparse_solvers.regress).
+                x = np.concatenate([b['X'] for b in train.values()])
+                y = np.concatenate([b['y'] for b in train.values()]).real
+                scales = np.sqrt(np.mean(x*x, axis=0))
                 weight = {j: abs(beta[j])*scales[j] for j in chosen['support']}
                 kept = [j for j in chosen['support'] if weight[j] >= PRUNE_TOL*max(weight.values())]
-                pr = discover_formula({c: dict(X=d['X'][:, kept], y=d['y']) for c, d in train.items()},
-                                      {c: dict(X=d['X'][:, kept], y=d['y']) for c, d in valid.items()},
-                                      SimpleNamespace(names=[names[j] for j in kept]), CONFIG['fit_options'])
-                pbeta = np.zeros(len(names))
-                pbeta[kept] = pr['full_ols']['beta']
-                pick = dict(support=kept, beta=pbeta.tolist(), validation_errors=pr['full_ols']['validation_errors'],
-                            training_error=pr['full_ols']['training_error'])
-                entry['pruned'] = summarize(dict(full_ols=pr['full_ols']), names, pick)
+                fit = solvers.regress(x/scales, y, kept)
+                pbeta = np.asarray(fit['scaled_coefficients'])/scales
+                pick = dict(support=kept, beta=pbeta.tolist(),
+                            validation_errors={c: response_error(b['X']@pbeta, b['y']) for c, b in valid.items()},
+                            training_error=response_error(x@pbeta, y))
+                entry['pruned'] = summarize(dict(full_ols=dict(pick, condition_number=fit['condition_number'], rank=fit['rank'])), names, pick)
                 freeze['pruned_beta'] = pbeta.tolist()
                 predictors[(tname, 'pruned')] = (key, pbeta)
             if kind == 'control':
@@ -164,5 +202,5 @@ def run_order(n):
 
 
 if __name__ == '__main__':
-    for order in (int(a) for a in sys.argv[1:]):
+    for order in (int(a) for a in sys.argv[1:] if not a.startswith('--')):
         run_order(order)

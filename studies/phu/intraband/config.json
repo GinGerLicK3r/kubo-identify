@@ -219,6 +219,7 @@
   "max_denominator": 48
  },
  "amendments": [
-  "2026-10-22, before any label or fit: N_fit = 64 for every order (was 128 for n <= 2) to bound memory (n = 2 main + control design matrices over 34 models would need ~2.4 GB at N = 128). Labels and features are exact pointwise, so the grid only sets where samples are taken."
+  "2026-10-22, before any label or fit: N_fit = 64 for every order (was 128 for n <= 2) to bound memory (n = 2 main + control design matrices over 34 models would need ~2.4 GB at N = 128). Labels and features are exact pointwise, so the grid only sets where samples are taken.",
+  "2026-10-22, after the n = 3, 4 LASSO runs failed and before any n = 3, 4 held-out evaluation (user decision): if discover_formula fails its KKT check on both paths or selects nothing, fall back to full OLS on the frozen library with the collaborator's unchanged qgeom.discovery.sparse_solvers.regress, then the pre-declared pruning (drop scaled weight < 1e-8 x max, refit once). The LASSO failure is recorded; a LASSO retry with relaxed solver settings follows separately."
  ]
 }
