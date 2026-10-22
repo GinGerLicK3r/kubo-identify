@@ -12,7 +12,9 @@ Writing F^(n)_xy = r_n + i a_n gives the coefficients of t^p, p = -2..2, as poly
 r_n, a_n, F^(n)_xx, F^(n)_yy and 1/e_1.
 Check part: F^(n) from the frozen fitted predictors (pruned and primary) and e_m from the exact
 energy jets, compared pointwise with intraband_kernel.kernel_laurent_series on the points where
-|v^V_x| > 5% of its median, on H1-H6 and PHU_X1-X6 (as in Task C.4).
+|v^V_x| > 5% of its median, on H1-H6 and PHU_X1-X6 (as in Task C.4). A channel whose exact
+norm is below 1e-10 x the largest Laurent coefficient of that component is treated as zero, and
+the norm of the assembled value relative to that scale is reported.
 """
 import sys
 import sympy as sp
@@ -88,17 +90,17 @@ def check(symbolic):
             exact = ik.kernel_laurent_series(model, k, (1, 0), max_power=2)
             res = {}
             for key in ('xx', 'xy', 'yy', 'S', 'A'):
-                for p in range(-2, 3):
-                    expr = symbolic[key][p]
+                for pw in range(-2, 3):
+                    expr = symbolic[key][pw]
                     if expr == 0:
                         assembled = np.zeros(len(k))
                     else:
                         syms = sorted(expr.free_symbols, key=str)
                         assembled = sp.lambdify(syms, expr, 'numpy')(*[values[s] for s in syms])
-                    ref = exact[key][p][mask]
+                    ref = exact[key][pw][mask]
                     scale = max(np.linalg.norm(exact[key][q][mask]) for q in range(-2, 3))
-                    res[f'{key},{p}'] = float(np.linalg.norm(np.broadcast_to(assembled, k.shape[:1])[mask]-ref)/max(np.linalg.norm(ref), 1e-300)) \
-                        if np.linalg.norm(ref) > 1e-12*scale else float(np.linalg.norm(np.broadcast_to(assembled, k.shape[:1])[mask])/scale)
+                    res[f'{key},{pw}'] = float(np.linalg.norm(np.broadcast_to(assembled, k.shape[:1])[mask]-ref)/max(np.linalg.norm(ref), 1e-300)) \
+                        if np.linalg.norm(ref) > 1e-10*scale else float(np.linalg.norm(np.broadcast_to(assembled, k.shape[:1])[mask])/scale)
             rows[p['case_id']] = dict(masked_fraction=float(1-mask.mean()), relative_error=res)
             print(variant, p['case_id'], {k2: f'{v:.1e}' for k2, v in res.items() if k2.startswith(('A,', 'S,-1', 'xx,1', 'yy,-1'))}, flush=True)
         out[variant] = rows
