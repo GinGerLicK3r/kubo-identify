@@ -33,7 +33,7 @@ class Block:
 
     @property
     def order(self):
-        base = dict(g=2, Omega=2, T=3, Lambda=4, Lambda_tilde=4)[self.form]
+        base = dict(g=2, Omega=2, T=3, Lambda=4, Lambda_tilde=4, ReQ5=5, ImQ5=5)[self.form]
         return base+len(self.derivative)
 
     @property
@@ -44,7 +44,7 @@ class Block:
     def name(self):
         prefix = ''.join(f'd{AXES[a]}' for a in self.derivative)
         letters = ''.join(AXES[a] for a in self.indices)
-        if self.form in ('Lambda', 'Lambda_tilde'):
+        if self.form in ('Lambda', 'Lambda_tilde', 'ReQ5', 'ImQ5'):
             letters = letters[0]+','+letters[1:]
         return (prefix+'_' if prefix else '')+f'{self.form}_{letters}'
 

@@ -24,11 +24,16 @@ FORMS = {
     'Q4': (4, 'complex', ((1, ((), (0,), (1, 2, 3))),)),
     'Lambda': (4, 'real', ((.5, ((0,), (1, 2, 3))),)),
     'Lambda_tilde': (4, 'real', ((1j, ((), (0,), (1, 2, 3))), (-1j, ((), (1, 2, 3), (0,))))),
+    # Rank 5 (Phase 2): Q_{a,ijkl} = Tr[P d_aP d_i d_j d_k d_lP]; the user names its parts ReQ5 and ImQ5.
+    'Q5': (5, 'complex', ((1, ((), (0,), (1, 2, 3, 4))),)),
+    'ReQ5': (5, 'real', ((1, ((), (0,), (1, 2, 3, 4))),)),
+    'ImQ5': (5, 'imag', ((1, ((), (0,), (1, 2, 3, 4))),)),
 }
 # Number of momentum derivatives acting on P (StructuralChannel.derivative_order).
 BASE_ORDER = dict(Q2=2, g=2, Omega=2, Q3=3, Gamma=3, ImQ3=3, T=3, Gamma_tilde=3,
-                  Q4=4, Lambda=4, Lambda_tilde=4)
-REAL_FORMS = ('g', 'Omega', 'Gamma', 'ImQ3', 'T', 'Gamma_tilde', 'Lambda', 'Lambda_tilde')
+                  Q4=4, Lambda=4, Lambda_tilde=4, Q5=5, ReQ5=5, ImQ5=5)
+REAL_FORMS = ('g', 'Omega', 'Gamma', 'ImQ3', 'T', 'Gamma_tilde', 'Lambda', 'Lambda_tilde', 'ReQ5', 'ImQ5')
+SEPARATED = ('ReQ5', 'ImQ5')   # channel labels with the first index set off by a comma, e.g. ReQ5_x,xxxy
 
 
 def _axes(indices):
@@ -90,7 +95,10 @@ def form_channel(name, indices, derivative=(), band=0, label=None):
         raise ValueError('Structural channels must be real: use g/Omega, Gamma/ImQ3 or Lambda/Lambda_tilde')
     indices, derivative = _axes(indices), _axes(derivative)
     letters = lambda axes: ''.join(AXES[a] for a in axes)
-    label = label or (f'd{letters(derivative)}_' if derivative else '')+f'{name}_{letters(indices)}'
+    index_label = letters(indices)
+    if name in SEPARATED:
+        index_label = index_label[0]+','+index_label[1:]
+    label = label or (f'd{letters(derivative)}_' if derivative else '')+f'{name}_{index_label}'
 
     def evaluate(band_state, config):
         return hermitian_form(name, band_state.context['projector_jets'][band], indices, derivative)
