@@ -1,0 +1,819 @@
+{
+ "n3_xy": {
+  "columns": 127,
+  "rank": 110,
+  "relations": [
+   {
+    "dropped": "Delta*Delta | ImQ5_y,xxxx",
+    "equals": {
+     "Delta*Delta | dxdxdx_Omega_xy": 0.2499999999999999,
+     "Delta*Delta | dxdx_T_xxy": 1.5000000000000113,
+     "Delta*Delta | dxdy_T_xxx": -1.499999999999848,
+     "Delta*Delta | ImQ5_x,xxxy": 0.9999999999999974,
+     "Delta*Delta | g_xx*dx_Omega_xy": -15.000000000000016,
+     "Delta*Delta | g_xx*T_xxy": -35.99999999999976,
+     "Delta*Delta | g_xy*T_xxx": 36.00000000000008
+    },
+    "rational": {
+     "Delta*Delta | dxdxdx_Omega_xy": {
+      "p": 1,
+      "q": 4,
+      "value": 0.25,
+      "deviation": -1.1102230246251565e-16
+     },
+     "Delta*Delta | dxdx_T_xxy": {
+      "p": 3,
+      "q": 2,
+      "value": 1.5,
+      "deviation": 1.1324274851176597e-14
+     },
+     "Delta*Delta | dxdy_T_xxx": {
+      "p": -3,
+      "q": 2,
+      "value": -1.5,
+      "deviation": 1.5210055437364645e-13
+     },
+     "Delta*Delta | ImQ5_x,xxxy": {
+      "p": 1,
+      "q": 1,
+      "value": 1.0,
+      "deviation": -2.55351295663786e-15
+     },
+     "Delta*Delta | g_xx*dx_Omega_xy": {
+      "p": -15,
+      "q": 1,
+      "value": -15.0,
+      "deviation": -1.5987211554602254e-14
+     },
+     "Delta*Delta | g_xx*T_xxy": {
+      "p": -36,
+      "q": 1,
+      "value": -36.0,
+      "deviation": 2.4158453015843406e-13
+     },
+     "Delta*Delta | g_xy*T_xxx": {
+      "p": 36,
+      "q": 1,
+      "value": 36.0,
+      "deviation": 7.815970093361102e-14
+     }
+    }
+   },
+   {
+    "dropped": "Delta*Delta | ReQ5_y,xxxx",
+    "equals": {
+     "Delta*Delta | dxdxdx_g_xy": 1.0000000000000087,
+     "Delta*Delta | dxdxdy_g_xx": -1.2499999999999978,
+     "Delta*Delta | dx_Lambda_x,xxy": 2.0000000000000036,
+     "Delta*Delta | dy_Lambda_x,xxx": -0.5000000000000006
+    },
+    "rational": {
+     "Delta*Delta | dxdxdx_g_xy": {
+      "p": 1,
+      "q": 1,
+      "value": 1.0,
+      "deviation": 8.659739592076221e-15
+     },
+     "Delta*Delta | dxdxdy_g_xx": {
+      "p": -5,
+      "q": 4,
+      "value": -1.25,
+      "deviation": 2.220446049250313e-15
+     },
+     "Delta*Delta | dx_Lambda_x,xxy": {
+      "p": 2,
+      "q": 1,
+      "value": 2.0,
+      "deviation": 3.552713678800501e-15
+     },
+     "Delta*Delta | dy_Lambda_x,xxx": {
+      "p": -1,
+      "q": 2,
+      "value": -0.5,
+      "deviation": -5.551115123125783e-16
+     }
+    }
+   },
+   {
+    "dropped": "Delta*Delta | ReQ5_x,xxxy",
+    "equals": {
+     "Delta*Delta | dxdxdy_g_xx": -0.2499999999999969,
+     "Delta*Delta | dx_Lambda_x,xxy": 0.9999999999999908,
+     "Delta*Delta | dy_Lambda_x,xxx": 0.49999999999999295
+    },
+    "rational": {
+     "Delta*Delta | dxdxdy_g_xx": {
+      "p": -1,
+      "q": 4,
+      "value": -0.25,
+      "deviation": 3.1086244689504383e-15
+     },
+     "Delta*Delta | dx_Lambda_x,xxy": {
+      "p": 1,
+      "q": 1,
+      "value": 1.0,
+      "deviation": -9.2148511043888e-15
+     },
+     "Delta*Delta | dy_Lambda_x,xxx": {
+      "p": 1,
+      "q": 2,
+      "value": 0.5,
+      "deviation": -7.049916206369744e-15
+     }
+    }
+   },
+   {
+    "dropped": "Delta*dy_Delta | Lambda_tilde_x,xxx",
+    "equals": {
+     "Delta*dy_Delta | dx_T_xxx": -1.9999999999999967
+    },
+    "rational": {
+     "Delta*dy_Delta | dx_T_xxx": {
+      "p": -2,
+      "q": 1,
+      "value": -2.0,
+      "deviation": 3.3306690738754696e-15
+     }
+    }
+   },
+   {
+    "dropped": "Delta*dy_epsV | Lambda_tilde_x,xxx",
+    "equals": {
+     "Delta*dy_epsV | dx_T_xxx": -2.000000000000001
+    },
+    "rational": {
+     "Delta*dy_epsV | dx_T_xxx": {
+      "p": -2,
+      "q": 1,
+      "value": -2.0,
+      "deviation": -8.881784197001252e-16
+     }
+    }
+   },
+   {
+    "dropped": "Delta*dx_Delta | Lambda_tilde_y,xxx",
+    "equals": {
+     "Delta*dx_Delta | dxdx_Omega_xy": -0.4999999999999998,
+     "Delta*dx_Delta | dx_T_xxy": -2.9999999999999867,
+     "Delta*dx_Delta | dy_T_xxx": 0.9999999999999999,
+     "Delta*dx_Delta | g_xx*Omega_xy": 5.999999999999979
+    },
+    "rational": {
+     "Delta*dx_Delta | dxdx_Omega_xy": {
+      "p": -1,
+      "q": 2,
+      "value": -0.5,
+      "deviation": 2.220446049250313e-16
+     },
+     "Delta*dx_Delta | dx_T_xxy": {
+      "p": -3,
+      "q": 1,
+      "value": -3.0,
+      "deviation": 1.3322676295501878e-14
+     },
+     "Delta*dx_Delta | dy_T_xxx": {
+      "p": 1,
+      "q": 1,
+      "value": 1.0,
+      "deviation": -1.1102230246251565e-16
+     },
+     "Delta*dx_Delta | g_xx*Omega_xy": {
+      "p": 6,
+      "q": 1,
+      "value": 6.0,
+      "deviation": -2.1316282072803006e-14
+     }
+    }
+   },
+   {
+    "dropped": "Delta*dx_Delta | Lambda_tilde_x,xxy",
+    "equals": {
+     "Delta*dx_Delta | dxdx_Omega_xy": 0.16666666666666632,
+     "Delta*dx_Delta | dx_T_xxy": -0.9999999999999861,
+     "Delta*dx_Delta | dy_T_xxx": -1.0000000000000047,
+     "Delta*dx_Delta | g_xx*Omega_xy": -2.000000000000009
+    },
+    "rational": {
+     "Delta*dx_Delta | dxdx_Omega_xy": {
+      "p": 1,
+      "q": 6,
+      "value": 0.16666666666666666,
+      "deviation": -3.3306690738754696e-16
+     },
+     "Delta*dx_Delta | dx_T_xxy": {
+      "p": -1,
+      "q": 1,
+      "value": -1.0,
+      "deviation": 1.3877787807814457e-14
+     },
+     "Delta*dx_Delta | dy_T_xxx": {
+      "p": -1,
+      "q": 1,
+      "value": -1.0,
+      "deviation": -4.6629367034256575e-15
+     },
+     "Delta*dx_Delta | g_xx*Omega_xy": {
+      "p": -2,
+      "q": 1,
+      "value": -2.0,
+      "deviation": -8.881784197001252e-15
+     }
+    }
+   },
+   {
+    "dropped": "Delta*dx_epsV | Lambda_tilde_y,xxx",
+    "equals": {
+     "Delta*dx_epsV | dxdx_Omega_xy": -0.5000000000000003,
+     "Delta*dx_epsV | dx_T_xxy": -3.0000000000000018,
+     "Delta*dx_epsV | dy_T_xxx": 1.000000000000005,
+     "Delta*dx_epsV | g_xx*Omega_xy": 6.000000000000025
+    },
+    "rational": {
+     "Delta*dx_epsV | dxdx_Omega_xy": {
+      "p": -1,
+      "q": 2,
+      "value": -0.5,
+      "deviation": -3.3306690738754696e-16
+     },
+     "Delta*dx_epsV | dx_T_xxy": {
+      "p": -3,
+      "q": 1,
+      "value": -3.0,
+      "deviation": -1.7763568394002505e-15
+     },
+     "Delta*dx_epsV | dy_T_xxx": {
+      "p": 1,
+      "q": 1,
+      "value": 1.0,
+      "deviation": 5.10702591327572e-15
+     },
+     "Delta*dx_epsV | g_xx*Omega_xy": {
+      "p": 6,
+      "q": 1,
+      "value": 6.0,
+      "deviation": 2.4868995751603507e-14
+     }
+    }
+   },
+   {
+    "dropped": "Delta*dx_epsV | Lambda_tilde_x,xxy",
+    "equals": {
+     "Delta*dx_epsV | dxdx_Omega_xy": 0.1666666666666672,
+     "Delta*dx_epsV | dx_T_xxy": -1.0000000000000173,
+     "Delta*dx_epsV | dy_T_xxx": -0.9999999999999991,
+     "Delta*dx_epsV | g_xx*Omega_xy": -2.000000000000009
+    },
+    "rational": {
+     "Delta*dx_epsV | dxdx_Omega_xy": {
+      "p": 1,
+      "q": 6,
+      "value": 0.16666666666666666,
+      "deviation": 5.551115123125783e-16
+     },
+     "Delta*dx_epsV | dx_T_xxy": {
+      "p": -1,
+      "q": 1,
+      "value": -1.0,
+      "deviation": -1.7319479184152442e-14
+     },
+     "Delta*dx_epsV | dy_T_xxx": {
+      "p": -1,
+      "q": 1,
+      "value": -1.0,
+      "deviation": 8.881784197001252e-16
+     },
+     "Delta*dx_epsV | g_xx*Omega_xy": {
+      "p": -2,
+      "q": 1,
+      "value": -2.0,
+      "deviation": -8.881784197001252e-15
+     }
+    }
+   },
+   {
+    "dropped": "Delta*Delta | dy_Lambda_tilde_x,xxx",
+    "equals": {
+     "Delta*Delta | dxdy_T_xxx": -1.9999999999999933
+    },
+    "rational": {
+     "Delta*Delta | dxdy_T_xxx": {
+      "p": -2,
+      "q": 1,
+      "value": -2.0,
+      "deviation": 6.661338147750939e-15
+     }
+    }
+   },
+   {
+    "dropped": "Delta*Delta | dx_Lambda_tilde_y,xxx",
+    "equals": {
+     "Delta*Delta | dxdxdx_Omega_xy": -0.4999999999999992,
+     "Delta*Delta | dxdx_T_xxy": -3.000000000000002,
+     "Delta*Delta | dxdy_T_xxx": 1.000000000000023,
+     "Delta*Delta | g_xx*dx_Omega_xy": 14.000000000000021,
+     "Delta*Delta | g_xx*T_xxy": 24.00000000000012,
+     "Delta*Delta | g_xy*T_xxx": -24.000000000000327
+    },
+    "rational": {
+     "Delta*Delta | dxdxdx_Omega_xy": {
+      "p": -1,
+      "q": 2,
+      "value": -0.5,
+      "deviation": 7.771561172376096e-16
+     },
+     "Delta*Delta | dxdx_T_xxy": {
+      "p": -3,
+      "q": 1,
+      "value": -3.0,
+      "deviation": -2.220446049250313e-15
+     },
+     "Delta*Delta | dxdy_T_xxx": {
+      "p": 1,
+      "q": 1,
+      "value": 1.0,
+      "deviation": 2.3092638912203256e-14
+     },
+     "Delta*Delta | g_xx*dx_Omega_xy": {
+      "p": 14,
+      "q": 1,
+      "value": 14.0,
+      "deviation": 2.1316282072803006e-14
+     },
+     "Delta*Delta | g_xx*T_xxy": {
+      "p": 24,
+      "q": 1,
+      "value": 24.0,
+      "deviation": 1.2079226507921703e-13
+     },
+     "Delta*Delta | g_xy*T_xxx": {
+      "p": -24,
+      "q": 1,
+      "value": -24.0,
+      "deviation": -3.268496584496461e-13
+     }
+    }
+   },
+   {
+    "dropped": "Delta*Delta | dx_Lambda_tilde_x,xxy",
+    "equals": {
+     "Delta*Delta | dxdxdx_Omega_xy": 0.1666666666666656,
+     "Delta*Delta | dxdx_T_xxy": -0.9999999999999961,
+     "Delta*Delta | dxdy_T_xxx": -0.9999999999999953,
+     "Delta*Delta | g_xx*dx_Omega_xy": -4.666666666666645,
+     "Delta*Delta | g_xx*T_xxy": -7.999999999999897,
+     "Delta*Delta | g_xy*T_xxx": 7.999999999999867
+    },
+    "rational": {
+     "Delta*Delta | dxdxdx_Omega_xy": {
+      "p": 1,
+      "q": 6,
+      "value": 0.16666666666666666,
+      "deviation": -1.0547118733938987e-15
+     },
+     "Delta*Delta | dxdx_T_xxy": {
+      "p": -1,
+      "q": 1,
+      "value": -1.0,
+      "deviation": 3.885780586188048e-15
+     },
+     "Delta*Delta | dxdy_T_xxx": {
+      "p": -1,
+      "q": 1,
+      "value": -1.0,
+      "deviation": 4.6629367034256575e-15
+     },
+     "Delta*Delta | g_xx*dx_Omega_xy": {
+      "p": -14,
+      "q": 3,
+      "value": -4.666666666666667,
+      "deviation": 2.220446049250313e-14
+     },
+     "Delta*Delta | g_xx*T_xxy": {
+      "p": -8,
+      "q": 1,
+      "value": -8.0,
+      "deviation": 1.0302869668521453e-13
+     },
+     "Delta*Delta | g_xy*T_xxx": {
+      "p": 8,
+      "q": 1,
+      "value": 8.0,
+      "deviation": -1.3322676295501878e-13
+     }
+    }
+   },
+   {
+    "dropped": "Delta*dx_Delta | Lambda_y,xxx",
+    "equals": {
+     "Delta*dx_Delta | dxdx_g_xy": 1.0000000000000058,
+     "Delta*dx_Delta | dxdy_g_xx": -1.000000000000005,
+     "Delta*dx_Delta | Lambda_x,xxy": 1.000000000000015
+    },
+    "rational": {
+     "Delta*dx_Delta | dxdx_g_xy": {
+      "p": 1,
+      "q": 1,
+      "value": 1.0,
+      "deviation": 5.773159728050814e-15
+     },
+     "Delta*dx_Delta | dxdy_g_xx": {
+      "p": -1,
+      "q": 1,
+      "value": -1.0,
+      "deviation": -5.10702591327572e-15
+     },
+     "Delta*dx_Delta | Lambda_x,xxy": {
+      "p": 1,
+      "q": 1,
+      "value": 1.0,
+      "deviation": 1.509903313490213e-14
+     }
+    }
+   },
+   {
+    "dropped": "Delta*dx_epsV | Lambda_y,xxx",
+    "equals": {
+     "Delta*dx_epsV | dxdx_g_xy": 0.9999999999999878,
+     "Delta*dx_epsV | dxdy_g_xx": -0.9999999999999922,
+     "Delta*dx_epsV | Lambda_x,xxy": 0.9999999999999654
+    },
+    "rational": {
+     "Delta*dx_epsV | dxdx_g_xy": {
+      "p": 1,
+      "q": 1,
+      "value": 1.0,
+      "deviation": -1.2212453270876722e-14
+     },
+     "Delta*dx_epsV | dxdy_g_xx": {
+      "p": -1,
+      "q": 1,
+      "value": -1.0,
+      "deviation": 7.771561172376096e-15
+     },
+     "Delta*dx_epsV | Lambda_x,xxy": {
+      "p": 1,
+      "q": 1,
+      "value": 1.0,
+      "deviation": -3.4638958368304884e-14
+     }
+    }
+   },
+   {
+    "dropped": "Delta*Delta | dx_Lambda_y,xxx",
+    "equals": {
+     "Delta*Delta | dxdxdx_g_xy": 0.9999999999999998,
+     "Delta*Delta | dxdxdy_g_xx": -1.0,
+     "Delta*Delta | dx_Lambda_x,xxy": 0.9999999999999943
+    },
+    "rational": {
+     "Delta*Delta | dxdxdx_g_xy": {
+      "p": 1,
+      "q": 1,
+      "value": 1.0,
+      "deviation": -2.220446049250313e-16
+     },
+     "Delta*Delta | dxdxdy_g_xx": {
+      "p": -1,
+      "q": 1,
+      "value": -1.0,
+      "deviation": 0.0
+     },
+     "Delta*Delta | dx_Lambda_x,xxy": {
+      "p": 1,
+      "q": 1,
+      "value": 1.0,
+      "deviation": -5.662137425588298e-15
+     }
+    }
+   },
+   {
+    "dropped": "Delta*Delta | Omega_xy*T_xxx",
+    "equals": {
+     "Delta*Delta | g_xx*dx_g_xy": -2.000000000000003,
+     "Delta*Delta | g_xx*dy_g_xx": 0.9999999999999997,
+     "Delta*Delta | g_xy*dx_g_xx": 1.0000000000000047
+    },
+    "rational": {
+     "Delta*Delta | g_xx*dx_g_xy": {
+      "p": -2,
+      "q": 1,
+      "value": -2.0,
+      "deviation": -3.1086244689504383e-15
+     },
+     "Delta*Delta | g_xx*dy_g_xx": {
+      "p": 1,
+      "q": 1,
+      "value": 1.0,
+      "deviation": -3.3306690738754696e-16
+     },
+     "Delta*Delta | g_xy*dx_g_xx": {
+      "p": 1,
+      "q": 1,
+      "value": 1.0,
+      "deviation": 4.6629367034256575e-15
+     }
+    }
+   },
+   {
+    "dropped": "Delta*Delta | Omega_xy*dx_g_xx",
+    "equals": {
+     "Delta*Delta | g_xx*dx_Omega_xy": 1.3333333333333317,
+     "Delta*Delta | g_xx*T_xxy": 3.9999999999999964,
+     "Delta*Delta | g_xy*T_xxx": -3.9999999999999862
+    },
+    "rational": {
+     "Delta*Delta | g_xx*dx_Omega_xy": {
+      "p": 4,
+      "q": 3,
+      "value": 1.3333333333333333,
+      "deviation": -1.5543122344752192e-15
+     },
+     "Delta*Delta | g_xx*T_xxy": {
+      "p": 4,
+      "q": 1,
+      "value": 4.0,
+      "deviation": -3.552713678800501e-15
+     },
+     "Delta*Delta | g_xy*T_xxx": {
+      "p": -4,
+      "q": 1,
+      "value": -4.0,
+      "deviation": 1.3766765505351941e-14
+     }
+    }
+   }
+  ],
+  "dropped": [
+   "Delta*Delta | ImQ5_y,xxxx",
+   "Delta*Delta | ReQ5_y,xxxx",
+   "Delta*Delta | ReQ5_x,xxxy",
+   "Delta*dy_Delta | Lambda_tilde_x,xxx",
+   "Delta*dy_epsV | Lambda_tilde_x,xxx",
+   "Delta*dx_Delta | Lambda_tilde_y,xxx",
+   "Delta*dx_Delta | Lambda_tilde_x,xxy",
+   "Delta*dx_epsV | Lambda_tilde_y,xxx",
+   "Delta*dx_epsV | Lambda_tilde_x,xxy",
+   "Delta*Delta | dy_Lambda_tilde_x,xxx",
+   "Delta*Delta | dx_Lambda_tilde_y,xxx",
+   "Delta*Delta | dx_Lambda_tilde_x,xxy",
+   "Delta*dx_Delta | Lambda_y,xxx",
+   "Delta*dx_epsV | Lambda_y,xxx",
+   "Delta*Delta | dx_Lambda_y,xxx",
+   "Delta*Delta | Omega_xy*T_xxx",
+   "Delta*Delta | Omega_xy*dx_g_xx"
+  ],
+  "gap": [
+   1.443176548370601e-05,
+   2.878492636014718e-16
+  ]
+ },
+ "n4_xx": {
+  "columns": 87,
+  "rank": 74,
+  "relations": [
+   {
+    "dropped": "Delta*Delta | dx_ReQ5_x,xxxx",
+    "equals": {
+     "Delta*Delta | dxdxdxdx_g_xx": -0.24999999999997322,
+     "Delta*Delta | dxdx_Lambda_x,xxx": 1.4999999999998792
+    },
+    "rational": {
+     "Delta*Delta | dxdxdxdx_g_xx": {
+      "p": -1,
+      "q": 4,
+      "value": -0.25,
+      "deviation": 2.67841304690819e-14
+     },
+     "Delta*Delta | dxdx_Lambda_x,xxx": {
+      "p": 3,
+      "q": 2,
+      "value": 1.5,
+      "deviation": -1.2079226507921703e-13
+     }
+    }
+   },
+   {
+    "dropped": "Delta*dx_Delta | ReQ5_x,xxxx",
+    "equals": {
+     "Delta*dx_Delta | dxdxdx_g_xx": -0.25000000000006156,
+     "Delta*dx_Delta | dx_Lambda_x,xxx": 1.500000000000252
+    },
+    "rational": {
+     "Delta*dx_Delta | dxdxdx_g_xx": {
+      "p": -1,
+      "q": 4,
+      "value": -0.25,
+      "deviation": -6.156186671546493e-14
+     },
+     "Delta*dx_Delta | dx_Lambda_x,xxx": {
+      "p": 3,
+      "q": 2,
+      "value": 1.5,
+      "deviation": 2.5202062658991053e-13
+     }
+    }
+   },
+   {
+    "dropped": "Delta*dx_epsV | ReQ5_x,xxxx",
+    "equals": {
+     "Delta*dx_epsV | dxdxdx_g_xx": -0.24999999999999023,
+     "Delta*dx_epsV | dx_Lambda_x,xxx": 1.499999999999796
+    },
+    "rational": {
+     "Delta*dx_epsV | dxdxdx_g_xx": {
+      "p": -1,
+      "q": 4,
+      "value": -0.25,
+      "deviation": 9.769962616701378e-15
+     },
+     "Delta*dx_epsV | dx_Lambda_x,xxx": {
+      "p": 3,
+      "q": 2,
+      "value": 1.5,
+      "deviation": -2.0405899192610377e-13
+     }
+    }
+   },
+   {
+    "dropped": "dx_Delta*dx_Delta | Lambda_tilde_x,xxx",
+    "equals": {
+     "dx_Delta*dx_Delta | dx_T_xxx": -2.0000000000000226
+    },
+    "rational": {
+     "dx_Delta*dx_Delta | dx_T_xxx": {
+      "p": -2,
+      "q": 1,
+      "value": -2.0,
+      "deviation": -2.2648549702353193e-14
+     }
+    }
+   },
+   {
+    "dropped": "dx_epsV*dx_Delta | Lambda_tilde_x,xxx",
+    "equals": {
+     "dx_epsV*dx_Delta | dx_T_xxx": -1.9999999999999711
+    },
+    "rational": {
+     "dx_epsV*dx_Delta | dx_T_xxx": {
+      "p": -2,
+      "q": 1,
+      "value": -2.0,
+      "deviation": 2.886579864025407e-14
+     }
+    }
+   },
+   {
+    "dropped": "dx_epsV*dx_epsV | Lambda_tilde_x,xxx",
+    "equals": {
+     "dx_epsV*dx_epsV | dx_T_xxx": -2.0000000000000044
+    },
+    "rational": {
+     "dx_epsV*dx_epsV | dx_T_xxx": {
+      "p": -2,
+      "q": 1,
+      "value": -2.0,
+      "deviation": -4.440892098500626e-15
+     }
+    }
+   },
+   {
+    "dropped": "Delta*dxdx_Delta | Lambda_tilde_x,xxx",
+    "equals": {
+     "Delta*dxdx_Delta | dx_T_xxx": -2.0000000000000204
+    },
+    "rational": {
+     "Delta*dxdx_Delta | dx_T_xxx": {
+      "p": -2,
+      "q": 1,
+      "value": -2.0,
+      "deviation": -2.042810365310288e-14
+     }
+    }
+   },
+   {
+    "dropped": "Delta*dxdx_epsV | Lambda_tilde_x,xxx",
+    "equals": {
+     "Delta*dxdx_epsV | dx_T_xxx": -1.9999999999999707
+    },
+    "rational": {
+     "Delta*dxdx_epsV | dx_T_xxx": {
+      "p": -2,
+      "q": 1,
+      "value": -2.0,
+      "deviation": 2.930988785010413e-14
+     }
+    }
+   },
+   {
+    "dropped": "Delta*dx_Delta | dx_Lambda_tilde_x,xxx",
+    "equals": {
+     "Delta*dx_Delta | dxdx_T_xxx": -1.9999999999999158
+    },
+    "rational": {
+     "Delta*dx_Delta | dxdx_T_xxx": {
+      "p": -2,
+      "q": 1,
+      "value": -2.0,
+      "deviation": 8.415490526658687e-14
+     }
+    }
+   },
+   {
+    "dropped": "Delta*dx_epsV | dx_Lambda_tilde_x,xxx",
+    "equals": {
+     "Delta*dx_epsV | dxdx_T_xxx": -2.000000000000061
+    },
+    "rational": {
+     "Delta*dx_epsV | dxdx_T_xxx": {
+      "p": -2,
+      "q": 1,
+      "value": -2.0,
+      "deviation": -6.084022174945858e-14
+     }
+    }
+   },
+   {
+    "dropped": "Delta*Delta | g_xx*Lambda_tilde_x,xxx",
+    "equals": {
+     "Delta*Delta | g_xx*dx_T_xxx": -2.0000000000000075
+    },
+    "rational": {
+     "Delta*Delta | g_xx*dx_T_xxx": {
+      "p": -2,
+      "q": 1,
+      "value": -2.0,
+      "deviation": -7.549516567451064e-15
+     }
+    }
+   },
+   {
+    "dropped": "Delta*Delta | dxdx_Lambda_tilde_x,xxx",
+    "equals": {
+     "Delta*Delta | dxdxdx_T_xxx": -1.9999999999999019
+    },
+    "rational": {
+     "Delta*Delta | dxdxdx_T_xxx": {
+      "p": -2,
+      "q": 1,
+      "value": -2.0,
+      "deviation": 9.814371537686384e-14
+     }
+    }
+   },
+   {
+    "dropped": "Delta*Delta | g_xx*Lambda_x,xxx",
+    "equals": {
+     "Delta*Delta | g_xx*dxdx_g_xx": 0.500000000000009,
+     "Delta*Delta | dx_g_xx*dx_g_xx": -0.24999999999999628,
+     "Delta*Delta | T_xxx*T_xxx": -1.0000000000002458,
+     "Delta*Delta | g_xx*g_xx*g_xx": -3.99999999999996
+    },
+    "rational": {
+     "Delta*Delta | g_xx*dxdx_g_xx": {
+      "p": 1,
+      "q": 2,
+      "value": 0.5,
+      "deviation": 8.992806499463768e-15
+     },
+     "Delta*Delta | dx_g_xx*dx_g_xx": {
+      "p": -1,
+      "q": 4,
+      "value": -0.25,
+      "deviation": 3.7192471324942744e-15
+     },
+     "Delta*Delta | T_xxx*T_xxx": {
+      "p": -1,
+      "q": 1,
+      "value": -1.0,
+      "deviation": -2.4580337765200966e-13
+     },
+     "Delta*Delta | g_xx*g_xx*g_xx": {
+      "p": -4,
+      "q": 1,
+      "value": -4.0,
+      "deviation": 3.9968028886505635e-14
+     }
+    }
+   }
+  ],
+  "dropped": [
+   "Delta*Delta | dx_ReQ5_x,xxxx",
+   "Delta*dx_Delta | ReQ5_x,xxxx",
+   "Delta*dx_epsV | ReQ5_x,xxxx",
+   "dx_Delta*dx_Delta | Lambda_tilde_x,xxx",
+   "dx_epsV*dx_Delta | Lambda_tilde_x,xxx",
+   "dx_epsV*dx_epsV | Lambda_tilde_x,xxx",
+   "Delta*dxdx_Delta | Lambda_tilde_x,xxx",
+   "Delta*dxdx_epsV | Lambda_tilde_x,xxx",
+   "Delta*dx_Delta | dx_Lambda_tilde_x,xxx",
+   "Delta*dx_epsV | dx_Lambda_tilde_x,xxx",
+   "Delta*Delta | g_xx*Lambda_tilde_x,xxx",
+   "Delta*Delta | dxdx_Lambda_tilde_x,xxx",
+   "Delta*Delta | g_xx*Lambda_x,xxx"
+  ],
+  "gap": [
+   2.145669319991399e-06,
+   8.976874612403012e-16
+  ]
+ }
+}

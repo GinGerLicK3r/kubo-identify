@@ -29,7 +29,7 @@ BASE = dict(g=2, Omega=2, T=3, Lambda=4, Lambda_tilde=4, ReQ5=5, ImQ5=5)
 
 @dataclass(frozen=True)
 class EnergyFactor:
-    """d^indices eps^C (kind 'epsC', at least one index) or d^indices Delta (kind 'Delta')."""
+    """d^indices eps^C ('epsC') or d^indices eps^V ('epsV'), at least one index, or d^indices Delta ('Delta')."""
     kind: str
     indices: tuple
 
@@ -105,18 +105,24 @@ def geometric_products(order, dimension=2):
     return out
 
 
-def energy_factors(dimension=2, max_order=MAX_ENERGY_ORDER):
+def energy_factors(dimension=2, max_order=MAX_ENERGY_ORDER, band_energy='epsC'):
+    """Energy factors; band_energy 'epsC' (default) or 'epsV' spans the same space (eps^C = eps^V + Delta)."""
+    if band_energy not in ('epsC', 'epsV'):
+        raise ValueError('band_energy must be epsC or epsV')
     out = []
     for m in range(0, max_order+1):
         for idx in itertools.combinations_with_replacement(range(dimension), m):
             if m:
-                out.append(EnergyFactor('epsC', idx))
+                out.append(EnergyFactor(band_energy, idx))
             out.append(EnergyFactor('Delta', idx))
     return out
 
 
-def generate_intraband_library(target, delta_powers=(0,), dimension=2):
-    """Columns obeying R1-R6 for the free-index multiset `target` (length n + 2)."""
+def generate_intraband_library(target, delta_powers=(0,), dimension=2, band_energy='epsC'):
+    """Columns obeying R1-R6 for the free-index multiset `target` (length n + 2).
+
+    band_energy='epsV' builds the same span in the (eps^V, Delta) basis instead of (eps^C, Delta).
+    """
     target = tuple(sorted(target))
     total = len(target)
     by_order = {}
@@ -126,7 +132,7 @@ def generate_intraband_library(target, delta_powers=(0,), dimension=2):
             groups[tuple(sorted(a for b in g for a in b.free))].append(g)
         by_order[order] = groups
     columns = []
-    for e1, e2 in itertools.combinations_with_replacement(energy_factors(dimension), 2):
+    for e1, e2 in itertools.combinations_with_replacement(energy_factors(dimension, band_energy=band_energy), 2):
         used = len(e1.indices)+len(e2.indices)
         rest = total-used
         if rest < 0 or rest == 1:
