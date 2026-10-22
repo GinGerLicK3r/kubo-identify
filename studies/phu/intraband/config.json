@@ -1,0 +1,221 @@
+{
+ "study": "phu/intraband (Phase 2, q || x)",
+ "version": "1.0",
+ "date": "2026-10-22",
+ "status": "Exploratory study in the user's lane; not a ticket. Blind rule: the user's hand expansion and Kozii et al. PRL 126, 156602 (2021) SM I.C are not consulted.",
+ "targets": {
+  "n0_xx": {
+   "n": 0,
+   "component": "xx",
+   "part": "real",
+   "library": "n0_xx"
+  },
+  "n0_xy": {
+   "n": 0,
+   "component": "xy",
+   "part": "real",
+   "library": "n0_xy"
+  },
+  "n0_yy": {
+   "n": 0,
+   "component": "yy",
+   "part": "real",
+   "library": "n0_yy"
+  },
+  "n0_xy_im": {
+   "n": 0,
+   "component": "xy",
+   "part": "imag",
+   "library": "n0_xy"
+  },
+  "n1_xx": {
+   "n": 1,
+   "component": "xx",
+   "part": "real",
+   "library": "n1_xx"
+  },
+  "n1_xy": {
+   "n": 1,
+   "component": "xy",
+   "part": "real",
+   "library": "n1_xy"
+  },
+  "n1_yy": {
+   "n": 1,
+   "component": "yy",
+   "part": "real",
+   "library": "n1_yy"
+  },
+  "n1_xy_im": {
+   "n": 1,
+   "component": "xy",
+   "part": "imag",
+   "library": "n1_xy"
+  },
+  "n2_xx": {
+   "n": 2,
+   "component": "xx",
+   "part": "real",
+   "library": "n2_xx"
+  },
+  "n2_xy": {
+   "n": 2,
+   "component": "xy",
+   "part": "real",
+   "library": "n2_xy"
+  },
+  "n2_yy": {
+   "n": 2,
+   "component": "yy",
+   "part": "real",
+   "library": "n2_yy"
+  },
+  "n2_xy_im": {
+   "n": 2,
+   "component": "xy",
+   "part": "imag",
+   "library": "n2_xy"
+  },
+  "n3_xx": {
+   "n": 3,
+   "component": "xx",
+   "part": "real",
+   "library": "n3_xx"
+  },
+  "n3_xy": {
+   "n": 3,
+   "component": "xy",
+   "part": "real",
+   "library": "n3_xy"
+  },
+  "n3_yy": {
+   "n": 3,
+   "component": "yy",
+   "part": "real",
+   "library": "n3_yy"
+  },
+  "n3_xy_im": {
+   "n": 3,
+   "component": "xy",
+   "part": "imag",
+   "library": "n3_xy"
+  },
+  "n4_xx": {
+   "n": 4,
+   "component": "xx",
+   "part": "real",
+   "library": "n4_xx"
+  },
+  "n4_xy": {
+   "n": 4,
+   "component": "xy",
+   "part": "real",
+   "library": "n4_xy"
+  },
+  "n4_yy": {
+   "n": 4,
+   "component": "yy",
+   "part": "real",
+   "library": "n4_yy"
+  },
+  "n4_xy_im": {
+   "n": 4,
+   "component": "xy",
+   "part": "imag",
+   "library": "n4_xy"
+  }
+ },
+ "label": "F^(n)_{ij,x...x}[k] = coefficient of t^n of F^VV_ij[k, t x_hat], qgeom.observables.intraband_kernel.taylor_coefficients (route b)",
+ "library_file": "library_frozen.json",
+ "library_sha256": "931d8ecbcc1355d912534db87f4dce6d1b3d2cddcae7859bf949cfe28f15cb23",
+ "N_fit": {
+  "0": 128,
+  "1": 128,
+  "2": 128,
+  "3": 64,
+  "4": 64
+ },
+ "N_heldout": 256,
+ "models": {
+  "development": [
+   "22 S2 (H1-H6, PHU_X1-X6, PHU_R1-R10)",
+   "PHU_G1-G12 (development_general.json)"
+  ],
+  "heldout": "heldout.json (PHU_Z1-Z6, seed 20261026), committed in 2458e55 before evaluation"
+ },
+ "splits": {
+  "training": [
+   "H1",
+   "H2",
+   "H3",
+   "H4",
+   "PHU_X1",
+   "PHU_X3",
+   "PHU_X5",
+   "PHU_R1",
+   "PHU_R2",
+   "PHU_R3",
+   "PHU_R5",
+   "PHU_R6",
+   "PHU_R8",
+   "PHU_R9",
+   "PHU_G1",
+   "PHU_G2",
+   "PHU_G5",
+   "PHU_G6",
+   "PHU_G9",
+   "PHU_G11"
+  ],
+  "validation": [
+   "H5",
+   "H6",
+   "PHU_X2",
+   "PHU_X4",
+   "PHU_X6",
+   "PHU_R4",
+   "PHU_R7",
+   "PHU_R10",
+   "PHU_G3",
+   "PHU_G4",
+   "PHU_G7",
+   "PHU_G8",
+   "PHU_G10",
+   "PHU_G12"
+  ]
+ },
+ "fit_function": "qgeom.discovery.sparse_baseline.discover_formula (unchanged)",
+ "fit_options": {
+  "lasso_points": 61,
+  "lasso_decades": 10,
+  "lasso": {
+   "kkt_normalized_tolerance": 1e-09,
+   "max_sweeps": 200000,
+   "polish_every": 5
+  },
+  "ridge": {
+   "relative_penalties": [
+    1e-08,
+    1e-07,
+    1e-06,
+    1e-05,
+    0.0001,
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0
+   ]
+  },
+  "selection": {
+   "response_relative_limit": 1e-08,
+   "tie_tolerance": 1e-12
+  }
+ },
+ "solver_fallback": "If the LASSO path fails its KKT check, rerun with the T005 path (31 points, 5 decades) and record the failure (as in Phase 1).",
+ "pruning_diagnostic": "Selected terms with scaled weight |beta_j| s_j < 1e-8 x max are dropped and the rest refitted (full OLS of discover_formula); the unpruned selection stays primary.",
+ "control": "Delta^r control library (r = -1, 0, +1) fitted the same way; its full OLS weights by r are reported.",
+ "rational_report": {
+  "max_denominator": 48
+ }
+}

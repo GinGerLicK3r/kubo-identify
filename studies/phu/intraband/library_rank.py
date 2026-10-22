@@ -3,16 +3,18 @@
 python library_rank.py   (from this folder; writes results/library_rank.json; geometry and energies only)
 
 Targets: F^(n)_{ij,x...x}, n = 0..4, ij in {xx, xy, yy} (Re and Im of the xy component share a
-library). Columns from qgeom.geometry.intraband_library (rules R1-R6) are evaluated on the 22
-two-band development models (N = 32), RMS-scaled, and null vectors (scaled singular values
-< 1e-10) row-reduced into relations "dropped column = sum c_j column_j".
-Pivot preference (dropped first): Lambda_tilde (and its derivatives), then Lambda, then products
-of two or more blocks, then single blocks; ReQ5/ImQ5 columns are never chosen as pivots, and every
-relation that involves ReQ5 or ImQ5 is flagged for the user's decision.
+library). Columns from qgeom.geometry.intraband_library (rules R1-R6) are evaluated on the 34
+two-band development models (22 S2 + PHU_G1-G12, N = 32), RMS-scaled, and null vectors (scaled
+singular values < 1e-10) row-reduced into relations "dropped column = sum c_j column_j".
+Pivot preference (dropped first), user's decision of 2026-10-22: ReQ5/ImQ5 components wherever a
+relation allows, then Lambda_tilde (and its derivatives), then Lambda, then products of two or more
+blocks, then single blocks. Relations involving ReQ5/ImQ5 are flagged in the output.
+python library_rank.py --s2-only reproduces the first (S2-only) run, which exposed the
+S2-family identities d_x^3 H = -d_x H.
 """
 import sys
 import numpy as np
-from common import HERE, S2Model, grid, write, development_models
+from common import HERE, grid, write, development_models, s2_development_models, make_model
 from qgeom.geometry.projector_jets import model_jets, multi_indices
 from qgeom.geometry.intraband_library import generate_intraband_library, intraband_context, design_matrix
 sys.path.insert(0, str(HERE.parent/'q2_hall'))
@@ -27,7 +29,7 @@ Q5 = ('ReQ5', 'ImQ5')
 def preference(column):
     forms = {b.form for b in column.geometry}
     if forms & set(Q5):
-        return -1
+        return 5
     if 'Lambda_tilde' in forms:
         return 4
     if 'Lambda' in forms:
@@ -38,9 +40,10 @@ def preference(column):
 def main():
     libraries = {name: generate_intraband_library(target) for name, target in TARGETS.items()}
     blocks = {name: [] for name in TARGETS}
-    for p in development_models().values():
+    models = s2_development_models() if '--s2-only' in sys.argv else development_models()
+    for p in models.values():
         k = grid(N).reshape(-1, 2)
-        jets = model_jets(S2Model(p), k, {}, multi_indices(2, 5))
+        jets = model_jets(make_model(p), k, {}, multi_indices(2, 5))
         e, u = np.linalg.eigh(jets[()])
         context = intraband_context(e, u, jets)
         for name, columns in libraries.items():
@@ -69,7 +72,7 @@ def main():
                          relations_involving_Q5=sum(r['involves_Q5'] for r in found), names=names)
         print(f"{name:7s} cols {len(names):4d} rank {rank:4d} relations {len(found):3d} (Q5: {out[name]['relations_involving_Q5']:3d})"
               f" kept cond {out[name]['kept_condition_number']:.2e} gap {out[name]['gap']}")
-    write(HERE/'results'/'library_rank.json', out)
+    write(HERE/'results'/('library_rank_s2_only.json' if '--s2-only' in sys.argv else 'library_rank.json'), out)
 
 
 if __name__ == '__main__':

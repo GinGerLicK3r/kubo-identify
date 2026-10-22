@@ -7,7 +7,7 @@ two-band development models (N = 48), RMS-scaled, and the scaled singular values
 """
 import itertools
 import numpy as np
-from common import HERE, S2Model, grid, write, development_models
+from common import HERE, S2Model, grid, write, s2_development_models as development_models
 from qgeom.geometry.projector_jets import model_jets, projector_jets, multi_indices
 from qgeom.geometry.hermitian_forms import hermitian_form
 
