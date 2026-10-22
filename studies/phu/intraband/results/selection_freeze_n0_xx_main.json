@@ -1,0 +1,36 @@
+{
+ "target": "n0_xx",
+ "library": "main",
+ "names": [
+  "Delta*Delta | g_xx",
+  "Delta*dxdx_epsC | 1",
+  "Delta*dxdx_Delta | 1",
+  "dx_epsC*dx_epsC | 1",
+  "dx_epsC*dx_Delta | 1",
+  "dx_Delta*dx_Delta | 1"
+ ],
+ "beta": [
+  -1.8713376029811424e-16,
+  0.0,
+  -1.3306290032551957e-17,
+  1.0000000000000078,
+  -2.0000000000000053,
+  1.0000000000000009
+ ],
+ "support": [
+  0,
+  2,
+  3,
+  4,
+  5
+ ],
+ "heldout_file_read": false,
+ "pruned_beta": [
+  0.0,
+  0.0,
+  0.0,
+  0.9999999999999952,
+  -1.999999999999997,
+  0.9999999999999999
+ ]
+}
