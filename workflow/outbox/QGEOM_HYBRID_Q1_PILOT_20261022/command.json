@@ -1,0 +1,25 @@
+{
+  "command": [
+    "C:\\Users\\goose\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-B",
+    "scripts/run_hybrid_comparison.py"
+  ],
+  "cwd": "D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery",
+  "timeout_seconds": 25.0,
+  "task_id": "QGEOM_HYBRID_Q1_PILOT_20261022",
+  "task_limit_seconds": 60,
+  "project_limit_seconds": 1200.0,
+  "environment": {
+    "OMP_NUM_THREADS": "2",
+    "OMP_THREAD_LIMIT": "2",
+    "OPENBLAS_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "VECLIB_MAXIMUM_THREADS": "2",
+    "NUMEXPR_NUM_THREADS": "2",
+    "BLIS_NUM_THREADS": "2",
+    "PYTHONPATH": "D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\src",
+    "CUDA_VISIBLE_DEVICES": "",
+    "QGEOM_TASK_ID": "QGEOM_HYBRID_Q1_PILOT_20261022",
+    "QGEOM_ACCOUNTED_RUN": "f9512f8c8d19493a825e8ecc3466fb06"
+  }
+}

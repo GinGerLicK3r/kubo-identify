@@ -111,6 +111,11 @@ does not change the scientific outcome or open a new Floquet calculation.
 
 ## Research execution and extension
 
+The [hybrid-method guide](HYBRID_METHODS.md) explains the attributed analytic-jet
+backend and `separate_candidate_library` bridge. It connects generated prescribed
+products to the same pure-geometry arrays used by tomography and smooth learning.
+The existing public demos and four principal observable studies remain intact.
+
 `workflow/outbox/` contains immutable scientific evidence. `workflow/work/` holds
 ignored local working files. Benchmark executors and ticket test files preserve
 the original experiments and their access/budget guards. Use

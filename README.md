@@ -30,6 +30,12 @@ The [midway report](output/pdf/qgeom_midway_report_neurips_2026_10_22.pdf)
 describes this progression with figures. These are four scientific benchmarks;
 the five small software demos below exercise reusable parts of the framework.
 
+The [hybrid-method comparison](docs/HYBRID_METHODS.md) connects analytic projector
+derivatives and generated candidate libraries to the existing coefficient
+learners. A bounded Q1 comparison recovered the supplied-library baseline and
+learned raw-coordinate coefficient functions with 0.04651% worst test response
+error. The report distinguishes interpolation flexibility from extrapolation.
+
 ## Start here
 
 Python 3.10+ is required. From a checkout:

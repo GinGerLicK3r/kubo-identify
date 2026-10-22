@@ -1,6 +1,6 @@
 {
   "project": "CMU10749_quantum_geometric_formula_discovery",
-  "state_version": 88,
+  "state_version": 90,
   "created_date": "2026-10-14",
   "scientific_status": "NONZERO_FINITE_SAMPLE_CALIBRATION_PASS",
   "active_task_id": "QGEOM_NLOM_T001R",
@@ -47,7 +47,8 @@
     "ULRICH_NLHE_T009",
     "QGEOM_BASELINE_NLOM_T001",
     "QGEOM_NLOM_T001R",
-    "QGEOM_PHU_REPRO_20261022"
+    "QGEOM_PHU_REPRO_20261022",
+    "QGEOM_HYBRID_Q1_PILOT_20261022"
   ],
   "accepted_checkpoints": [
     1,
@@ -58,7 +59,7 @@
   "latest_return_path": "workflow/outbox/QGEOM_NLOM_T001R/report.md",
   "repository_version_or_hash": "sha256:4357e9470a9babf9c203e012f46ec24fb7a2967cf554a2ce19219b3ce94926d0",
   "source_brief_sha256": "7f8194975b9cc940d9ae9512bc39a0ada2d2e04f939a33a8941ce7007efda671",
-  "cumulative_numerical_subprocess_seconds": 1129.5576498001883,
+  "cumulative_numerical_subprocess_seconds": 1136.7397392002003,
   "per_task_consumption": {
     "CP1_T001": {
       "numerical_subprocess_seconds": 15.985624800047436,
@@ -768,6 +769,18 @@
       "no_further_execution_authorized": true,
       "passed_formula_replay": true,
       "original_unit_suite_passed": false
+    },
+    "QGEOM_HYBRID_Q1_PILOT_20261022": {
+      "status": "COMPARISON_COMPLETE_READY_FOR_REVIEW",
+      "numerical_subprocess_seconds": 7.182089400012046,
+      "task_limit_seconds": 60,
+      "command_limit_seconds": 25,
+      "repair_cycles_consumed": 0,
+      "test_commands": 2,
+      "no_further_execution_authorized": true,
+      "passed_unit_tests": 14,
+      "passed_pilot_checks": 128,
+      "passed_outcome_gates": 4
     }
   },
   "unreconciled_runs": [],
@@ -5707,8 +5720,8 @@
     "github_branch": "feature/two-band-workflow",
     "scientific_acceptance_changed": false
   },
-  "remaining_project_seconds": 70.4423501998117,
-  "remaining_numerical_subprocess_seconds": 70.4423501998117,
+  "remaining_project_seconds": 63.26026079979965,
+  "remaining_numerical_subprocess_seconds": 63.26026079979965,
   "maintenance_return_path": "workflow/outbox/QGEOM_FRAMEWORK_REORG_return.zip",
   "current_calibration_task": {
     "task_id": "XIANG_FF_T001",
@@ -9736,5 +9749,34 @@
     "report_path": "workflow/outbox/QGEOM_PHU_REPRO_20261022/report.md",
     "consumed_seconds": 155.94966110005043
   },
-  "latest_phu_reproduction_return_path": "workflow/outbox/QGEOM_PHU_REPRO_20261022_return.zip"
+  "latest_phu_reproduction_return_path": "workflow/outbox/QGEOM_PHU_REPRO_20261022_return.zip",
+  "current_hybrid_comparison_task": {
+    "task_id": "QGEOM_HYBRID_Q1_PILOT_20261022",
+    "status": "COMPARISON_COMPLETE_READY_FOR_REVIEW",
+    "user_request": "can you combine his method with ours, and compare which one could be more general in future",
+    "branch": "feature/hybrid-geometry-learning-2026-10-22",
+    "config_sha256": "660dfaa7ba441388a26de6d62d2fd39b2a999285d175e3c4cb0cb91afb451630",
+    "task_limit_seconds": 60,
+    "command_limit_seconds": 25,
+    "previous_active_task": "QGEOM_NLOM_T001R",
+    "scientific_acceptance_changed": false,
+    "starting_cumulative_seconds": 1129.5576498001883,
+    "existing_exposure_preserved": true,
+    "closed_for_review": true,
+    "accepted_by_advisor": false,
+    "scientific_seconds": 7.182089400012046,
+    "report_path": "workflow/outbox/QGEOM_HYBRID_Q1_PILOT_20261022/report.md",
+    "return_path": "workflow/outbox/QGEOM_HYBRID_Q1_PILOT_20261022_return.zip",
+    "selected_sparse_support": [
+      0,
+      3,
+      7
+    ],
+    "worst_response_relative": {
+      "prescribed_dictionary": 1.1345135214394224e-15,
+      "raw_spectral_spline": 0.0004650976246957529
+    },
+    "extrapolation_validated": false,
+    "fresh_geometry_claim": false
+  }
 }

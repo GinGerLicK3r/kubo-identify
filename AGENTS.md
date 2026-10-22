@@ -1,3 +1,25 @@
+## Authorized hybrid-method implementation and comparison — 2026-10-22
+
+Completed COMPARISON_COMPLETE_READY_FOR_REVIEW: 14 focused tests, 128 pilot
+checks and four outcome gates passed. Supplied-library worst response error
+1.1345135214394224e-15; learned raw-coordinate spline 0.0004650976246957529.
+Scope is fixed-momentum in-domain spectral interpolation and already-exposed
+geometry controls, not extrapolation or universal recovery. Task use
+7.182089400012 s; cumulative 1136.7397392002003/1200, remaining 63.260260799799655.
+Read docs/HYBRID_METHODS.md and workflow/outbox/QGEOM_HYBRID_Q1_PILOT_20261022/report.md.
+The task is closed; reuse results. No extra run or next task is authorized.
+
+The user now asks to combine the colleague's method with ours and compare future
+generality. QGEOM_HYBRID_Q1_PILOT_20261022 integrates attributed jet/form/library
+utilities on feature/hybrid-geometry-learning-2026-10-22, without merging study
+code. This supersedes the earlier no-copy restriction for the named utilities.
+Read its inbox plan, frozen config and current_hybrid_comparison_task. Use the
+existing accounted runner: chosen task cap 60 seconds, command cap 25 seconds,
+unchanged project ceiling 1200 (entry use 1129.5576498001883). No old experiment
+rerun, neural training, relaxed gates, unrelated repair or publication. Preserve
+all old evidence and scientific review states. One diagnosed implementation
+repair only. Compare the prescribed Q1 arms and stop with the measured outcome.
+
 ## Authorized publication of Wen's branch — 2026-10-22
 
 The user explicitly requests pushing their own branch, containing the four

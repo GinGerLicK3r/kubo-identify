@@ -12,11 +12,12 @@ from run_support import ROOT, STATE, THREAD_ENV, WindowsJob, peak_memory, append
 
 TASK = 'QGEOM_FRAMEWORK_REORG'
 PHU_REPRO_TASK = 'QGEOM_PHU_REPRO_20261022'
+HYBRID_TASK = 'QGEOM_HYBRID_Q1_PILOT_20261022'
 
 
 def run():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--task',default=TASK,choices=(TASK,'XIANG_FF_T001','OPTICAL_T001','OPTICAL_T002','OPTICAL_T002R','OPTICAL_T003_METHOD_DEV','OPTICAL_SYMBOLIC_T001','ULRICH_NLHE_KUBO_T001','ULRICH_NLHE_T002','ULRICH_NLHE_T003','ULRICH_NLHE_T004','ULRICH_NLHE_T005','ULRICH_NLHE_T006','ULRICH_NLHE_T007','ULRICH_NLHE_T007R_SOLVER_AUDIT','QGEOM_CODE_CLEANUP','ULRICH_NLHE_T007S_STRUCTURED_SPECTRAL','ULRICH_NLHE_T007S_CACHE_REPAIR','ULRICH_NLHE_T008','ULRICH_NLHE_T009','QGEOM_BASELINE_NLOM_T001','QGEOM_NLOM_T001R','QGEOM_EXAMPLES_PUBLICATION_20261021',PHU_REPRO_TASK))
+    parser.add_argument('--task',default=TASK,choices=(TASK,'XIANG_FF_T001','OPTICAL_T001','OPTICAL_T002','OPTICAL_T002R','OPTICAL_T003_METHOD_DEV','OPTICAL_SYMBOLIC_T001','ULRICH_NLHE_KUBO_T001','ULRICH_NLHE_T002','ULRICH_NLHE_T003','ULRICH_NLHE_T004','ULRICH_NLHE_T005','ULRICH_NLHE_T006','ULRICH_NLHE_T007','ULRICH_NLHE_T007R_SOLVER_AUDIT','QGEOM_CODE_CLEANUP','ULRICH_NLHE_T007S_STRUCTURED_SPECTRAL','ULRICH_NLHE_T007S_CACHE_REPAIR','ULRICH_NLHE_T008','ULRICH_NLHE_T009','QGEOM_BASELINE_NLOM_T001','QGEOM_NLOM_T001R','QGEOM_EXAMPLES_PUBLICATION_20261021',PHU_REPRO_TASK,HYBRID_TASK))
     parser.add_argument('--phase',choices=('A','B'))
     parser.add_argument('--timeout',type=float)
     parser.add_argument('label')
@@ -38,7 +39,24 @@ def run():
     task_rows=[r for r in rows if r['task_id']==task_id and r['status']!='STARTED']
     task['numerical_subprocess_seconds']=max(task['numerical_subprocess_seconds'],sum(float(r['elapsed_seconds']) for r in task_rows))
     ceiling=600.
-    if task_id==PHU_REPRO_TASK:
+    if task_id==HYBRID_TASK:
+        ceiling=float(state['project_numerical_ceiling_seconds'])
+        authorization=state['current_hybrid_comparison_task']
+        if ceiling!=1200 or authorization['task_id']!=task_id or task['status']!='IMPLEMENTING':
+            raise RuntimeError('Hybrid task missing/closed; reuse saved results')
+        if args.command not in (['scripts/check_hybrid_methods.py'], ['scripts/run_hybrid_comparison.py']):
+            raise RuntimeError('Only the frozen hybrid checks or comparison are allowed')
+        failures=[r for r in task_rows if r['status']!='PASSED']
+        if failures:
+            repair=ROOT/'workflow/work'/task_id/'REPAIR_01.json'
+            if len(failures)>1 or not repair.exists() or failures[0]['command_id'] not in repair.read_text(encoding='utf-8'):
+                raise RuntimeError('Preserve failure; one diagnosed implementation repair required')
+        remaining=min(60.-task['numerical_subprocess_seconds'],ceiling-state['cumulative_numerical_subprocess_seconds'])
+        requested=args.timeout if args.timeout is not None else min(24.,remaining-.3)
+        if requested<=0 or requested>25 or requested+.05>remaining:
+            raise RuntimeError('BUDGET_STOP: hybrid task exceeds remaining allowance')
+        timeout=requested
+    elif task_id==PHU_REPRO_TASK:
         ceiling=float(state['project_numerical_ceiling_seconds'])
         authorization=state['current_phu_reproduction_task']
         if ceiling!=1200 or authorization['task_id']!=task_id or task['status']!='IMPLEMENTING':
