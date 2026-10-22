@@ -101,7 +101,7 @@ class TwoEnergyModel:
 
     # Projector ------------------------------------------------------------------------------
     def projector_jets(self, k, order=DEFAULT_ORDER):
-        """{(): P, A: d^A P} for |A| <= order, exact (projector recursion on H0), cached for the last k."""
+        """{(): P, A: d^A P} for |A| <= order (or more), exact (projector recursion on H0), cached for the last k."""
         k = np.asarray(k, dtype=float)
         key = (k.shape, hash(k.tobytes()))
         if self._cache[0] != key or self._cache[1] < order:
@@ -114,7 +114,7 @@ class TwoEnergyModel:
     # Hamiltonian protocol -------------------------------------------------------------------
     def hamiltonian_jet(self, k, axes, params=None):
         axes = tuple(sorted(axes))
-        pj = self.projector_jets(k, max(DEFAULT_ORDER, len(axes)))
+        pj = self.projector_jets(k, len(axes))
         out = self.eps_c(k, axes)[..., None, None]*np.eye(self.bands)
         for b, c in _splits(axes):
             out = out-self.delta(k, b)[..., None, None]*pj[c]

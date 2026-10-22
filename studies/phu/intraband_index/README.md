@@ -1,0 +1,21 @@
+# Phase 2b: intraband correlator and conductivity in general index form (exploratory study, user's lane)
+
+Write-up: `docs/results/phu_phase2b.md` (Task E). Blind rule: the user's hand expansion, Kozii et al.,
+PRL 126, 156602 (2021), Supplemental Material Section I.C, and manuscript Eqs. (13), (15), (18) are
+not consulted here.
+
+Model class: H = ε^C 𝕀 − Δ P with P the lowest band of a random n × n Fourier H₀ (n = 3, 4 for fits),
+ε^V and Δ > 0 independent random Fourier scalars (`studies/phu/common/two_energy_model.py`).
+
+| Script | Output | Role |
+|---|---|---|
+| `make_models.py` | `development_2d.json` (PHU_A1–A12), `development_3d.json` (PHU_B1–B6), `heldout.json` (PHU_W1–W6), `two_band.json` (PHU_N1–N4) | Model sets, generated once and committed (baeebbd) before any label |
+| `labels.py` | — | Exact multivariate series: every component of F^{VV}_{ij,h…} and of the centred C0–C4 |
+| `label_checks.py` | `results/label_checks.json`, `results/log_label_checks.txt` | Task A checks |
+| `common.py` | — | Shared model loading and I/O |
+
+The independent cross-check route (directional Rayleigh–Schrödinger series, literal finite q,
+polarization, exact Laurent coefficients of the Kubo integrand) is the raw observable
+`src/qgeom/observables/intraband_index.py`.
+
+Run from this folder with the project environment active, e.g. `python label_checks.py`.
