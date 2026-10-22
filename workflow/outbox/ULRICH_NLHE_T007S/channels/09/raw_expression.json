@@ -1,0 +1,226 @@
+{
+  "expression": {
+    "op": "/",
+    "args": [
+      {
+        "op": "+",
+        "args": [
+          {
+            "op": "*",
+            "args": [
+              {
+                "op": "constant",
+                "args": [
+                  -112001932472813,
+                  19807040628566084398385987584
+                ]
+              },
+              {
+                "op": "variable",
+                "args": [
+                  "xi_plus"
+                ]
+              }
+            ]
+          },
+          {
+            "op": "*",
+            "args": [
+              {
+                "op": "constant",
+                "args": [
+                  -5311301437379265,
+                  79228162514264337593543950336
+                ]
+              },
+              {
+                "op": "variable",
+                "args": [
+                  "xi_minus"
+                ]
+              },
+              {
+                "op": "variable",
+                "args": [
+                  "xi_plus"
+                ]
+              }
+            ]
+          },
+          {
+            "op": "*",
+            "args": [
+              {
+                "op": "constant",
+                "args": [
+                  -64509312817125,
+                  1125899906842624
+                ]
+              },
+              {
+                "op": "variable",
+                "args": [
+                  "xi_minus"
+                ]
+              },
+              {
+                "op": "variable",
+                "args": [
+                  "xi_minus"
+                ]
+              }
+            ]
+          },
+          {
+            "op": "*",
+            "args": [
+              {
+                "op": "constant",
+                "args": [
+                  3663,
+                  18014398509481984
+                ]
+              },
+              {
+                "op": "variable",
+                "args": [
+                  "xi_minus"
+                ]
+              }
+            ]
+          },
+          {
+            "op": "*",
+            "args": [
+              {
+                "op": "constant",
+                "args": [
+                  963028782032499,
+                  1267650600228229401496703205376
+                ]
+              },
+              {
+                "op": "variable",
+                "args": [
+                  "xi_plus"
+                ]
+              },
+              {
+                "op": "variable",
+                "args": [
+                  "xi_plus"
+                ]
+              }
+            ]
+          },
+          {
+            "op": "constant",
+            "args": [
+              66883255528953,
+              36028797018963968
+            ]
+          }
+        ]
+      },
+      {
+        "op": "*",
+        "args": [
+          {
+            "op": "+",
+            "args": [
+              {
+                "op": "*",
+                "args": [
+                  {
+                    "op": "variable",
+                    "args": [
+                      "xi_minus"
+                    ]
+                  },
+                  {
+                    "op": "variable",
+                    "args": [
+                      "xi_minus"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "constant",
+                "args": [
+                  2334666046828865,
+                  72057594037927936
+                ]
+              }
+            ]
+          },
+          {
+            "op": "+",
+            "args": [
+              {
+                "op": "*",
+                "args": [
+                  {
+                    "op": "variable",
+                    "args": [
+                      "xi_minus"
+                    ]
+                  },
+                  {
+                    "op": "variable",
+                    "args": [
+                      "xi_minus"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "constant",
+                "args": [
+                  2334666046828865,
+                  72057594037927936
+                ]
+              }
+            ]
+          },
+          {
+            "op": "+",
+            "args": [
+              {
+                "op": "*",
+                "args": [
+                  {
+                    "op": "variable",
+                    "args": [
+                      "xi_minus"
+                    ]
+                  },
+                  {
+                    "op": "variable",
+                    "args": [
+                      "xi_minus"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "constant",
+                "args": [
+                  2334666046828865,
+                  72057594037927936
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "errors": {
+    "train": 3.9204168592862e-14,
+    "development": 3.130026981320625e-14,
+    "domain_screen": 3.157789789448735e-14
+  },
+  "passed": true,
+  "policy": "No constant recognition; stable representation retained even if conversion unresolved"
+}

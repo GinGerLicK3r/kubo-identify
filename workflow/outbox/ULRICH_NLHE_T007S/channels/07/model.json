@@ -1,0 +1,262 @@
+{
+  "representation": "factored_chebyshev_v1",
+  "names": [
+    "xi_minus",
+    "xi_plus"
+  ],
+  "p": 4,
+  "powers": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      4,
+      0
+    ]
+  ],
+  "factors": [
+    {
+      "id": "f0",
+      "kind": "squared_modulus",
+      "variable": "xi_minus",
+      "shift": 0.0,
+      "gamma": 0.18,
+      "definition": "(xi_minus - 0.0)^2 + (0.18)^2",
+      "degree": 2,
+      "retarded_denominator": "0.0 - xi_minus + i*0.18",
+      "advanced_denominator": "0.0 - xi_minus - i*0.18",
+      "conjugate_partners": [
+        "retarded",
+        "advanced"
+      ],
+      "pre_pair_counts": {
+        "retarded": 4,
+        "advanced": 4
+      },
+      "bound": 4,
+      "count_type": "conservative_LCM_upper_bound",
+      "nonvanishing": "gamma=0.18>0 implies factor>=gamma^2 on all real inputs",
+      "source_nodes": [
+        "kernel/evaluate/RealPart/Trace/slot0/ScalarTimes/Subtract0",
+        "kernel/evaluate/RealPart/Trace/slot0/ScalarTimes/Subtract1/HermitianAdjoint",
+        "kernel/evaluate/RealPart/Trace/slot2/derivative",
+        "kernel/evaluate/RealPart/Trace/slot3/Sum0/slot1",
+        "kernel/evaluate/RealPart/Trace/slot3/Sum1/slot1"
+      ]
+    },
+    {
+      "id": "f1",
+      "kind": "squared_modulus",
+      "variable": "xi_plus",
+      "shift": 0.0,
+      "gamma": 0.18,
+      "definition": "(xi_plus - 0.0)^2 + (0.18)^2",
+      "degree": 2,
+      "retarded_denominator": "0.0 - xi_plus + i*0.18",
+      "advanced_denominator": "0.0 - xi_plus - i*0.18",
+      "conjugate_partners": [
+        "retarded",
+        "advanced"
+      ],
+      "pre_pair_counts": {
+        "retarded": 4,
+        "advanced": 4
+      },
+      "bound": 4,
+      "count_type": "conservative_LCM_upper_bound",
+      "nonvanishing": "gamma=0.18>0 implies factor>=gamma^2 on all real inputs",
+      "source_nodes": [
+        "kernel/evaluate/RealPart/Trace/slot0/ScalarTimes/Subtract0",
+        "kernel/evaluate/RealPart/Trace/slot0/ScalarTimes/Subtract1/HermitianAdjoint",
+        "kernel/evaluate/RealPart/Trace/slot2/derivative",
+        "kernel/evaluate/RealPart/Trace/slot3/Sum0/slot1",
+        "kernel/evaluate/RealPart/Trace/slot3/Sum1/slot1"
+      ]
+    }
+  ],
+  "exponents": [
+    3,
+    1
+  ],
+  "domain": {
+    "bounds": {
+      "xi_minus": [
+        -4.75,
+        1.75
+      ],
+      "xi_plus": [
+        -1.75,
+        4.75
+      ]
+    },
+    "linear_constraints": [
+      {
+        "coefficients": {
+          "xi_minus": 0.5,
+          "xi_plus": 0.5
+        },
+        "lower": -2.5,
+        "upper": 2.5
+      },
+      {
+        "coefficients": {
+          "xi_minus": -1.0,
+          "xi_plus": 1.0
+        },
+        "lower": 1.5,
+        "upper": 4.5
+      }
+    ],
+    "predicate": "-2.5 <= (xi_minus+xi_plus)/2 <= 2.5 and 1.5 <= xi_plus-xi_minus <= 4.5",
+    "numerical_pole_screen_only": true,
+    "unvaried_parameters_not_inferred": {
+      "Gamma": 0.18,
+      "temperature": 0.0
+    }
+  },
+  "center": [
+    -1.4202826358377934,
+    1.420706711243838
+  ],
+  "scale": [
+    3.081745460629463,
+    3.062634175643325
+  ],
+  "denominator_normalization": 6.825349925122013,
+  "train_rms": 3.653487998236001,
+  "column_rms": [
+    3001.9653617238914,
+    1509.010707391,
+    1351.2220949441287,
+    1960.299600351678,
+    648.9569158481596,
+    1811.2302882914182,
+    2353.0946171919154,
+    913.6203709102837,
+    960.1056860198722,
+    2906.4177072290695,
+    1834.2064419831943,
+    1065.2071289626829,
+    1127.2329698973301,
+    1446.431246194981,
+    1052.2555032615435
+  ],
+  "scaled_solution": [
+    -511.0661564724115,
+    -249.38407084289435,
+    372.79379143193034,
+    -51.204528971023066,
+    174.05836698685562,
+    -287.2956857414725,
+    -8.029132914089132e-12,
+    31.02559307173292,
+    -131.24035860424556,
+    149.9167334926563,
+    1.4797052472204086e-12,
+    3.836930773104541e-13,
+    -20.764907293688456,
+    53.6223378819194,
+    -9.813203494601698
+  ],
+  "numerator_coefficients": [
+    -0.6219838818874063,
+    -0.6037874385603482,
+    1.00797466819825,
+    -0.09543190847837703,
+    0.9799112071221451,
+    -0.5795129126244885,
+    -1.24662818585989e-14,
+    0.12406863456075591,
+    -0.4994086401388895,
+    0.18845157225261716,
+    2.9473701748650444e-15,
+    1.3160051363203857e-15,
+    -0.06730138454776016,
+    0.13544271005228234,
+    -0.0340719730908013
+  ],
+  "diagnostics": {
+    "rank": 15,
+    "parameter_count": 15,
+    "condition": 23033.07538643954,
+    "singular_values": [
+      33.06906814676661,
+      16.50944826547283,
+      6.132048716163596,
+      5.726619582206183,
+      1.2960908275197185,
+      1.110975714571997,
+      0.647279652132396,
+      0.3249498896230903,
+      0.1564926524686371,
+      0.09876759503698784,
+      0.06149602243626792,
+      0.03938342406630072,
+      0.019052136362742774,
+      0.005646142409297542,
+      0.0014357209183727
+    ],
+    "rank_relative": 1e-12
+  },
+  "weighted_objective": 1.98097360233352e-21,
+  "train_metrics": {
+    "finite": true,
+    "relative_l2": 5.165559933988877e-13,
+    "absolute_rms": 1.887231122299711e-12,
+    "maximum_stabilized_relative": 3.7695855295165935e-11,
+    "pointwise_floor": 3.6534879982360013e-08
+  }
+}

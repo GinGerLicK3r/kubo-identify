@@ -1,6 +1,6 @@
 {
   "project": "CMU10749_quantum_geometric_formula_discovery",
-  "state_version": 86,
+  "state_version": 88,
   "created_date": "2026-10-14",
   "scientific_status": "NONZERO_FINITE_SAMPLE_CALIBRATION_PASS",
   "active_task_id": "QGEOM_NLOM_T001R",
@@ -46,7 +46,8 @@
     "ULRICH_NLHE_T008",
     "ULRICH_NLHE_T009",
     "QGEOM_BASELINE_NLOM_T001",
-    "QGEOM_NLOM_T001R"
+    "QGEOM_NLOM_T001R",
+    "QGEOM_PHU_REPRO_20261022"
   ],
   "accepted_checkpoints": [
     1,
@@ -57,7 +58,7 @@
   "latest_return_path": "workflow/outbox/QGEOM_NLOM_T001R/report.md",
   "repository_version_or_hash": "sha256:4357e9470a9babf9c203e012f46ec24fb7a2967cf554a2ce19219b3ce94926d0",
   "source_brief_sha256": "7f8194975b9cc940d9ae9512bc39a0ada2d2e04f939a33a8941ce7007efda671",
-  "cumulative_numerical_subprocess_seconds": 973.607988700138,
+  "cumulative_numerical_subprocess_seconds": 1129.5576498001883,
   "per_task_consumption": {
     "CP1_T001": {
       "numerical_subprocess_seconds": 15.985624800047436,
@@ -756,6 +757,17 @@
       "test_commands": 1,
       "no_further_execution_authorized": true,
       "examples_passed": 7
+    },
+    "QGEOM_PHU_REPRO_20261022": {
+      "status": "REPRODUCED_WITH_TEST_FAILURES",
+      "numerical_subprocess_seconds": 155.94966110005043,
+      "task_limit_seconds": 180,
+      "command_limit_seconds": 45,
+      "repair_cycles_consumed": 1,
+      "test_commands": 11,
+      "no_further_execution_authorized": true,
+      "passed_formula_replay": true,
+      "original_unit_suite_passed": false
     }
   },
   "unreconciled_runs": [],
@@ -5695,8 +5707,8 @@
     "github_branch": "feature/two-band-workflow",
     "scientific_acceptance_changed": false
   },
-  "remaining_project_seconds": 226.39201129986202,
-  "remaining_numerical_subprocess_seconds": 226.39201129986202,
+  "remaining_project_seconds": 70.4423501998117,
+  "remaining_numerical_subprocess_seconds": 70.4423501998117,
   "maintenance_return_path": "workflow/outbox/QGEOM_FRAMEWORK_REORG_return.zip",
   "current_calibration_task": {
     "task_id": "XIANG_FF_T001",
@@ -9694,5 +9706,35 @@
     "return_path": "workflow/outbox/QGEOM_EXAMPLES_PUBLICATION_20261021/report.md",
     "scientific_seconds": 4.398071000003256,
     "generic_source_unchanged": true
-  }
+  },
+  "current_phu_reproduction_task": {
+    "task_id": "QGEOM_PHU_REPRO_20261022",
+    "user_request": "pull the branch my collegue did on online repository. he did second order and fourth order in q for conductivity, i want to reproduce this result, and check it",
+    "base_state_version": 86,
+    "source_branch": "origin/feature/phu-phase2",
+    "source_commit": "82601666d111b70e87805df7a5553cbe5b177708",
+    "local_branch": "review/phu-q-expansion-2026-10-22",
+    "checkout": "D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\tmp\\colleague-phu-phase2-8260166",
+    "task_limit_seconds": 180,
+    "command_limit_seconds": 45,
+    "project_ceiling_seconds": 1200,
+    "starting_cumulative_seconds": 973.607988700138,
+    "cpu_threads": 2,
+    "workers": 1,
+    "scope": [
+      "Existing Phu unit tests",
+      "Frozen primary Hall q2 prediction on six original N256 held-out models",
+      "Frozen primary/pruned intraband F0..F4 predictions on six original N256 held-out models",
+      "Independent spectral-projector finite-q checks and Laurent-division diagnostic on PHU_Z1/Z3, N32"
+    ],
+    "acceptance": "Existing 1e-8 frozen-predictor response limit; preserve stricter observed error claims separately; finite-q refinement is diagnostic with actual errors. No refitting, new model selection, altered original thresholds, or claims of fresh validation. Stop at task/project cap.",
+    "prior_results_reused": true,
+    "historical_colleague_compute": "Not charged again to this canonical ledger; only new local reproduction commands are appended. Remote legacy workflow/state and ledger are not imported.",
+    "driver_sha256": "763864b77df9d5c9b39a5f6d6747ea9d869d5afc839baf958975cb2dc7d7203a",
+    "status": "REPRODUCED_WITH_TEST_FAILURES",
+    "previous_active_task": "QGEOM_NLOM_T001R",
+    "report_path": "workflow/outbox/QGEOM_PHU_REPRO_20261022/report.md",
+    "consumed_seconds": 155.94966110005043
+  },
+  "latest_phu_reproduction_return_path": "workflow/outbox/QGEOM_PHU_REPRO_20261022_return.zip"
 }

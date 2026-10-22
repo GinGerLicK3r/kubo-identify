@@ -1,0 +1,45 @@
+{
+  "id": "e3_1_p05",
+  "status": "STABLE_CANDIDATE",
+  "eligible": true,
+  "zero": false,
+  "parameters": 21,
+  "selection": {
+    "train": {
+      "finite": true,
+      "relative_l2": 4.39486237904834e-11,
+      "absolute_rms": 6.052985699736911e-11,
+      "maximum_stabilized_relative": 2.246251170041924e-10,
+      "pointwise_floor": 1.3772867447666515e-08
+    },
+    "development": {
+      "finite": true,
+      "relative_l2": 1.4043089529678763e-10,
+      "absolute_rms": 1.3053482528385026e-10,
+      "maximum_stabilized_relative": 1.9643858523236568e-10,
+      "pointwise_floor": 1.3772867447666515e-08
+    }
+  },
+  "stability": {
+    "performed": true,
+    "passed": true,
+    "overlapping": true,
+    "subsets": [
+      [
+        0,
+        79
+      ],
+      [
+        16,
+        95
+      ]
+    ],
+    "relative_agreement": 1.0361537612937944e-09,
+    "versus_full_train": [
+      8.096257393847892e-11,
+      1.0018012130380787e-09
+    ]
+  },
+  "conversion_passed": true,
+  "stable_model_path": "channels/02/model.json"
+}

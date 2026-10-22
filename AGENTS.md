@@ -1,3 +1,21 @@
+## Authorized publication of Wen's branch — 2026-10-22
+
+The user explicitly requests pushing their own branch, containing the four
+method stages and four observables, to GitHub. Publish
+feature/framework-examples-2026-10-21 with an ordinary explicit branch push.
+Read docs/FOUR_STAGES_AND_OBSERVABLES.md. Preserve scientific results, failures,
+live state and cumulative accounting; reuse existing example verification when
+numerical source is unchanged. Do not merge or publish the colleague's branch,
+copy its implementation into this branch, or update main. This publication
+authorization supersedes earlier task-specific no-push limits; it does not
+authorize another calculation or fitting task.
+
+## Authorized colleague branch reproduction — 2026-10-22
+
+Completed REPRODUCED_WITH_TEST_FAILURES. Full original-grid Hall q2 and intraband F0..F4 frozen predictions reproduce; the original 63-test suite retains six finite-q subtest failures. Exact interpolation-weight diagnosis passes the original q2 gate without changing submitted code. Read workflow/outbox/QGEOM_PHU_REPRO_20261022/report.md. Task use 155.949661100 s; cumulative 1129.557649800/1200. All 2956 submitted tracked files are unchanged. Reuse results; no more execution, merge or push is authorized by this task.
+
+The user requests pulling and checking the colleague q2/q4 work. QGEOM_PHU_REPRO_20261022 is a separate bounded reproduction; read its PLAN_FREEZE and current_phu_reproduction_task. Use the isolated review/phu-q-expansion-2026-10-22 worktree at submitted commit 82601666. Keep the previous scientific task and pending review unchanged. Reuse frozen predictors, verify existing tests and independent finite-q labels, and preserve original branch bytes. 180 task seconds, 45 per command, two CPU threads, one worker, within the unchanged 1200 project ceiling (973.607988700138 used at entry). No fitting, original-output overwrite, merge or push. Use scripts/run_framework_checks.py --task QGEOM_PHU_REPRO_20261022. Read-only code review may run alongside the single calculation worker.
+
 ## Authorized example verification and new-branch publication — 2026-10-21
 
 Verification is complete: all five demos and both saved-evidence readers passed

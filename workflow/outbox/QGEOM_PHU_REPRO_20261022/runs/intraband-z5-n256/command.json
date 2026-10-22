@@ -1,0 +1,28 @@
+{
+  "command": [
+    "C:\\Users\\goose\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-B",
+    "scripts/check_phu_branch.py",
+    "intraband",
+    "--case",
+    "4"
+  ],
+  "cwd": "D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery",
+  "timeout_seconds": 30.0,
+  "task_id": "QGEOM_PHU_REPRO_20261022",
+  "task_limit_seconds": 180,
+  "project_limit_seconds": 1200.0,
+  "environment": {
+    "OMP_NUM_THREADS": "2",
+    "OMP_THREAD_LIMIT": "2",
+    "OPENBLAS_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "VECLIB_MAXIMUM_THREADS": "2",
+    "NUMEXPR_NUM_THREADS": "2",
+    "BLIS_NUM_THREADS": "2",
+    "PYTHONPATH": "D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\src",
+    "CUDA_VISIBLE_DEVICES": "",
+    "QGEOM_TASK_ID": "QGEOM_PHU_REPRO_20261022",
+    "QGEOM_ACCOUNTED_RUN": "38ba86b8ff874625a0e1395057b50d05"
+  }
+}

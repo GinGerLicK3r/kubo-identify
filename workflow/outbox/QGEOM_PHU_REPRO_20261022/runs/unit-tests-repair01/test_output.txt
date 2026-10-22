@@ -1,0 +1,133 @@
+test_import_boundaries_still_hold (test_phu_hermitian_forms.ChannelsAndContracts.test_import_boundaries_still_hold) ... ok
+test_input_contracts (test_phu_hermitian_forms.ChannelsAndContracts.test_input_contracts) ... ok
+test_structural_channels_from_band_state (test_phu_hermitian_forms.ChannelsAndContracts.test_structural_channels_from_band_state) ... ok
+test_christoffel_against_fft_metric_derivatives (test_phu_hermitian_forms.HermitianForms.test_christoffel_against_fft_metric_derivatives) ... ok
+test_christoffel_from_metric_derivatives (test_phu_hermitian_forms.HermitianForms.test_christoffel_from_metric_derivatives) ... ok
+test_contour_trapezoid_converges_to_exact (test_phu_hermitian_forms.HermitianForms.test_contour_trapezoid_converges_to_exact) ... ok
+test_fft_converges_to_exact (test_phu_hermitian_forms.HermitianForms.test_fft_converges_to_exact) ... ok
+test_fft_derivative_of_trigonometric_samples (test_phu_hermitian_forms.HermitianForms.test_fft_derivative_of_trigonometric_samples) ... ok
+test_gauge_and_basis_invariance (test_phu_hermitian_forms.HermitianForms.test_gauge_and_basis_invariance) ... ok
+test_h_eq37_and_symplectic_christoffel (test_phu_hermitian_forms.HermitianForms.test_h_eq37_and_symplectic_christoffel)
+[H] Eq. (37): Im Q_{a,ij} = T_aij - (1/6)(d_i Omega_aj + d_j Omega_ai). ... ok
+test_projector_order_bookkeeping (test_phu_hermitian_forms.HermitianForms.test_projector_order_bookkeeping) ... ok
+test_q1_adapter_uses_existing_model_protocol (test_phu_hermitian_forms.HermitianForms.test_q1_adapter_uses_existing_model_protocol) ... ok
+test_q1_metric_derivatives_against_analytic_n_vector (test_phu_hermitian_forms.HermitianForms.test_q1_metric_derivatives_against_analytic_n_vector) ... ok
+test_real_imaginary_splits (test_phu_hermitian_forms.HermitianForms.test_real_imaginary_splits) ... ok
+test_skewness_is_cyclic (test_phu_hermitian_forms.HermitianForms.test_skewness_is_cyclic) ... ok
+test_against_independent_divided_differences (test_phu_hermitian_forms.ProjectorJets.test_against_independent_divided_differences)
+Second exact formulation: residues of products of resolvents (contour form). ... ok
+test_energy_jets_match_velocities_and_hessians (test_phu_hermitian_forms.ProjectorJets.test_energy_jets_match_velocities_and_hessians) ... ok
+test_energy_third_derivative_against_fft (test_phu_hermitian_forms.ProjectorJets.test_energy_third_derivative_against_fft) ... ok
+test_first_order_matches_existing_backend (test_phu_hermitian_forms.ProjectorJets.test_first_order_matches_existing_backend) ... ok
+test_projector_identities_every_order (test_phu_hermitian_forms.ProjectorJets.test_projector_identities_every_order) ... ok
+test_gauge_invariance (test_phu_intraband_kernel.Correlator.test_gauge_invariance) ... ok
+test_hermiticity (test_phu_intraband_kernel.Correlator.test_hermiticity) ... ok
+test_order_zero_is_product_of_velocities (test_phu_intraband_kernel.Correlator.test_order_zero_is_product_of_velocities) ... ok
+test_routes_agree (test_phu_intraband_kernel.Correlator.test_routes_agree) ... 
+  test_routes_agree (test_phu_intraband_kernel.Correlator.test_routes_agree) (case='H1', n=2) ... FAIL
+  test_routes_agree (test_phu_intraband_kernel.Correlator.test_routes_agree) (case='H2', n=2) ... FAIL
+  test_routes_agree (test_phu_intraband_kernel.Correlator.test_routes_agree) (case='H3', n=2) ... FAIL
+  test_routes_agree (test_phu_intraband_kernel.Correlator.test_routes_agree) (case='H4', n=2) ... FAIL
+  test_routes_agree (test_phu_intraband_kernel.Correlator.test_routes_agree) (case='H5', n=2) ... FAIL
+  test_routes_agree (test_phu_intraband_kernel.Correlator.test_routes_agree) (case='H6', n=2) ... FAIL
+test_series_matches_literal_along_other_directions (test_phu_intraband_kernel.Correlator.test_series_matches_literal_along_other_directions) ... ok
+test_laurent_series_matches_literal_kernel (test_phu_intraband_kernel.IntrabandIntegrand.test_laurent_series_matches_literal_kernel) ... ok
+test_longitudinal_q_minus_one_vanishes_transverse_does_not (test_phu_intraband_kernel.IntrabandIntegrand.test_longitudinal_q_minus_one_vanishes_transverse_does_not) ... ok
+test_no_q_minus_two_and_parity (test_phu_intraband_kernel.IntrabandIntegrand.test_no_q_minus_two_and_parity) ... ok
+test_raw_label_does_not_import_geometry (test_phu_intraband_kernel.IntrabandIntegrand.test_raw_label_does_not_import_geometry) ... ok
+test_block_decomposition (test_phu_normal_bundle.NormalFrame.test_block_decomposition) ... ok
+test_counter_example_rotated_states_violate_eq9 (test_phu_normal_bundle.NormalFrame.test_counter_example_rotated_states_violate_eq9)
+i|a'> satisfies manuscript Eq. (8) but Tr[N_{ia'} d_bP] = Omega_tilde_{ba'} != 0. ... ok
+test_frame_conditions (test_phu_normal_bundle.NormalFrame.test_frame_conditions) ... ok
+test_frame_sums_equal_frame_free_formulas (test_phu_normal_bundle.NormalFrame.test_frame_sums_equal_frame_free_formulas) ... ok
+test_operator_completeness_f0 (test_phu_normal_bundle.NormalFrame.test_operator_completeness_f0) ... ok
+test_sums_invariant_under_gauge_and_frame_rotation (test_phu_normal_bundle.NormalFrame.test_sums_invariant_under_gauge_and_frame_rotation) ... ok
+test_trace_and_inner_product_forms_agree (test_phu_normal_bundle.NormalFrame.test_trace_and_inner_product_forms_agree) ... ok
+test_empty_frame_vanishing_sums_and_b2 (test_phu_normal_bundle.TwoBand.test_empty_frame_vanishing_sums_and_b2) ... ok
+test_orders_three_to_five_against_finite_differences (test_phu_phase2_geometry.EnergyJets.test_orders_three_to_five_against_finite_differences) ... ok
+test_up_to_second_order_match_band_jets (test_phu_phase2_geometry.EnergyJets.test_up_to_second_order_match_band_jets) ... ok
+test_design_matrix_is_finite (test_phu_phase2_geometry.Library.test_design_matrix_is_finite) ... ok
+test_sizes_and_order_zero_columns (test_phu_phase2_geometry.Library.test_sizes_and_order_zero_columns) ... ok
+test_channels_are_named_reQ5_and_imQ5 (test_phu_phase2_geometry.RankFive.test_channels_are_named_reQ5_and_imQ5) ... ok
+test_r4_ii_antisymmetric_part (test_phu_phase2_geometry.RankFive.test_r4_ii_antisymmetric_part)
+Re[Q_{a,ijkl}] - Re[Q_{i,ajkl}] = d_iLambda_{a,jkl} - d_aLambda_{i,jkl}. ... ok
+test_real_and_imaginary_parts_and_r4_i (test_phu_phase2_geometry.RankFive.test_real_and_imaginary_parts_and_r4_i) ... ok
+test_symmetry_in_ijkl_and_gauge_invariance (test_phu_phase2_geometry.RankFive.test_symmetry_in_ijkl_and_gauge_invariance) ... ok
+test_direction_and_series_consistency (test_phu_q_kernel.QKernelLabels.test_direction_and_series_consistency)
+Along y, and along a diagonal, the series matches the literal kernel at small t. ... ok
+test_finite_q_route_converges (test_phu_q_kernel.QKernelLabels.test_finite_q_route_converges) ... ok
+test_first_order_matches_collaborator_q1_kernel (test_phu_q_kernel.QKernelLabels.test_first_order_matches_collaborator_q1_kernel) ... ok
+test_gauge_invariance (test_phu_q_kernel.QKernelLabels.test_gauge_invariance) ... ok
+test_parity_of_literal_kernel (test_phu_q_kernel.QKernelLabels.test_parity_of_literal_kernel) ... ok
+test_raw_label_does_not_import_geometry (test_phu_q_kernel.QKernelLabels.test_raw_label_does_not_import_geometry) ... ok
+test_two_routes_agree (test_phu_q_kernel.QKernelLabels.test_two_routes_agree) ... ok
+test_zeroth_order_is_minus_berry_curvature (test_phu_q_kernel.QKernelLabels.test_zeroth_order_is_minus_berry_curvature) ... ok
+test_matches_collaborator_matrices (test_phu_q_kernel.S2Family.test_matches_collaborator_matrices) ... ok
+test_third_derivatives_against_finite_differences (test_phu_q_kernel.S2Family.test_third_derivatives_against_finite_differences) ... ok
+test_derived_forms_l10_l11_and_eq10_with_c (test_phu_rank4_identities.EveryProjector.test_derived_forms_l10_l11_and_eq10_with_c) ... ok
+test_eq11_needs_more_than_c_tilde_for_embedding (test_phu_rank4_identities.EveryProjector.test_eq11_needs_more_than_c_tilde_for_embedding) ... ok
+test_lambda_identity_i1_and_antisymmetry (test_phu_rank4_identities.EveryProjector.test_lambda_identity_i1_and_antisymmetry) ... ok
+test_lambda_tilde_identity_i4 (test_phu_rank4_identities.EveryProjector.test_lambda_tilde_identity_i4) ... ok
+test_eq11_plus_c_tilde_and_parallel_curvature (test_phu_rank4_identities.TwoBand.test_eq11_plus_c_tilde_and_parallel_curvature) ... ok
+test_three_dimensional_two_band_metric_has_rank_two (test_phu_rank4_identities.TwoBand.test_three_dimensional_two_band_metric_has_rank_two) ... ok
+test_two_band_forms (test_phu_rank4_identities.TwoBand.test_two_band_forms) ... ok
+test_two_band_forms_fail_on_embedding_checks (test_phu_rank4_identities.TwoBand.test_two_band_forms_fail_on_embedding_checks) ... ok
+
+======================================================================
+FAIL: test_routes_agree (test_phu_intraband_kernel.Correlator.test_routes_agree) (case='H1', n=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\tmp\colleague-phu-phase2-8260166\tests\test_phu_intraband_kernel.py", line 54, in test_routes_agree
+    self.assertLess(max(rel(a[key][n], b[key][n]) for key in KEYS), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 5.713606733175096e-10 not less than 1e-10
+
+======================================================================
+FAIL: test_routes_agree (test_phu_intraband_kernel.Correlator.test_routes_agree) (case='H2', n=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\tmp\colleague-phu-phase2-8260166\tests\test_phu_intraband_kernel.py", line 54, in test_routes_agree
+    self.assertLess(max(rel(a[key][n], b[key][n]) for key in KEYS), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3.455170168511848e-10 not less than 1e-10
+
+======================================================================
+FAIL: test_routes_agree (test_phu_intraband_kernel.Correlator.test_routes_agree) (case='H3', n=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\tmp\colleague-phu-phase2-8260166\tests\test_phu_intraband_kernel.py", line 54, in test_routes_agree
+    self.assertLess(max(rel(a[key][n], b[key][n]) for key in KEYS), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 4.056396647921097e-10 not less than 1e-10
+
+======================================================================
+FAIL: test_routes_agree (test_phu_intraband_kernel.Correlator.test_routes_agree) (case='H4', n=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\tmp\colleague-phu-phase2-8260166\tests\test_phu_intraband_kernel.py", line 54, in test_routes_agree
+    self.assertLess(max(rel(a[key][n], b[key][n]) for key in KEYS), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 4.1505956350471785e-10 not less than 1e-10
+
+======================================================================
+FAIL: test_routes_agree (test_phu_intraband_kernel.Correlator.test_routes_agree) (case='H5', n=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\tmp\colleague-phu-phase2-8260166\tests\test_phu_intraband_kernel.py", line 54, in test_routes_agree
+    self.assertLess(max(rel(a[key][n], b[key][n]) for key in KEYS), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 4.5717272469337715e-10 not less than 1e-10
+
+======================================================================
+FAIL: test_routes_agree (test_phu_intraband_kernel.Correlator.test_routes_agree) (case='H6', n=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Machine Learning And Quantum Geometry\quantum_geometry_discovery\tmp\colleague-phu-phase2-8260166\tests\test_phu_intraband_kernel.py", line 54, in test_routes_agree
+    self.assertLess(max(rel(a[key][n], b[key][n]) for key in KEYS), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 4.665630431451988e-10 not less than 1e-10
+
+----------------------------------------------------------------------
+Ran 63 tests in 5.997s
+
+FAILED (failures=6)

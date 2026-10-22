@@ -1,0 +1,135 @@
+{
+  "schema_id": "qgeom.proposed_spectral_construction.v1",
+  "status": "DECLARATIVE_BLUEPRINT_IMPLEMENT_COMPILER_LOCALLY",
+  "construction_id": "existing_quadratic_dc_source",
+  "units": "e=hbar=kB=1",
+  "settings": {
+    "temperature": 0.0,
+    "gamma": 0.18,
+    "chemical_potential": 0.0,
+    "evaluation_energy": 0.0
+  },
+  "variables": [
+    "xi_minus",
+    "xi_plus"
+  ],
+  "band_labels": [
+    "minus",
+    "plus"
+  ],
+  "definitions": {
+    "GR": {
+      "node": "Resolvent",
+      "branch": "retarded",
+      "matrix_argument": "(epsilon+mu+i*gamma)*I-H"
+    },
+    "GA": {
+      "node": "HermitianAdjoint",
+      "arg": "GR"
+    },
+    "A": {
+      "node": "ScalarTimes",
+      "scalar": "-1/(2*i*pi)",
+      "arg": {
+        "node": "Subtract",
+        "args": [
+          "GR",
+          "GA"
+        ]
+      }
+    },
+    "dGR_de": {
+      "node": "EnergyDerivative",
+      "arg": "GR",
+      "order": 1
+    },
+    "Ha": {
+      "node": "Vertex",
+      "axes": [
+        "a"
+      ],
+      "affine_degree": 1
+    },
+    "Hb": {
+      "node": "Vertex",
+      "axes": [
+        "b"
+      ],
+      "affine_degree": 1
+    },
+    "Hc": {
+      "node": "Vertex",
+      "axes": [
+        "c"
+      ],
+      "affine_degree": 1
+    },
+    "Hbc": {
+      "node": "Vertex",
+      "axes": [
+        "b",
+        "c"
+      ],
+      "affine_degree": 1
+    }
+  },
+  "kernel": {
+    "node": "EvaluateAtEnergy",
+    "energy": 0.0,
+    "reason": "T=0 minus Fermi derivative delta",
+    "arg": {
+      "node": "RealPart",
+      "arg": {
+        "node": "Trace",
+        "arg": {
+          "node": "OrderedProduct",
+          "args": [
+            "A",
+            "Ha",
+            "dGR_de",
+            {
+              "node": "Sum",
+              "args": [
+                {
+                  "node": "OrderedProduct",
+                  "args": [
+                    "Hb",
+                    "GR",
+                    "Hc"
+                  ]
+                },
+                {
+                  "node": "OrderedProduct",
+                  "args": [
+                    "Hc",
+                    "GR",
+                    "Hb"
+                  ]
+                },
+                "Hbc"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "projection": {
+    "node": "LinearTensorProjection",
+    "formula": "sigma_H[a;bc]=sigma[a;bc]-(sigma[a;bc]+sigma[b;ca]+sigma[c;ab])/3",
+    "input_indices_symmetric": true
+  },
+  "metadata": {
+    "q": 0,
+    "field_order": 2,
+    "spectral_normalization": "unit_integral",
+    "normalization_status": "provisional_S8_unit_integral",
+    "pointwise_convention": "source ordered trace; no BZ integration by parts",
+    "published_final_coefficients_included": false
+  },
+  "source_mapping": {
+    "archive": "ULRICH_NLHE_T007_return.zip",
+    "member": "original_source/src/qgeom/observables/nonlinear_dc.py"
+  },
+  "denominator_choices": "GENERATE_FROM_GRAPH_NOT_PROVIDED_PER_CHANNEL"
+}

@@ -1,0 +1,2453 @@
+{
+  "schema_version": 1,
+  "kind": "frozen_design",
+  "sha256": "dc51e091f33ca379dfdda4126b07b60f173597f6f92903cc9d24acdbe8e74665",
+  "payload": {
+    "status": "METADATA_READY",
+    "variables": [
+      "xi_minus",
+      "xi_plus"
+    ],
+    "factors": [
+      {
+        "id": "f0",
+        "kind": "squared_modulus",
+        "variable": "xi_minus",
+        "shift": 0.0,
+        "gamma": 0.18,
+        "definition": "(xi_minus - 0.0)^2 + (0.18)^2",
+        "degree": 2,
+        "retarded_denominator": "0.0 - xi_minus + i*0.18",
+        "advanced_denominator": "0.0 - xi_minus - i*0.18",
+        "conjugate_partners": [
+          "retarded",
+          "advanced"
+        ],
+        "pre_pair_counts": {
+          "retarded": 4,
+          "advanced": 4
+        },
+        "bound": 4,
+        "count_type": "conservative_LCM_upper_bound",
+        "nonvanishing": "gamma=0.18>0 implies factor>=gamma^2 on all real inputs",
+        "source_nodes": [
+          "kernel/evaluate/RealPart/Trace/slot0/ScalarTimes/Subtract0",
+          "kernel/evaluate/RealPart/Trace/slot0/ScalarTimes/Subtract1/HermitianAdjoint",
+          "kernel/evaluate/RealPart/Trace/slot2/derivative",
+          "kernel/evaluate/RealPart/Trace/slot3/Sum0/slot1",
+          "kernel/evaluate/RealPart/Trace/slot3/Sum1/slot1"
+        ]
+      },
+      {
+        "id": "f1",
+        "kind": "squared_modulus",
+        "variable": "xi_plus",
+        "shift": 0.0,
+        "gamma": 0.18,
+        "definition": "(xi_plus - 0.0)^2 + (0.18)^2",
+        "degree": 2,
+        "retarded_denominator": "0.0 - xi_plus + i*0.18",
+        "advanced_denominator": "0.0 - xi_plus - i*0.18",
+        "conjugate_partners": [
+          "retarded",
+          "advanced"
+        ],
+        "pre_pair_counts": {
+          "retarded": 4,
+          "advanced": 4
+        },
+        "bound": 4,
+        "count_type": "conservative_LCM_upper_bound",
+        "nonvanishing": "gamma=0.18>0 implies factor>=gamma^2 on all real inputs",
+        "source_nodes": [
+          "kernel/evaluate/RealPart/Trace/slot0/ScalarTimes/Subtract0",
+          "kernel/evaluate/RealPart/Trace/slot0/ScalarTimes/Subtract1/HermitianAdjoint",
+          "kernel/evaluate/RealPart/Trace/slot2/derivative",
+          "kernel/evaluate/RealPart/Trace/slot3/Sum0/slot1",
+          "kernel/evaluate/RealPart/Trace/slot3/Sum1/slot1"
+        ]
+      }
+    ],
+    "raw_envelope": [
+      4,
+      4
+    ],
+    "coefficient_envelope": [
+      4,
+      4
+    ],
+    "inheritance": {
+      "status": "PROVEN_FOR_DECLARED_AFFINE_DESIGN",
+      "basis_map": {
+        "positive_affine_scale": true,
+        "fixed_full_rank_base": true,
+        "unregularized_column_scaled_lstsq": true,
+        "degrees": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "base_gap": 3.5,
+        "scale_factor": {
+          "kind": "linear",
+          "coefficients": {
+            "xi_minus": -1.0,
+            "xi_plus": 1.0
+          },
+          "constant": 0.0,
+          "nonvanishing": "1.5 <= xi_plus-xi_minus <= 4.5"
+        },
+        "sources": {
+          "feature_reconstruction": "ceac428f52c470c25d9282f78d7a69a122e38e4c7630506dac8162869ebabdf8",
+          "cached_rank_gate": "7000d0f36dee38651e6f986be30ed3086db6b32948e30f72b232aedc72f94460",
+          "affine": "4c5c550354f5760570e95c40bdfbcb04ed1d327f1a48d8b153efc716198222a7",
+          "coefficient_map": "ca8209106fd6f4c947f88a55df59c69c14d824a494b52f6f2247a933f76de3b2",
+          "scaling_and_unscaling": "ac6b609fd638abb33b9beb3424847b2e1043147dc4396649eefc476583233b55"
+        }
+      },
+      "raw_vertex_affine_degrees": [
+        2,
+        3
+      ],
+      "maximum_basis_degree": 2,
+      "minimum_word_degree": 2,
+      "net_negative_affine_power": 0,
+      "proof": "Phi=Phi0 diag(lambda^d), dscale=d0 lambda^d, Phi/dscale=Phi0/d0 constant. Unregularized full-rank LS yields C=diag(lambda^-d)L0 y, with L0 constant. Every raw word contains lambda^v; only v-d<0 introduces gap poles. No target coefficient enters this argument."
+    },
+    "ordered_words": [
+      [
+        {
+          "kind": "pole",
+          "branch": "retarded",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot0/ScalarTimes/Subtract0"
+        },
+        {
+          "kind": "vertex",
+          "axes": [
+            "a"
+          ],
+          "affine_degree": 1,
+          "source": "kernel/evaluate/RealPart/Trace/slot1"
+        },
+        {
+          "kind": "pole",
+          "branch": "retarded",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot2/derivative"
+        },
+        {
+          "kind": "pole",
+          "branch": "retarded",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot2/derivative"
+        },
+        {
+          "kind": "vertex",
+          "axes": [
+            "b"
+          ],
+          "affine_degree": 1,
+          "source": "kernel/evaluate/RealPart/Trace/slot3/Sum0/slot0"
+        },
+        {
+          "kind": "pole",
+          "branch": "retarded",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot3/Sum0/slot1"
+        },
+        {
+          "kind": "vertex",
+          "axes": [
+            "c"
+          ],
+          "affine_degree": 1,
+          "source": "kernel/evaluate/RealPart/Trace/slot3/Sum0/slot2"
+        }
+      ],
+      [
+        {
+          "kind": "pole",
+          "branch": "retarded",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot0/ScalarTimes/Subtract0"
+        },
+        {
+          "kind": "vertex",
+          "axes": [
+            "a"
+          ],
+          "affine_degree": 1,
+          "source": "kernel/evaluate/RealPart/Trace/slot1"
+        },
+        {
+          "kind": "pole",
+          "branch": "retarded",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot2/derivative"
+        },
+        {
+          "kind": "pole",
+          "branch": "retarded",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot2/derivative"
+        },
+        {
+          "kind": "vertex",
+          "axes": [
+            "c"
+          ],
+          "affine_degree": 1,
+          "source": "kernel/evaluate/RealPart/Trace/slot3/Sum1/slot0"
+        },
+        {
+          "kind": "pole",
+          "branch": "retarded",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot3/Sum1/slot1"
+        },
+        {
+          "kind": "vertex",
+          "axes": [
+            "b"
+          ],
+          "affine_degree": 1,
+          "source": "kernel/evaluate/RealPart/Trace/slot3/Sum1/slot2"
+        }
+      ],
+      [
+        {
+          "kind": "pole",
+          "branch": "retarded",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot0/ScalarTimes/Subtract0"
+        },
+        {
+          "kind": "vertex",
+          "axes": [
+            "a"
+          ],
+          "affine_degree": 1,
+          "source": "kernel/evaluate/RealPart/Trace/slot1"
+        },
+        {
+          "kind": "pole",
+          "branch": "retarded",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot2/derivative"
+        },
+        {
+          "kind": "pole",
+          "branch": "retarded",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot2/derivative"
+        },
+        {
+          "kind": "vertex",
+          "axes": [
+            "b",
+            "c"
+          ],
+          "affine_degree": 1,
+          "source": "kernel/evaluate/RealPart/Trace/slot3/Sum2"
+        }
+      ],
+      [
+        {
+          "kind": "pole",
+          "branch": "advanced",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot0/ScalarTimes/Subtract1/HermitianAdjoint"
+        },
+        {
+          "kind": "vertex",
+          "axes": [
+            "a"
+          ],
+          "affine_degree": 1,
+          "source": "kernel/evaluate/RealPart/Trace/slot1"
+        },
+        {
+          "kind": "pole",
+          "branch": "retarded",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot2/derivative"
+        },
+        {
+          "kind": "pole",
+          "branch": "retarded",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot2/derivative"
+        },
+        {
+          "kind": "vertex",
+          "axes": [
+            "b"
+          ],
+          "affine_degree": 1,
+          "source": "kernel/evaluate/RealPart/Trace/slot3/Sum0/slot0"
+        },
+        {
+          "kind": "pole",
+          "branch": "retarded",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot3/Sum0/slot1"
+        },
+        {
+          "kind": "vertex",
+          "axes": [
+            "c"
+          ],
+          "affine_degree": 1,
+          "source": "kernel/evaluate/RealPart/Trace/slot3/Sum0/slot2"
+        }
+      ],
+      [
+        {
+          "kind": "pole",
+          "branch": "advanced",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot0/ScalarTimes/Subtract1/HermitianAdjoint"
+        },
+        {
+          "kind": "vertex",
+          "axes": [
+            "a"
+          ],
+          "affine_degree": 1,
+          "source": "kernel/evaluate/RealPart/Trace/slot1"
+        },
+        {
+          "kind": "pole",
+          "branch": "retarded",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot2/derivative"
+        },
+        {
+          "kind": "pole",
+          "branch": "retarded",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot2/derivative"
+        },
+        {
+          "kind": "vertex",
+          "axes": [
+            "c"
+          ],
+          "affine_degree": 1,
+          "source": "kernel/evaluate/RealPart/Trace/slot3/Sum1/slot0"
+        },
+        {
+          "kind": "pole",
+          "branch": "retarded",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot3/Sum1/slot1"
+        },
+        {
+          "kind": "vertex",
+          "axes": [
+            "b"
+          ],
+          "affine_degree": 1,
+          "source": "kernel/evaluate/RealPart/Trace/slot3/Sum1/slot2"
+        }
+      ],
+      [
+        {
+          "kind": "pole",
+          "branch": "advanced",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot0/ScalarTimes/Subtract1/HermitianAdjoint"
+        },
+        {
+          "kind": "vertex",
+          "axes": [
+            "a"
+          ],
+          "affine_degree": 1,
+          "source": "kernel/evaluate/RealPart/Trace/slot1"
+        },
+        {
+          "kind": "pole",
+          "branch": "retarded",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot2/derivative"
+        },
+        {
+          "kind": "pole",
+          "branch": "retarded",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot2/derivative"
+        },
+        {
+          "kind": "vertex",
+          "axes": [
+            "b",
+            "c"
+          ],
+          "affine_degree": 1,
+          "source": "kernel/evaluate/RealPart/Trace/slot3/Sum2"
+        }
+      ],
+      [
+        {
+          "kind": "vertex",
+          "axes": [
+            "c"
+          ],
+          "affine_degree": 1,
+          "source": "kernel/evaluate/RealPart/Trace/slot3/Sum0/slot2"
+        },
+        {
+          "kind": "pole",
+          "branch": "advanced",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot3/Sum0/slot1"
+        },
+        {
+          "kind": "vertex",
+          "axes": [
+            "b"
+          ],
+          "affine_degree": 1,
+          "source": "kernel/evaluate/RealPart/Trace/slot3/Sum0/slot0"
+        },
+        {
+          "kind": "pole",
+          "branch": "advanced",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot2/derivative"
+        },
+        {
+          "kind": "pole",
+          "branch": "advanced",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot2/derivative"
+        },
+        {
+          "kind": "vertex",
+          "axes": [
+            "a"
+          ],
+          "affine_degree": 1,
+          "source": "kernel/evaluate/RealPart/Trace/slot1"
+        },
+        {
+          "kind": "pole",
+          "branch": "advanced",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot0/ScalarTimes/Subtract0"
+        }
+      ],
+      [
+        {
+          "kind": "vertex",
+          "axes": [
+            "b"
+          ],
+          "affine_degree": 1,
+          "source": "kernel/evaluate/RealPart/Trace/slot3/Sum1/slot2"
+        },
+        {
+          "kind": "pole",
+          "branch": "advanced",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot3/Sum1/slot1"
+        },
+        {
+          "kind": "vertex",
+          "axes": [
+            "c"
+          ],
+          "affine_degree": 1,
+          "source": "kernel/evaluate/RealPart/Trace/slot3/Sum1/slot0"
+        },
+        {
+          "kind": "pole",
+          "branch": "advanced",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot2/derivative"
+        },
+        {
+          "kind": "pole",
+          "branch": "advanced",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot2/derivative"
+        },
+        {
+          "kind": "vertex",
+          "axes": [
+            "a"
+          ],
+          "affine_degree": 1,
+          "source": "kernel/evaluate/RealPart/Trace/slot1"
+        },
+        {
+          "kind": "pole",
+          "branch": "advanced",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot0/ScalarTimes/Subtract0"
+        }
+      ],
+      [
+        {
+          "kind": "vertex",
+          "axes": [
+            "b",
+            "c"
+          ],
+          "affine_degree": 1,
+          "source": "kernel/evaluate/RealPart/Trace/slot3/Sum2"
+        },
+        {
+          "kind": "pole",
+          "branch": "advanced",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot2/derivative"
+        },
+        {
+          "kind": "pole",
+          "branch": "advanced",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot2/derivative"
+        },
+        {
+          "kind": "vertex",
+          "axes": [
+            "a"
+          ],
+          "affine_degree": 1,
+          "source": "kernel/evaluate/RealPart/Trace/slot1"
+        },
+        {
+          "kind": "pole",
+          "branch": "advanced",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot0/ScalarTimes/Subtract0"
+        }
+      ],
+      [
+        {
+          "kind": "vertex",
+          "axes": [
+            "c"
+          ],
+          "affine_degree": 1,
+          "source": "kernel/evaluate/RealPart/Trace/slot3/Sum0/slot2"
+        },
+        {
+          "kind": "pole",
+          "branch": "advanced",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot3/Sum0/slot1"
+        },
+        {
+          "kind": "vertex",
+          "axes": [
+            "b"
+          ],
+          "affine_degree": 1,
+          "source": "kernel/evaluate/RealPart/Trace/slot3/Sum0/slot0"
+        },
+        {
+          "kind": "pole",
+          "branch": "advanced",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot2/derivative"
+        },
+        {
+          "kind": "pole",
+          "branch": "advanced",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot2/derivative"
+        },
+        {
+          "kind": "vertex",
+          "axes": [
+            "a"
+          ],
+          "affine_degree": 1,
+          "source": "kernel/evaluate/RealPart/Trace/slot1"
+        },
+        {
+          "kind": "pole",
+          "branch": "retarded",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot0/ScalarTimes/Subtract1/HermitianAdjoint"
+        }
+      ],
+      [
+        {
+          "kind": "vertex",
+          "axes": [
+            "b"
+          ],
+          "affine_degree": 1,
+          "source": "kernel/evaluate/RealPart/Trace/slot3/Sum1/slot2"
+        },
+        {
+          "kind": "pole",
+          "branch": "advanced",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot3/Sum1/slot1"
+        },
+        {
+          "kind": "vertex",
+          "axes": [
+            "c"
+          ],
+          "affine_degree": 1,
+          "source": "kernel/evaluate/RealPart/Trace/slot3/Sum1/slot0"
+        },
+        {
+          "kind": "pole",
+          "branch": "advanced",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot2/derivative"
+        },
+        {
+          "kind": "pole",
+          "branch": "advanced",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot2/derivative"
+        },
+        {
+          "kind": "vertex",
+          "axes": [
+            "a"
+          ],
+          "affine_degree": 1,
+          "source": "kernel/evaluate/RealPart/Trace/slot1"
+        },
+        {
+          "kind": "pole",
+          "branch": "retarded",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot0/ScalarTimes/Subtract1/HermitianAdjoint"
+        }
+      ],
+      [
+        {
+          "kind": "vertex",
+          "axes": [
+            "b",
+            "c"
+          ],
+          "affine_degree": 1,
+          "source": "kernel/evaluate/RealPart/Trace/slot3/Sum2"
+        },
+        {
+          "kind": "pole",
+          "branch": "advanced",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot2/derivative"
+        },
+        {
+          "kind": "pole",
+          "branch": "advanced",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot2/derivative"
+        },
+        {
+          "kind": "vertex",
+          "axes": [
+            "a"
+          ],
+          "affine_degree": 1,
+          "source": "kernel/evaluate/RealPart/Trace/slot1"
+        },
+        {
+          "kind": "pole",
+          "branch": "retarded",
+          "shift": 0.0,
+          "source": "kernel/evaluate/RealPart/Trace/slot0/ScalarTimes/Subtract1/HermitianAdjoint"
+        }
+      ]
+    ],
+    "ledger": [
+      {
+        "word": 0,
+        "bands": [
+          0,
+          0,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "word": 0,
+        "bands": [
+          0,
+          0,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 3
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "word": 0,
+        "bands": [
+          0,
+          1,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 2
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "word": 0,
+        "bands": [
+          0,
+          1,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "word": 0,
+        "bands": [
+          1,
+          0,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 3
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "word": 0,
+        "bands": [
+          1,
+          0,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 2
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "word": 0,
+        "bands": [
+          1,
+          1,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "word": 0,
+        "bands": [
+          1,
+          1,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "word": 1,
+        "bands": [
+          0,
+          0,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "word": 1,
+        "bands": [
+          0,
+          0,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 3
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "word": 1,
+        "bands": [
+          0,
+          1,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 2
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "word": 1,
+        "bands": [
+          0,
+          1,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "word": 1,
+        "bands": [
+          1,
+          0,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 3
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "word": 1,
+        "bands": [
+          1,
+          0,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 2
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "word": 1,
+        "bands": [
+          1,
+          1,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "word": 1,
+        "bands": [
+          1,
+          1,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "word": 2,
+        "bands": [
+          0,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "word": 2,
+        "bands": [
+          0,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "word": 2,
+        "bands": [
+          1,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 2
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "word": 2,
+        "bands": [
+          1,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "word": 3,
+        "bands": [
+          0,
+          0,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          },
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "word": 3,
+        "bands": [
+          0,
+          0,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          },
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 2
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "word": 3,
+        "bands": [
+          0,
+          1,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          },
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "word": 3,
+        "bands": [
+          0,
+          1,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "word": 3,
+        "bands": [
+          1,
+          0,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 3
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "word": 3,
+        "bands": [
+          1,
+          0,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 2
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "word": 3,
+        "bands": [
+          1,
+          1,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "word": 3,
+        "bands": [
+          1,
+          1,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "word": 4,
+        "bands": [
+          0,
+          0,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          },
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "word": 4,
+        "bands": [
+          0,
+          0,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          },
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 2
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "word": 4,
+        "bands": [
+          0,
+          1,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          },
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "word": 4,
+        "bands": [
+          0,
+          1,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "word": 4,
+        "bands": [
+          1,
+          0,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 3
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "word": 4,
+        "bands": [
+          1,
+          0,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 2
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "word": 4,
+        "bands": [
+          1,
+          1,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "word": 4,
+        "bands": [
+          1,
+          1,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "word": 5,
+        "bands": [
+          0,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          },
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "word": 5,
+        "bands": [
+          0,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "word": 5,
+        "bands": [
+          1,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 2
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "word": 5,
+        "bands": [
+          1,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "word": 6,
+        "bands": [
+          0,
+          0,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "word": 6,
+        "bands": [
+          0,
+          0,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 2
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "word": 6,
+        "bands": [
+          0,
+          1,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 3
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "word": 6,
+        "bands": [
+          0,
+          1,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "word": 6,
+        "bands": [
+          1,
+          0,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 3
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "word": 6,
+        "bands": [
+          1,
+          0,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "word": 6,
+        "bands": [
+          1,
+          1,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 2
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "word": 6,
+        "bands": [
+          1,
+          1,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "word": 7,
+        "bands": [
+          0,
+          0,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "word": 7,
+        "bands": [
+          0,
+          0,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 2
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "word": 7,
+        "bands": [
+          0,
+          1,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 3
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "word": 7,
+        "bands": [
+          0,
+          1,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "word": 7,
+        "bands": [
+          1,
+          0,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 3
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "word": 7,
+        "bands": [
+          1,
+          0,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "word": 7,
+        "bands": [
+          1,
+          1,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 2
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "word": 7,
+        "bands": [
+          1,
+          1,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "word": 8,
+        "bands": [
+          0,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "word": 8,
+        "bands": [
+          0,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "word": 8,
+        "bands": [
+          1,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 2
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "word": 8,
+        "bands": [
+          1,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "word": 9,
+        "bands": [
+          0,
+          0,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 3
+          },
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "word": 9,
+        "bands": [
+          0,
+          0,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          },
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "word": 9,
+        "bands": [
+          0,
+          1,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 2
+          },
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "word": 9,
+        "bands": [
+          0,
+          1,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "word": 9,
+        "bands": [
+          1,
+          0,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 3
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "word": 9,
+        "bands": [
+          1,
+          0,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 2
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "word": 9,
+        "bands": [
+          1,
+          1,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 2
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "word": 9,
+        "bands": [
+          1,
+          1,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 3
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "word": 10,
+        "bands": [
+          0,
+          0,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 3
+          },
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "word": 10,
+        "bands": [
+          0,
+          0,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          },
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "word": 10,
+        "bands": [
+          0,
+          1,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 2
+          },
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "word": 10,
+        "bands": [
+          0,
+          1,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "word": 10,
+        "bands": [
+          1,
+          0,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 3
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "word": 10,
+        "bands": [
+          1,
+          0,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 2
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "word": 10,
+        "bands": [
+          1,
+          1,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 2
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 1
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "word": 10,
+        "bands": [
+          1,
+          1,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 3
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "word": 11,
+        "bands": [
+          0,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 2
+          },
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "word": 11,
+        "bands": [
+          0,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "word": 11,
+        "bands": [
+          1,
+          0
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_minus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 2
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "word": 11,
+        "bands": [
+          1,
+          1
+        ],
+        "complex_counts": [
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "advanced",
+            "count": 2
+          },
+          {
+            "variable": "xi_plus",
+            "shift": 0.0,
+            "branch": "retarded",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "rules": {
+      "addition": "LCM componentwise max",
+      "multiplication": "add multiplicities within each band path",
+      "derivative": "order k resolvent becomes k+1 adjacent copies",
+      "conjugation": "swap R/A and reverse adjoint word",
+      "real_denominator": "max(R,A) squared-modulus powers"
+    }
+  }
+}

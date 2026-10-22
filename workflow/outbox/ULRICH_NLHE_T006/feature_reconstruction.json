@@ -1,0 +1,39 @@
+{
+  "canonical_order": [
+    "G1",
+    "G3",
+    "G4[-]",
+    "G4[+]",
+    "G6[-]",
+    "G6[+]",
+    "O1",
+    "O3[-]",
+    "O3[+]",
+    "D1[-]",
+    "D1[+]"
+  ],
+  "degrees": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    2,
+    2
+  ],
+  "base_energies": [
+    -2.0,
+    1.5
+  ],
+  "base_center": -0.25,
+  "base_gap": 3.5,
+  "rule": "full_tensor[:,a,:,:,:] = base[:,a,:,:,:] * (gap/3.5)**degree[a]",
+  "unknown_coefficient_rescaling_assumed": false,
+  "primary": "richardson_from_T004",
+  "exact_geometry_claim": false,
+  "reserved_spectra_features_constructed": false
+}

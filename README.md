@@ -12,9 +12,23 @@ Hamiltonian → independent response labels ─┐
 
 The canonical project is the two-band Q1_2B Kubo-to-geometry workflow. Its sparse
 baseline uses a fixed 12-term candidate library, LASSO selection and an OLS refit.
-The same library also supports local coefficient tomography, smooth functions and
+The framework also supports local coefficient tomography, smooth functions and
 bounded rational fitting. Users supply the observable, structures, coordinates
 and data splits; the software does not invent an arbitrary physical theory.
+
+## Four method stages and four observables
+
+The research progresses through **LASSO/OLS**, **smooth/neural coefficient
+learning**, **bounded symbolic/rational identification**, and
+**construction-informed spectral fitting**. The four principal observable
+benchmarks are **Q1 reduced static interband**, **Mitscherling longitudinal DC**,
+**absorptive optical response**, and **Ulrich nonlinear DC Hall**.
+
+Read [the four-stage/four-observable guide](docs/FOUR_STAGES_AND_OBSERVABLES.md)
+for the implementation map, measured improvements and remaining limitations.
+The [midway report](output/pdf/qgeom_midway_report_neurips_2026_10_22.pdf)
+describes this progression with figures. These are four scientific benchmarks;
+the five small software demos below exercise reusable parts of the framework.
 
 ## Start here
 

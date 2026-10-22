@@ -31,6 +31,7 @@ installation is disabled. Required packages are `geometry`, `fontenc`, `lmodern`
 `tikz`, and `hyperref`. The source includes generated files and plot assets, so
 build it from the repository root using the commands above.
 
-The supplement deliberately describes LASSO selection and least-squares refitting.
-There is no trained neural network in this project. Four saved witnesses per final
-Hamiltonian are illustrated separately from the full-grid error summaries.
+This historical supplement describes the LASSO/OLS baseline only, without a
+neural model. Later coefficient-learning pilots are documented in the
+[four-stage guide](../FOUR_STAGES_AND_OBSERVABLES.md). Four saved witnesses per
+final Hamiltonian are illustrated separately from the full-grid error summaries.

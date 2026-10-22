@@ -1,0 +1,310 @@
+{
+  "representation": "factored_chebyshev_v1",
+  "names": [
+    "xi_minus",
+    "xi_plus"
+  ],
+  "p": 5,
+  "powers": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      0,
+      5
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      5,
+      0
+    ]
+  ],
+  "factors": [
+    {
+      "id": "f0",
+      "kind": "squared_modulus",
+      "variable": "xi_minus",
+      "shift": 0.0,
+      "gamma": 0.18,
+      "definition": "(xi_minus - 0.0)^2 + (0.18)^2",
+      "degree": 2,
+      "retarded_denominator": "0.0 - xi_minus + i*0.18",
+      "advanced_denominator": "0.0 - xi_minus - i*0.18",
+      "conjugate_partners": [
+        "retarded",
+        "advanced"
+      ],
+      "pre_pair_counts": {
+        "retarded": 4,
+        "advanced": 4
+      },
+      "bound": 4,
+      "count_type": "conservative_LCM_upper_bound",
+      "nonvanishing": "gamma=0.18>0 implies factor>=gamma^2 on all real inputs",
+      "source_nodes": [
+        "kernel/evaluate/RealPart/Trace/slot0/ScalarTimes/Subtract0",
+        "kernel/evaluate/RealPart/Trace/slot0/ScalarTimes/Subtract1/HermitianAdjoint",
+        "kernel/evaluate/RealPart/Trace/slot2/derivative",
+        "kernel/evaluate/RealPart/Trace/slot3/Sum0/slot1",
+        "kernel/evaluate/RealPart/Trace/slot3/Sum1/slot1"
+      ]
+    },
+    {
+      "id": "f1",
+      "kind": "squared_modulus",
+      "variable": "xi_plus",
+      "shift": 0.0,
+      "gamma": 0.18,
+      "definition": "(xi_plus - 0.0)^2 + (0.18)^2",
+      "degree": 2,
+      "retarded_denominator": "0.0 - xi_plus + i*0.18",
+      "advanced_denominator": "0.0 - xi_plus - i*0.18",
+      "conjugate_partners": [
+        "retarded",
+        "advanced"
+      ],
+      "pre_pair_counts": {
+        "retarded": 4,
+        "advanced": 4
+      },
+      "bound": 4,
+      "count_type": "conservative_LCM_upper_bound",
+      "nonvanishing": "gamma=0.18>0 implies factor>=gamma^2 on all real inputs",
+      "source_nodes": [
+        "kernel/evaluate/RealPart/Trace/slot0/ScalarTimes/Subtract0",
+        "kernel/evaluate/RealPart/Trace/slot0/ScalarTimes/Subtract1/HermitianAdjoint",
+        "kernel/evaluate/RealPart/Trace/slot2/derivative",
+        "kernel/evaluate/RealPart/Trace/slot3/Sum0/slot1",
+        "kernel/evaluate/RealPart/Trace/slot3/Sum1/slot1"
+      ]
+    }
+  ],
+  "exponents": [
+    3,
+    1
+  ],
+  "domain": {
+    "bounds": {
+      "xi_minus": [
+        -4.75,
+        1.75
+      ],
+      "xi_plus": [
+        -1.75,
+        4.75
+      ]
+    },
+    "linear_constraints": [
+      {
+        "coefficients": {
+          "xi_minus": 0.5,
+          "xi_plus": 0.5
+        },
+        "lower": -2.5,
+        "upper": 2.5
+      },
+      {
+        "coefficients": {
+          "xi_minus": -1.0,
+          "xi_plus": 1.0
+        },
+        "lower": 1.5,
+        "upper": 4.5
+      }
+    ],
+    "predicate": "-2.5 <= (xi_minus+xi_plus)/2 <= 2.5 and 1.5 <= xi_plus-xi_minus <= 4.5",
+    "numerical_pole_screen_only": true,
+    "unvaried_parameters_not_inferred": {
+      "Gamma": 0.18,
+      "temperature": 0.0
+    }
+  },
+  "center": [
+    -1.4202826358377934,
+    1.420706711243838
+  ],
+  "scale": [
+    3.081745460629463,
+    3.062634175643325
+  ],
+  "denominator_normalization": 6.825349925122013,
+  "train_rms": 1.3772867447666515,
+  "column_rms": [
+    3747.070119978035,
+    2391.861422676371,
+    1755.8423883474977,
+    3107.9179563570374,
+    1136.4782741642994,
+    2103.8891244563324,
+    2705.2405051740943,
+    1452.0669583649735,
+    1312.7533175318033,
+    3720.813226868627,
+    2940.7431125112375,
+    1279.319060979473,
+    1752.3158286389532,
+    2381.518025015657,
+    1403.18145471958,
+    2665.0537779825895,
+    1385.4075906089986,
+    1497.4345192571284,
+    3085.8790195742504,
+    957.1442974539499,
+    2427.3574085683917
+  ],
+  "scaled_solution": [
+    26532.436609496905,
+    28753.04156407585,
+    -21391.141467139005,
+    8207.990537970392,
+    -23368.443523174923,
+    14436.433196716795,
+    4.516375274657855e-08,
+    -6740.782283101633,
+    15689.09245873153,
+    -9809.819391295892,
+    2.5096309548587477e-09,
+    -6.6567201528510945e-09,
+    4053.8300501093117,
+    -11088.73194879189,
+    547.9597704049959,
+    7.34767444588192e-10,
+    -7.405637547220763e-09,
+    2.4755081540206447e-08,
+    -2581.682236680339,
+    805.7548856834237,
+    1.0804797057062387e-09
+  ],
+  "numerator_coefficients": [
+    9.752359064162837,
+    16.5566377058812,
+    -16.779259797826487,
+    3.637405082072259,
+    -28.319984853176326,
+    9.450644452894021,
+    2.299368129480895e-11,
+    -6.393637727510535,
+    16.460350008070634,
+    -3.6311777539979517,
+    1.1753768745313416e-12,
+    -7.166478410103166e-12,
+    3.18623292804979,
+    -6.412869173745239,
+    0.5378475648361543,
+    3.797242180544069e-13,
+    -7.362227910018732e-12,
+    2.2768839126173133e-11,
+    -1.1522540907225598,
+    1.1594443246799373,
+    6.130660327999434e-13
+  ],
+  "diagnostics": {
+    "rank": 21,
+    "parameter_count": 21,
+    "condition": 2265797.737230516,
+    "singular_values": [
+      32.37130261932985,
+      26.466414955281735,
+      15.72375854635238,
+      4.015422782517418,
+      1.9577871765031685,
+      0.6233024600570183,
+      0.17312893888292236,
+      0.11574539708684618,
+      0.041182939595912356,
+      0.024806320765168085,
+      0.014732330117410522,
+      0.007178968524367585,
+      0.0054359393603300435,
+      0.0039945248937887185,
+      0.0027809127788772647,
+      0.0013016074224598043,
+      0.0008396619903872703,
+      0.0005652284456716669,
+      0.00023919633751284648,
+      4.667449341379928e-05,
+      1.428693395152618e-05
+    ],
+    "rank_relative": 1e-12
+  },
+  "weighted_objective": 8.474982951119143e-20,
+  "train_metrics": {
+    "finite": true,
+    "relative_l2": 4.39486237904834e-11,
+    "absolute_rms": 6.052985699736911e-11,
+    "maximum_stabilized_relative": 2.246251170041924e-10,
+    "pointwise_floor": 1.3772867447666515e-08
+  }
+}

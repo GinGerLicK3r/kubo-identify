@@ -1,0 +1,2539 @@
+{
+  "schema_version": 1,
+  "kind": "frozen_design",
+  "sha256": "674f33786fcee0bc7c827f85007215e6b3ce235292cdab39537d121d449e5531",
+  "payload": {
+    "task_id": "ULRICH_NLHE_T007S_CACHE_REPAIR",
+    "status": "construction_informed_candidate_on_exposed_data",
+    "input_model_freeze_sha256": "df3dd0b85a4ea7f783a57c3562fb42b6fad3f8b6ed44e513977ea994ca0affcf",
+    "input_hashes": {
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/00/NUMERIC_SELECTION.json": "77a77c1a5a54844dc473a20b82048d4dae152f5d6a1dd3d8e50f0d353440615a",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/00/ZERO_TRAIN_FREEZE.json": "7e10ddc17cdd13943c1618cea0abf966d46afc66900741bba4392021dcd1e9e7",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/00/model.json": "9805900644cfeeffb094b222611acbd4015d0e458a26afa4b8f5e87141934dbd",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/00/raw_expression.json": "17e1bd92e89964450db7c3a8c62e19e72b502cddb6ae334fc6bd968d54c4de66",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/00/result.json": "2e85b3e9c57b78623a97d43cc8f86f0f0a6b7eb6cf8a2ac02311b493a5219d17",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/01/ZERO_TRAIN_FREEZE.json": "b4ce80c81ccf6cbf09ada0706562e9c6cfb8c1489f949694986bbce99b541d61",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/01/result.json": "f2ab37bdb7271dafcdd0d54e50a35c39af715fa299e7d35bac3ddd114bdf2d70",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/02/NUMERIC_SELECTION.json": "b8304045e8182e52a250395c5a0ab8998c29b2365ea91b9f717c56b1e86c2616",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/02/ZERO_TRAIN_FREEZE.json": "c590b5a66425cf6f1e9e1657f502339ead22b0e3b8599619a3c0b74b0b1fc331",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/02/model.json": "99781ad09a1e80e2a1b063e4b2c671b781b5f5a3c466a66c82d00c4f70814081",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/02/raw_expression.json": "66677759564a519312928d2e0a8c7d46beef4ef608b3d3479896a4ff52cc3189",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/02/result.json": "0f742e47d0509db7f98ffdc7a2140e08e0231e54703d7d0bbae5b2eb36c94ec7",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/03/NUMERIC_SELECTION.json": "02ab66d85c2118e3a81703ece4693a65de00952ac67c6eeaee0babd9d5d31766",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/03/ZERO_TRAIN_FREEZE.json": "705a2b654f7330da669cf2902c906335573ddc772621f078e91a6d40b36cc764",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/03/model.json": "63c11a698b2ada153472da7700b8dcc20813ba1b1ccd0d8e8569cb1efee39874",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/03/raw_expression.json": "170bcacf05d657d7577fb7daaa054237d12b05d38a126092f3ef5455ff0d5d4d",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/03/result.json": "2be2be7f2e63e096927d1ea03de86b7330fee43e24ed8e9a66148a10436f319a",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/04/ZERO_TRAIN_FREEZE.json": "326e5091b053d35f9321f7ae2b9410f480783fe94fb7ff6e89398c98da04ebd6",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/04/result.json": "056f31d260c4abcf689a2ae8f2ed678fb84bd2415367ed064110a426246fa27a",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/05/ZERO_TRAIN_FREEZE.json": "8aa53c06c8ad3a6be3182033373fe355115513d1ef6d663b63bd04040d92eb05",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/05/result.json": "f72bcd90c33c1ed51c71c04ad77eca2dd20b23e99f6b2033a82c76b8a50248f6",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/06/NUMERIC_SELECTION.json": "03243c7c2ee705d632649014cc4d9648539d0fae16b20e43221d5fa1bf43041c",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/06/ZERO_TRAIN_FREEZE.json": "9fc517191d154ee60473f7c16fb63f00a18b96d0753b8a105607fae88982d76c",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/06/model.json": "6d27259dcab3d74bd3370b48876cefe3fe7b0db846767238deaa59fe3c7d4623",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/06/raw_expression.json": "d5ae7ac5c1c732fb650559d4f0b7ead4cb86643d7f2b507eb678a9774c6bfa67",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/06/result.json": "73567236f52861f34400db8cd34295b63e494084a861053a56c191c7e6b72547",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/07/NUMERIC_SELECTION.json": "da46b31af154f4d1ae7f7380a4d3d3742fbcab779b6e3f80b6afa1f3bf56fd65",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/07/ZERO_TRAIN_FREEZE.json": "8e43ba6e4d512976ab370a300a4711667aba42650aad901d3f919a3f4ae4c08b",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/07/model.json": "efc4748d10442fb8c0a689d6ed96bfd78dbec702bd48a111e7861be195ae5e75",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/07/raw_expression.json": "cede211c42cf6a0f59d69031d25842c7a0e17280aae45083772cee9a9dfe666f",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/07/result.json": "c50ea39863e4301f955216edbad81a9dd923dd2611a19083612b19475981031f",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/08/NUMERIC_SELECTION.json": "ae77afa444aa7bf2bae9360767e60929f6815d9af247b0b29aec615443a98af8",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/08/ZERO_TRAIN_FREEZE.json": "b4411e809b18bac8ab5fcb23836c5b7c55c1a86470673736841a30f01f40e2f1",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/08/model.json": "c0ce485329f1f16c5485affd4e385d5aa59773a262068d3f773791836b37329d",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/08/raw_expression.json": "a9b6251f9b1abe867af55b9ff31dc49153be08de658b47e1fa28d631a1fd109b",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/08/result.json": "d2d8c3e02a3825af83d7062dafbc8e0775ddc220f420d99e68a897ad531bf7b4",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/09/NUMERIC_SELECTION.json": "cab0e600dd76aa7be09e57047fb87fe53bb2d3eb5aba028c770bb2602459e6aa",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/09/ZERO_TRAIN_FREEZE.json": "442b02bdd4fe5a1b17c2508ce61080e9c14a5d53744c2c2f5a6d2bc9ec54ef9c",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/09/model.json": "75d617c6d0922e2b2777f5d96e44e8e12e8d5db76639f5b24de57e87713f1023",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/09/raw_expression.json": "d2b4ac8aa4d51e5b2cd791684d1d134e3a5dc5905e1f780b96a4c371ffe80ae4",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/09/result.json": "542189b130349c9abdb2c1d5b3ea6e63aff5142f0782a93a609d341bd7f0463e",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/10/NUMERIC_SELECTION.json": "da3e81fbb1b53b0f15356f97ad340c9af3d72317817d60bdaa857373e81ba0cd",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/10/ZERO_TRAIN_FREEZE.json": "dfa1edc1f3fd5144b12ba0ab251569a528b14dd744fc0e21df5ef657ae626c6e",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/10/model.json": "4e805116233ea2b58da61c2d8847d10217405c501f9f08e48e04591b8f14eb42",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/10/raw_expression.json": "9c68afc1f96f6f031b69c1e4a237fc3f6510b9fda685e9628467273467c23a6e",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/10/result.json": "7ae703a756103b4c95461aa6e592e001c03443921332bb66d8ea6cbb041d6ba1",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/00/predictions.npz": "27ff5cf14a4bb7c85f8795b6688b8f3103882f3643fd3ef5eaa80d84b8035009",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/01/predictions.npz": "7d4d9cef209fd799b7c61717a9d347bd1c2cbb68c85c8dabbf795c7397cec03d",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/02/predictions.npz": "b7ad86e3af0595e52f0c90956ab1e8d1e423a91e613c8626ceac441e5515d03b",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/03/predictions.npz": "9c388ea257d4a088b0a59f7213ae2cfa52fbe3a9f8491386d123259c73708a45",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/04/predictions.npz": "7d4d9cef209fd799b7c61717a9d347bd1c2cbb68c85c8dabbf795c7397cec03d",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/05/predictions.npz": "7d4d9cef209fd799b7c61717a9d347bd1c2cbb68c85c8dabbf795c7397cec03d",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/06/predictions.npz": "a6065cc019928bfb2d8e24bd50e2cab5dd4325cc18927bdfe7d2cbba94e3e200",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/07/predictions.npz": "03b64558a9d8ee5f78c109431aac9a3f29aba7ded0d76c5aaa1c373a22537e7d",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/08/predictions.npz": "804f09b9bb233ff79c459d529f669e089777bdc0dfef803c67c21e2cee2ce030",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/09/predictions.npz": "41887cfdeb845020a6fb83b738d7532f3af20279a053a54aaf9fa5827f765502",
+      "workflow/outbox/ULRICH_NLHE_T007S/channels/10/predictions.npz": "7de05766f6352d4eb1558ccc6757e3db621e07b478cd680341f39024678e8fed",
+      "workflow/outbox/ULRICH_NLHE_T007S/SPECTRAL_FACTOR_FREEZE.json": "ce440b5c5c5cf816d745d6289329fcf2753e5aa6cbeaa50ceebf1216fb6b0a4d",
+      "workflow/outbox/ULRICH_NLHE_T007S/SEARCH_SCHEDULE_FREEZE.json": "b453b91c2f70c5e0fac4fdbd47f4039cd2ed6120dc30223f8840ab721cc3a40f",
+      "workflow/outbox/ULRICH_NLHE_T007S/SOURCE_FREEZE.json": "6340c7234493b7adbc33f2ac093f242d38b7c155962128cc30a905314c7cae57",
+      "workflow/outbox/ULRICH_NLHE_T007S/RAW_CONSTRUCTION_DECLARATION.json": "714e036fbe2efa0bc321435012c1cfa036907fd27921c2477504759accf21b1d",
+      "workflow/outbox/ULRICH_NLHE_T007S/INFORMATION_REGIME.json": "68819cc5ad1f12cbc105a302cf225855edaa20e40181771f45a66a988d9d1bac",
+      "workflow/outbox/ULRICH_NLHE_T007S/controls.json": "826da2072d8f8a1f081547c853e7a7d706318e0dd7611ba62d1901a0af9bc041",
+      "workflow/outbox/ULRICH_NLHE_T007S/metrics.json": "2b4f378b4e8b4c28131162d72e428a9a825003a7212363b7f8669792e362fa2e",
+      "workflow/outbox/ULRICH_NLHE_T006/coefficient_table.csv": "1ecc97dac92e0b37acdad93d25c104675f4f534d9d473a121b48ecfa3a7b3447",
+      "workflow/outbox/ULRICH_NLHE_T006/feature_reconstruction.json": "ceac428f52c470c25d9282f78d7a69a122e38e4c7630506dac8162869ebabdf8",
+      "workflow/outbox/ULRICH_NLHE_T006/base_features.npz": "e73341c7f7d9a7c375634e402f4a41dab0907a9434c1d7a8c51be852f41dfdd0",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/000/calibration_raw.npz": "a6ba03ccb6aface14e8cf458fd061ddac77aa51fcdd122d1e17793236229012d",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/000/validation_raw.npz": "315bc63f70efb502036d79df691a1e4a91528922706ed4b6841bfd1705532f7e",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/001/calibration_raw.npz": "34ee30b50293966738fd8d698a72a2d2a39f290ec8f35cbab55bfe7ddaca46d0",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/001/validation_raw.npz": "eb3c807d312c1558d982568da1615be01398f1d672ce0decd0838efdccb0de97",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/002/calibration_raw.npz": "dd7798f6e4fbed1489089b1984baf633e69d64f54c292df671bac0ddb039e0c0",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/002/validation_raw.npz": "74d10f9ced9201d1d833af3718d2df7e64c390f9edb7bd2b264974e2be1ce286",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/003/calibration_raw.npz": "85a65e76eb92139ee356dc72db320d4a80f182b302c16bfaf2a20f405dc23c7d",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/003/validation_raw.npz": "4b03e762d5babc40cb2a397e90512aa8128f514339bc4670887fd821cfa34d2d",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/004/calibration_raw.npz": "df0bb0d36135c4e15f7e12ec64a774a3a95a51aba728a6950fb62f1a9bfcb76c",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/004/validation_raw.npz": "538d0aead8cd08bc50469b614a05082fb3c3c5e3172c158f081f6da55db7364c",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/005/calibration_raw.npz": "a64f75b46a5544ccb6e805f74619d2c71c0f5aab7756d975c07a2e304cf0b738",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/005/validation_raw.npz": "3256786f6864f49c6d8e3f57a85fbc8fd5f9103f74ae18084b0b02571873ff96",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/006/calibration_raw.npz": "0e210451f4b64815456a6032b171591d9cb637927666709f410fc1f3690c46f5",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/006/validation_raw.npz": "77cab1b5f03b136658b973d7b141f0d2eae940ca522bd0dc8cda5c05b5f86aa3",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/007/calibration_raw.npz": "683dedf4a65853d68ae804c96eb79c8e4274b1e59edad0c9e33bc35a7a26d666",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/007/validation_raw.npz": "99a19ada6a415cdbe27271af4db3e85d12d64bc344a77ffb39c701f56f667d51",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/008/calibration_raw.npz": "46d226df8f6138fe1f5aabc26c5b3ec6cc3d109c61ddd3e3d3953c2f87e16feb",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/008/validation_raw.npz": "d1d355888fcb253bf58576182270875cdc862c9a5e4238d0f78efe5757c22fa7",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/009/calibration_raw.npz": "58108b70a94b31865a2b316cf79122e52d99224ab8691b881d849cb4769d60fb",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/009/validation_raw.npz": "2166cf83d56aefc7541eb6c3ea5c3c6d0ec2708ec742a9019d9bd68129368763",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/010/calibration_raw.npz": "128a8f701c401520fdccdd7c3667cb6e8bc23d0cd2e524166e68f5e87ed8bd9e",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/010/validation_raw.npz": "03cfcf6b7c0806aa1e9b6d5bcd8b97f4174d281010514869fe66512b72d41850",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/011/calibration_raw.npz": "b3b2c1992865fed37eb01295ec170be33fca260fcadd20262d604ca4b1ab9c7f",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/011/validation_raw.npz": "c99b6c51bbbc231c76f6a940e903c97357efc94b289dfa1b7a4b07982f61e231",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/012/calibration_raw.npz": "0b86c1941dbe1a0ff79b1efd5d3fcb4eba6cf4c219da9790a72d9931323615d7",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/012/validation_raw.npz": "5d9cb7f0a172ab1080f6da0990790f51a34db11def1ab6723dfe0fd603967f74",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/013/calibration_raw.npz": "cb3db3bfb38204d7e97c47c4339bdb38cf4ee78ab129536131890dee0bed1a6a",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/013/validation_raw.npz": "5898071b61c4d107a0e2ec626ce87a2d20ba38029591815aa0ca52de6ebac356",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/014/calibration_raw.npz": "ef1889ab37dbeeae86beb075edc6264bee9e61f21a4c3c1cde3293d9ecaea707",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/014/validation_raw.npz": "e6aeaec5926ca0f0116381dacbb012ecd5c6ce4a37fd29fa610080e8f571d8b2",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/015/calibration_raw.npz": "29a1f61e2a011c198b04eb3069e0d247b4c8ba97dc53baa2b3b28155e23beb6d",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/015/validation_raw.npz": "670eafb06ea41a7032c5b67eb42cc2f0f43d170430f1e9c2816412f44085315e",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/016/calibration_raw.npz": "1edec0d996b7f6e98ec1785ea05c5a2aa071e8d4f631f9355038e9fe114da138",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/016/validation_raw.npz": "2bec6fde5990d6c11b89f130d322eb97a433ff2af11e023fe1a76196a65ab30a",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/017/calibration_raw.npz": "96224299583e4a2ee270bd1fe614025dd6da7845b07b8867790547a393b5dd20",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/017/validation_raw.npz": "bd6efd069e37de96ee05f654d9fbceec103e7110c1d89e04a3c9e29428a76d17",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/018/calibration_raw.npz": "c30704d428138f7b589deec2b3502e539e2530157505764b48ad4da89b8e9901",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/018/validation_raw.npz": "dd45ce3a5935424c5908f1ade0e0fdfe8eaff0b5f8e68dc9fd3cd337aee45790",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/019/calibration_raw.npz": "84961b6fd8ab762842ca02db1e8700d858f14141df7c84e4b823cb8fd929ad4e",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/019/validation_raw.npz": "92127ceda90cc0b47ece9775a3d22fe9a00e9be6e519ad84c0c2f111f6e6ff7b",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/020/calibration_raw.npz": "77630f655311d201ac35e6227687b2505be22122590a0e5e52714df5706ce317",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/020/validation_raw.npz": "888cc4a66f31794905b9153ce631f84471a0e5ca4836c2b25c3cfb0b333a9809",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/021/calibration_raw.npz": "72c67806caef9cf1bcb835e5ee70facf7a29f93b8fa37c44e2421418b07fb6a4",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/021/validation_raw.npz": "422082f48dcaaa34b34f297b2acf5def1e14dc6fa27042f15c413e4094b3b4be",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/022/calibration_raw.npz": "3c5b022c63ec6087f3210a7b4d8fb579d4f3acfa5e7360711a9d3047453ea121",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/022/validation_raw.npz": "b4c2d104394132e646408842e95cfa2021a0aeb8122ac7bfd027f15efcdfc0c0",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/023/calibration_raw.npz": "d2e2535e0c4c1d993f4b165e2433816ad1e045034fb4a45056b86d7a7a0c3531",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/023/validation_raw.npz": "be9fcb6087eb3ceca2fe5e6849c01474fa51fe22a8d6b638deec97bd469326f4",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/024/calibration_raw.npz": "24bc40743547874519f839fb2a1bf2117ed2d5268aa23a0eb05bd82e92399f15",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/024/validation_raw.npz": "efab70a667d95cc8e4db721d6928b7a3118430f84cd6f550c2996195e3fa767e",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/025/calibration_raw.npz": "fd2b6384bcac01dcded2a3d8d8de225d20b3d53d198ed4c159024833b217a555",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/025/validation_raw.npz": "db5f291903a81d91cb1d793c069ad1b0835d9895512adb942dde4058c959f6fd",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/026/calibration_raw.npz": "ab2d3cffbdf14dc536e70d26d0535385f713caa51b702f251515756763a9bfdb",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/026/validation_raw.npz": "3a56f0b73368defd57a32ae5ff228a5929b007583cc2944ebb2deedde33fab91",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/027/calibration_raw.npz": "79af8db42f0e3dd1850bc4b65cfd2a5cd3ada2c9d03d7e5785b3046bf447abe9",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/027/validation_raw.npz": "2910b4fe04ae582b030a72e1a59c7c638ee111ce852d7a26c5188b1365944788",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/028/calibration_raw.npz": "81cc4a60b5997ab42eb49c154bf525d1d70e60f76bfdeb06d92e5534fb920c65",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/028/validation_raw.npz": "b323bd6ee8b2dc16337cdaadb996a65a525b42bc4c544dfaccf5ea6d53047786",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/029/calibration_raw.npz": "e50c8db3c4db1d8be2d716f262fe5acd133690e47826c1b1482b76a8aa60f070",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/029/validation_raw.npz": "a60e2814885c51143f0bc0a7157e044c025945c3d81924dad7c4bf2911ed5149",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/030/calibration_raw.npz": "fa2efb3e72b8489bdd865f135aef53b53fd0ec0375b349b7afe60d77fd9ffa61",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/030/validation_raw.npz": "3d930176db1ac64c025cc2c1f70c4c9e429f71fe7815cb53be77aaa5c7a53e08",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/031/calibration_raw.npz": "c792bc1ec52178f5553d4a17cc6e4c0aef61d4ddf304758f6a021f23c52f9c9a",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/031/validation_raw.npz": "951d0049f7d9ab3e4c8e7bd1d30c4ea04fb8f20c277e0acdc29b359fe2e62e83",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/032/calibration_raw.npz": "0995e4b6bb398ed0090d253f59ee0f59ca72d1bd12fbc3192f7d444d1aad18c0",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/032/validation_raw.npz": "db3f9d18ed959b230bbef89c7c363f6e28a527b6534d79140747c536ca437a5e",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/033/calibration_raw.npz": "1d1b111bdf15db6a2dde8f4d19188e555fb19c414123adeba32ca01f808fbb36",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/033/validation_raw.npz": "f166e882393980d98b70c2a670a1ce460bd1d490c4af2edc9454d84acf71d7c0",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/034/calibration_raw.npz": "bf256707ccfe120bb90d514e3e5ef8e3f07a756436568a4cba8c10e97d473515",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/034/validation_raw.npz": "a42b3021ff2dbdb9a102c71bf139fea96d638a86f23fb0b4a24044b548fe9abd",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/035/calibration_raw.npz": "95b0c2db4007a5000d8a96e2c36aba2bb1c91f8e057514fc15b639e3e211d018",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/035/validation_raw.npz": "bb2b172868749c6a29d529cb87dd461582a4b4ab9ef4d6be961a303bfb4d063d",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/036/calibration_raw.npz": "eb3db49cccf866d4e635345e0fd3199eebc641a2da6c88f26ffa8b2c954a1f6f",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/036/validation_raw.npz": "8896221abfdfba9b8c73a802c050abd3ce90cd96d51cd6ede3e837028de5d285",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/037/calibration_raw.npz": "0f8df8fd68121368fc9516d4acb2110f6fe40f3f08a96e82df8d0f3ddec0de16",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/037/validation_raw.npz": "dafd8d17ba2d47190606d2ddcef9310ea4107405f2741a4efcd366ac0ba2bd1a",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/038/calibration_raw.npz": "6aa443bd9f5cc43c351e8f85621adc1585d917701200efe78804aebf7e1e64a8",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/038/validation_raw.npz": "6e0e3ccf3c2acded34950090abd330a1a1a8e55b6a4018475d582407cd8819ed",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/039/calibration_raw.npz": "c5f40850b4e7aabdfd37e9584ba19b9501b0f30e13e5ecaabdaca5a8f5fdb4c1",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/039/validation_raw.npz": "a184e9626688f2f45030401462fcbab5c31141d3caa79924663b4bbf5e18b35b",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/040/calibration_raw.npz": "642c19b1360cd7389a2f7e18c9b93a38bb8170baf6b2425c8b6c0145499fe431",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/040/validation_raw.npz": "cffcf9839c847148fa0a242b46fc70f067fa0f50cc19e096ebd52757242cca54",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/041/calibration_raw.npz": "2642b43e3886e145df32c534d9998a92a7f5daf9fd2823264b64f4de31686bd0",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/041/validation_raw.npz": "a59b843633ecb423d7385dd2d17f68e74264033c5c09e6390887c7e9a0d3a803",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/042/calibration_raw.npz": "1ffdbd41f2b10627855d708500348f2abc0f2bd3f37c5860324ec8c5239eca75",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/042/validation_raw.npz": "acb120965d95b423a77734a059bc579c1314ded19dba6256cce63d29a3e53df1",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/043/calibration_raw.npz": "4dc690655a6f5f9d58bcca5f26644287f5b24d072ea24c20d238977d386fb7d5",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/043/validation_raw.npz": "8d2342fd9bc434fde8a42c6394a44c45b1228f3fcc93306bbb4f58a0af295554",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/044/calibration_raw.npz": "49720df5f3eb336075e87ff973221908f2814b2d78c00783167c1efd9670e91a",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/044/validation_raw.npz": "194b0dc6311497e2516c0faa40e023439d3153d8683123f95b6166972e94d045",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/045/calibration_raw.npz": "9f8821c8840780452be64be814b6913dee7089f820f8d9a29b8421c969089c23",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/045/validation_raw.npz": "657ee636bb7c1cb1715729a128379b20642d32e54fd11167e559f4acc73665e8",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/046/calibration_raw.npz": "3baad87470011bff3c5720400d1bac6bc0ac226540266abfb775abdac67175c9",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/046/validation_raw.npz": "a4f35e2f321b6488623f6eea3070c4570f8c3ebf8f7e10898a23f0b5ded99327",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/047/calibration_raw.npz": "45a8592567bf8836db6fc5595430a23f21d40aba6a3af4145b91284bfc4125de",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/047/validation_raw.npz": "cd2f6af586a318ca346db93f9f7e61fc96eada60e67f275c081b78481dbb4254",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/048/calibration_raw.npz": "828f4bb9b5f9e14c58755d5df58bc2728097aa5c0e20a5596ed189800be26546",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/048/validation_raw.npz": "d271a8ecb45a8a00ce79dac31f92b891f915263268c9ee08017e32a605af2299",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/049/calibration_raw.npz": "6d5065600f06c18d93d1cb5104d7d60ba4857b6dc8d89e6e87436ee8a55764e9",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/049/validation_raw.npz": "1c07466e54c19fc4efe00b3a4a448d9267e6b1232e8d04fb3c19a1a2165a24b7",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/050/calibration_raw.npz": "ed570dc7f3362abf2e98f2c3790cfdf2acedc5b5b670b1c26867603a4798b62a",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/050/validation_raw.npz": "9abfcf9eb0db8152ce6ec9d9999b1b37a8b0c06be3a3e603a7de9a023bbb5cde",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/051/calibration_raw.npz": "b9db121e3efe4a9f55f1ee7d2891af1f0fe4ea95017e8230e0729d520f977f42",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/051/validation_raw.npz": "62690e90cfe8406051206dab92f8eb214df36fd7d136c9d2d15b4e05a499cbfd",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/052/calibration_raw.npz": "d2788ca064908bc2cd5d1c90a5f4fd9d7ec20f4263b289f6bcb1f08e098d4e2f",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/052/validation_raw.npz": "5879d6912718e2ab3ea4da055d2678f6896d73f2aa66ebb20f6a68020a907f25",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/053/calibration_raw.npz": "3719f21c03abcaa3a864cd2adf4ef033c650c10d1a96331950935f77e7eec2e8",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/053/validation_raw.npz": "f5de5c1062235e11b5708695385ee9dfbedf6b3a4cbd00df6a51d55be4902550",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/054/calibration_raw.npz": "6e8346150b456eac42fad6f9f3d1ece6610e3f2e9187b0f5e2592337ece44c6a",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/054/validation_raw.npz": "35c1ace3593a3d2acf37986bfa24b930ecfe7d5be938c7fb45f95303c6594e3f",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/055/calibration_raw.npz": "12374a094c4a837e8ac875d62c5141eb27d17fe3f40c1d95aea28789d1f7bafe",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/055/validation_raw.npz": "14efb439e0eceb158c0148c9a666c0bb537947e3ddfbd5edc9d8b13291a1383e",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/056/calibration_raw.npz": "79d667552f5c54cac3b99ee7fc76bba1d6874877d10f1330828f24b5154207ab",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/056/validation_raw.npz": "ed6cc6e2e9e576d0c65b335f7df4f92c9586a54bb2423ff6bdebaf6cc4d9cdf1",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/057/calibration_raw.npz": "ef75c367a31635586f06d246a7c6ff58577bfc5304d997a2195dbfd33f8977cb",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/057/validation_raw.npz": "f7ba4c267045c3e1f798d66b0b9601be50552617e3c71e143e8765da545d9600",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/058/calibration_raw.npz": "5caec195697d49958fcb4e346a60e604bd5972a84cb749defab32a2001c7a18c",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/058/validation_raw.npz": "672debf310c4d0e6988a8d716ba294cfee069590cd9256a0b3a6c83f67ea9133",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/059/calibration_raw.npz": "7b8569946ae13c5213966b216a4283c77ca4e27186fd52d7f27ecc3979ac68f9",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/059/validation_raw.npz": "de59791599c8671eed24c0551dce9d2b31b1f4da1f880940cbd348f3962d9c1f",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/060/calibration_raw.npz": "5e10f18ded6b506f54dd51ba38d99093b62c4096c89f4d5878440aa023b48654",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/060/validation_raw.npz": "352ed539d852505c0f4805d3e62c6a5af6b999910c01120e49c1b359e6b1598c",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/061/calibration_raw.npz": "f10c986d708b56375f1d42f621de32071381ee82b29762bf2aeb92c55a213096",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/061/validation_raw.npz": "bfc929de906d206504447fa20d1ba72f156337cbbae0bfce1392acedb318f9e2",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/062/calibration_raw.npz": "1f352128a25668d29cba9cd722d6d6d19623c9e2d20e338b38861aba198d01dc",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/062/validation_raw.npz": "ae9bda7557bb062a3c5077b7f5c60e69f9ae6a76b60f9f117b2fb35d9faada48",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/063/calibration_raw.npz": "a55bed5bad0d42e99e04b223d014a0bb0c520e8a1cdadfc6cd45df8f5e66a948",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/063/validation_raw.npz": "9621e23c59dde13f2d6f9e9035a3203d30a55283385af88dcdf243e35022f04a",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/064/calibration_raw.npz": "caa6fb78ba9e5f1f41759b3c7905d46b8e0499715a2663d91ab6487c3b4f558d",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/064/validation_raw.npz": "81153592563a79240b57dc0b76fc8fb3564ceacd0f0628976f5b73af8ff4f9af",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/065/calibration_raw.npz": "fa3aee200d095b3841f6b34b180ff0c1974cddd3d29a36b89b76e806c81a5b14",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/065/validation_raw.npz": "ebf7d3021e2580f7bcc83ddcc71f6ad0eb216e8f118816ae6ec503e401e751b0",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/066/calibration_raw.npz": "e6fd178395452be9807d857c787add7432a91e390f979b8ec0ff789a81df1e60",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/066/validation_raw.npz": "c9824ff5344dc85a37c600037eb8e432acb2e0e4b1cca23ebaa86a37362e8a79",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/067/calibration_raw.npz": "a2f9359454f8f105a8602785237c4e52fbad4696ef82917dab5e3ea06b95e256",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/067/validation_raw.npz": "8a1faf83e6acb9af1326f1f350b14730a4950ca569f3e5414155ee3e9bef5dc5",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/068/calibration_raw.npz": "2f7ed65088fbe65296ccbda33c7823617d44b77984b940142eb463008dae99df",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/068/validation_raw.npz": "cfe73538b3ab00a38cbb0faf8ecb7976b8a83854f46792dd7ed490ea836c84ab",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/069/calibration_raw.npz": "72f5cacf8e6cac59fa27a0b269feadbed8a16907e26668a5ffe6992ba436fd66",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/069/validation_raw.npz": "39dac5271e258227490d88c0b71576d79191b86b3e7361243e33c1423e8e2d1e",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/070/calibration_raw.npz": "d18912d081a85017f9d9b9a5dafefc099872d4866300e11710bc85794ab57ed2",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/070/validation_raw.npz": "20a55aea5662110a8782cb8aeadd5e8b6147d2f0de0f06a77fefbd60c20f6407",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/071/calibration_raw.npz": "270ba40927cb0ce5736e0e2e5f6927997a483cf578ae59e7afc6472ff07e9f41",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/071/validation_raw.npz": "77a979cc5b0ff46a308ea544f4fe9dd600dcf6423e9af4b7212fd4a16d30d1c0",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/072/calibration_raw.npz": "310abc1315913c2b938a146ba8adf151f91e2514fd2fe481ec813e36621072f1",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/072/validation_raw.npz": "b85092c13f0eec8cbcb63858786c96c879e73ea21cdc1ad7486ced04932b14d1",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/073/calibration_raw.npz": "7ebf7aab1470d335806288f0f5aca84fe34669fe1d6d04e844725b60046cea19",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/073/validation_raw.npz": "8e97075e6a003bd4d77df2d9fa5e4df1e71afeadeaccf8f142264e5dd67344ab",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/074/calibration_raw.npz": "fb8a374f0e41371984caf6e19e1163fa3147a01f272c41dfbc8a0e56327d9a05",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/074/validation_raw.npz": "902b3d188f1a99bdc2754582c15b1d031137db625918cec2bd381bc3c1eafdfb",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/075/calibration_raw.npz": "23a03078dd3949f21a60e653694882b52ee2a516a5e9cbde1f96b40cd0afe5b1",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/075/validation_raw.npz": "d5ae44fc15da2798a7c048401eddbeccc2ff4538f66d69151fac11e537888d40",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/076/calibration_raw.npz": "b6440efb0abbe3df1c5eacd2369c7a9e8dfdc313280c3031a7532ff7c6e36fd6",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/076/validation_raw.npz": "f41fc3b622d7c2d3a8cd27774778a11f9c8e0e6c260a209dc2d98255b27da539",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/077/calibration_raw.npz": "8b49b30433abb9f3f0811e0139cfc2bd7074af7d43509206f8953adb787f77f5",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/077/validation_raw.npz": "8f752a709442845bc324d6b2a2f81fa028513819c9c505803af2e9f34e62f899",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/078/calibration_raw.npz": "e119cc7ade5bfece1141463db064f9bc9dfb60f3661acd1bd04e17028fb3abc9",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/078/validation_raw.npz": "fcb5b1e6957c34c3950f0d53db75c328a1ff861885427d564712381bf3aab2ea",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/079/calibration_raw.npz": "8148543addb484f26d235013d0bbb977b0acc0d5aa898457f07c3d1c42e3a7ad",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/079/validation_raw.npz": "acbda554255f22bcc25bd625e3e9ace0f349947475cbf572b05763ce58845ac8",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/080/calibration_raw.npz": "47f2b95bc0cc7765ef29c907b61dd60d031c456fe09a7987ba1e233a777db199",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/080/validation_raw.npz": "b2ada3a122b8298258abf567056ba4c1d41e49b43a064f0fadf923011bf7c28d",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/081/calibration_raw.npz": "d42f32bd7df4b85eaba51fa2a58289ed9e01e5d663a9b933955a212b882168b6",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/081/validation_raw.npz": "02ef7311d718becdd0d6675de119823e234e431fc5b73d8710bd2ff8765ae15c",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/082/calibration_raw.npz": "cff41141ae2875b1eddc2dae804d1d31d096ce860385a2a9564017f1685bf95f",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/082/validation_raw.npz": "85771dc04388e84c6d6374a66a57d65641b6bd5e08facd5b6ff2b5a3e9d59506",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/083/calibration_raw.npz": "e0471b313d602bcfee4723b578c33ee23b4d359953ff65fa6ab375140ee1a012",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/083/validation_raw.npz": "70af9f2a31d1e3b7566c666ec80e9c81b2a759aa861176a375acf466a3139338",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/084/calibration_raw.npz": "17c10e9a877c76af185cc40382e5410d1131f2a33c1f7aa10d81344d7740e845",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/084/validation_raw.npz": "30dcad87abfa968891339b5b116ff443b3dba51dc7e49d2aba32ada9b2c12678",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/085/calibration_raw.npz": "3dc19e083125a122e9bb1626f540d58f8327dbf872cc493834938ba97aaa7428",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/085/validation_raw.npz": "f495da5f4e8d098ebf80dd1a9c2666e76e21ccd93fdca1282a5da05c8bc346a6",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/086/calibration_raw.npz": "70e6188a9a43af730406a4302e24a6df5f7954a51dd51fea6427662d264e2797",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/086/validation_raw.npz": "efc349c59863df63b2da2d414a00b9f0aee2d2857173bf60425c0ab245985613",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/087/calibration_raw.npz": "17b77318400d22e654c6fd0f5cac11476e7e922f0e56705a5e1895d25af73ca1",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/087/validation_raw.npz": "099bc71c859c04d1a67ea0bfa7690a836a2f9f28b904f01333e5c49c846133c6",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/088/calibration_raw.npz": "2957fecb412c4e7aae53a838c47e29eacddb693d30e7adc8f2697fbc978e7b83",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/088/validation_raw.npz": "049358d78af6e6c549356e9afb1a947ed7111d45d7366a0d16a61ec001e7e059",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/089/calibration_raw.npz": "fd3b232d1257930a843515b4dddb243800375efede530ab4eb31574beac3786e",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/089/validation_raw.npz": "db08ad226bcc2f914e123316cbf4c7abae6cae8d7c40b7491e3427afc7d2fb84",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/090/calibration_raw.npz": "89026ad9f1d9c5f78effc53937a1e324ff05b0331f194cbd0e55eb0f5cabfbbe",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/090/validation_raw.npz": "376e0a72cd449bfab788e266a4f2979758c7d6b35a346ada48b0b9592cbb8d59",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/091/calibration_raw.npz": "d23c85a3f8056a561f6fea1d55cea5a1e701f6b6f5b7c5fc414ff5dc9a9a3229",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/091/validation_raw.npz": "0ae7a68ecc0a3d5d3e0d6913d11e0f6f7a2761b69acced5593d623c3a1e7f7ea",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/092/calibration_raw.npz": "942939d44f73d6e44339c658737c652d3009cbff08682a0f8bbdf84c33431dab",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/092/validation_raw.npz": "85fdb12e7c3cd7bb4a7808a356896766557d6306b208bf9cc4307e3d255f5857",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/093/calibration_raw.npz": "df233e2bc03e97fbb3aae012de715a74c5a01b4d85f394f67cd3d58eb7d6bbcb",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/093/validation_raw.npz": "046712d87ffb8bd033a5a6bb76ed99981867ab886f91bf7d47ed22bd84ff25f9",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/094/calibration_raw.npz": "6344a4b3f7a80a98188024b330bae5d3acd61a9a5697eaef473ad8193a6c0ad7",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/094/validation_raw.npz": "516e90d62afd2b389d83eeb94f94423d642460028235e0ad2e06627549b218a2",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/095/calibration_raw.npz": "a98c0ed1d0f9c03efbcdfb87c3bbb46b7338d24a29ed6230accd533aa903926f",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/095/validation_raw.npz": "062584a98da29bb62cb40bd6e3425b3c453351513c0299d313a0805bd548b82b",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/096/calibration_raw.npz": "110167a6e769809ad652622026eca3ba240aa9c42a9c6ab7f455abc2ff273ab7",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/096/validation_raw.npz": "9de0e7be07ed1f1d788e640a95e15f3cfba9c2159377d8588222a74f3c548415",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/097/calibration_raw.npz": "8c51fdcfc28ff72f68ea322996346918910e8500389b2c71cb8860c00154722a",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/097/validation_raw.npz": "1e0dcbddf5d1191f6f54260ac490553c454b47b2434824438e83a7937990565c",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/098/calibration_raw.npz": "5ef4ddef3991bce437d1ebf36a91ec0dece53d899bf7da6e4e8a02f683961fe8",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/098/validation_raw.npz": "22979ab17e6e241b93e4098d49fb0462235f1e299166acead89f95c3f729b42f",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/099/calibration_raw.npz": "5204c438e6c063334e240a724ae414a0ac127cb504534416bdf890b45180e244",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/099/validation_raw.npz": "f3b98d4d6cbb237289e12db476863285059fafa7d07743c72fcb102d86ee6729",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/100/calibration_raw.npz": "770f4fc96b75ebb8d0f0215920b4837f5c4db51d8d4674e8a251b8d9ef4dc0db",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/100/validation_raw.npz": "04c75a918c74253888de971d07681c805a20e5f16da83bff12fd2444c525132b",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/101/calibration_raw.npz": "8d988e215e4fa6280009d5ee3e8e1dfee3b9268099a6537df0789451e6bf4d9e",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/101/validation_raw.npz": "d79ff97f3d1f1b3c3f1cdf4c28aa46d46129209a5ee500b79b913122b1c90b2f",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/102/calibration_raw.npz": "be1e7727cdac322c30893e595736c4b18ea94b72ca1a78b418416d751b27fa7d",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/102/validation_raw.npz": "c4614c17160734d65bdb494074fb6a99ff72e783a3093fbda54ce130842f82ea",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/103/calibration_raw.npz": "52fcd7ecd6ab6e2849308534d8f9c6bd3b490791b304459b7edf7dedd98b236d",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/103/validation_raw.npz": "b5ce4e813804e4616eab926bad038e226317fbe6c49a37850d6fe3ddb2a0f5a0",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/104/calibration_raw.npz": "27ed58d2e229f6c2d45ae1975ad12f60e19066b8645a35e519b71a9ab41e8bb0",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/104/validation_raw.npz": "61560359f252e72b1819d7b7a441c9507aba2f25849fddea0c63911985089936",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/105/calibration_raw.npz": "8062968a2401a11aa3689b58e5076e6a518bb1cd1a0383202d542b09c8f1b505",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/105/validation_raw.npz": "7dcf395d4610d47ddca16f52d1738522512daa603f15c4b524522070adbc8c98",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/106/calibration_raw.npz": "a257bf4b67654d4a098afc02da4a45d6a4026de1f2f35c35b4ff248f7112cf43",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/106/validation_raw.npz": "1bb0c1bfa102e51793863c230f3e34edb11022c195f76babfd1889b1da7a75fc",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/107/calibration_raw.npz": "e7661051741fc5451dd51e8517039083d6eb30226f41da313cfd53aece88575f",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/107/validation_raw.npz": "b0dbdb312c670aca5ae959f98c52c67d128f00be37928359a3511430524cbe74",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/108/calibration_raw.npz": "d7a8940f53d51d5c407743329605397d1af13059ba922cd381d5abf045d5f359",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/108/validation_raw.npz": "6a691c82f6ceac856674749f56c074a4516362fdd54ca7cb6ebe0627c3647fb4",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/109/calibration_raw.npz": "05cea1e4237e761ecd18c05cf99bb5ee40115a1a40afbca51bd0b2db210228aa",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/109/validation_raw.npz": "67f480283db902a64e3895b795745791d91877296302a453a6ca278911045c6e",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/110/calibration_raw.npz": "d28db27a9abd229ef8602c12bab853efd6253a9d765b315e307e96cae809e1fb",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/110/validation_raw.npz": "0a662bbfacec78bac8834760af5a515db4a6ac41e020765cbff13bffa2e22a7b",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/111/calibration_raw.npz": "498bd9282563749e125ea0b70280b1aa9a867ecf070edccabff27b7c8d5d258b",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/111/validation_raw.npz": "20ffc47a88ecd550ed2559b6e29be777fdf444355849953c51edce63a88cf870",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/112/calibration_raw.npz": "d5c8a513b442bb4127ce35b10daa9eef31b2024e355105355ebc68cdfbfa8d51",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/112/validation_raw.npz": "699b0a7f9ee6e7fe2d7befbe5c32206e03f06e05058a0f7129fc98705ca7e4d7",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/113/calibration_raw.npz": "f694a4963af307a06e3178defcddb988e89f5dfdd2e927646637c1f402098d74",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/113/validation_raw.npz": "d1c90eb60ba84e49a10f21ca9e823e9ca1ecc16071ba983642d5756a8e40de24",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/114/calibration_raw.npz": "71bbcc200bef1c4d5be9de8a538bc1d8472da296fb8739fc6d20ee719ab33244",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/114/validation_raw.npz": "86c8bd48002e6bead14360878a8c3b0b49403ca0a8542eca6bce9230fa712d41",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/115/calibration_raw.npz": "e9ced86591ff3f0879cebe9ae1d5237bd114c8f3d76f06945cb608f1b337258c",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/115/validation_raw.npz": "210cf640ce1017bb54849201bb77d92a2bef69862023cca925bf45ec21325acf",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/116/calibration_raw.npz": "6544fed647d4fccb3dbfe46aa579d41d211ec5ea03a368be71ae4be393eafe9f",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/116/validation_raw.npz": "2b30b987dcf10fe040b6359e98082a49217aec5b1fd1f214ede3449e5fc2592c",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/117/calibration_raw.npz": "b688ddc967dbb9d769d240fd169f2e29e668e50795c8a0f7a02d645e58e800b8",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/117/validation_raw.npz": "d7caa6493438212fa9f34e8d3363938dea4ea204b3f3b9952699c6a5d2bf3a34",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/118/calibration_raw.npz": "db31f19b15127b7ce536b0147f672fa631561d57b29976fc5195f60ea1d92a99",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/118/validation_raw.npz": "dde6f68812ca0d511dfbdbd3977a6363fabf9114fe2a5ecb7517d830cb493c6e",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/119/calibration_raw.npz": "bfeebd94c8c1d9effeceb35e63784f48ff274e0d5e86fed1933b80e322a38432",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/119/validation_raw.npz": "b38729da165ca3321305598a57ba5353cb14b52b000ee6b716d7557f110960cc",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/120/calibration_raw.npz": "a0e3f641772a95a78746dd7f1ffa738173682d58813734cdf0e24291913c7aff",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/120/validation_raw.npz": "d278fc7add5dd2154919c26d336a11622f1adb1a17adaa596a03ff49fc4f2f2d",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/121/calibration_raw.npz": "6e802762b65aabc7cd9785dbc4b547cbbe481f671129d7b913f66cadc0a92498",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/121/validation_raw.npz": "cad8852fe5a5cb2b3ca7d7303c460ba86ddf10d1b85f2f958ffd57d1a0dafc1c",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/122/calibration_raw.npz": "b17aac2cea6019ceda63934f256995e1eefab8e61411bf90f0d84b949218a079",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/122/validation_raw.npz": "4c480f1d90a1b68118e07b138f6ed7efd6cd72f22550efeb42e7a928fd6671a7",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/123/calibration_raw.npz": "884a6ffa608541ccee3be7660d5ee33a83852b691a14292a82b19cb0bc50da3e",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/123/validation_raw.npz": "56ccaa44e39f9a786f4e0008e608e8331b2752642ebe4f81cbe73ec6fece16fe",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/124/calibration_raw.npz": "b7615454d0bdbbdc701a48f10c095625795c37567a0a63917539659964075b6e",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/124/validation_raw.npz": "3afe887a69a3b82e3840abddcad891b2a86e1e9553effc697e9c32de615edf96",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/125/calibration_raw.npz": "c307abd533e76c670c4617b8a90ff782fd48bf1ea66c60717f1800faaffc7654",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/125/validation_raw.npz": "6e04cc3bda75a2073cd1a786047e02566dc5ca191573009f2b5091fb8ea8babe",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/126/calibration_raw.npz": "e1af022c4d3f94cb465922981b9b978fd8b758aab9db1caf974a5e49a9aa95fe",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/126/validation_raw.npz": "99a2d724fa816d4f4544d96dc604e00f0151953430c9a8a8fc86b8dea515187c",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/127/calibration_raw.npz": "42270f9fc73c2e724893dcbafa24fdc5cb2886101cae9d669d9372eef2fc0f67",
+      "workflow/outbox/ULRICH_NLHE_T006/groups/127/validation_raw.npz": "2ad9786b14e53369eda9eb96a79a5d92a868478e761fe57606f8df12d0c059e3"
+    },
+    "raw_cache_identities": [
+      {
+        "point_id": 0,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/000/calibration_raw.npz",
+        "sha256": "a6ba03ccb6aface14e8cf458fd061ddac77aa51fcdd122d1e17793236229012d",
+        "bytes": 4557
+      },
+      {
+        "point_id": 0,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/000/validation_raw.npz",
+        "sha256": "315bc63f70efb502036d79df691a1e4a91528922706ed4b6841bfd1705532f7e",
+        "bytes": 4538
+      },
+      {
+        "point_id": 1,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/001/calibration_raw.npz",
+        "sha256": "34ee30b50293966738fd8d698a72a2d2a39f290ec8f35cbab55bfe7ddaca46d0",
+        "bytes": 4545
+      },
+      {
+        "point_id": 1,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/001/validation_raw.npz",
+        "sha256": "eb3c807d312c1558d982568da1615be01398f1d672ce0decd0838efdccb0de97",
+        "bytes": 4558
+      },
+      {
+        "point_id": 2,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/002/calibration_raw.npz",
+        "sha256": "dd7798f6e4fbed1489089b1984baf633e69d64f54c292df671bac0ddb039e0c0",
+        "bytes": 4565
+      },
+      {
+        "point_id": 2,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/002/validation_raw.npz",
+        "sha256": "74d10f9ced9201d1d833af3718d2df7e64c390f9edb7bd2b264974e2be1ce286",
+        "bytes": 4590
+      },
+      {
+        "point_id": 3,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/003/calibration_raw.npz",
+        "sha256": "85a65e76eb92139ee356dc72db320d4a80f182b302c16bfaf2a20f405dc23c7d",
+        "bytes": 4543
+      },
+      {
+        "point_id": 3,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/003/validation_raw.npz",
+        "sha256": "4b03e762d5babc40cb2a397e90512aa8128f514339bc4670887fd821cfa34d2d",
+        "bytes": 4544
+      },
+      {
+        "point_id": 4,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/004/calibration_raw.npz",
+        "sha256": "df0bb0d36135c4e15f7e12ec64a774a3a95a51aba728a6950fb62f1a9bfcb76c",
+        "bytes": 4546
+      },
+      {
+        "point_id": 4,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/004/validation_raw.npz",
+        "sha256": "538d0aead8cd08bc50469b614a05082fb3c3c5e3172c158f081f6da55db7364c",
+        "bytes": 4558
+      },
+      {
+        "point_id": 5,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/005/calibration_raw.npz",
+        "sha256": "a64f75b46a5544ccb6e805f74619d2c71c0f5aab7756d975c07a2e304cf0b738",
+        "bytes": 4537
+      },
+      {
+        "point_id": 5,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/005/validation_raw.npz",
+        "sha256": "3256786f6864f49c6d8e3f57a85fbc8fd5f9103f74ae18084b0b02571873ff96",
+        "bytes": 4549
+      },
+      {
+        "point_id": 6,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/006/calibration_raw.npz",
+        "sha256": "0e210451f4b64815456a6032b171591d9cb637927666709f410fc1f3690c46f5",
+        "bytes": 4545
+      },
+      {
+        "point_id": 6,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/006/validation_raw.npz",
+        "sha256": "77cab1b5f03b136658b973d7b141f0d2eae940ca522bd0dc8cda5c05b5f86aa3",
+        "bytes": 4542
+      },
+      {
+        "point_id": 7,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/007/calibration_raw.npz",
+        "sha256": "683dedf4a65853d68ae804c96eb79c8e4274b1e59edad0c9e33bc35a7a26d666",
+        "bytes": 4544
+      },
+      {
+        "point_id": 7,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/007/validation_raw.npz",
+        "sha256": "99a19ada6a415cdbe27271af4db3e85d12d64bc344a77ffb39c701f56f667d51",
+        "bytes": 4557
+      },
+      {
+        "point_id": 8,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/008/calibration_raw.npz",
+        "sha256": "46d226df8f6138fe1f5aabc26c5b3ec6cc3d109c61ddd3e3d3953c2f87e16feb",
+        "bytes": 4540
+      },
+      {
+        "point_id": 8,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/008/validation_raw.npz",
+        "sha256": "d1d355888fcb253bf58576182270875cdc862c9a5e4238d0f78efe5757c22fa7",
+        "bytes": 4510
+      },
+      {
+        "point_id": 9,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/009/calibration_raw.npz",
+        "sha256": "58108b70a94b31865a2b316cf79122e52d99224ab8691b881d849cb4769d60fb",
+        "bytes": 4542
+      },
+      {
+        "point_id": 9,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/009/validation_raw.npz",
+        "sha256": "2166cf83d56aefc7541eb6c3ea5c3c6d0ec2708ec742a9019d9bd68129368763",
+        "bytes": 4557
+      },
+      {
+        "point_id": 10,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/010/calibration_raw.npz",
+        "sha256": "128a8f701c401520fdccdd7c3667cb6e8bc23d0cd2e524166e68f5e87ed8bd9e",
+        "bytes": 4564
+      },
+      {
+        "point_id": 10,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/010/validation_raw.npz",
+        "sha256": "03cfcf6b7c0806aa1e9b6d5bcd8b97f4174d281010514869fe66512b72d41850",
+        "bytes": 4572
+      },
+      {
+        "point_id": 11,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/011/calibration_raw.npz",
+        "sha256": "b3b2c1992865fed37eb01295ec170be33fca260fcadd20262d604ca4b1ab9c7f",
+        "bytes": 4557
+      },
+      {
+        "point_id": 11,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/011/validation_raw.npz",
+        "sha256": "c99b6c51bbbc231c76f6a940e903c97357efc94b289dfa1b7a4b07982f61e231",
+        "bytes": 4567
+      },
+      {
+        "point_id": 12,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/012/calibration_raw.npz",
+        "sha256": "0b86c1941dbe1a0ff79b1efd5d3fcb4eba6cf4c219da9790a72d9931323615d7",
+        "bytes": 4570
+      },
+      {
+        "point_id": 12,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/012/validation_raw.npz",
+        "sha256": "5d9cb7f0a172ab1080f6da0990790f51a34db11def1ab6723dfe0fd603967f74",
+        "bytes": 4559
+      },
+      {
+        "point_id": 13,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/013/calibration_raw.npz",
+        "sha256": "cb3db3bfb38204d7e97c47c4339bdb38cf4ee78ab129536131890dee0bed1a6a",
+        "bytes": 4553
+      },
+      {
+        "point_id": 13,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/013/validation_raw.npz",
+        "sha256": "5898071b61c4d107a0e2ec626ce87a2d20ba38029591815aa0ca52de6ebac356",
+        "bytes": 4569
+      },
+      {
+        "point_id": 14,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/014/calibration_raw.npz",
+        "sha256": "ef1889ab37dbeeae86beb075edc6264bee9e61f21a4c3c1cde3293d9ecaea707",
+        "bytes": 4559
+      },
+      {
+        "point_id": 14,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/014/validation_raw.npz",
+        "sha256": "e6aeaec5926ca0f0116381dacbb012ecd5c6ce4a37fd29fa610080e8f571d8b2",
+        "bytes": 4560
+      },
+      {
+        "point_id": 15,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/015/calibration_raw.npz",
+        "sha256": "29a1f61e2a011c198b04eb3069e0d247b4c8ba97dc53baa2b3b28155e23beb6d",
+        "bytes": 4554
+      },
+      {
+        "point_id": 15,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/015/validation_raw.npz",
+        "sha256": "670eafb06ea41a7032c5b67eb42cc2f0f43d170430f1e9c2816412f44085315e",
+        "bytes": 4566
+      },
+      {
+        "point_id": 16,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/016/calibration_raw.npz",
+        "sha256": "1edec0d996b7f6e98ec1785ea05c5a2aa071e8d4f631f9355038e9fe114da138",
+        "bytes": 4523
+      },
+      {
+        "point_id": 16,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/016/validation_raw.npz",
+        "sha256": "2bec6fde5990d6c11b89f130d322eb97a433ff2af11e023fe1a76196a65ab30a",
+        "bytes": 4565
+      },
+      {
+        "point_id": 17,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/017/calibration_raw.npz",
+        "sha256": "96224299583e4a2ee270bd1fe614025dd6da7845b07b8867790547a393b5dd20",
+        "bytes": 4570
+      },
+      {
+        "point_id": 17,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/017/validation_raw.npz",
+        "sha256": "bd6efd069e37de96ee05f654d9fbceec103e7110c1d89e04a3c9e29428a76d17",
+        "bytes": 4566
+      },
+      {
+        "point_id": 18,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/018/calibration_raw.npz",
+        "sha256": "c30704d428138f7b589deec2b3502e539e2530157505764b48ad4da89b8e9901",
+        "bytes": 4564
+      },
+      {
+        "point_id": 18,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/018/validation_raw.npz",
+        "sha256": "dd45ce3a5935424c5908f1ade0e0fdfe8eaff0b5f8e68dc9fd3cd337aee45790",
+        "bytes": 4579
+      },
+      {
+        "point_id": 19,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/019/calibration_raw.npz",
+        "sha256": "84961b6fd8ab762842ca02db1e8700d858f14141df7c84e4b823cb8fd929ad4e",
+        "bytes": 4548
+      },
+      {
+        "point_id": 19,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/019/validation_raw.npz",
+        "sha256": "92127ceda90cc0b47ece9775a3d22fe9a00e9be6e519ad84c0c2f111f6e6ff7b",
+        "bytes": 4554
+      },
+      {
+        "point_id": 20,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/020/calibration_raw.npz",
+        "sha256": "77630f655311d201ac35e6227687b2505be22122590a0e5e52714df5706ce317",
+        "bytes": 4589
+      },
+      {
+        "point_id": 20,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/020/validation_raw.npz",
+        "sha256": "888cc4a66f31794905b9153ce631f84471a0e5ca4836c2b25c3cfb0b333a9809",
+        "bytes": 4568
+      },
+      {
+        "point_id": 21,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/021/calibration_raw.npz",
+        "sha256": "72c67806caef9cf1bcb835e5ee70facf7a29f93b8fa37c44e2421418b07fb6a4",
+        "bytes": 4555
+      },
+      {
+        "point_id": 21,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/021/validation_raw.npz",
+        "sha256": "422082f48dcaaa34b34f297b2acf5def1e14dc6fa27042f15c413e4094b3b4be",
+        "bytes": 4537
+      },
+      {
+        "point_id": 22,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/022/calibration_raw.npz",
+        "sha256": "3c5b022c63ec6087f3210a7b4d8fb579d4f3acfa5e7360711a9d3047453ea121",
+        "bytes": 4535
+      },
+      {
+        "point_id": 22,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/022/validation_raw.npz",
+        "sha256": "b4c2d104394132e646408842e95cfa2021a0aeb8122ac7bfd027f15efcdfc0c0",
+        "bytes": 4555
+      },
+      {
+        "point_id": 23,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/023/calibration_raw.npz",
+        "sha256": "d2e2535e0c4c1d993f4b165e2433816ad1e045034fb4a45056b86d7a7a0c3531",
+        "bytes": 4558
+      },
+      {
+        "point_id": 23,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/023/validation_raw.npz",
+        "sha256": "be9fcb6087eb3ceca2fe5e6849c01474fa51fe22a8d6b638deec97bd469326f4",
+        "bytes": 4567
+      },
+      {
+        "point_id": 24,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/024/calibration_raw.npz",
+        "sha256": "24bc40743547874519f839fb2a1bf2117ed2d5268aa23a0eb05bd82e92399f15",
+        "bytes": 4552
+      },
+      {
+        "point_id": 24,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/024/validation_raw.npz",
+        "sha256": "efab70a667d95cc8e4db721d6928b7a3118430f84cd6f550c2996195e3fa767e",
+        "bytes": 4531
+      },
+      {
+        "point_id": 25,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/025/calibration_raw.npz",
+        "sha256": "fd2b6384bcac01dcded2a3d8d8de225d20b3d53d198ed4c159024833b217a555",
+        "bytes": 4544
+      },
+      {
+        "point_id": 25,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/025/validation_raw.npz",
+        "sha256": "db5f291903a81d91cb1d793c069ad1b0835d9895512adb942dde4058c959f6fd",
+        "bytes": 4560
+      },
+      {
+        "point_id": 26,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/026/calibration_raw.npz",
+        "sha256": "ab2d3cffbdf14dc536e70d26d0535385f713caa51b702f251515756763a9bfdb",
+        "bytes": 4582
+      },
+      {
+        "point_id": 26,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/026/validation_raw.npz",
+        "sha256": "3a56f0b73368defd57a32ae5ff228a5929b007583cc2944ebb2deedde33fab91",
+        "bytes": 4573
+      },
+      {
+        "point_id": 27,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/027/calibration_raw.npz",
+        "sha256": "79af8db42f0e3dd1850bc4b65cfd2a5cd3ada2c9d03d7e5785b3046bf447abe9",
+        "bytes": 4553
+      },
+      {
+        "point_id": 27,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/027/validation_raw.npz",
+        "sha256": "2910b4fe04ae582b030a72e1a59c7c638ee111ce852d7a26c5188b1365944788",
+        "bytes": 4577
+      },
+      {
+        "point_id": 28,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/028/calibration_raw.npz",
+        "sha256": "81cc4a60b5997ab42eb49c154bf525d1d70e60f76bfdeb06d92e5534fb920c65",
+        "bytes": 4550
+      },
+      {
+        "point_id": 28,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/028/validation_raw.npz",
+        "sha256": "b323bd6ee8b2dc16337cdaadb996a65a525b42bc4c544dfaccf5ea6d53047786",
+        "bytes": 4560
+      },
+      {
+        "point_id": 29,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/029/calibration_raw.npz",
+        "sha256": "e50c8db3c4db1d8be2d716f262fe5acd133690e47826c1b1482b76a8aa60f070",
+        "bytes": 4539
+      },
+      {
+        "point_id": 29,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/029/validation_raw.npz",
+        "sha256": "a60e2814885c51143f0bc0a7157e044c025945c3d81924dad7c4bf2911ed5149",
+        "bytes": 4532
+      },
+      {
+        "point_id": 30,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/030/calibration_raw.npz",
+        "sha256": "fa2efb3e72b8489bdd865f135aef53b53fd0ec0375b349b7afe60d77fd9ffa61",
+        "bytes": 4542
+      },
+      {
+        "point_id": 30,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/030/validation_raw.npz",
+        "sha256": "3d930176db1ac64c025cc2c1f70c4c9e429f71fe7815cb53be77aaa5c7a53e08",
+        "bytes": 4585
+      },
+      {
+        "point_id": 31,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/031/calibration_raw.npz",
+        "sha256": "c792bc1ec52178f5553d4a17cc6e4c0aef61d4ddf304758f6a021f23c52f9c9a",
+        "bytes": 4534
+      },
+      {
+        "point_id": 31,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/031/validation_raw.npz",
+        "sha256": "951d0049f7d9ab3e4c8e7bd1d30c4ea04fb8f20c277e0acdc29b359fe2e62e83",
+        "bytes": 4556
+      },
+      {
+        "point_id": 32,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/032/calibration_raw.npz",
+        "sha256": "0995e4b6bb398ed0090d253f59ee0f59ca72d1bd12fbc3192f7d444d1aad18c0",
+        "bytes": 4540
+      },
+      {
+        "point_id": 32,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/032/validation_raw.npz",
+        "sha256": "db3f9d18ed959b230bbef89c7c363f6e28a527b6534d79140747c536ca437a5e",
+        "bytes": 4539
+      },
+      {
+        "point_id": 33,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/033/calibration_raw.npz",
+        "sha256": "1d1b111bdf15db6a2dde8f4d19188e555fb19c414123adeba32ca01f808fbb36",
+        "bytes": 4619
+      },
+      {
+        "point_id": 33,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/033/validation_raw.npz",
+        "sha256": "f166e882393980d98b70c2a670a1ce460bd1d490c4af2edc9454d84acf71d7c0",
+        "bytes": 4585
+      },
+      {
+        "point_id": 34,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/034/calibration_raw.npz",
+        "sha256": "bf256707ccfe120bb90d514e3e5ef8e3f07a756436568a4cba8c10e97d473515",
+        "bytes": 4584
+      },
+      {
+        "point_id": 34,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/034/validation_raw.npz",
+        "sha256": "a42b3021ff2dbdb9a102c71bf139fea96d638a86f23fb0b4a24044b548fe9abd",
+        "bytes": 4556
+      },
+      {
+        "point_id": 35,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/035/calibration_raw.npz",
+        "sha256": "95b0c2db4007a5000d8a96e2c36aba2bb1c91f8e057514fc15b639e3e211d018",
+        "bytes": 4533
+      },
+      {
+        "point_id": 35,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/035/validation_raw.npz",
+        "sha256": "bb2b172868749c6a29d529cb87dd461582a4b4ab9ef4d6be961a303bfb4d063d",
+        "bytes": 4574
+      },
+      {
+        "point_id": 36,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/036/calibration_raw.npz",
+        "sha256": "eb3db49cccf866d4e635345e0fd3199eebc641a2da6c88f26ffa8b2c954a1f6f",
+        "bytes": 4565
+      },
+      {
+        "point_id": 36,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/036/validation_raw.npz",
+        "sha256": "8896221abfdfba9b8c73a802c050abd3ce90cd96d51cd6ede3e837028de5d285",
+        "bytes": 4587
+      },
+      {
+        "point_id": 37,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/037/calibration_raw.npz",
+        "sha256": "0f8df8fd68121368fc9516d4acb2110f6fe40f3f08a96e82df8d0f3ddec0de16",
+        "bytes": 4530
+      },
+      {
+        "point_id": 37,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/037/validation_raw.npz",
+        "sha256": "dafd8d17ba2d47190606d2ddcef9310ea4107405f2741a4efcd366ac0ba2bd1a",
+        "bytes": 4566
+      },
+      {
+        "point_id": 38,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/038/calibration_raw.npz",
+        "sha256": "6aa443bd9f5cc43c351e8f85621adc1585d917701200efe78804aebf7e1e64a8",
+        "bytes": 4528
+      },
+      {
+        "point_id": 38,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/038/validation_raw.npz",
+        "sha256": "6e0e3ccf3c2acded34950090abd330a1a1a8e55b6a4018475d582407cd8819ed",
+        "bytes": 4541
+      },
+      {
+        "point_id": 39,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/039/calibration_raw.npz",
+        "sha256": "c5f40850b4e7aabdfd37e9584ba19b9501b0f30e13e5ecaabdaca5a8f5fdb4c1",
+        "bytes": 4547
+      },
+      {
+        "point_id": 39,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/039/validation_raw.npz",
+        "sha256": "a184e9626688f2f45030401462fcbab5c31141d3caa79924663b4bbf5e18b35b",
+        "bytes": 4555
+      },
+      {
+        "point_id": 40,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/040/calibration_raw.npz",
+        "sha256": "642c19b1360cd7389a2f7e18c9b93a38bb8170baf6b2425c8b6c0145499fe431",
+        "bytes": 4557
+      },
+      {
+        "point_id": 40,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/040/validation_raw.npz",
+        "sha256": "cffcf9839c847148fa0a242b46fc70f067fa0f50cc19e096ebd52757242cca54",
+        "bytes": 4536
+      },
+      {
+        "point_id": 41,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/041/calibration_raw.npz",
+        "sha256": "2642b43e3886e145df32c534d9998a92a7f5daf9fd2823264b64f4de31686bd0",
+        "bytes": 4568
+      },
+      {
+        "point_id": 41,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/041/validation_raw.npz",
+        "sha256": "a59b843633ecb423d7385dd2d17f68e74264033c5c09e6390887c7e9a0d3a803",
+        "bytes": 4581
+      },
+      {
+        "point_id": 42,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/042/calibration_raw.npz",
+        "sha256": "1ffdbd41f2b10627855d708500348f2abc0f2bd3f37c5860324ec8c5239eca75",
+        "bytes": 4546
+      },
+      {
+        "point_id": 42,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/042/validation_raw.npz",
+        "sha256": "acb120965d95b423a77734a059bc579c1314ded19dba6256cce63d29a3e53df1",
+        "bytes": 4549
+      },
+      {
+        "point_id": 43,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/043/calibration_raw.npz",
+        "sha256": "4dc690655a6f5f9d58bcca5f26644287f5b24d072ea24c20d238977d386fb7d5",
+        "bytes": 4568
+      },
+      {
+        "point_id": 43,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/043/validation_raw.npz",
+        "sha256": "8d2342fd9bc434fde8a42c6394a44c45b1228f3fcc93306bbb4f58a0af295554",
+        "bytes": 4575
+      },
+      {
+        "point_id": 44,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/044/calibration_raw.npz",
+        "sha256": "49720df5f3eb336075e87ff973221908f2814b2d78c00783167c1efd9670e91a",
+        "bytes": 4571
+      },
+      {
+        "point_id": 44,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/044/validation_raw.npz",
+        "sha256": "194b0dc6311497e2516c0faa40e023439d3153d8683123f95b6166972e94d045",
+        "bytes": 4565
+      },
+      {
+        "point_id": 45,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/045/calibration_raw.npz",
+        "sha256": "9f8821c8840780452be64be814b6913dee7089f820f8d9a29b8421c969089c23",
+        "bytes": 4550
+      },
+      {
+        "point_id": 45,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/045/validation_raw.npz",
+        "sha256": "657ee636bb7c1cb1715729a128379b20642d32e54fd11167e559f4acc73665e8",
+        "bytes": 4555
+      },
+      {
+        "point_id": 46,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/046/calibration_raw.npz",
+        "sha256": "3baad87470011bff3c5720400d1bac6bc0ac226540266abfb775abdac67175c9",
+        "bytes": 4559
+      },
+      {
+        "point_id": 46,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/046/validation_raw.npz",
+        "sha256": "a4f35e2f321b6488623f6eea3070c4570f8c3ebf8f7e10898a23f0b5ded99327",
+        "bytes": 4603
+      },
+      {
+        "point_id": 47,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/047/calibration_raw.npz",
+        "sha256": "45a8592567bf8836db6fc5595430a23f21d40aba6a3af4145b91284bfc4125de",
+        "bytes": 4551
+      },
+      {
+        "point_id": 47,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/047/validation_raw.npz",
+        "sha256": "cd2f6af586a318ca346db93f9f7e61fc96eada60e67f275c081b78481dbb4254",
+        "bytes": 4549
+      },
+      {
+        "point_id": 48,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/048/calibration_raw.npz",
+        "sha256": "828f4bb9b5f9e14c58755d5df58bc2728097aa5c0e20a5596ed189800be26546",
+        "bytes": 4536
+      },
+      {
+        "point_id": 48,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/048/validation_raw.npz",
+        "sha256": "d271a8ecb45a8a00ce79dac31f92b891f915263268c9ee08017e32a605af2299",
+        "bytes": 4574
+      },
+      {
+        "point_id": 49,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/049/calibration_raw.npz",
+        "sha256": "6d5065600f06c18d93d1cb5104d7d60ba4857b6dc8d89e6e87436ee8a55764e9",
+        "bytes": 4559
+      },
+      {
+        "point_id": 49,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/049/validation_raw.npz",
+        "sha256": "1c07466e54c19fc4efe00b3a4a448d9267e6b1232e8d04fb3c19a1a2165a24b7",
+        "bytes": 4553
+      },
+      {
+        "point_id": 50,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/050/calibration_raw.npz",
+        "sha256": "ed570dc7f3362abf2e98f2c3790cfdf2acedc5b5b670b1c26867603a4798b62a",
+        "bytes": 4574
+      },
+      {
+        "point_id": 50,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/050/validation_raw.npz",
+        "sha256": "9abfcf9eb0db8152ce6ec9d9999b1b37a8b0c06be3a3e603a7de9a023bbb5cde",
+        "bytes": 4558
+      },
+      {
+        "point_id": 51,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/051/calibration_raw.npz",
+        "sha256": "b9db121e3efe4a9f55f1ee7d2891af1f0fe4ea95017e8230e0729d520f977f42",
+        "bytes": 4539
+      },
+      {
+        "point_id": 51,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/051/validation_raw.npz",
+        "sha256": "62690e90cfe8406051206dab92f8eb214df36fd7d136c9d2d15b4e05a499cbfd",
+        "bytes": 4534
+      },
+      {
+        "point_id": 52,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/052/calibration_raw.npz",
+        "sha256": "d2788ca064908bc2cd5d1c90a5f4fd9d7ec20f4263b289f6bcb1f08e098d4e2f",
+        "bytes": 4579
+      },
+      {
+        "point_id": 52,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/052/validation_raw.npz",
+        "sha256": "5879d6912718e2ab3ea4da055d2678f6896d73f2aa66ebb20f6a68020a907f25",
+        "bytes": 4552
+      },
+      {
+        "point_id": 53,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/053/calibration_raw.npz",
+        "sha256": "3719f21c03abcaa3a864cd2adf4ef033c650c10d1a96331950935f77e7eec2e8",
+        "bytes": 4533
+      },
+      {
+        "point_id": 53,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/053/validation_raw.npz",
+        "sha256": "f5de5c1062235e11b5708695385ee9dfbedf6b3a4cbd00df6a51d55be4902550",
+        "bytes": 4558
+      },
+      {
+        "point_id": 54,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/054/calibration_raw.npz",
+        "sha256": "6e8346150b456eac42fad6f9f3d1ece6610e3f2e9187b0f5e2592337ece44c6a",
+        "bytes": 4538
+      },
+      {
+        "point_id": 54,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/054/validation_raw.npz",
+        "sha256": "35c1ace3593a3d2acf37986bfa24b930ecfe7d5be938c7fb45f95303c6594e3f",
+        "bytes": 4533
+      },
+      {
+        "point_id": 55,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/055/calibration_raw.npz",
+        "sha256": "12374a094c4a837e8ac875d62c5141eb27d17fe3f40c1d95aea28789d1f7bafe",
+        "bytes": 4570
+      },
+      {
+        "point_id": 55,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/055/validation_raw.npz",
+        "sha256": "14efb439e0eceb158c0148c9a666c0bb537947e3ddfbd5edc9d8b13291a1383e",
+        "bytes": 4599
+      },
+      {
+        "point_id": 56,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/056/calibration_raw.npz",
+        "sha256": "79d667552f5c54cac3b99ee7fc76bba1d6874877d10f1330828f24b5154207ab",
+        "bytes": 4566
+      },
+      {
+        "point_id": 56,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/056/validation_raw.npz",
+        "sha256": "ed6cc6e2e9e576d0c65b335f7df4f92c9586a54bb2423ff6bdebaf6cc4d9cdf1",
+        "bytes": 4540
+      },
+      {
+        "point_id": 57,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/057/calibration_raw.npz",
+        "sha256": "ef75c367a31635586f06d246a7c6ff58577bfc5304d997a2195dbfd33f8977cb",
+        "bytes": 4555
+      },
+      {
+        "point_id": 57,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/057/validation_raw.npz",
+        "sha256": "f7ba4c267045c3e1f798d66b0b9601be50552617e3c71e143e8765da545d9600",
+        "bytes": 4565
+      },
+      {
+        "point_id": 58,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/058/calibration_raw.npz",
+        "sha256": "5caec195697d49958fcb4e346a60e604bd5972a84cb749defab32a2001c7a18c",
+        "bytes": 4573
+      },
+      {
+        "point_id": 58,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/058/validation_raw.npz",
+        "sha256": "672debf310c4d0e6988a8d716ba294cfee069590cd9256a0b3a6c83f67ea9133",
+        "bytes": 4566
+      },
+      {
+        "point_id": 59,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/059/calibration_raw.npz",
+        "sha256": "7b8569946ae13c5213966b216a4283c77ca4e27186fd52d7f27ecc3979ac68f9",
+        "bytes": 4580
+      },
+      {
+        "point_id": 59,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/059/validation_raw.npz",
+        "sha256": "de59791599c8671eed24c0551dce9d2b31b1f4da1f880940cbd348f3962d9c1f",
+        "bytes": 4593
+      },
+      {
+        "point_id": 60,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/060/calibration_raw.npz",
+        "sha256": "5e10f18ded6b506f54dd51ba38d99093b62c4096c89f4d5878440aa023b48654",
+        "bytes": 4590
+      },
+      {
+        "point_id": 60,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/060/validation_raw.npz",
+        "sha256": "352ed539d852505c0f4805d3e62c6a5af6b999910c01120e49c1b359e6b1598c",
+        "bytes": 4586
+      },
+      {
+        "point_id": 61,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/061/calibration_raw.npz",
+        "sha256": "f10c986d708b56375f1d42f621de32071381ee82b29762bf2aeb92c55a213096",
+        "bytes": 4552
+      },
+      {
+        "point_id": 61,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/061/validation_raw.npz",
+        "sha256": "bfc929de906d206504447fa20d1ba72f156337cbbae0bfce1392acedb318f9e2",
+        "bytes": 4594
+      },
+      {
+        "point_id": 62,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/062/calibration_raw.npz",
+        "sha256": "1f352128a25668d29cba9cd722d6d6d19623c9e2d20e338b38861aba198d01dc",
+        "bytes": 4547
+      },
+      {
+        "point_id": 62,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/062/validation_raw.npz",
+        "sha256": "ae9bda7557bb062a3c5077b7f5c60e69f9ae6a76b60f9f117b2fb35d9faada48",
+        "bytes": 4551
+      },
+      {
+        "point_id": 63,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/063/calibration_raw.npz",
+        "sha256": "a55bed5bad0d42e99e04b223d014a0bb0c520e8a1cdadfc6cd45df8f5e66a948",
+        "bytes": 4543
+      },
+      {
+        "point_id": 63,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/063/validation_raw.npz",
+        "sha256": "9621e23c59dde13f2d6f9e9035a3203d30a55283385af88dcdf243e35022f04a",
+        "bytes": 4546
+      },
+      {
+        "point_id": 64,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/064/calibration_raw.npz",
+        "sha256": "caa6fb78ba9e5f1f41759b3c7905d46b8e0499715a2663d91ab6487c3b4f558d",
+        "bytes": 4554
+      },
+      {
+        "point_id": 64,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/064/validation_raw.npz",
+        "sha256": "81153592563a79240b57dc0b76fc8fb3564ceacd0f0628976f5b73af8ff4f9af",
+        "bytes": 4545
+      },
+      {
+        "point_id": 65,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/065/calibration_raw.npz",
+        "sha256": "fa3aee200d095b3841f6b34b180ff0c1974cddd3d29a36b89b76e806c81a5b14",
+        "bytes": 4540
+      },
+      {
+        "point_id": 65,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/065/validation_raw.npz",
+        "sha256": "ebf7d3021e2580f7bcc83ddcc71f6ad0eb216e8f118816ae6ec503e401e751b0",
+        "bytes": 4579
+      },
+      {
+        "point_id": 66,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/066/calibration_raw.npz",
+        "sha256": "e6fd178395452be9807d857c787add7432a91e390f979b8ec0ff789a81df1e60",
+        "bytes": 4605
+      },
+      {
+        "point_id": 66,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/066/validation_raw.npz",
+        "sha256": "c9824ff5344dc85a37c600037eb8e432acb2e0e4b1cca23ebaa86a37362e8a79",
+        "bytes": 4582
+      },
+      {
+        "point_id": 67,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/067/calibration_raw.npz",
+        "sha256": "a2f9359454f8f105a8602785237c4e52fbad4696ef82917dab5e3ea06b95e256",
+        "bytes": 4529
+      },
+      {
+        "point_id": 67,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/067/validation_raw.npz",
+        "sha256": "8a1faf83e6acb9af1326f1f350b14730a4950ca569f3e5414155ee3e9bef5dc5",
+        "bytes": 4563
+      },
+      {
+        "point_id": 68,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/068/calibration_raw.npz",
+        "sha256": "2f7ed65088fbe65296ccbda33c7823617d44b77984b940142eb463008dae99df",
+        "bytes": 4557
+      },
+      {
+        "point_id": 68,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/068/validation_raw.npz",
+        "sha256": "cfe73538b3ab00a38cbb0faf8ecb7976b8a83854f46792dd7ed490ea836c84ab",
+        "bytes": 4603
+      },
+      {
+        "point_id": 69,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/069/calibration_raw.npz",
+        "sha256": "72f5cacf8e6cac59fa27a0b269feadbed8a16907e26668a5ffe6992ba436fd66",
+        "bytes": 4561
+      },
+      {
+        "point_id": 69,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/069/validation_raw.npz",
+        "sha256": "39dac5271e258227490d88c0b71576d79191b86b3e7361243e33c1423e8e2d1e",
+        "bytes": 4540
+      },
+      {
+        "point_id": 70,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/070/calibration_raw.npz",
+        "sha256": "d18912d081a85017f9d9b9a5dafefc099872d4866300e11710bc85794ab57ed2",
+        "bytes": 4535
+      },
+      {
+        "point_id": 70,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/070/validation_raw.npz",
+        "sha256": "20a55aea5662110a8782cb8aeadd5e8b6147d2f0de0f06a77fefbd60c20f6407",
+        "bytes": 4581
+      },
+      {
+        "point_id": 71,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/071/calibration_raw.npz",
+        "sha256": "270ba40927cb0ce5736e0e2e5f6927997a483cf578ae59e7afc6472ff07e9f41",
+        "bytes": 4606
+      },
+      {
+        "point_id": 71,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/071/validation_raw.npz",
+        "sha256": "77a979cc5b0ff46a308ea544f4fe9dd600dcf6423e9af4b7212fd4a16d30d1c0",
+        "bytes": 4605
+      },
+      {
+        "point_id": 72,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/072/calibration_raw.npz",
+        "sha256": "310abc1315913c2b938a146ba8adf151f91e2514fd2fe481ec813e36621072f1",
+        "bytes": 4538
+      },
+      {
+        "point_id": 72,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/072/validation_raw.npz",
+        "sha256": "b85092c13f0eec8cbcb63858786c96c879e73ea21cdc1ad7486ced04932b14d1",
+        "bytes": 4576
+      },
+      {
+        "point_id": 73,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/073/calibration_raw.npz",
+        "sha256": "7ebf7aab1470d335806288f0f5aca84fe34669fe1d6d04e844725b60046cea19",
+        "bytes": 4523
+      },
+      {
+        "point_id": 73,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/073/validation_raw.npz",
+        "sha256": "8e97075e6a003bd4d77df2d9fa5e4df1e71afeadeaccf8f142264e5dd67344ab",
+        "bytes": 4520
+      },
+      {
+        "point_id": 74,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/074/calibration_raw.npz",
+        "sha256": "fb8a374f0e41371984caf6e19e1163fa3147a01f272c41dfbc8a0e56327d9a05",
+        "bytes": 4581
+      },
+      {
+        "point_id": 74,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/074/validation_raw.npz",
+        "sha256": "902b3d188f1a99bdc2754582c15b1d031137db625918cec2bd381bc3c1eafdfb",
+        "bytes": 4578
+      },
+      {
+        "point_id": 75,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/075/calibration_raw.npz",
+        "sha256": "23a03078dd3949f21a60e653694882b52ee2a516a5e9cbde1f96b40cd0afe5b1",
+        "bytes": 4521
+      },
+      {
+        "point_id": 75,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/075/validation_raw.npz",
+        "sha256": "d5ae44fc15da2798a7c048401eddbeccc2ff4538f66d69151fac11e537888d40",
+        "bytes": 4572
+      },
+      {
+        "point_id": 76,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/076/calibration_raw.npz",
+        "sha256": "b6440efb0abbe3df1c5eacd2369c7a9e8dfdc313280c3031a7532ff7c6e36fd6",
+        "bytes": 4574
+      },
+      {
+        "point_id": 76,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/076/validation_raw.npz",
+        "sha256": "f41fc3b622d7c2d3a8cd27774778a11f9c8e0e6c260a209dc2d98255b27da539",
+        "bytes": 4547
+      },
+      {
+        "point_id": 77,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/077/calibration_raw.npz",
+        "sha256": "8b49b30433abb9f3f0811e0139cfc2bd7074af7d43509206f8953adb787f77f5",
+        "bytes": 4533
+      },
+      {
+        "point_id": 77,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/077/validation_raw.npz",
+        "sha256": "8f752a709442845bc324d6b2a2f81fa028513819c9c505803af2e9f34e62f899",
+        "bytes": 4536
+      },
+      {
+        "point_id": 78,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/078/calibration_raw.npz",
+        "sha256": "e119cc7ade5bfece1141463db064f9bc9dfb60f3661acd1bd04e17028fb3abc9",
+        "bytes": 4554
+      },
+      {
+        "point_id": 78,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/078/validation_raw.npz",
+        "sha256": "fcb5b1e6957c34c3950f0d53db75c328a1ff861885427d564712381bf3aab2ea",
+        "bytes": 4545
+      },
+      {
+        "point_id": 79,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/079/calibration_raw.npz",
+        "sha256": "8148543addb484f26d235013d0bbb977b0acc0d5aa898457f07c3d1c42e3a7ad",
+        "bytes": 4551
+      },
+      {
+        "point_id": 79,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/079/validation_raw.npz",
+        "sha256": "acbda554255f22bcc25bd625e3e9ace0f349947475cbf572b05763ce58845ac8",
+        "bytes": 4544
+      },
+      {
+        "point_id": 80,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/080/calibration_raw.npz",
+        "sha256": "47f2b95bc0cc7765ef29c907b61dd60d031c456fe09a7987ba1e233a777db199",
+        "bytes": 4546
+      },
+      {
+        "point_id": 80,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/080/validation_raw.npz",
+        "sha256": "b2ada3a122b8298258abf567056ba4c1d41e49b43a064f0fadf923011bf7c28d",
+        "bytes": 4545
+      },
+      {
+        "point_id": 81,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/081/calibration_raw.npz",
+        "sha256": "d42f32bd7df4b85eaba51fa2a58289ed9e01e5d663a9b933955a212b882168b6",
+        "bytes": 4601
+      },
+      {
+        "point_id": 81,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/081/validation_raw.npz",
+        "sha256": "02ef7311d718becdd0d6675de119823e234e431fc5b73d8710bd2ff8765ae15c",
+        "bytes": 4604
+      },
+      {
+        "point_id": 82,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/082/calibration_raw.npz",
+        "sha256": "cff41141ae2875b1eddc2dae804d1d31d096ce860385a2a9564017f1685bf95f",
+        "bytes": 4541
+      },
+      {
+        "point_id": 82,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/082/validation_raw.npz",
+        "sha256": "85771dc04388e84c6d6374a66a57d65641b6bd5e08facd5b6ff2b5a3e9d59506",
+        "bytes": 4604
+      },
+      {
+        "point_id": 83,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/083/calibration_raw.npz",
+        "sha256": "e0471b313d602bcfee4723b578c33ee23b4d359953ff65fa6ab375140ee1a012",
+        "bytes": 4566
+      },
+      {
+        "point_id": 83,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/083/validation_raw.npz",
+        "sha256": "70af9f2a31d1e3b7566c666ec80e9c81b2a759aa861176a375acf466a3139338",
+        "bytes": 4577
+      },
+      {
+        "point_id": 84,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/084/calibration_raw.npz",
+        "sha256": "17c10e9a877c76af185cc40382e5410d1131f2a33c1f7aa10d81344d7740e845",
+        "bytes": 4568
+      },
+      {
+        "point_id": 84,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/084/validation_raw.npz",
+        "sha256": "30dcad87abfa968891339b5b116ff443b3dba51dc7e49d2aba32ada9b2c12678",
+        "bytes": 4580
+      },
+      {
+        "point_id": 85,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/085/calibration_raw.npz",
+        "sha256": "3dc19e083125a122e9bb1626f540d58f8327dbf872cc493834938ba97aaa7428",
+        "bytes": 4584
+      },
+      {
+        "point_id": 85,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/085/validation_raw.npz",
+        "sha256": "f495da5f4e8d098ebf80dd1a9c2666e76e21ccd93fdca1282a5da05c8bc346a6",
+        "bytes": 4537
+      },
+      {
+        "point_id": 86,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/086/calibration_raw.npz",
+        "sha256": "70e6188a9a43af730406a4302e24a6df5f7954a51dd51fea6427662d264e2797",
+        "bytes": 4579
+      },
+      {
+        "point_id": 86,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/086/validation_raw.npz",
+        "sha256": "efc349c59863df63b2da2d414a00b9f0aee2d2857173bf60425c0ab245985613",
+        "bytes": 4561
+      },
+      {
+        "point_id": 87,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/087/calibration_raw.npz",
+        "sha256": "17b77318400d22e654c6fd0f5cac11476e7e922f0e56705a5e1895d25af73ca1",
+        "bytes": 4559
+      },
+      {
+        "point_id": 87,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/087/validation_raw.npz",
+        "sha256": "099bc71c859c04d1a67ea0bfa7690a836a2f9f28b904f01333e5c49c846133c6",
+        "bytes": 4516
+      },
+      {
+        "point_id": 88,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/088/calibration_raw.npz",
+        "sha256": "2957fecb412c4e7aae53a838c47e29eacddb693d30e7adc8f2697fbc978e7b83",
+        "bytes": 4545
+      },
+      {
+        "point_id": 88,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/088/validation_raw.npz",
+        "sha256": "049358d78af6e6c549356e9afb1a947ed7111d45d7366a0d16a61ec001e7e059",
+        "bytes": 4543
+      },
+      {
+        "point_id": 89,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/089/calibration_raw.npz",
+        "sha256": "fd3b232d1257930a843515b4dddb243800375efede530ab4eb31574beac3786e",
+        "bytes": 4531
+      },
+      {
+        "point_id": 89,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/089/validation_raw.npz",
+        "sha256": "db08ad226bcc2f914e123316cbf4c7abae6cae8d7c40b7491e3427afc7d2fb84",
+        "bytes": 4553
+      },
+      {
+        "point_id": 90,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/090/calibration_raw.npz",
+        "sha256": "89026ad9f1d9c5f78effc53937a1e324ff05b0331f194cbd0e55eb0f5cabfbbe",
+        "bytes": 4572
+      },
+      {
+        "point_id": 90,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/090/validation_raw.npz",
+        "sha256": "376e0a72cd449bfab788e266a4f2979758c7d6b35a346ada48b0b9592cbb8d59",
+        "bytes": 4602
+      },
+      {
+        "point_id": 91,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/091/calibration_raw.npz",
+        "sha256": "d23c85a3f8056a561f6fea1d55cea5a1e701f6b6f5b7c5fc414ff5dc9a9a3229",
+        "bytes": 4566
+      },
+      {
+        "point_id": 91,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/091/validation_raw.npz",
+        "sha256": "0ae7a68ecc0a3d5d3e0d6913d11e0f6f7a2761b69acced5593d623c3a1e7f7ea",
+        "bytes": 4575
+      },
+      {
+        "point_id": 92,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/092/calibration_raw.npz",
+        "sha256": "942939d44f73d6e44339c658737c652d3009cbff08682a0f8bbdf84c33431dab",
+        "bytes": 4571
+      },
+      {
+        "point_id": 92,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/092/validation_raw.npz",
+        "sha256": "85fdb12e7c3cd7bb4a7808a356896766557d6306b208bf9cc4307e3d255f5857",
+        "bytes": 4565
+      },
+      {
+        "point_id": 93,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/093/calibration_raw.npz",
+        "sha256": "df233e2bc03e97fbb3aae012de715a74c5a01b4d85f394f67cd3d58eb7d6bbcb",
+        "bytes": 4577
+      },
+      {
+        "point_id": 93,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/093/validation_raw.npz",
+        "sha256": "046712d87ffb8bd033a5a6bb76ed99981867ab886f91bf7d47ed22bd84ff25f9",
+        "bytes": 4561
+      },
+      {
+        "point_id": 94,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/094/calibration_raw.npz",
+        "sha256": "6344a4b3f7a80a98188024b330bae5d3acd61a9a5697eaef473ad8193a6c0ad7",
+        "bytes": 4540
+      },
+      {
+        "point_id": 94,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/094/validation_raw.npz",
+        "sha256": "516e90d62afd2b389d83eeb94f94423d642460028235e0ad2e06627549b218a2",
+        "bytes": 4567
+      },
+      {
+        "point_id": 95,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/095/calibration_raw.npz",
+        "sha256": "a98c0ed1d0f9c03efbcdfb87c3bbb46b7338d24a29ed6230accd533aa903926f",
+        "bytes": 4559
+      },
+      {
+        "point_id": 95,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/095/validation_raw.npz",
+        "sha256": "062584a98da29bb62cb40bd6e3425b3c453351513c0299d313a0805bd548b82b",
+        "bytes": 4533
+      },
+      {
+        "point_id": 96,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/096/calibration_raw.npz",
+        "sha256": "110167a6e769809ad652622026eca3ba240aa9c42a9c6ab7f455abc2ff273ab7",
+        "bytes": 4550
+      },
+      {
+        "point_id": 96,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/096/validation_raw.npz",
+        "sha256": "9de0e7be07ed1f1d788e640a95e15f3cfba9c2159377d8588222a74f3c548415",
+        "bytes": 4567
+      },
+      {
+        "point_id": 97,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/097/calibration_raw.npz",
+        "sha256": "8c51fdcfc28ff72f68ea322996346918910e8500389b2c71cb8860c00154722a",
+        "bytes": 4572
+      },
+      {
+        "point_id": 97,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/097/validation_raw.npz",
+        "sha256": "1e0dcbddf5d1191f6f54260ac490553c454b47b2434824438e83a7937990565c",
+        "bytes": 4564
+      },
+      {
+        "point_id": 98,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/098/calibration_raw.npz",
+        "sha256": "5ef4ddef3991bce437d1ebf36a91ec0dece53d899bf7da6e4e8a02f683961fe8",
+        "bytes": 4560
+      },
+      {
+        "point_id": 98,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/098/validation_raw.npz",
+        "sha256": "22979ab17e6e241b93e4098d49fb0462235f1e299166acead89f95c3f729b42f",
+        "bytes": 4569
+      },
+      {
+        "point_id": 99,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/099/calibration_raw.npz",
+        "sha256": "5204c438e6c063334e240a724ae414a0ac127cb504534416bdf890b45180e244",
+        "bytes": 4558
+      },
+      {
+        "point_id": 99,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/099/validation_raw.npz",
+        "sha256": "f3b98d4d6cbb237289e12db476863285059fafa7d07743c72fcb102d86ee6729",
+        "bytes": 4561
+      },
+      {
+        "point_id": 100,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/100/calibration_raw.npz",
+        "sha256": "770f4fc96b75ebb8d0f0215920b4837f5c4db51d8d4674e8a251b8d9ef4dc0db",
+        "bytes": 4563
+      },
+      {
+        "point_id": 100,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/100/validation_raw.npz",
+        "sha256": "04c75a918c74253888de971d07681c805a20e5f16da83bff12fd2444c525132b",
+        "bytes": 4554
+      },
+      {
+        "point_id": 101,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/101/calibration_raw.npz",
+        "sha256": "8d988e215e4fa6280009d5ee3e8e1dfee3b9268099a6537df0789451e6bf4d9e",
+        "bytes": 4560
+      },
+      {
+        "point_id": 101,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/101/validation_raw.npz",
+        "sha256": "d79ff97f3d1f1b3c3f1cdf4c28aa46d46129209a5ee500b79b913122b1c90b2f",
+        "bytes": 4537
+      },
+      {
+        "point_id": 102,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/102/calibration_raw.npz",
+        "sha256": "be1e7727cdac322c30893e595736c4b18ea94b72ca1a78b418416d751b27fa7d",
+        "bytes": 4551
+      },
+      {
+        "point_id": 102,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/102/validation_raw.npz",
+        "sha256": "c4614c17160734d65bdb494074fb6a99ff72e783a3093fbda54ce130842f82ea",
+        "bytes": 4551
+      },
+      {
+        "point_id": 103,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/103/calibration_raw.npz",
+        "sha256": "52fcd7ecd6ab6e2849308534d8f9c6bd3b490791b304459b7edf7dedd98b236d",
+        "bytes": 4549
+      },
+      {
+        "point_id": 103,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/103/validation_raw.npz",
+        "sha256": "b5ce4e813804e4616eab926bad038e226317fbe6c49a37850d6fe3ddb2a0f5a0",
+        "bytes": 4537
+      },
+      {
+        "point_id": 104,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/104/calibration_raw.npz",
+        "sha256": "27ed58d2e229f6c2d45ae1975ad12f60e19066b8645a35e519b71a9ab41e8bb0",
+        "bytes": 4530
+      },
+      {
+        "point_id": 104,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/104/validation_raw.npz",
+        "sha256": "61560359f252e72b1819d7b7a441c9507aba2f25849fddea0c63911985089936",
+        "bytes": 4550
+      },
+      {
+        "point_id": 105,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/105/calibration_raw.npz",
+        "sha256": "8062968a2401a11aa3689b58e5076e6a518bb1cd1a0383202d542b09c8f1b505",
+        "bytes": 4537
+      },
+      {
+        "point_id": 105,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/105/validation_raw.npz",
+        "sha256": "7dcf395d4610d47ddca16f52d1738522512daa603f15c4b524522070adbc8c98",
+        "bytes": 4544
+      },
+      {
+        "point_id": 106,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/106/calibration_raw.npz",
+        "sha256": "a257bf4b67654d4a098afc02da4a45d6a4026de1f2f35c35b4ff248f7112cf43",
+        "bytes": 4545
+      },
+      {
+        "point_id": 106,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/106/validation_raw.npz",
+        "sha256": "1bb0c1bfa102e51793863c230f3e34edb11022c195f76babfd1889b1da7a75fc",
+        "bytes": 4572
+      },
+      {
+        "point_id": 107,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/107/calibration_raw.npz",
+        "sha256": "e7661051741fc5451dd51e8517039083d6eb30226f41da313cfd53aece88575f",
+        "bytes": 4551
+      },
+      {
+        "point_id": 107,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/107/validation_raw.npz",
+        "sha256": "b0dbdb312c670aca5ae959f98c52c67d128f00be37928359a3511430524cbe74",
+        "bytes": 4566
+      },
+      {
+        "point_id": 108,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/108/calibration_raw.npz",
+        "sha256": "d7a8940f53d51d5c407743329605397d1af13059ba922cd381d5abf045d5f359",
+        "bytes": 4578
+      },
+      {
+        "point_id": 108,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/108/validation_raw.npz",
+        "sha256": "6a691c82f6ceac856674749f56c074a4516362fdd54ca7cb6ebe0627c3647fb4",
+        "bytes": 4564
+      },
+      {
+        "point_id": 109,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/109/calibration_raw.npz",
+        "sha256": "05cea1e4237e761ecd18c05cf99bb5ee40115a1a40afbca51bd0b2db210228aa",
+        "bytes": 4564
+      },
+      {
+        "point_id": 109,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/109/validation_raw.npz",
+        "sha256": "67f480283db902a64e3895b795745791d91877296302a453a6ca278911045c6e",
+        "bytes": 4557
+      },
+      {
+        "point_id": 110,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/110/calibration_raw.npz",
+        "sha256": "d28db27a9abd229ef8602c12bab853efd6253a9d765b315e307e96cae809e1fb",
+        "bytes": 4556
+      },
+      {
+        "point_id": 110,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/110/validation_raw.npz",
+        "sha256": "0a662bbfacec78bac8834760af5a515db4a6ac41e020765cbff13bffa2e22a7b",
+        "bytes": 4547
+      },
+      {
+        "point_id": 111,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/111/calibration_raw.npz",
+        "sha256": "498bd9282563749e125ea0b70280b1aa9a867ecf070edccabff27b7c8d5d258b",
+        "bytes": 4549
+      },
+      {
+        "point_id": 111,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/111/validation_raw.npz",
+        "sha256": "20ffc47a88ecd550ed2559b6e29be777fdf444355849953c51edce63a88cf870",
+        "bytes": 4547
+      },
+      {
+        "point_id": 112,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/112/calibration_raw.npz",
+        "sha256": "d5c8a513b442bb4127ce35b10daa9eef31b2024e355105355ebc68cdfbfa8d51",
+        "bytes": 4524
+      },
+      {
+        "point_id": 112,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/112/validation_raw.npz",
+        "sha256": "699b0a7f9ee6e7fe2d7befbe5c32206e03f06e05058a0f7129fc98705ca7e4d7",
+        "bytes": 4528
+      },
+      {
+        "point_id": 113,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/113/calibration_raw.npz",
+        "sha256": "f694a4963af307a06e3178defcddb988e89f5dfdd2e927646637c1f402098d74",
+        "bytes": 4558
+      },
+      {
+        "point_id": 113,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/113/validation_raw.npz",
+        "sha256": "d1c90eb60ba84e49a10f21ca9e823e9ca1ecc16071ba983642d5756a8e40de24",
+        "bytes": 4600
+      },
+      {
+        "point_id": 114,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/114/calibration_raw.npz",
+        "sha256": "71bbcc200bef1c4d5be9de8a538bc1d8472da296fb8739fc6d20ee719ab33244",
+        "bytes": 4590
+      },
+      {
+        "point_id": 114,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/114/validation_raw.npz",
+        "sha256": "86c8bd48002e6bead14360878a8c3b0b49403ca0a8542eca6bce9230fa712d41",
+        "bytes": 4618
+      },
+      {
+        "point_id": 115,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/115/calibration_raw.npz",
+        "sha256": "e9ced86591ff3f0879cebe9ae1d5237bd114c8f3d76f06945cb608f1b337258c",
+        "bytes": 4578
+      },
+      {
+        "point_id": 115,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/115/validation_raw.npz",
+        "sha256": "210cf640ce1017bb54849201bb77d92a2bef69862023cca925bf45ec21325acf",
+        "bytes": 4545
+      },
+      {
+        "point_id": 116,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/116/calibration_raw.npz",
+        "sha256": "6544fed647d4fccb3dbfe46aa579d41d211ec5ea03a368be71ae4be393eafe9f",
+        "bytes": 4560
+      },
+      {
+        "point_id": 116,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/116/validation_raw.npz",
+        "sha256": "2b30b987dcf10fe040b6359e98082a49217aec5b1fd1f214ede3449e5fc2592c",
+        "bytes": 4552
+      },
+      {
+        "point_id": 117,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/117/calibration_raw.npz",
+        "sha256": "b688ddc967dbb9d769d240fd169f2e29e668e50795c8a0f7a02d645e58e800b8",
+        "bytes": 4552
+      },
+      {
+        "point_id": 117,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/117/validation_raw.npz",
+        "sha256": "d7caa6493438212fa9f34e8d3363938dea4ea204b3f3b9952699c6a5d2bf3a34",
+        "bytes": 4569
+      },
+      {
+        "point_id": 118,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/118/calibration_raw.npz",
+        "sha256": "db31f19b15127b7ce536b0147f672fa631561d57b29976fc5195f60ea1d92a99",
+        "bytes": 4524
+      },
+      {
+        "point_id": 118,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/118/validation_raw.npz",
+        "sha256": "dde6f68812ca0d511dfbdbd3977a6363fabf9114fe2a5ecb7517d830cb493c6e",
+        "bytes": 4551
+      },
+      {
+        "point_id": 119,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/119/calibration_raw.npz",
+        "sha256": "bfeebd94c8c1d9effeceb35e63784f48ff274e0d5e86fed1933b80e322a38432",
+        "bytes": 4561
+      },
+      {
+        "point_id": 119,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/119/validation_raw.npz",
+        "sha256": "b38729da165ca3321305598a57ba5353cb14b52b000ee6b716d7557f110960cc",
+        "bytes": 4559
+      },
+      {
+        "point_id": 120,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/120/calibration_raw.npz",
+        "sha256": "a0e3f641772a95a78746dd7f1ffa738173682d58813734cdf0e24291913c7aff",
+        "bytes": 4532
+      },
+      {
+        "point_id": 120,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/120/validation_raw.npz",
+        "sha256": "d278fc7add5dd2154919c26d336a11622f1adb1a17adaa596a03ff49fc4f2f2d",
+        "bytes": 4562
+      },
+      {
+        "point_id": 121,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/121/calibration_raw.npz",
+        "sha256": "6e802762b65aabc7cd9785dbc4b547cbbe481f671129d7b913f66cadc0a92498",
+        "bytes": 4521
+      },
+      {
+        "point_id": 121,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/121/validation_raw.npz",
+        "sha256": "cad8852fe5a5cb2b3ca7d7303c460ba86ddf10d1b85f2f958ffd57d1a0dafc1c",
+        "bytes": 4566
+      },
+      {
+        "point_id": 122,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/122/calibration_raw.npz",
+        "sha256": "b17aac2cea6019ceda63934f256995e1eefab8e61411bf90f0d84b949218a079",
+        "bytes": 4570
+      },
+      {
+        "point_id": 122,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/122/validation_raw.npz",
+        "sha256": "4c480f1d90a1b68118e07b138f6ed7efd6cd72f22550efeb42e7a928fd6671a7",
+        "bytes": 4553
+      },
+      {
+        "point_id": 123,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/123/calibration_raw.npz",
+        "sha256": "884a6ffa608541ccee3be7660d5ee33a83852b691a14292a82b19cb0bc50da3e",
+        "bytes": 4568
+      },
+      {
+        "point_id": 123,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/123/validation_raw.npz",
+        "sha256": "56ccaa44e39f9a786f4e0008e608e8331b2752642ebe4f81cbe73ec6fece16fe",
+        "bytes": 4545
+      },
+      {
+        "point_id": 124,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/124/calibration_raw.npz",
+        "sha256": "b7615454d0bdbbdc701a48f10c095625795c37567a0a63917539659964075b6e",
+        "bytes": 4575
+      },
+      {
+        "point_id": 124,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/124/validation_raw.npz",
+        "sha256": "3afe887a69a3b82e3840abddcad891b2a86e1e9553effc697e9c32de615edf96",
+        "bytes": 4569
+      },
+      {
+        "point_id": 125,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/125/calibration_raw.npz",
+        "sha256": "c307abd533e76c670c4617b8a90ff782fd48bf1ea66c60717f1800faaffc7654",
+        "bytes": 4549
+      },
+      {
+        "point_id": 125,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/125/validation_raw.npz",
+        "sha256": "6e04cc3bda75a2073cd1a786047e02566dc5ca191573009f2b5091fb8ea8babe",
+        "bytes": 4547
+      },
+      {
+        "point_id": 126,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/126/calibration_raw.npz",
+        "sha256": "e1af022c4d3f94cb465922981b9b978fd8b758aab9db1caf974a5e49a9aa95fe",
+        "bytes": 4546
+      },
+      {
+        "point_id": 126,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/126/validation_raw.npz",
+        "sha256": "99a2d724fa816d4f4544d96dc604e00f0151953430c9a8a8fc86b8dea515187c",
+        "bytes": 4572
+      },
+      {
+        "point_id": 127,
+        "stage": "calibration",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/127/calibration_raw.npz",
+        "sha256": "42270f9fc73c2e724893dcbafa24fdc5cb2886101cae9d669d9372eef2fc0f67",
+        "bytes": 4529
+      },
+      {
+        "point_id": 127,
+        "stage": "validation",
+        "path": "workflow/outbox/ULRICH_NLHE_T006/groups/127/validation_raw.npz",
+        "sha256": "2ad9786b14e53369eda9eb96a79a5d92a868478e761fe57606f8df12d0c059e3",
+        "bytes": 4567
+      }
+    ],
+    "source_return_sha256": "a260fe6c93c4daf03e50737608c27d483e74cd5dfc20c21435be7892912fdafa",
+    "t006_archive_sha256": "05695922ea844e8b79338ffb22ac330216eaf350bb24eaa64d046a10765d37ae",
+    "raw_declaration_sha256": "714e036fbe2efa0bc321435012c1cfa036907fd27921c2477504759accf21b1d",
+    "factor_freeze_sha256": "ce440b5c5c5cf816d745d6289329fcf2753e5aa6cbeaa50ceebf1216fb6b0a4d",
+    "search_freeze_sha256": "b453b91c2f70c5e0fac4fdbd47f4039cd2ed6120dc30223f8840ab721cc3a40f",
+    "original_source_freeze_sha256": "6340c7234493b7adbc33f2ac093f242d38b7c155962128cc30a905314c7cae57",
+    "replay_source_freeze_sha256": "c3229d9e626d1d1d693f593c24ea5571a6bf4e98ab3a2c3f2ede3be9e4849b78",
+    "replay_source_hashes": {
+      "src/qgeom/results/tensor_cache.py": "2b3e66e70091dc2548f0f4985d7909057df5b8e920e0ef334e2e9b2926798cf2",
+      "src/qgeom/benchmarks/ulrich_nlhe/cache_repair_run.py": "d0b7e79db001f3a32856fc60685caa36d079d30b392c9d0d7db897591ca67d59",
+      "tests/test_ulrich_cache_repair.py": "2125a1781e0583a0f4610576d80d0e8fa897a1ff51c5455e029978801447bd65",
+      "scripts/run_framework_checks.py": "ee210d484857d8549777598cd5641a1f734d78274e104762415e5e3c276f1840",
+      "src/qgeom/discovery/factored_reconstruction.py": "8ada9f818553fcb11e9f617d84a030fe91fccf13049ead349ec1a492d8da3b8f",
+      "src/qgeom/observables/tensor_projection.py": "ad2130f0c8a763abf5c570d8b4301f11afed22337ebb2e8d01bcc4c009d939fe",
+      "src/qgeom/validation/freeze.py": "5a7237fa1033879c788352e994d949bb31d28f506904bd7fc72dacf93c38dad9",
+      "src/qgeom/validation/provenance.py": "70ab476e7920beede8fe8764f3cd12feb544ecc2b8a4ab94348dbbebd14e42be",
+      "src/qgeom/validation/symbolic_validation.py": "5b956bf8c80a2bc4990b8407c333fbee6a1b0eda71946a2e48983771af0ea387",
+      "configs/ULRICH_NLHE_T007S_CACHE_REPAIR.json": "07e3f7c000b45e167ab946a1e6a7b320bd8d314ff24a5ecd66fdab3e9146deb9"
+    },
+    "canonical_order": [
+      "G1",
+      "G3",
+      "G4[-]",
+      "G4[+]",
+      "G6[-]",
+      "G6[+]",
+      "O1",
+      "O3[-]",
+      "O3[+]",
+      "D1[-]",
+      "D1[+]"
+    ],
+    "affine_metadata": {
+      "canonical_order": [
+        "G1",
+        "G3",
+        "G4[-]",
+        "G4[+]",
+        "G6[-]",
+        "G6[+]",
+        "O1",
+        "O3[-]",
+        "O3[+]",
+        "D1[-]",
+        "D1[+]"
+      ],
+      "degrees": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        2,
+        2
+      ],
+      "base_energies": [
+        -2.0,
+        1.5
+      ],
+      "base_center": -0.25,
+      "base_gap": 3.5,
+      "rule": "full_tensor[:,a,:,:,:] = base[:,a,:,:,:] * (gap/3.5)**degree[a]",
+      "unknown_coefficient_rescaling_assumed": false,
+      "primary": "richardson_from_T004",
+      "exact_geometry_claim": false,
+      "reserved_spectra_features_constructed": false
+    },
+    "domains": {
+      "G1": {
+        "bounds": {
+          "xi_minus": [
+            -4.75,
+            1.75
+          ],
+          "xi_plus": [
+            -1.75,
+            4.75
+          ]
+        },
+        "linear_constraints": [
+          {
+            "coefficients": {
+              "xi_minus": 0.5,
+              "xi_plus": 0.5
+            },
+            "lower": -2.5,
+            "upper": 2.5
+          },
+          {
+            "coefficients": {
+              "xi_minus": -1.0,
+              "xi_plus": 1.0
+            },
+            "lower": 1.5,
+            "upper": 4.5
+          }
+        ],
+        "predicate": "-2.5 <= (xi_minus+xi_plus)/2 <= 2.5 and 1.5 <= xi_plus-xi_minus <= 4.5",
+        "numerical_pole_screen_only": true,
+        "unvaried_parameters_not_inferred": {
+          "Gamma": 0.18,
+          "temperature": 0.0
+        }
+      },
+      "G4[-]": {
+        "bounds": {
+          "xi_minus": [
+            -4.75,
+            1.75
+          ],
+          "xi_plus": [
+            -1.75,
+            4.75
+          ]
+        },
+        "linear_constraints": [
+          {
+            "coefficients": {
+              "xi_minus": 0.5,
+              "xi_plus": 0.5
+            },
+            "lower": -2.5,
+            "upper": 2.5
+          },
+          {
+            "coefficients": {
+              "xi_minus": -1.0,
+              "xi_plus": 1.0
+            },
+            "lower": 1.5,
+            "upper": 4.5
+          }
+        ],
+        "predicate": "-2.5 <= (xi_minus+xi_plus)/2 <= 2.5 and 1.5 <= xi_plus-xi_minus <= 4.5",
+        "numerical_pole_screen_only": true,
+        "unvaried_parameters_not_inferred": {
+          "Gamma": 0.18,
+          "temperature": 0.0
+        }
+      },
+      "G4[+]": {
+        "bounds": {
+          "xi_minus": [
+            -4.75,
+            1.75
+          ],
+          "xi_plus": [
+            -1.75,
+            4.75
+          ]
+        },
+        "linear_constraints": [
+          {
+            "coefficients": {
+              "xi_minus": 0.5,
+              "xi_plus": 0.5
+            },
+            "lower": -2.5,
+            "upper": 2.5
+          },
+          {
+            "coefficients": {
+              "xi_minus": -1.0,
+              "xi_plus": 1.0
+            },
+            "lower": 1.5,
+            "upper": 4.5
+          }
+        ],
+        "predicate": "-2.5 <= (xi_minus+xi_plus)/2 <= 2.5 and 1.5 <= xi_plus-xi_minus <= 4.5",
+        "numerical_pole_screen_only": true,
+        "unvaried_parameters_not_inferred": {
+          "Gamma": 0.18,
+          "temperature": 0.0
+        }
+      },
+      "O1": {
+        "bounds": {
+          "xi_minus": [
+            -4.75,
+            1.75
+          ],
+          "xi_plus": [
+            -1.75,
+            4.75
+          ]
+        },
+        "linear_constraints": [
+          {
+            "coefficients": {
+              "xi_minus": 0.5,
+              "xi_plus": 0.5
+            },
+            "lower": -2.5,
+            "upper": 2.5
+          },
+          {
+            "coefficients": {
+              "xi_minus": -1.0,
+              "xi_plus": 1.0
+            },
+            "lower": 1.5,
+            "upper": 4.5
+          }
+        ],
+        "predicate": "-2.5 <= (xi_minus+xi_plus)/2 <= 2.5 and 1.5 <= xi_plus-xi_minus <= 4.5",
+        "numerical_pole_screen_only": true,
+        "unvaried_parameters_not_inferred": {
+          "Gamma": 0.18,
+          "temperature": 0.0
+        }
+      },
+      "O3[-]": {
+        "bounds": {
+          "xi_minus": [
+            -4.75,
+            1.75
+          ],
+          "xi_plus": [
+            -1.75,
+            4.75
+          ]
+        },
+        "linear_constraints": [
+          {
+            "coefficients": {
+              "xi_minus": 0.5,
+              "xi_plus": 0.5
+            },
+            "lower": -2.5,
+            "upper": 2.5
+          },
+          {
+            "coefficients": {
+              "xi_minus": -1.0,
+              "xi_plus": 1.0
+            },
+            "lower": 1.5,
+            "upper": 4.5
+          }
+        ],
+        "predicate": "-2.5 <= (xi_minus+xi_plus)/2 <= 2.5 and 1.5 <= xi_plus-xi_minus <= 4.5",
+        "numerical_pole_screen_only": true,
+        "unvaried_parameters_not_inferred": {
+          "Gamma": 0.18,
+          "temperature": 0.0
+        }
+      },
+      "O3[+]": {
+        "bounds": {
+          "xi_minus": [
+            -4.75,
+            1.75
+          ],
+          "xi_plus": [
+            -1.75,
+            4.75
+          ]
+        },
+        "linear_constraints": [
+          {
+            "coefficients": {
+              "xi_minus": 0.5,
+              "xi_plus": 0.5
+            },
+            "lower": -2.5,
+            "upper": 2.5
+          },
+          {
+            "coefficients": {
+              "xi_minus": -1.0,
+              "xi_plus": 1.0
+            },
+            "lower": 1.5,
+            "upper": 4.5
+          }
+        ],
+        "predicate": "-2.5 <= (xi_minus+xi_plus)/2 <= 2.5 and 1.5 <= xi_plus-xi_minus <= 4.5",
+        "numerical_pole_screen_only": true,
+        "unvaried_parameters_not_inferred": {
+          "Gamma": 0.18,
+          "temperature": 0.0
+        }
+      },
+      "D1[-]": {
+        "bounds": {
+          "xi_minus": [
+            -4.75,
+            1.75
+          ],
+          "xi_plus": [
+            -1.75,
+            4.75
+          ]
+        },
+        "linear_constraints": [
+          {
+            "coefficients": {
+              "xi_minus": 0.5,
+              "xi_plus": 0.5
+            },
+            "lower": -2.5,
+            "upper": 2.5
+          },
+          {
+            "coefficients": {
+              "xi_minus": -1.0,
+              "xi_plus": 1.0
+            },
+            "lower": 1.5,
+            "upper": 4.5
+          }
+        ],
+        "predicate": "-2.5 <= (xi_minus+xi_plus)/2 <= 2.5 and 1.5 <= xi_plus-xi_minus <= 4.5",
+        "numerical_pole_screen_only": true,
+        "unvaried_parameters_not_inferred": {
+          "Gamma": 0.18,
+          "temperature": 0.0
+        }
+      },
+      "D1[+]": {
+        "bounds": {
+          "xi_minus": [
+            -4.75,
+            1.75
+          ],
+          "xi_plus": [
+            -1.75,
+            4.75
+          ]
+        },
+        "linear_constraints": [
+          {
+            "coefficients": {
+              "xi_minus": 0.5,
+              "xi_plus": 0.5
+            },
+            "lower": -2.5,
+            "upper": 2.5
+          },
+          {
+            "coefficients": {
+              "xi_minus": -1.0,
+              "xi_plus": 1.0
+            },
+            "lower": 1.5,
+            "upper": 4.5
+          }
+        ],
+        "predicate": "-2.5 <= (xi_minus+xi_plus)/2 <= 2.5 and 1.5 <= xi_plus-xi_minus <= 4.5",
+        "numerical_pole_screen_only": true,
+        "unvaried_parameters_not_inferred": {
+          "Gamma": 0.18,
+          "temperature": 0.0
+        }
+      }
+    },
+    "settings": {
+      "temperature": 0.0,
+      "gamma": 0.18,
+      "chemical_potential": 0.0,
+      "evaluation_energy": 0.0
+    },
+    "normalization": "provisional_S8_unit_integral",
+    "response_check_sha256": "963a388343de167bd64f3f6cbb427ea9169e6c2c734d7f3d41508321662353af",
+    "candidate_check_sha256": "d1a10d6275bbff4012fbeff2fbe45168282a32b187c3514dedb11c7d2d17361a",
+    "prediction_sha256": "3513d542a0c93b0f72de24ead12c075dab8e9a2f66eae4bdf736ec75812b79d5",
+    "geometry_sensitivity_sha256": "608e1b7ab9a1f37c0cc5edfb88f9f6a9827615ab607e8b6b412775cc6ef89a3a",
+    "reserved_ids_closed": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159
+    ],
+    "new_physical_evaluations": 0,
+    "prospective": false,
+    "analytically_verified": false,
+    "exact_constants": false
+  }
+}
