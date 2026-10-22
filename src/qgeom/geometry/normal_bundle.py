@@ -39,10 +39,16 @@ def geometric_tensors(pj, dimension):
     return dict(g=g, Omega=omega, Gamma=gamma, ImQ3=imq)
 
 
-def inverse_metric(g, mask_floor=0.05):
-    """g^{-1} where det[g] > mask_floor x median(det[g]); NaN elsewhere. Returns (ginv, mask, det)."""
+def inverse_metric(g, mask_floor=0.05, rank_floor=1e-8):
+    """g^{-1} where det[g] > mask_floor x median(det[g]); NaN elsewhere. Returns (ginv, mask, det).
+
+    Points with det[g] <= rank_floor x (median Tr[g]/d)^d are also masked, so a metric of
+    deficient rank (e.g. a two-band model in 3D, where rank g <= 2) is never inverted.
+    """
     det = np.linalg.det(g)
-    mask = det > mask_floor*np.median(det)
+    d = g.shape[-1]
+    scale = (np.median(np.trace(g, axis1=-2, axis2=-1))/d)**d
+    mask = (det > mask_floor*np.median(det)) & (det > rank_floor*scale)
     ginv = np.full_like(g, np.nan)
     ginv[mask] = np.linalg.inv(g[mask])
     return ginv, mask, det
