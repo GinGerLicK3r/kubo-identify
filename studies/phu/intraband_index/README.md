@@ -19,3 +19,7 @@ polarization, exact Laurent coefficients of the Kubo integrand) is the raw obser
 `src/qgeom/observables/intraband_index.py`.
 
 Run from this folder with the project environment active, e.g. `python label_checks.py`.
+
+Task B: `library_rank.py` → `results/library_rank.json` (relations, kept columns), rendered by
+`summarize_rank.py` → `results/library_rank.md`; logs `results/log_library_rank_*.txt`. Library
+generator: `src/qgeom/geometry/index_library.py` (tests: `tests/test_phu_index_library.py`).

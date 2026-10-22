@@ -1,0 +1,20 @@
+/Users/phunguyen/Projects/kubo-identify/studies/phu/intraband_index/library_rank.py:55: RuntimeWarning: invalid value encountered in divide
+  _, s, vt = np.linalg.svd(sub/scales, full_matrices=False)
+Traceback (most recent call last):
+  File "/Users/phunguyen/Projects/kubo-identify/studies/phu/intraband_index/library_rank.py", line 165, in <module>
+    main()
+  File "/Users/phunguyen/Projects/kubo-identify/studies/phu/intraband_index/library_rank.py", line 160, in main
+    out[f'C{n}'] = run(n)
+                   ^^^^^^
+  File "/Users/phunguyen/Projects/kubo-identify/studies/phu/intraband_index/library_rank.py", line 130, in run
+    n3, rank2, gap2, _ = null_space(x2, kept)
+                         ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/phunguyen/Projects/kubo-identify/studies/phu/intraband_index/library_rank.py", line 55, in null_space
+    _, s, vt = np.linalg.svd(sub/scales, full_matrices=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/phunguyen/Projects/kubo-identify/.venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 1840, in svd
+    u, s, vh = gufunc(a, signature=signature)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/phunguyen/Projects/kubo-identify/.venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 153, in _raise_linalgerror_svd_nonconvergence
+    raise LinAlgError("SVD did not converge")
+numpy.linalg.LinAlgError: SVD did not converge
