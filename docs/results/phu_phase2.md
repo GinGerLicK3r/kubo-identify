@@ -326,8 +326,9 @@ The K_xx q¹ coefficient is small and results from strong cancellation, consiste
 vanishing q⁻¹ partner. The other channels agree to roundoff.
 
 ## 7. Scope, caveats, next steps
-- **Covered:** q ∥ x only. Next come q ∥ y and the mixed components. With n + 1 directions
-  (approved), the mixed components come out separately for n = 2, 3, 4.
+- **Covered:** q ∥ x. q ∥ y and the mixed components were dropped after review (Phase 2a):
+  the identified formulas are exact pointwise identities among the jets of H, so they hold in
+  any rotated frame.
 - **The q⁻¹ term of K^{VV}_S and K^{VV}_yy.** It is nonzero pointwise; whether it integrates
   to zero is open.
 - **Exposure.** PHU_Z1–Z6 are now exposed. PHU_G1–G12 and the S2 models are development data.
@@ -340,4 +341,181 @@ vanishing q⁻¹ partner. The other channels agree to roundoff.
   - the new observable `intraband_kernel.py`;
   - `intraband_library.py`;
   - the rank-5 form entries in `hermitian_forms.py`;
-  - the LASSO non-convergence on libraries with condition numbers ≳ 1e4.
+  - the LASSO non-convergence on libraries with condition numbers ≳ 1e4 (default solver settings;
+    see Phase 2a, §8.4).
+
+## 8. Phase 2a: consolidation and limited LASSO retry (2026-10-22)
+
+**Notation in this section.** Orders of q are named in words. A_n is the qⁿ coefficient of
+Im[F^{VV}_xy[k, q x̂]], and R_n is the qⁿ coefficient of Re[F^{VV}_ij[k, q x̂]] (ij = xx, xy, yy).
+Scripts are in `studies/phu/intraband/`.
+
+### 8.1 Exact relations between orders (Task A)
+
+**The statement** (proof by cyclicity and Hermiticity, from the Project chat):
+- A₀ = 0, A₂ = ½∂_xA₁, A₄ = ½∂_xA₃ − (1/24)∂_x³A₁;
+- R₁ = ½∂_xR₀, R₃ = ½∂_xR₂ − (1/24)∂_x³R₀.
+
+So only R₀, R₂, R₄ and A₁, A₃ carry independent information.
+
+**1. Pointwise, on the exact labels.** `phase2a_series.py` → `results/phase2a_series.json`.
+- **Method:** an exact two-variable series of F^{VV}_ij[k + s x̂, t x̂] up to total degree 4, so
+  each ∂_x^m of a q-coefficient is m! times an s^m coefficient, with no numerical
+  differentiation.
+- **Result**, on all 34 development models, maximum relative error:
+
+| Relation | A₀ = 0 | A₂ | A₄ | R₁ (xx, xy, yy) | R₃ (xx, xy, yy) |
+|---|---|---|---|---|---|
+| Max relative error | 4.1e−16 (relative to Re[F_xy]) | 3.9e−16 | 1.9e−15 | 2.2e−16, 3.7e−16, 3.2e−16 | 4.8e−16, 9.9e−16, 4.6e−16 |
+
+**2. Symbolically, on the fitted formulas.** `phase2a_symbolic.py` → `results/phase2a_symbolic.json`.
+- **Method:** each fitted formula, with its exact fractions, is a polynomial in named jets; ∂_x
+  acts by the product rule.
+- **A₂ and all R relations** hold term by term (0 surviving terms).
+- **A₄** leaves 15 terms. Their sum equals, term for term, the Project chat's expression
+  Δ(∂_xΔ + 3∂_xε^V)X − ½Δ²∂_xX (0 surviving terms in the difference), with
+  X = (1/16)Ω_xy∂_xg_xx + ¼(T_xxx g_xy − T_xxy g_xx) − (1/12)g_xx∂_xΩ_xy.
+- **The A₄ residual evaluated numerically** is ≤ 8.8e−16 of its largest term on the 34
+  development models.
+
+**3. X = 0 is a two-band identity.** Checked with the exact geometry module (same file):
+- **Two-band models** (34 development + 6 held-out, used here only as geometry): ‖X‖/max‖term‖ ≤ 9.3e−16.
+- **Embedding checks:** CP² 4.3e−2 and 8.9e−3; CP³ 5.2e−3 and 9.7e−2. So X ≠ 0 for one
+  projector in CP² and CP³.
+- **The Phase 2 rank test found X = 0, times an energy factor,** in three libraries
+  (`results/library_rank.json`):
+  - n3_xy: Δ²X;
+  - n4_xy: Δ∂_xΔ X and Δ∂_xε^C X;
+  - n4_yy: Δ∂_yΔ X and Δ∂_yε^C X.
+
+  Each relation read 16X = 0, solved for Ω_xy∂_xg_xx, i.e.
+  Ω_xy∂_xg_xx = (4/3)g_xx∂_xΩ_xy + 4g_xx T_xxy − 4g_xy T_xxx. **The canonical basis therefore
+  dropped the column (energy factor) × Ω_xy∂_xg_xx** in each case.
+
+**4. Consequence.** The fitted formulas are valid for two bands. They are unique only modulo
+two-band identities such as X = 0 and Ω_xy² = 4det[g], both of which the frozen basis used.
+
+### 8.2 The formulas in ε^V (Task B)
+
+**Method.** `phase2a_epsv.py` → `results/formulas_epsV.md` and `results/phase2a_epsv.json`.
+Exact rational algebra, ∂^Aε^C = ∂^Aε^V + ∂^AΔ. The rewritten formulas reproduce the originals
+numerically to 5.5e−16 (H1, PHU_G1).
+
+**Term counts.** These agree exactly with the Project chat:
+
+| Order of q | (ε^C, Δ) form: xx / xy / yy / Im xy | (ε^V, Δ) form: xx / xy / yy / Im xy |
+|---|---|---|
+| q⁰ | 3 / 4 / 3 / — | 1 / 1 / 1 / — |
+| q¹ | 4 / 8 / 4 / 2 | 1 / 2 / 1 / 1 |
+| q² | 12 / 22 / 16 / 6 | 5 / 9 / 8 / 3 |
+| q³ | 19 / 44 / 32 / 24 | 9 / 21 / 18 / 16 |
+| q⁴ | 39 / 90 / 76 / 53 | 22 / 52 / 49 / 36 |
+
+### 8.3 Closed form of the intraband Hall integrand (Task C)
+
+**Derivation (Project chat).**
+- Define W[c, q] = Im[F_xy][c − q/2, q]/(ε^V[c + q/2] − ε^V[c − q/2])². It is odd in q, and
+  K^{VV}_A[k, q] = W[k + q/2, q] − W[k − q/2, q], so every order in q is an exact ∂_x derivative.
+- With v = v^V_x and ε = ε^V:
+  - **the q⁰ coefficient of K^{VV}_A** = ∂_x(A₁/v²);
+  - **the q² coefficient of K^{VV}_A** = ∂_x[(A₃ − ⅛∂_x²A₁)/v² − A₁∂_x³ε/(12v³) + (1/24)∂_x²(A₁/v²)].
+
+**Check.** Pointwise against the exact Laurent coefficients, on the masked points of Phase 2
+Task F, using the exact two-variable series (`phase2a_series.py`): ≤ 8.0e−13 for the q⁰
+coefficient and ≤ 4.8e−12 for the q² coefficient, on all 34 development models (masked
+fraction ≤ 4.6%).
+
+**With the identified formulas** (§5.5, `results/formulas.md`, `results/formulas_epsV.md`):
+- A₁ = ½Δ v^V_x Ω_xy, so **the q⁰ coefficient of K^{VV}_A = ½∂_x(ΔΩ_xy/v^V_x)**.
+- A₃ is the fitted q³ coefficient of Im[F^{VV}_xy]: 24 terms in the (ε^C, Δ) form, 16 in the
+  (ε^V, Δ) form. Substituting it and A₁ into the bracket above gives the q² coefficient of
+  K^{VV}_A as a total ∂_x derivative.
+- Both coefficients are total ∂_x derivatives of functions that are singular where v^V_x = 0.
+  Since ε^V is periodic in k_x, v^V_x vanishes somewhere on every k_x cycle (Rolle), so no
+  statement about the Brillouin-zone integral follows from this form alone. The Fermi-surface
+  treatment is outside Phase 2.
+
+### 8.4 Limited LASSO retry (Task D)
+
+**Runs.** `phase2a_lasso.py` → `results/lasso_retry/<target>_<basis>_<path>.json`; development
+data only.
+- **Solver settings,** approved before any run: KKT tolerance 1e−7 (was 1e−9) and
+  max_sweeps = 1,000,000 (was 200,000). `discover_formula` is unchanged in code.
+- **Paths:** 61 points over 10 decades, and T005 (31 points over 5 decades). The T005 path is
+  exactly the first 31 points of the 61-point path (λ/λ_max = 10^(−i/6)), so it is the
+  61-point path truncated at λ/λ_max = 1e−5.
+- **ε^V libraries:** rank-tested with the same rules and preference, then frozen and committed
+  before fitting (`phase2a_epsv_library.py` → `results/library_rank_epsV.json`,
+  `library_frozen_epsV.json`, SHA-256 `08e4bacc…764d`, commit f20121a).
+  - n3_xy: 127 columns, 17 relations, 110 kept.
+  - n4_xx: 87 columns, 13 relations, 74 kept.
+  - These are the same numbers as in the ε^C basis.
+
+**Results:**
+
+| Target, basis | Full-OLS condition number | Reference support (OLS + pruning) | KKT failures (both paths) | Selected support, 61-point path | Contains the reference? | Held-out max (once, selected support ≠ reference) |
+|---|---|---|---|---|---|---|
+| q³ of Im[F_xy], (ε^C, Δ) | 5.9e5 | 24 | none (≤ 419,285 sweeps) | 73 (first acceptable at path point 43) | yes, 24 of 24 | 2.1e−13 |
+| q³ of Im[F_xy], (ε^V, Δ) | 7.0e5 | 16 | none (≤ 292,056 sweeps) | 54 (point 41) | yes, 16 of 16 | 2.6e−14 |
+| q⁴ of Re[F_xx], (ε^C, Δ) | 8.5e6 | 39 | none (≤ 902,534 sweeps) | none acceptable | — | — |
+| q⁴ of Re[F_xx], (ε^V, Δ) | 1.2e7 | 22 | none (≤ 464,006 sweeps) | 74, the whole library (point 58) | yes, 22 of 22 | 2.8e−12 |
+
+- On the T005 path no support is acceptable for any of the four (its supports are the first
+  31 points above).
+- **The LASSO coefficients themselves** never come close to the 1e−8 target: their best
+  validation error along each path is 7.8e−2 to 4.7e−1 (shrinkage). Only the OLS refits of
+  the large supports are accurate.
+
+**Reading:**
+- **The original failure was a convergence limit, not a data problem.** With the relaxed
+  settings, the KKT check passes at every point.
+- **The path never isolates the exact support.** It admits spurious terms before the last
+  true one, and acceptance at < 1e−8 then requires supersets of 54–74 terms (Figure 2). The
+  single OLS + pruning pass recovers the exact reference supports.
+- **The (ε^V, Δ) hypothesis is partly supported.** The true support is sparser (16 vs 24, and
+  22 vs 39 terms). The selected supersets are smaller (54 vs 73), and only the ε^V basis
+  reaches an acceptable support for the q⁴ coefficient of Re[F_xx]. But the condition
+  numbers are slightly larger (7.0e5 vs 5.9e5, and 1.2e7 vs 8.5e6), and in neither basis does
+  LASSO recover the exact support.
+
+**Figures** (`phase2a_figures.py` → `figures/`, PNG and PDF):
+- `library_size_condition`: kept library size and full-OLS condition number against the order
+  of q, for each component (source `results/fit_n<n>.json`). Condition numbers rise from about
+  1e2 at q⁰ to 5e8 at q⁴.
+- `lasso_path_n3_xy_im` and `lasso_path_n4_xx`: support size along the path for both bases,
+  with the reference sizes as lines. There are no KKT failures to mark. The T005 curves
+  coincide with the first 31 points.
+
+## 9. Methods paragraph for the midway report (facts with sources)
+
+- **Labels.** The intraband correlator F^{VV}_ij[k, q] (manuscript Eqs. (3), (4), midpoint
+  current) is a raw observable with two independent routes to its Taylor coefficients in q: a
+  finite-q polynomial interpolation, and an exact Rayleigh–Schrödinger series. They agree to
+  ≤ 2.5e−11 for orders ≤ 2 on H1–H6 (`label_checks.py`). Hermiticity, gauge invariance and
+  the order-zero identity F_ij = v^V_i v^V_j hold to ≤ 9e−16.
+- **Libraries.** Columns are generated by fixed rules from (energy factor) × (energy factor) ×
+  (tangent geometric blocks up to order 6, including the new rank-5 forms ReQ5 and ImQ5). For
+  q ∥ x there are 6–517 columns per target. A rank test on 34 development models removes exact
+  linear relations, which leaves 6–390 kept columns (`library_rank.py`). The relations are the
+  Λ̃ identity, the Λ antisymmetry, Leibniz relations for the rank-5 forms, and the two-band
+  identities Ω_xy² = 4det[g] and X = 0. The libraries are frozen with a hash and a commit
+  before any fit (`library_frozen.json`).
+- **Learning.** The collaborator's unchanged sparse pipeline (LASSO path plus OLS refit,
+  acceptance < 1e−8 per validation model) identifies the orders q⁰–q². At q³ and q⁴ the
+  libraries are ill-conditioned (full-OLS condition numbers 4e4 to 5e8, Figure 1). There the
+  default solver settings fail the KKT check, and relaxed settings converge but the path never
+  isolates the exact support (§8.4). Those orders therefore use full OLS with the
+  collaborator's `regress` plus one pruning pass (scaled weight < 1e−8 of the maximum).
+- **Coefficients.** All identified coefficients are fractions with denominators 2^a·3^b ≤ 768,
+  to ≤ 5.7e−11 (`results/formulas.md`). Δ^r control libraries put ≤ 1e−7 relative weight on
+  r ≠ 0, so energy homogeneity is rediscovered.
+- **Validation protocol.**
+  - Development: 34 models (22 S2 + 12 general two-band), split by Hamiltonian into 20
+    training and 14 validation models.
+  - Fresh held-out: 6 general two-band models (two small-gap, C = ±1), generated and committed
+    before evaluation and evaluated once at N = 256.
+  - Held-out errors: ≤ 2.4e−14 (orders q⁰–q²), ≤ 3.6e−14 (q³), ≤ 5.7e−11 (q⁴), the last at
+    the numerical floor set by conditioning (`fit_n<n>.json`).
+  - The assembled q² coefficient of the intraband Hall integrand matches the exact Laurent
+    coefficient pointwise to ≤ 7.5e−13 (`assemble.py`). Its closed form is a total ∂_x
+    derivative (§8.3).

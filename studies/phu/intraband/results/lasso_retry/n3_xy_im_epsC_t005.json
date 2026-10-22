@@ -1,0 +1,360 @@
+{
+ "target": "n3_xy_im",
+ "basis": "epsC",
+ "path": "t005",
+ "settings": {
+  "kkt_normalized_tolerance": 1e-07,
+  "max_sweeps": 1000000,
+  "polish_every": 5
+ },
+ "path_options": {
+  "lasso_points": 31,
+  "lasso_decades": 5
+ },
+ "columns": 110,
+ "full_ols_condition_number": 589405.9745315962,
+ "reference_support": [
+  "Delta*Delta | g_xx*dx_Omega_xy",
+  "Delta*Delta | g_xx*T_xxy",
+  "Delta*Delta | g_xy*T_xxx",
+  "Delta*dx_epsC | dxdx_Omega_xy",
+  "Delta*dx_epsC | dx_T_xxy",
+  "Delta*dx_epsC | dy_T_xxx",
+  "Delta*dx_epsC | g_xx*Omega_xy",
+  "Delta*dx_Delta | dxdx_Omega_xy",
+  "Delta*dx_Delta | dx_T_xxy",
+  "Delta*dx_Delta | dy_T_xxx",
+  "Delta*dx_Delta | g_xx*Omega_xy",
+  "Delta*dy_epsC | dx_T_xxx",
+  "Delta*dy_Delta | dx_T_xxx",
+  "Delta*dxdx_epsC | dx_Omega_xy",
+  "Delta*dxdx_Delta | dx_Omega_xy",
+  "Delta*dxdxdx_epsC | Omega_xy",
+  "Delta*dxdxdx_Delta | Omega_xy",
+  "dx_epsC*dx_Delta | dx_Omega_xy",
+  "dx_epsC*dy_Delta | T_xxx",
+  "dx_epsC*dxdx_Delta | Omega_xy",
+  "dx_Delta*dx_Delta | dx_Omega_xy",
+  "dx_Delta*dy_epsC | T_xxx",
+  "dx_Delta*dxdx_epsC | Omega_xy",
+  "dx_Delta*dxdx_Delta | Omega_xy"
+ ],
+ "reference_size": 24,
+ "reference_missing_from_library": [],
+ "points": [
+  {
+   "index": 0,
+   "lambda_over_max": 1.0,
+   "size": 0,
+   "converged": true,
+   "kkt": 0.0,
+   "sweeps": 0,
+   "validation": 1.0,
+   "seconds": 0.32915725000202656
+  },
+  {
+   "index": 1,
+   "lambda_over_max": 0.6812920690579612,
+   "size": 1,
+   "converged": true,
+   "kkt": 1.0804599128641305e-16,
+   "sweeps": 10,
+   "validation": 0.8626997443855797,
+   "seconds": 0.33218075000331737
+  },
+  {
+   "index": 2,
+   "lambda_over_max": 0.4641588833612779,
+   "size": 1,
+   "converged": true,
+   "kkt": 1.6206898692961957e-16,
+   "sweeps": 10,
+   "validation": 0.7876541200643009,
+   "seconds": 0.33501091701327823
+  },
+  {
+   "index": 3,
+   "lambda_over_max": 0.31622776601683794,
+   "size": 2,
+   "converged": true,
+   "kkt": 1.6206898692961957e-16,
+   "sweeps": 10,
+   "validation": 0.7436221588771467,
+   "seconds": 0.3377364579937421
+  },
+  {
+   "index": 4,
+   "lambda_over_max": 0.2154434690031884,
+   "size": 2,
+   "converged": true,
+   "kkt": 5.4022995643206525e-17,
+   "sweeps": 10,
+   "validation": 0.7074673132082584,
+   "seconds": 0.3405113749904558
+  },
+  {
+   "index": 5,
+   "lambda_over_max": 0.14677992676220694,
+   "size": 2,
+   "converged": true,
+   "kkt": 2.7011497821603263e-17,
+   "sweeps": 10,
+   "validation": 0.6848537774250449,
+   "seconds": 0.3433375419990625
+  },
+  {
+   "index": 6,
+   "lambda_over_max": 0.1,
+   "size": 2,
+   "converged": true,
+   "kkt": 4.051724673240489e-17,
+   "sweeps": 10,
+   "validation": 0.6704851775354381,
+   "seconds": 0.34623491700040177
+  },
+  {
+   "index": 7,
+   "lambda_over_max": 0.06812920690579612,
+   "size": 2,
+   "converged": true,
+   "kkt": 4.051724673240489e-17,
+   "sweeps": 10,
+   "validation": 0.6612110239955719,
+   "seconds": 0.3490969580016099
+  },
+  {
+   "index": 8,
+   "lambda_over_max": 0.046415888336127795,
+   "size": 2,
+   "converged": true,
+   "kkt": 3.376437227700408e-17,
+   "sweeps": 10,
+   "validation": 0.6551424379594613,
+   "seconds": 0.35192541699507274
+  },
+  {
+   "index": 9,
+   "lambda_over_max": 0.03162277660168379,
+   "size": 4,
+   "converged": true,
+   "kkt": 2.7011497821603263e-17,
+   "sweeps": 415,
+   "validation": 0.6505630057266707,
+   "seconds": 0.3982343329989817
+  },
+  {
+   "index": 10,
+   "lambda_over_max": 0.021544346900318832,
+   "size": 4,
+   "converged": true,
+   "kkt": 1.0129311683101222e-16,
+   "sweeps": 10,
+   "validation": 0.6482672734661196,
+   "seconds": 0.40123020799364895
+  },
+  {
+   "index": 11,
+   "lambda_over_max": 0.014677992676220698,
+   "size": 4,
+   "converged": true,
+   "kkt": 2.4816813623597996e-16,
+   "sweeps": 10,
+   "validation": 0.646780376135021,
+   "seconds": 0.4041932079999242
+  },
+  {
+   "index": 12,
+   "lambda_over_max": 0.01,
+   "size": 5,
+   "converged": true,
+   "kkt": 1.333692704941661e-16,
+   "sweeps": 10,
+   "validation": 0.6433812519061762,
+   "seconds": 0.40700308300438337
+  },
+  {
+   "index": 13,
+   "lambda_over_max": 0.006812920690579615,
+   "size": 6,
+   "converged": true,
+   "kkt": 7.166419901744167e-08,
+   "sweeps": 15,
+   "validation": 0.6459406429745981,
+   "seconds": 0.41066420800052583
+  },
+  {
+   "index": 14,
+   "lambda_over_max": 0.004641588833612777,
+   "size": 7,
+   "converged": true,
+   "kkt": 2.9037360158223505e-16,
+   "sweeps": 35,
+   "validation": 0.6314046582773256,
+   "seconds": 0.41637799999443814
+  },
+  {
+   "index": 15,
+   "lambda_over_max": 0.0031622776601683794,
+   "size": 9,
+   "converged": true,
+   "kkt": 2.350844419786409e-16,
+   "sweeps": 25,
+   "validation": 0.5838514494794924,
+   "seconds": 0.4208016670017969
+  },
+  {
+   "index": 16,
+   "lambda_over_max": 0.0021544346900318843,
+   "size": 11,
+   "converged": true,
+   "kkt": 2.0722883485011251e-16,
+   "sweeps": 75,
+   "validation": 0.5099271387100848,
+   "seconds": 0.4305862080072984
+  },
+  {
+   "index": 17,
+   "lambda_over_max": 0.0014677992676220691,
+   "size": 12,
+   "converged": true,
+   "kkt": 2.0279726098875573e-16,
+   "sweeps": 90,
+   "validation": 0.49705969694435104,
+   "seconds": 0.4426699170144275
+  },
+  {
+   "index": 18,
+   "lambda_over_max": 0.001,
+   "size": 13,
+   "converged": true,
+   "kkt": 2.726473061368079e-16,
+   "sweeps": 245,
+   "validation": 0.498830980835759,
+   "seconds": 0.4710685000172816
+  },
+  {
+   "index": 19,
+   "lambda_over_max": 0.0006812920690579615,
+   "size": 13,
+   "converged": true,
+   "kkt": 3.5473693623527407e-16,
+   "sweeps": 410,
+   "validation": 0.5001973491645489,
+   "seconds": 0.5180479169939645
+  },
+  {
+   "index": 20,
+   "lambda_over_max": 0.00046415888336127773,
+   "size": 15,
+   "converged": true,
+   "kkt": 4.612529794028854e-16,
+   "sweeps": 485,
+   "validation": 0.4906604271264806,
+   "seconds": 0.5755140830005985
+  },
+  {
+   "index": 21,
+   "lambda_over_max": 0.00031622776601683794,
+   "size": 18,
+   "converged": true,
+   "kkt": 3.4761476395809354e-16,
+   "sweeps": 1105,
+   "validation": 0.48437168295728084,
+   "seconds": 0.7016334169893526
+  },
+  {
+   "index": 22,
+   "lambda_over_max": 0.00021544346900318845,
+   "size": 20,
+   "converged": true,
+   "kkt": 6.041976148474831e-16,
+   "sweeps": 470,
+   "validation": 0.48639307622553496,
+   "seconds": 0.7552509999950416
+  },
+  {
+   "index": 23,
+   "lambda_over_max": 0.0001467799267622069,
+   "size": 21,
+   "converged": true,
+   "kkt": 3.0385297207719526e-16,
+   "sweeps": 8140,
+   "validation": 0.47738139946251373,
+   "seconds": 1.645691749989055
+  },
+  {
+   "index": 24,
+   "lambda_over_max": 0.0001,
+   "size": 22,
+   "converged": true,
+   "kkt": 2.865751097010721e-16,
+   "sweeps": 4230,
+   "validation": 0.4905030892132324,
+   "seconds": 2.106632917013485
+  },
+  {
+   "index": 25,
+   "lambda_over_max": 6.812920690579608e-05,
+   "size": 22,
+   "converged": true,
+   "kkt": 5.973787943524788e-16,
+   "sweeps": 4890,
+   "validation": 0.4878169014710473,
+   "seconds": 2.6369768750155345
+  },
+  {
+   "index": 26,
+   "lambda_over_max": 4.641588833612782e-05,
+   "size": 24,
+   "converged": true,
+   "kkt": 3.4861054915610674e-16,
+   "sweeps": 5920,
+   "validation": 0.4800387564170441,
+   "seconds": 3.281434333010111
+  },
+  {
+   "index": 27,
+   "lambda_over_max": 3.1622776601683795e-05,
+   "size": 25,
+   "converged": true,
+   "kkt": 3.974238076706349e-16,
+   "sweeps": 4745,
+   "validation": 0.4764623093687859,
+   "seconds": 3.809023875015555
+  },
+  {
+   "index": 28,
+   "lambda_over_max": 2.1544346900318823e-05,
+   "size": 28,
+   "converged": true,
+   "kkt": 9.997945189393956e-08,
+   "sweeps": 5310,
+   "validation": 0.468968167575555,
+   "seconds": 4.398173124995083
+  },
+  {
+   "index": 29,
+   "lambda_over_max": 1.4677992676220705e-05,
+   "size": 26,
+   "converged": true,
+   "kkt": 3.3695623530717405e-16,
+   "sweeps": 5455,
+   "validation": 0.46119604276348836,
+   "seconds": 4.997420375002548
+  },
+  {
+   "index": 30,
+   "lambda_over_max": 1e-05,
+   "size": 30,
+   "converged": true,
+   "kkt": 9.875100790265998e-08,
+   "sweeps": 8825,
+   "validation": 0.45304959324313043,
+   "seconds": 5.960464833013248
+  }
+ ],
+ "status": "completed",
+ "library_sha256": "931d8ecbcc1355d912534db87f4dce6d1b3d2cddcae7859bf949cfe28f15cb23",
+ "selected_support": null,
+ "seconds": 6.3300156249897555
+}
