@@ -31,3 +31,6 @@ logs `results/log_fit_*.txt`; `formulas.py` → `results/formulas.md`. Held-out 
 Task D: `assemble.py` → `results/assembly_check.json` (log `results/log_assembly.txt`): σ^{intra}_ij
 from 1/q to q² assembled from the frozen C1–C3 with exact directional derivatives, against the exact
 Kubo integrand (`integrand_laurent`); `assembly_error_location.py` → `results/assembly_error_location.json`.
+
+Held-out (once): `heldout_eval.py` → `results/heldout.json` (log `results/log_heldout.txt`), PHU_W1–W6
+at N = 64, after the C1–C4 predictors and the assembly were committed (df0e3a1).
