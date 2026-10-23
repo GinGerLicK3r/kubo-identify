@@ -34,3 +34,8 @@ Kubo integrand (`integrand_laurent`); `assembly_error_location.py` → `results/
 
 Held-out (once): `heldout_eval.py` → `results/heldout.json` (log `results/log_heldout.txt`), PHU_W1–W6
 at N = 64, after the C1–C4 predictors and the assembly were committed (df0e3a1).
+
+Two-band check: `two_band_check.py` → `results/two_band_check.json` (general C1–C4 on PHU_N1–N4;
+symbolic conversion to the uncentred q ∥ x coefficients and comparison with the Phase 2 formulas,
+reduced with the Phase 2 rank-test relations); `two_band_identities.py` → `results/two_band_identities.json`
+(each difference written exactly through named two-band identities, each identity verified on n = 2, 3, 4).

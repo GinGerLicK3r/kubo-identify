@@ -1,0 +1,414 @@
+{
+ "numeric_general_on_two_band": {
+  "PHU_N1": {
+   "C1": 1.0960926323115472e-15,
+   "C2": 3.4128041293796128e-15,
+   "C3": 2.8610811187708393e-15,
+   "C4": 4.3605148897397795e-15
+  },
+  "PHU_N2": {
+   "C1": 1.0666256361254086e-15,
+   "C2": 6.606998038933002e-15,
+   "C3": 2.879341121155199e-15,
+   "C4": 7.813333414455237e-15
+  },
+  "PHU_N3": {
+   "C1": 1.1092150441484172e-15,
+   "C2": 6.275523869112312e-15,
+   "C3": 3.1764685414616113e-15,
+   "C4": 1.77490798909928e-14
+  },
+  "PHU_N4": {
+   "C1": 1.277039169219106e-15,
+   "C2": 4.864842508086943e-15,
+   "C3": 3.680778321583157e-15,
+   "C4": 3.3798364276188505e-14
+  }
+ },
+ "symbolic": {
+  "n0_xx": {
+   "terms_general": 3,
+   "terms_phase2": 3,
+   "difference_terms": 0,
+   "atoms_outside_phase2_library": [],
+   "after_reduction_terms": 0,
+   "relations_used": []
+  },
+  "n0_xy": {
+   "terms_general": 4,
+   "terms_phase2": 4,
+   "difference_terms": 0,
+   "atoms_outside_phase2_library": [],
+   "after_reduction_terms": 0,
+   "relations_used": []
+  },
+  "n0_xy_im": {
+   "terms_general": 0,
+   "terms_phase2": 0,
+   "difference_terms": 0,
+   "atoms_outside_phase2_library": [],
+   "after_reduction_terms": 0,
+   "relations_used": []
+  },
+  "n0_yy": {
+   "terms_general": 3,
+   "terms_phase2": 3,
+   "difference_terms": 0,
+   "atoms_outside_phase2_library": [],
+   "after_reduction_terms": 0,
+   "relations_used": []
+  },
+  "n1_xx": {
+   "terms_general": 4,
+   "terms_phase2": 4,
+   "difference_terms": 0,
+   "atoms_outside_phase2_library": [],
+   "after_reduction_terms": 0,
+   "relations_used": []
+  },
+  "n1_xy": {
+   "terms_general": 8,
+   "terms_phase2": 8,
+   "difference_terms": 0,
+   "atoms_outside_phase2_library": [],
+   "after_reduction_terms": 0,
+   "relations_used": []
+  },
+  "n1_xy_im": {
+   "terms_general": 2,
+   "terms_phase2": 2,
+   "difference_terms": 0,
+   "atoms_outside_phase2_library": [],
+   "after_reduction_terms": 0,
+   "relations_used": []
+  },
+  "n1_yy": {
+   "terms_general": 4,
+   "terms_phase2": 4,
+   "difference_terms": 0,
+   "atoms_outside_phase2_library": [],
+   "after_reduction_terms": 0,
+   "relations_used": []
+  },
+  "n2_xx": {
+   "terms_general": 12,
+   "terms_phase2": 12,
+   "difference_terms": 0,
+   "atoms_outside_phase2_library": [],
+   "after_reduction_terms": 0,
+   "relations_used": []
+  },
+  "n2_xy": {
+   "terms_general": 22,
+   "terms_phase2": 22,
+   "difference_terms": 0,
+   "atoms_outside_phase2_library": [],
+   "after_reduction_terms": 0,
+   "relations_used": []
+  },
+  "n2_xy_im": {
+   "terms_general": 6,
+   "terms_phase2": 6,
+   "difference_terms": 0,
+   "atoms_outside_phase2_library": [],
+   "after_reduction_terms": 0,
+   "relations_used": []
+  },
+  "n2_yy": {
+   "terms_general": 15,
+   "terms_phase2": 16,
+   "difference_terms": 3,
+   "atoms_outside_phase2_library": [],
+   "after_reduction_terms": 0,
+   "relations_used": [
+    "\u03a9_xy \u03a9_xy \u0394 \u0394"
+   ],
+   "difference_numeric_two_band": 1.1084635622879382e-15
+  },
+  "n3_xx": {
+   "terms_general": 19,
+   "terms_phase2": 19,
+   "difference_terms": 0,
+   "atoms_outside_phase2_library": [],
+   "after_reduction_terms": 0,
+   "relations_used": []
+  },
+  "n3_xy": {
+   "terms_general": 44,
+   "terms_phase2": 44,
+   "difference_terms": 0,
+   "atoms_outside_phase2_library": [],
+   "after_reduction_terms": 0,
+   "relations_used": []
+  },
+  "n3_xy_im": {
+   "terms_general": 22,
+   "terms_phase2": 24,
+   "difference_terms": 4,
+   "atoms_outside_phase2_library": [],
+   "after_reduction_terms": 0,
+   "relations_used": [
+    "\u03a9_xy \u2202_x g_xx \u0394 \u0394"
+   ],
+   "difference_numeric_two_band": 2.1671998041282612e-16
+  },
+  "n3_yy": {
+   "terms_general": 29,
+   "terms_phase2": 32,
+   "difference_terms": 7,
+   "atoms_outside_phase2_library": [],
+   "after_reduction_terms": 0,
+   "relations_used": [
+    "\u03a9_xy \u2202_x \u03a9_xy \u0394 \u0394",
+    "\u03a9_xy \u03a9_xy \u0394 \u2202_x \u0394"
+   ],
+   "difference_numeric_two_band": 7.955367180889542e-16
+  },
+  "n4_xx": {
+   "terms_general": 39,
+   "terms_phase2": 39,
+   "difference_terms": 0,
+   "atoms_outside_phase2_library": [],
+   "after_reduction_terms": 0,
+   "relations_used": []
+  },
+  "n4_xy": {
+   "terms_general": 94,
+   "terms_phase2": 90,
+   "difference_terms": 4,
+   "atoms_outside_phase2_library": [],
+   "after_reduction_terms": 0,
+   "relations_used": [
+    "\u03a9_xy T_xxx \u0394 \u2202_x \u03b5^C"
+   ],
+   "difference_numeric_two_band": 7.708111300192835e-18
+  },
+  "n4_xy_im": {
+   "terms_general": 51,
+   "terms_phase2": 53,
+   "difference_terms": 8,
+   "atoms_outside_phase2_library": [],
+   "after_reduction_terms": 0,
+   "relations_used": [
+    "\u03a9_xy \u2202_x g_xx \u0394 \u2202_x \u0394",
+    "\u03a9_xy \u2202_x g_xx \u0394 \u2202_x \u03b5^C"
+   ],
+   "difference_numeric_two_band": 2.007254573713559e-17
+  },
+  "n4_yy": {
+   "terms_general": 75,
+   "terms_phase2": 76,
+   "difference_terms": 26,
+   "atoms_outside_phase2_library": [],
+   "after_reduction_terms": 0,
+   "relations_used": [
+    "\u03a9_xy \u03a9_xy g_xx \u0394 \u0394",
+    "\u03a9_xy T_xxx \u0394 \u2202_y \u03b5^C",
+    "\u2202_x \u03a9_xy \u2202_x \u03a9_xy \u0394 \u0394",
+    "\u03a9_xy \u2202_x \u03a9_xy \u0394 \u2202_x \u0394",
+    "\u03a9_xy \u03a9_xy \u2202_x \u0394 \u2202_x \u0394",
+    "\u03a9_xy \u03a9_xy \u0394 \u2202_x\u2202_x \u0394"
+   ],
+   "difference_numeric_two_band": 3.57749023811788e-15
+  }
+ },
+ "relations_used": {
+  "\u03a9_xy \u03a9_xy \u0394 \u0394": {
+   "library": "n2_yy",
+   "equals": {
+    "g_xx g_yy \u0394 \u0394": "4",
+    "g_xy g_xy \u0394 \u0394": "-4"
+   },
+   "violation_two_band": 1.1667292649740864e-15,
+   "violation_n3_n4": 0.9447672385480033,
+   "kind": "two-band identity",
+   "targets": [
+    "n2_yy"
+   ],
+   "matches": "1 x \u0394 \u0394 x d_x^0(Omega_xy^2 - 4 det[g])"
+  },
+  "\u03a9_xy \u2202_x g_xx \u0394 \u0394": {
+   "library": "n3_xy",
+   "equals": {
+    "\u2202_x \u03a9_xy g_xx \u0394 \u0394": "4/3",
+    "T_xxy g_xx \u0394 \u0394": "4",
+    "T_xxx g_xy \u0394 \u0394": "-4"
+   },
+   "violation_two_band": 8.418824656001257e-16,
+   "violation_n3_n4": 0.8497156782733936,
+   "kind": "two-band identity",
+   "targets": [
+    "n3_xy_im"
+   ],
+   "matches": "1 x \u0394 \u0394 x d_x^0(16 X)"
+  },
+  "\u03a9_xy \u2202_x \u03a9_xy \u0394 \u0394": {
+   "library": "n3_yy",
+   "equals": {
+    "g_xx \u2202_x g_yy \u0394 \u0394": "2",
+    "g_xy \u2202_x g_xy \u0394 \u0394": "-4",
+    "\u2202_x g_xx g_yy \u0394 \u0394": "2"
+   },
+   "violation_two_band": 3.6273445849741856e-15,
+   "violation_n3_n4": 0.8223601979976127,
+   "kind": "two-band identity",
+   "targets": [
+    "n3_yy"
+   ],
+   "matches": "1/2 x \u0394 \u0394 x d_x^1(Omega_xy^2 - 4 det[g])"
+  },
+  "\u03a9_xy \u03a9_xy \u0394 \u2202_x \u0394": {
+   "library": "n3_yy",
+   "equals": {
+    "g_xx g_yy \u0394 \u2202_x \u0394": "4",
+    "g_xy g_xy \u0394 \u2202_x \u0394": "-4"
+   },
+   "violation_two_band": 1.1218047720716512e-15,
+   "violation_n3_n4": 0.9300498012847729,
+   "kind": "two-band identity",
+   "targets": [
+    "n3_yy"
+   ],
+   "matches": "1 x \u0394 \u2202_x \u0394 x d_x^0(Omega_xy^2 - 4 det[g])"
+  },
+  "\u03a9_xy T_xxx \u0394 \u2202_x \u03b5^C": {
+   "library": "n4_xy",
+   "equals": {
+    "g_xx \u2202_x g_xy \u0394 \u2202_x \u03b5^C": "-2",
+    "g_xx \u2202_y g_xx \u0394 \u2202_x \u03b5^C": "1",
+    "\u2202_x g_xx g_xy \u0394 \u2202_x \u03b5^C": "1"
+   },
+   "violation_two_band": 4.3914695575918114e-14,
+   "violation_n3_n4": 0.2802391694667375,
+   "kind": "two-band identity",
+   "targets": [
+    "n4_xy"
+   ],
+   "matches": "combination (see equals); not a single named identity times energy factors"
+  },
+  "\u03a9_xy \u2202_x g_xx \u0394 \u2202_x \u0394": {
+   "library": "n4_xy",
+   "equals": {
+    "\u2202_x \u03a9_xy g_xx \u0394 \u2202_x \u0394": "4/3",
+    "T_xxy g_xx \u0394 \u2202_x \u0394": "4",
+    "T_xxx g_xy \u0394 \u2202_x \u0394": "-4"
+   },
+   "violation_two_band": 8.041349424700653e-16,
+   "violation_n3_n4": 0.8478694795830439,
+   "kind": "two-band identity",
+   "targets": [
+    "n4_xy_im"
+   ],
+   "matches": "1 x \u0394 \u2202_x \u0394 x d_x^0(16 X)"
+  },
+  "\u03a9_xy \u2202_x g_xx \u0394 \u2202_x \u03b5^C": {
+   "library": "n4_xy",
+   "equals": {
+    "\u2202_x \u03a9_xy g_xx \u0394 \u2202_x \u03b5^C": "4/3",
+    "T_xxy g_xx \u0394 \u2202_x \u03b5^C": "4",
+    "T_xxx g_xy \u0394 \u2202_x \u03b5^C": "-4"
+   },
+   "violation_two_band": 6.2665118033502e-16,
+   "violation_n3_n4": 0.9158283883207328,
+   "kind": "two-band identity",
+   "targets": [
+    "n4_xy_im"
+   ],
+   "matches": "1 x \u0394 \u2202_x \u03b5^C x d_x^0(16 X)"
+  },
+  "\u03a9_xy \u03a9_xy g_xx \u0394 \u0394": {
+   "library": "n4_yy",
+   "equals": {
+    "\u03a9_xy \u2202_x\u2202_x \u03a9_xy \u0394 \u0394": "-1/12",
+    "\u03a9_xy \u2202_x T_xxy \u0394 \u0394": "1/2",
+    "\u03a9_xy \u2202_y T_xxx \u0394 \u0394": "-1/2",
+    "\u2202_x g_xx \u2202_x g_yy \u0394 \u0394": "1/2",
+    "\u2202_y g_xx \u2202_x g_xy \u0394 \u0394": "-1",
+    "\u2202_y g_xx \u2202_y g_xx \u0394 \u0394": "1/2"
+   },
+   "violation_two_band": 6.53386785018866e-15,
+   "violation_n3_n4": 1.2214878064188335,
+   "kind": "two-band identity",
+   "targets": [
+    "n4_yy"
+   ],
+   "matches": "combination (see equals); not a single named identity times energy factors"
+  },
+  "\u03a9_xy T_xxx \u0394 \u2202_y \u03b5^C": {
+   "library": "n4_yy",
+   "equals": {
+    "g_xx \u2202_x g_xy \u0394 \u2202_y \u03b5^C": "-2",
+    "g_xx \u2202_y g_xx \u0394 \u2202_y \u03b5^C": "1",
+    "\u2202_x g_xx g_xy \u0394 \u2202_y \u03b5^C": "1"
+   },
+   "violation_two_band": 2.6583403779592318e-14,
+   "violation_n3_n4": 0.2365574272978967,
+   "kind": "two-band identity",
+   "targets": [
+    "n4_yy"
+   ],
+   "matches": "combination (see equals); not a single named identity times energy factors"
+  },
+  "\u2202_x \u03a9_xy \u2202_x \u03a9_xy \u0394 \u0394": {
+   "library": "n4_yy",
+   "equals": {
+    "g_xx \u2202_x\u2202_x g_yy \u0394 \u0394": "2",
+    "g_xy \u2202_x\u2202_x g_xy \u0394 \u0394": "-4",
+    "\u2202_x\u2202_x g_xx g_yy \u0394 \u0394": "2",
+    "\u03a9_xy \u2202_x\u2202_x \u03a9_xy \u0394 \u0394": "-1",
+    "\u2202_x g_xx \u2202_x g_yy \u0394 \u0394": "4",
+    "\u2202_x g_xy \u2202_x g_xy \u0394 \u0394": "-4"
+   },
+   "violation_two_band": 3.111351193208575e-14,
+   "violation_n3_n4": 1.339216839278156,
+   "kind": "two-band identity",
+   "targets": [
+    "n4_yy"
+   ],
+   "matches": "1/2 x \u0394 \u0394 x d_x^2(Omega_xy^2 - 4 det[g])"
+  },
+  "\u03a9_xy \u2202_x \u03a9_xy \u0394 \u2202_x \u0394": {
+   "library": "n4_yy",
+   "equals": {
+    "g_xx \u2202_x g_yy \u0394 \u2202_x \u0394": "2",
+    "g_xy \u2202_x g_xy \u0394 \u2202_x \u0394": "-4",
+    "\u2202_x g_xx g_yy \u0394 \u2202_x \u0394": "2"
+   },
+   "violation_two_band": 2.636223478172439e-15,
+   "violation_n3_n4": 0.7378399511431275,
+   "kind": "two-band identity",
+   "targets": [
+    "n4_yy"
+   ],
+   "matches": "1/2 x \u0394 \u2202_x \u0394 x d_x^1(Omega_xy^2 - 4 det[g])"
+  },
+  "\u03a9_xy \u03a9_xy \u2202_x \u0394 \u2202_x \u0394": {
+   "library": "n4_yy",
+   "equals": {
+    "g_xx g_yy \u2202_x \u0394 \u2202_x \u0394": "4",
+    "g_xy g_xy \u2202_x \u0394 \u2202_x \u0394": "-4"
+   },
+   "violation_two_band": 1.6348397503835515e-15,
+   "violation_n3_n4": 0.7977287609727901,
+   "kind": "two-band identity",
+   "targets": [
+    "n4_yy"
+   ],
+   "matches": "1 x \u2202_x \u0394 \u2202_x \u0394 x d_x^0(Omega_xy^2 - 4 det[g])"
+  },
+  "\u03a9_xy \u03a9_xy \u0394 \u2202_x\u2202_x \u0394": {
+   "library": "n4_yy",
+   "equals": {
+    "g_xx g_yy \u0394 \u2202_x\u2202_x \u0394": "4",
+    "g_xy g_xy \u0394 \u2202_x\u2202_x \u0394": "-4"
+   },
+   "violation_two_band": 8.79527738018073e-16,
+   "violation_n3_n4": 0.9905900282066735,
+   "kind": "two-band identity",
+   "targets": [
+    "n4_yy"
+   ],
+   "matches": "1 x \u0394 \u2202_x\u2202_x \u0394 x d_x^0(Omega_xy^2 - 4 det[g])"
+  }
+ }
+}
