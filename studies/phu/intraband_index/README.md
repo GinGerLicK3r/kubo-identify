@@ -39,3 +39,6 @@ Two-band check: `two_band_check.py` → `results/two_band_check.json` (general C
 symbolic conversion to the uncentred q ∥ x coefficients and comparison with the Phase 2 formulas,
 reduced with the Phase 2 rank-test relations); `two_band_identities.py` → `results/two_band_identities.json`
 (each difference written exactly through named two-band identities, each identity verified on n = 2, 3, 4).
+
+Write-up support: `two_band_index_form.py` → `results/two_band_index_form.json` (index-form two-band
+factorization identity and the C2 rewrite). Write-up: `docs/results/phu_phase2b.md`.
