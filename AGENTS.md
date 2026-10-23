@@ -1,3 +1,25 @@
+## Authorized higher electric-field-order optical pilot — 2026-10-22
+
+Completed E3_E5_CALIBRATION_PASS_READY_FOR_REVIEW: 10 tests and 357 pilot checks
+passed, including 48 independent finite-field Floquet solves. Worst extrapolated
+pointwise discrepancies: E3 1.325622145786693e-6, E5 3.7206935882166344e-6;
+worst E5 BZ 32-to-64 change about 0.128%. No geometric formula was fitted.
+Task use 6.312881000107154 s; cumulative 1143.0526202003075/1200 s, remaining
+56.9473797996925 s. Preserve all evidence and reuse this completed pilot.
+The task is closed for review; unused budget does not authorize a next task.
+
+The user requested higher electric-field order and explicitly selected third-
+and fifth-harmonic optical current. QGEOM_EFIELD35_PILOT_20261022 is the new
+bounded calibration on research/high-order-optical-current-2026-10-22. Read its
+inbox, frozen config, docs/HIGH_ORDER_OPTICAL_CURRENT.md and current_harmonic_task.
+Use the existing accounted runner: task 60 s, command 25 s, two CPU threads,
+one numerical worker, unchanged project ceiling 1200 s (entry 1136.7397392002003).
+Include complete Peierls Hamiltonian/current contacts through E5; run only the
+fixed algebraic, BZ and independent finite-field Floquet checks. One diagnosed
+implementation repair, no gate changes. No old experiment rerun, regression,
+neural training, disorder/DC extension or push. Preserve every earlier result,
+failure, source and scientific review state. Return the packet and stop.
+
 ## Authorized hybrid-method implementation and comparison — 2026-10-22
 
 Completed COMPARISON_COMPLETE_READY_FOR_REVIEW: 14 focused tests, 128 pilot

@@ -1,0 +1,40 @@
+[
+  {
+    "task_id": "QGEOM_EFIELD35_PILOT_20261022",
+    "attempt_id": "tests-01",
+    "command_id": "5d9e4aebd0484a6ab68e3decf6bc843c",
+    "command": "C:\\Users\\goose\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -B scripts/check_harmonic_current.py",
+    "start_utc": "2026-10-23T03:50:26.383509+00:00",
+    "end_utc": "2026-10-23T03:50:28.209952+00:00",
+    "elapsed_seconds": "1.81835980003234",
+    "status": "PASSED",
+    "repair_cycle": "0",
+    "threads": "2",
+    "workers": "1",
+    "peak_memory_bytes": "60243968",
+    "task_cumulative_seconds": "1.81835980003234",
+    "project_cumulative_seconds": "1138.5580990002327",
+    "ai_usage_value": "",
+    "ai_usage_unit": "",
+    "notes": "{\"error\": null, \"returncode\": 0, \"timeout_seconds\": 20.0, \"memory_limit\": \"advisory\"}"
+  },
+  {
+    "task_id": "QGEOM_EFIELD35_PILOT_20261022",
+    "attempt_id": "pilot-01",
+    "command_id": "e74b2092df5d4789960d0f5b41267e11",
+    "command": "C:\\Users\\goose\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -B scripts/run_harmonic_pilot.py",
+    "start_utc": "2026-10-23T03:50:32.332918+00:00",
+    "end_utc": "2026-10-23T03:50:36.836347+00:00",
+    "elapsed_seconds": "4.494521200074814",
+    "status": "PASSED",
+    "repair_cycle": "0",
+    "threads": "2",
+    "workers": "1",
+    "peak_memory_bytes": "93163520",
+    "task_cumulative_seconds": "6.312881000107154",
+    "project_cumulative_seconds": "1143.0526202003075",
+    "ai_usage_value": "",
+    "ai_usage_unit": "",
+    "notes": "{\"error\": null, \"returncode\": 0, \"timeout_seconds\": 25.0, \"memory_limit\": \"advisory\"}"
+  }
+]

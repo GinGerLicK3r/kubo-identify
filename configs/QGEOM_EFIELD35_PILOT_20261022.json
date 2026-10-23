@@ -1,0 +1,258 @@
+{
+  "task_id": "QGEOM_EFIELD35_PILOT_20261022",
+  "version": "1.0",
+  "models": [
+    {
+      "id": "F1_inversion",
+      "constant": [
+        0,
+        0,
+        0,
+        1.7
+      ],
+      "inversion": true,
+      "terms": [
+        {
+          "harmonic": 1,
+          "cos": [
+            0.08,
+            0,
+            0,
+            0.25
+          ],
+          "sin": [
+            0,
+            0.55,
+            0.21,
+            0
+          ]
+        },
+        {
+          "harmonic": 2,
+          "cos": [
+            0,
+            0,
+            0,
+            0.08
+          ],
+          "sin": [
+            0,
+            0.13,
+            0,
+            0
+          ]
+        },
+        {
+          "harmonic": 3,
+          "cos": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sin": [
+            0,
+            0,
+            -0.07,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F2_broken",
+      "constant": [
+        0,
+        0.1,
+        0,
+        1.9
+      ],
+      "inversion": false,
+      "terms": [
+        {
+          "harmonic": 1,
+          "cos": [
+            0,
+            0.4,
+            0,
+            0.2
+          ],
+          "sin": [
+            0.07,
+            0,
+            0.35,
+            0
+          ]
+        },
+        {
+          "harmonic": 2,
+          "cos": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sin": [
+            0,
+            0.2,
+            0,
+            0.1
+          ]
+        },
+        {
+          "harmonic": 3,
+          "cos": [
+            0,
+            0,
+            0.11,
+            0
+          ],
+          "sin": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F3_higher_hopping",
+      "constant": [
+        0,
+        0,
+        0,
+        2.1
+      ],
+      "inversion": false,
+      "terms": [
+        {
+          "harmonic": 1,
+          "cos": [
+            0,
+            0,
+            0.3,
+            0.28
+          ],
+          "sin": [
+            0,
+            0.45,
+            0,
+            0
+          ]
+        },
+        {
+          "harmonic": 2,
+          "cos": [
+            0.05,
+            0.12,
+            0,
+            0
+          ],
+          "sin": [
+            0,
+            0,
+            0.08,
+            0
+          ]
+        },
+        {
+          "harmonic": 3,
+          "cos": [
+            0,
+            0,
+            0,
+            -0.09
+          ],
+          "sin": [
+            0,
+            0.07,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "frequencies": [
+    0.22,
+    0.31
+  ],
+  "anchors": [
+    0.37,
+    -0.83
+  ],
+  "max_order": 5,
+  "reported_harmonics": [
+    1,
+    3,
+    5
+  ],
+  "bz_grids": [
+    32,
+    64
+  ],
+  "amplitudes": [
+    0.06,
+    0.04,
+    0.02
+  ],
+  "floquet": {
+    "cutoff": 7,
+    "time_samples": 128,
+    "refined_cutoff": 9,
+    "refined_time_samples": 192
+  },
+  "limits": {
+    "task_seconds": 60,
+    "command_seconds": 25,
+    "project_seconds": 1200,
+    "threads": 2,
+    "workers": 1
+  },
+  "conventions": {
+    "coupling": "H(k+A); complete 1D co-located two-component model",
+    "current": "-dH/dk",
+    "A": "a exp(-iwt)+a* exp(iwt)",
+    "E_plus": "i*w*a",
+    "occupation": "one fully occupied band, T=0, adiabatic clean preparation",
+    "units": "abs(e)=hbar=lattice_spacing=1; spin multiplicity=1",
+    "bz_measure": "dk/(2*pi)",
+    "scope": "leading nth harmonic at degree n; not mixed-frequency susceptibilities"
+  },
+  "gates": {
+    "equation": 1e-10,
+    "trace": 1e-10,
+    "purity": 1e-09,
+    "lehmann_absolute": 1e-10,
+    "unitary_relative": 1e-09,
+    "unitary_absolute": 1e-10,
+    "floquet_eigen": 1e-11,
+    "floquet_norm": 1e-07,
+    "floquet_edge": 1e-10,
+    "floquet_relative": {
+      "1": 2e-05,
+      "3": 0.0002,
+      "5": 0.002
+    },
+    "floquet_absolute": 2e-07,
+    "refinement_relative": 0.0001,
+    "refinement_absolute": 2e-07,
+    "bz_relative": 0.002,
+    "bz_absolute": 1e-07,
+    "inversion_even": 1e-09,
+    "static_current": 1e-09,
+    "nonzero_conductivity": 1e-07
+  },
+  "extrapolation": "quadratic in a^2 using exactly three fixed amplitudes; no amplitude tuning",
+  "information_regime": "construction-informed response calibration, no fitted geometric identity",
+  "existing_evidence": "prior order-two finite-sample and q-expansion results preserved; no existing E3/E5 pilot",
+  "scope_exclusions": [
+    "DC",
+    "disorder",
+    "mixed-frequency Kerr",
+    "strong-field pulse HHG",
+    "regression training",
+    "new geometry discovery"
+  ]
+}

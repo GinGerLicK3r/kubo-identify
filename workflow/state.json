@@ -1,6 +1,6 @@
 {
   "project": "CMU10749_quantum_geometric_formula_discovery",
-  "state_version": 90,
+  "state_version": 92,
   "created_date": "2026-10-14",
   "scientific_status": "NONZERO_FINITE_SAMPLE_CALIBRATION_PASS",
   "active_task_id": "QGEOM_NLOM_T001R",
@@ -48,7 +48,8 @@
     "QGEOM_BASELINE_NLOM_T001",
     "QGEOM_NLOM_T001R",
     "QGEOM_PHU_REPRO_20261022",
-    "QGEOM_HYBRID_Q1_PILOT_20261022"
+    "QGEOM_HYBRID_Q1_PILOT_20261022",
+    "QGEOM_EFIELD35_PILOT_20261022"
   ],
   "accepted_checkpoints": [
     1,
@@ -59,7 +60,7 @@
   "latest_return_path": "workflow/outbox/QGEOM_NLOM_T001R/report.md",
   "repository_version_or_hash": "sha256:4357e9470a9babf9c203e012f46ec24fb7a2967cf554a2ce19219b3ce94926d0",
   "source_brief_sha256": "7f8194975b9cc940d9ae9512bc39a0ada2d2e04f939a33a8941ce7007efda671",
-  "cumulative_numerical_subprocess_seconds": 1136.7397392002003,
+  "cumulative_numerical_subprocess_seconds": 1143.0526202003075,
   "per_task_consumption": {
     "CP1_T001": {
       "numerical_subprocess_seconds": 15.985624800047436,
@@ -781,6 +782,16 @@
       "passed_unit_tests": 14,
       "passed_pilot_checks": 128,
       "passed_outcome_gates": 4
+    },
+    "QGEOM_EFIELD35_PILOT_20261022": {
+      "status": "E3_E5_CALIBRATION_PASS_READY_FOR_REVIEW",
+      "numerical_subprocess_seconds": 6.312881000107154,
+      "task_limit_seconds": 60,
+      "command_limit_seconds": 25,
+      "repair_cycles_consumed": 0,
+      "test_commands": 2,
+      "closed_for_review": true,
+      "no_further_execution_authorized": true
     }
   },
   "unreconciled_runs": [],
@@ -5720,8 +5731,8 @@
     "github_branch": "feature/two-band-workflow",
     "scientific_acceptance_changed": false
   },
-  "remaining_project_seconds": 63.26026079979965,
-  "remaining_numerical_subprocess_seconds": 63.26026079979965,
+  "remaining_project_seconds": 56.9473797996925,
+  "remaining_numerical_subprocess_seconds": 56.9473797996925,
   "maintenance_return_path": "workflow/outbox/QGEOM_FRAMEWORK_REORG_return.zip",
   "current_calibration_task": {
     "task_id": "XIANG_FF_T001",
@@ -9778,5 +9789,23 @@
     },
     "extrapolation_validated": false,
     "fresh_geometry_claim": false
+  },
+  "current_harmonic_task": {
+    "task_id": "QGEOM_EFIELD35_PILOT_20261022",
+    "status": "E3_E5_CALIBRATION_PASS_READY_FOR_REVIEW",
+    "user_request": "lets do electric field order, go high order",
+    "user_selected_response": "Third- and fifth-harmonic optical current (recommended)",
+    "task_limit_seconds": 60,
+    "command_limit_seconds": 25,
+    "config_sha256": "b7014f38c173f4a7f31f1ac1b630490359473f1d801068bab7403c7973def7e8",
+    "starting_cumulative_seconds": 1136.7397392002003,
+    "previous_active_task": "QGEOM_NLOM_T001R",
+    "accepted_by_advisor": false,
+    "branch": "research/high-order-optical-current-2026-10-22",
+    "closed_for_review": true,
+    "scientific_seconds": 6.312881000107154,
+    "report_path": "workflow/outbox/QGEOM_EFIELD35_PILOT_20261022/report.md",
+    "return_path": "workflow/outbox/QGEOM_EFIELD35_PILOT_20261022_return.zip",
+    "learned_geometric_formula": false
   }
 }
