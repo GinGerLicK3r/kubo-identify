@@ -1,0 +1,40 @@
+[
+  {
+    "task_id": "QGEOM_FLAT_E5_DISCOVERY_20261023",
+    "attempt_id": "tests-01",
+    "command_id": "fde51295d8594afc9aa3b63fbf5fb8fe",
+    "command": "C:\\Users\\goose\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -B scripts/check_flat_optical.py",
+    "start_utc": "2026-10-23T04:32:53.515950+00:00",
+    "end_utc": "2026-10-23T04:32:54.355441+00:00",
+    "elapsed_seconds": "0.8332106999587268",
+    "status": "PASSED",
+    "repair_cycle": "0",
+    "threads": "2",
+    "workers": "1",
+    "peak_memory_bytes": "35721216",
+    "task_cumulative_seconds": "0.8332106999587268",
+    "project_cumulative_seconds": "1143.8858309002662",
+    "ai_usage_value": "",
+    "ai_usage_unit": "",
+    "notes": "{\"error\": null, \"returncode\": 0, \"timeout_seconds\": 10.0, \"memory_limit\": \"advisory\"}"
+  },
+  {
+    "task_id": "QGEOM_FLAT_E5_DISCOVERY_20261023",
+    "attempt_id": "pilot-01",
+    "command_id": "d3856a1f1e3641f5a99a6e503fc25988",
+    "command": "C:\\Users\\goose\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -B scripts/run_flat_optical.py",
+    "start_utc": "2026-10-23T04:32:58.915668+00:00",
+    "end_utc": "2026-10-23T04:33:02.751469+00:00",
+    "elapsed_seconds": "3.8290032000513747",
+    "status": "PASSED",
+    "repair_cycle": "0",
+    "threads": "2",
+    "workers": "1",
+    "peak_memory_bytes": "83365888",
+    "task_cumulative_seconds": "4.6622139000101015",
+    "project_cumulative_seconds": "1147.7148341003176",
+    "ai_usage_value": "",
+    "ai_usage_unit": "",
+    "notes": "{\"error\": null, \"returncode\": 0, \"timeout_seconds\": 25.0, \"memory_limit\": \"advisory\"}"
+  }
+]

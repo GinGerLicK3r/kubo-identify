@@ -1,3 +1,29 @@
+## Authorized flat-band optical geometric discovery pilot - 2026-10-23
+
+Completed CANDIDATE_FORMULA_PASS_READY_FOR_REVIEW: 5 tests and 118 pilot checks
+passed. Full E5 imaginary-sector heldout relative error 2.3390752856370587e-13,
+restricted fit without metric-gradient term 0.8485528131707613. Recovered
+chirality coefficient -252 r^4/D5 with real-sector heldout residual
+7.421160894224031e-14 normalized to full complex-response norm. This is a
+construction-informed candidate identity; novelty and analytic universality
+are not established. Task use 4.6622139000101015 seconds; cumulative
+1147.7148341003176/1200, remaining 52.2851658996824. H1/H2 are now exposed.
+Reuse saved evidence; no further computation or publication is authorized.
+
+The user asked to find an interesting uncalculated question in this framework
+and perform it. QGEOM_FLAT_E5_DISCOVERY_20261023 is a bounded candidate geometric
+reduction of known E3/E5 response theory, not a certified novelty claim.
+Read docs/FLAT_BAND_HARMONIC_DISCOVERY.md, its config and current_flat_optical_task.
+Reuse the completed E3/E5 response calibration. Freeze the models, split,
+reflection-even and chirality dictionaries, fitting rule and checks before
+numerics. Use only the accounted runner: 50-second task cap, 25-second command
+cap, 2 CPU threads, one worker; project ceiling stays 1200 seconds, entry use
+1143.0526202003075 seconds. Preserve all earlier evidence and source. No adaptive
+model/dictionary/grid/threshold changes; one diagnosed implementation repair.
+No neural training, dispersive extension, next task or GitHub push. Package
+results including any failures and stop for review. Scientific novelty and
+universal identity require a later literature/analytic review.
+
 ## Authorized higher electric-field-order optical pilot — 2026-10-22
 
 Completed E3_E5_CALIBRATION_PASS_READY_FOR_REVIEW: 10 tests and 357 pilot checks

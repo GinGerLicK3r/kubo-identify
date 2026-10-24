@@ -1,0 +1,350 @@
+{
+  "task_id": "QGEOM_FLAT_E5_DISCOVERY_20261023",
+  "version": "1.0",
+  "models": [
+    {
+      "id": "T1",
+      "split": "train",
+      "theta0": 0.9,
+      "phi0": 0.17,
+      "winding": 1,
+      "theta_cos": [
+        0.12,
+        0.03
+      ],
+      "theta_sin": [
+        0.05
+      ],
+      "phi_cos": [
+        0.1
+      ],
+      "phi_sin": [
+        0,
+        0.04
+      ],
+      "gap": 1.0
+    },
+    {
+      "id": "T2",
+      "split": "train",
+      "theta0": 1.3,
+      "phi0": 0.17,
+      "winding": 2,
+      "theta_cos": [],
+      "theta_sin": [
+        0.18,
+        0.05
+      ],
+      "phi_cos": [
+        0.03,
+        -0.06
+      ],
+      "phi_sin": [],
+      "gap": 1.0
+    },
+    {
+      "id": "T3",
+      "split": "train",
+      "theta0": 0.65,
+      "phi0": 0.17,
+      "winding": 0,
+      "theta_cos": [
+        0.25,
+        0.08
+      ],
+      "theta_sin": [],
+      "phi_cos": [],
+      "phi_sin": [
+        0.7,
+        0.2
+      ],
+      "gap": 1.0
+    },
+    {
+      "id": "T4",
+      "split": "train",
+      "theta0": 1.7,
+      "phi0": 0.17,
+      "winding": -1,
+      "theta_cos": [],
+      "theta_sin": [
+        0.08,
+        -0.12
+      ],
+      "phi_cos": [
+        0.24,
+        0.09
+      ],
+      "phi_sin": [
+        0.14,
+        0,
+        0.04
+      ],
+      "gap": 1.0
+    },
+    {
+      "id": "T5",
+      "split": "train",
+      "theta0": 1.1,
+      "phi0": 0.17,
+      "winding": 3,
+      "theta_cos": [
+        0.07,
+        0.05,
+        0.04
+      ],
+      "theta_sin": [],
+      "phi_cos": [],
+      "phi_sin": [
+        0.1,
+        0.06
+      ],
+      "gap": 1.0
+    },
+    {
+      "id": "T6",
+      "split": "train",
+      "theta0": 0.4,
+      "phi0": 0.17,
+      "winding": 1,
+      "theta_cos": [
+        0.2
+      ],
+      "theta_sin": [
+        0,
+        0.1
+      ],
+      "phi_cos": [],
+      "phi_sin": [
+        0.3,
+        0,
+        0.06
+      ],
+      "gap": 1.0
+    },
+    {
+      "id": "T7",
+      "split": "train",
+      "theta0": 1.45,
+      "phi0": 0.17,
+      "winding": 2,
+      "theta_cos": [
+        0.1,
+        0,
+        0.04
+      ],
+      "theta_sin": [
+        0.05,
+        -0.09
+      ],
+      "phi_cos": [
+        0.03,
+        0.08
+      ],
+      "phi_sin": [
+        0.14
+      ],
+      "gap": 1.0
+    },
+    {
+      "id": "T8",
+      "split": "train",
+      "theta0": 0.8,
+      "phi0": 0.17,
+      "winding": -2,
+      "theta_cos": [
+        0.12,
+        0.05
+      ],
+      "theta_sin": [
+        -0.06,
+        0.04,
+        0.03
+      ],
+      "phi_cos": [
+        0.09,
+        -0.1
+      ],
+      "phi_sin": [
+        0.07,
+        0.04
+      ],
+      "gap": 1.0
+    },
+    {
+      "id": "V1",
+      "split": "validation",
+      "theta0": 1.2,
+      "phi0": 0.17,
+      "winding": 1,
+      "theta_cos": [
+        0.18,
+        -0.06
+      ],
+      "theta_sin": [
+        0.09
+      ],
+      "phi_cos": [
+        0.15
+      ],
+      "phi_sin": [
+        0.08,
+        -0.09
+      ],
+      "gap": 1.3
+    },
+    {
+      "id": "V2",
+      "split": "validation",
+      "theta0": 0.7,
+      "phi0": 0.17,
+      "winding": 2,
+      "theta_cos": [
+        0.07
+      ],
+      "theta_sin": [
+        0.13,
+        0.06
+      ],
+      "phi_cos": [
+        0.07,
+        0.04
+      ],
+      "phi_sin": [
+        0.04,
+        -0.05,
+        0.03
+      ],
+      "gap": 1.3
+    },
+    {
+      "id": "H1",
+      "split": "test",
+      "theta0": 1.0,
+      "phi0": 0.17,
+      "winding": -1,
+      "theta_cos": [
+        0.13,
+        -0.08,
+        0.1
+      ],
+      "theta_sin": [
+        0.06,
+        0.03
+      ],
+      "phi_cos": [
+        0.09,
+        -0.07
+      ],
+      "phi_sin": [
+        0.1,
+        0.05,
+        0.04
+      ],
+      "gap": 0.8
+    },
+    {
+      "id": "H2",
+      "split": "test",
+      "theta0": 1.6,
+      "phi0": 0.17,
+      "winding": 2,
+      "theta_cos": [
+        0.07,
+        0.12
+      ],
+      "theta_sin": [
+        -0.1,
+        0.05,
+        0.07
+      ],
+      "phi_cos": [
+        0.14,
+        0.06,
+        -0.03
+      ],
+      "phi_sin": [
+        0.08,
+        -0.11
+      ],
+      "gap": 1.7
+    }
+  ],
+  "ratios": {
+    "train": [
+      0.1,
+      0.13,
+      0.16
+    ],
+    "validation": [
+      0.115,
+      0.15
+    ],
+    "test": [
+      0.105,
+      0.145,
+      0.175
+    ]
+  },
+  "grids": [
+    64,
+    128
+  ],
+  "refinement_models": [
+    "H1",
+    "H2"
+  ],
+  "floquet": {
+    "k": 0.37,
+    "ratio": 0.145,
+    "amplitudes": [
+      0.04,
+      0.03,
+      0.02
+    ],
+    "cutoff": 9,
+    "time_samples": 192,
+    "refined_cutoff": 11,
+    "refined_time_samples": 256
+  },
+  "limits": {
+    "task_seconds": 50,
+    "command_seconds": 25,
+    "project_seconds": 1200,
+    "threads": 2,
+    "workers": 1
+  },
+  "gates": {
+    "response": 1e-06,
+    "grid": 1e-07,
+    "condition": 1000000000.0,
+    "equation": 1e-10,
+    "purity": 1e-09,
+    "trace": 1e-09,
+    "floquet": 0.003,
+    "rational_distance": 0.001
+  },
+  "dictionary": {
+    "E3_even": [
+      "mean(g^2)",
+      "mean(Q)"
+    ],
+    "E5_even": [
+      "mean(g^3)",
+      "mean(g Q)",
+      "mean(gprime^2)",
+      "mean(R)"
+    ],
+    "E5_odd": [
+      "mean(ImTr(P1 P2 P3))"
+    ],
+    "spectral_even": "r^(2p+1)/product(1-j^2 r^2); p=0..(n-1)/2",
+    "spectral_odd": "r^(2p)/product(1-j^2 r^2), j=1..5,p=0..2; constant numerator is a distractor"
+  },
+  "fitting": "column-RMS scaled least squares, rcond=1e-12, train only; fixed rationalization max denominator16, validated before heldout",
+  "selection": "two frozen arms: full geometry and ablation omitting Q(E3) or gprime^2(E5); no adaptive support search",
+  "exposure": "Helix-only analytic coefficients derived/read before run, not in driver or labels; construction-informed not blind discovery",
+  "scope": "1D clean filled two-band flat spectrum; co-located orbital embedding; H(k+A),J=-Hprime,E+=i omega a; BZ dk/(2pi)",
+  "novelty": "Candidate compact specialization of known all-order optical theory; limited literature screen is not priority proof",
+  "failure_policy": "Preserve failed gates; no setting changes. One diagnosed implementation repair allowed within original limits."
+}
