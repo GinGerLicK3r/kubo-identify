@@ -1,6 +1,6 @@
 {
   "project": "CMU10749_quantum_geometric_formula_discovery",
-  "state_version": 94,
+  "state_version": 96,
   "created_date": "2026-10-14",
   "scientific_status": "NONZERO_FINITE_SAMPLE_CALIBRATION_PASS",
   "active_task_id": "QGEOM_NLOM_T001R",
@@ -50,7 +50,8 @@
     "QGEOM_PHU_REPRO_20261022",
     "QGEOM_HYBRID_Q1_PILOT_20261022",
     "QGEOM_EFIELD35_PILOT_20261022",
-    "QGEOM_FLAT_E5_DISCOVERY_20261023"
+    "QGEOM_FLAT_E5_DISCOVERY_20261023",
+    "QGEOM_FLAT_E5_ALGEBRA_20261024"
   ],
   "accepted_checkpoints": [
     1,
@@ -61,7 +62,7 @@
   "latest_return_path": "workflow/outbox/QGEOM_NLOM_T001R/report.md",
   "repository_version_or_hash": "sha256:4357e9470a9babf9c203e012f46ec24fb7a2967cf554a2ce19219b3ce94926d0",
   "source_brief_sha256": "7f8194975b9cc940d9ae9512bc39a0ada2d2e04f939a33a8941ce7007efda671",
-  "cumulative_numerical_subprocess_seconds": 1147.7148341003176,
+  "cumulative_numerical_subprocess_seconds": 1150.6347791004064,
   "per_task_consumption": {
     "CP1_T001": {
       "numerical_subprocess_seconds": 15.985624800047436,
@@ -801,6 +802,16 @@
       "command_limit_seconds": 25,
       "repair_cycles_consumed": 0,
       "test_commands": 2,
+      "closed_for_review": true,
+      "no_further_execution_authorized": true
+    },
+    "QGEOM_FLAT_E5_ALGEBRA_20261024": {
+      "status": "EXACT_DECOMPOSITION_PROVED_READY_FOR_REVIEW",
+      "numerical_subprocess_seconds": 2.9199450000887737,
+      "task_limit_seconds": 30,
+      "command_limit_seconds": 20,
+      "repair_cycles_consumed": 0,
+      "test_commands": 1,
       "closed_for_review": true,
       "no_further_execution_authorized": true
     }
@@ -5742,8 +5753,8 @@
     "github_branch": "feature/two-band-workflow",
     "scientific_acceptance_changed": false
   },
-  "remaining_project_seconds": 52.2851658996824,
-  "remaining_numerical_subprocess_seconds": 52.2851658996824,
+  "remaining_project_seconds": 49.36522089959362,
+  "remaining_numerical_subprocess_seconds": 49.36522089959362,
   "maintenance_return_path": "workflow/outbox/QGEOM_FRAMEWORK_REORG_return.zip",
   "current_calibration_task": {
     "task_id": "XIANG_FF_T001",
@@ -9838,5 +9849,20 @@
       "H1",
       "H2"
     ]
+  },
+  "current_flat_algebra_task": {
+    "task_id": "QGEOM_FLAT_E5_ALGEBRA_20261024",
+    "status": "EXACT_DECOMPOSITION_PROVED_READY_FOR_REVIEW",
+    "user_request": "derive the corresponding decomposition from differential geometry and algebraic identities",
+    "starting_cumulative_seconds": 1147.7148341003176,
+    "task_limit_seconds": 30,
+    "previous_active_task": "QGEOM_NLOM_T001R",
+    "accepted_by_advisor": false,
+    "exposure": "Prior fitted formula and manual derivation known; source recurrence constructs the result independently; fit file is read only afterward",
+    "closed_for_review": true,
+    "scientific_seconds": 2.9199450000887737,
+    "report_path": "workflow/outbox/QGEOM_FLAT_E5_ALGEBRA_20261024/report.md",
+    "return_path": "workflow/outbox/QGEOM_FLAT_E5_ALGEBRA_20261024_return.zip",
+    "novelty_established": false
   }
 }

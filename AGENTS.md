@@ -1,3 +1,30 @@
+## Authorized geometric/algebraic derivation - 2026-10-24
+
+Completed EXACT_DECOMPOSITION_PROVED_READY_FOR_REVIEW: 20 exact checks passed
+(13 recurrence/geometry/certificate checks and 7 posterior fit comparisons).
+E3/E5 local comoving response minus the geometric formula is exactly a total
+momentum derivative. Both normal-form and certificate residuals vanish over
+Q(i)(r). This proves the decomposition within the stated clean, flat, filled
+1D two-band model; it is not a proof of novelty or an arbitrary-response
+invariant classifier. Read docs/FLAT_BAND_GEOMETRIC_DERIVATION.md and
+BLOCH_CURVE_GEOMETRY.md. Task use 2.9199450000887737 s, cumulative
+1150.6347791004064/1200 s, remaining 49.3652208995936 s. No sampled responses,
+fitting, expanded experiment or failures. Reuse saved proof and stop for review.
+
+The user corrected the research method: derive the corresponding structures
+from differential geometry and algebraic identities. QGEOM_FLAT_E5_ALGEBRA_20261024
+is a separate exact-symbolic derivation of the flat-band E3/E5 decomposition.
+Use formal moving-frame jets, exact rational-function response recurrence,
+Pauli/projector identities and integration by parts. No numerical samples,
+fit, literature search or higher-order expansion is part of this task. Read
+its PLAN_FREEZE and current_flat_algebra_task. The original fitted formula
+is exposed and may be compared only after deriving/saving the exact result.
+Task cap 30 seconds, command cap 20 seconds, one worker/two threads, unchanged
+1200-second project cap; entry cumulative 1147.7148341003176 seconds. Use the
+accounted runner even for symbolic work. One diagnosed implementation repair,
+no tolerance relaxation. Preserve old evidence and scientific review state.
+Package the exact certificates and explanatory derivation, then stop.
+
 ## Authorized flat-band optical geometric discovery pilot - 2026-10-23
 
 Completed CANDIDATE_FORMULA_PASS_READY_FOR_REVIEW: 5 tests and 118 pilot checks

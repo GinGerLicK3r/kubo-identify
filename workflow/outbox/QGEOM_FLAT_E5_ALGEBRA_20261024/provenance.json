@@ -1,0 +1,44 @@
+{
+  "plan": {
+    "task_id": "QGEOM_FLAT_E5_ALGEBRA_20261024",
+    "version": "1.0",
+    "user_request": "derive the corresponding decomposition from differential geometry and algebraic identities",
+    "scope": "Exact flat two-band E3/E5 response, moving frame and integration-by-parts quotient; no new numerical samples or fitting",
+    "arithmetic": "SymPy 1.14.0 Q(i)(r), formal jets v0..v5,u0..u5; no floating-point identity checks",
+    "source_sha256": {
+      "src/qgeom/discovery/curve_algebra.py": "64e9eb20315c6abd80b3c3070fbb57184c268a3ddac89c637097938f1551bfeb",
+      "scripts/prove_flat_optical.py": "5ae292598cae91cb0bb2f56099016a6f0a43d68891b004790f6b18283d1e1f7b",
+      "scripts/run_framework_checks.py": "1f43b34d90058c3f8445600f90f273d87d3fa885711475d5756b9b2ed007460f",
+      "scripts/run_support.py": "6b0cdb55c6ade50e50fed29e04165c0dd4c46e01e50e7e1c2c1befac0a0528ff",
+      "scripts/flat_algebra_admin.py": "1686de6fe72c8b56f7005eaf487727ac69af4f35944aa659e6c2e5ef598bafc9"
+    },
+    "parent_commit": "d6a30f23e9076b868e546964e614529a7d59f414",
+    "prior_fit_sha256": "2c3626669aefe125a4f6dbfb764526ece38e8bd5ddef8e2dc22fdc9250cbfb7f",
+    "exposure": "Prior fitted formula and manual derivation known; source recurrence constructs the result independently; fit file is read only afterward",
+    "acceptance": "Every recurrence residual, projector identity, quotient remainder and total-derivative certificate must vanish EXACTLY; prior fit comparison is posterior only",
+    "limits": {
+      "task_seconds": 30,
+      "command_seconds": 20,
+      "project_seconds": 1200,
+      "threads": 2,
+      "workers": 1
+    },
+    "failure_policy": "preserve failures; one diagnosed implementation repair; no broader orders or numerical experiment",
+    "starting_cumulative_seconds": 1147.7148341003176
+  },
+  "versions": {
+    "python": "3.13.1",
+    "sympy": "1.14.0"
+  },
+  "source_sha256": {
+    "src/qgeom/discovery/curve_algebra.py": "64e9eb20315c6abd80b3c3070fbb57184c268a3ddac89c637097938f1551bfeb",
+    "scripts/prove_flat_optical.py": "5ae292598cae91cb0bb2f56099016a6f0a43d68891b004790f6b18283d1e1f7b",
+    "scripts/run_framework_checks.py": "1f43b34d90058c3f8445600f90f273d87d3fa885711475d5756b9b2ed007460f",
+    "scripts/run_support.py": "6b0cdb55c6ade50e50fed29e04165c0dd4c46e01e50e7e1c2c1befac0a0528ff",
+    "scripts/flat_algebra_admin.py": "50de660c508e2d23bd410e2b9613b15823176dfeea7381493e79308a2cc4b5ef",
+    "docs/FLAT_BAND_GEOMETRIC_DERIVATION.md": "6aa276dec91082c7c5c5f10e4dddedaa47ff8f4c3b2e576bc5b030509349a0a7",
+    "docs/BLOCH_CURVE_GEOMETRY.md": "9492bc3dc7831b5d2479a6a18497c2cb32881448e35e1224c624a3ca6de3fe35"
+  },
+  "prior_sources_and_task_states_preserved": true,
+  "branch": "research/geometric-algebra-2026-10-24"
+}
