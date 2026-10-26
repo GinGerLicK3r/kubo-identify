@@ -1,0 +1,443 @@
+{
+ "order": 3,
+ "\u03bd general": {
+  "library_columns": 171,
+  "auxiliary_columns": 0,
+  "identically_zero_columns": 61,
+  "nullity": 154,
+  "elementary_rank": 154,
+  "union_rank": 154,
+  "generated_relations": 837,
+  "max_generated_residual": 3.9393692066573176e-16,
+  "not_generated": 0,
+  "elementary_outside_nullspace": 0
+ },
+ "\u03bd n4": {
+  "library_columns": 171,
+  "auxiliary_columns": 0,
+  "identically_zero_columns": 61,
+  "nullity": 154,
+  "elementary_rank": 154,
+  "union_rank": 154,
+  "generated_relations": 846,
+  "max_generated_residual": 6.460119893888372e-16,
+  "not_generated": 0,
+  "elementary_outside_nullspace": 0
+ },
+ "\u03bd n3": {
+  "library_columns": 171,
+  "auxiliary_columns": 0,
+  "identically_zero_columns": 61,
+  "nullity": 156,
+  "elementary_rank": 156,
+  "union_rank": 156,
+  "generated_relations": 772,
+  "max_generated_residual": 1.3330286483798218e-15,
+  "not_generated": 0,
+  "elementary_outside_nullspace": 0
+ },
+ "\u03bd 2D": {
+  "library_columns": 171,
+  "auxiliary_columns": 0,
+  "identically_zero_columns": 61,
+  "nullity": 156,
+  "elementary_rank": 156,
+  "union_rank": 156,
+  "generated_relations": 867,
+  "max_generated_residual": 3.886966791779994e-16,
+  "not_generated": 0,
+  "elementary_outside_nullspace": 0
+ },
+ "\u03bd\u03b3 general": {
+  "library_columns": 551,
+  "auxiliary_columns": 0,
+  "identically_zero_columns": 183,
+  "nullity": 504,
+  "elementary_rank": 502,
+  "union_rank": 504,
+  "generated_relations": 2507,
+  "max_generated_residual": 4.981054346001169e-16,
+  "not_generated": 2,
+  "elementary_outside_nullspace": -2,
+  "not_generated_examples": [
+   {
+    "dropped": "\u03a3_{\u03bc\u2209{\u03bd,\u03b3}} Im[Tr[P^\u03b3 \u2202_aP^\u03bc \u2202_iP^\u03bc \u2202_jP^\u03bd]]",
+    "equals": {
+     "Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_i\u2202_jP^\u03bd]]": "1/2",
+     "Im[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03b3 \u2202_jP^\u03bd]]": "-1/2",
+     "Im[Tr[P^\u03b3 \u2202_iP^\u03b3 \u2202_a\u2202_jP^\u03bd]]": "-1/2",
+     "Im[Tr[P^\u03b3 \u2202_aP^\u03bd \u2202_i\u2202_jP^\u03bd]]": "1/2",
+     "Im[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bd \u2202_jP^\u03bd]]": "-1/2",
+     "Im[Tr[P^\u03b3 \u2202_a\u2202_jP^\u03bd \u2202_iP^\u03bd]]": "1/2",
+     "Im[Tr[\u2202_aP^\u03b3 \u2202_iP^\u03b3 \u2202_jP^\u03bd]]": "-1/2"
+    },
+    "max_fraction_deviation": 1.8318679906315083e-15,
+    "free_columns": 49
+   },
+   {
+    "dropped": "\u03a3_{\u03bc\u2209{\u03bd,\u03b3}} Re[Tr[P^\u03b3 \u2202_aP^\u03bc \u2202_iP^\u03bc \u2202_jP^\u03bd]]",
+    "equals": {
+     "Re[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd \u2202_jP^\u03bd]]": "1"
+    },
+    "max_fraction_deviation": 3.3306690738754696e-15,
+    "free_columns": 49
+   }
+  ],
+  "with_structure_identity": {
+   "elementary_rank": 502,
+   "union_rank": 504,
+   "max_generated_residual": 5.290902469850573e-16,
+   "not_generated": 2,
+   "not_generated_examples": [
+    {
+     "dropped": "\u03a3_{\u03bc\u2209{\u03bd,\u03b3}} Im[Tr[P^\u03b3 \u2202_aP^\u03bc \u2202_iP^\u03bc \u2202_jP^\u03bd]]",
+     "equals": {
+      "Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_i\u2202_jP^\u03bd]]": "1/2",
+      "Im[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03b3 \u2202_jP^\u03bd]]": "-1/2",
+      "Im[Tr[P^\u03b3 \u2202_iP^\u03b3 \u2202_a\u2202_jP^\u03bd]]": "-1/2",
+      "Im[Tr[P^\u03b3 \u2202_aP^\u03bd \u2202_i\u2202_jP^\u03bd]]": "1/2",
+      "Im[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bd \u2202_jP^\u03bd]]": "-1/2",
+      "Im[Tr[P^\u03b3 \u2202_a\u2202_jP^\u03bd \u2202_iP^\u03bd]]": "1/2",
+      "Im[Tr[\u2202_aP^\u03b3 \u2202_iP^\u03b3 \u2202_jP^\u03bd]]": "-1/2"
+     },
+     "max_fraction_deviation": 3.3306690738754696e-15,
+     "free_columns": 49
+    },
+    {
+     "dropped": "\u03a3_{\u03bc\u2209{\u03bd,\u03b3}} Re[Tr[P^\u03b3 \u2202_aP^\u03bc \u2202_iP^\u03bc \u2202_jP^\u03bd]]",
+     "equals": {
+      "Re[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd \u2202_jP^\u03bd]]": "1"
+     },
+     "max_fraction_deviation": 8.881784197001252e-16,
+     "free_columns": 49
+    }
+   ]
+  }
+ },
+ "\u03bd\u03b3 n4": {
+  "library_columns": 551,
+  "auxiliary_columns": 0,
+  "identically_zero_columns": 183,
+  "nullity": 506,
+  "elementary_rank": 505,
+  "union_rank": 506,
+  "generated_relations": 2409,
+  "max_generated_residual": 9.128201029422493e-16,
+  "not_generated": 1,
+  "elementary_outside_nullspace": -1,
+  "not_generated_examples": [
+   {
+    "dropped": "\u03a3_{\u03bc\u2209{\u03bd,\u03b3}} Re[Tr[P^\u03b3 \u2202_aP^\u03bc \u2202_iP^\u03bc \u2202_jP^\u03bd]]",
+    "equals": {
+     "Re[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd \u2202_jP^\u03bd]]": "1"
+    },
+    "max_fraction_deviation": 1.7763568394002505e-15,
+    "free_columns": 46
+   }
+  ],
+  "with_structure_identity": {
+   "elementary_rank": 505,
+   "union_rank": 506,
+   "max_generated_residual": 8.900734052667244e-16,
+   "not_generated": 1,
+   "not_generated_examples": [
+    {
+     "dropped": "\u03a3_{\u03bc\u2209{\u03bd,\u03b3}} Re[Tr[P^\u03b3 \u2202_aP^\u03bc \u2202_iP^\u03bc \u2202_jP^\u03bd]]",
+     "equals": {
+      "Re[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd \u2202_jP^\u03bd]]": "1"
+     },
+     "max_fraction_deviation": 7.771561172376096e-16,
+     "free_columns": 46
+    }
+   ]
+  }
+ },
+ "\u03bd\u03b3 n3": {
+  "library_columns": 527,
+  "auxiliary_columns": 0,
+  "identically_zero_columns": 177,
+  "nullity": 497,
+  "elementary_rank": 497,
+  "union_rank": 497,
+  "generated_relations": 1574,
+  "max_generated_residual": 1.1179598595707513e-15,
+  "not_generated": 0,
+  "elementary_outside_nullspace": 0
+ },
+ "\u03bd\u03b3 2D": {
+  "library_columns": 551,
+  "auxiliary_columns": 0,
+  "identically_zero_columns": 183,
+  "nullity": 509,
+  "elementary_rank": 509,
+  "union_rank": 509,
+  "generated_relations": 2608,
+  "max_generated_residual": 2.4604383515750515e-16,
+  "not_generated": 0,
+  "elementary_outside_nullspace": 0
+ },
+ "\u03bd\u03b3\u03bc general": {
+  "library_columns": 1461,
+  "auxiliary_columns": 24,
+  "identically_zero_columns": 449,
+  "nullity": 1356,
+  "elementary_rank": 1348,
+  "union_rank": 1356,
+  "generated_relations": 5837,
+  "max_generated_residual": 5.065707234161037e-16,
+  "not_generated": 8,
+  "elementary_outside_nullspace": -8,
+  "not_generated_examples": [
+   {
+    "dropped": "\u03a3_{\u03bb\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[P^\u03bb \u2202_aP^\u03bb \u2202_iP^\u03bc \u2202_jP^\u03bd]]",
+    "equals": {
+     "Re[Tr[\u2202_aP^\u03bc \u2202_i\u2202_jP^\u03bd]]": "1/2",
+     "Re[Tr[P^\u03bc \u2202_aP^\u03bd \u2202_i\u2202_jP^\u03bd]]": "1",
+     "Re[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bc \u2202_jP^\u03bd]]": "-1",
+     "Re[Tr[P^\u03bc \u2202_aP^\u03bc \u2202_iP^\u03bd \u2202_jP^\u03bd]]": "-1"
+    },
+    "max_fraction_deviation": 7.149836278586008e-14,
+    "free_columns": 113
+   },
+   {
+    "dropped": "\u03a3_{\u03bb\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[P^\u03b3 \u2202_aP^\u03bb \u2202_iP^\u03bb \u2202_jP^\u03bd]]",
+    "equals": {
+     "Re[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bc \u2202_jP^\u03bd]]": "1",
+     "Re[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd \u2202_jP^\u03bd]]": "1"
+    },
+    "max_fraction_deviation": 1.2212453270876722e-15,
+    "free_columns": 113
+   },
+   {
+    "dropped": "\u03a3_{\u03bb\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[P^\u03b3 \u2202_aP^\u03bb \u2202_iP^\u03bb \u2202_jP^\u03bc]]",
+    "equals": {
+     "Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_i\u2202_jP^\u03bc]]": "1/2",
+     "Im[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03b3 \u2202_jP^\u03bc]]": "-1/2",
+     "Im[Tr[P^\u03b3 \u2202_iP^\u03b3 \u2202_a\u2202_jP^\u03bc]]": "-1/2",
+     "Im[Tr[P^\u03b3 \u2202_aP^\u03bc \u2202_i\u2202_jP^\u03bc]]": "1/2",
+     "Im[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bc \u2202_jP^\u03bc]]": "-1/2",
+     "Im[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bc \u2202_jP^\u03bd]]": "-1",
+     "Im[Tr[P^\u03b3 \u2202_a\u2202_jP^\u03bc \u2202_iP^\u03bc]]": "1/2",
+     "Im[Tr[P^\u03b3 \u2202_iP^\u03bc \u2202_a\u2202_jP^\u03bd]]": "-1",
+     "Im[Tr[P^\u03b3 \u2202_i\u2202_jP^\u03bc \u2202_aP^\u03bd]]": "-1",
+     "Im[Tr[\u2202_aP^\u03b3 \u2202_iP^\u03b3 \u2202_jP^\u03bc]]": "-1/2",
+     "Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bc \u2202_jP^\u03bd]]": "-1"
+    },
+    "max_fraction_deviation": 6.439293542825908e-15,
+    "free_columns": 113
+   },
+   {
+    "dropped": "\u03a3_{\u03bb\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[P^\u03b3 \u2202_aP^\u03bb \u2202_iP^\u03bb \u2202_jP^\u03bc]]",
+    "equals": {
+     "Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bc \u2202_jP^\u03bd]]": "1",
+     "Re[Tr[P^\u03b3 \u2202_iP^\u03bc \u2202_a\u2202_jP^\u03bd]]": "1",
+     "Re[Tr[P^\u03b3 \u2202_i\u2202_jP^\u03bc \u2202_aP^\u03bd]]": "1",
+     "Re[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bc \u2202_jP^\u03bc]]": "1",
+     "Re[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bc \u2202_jP^\u03bd]]": "1"
+    },
+    "max_fraction_deviation": 2.9976021664879227e-15,
+    "free_columns": 113
+   },
+   {
+    "dropped": "Im[Tr[P^\u03b3 \u2202_aP^\u03bc \u2202_iP^\u03bd \u2202_jP^\u03bd]]",
+    "equals": {
+     "Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bc \u2202_jP^\u03bd]]": "1"
+    },
+    "max_fraction_deviation": 8.881784197001252e-16,
+    "free_columns": 113
+   },
+   {
+    "dropped": "Re[Tr[P^\u03b3 \u2202_aP^\u03bc \u2202_iP^\u03bd \u2202_jP^\u03bd]]",
+    "equals": {
+     "Re[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bc \u2202_jP^\u03bd]]": "1"
+    },
+    "max_fraction_deviation": 3.3306690738754696e-16,
+    "free_columns": 113
+   },
+   {
+    "dropped": "Im[Tr[P^\u03b3 \u2202_aP^\u03bc \u2202_iP^\u03bc \u2202_jP^\u03bd]]",
+    "equals": {
+     "Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bc \u2202_jP^\u03bd]]": "-1"
+    },
+    "max_fraction_deviation": 1.5543122344752192e-15,
+    "free_columns": 113
+   },
+   {
+    "dropped": "Re[Tr[P^\u03b3 \u2202_aP^\u03bc \u2202_iP^\u03bc \u2202_jP^\u03bd]]",
+    "equals": {
+     "Re[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bc \u2202_jP^\u03bd]]": "-1"
+    },
+    "max_fraction_deviation": 3.3306690738754696e-16,
+    "free_columns": 113
+   }
+  ],
+  "with_structure_identity": {
+   "elementary_rank": 1348,
+   "union_rank": 1356,
+   "max_generated_residual": 6.36567881944418e-16,
+   "not_generated": 8,
+   "not_generated_examples": [
+    {
+     "dropped": "\u03a3_{\u03bb\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[P^\u03bb \u2202_aP^\u03bb \u2202_iP^\u03bc \u2202_jP^\u03bd]]",
+     "equals": {
+      "Re[Tr[\u2202_aP^\u03bc \u2202_i\u2202_jP^\u03bd]]": "1/2",
+      "Re[Tr[P^\u03bc \u2202_aP^\u03bd \u2202_i\u2202_jP^\u03bd]]": "1",
+      "Re[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bc \u2202_jP^\u03bd]]": "-1",
+      "Re[Tr[P^\u03bc \u2202_aP^\u03bc \u2202_iP^\u03bd \u2202_jP^\u03bd]]": "-1"
+     },
+     "max_fraction_deviation": 3.652633751016765e-14,
+     "free_columns": 113
+    },
+    {
+     "dropped": "\u03a3_{\u03bb\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[P^\u03b3 \u2202_aP^\u03bb \u2202_iP^\u03bb \u2202_jP^\u03bd]]",
+     "equals": {
+      "Re[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bc \u2202_jP^\u03bd]]": "1",
+      "Re[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd \u2202_jP^\u03bd]]": "1"
+     },
+     "max_fraction_deviation": 3.1086244689504383e-15,
+     "free_columns": 113
+    },
+    {
+     "dropped": "\u03a3_{\u03bb\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[P^\u03b3 \u2202_aP^\u03bb \u2202_iP^\u03bb \u2202_jP^\u03bc]]",
+     "equals": {
+      "Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_i\u2202_jP^\u03bc]]": "1/2",
+      "Im[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03b3 \u2202_jP^\u03bc]]": "-1/2",
+      "Im[Tr[P^\u03b3 \u2202_iP^\u03b3 \u2202_a\u2202_jP^\u03bc]]": "-1/2",
+      "Im[Tr[P^\u03b3 \u2202_aP^\u03bc \u2202_i\u2202_jP^\u03bc]]": "1/2",
+      "Im[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bc \u2202_jP^\u03bc]]": "-1/2",
+      "Im[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bc \u2202_jP^\u03bd]]": "-1",
+      "Im[Tr[P^\u03b3 \u2202_a\u2202_jP^\u03bc \u2202_iP^\u03bc]]": "1/2",
+      "Im[Tr[P^\u03b3 \u2202_iP^\u03bc \u2202_a\u2202_jP^\u03bd]]": "-1",
+      "Im[Tr[P^\u03b3 \u2202_i\u2202_jP^\u03bc \u2202_aP^\u03bd]]": "-1",
+      "Im[Tr[\u2202_aP^\u03b3 \u2202_iP^\u03b3 \u2202_jP^\u03bc]]": "-1/2",
+      "Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bc \u2202_jP^\u03bd]]": "-1"
+     },
+     "max_fraction_deviation": 4.440892098500626e-15,
+     "free_columns": 113
+    },
+    {
+     "dropped": "\u03a3_{\u03bb\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[P^\u03b3 \u2202_aP^\u03bb \u2202_iP^\u03bb \u2202_jP^\u03bc]]",
+     "equals": {
+      "Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bc \u2202_jP^\u03bd]]": "1",
+      "Re[Tr[P^\u03b3 \u2202_iP^\u03bc \u2202_a\u2202_jP^\u03bd]]": "1",
+      "Re[Tr[P^\u03b3 \u2202_i\u2202_jP^\u03bc \u2202_aP^\u03bd]]": "1",
+      "Re[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bc \u2202_jP^\u03bc]]": "1",
+      "Re[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bc \u2202_jP^\u03bd]]": "1"
+     },
+     "max_fraction_deviation": 5.329070518200751e-15,
+     "free_columns": 113
+    },
+    {
+     "dropped": "Im[Tr[P^\u03b3 \u2202_aP^\u03bc \u2202_iP^\u03bd \u2202_jP^\u03bd]]",
+     "equals": {
+      "Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bc \u2202_jP^\u03bd]]": "1"
+     },
+     "max_fraction_deviation": 4.440892098500626e-16,
+     "free_columns": 113
+    },
+    {
+     "dropped": "Re[Tr[P^\u03b3 \u2202_aP^\u03bc \u2202_iP^\u03bd \u2202_jP^\u03bd]]",
+     "equals": {
+      "Re[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bc \u2202_jP^\u03bd]]": "1"
+     },
+     "max_fraction_deviation": 9.992007221626409e-16,
+     "free_columns": 113
+    },
+    {
+     "dropped": "Im[Tr[P^\u03b3 \u2202_aP^\u03bc \u2202_iP^\u03bc \u2202_jP^\u03bd]]",
+     "equals": {
+      "Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bc \u2202_jP^\u03bd]]": "-1"
+     },
+     "max_fraction_deviation": 8.881784197001252e-16,
+     "free_columns": 113
+    },
+    {
+     "dropped": "Re[Tr[P^\u03b3 \u2202_aP^\u03bc \u2202_iP^\u03bc \u2202_jP^\u03bd]]",
+     "equals": {
+      "Re[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bc \u2202_jP^\u03bd]]": "-1"
+     },
+     "max_fraction_deviation": 2.220446049250313e-15,
+     "free_columns": 113
+    }
+   ]
+  }
+ },
+ "\u03bd\u03b3\u03bc n4": {
+  "library_columns": 1461,
+  "auxiliary_columns": 24,
+  "identically_zero_columns": 449,
+  "nullity": 1377,
+  "elementary_rank": 1375,
+  "union_rank": 1377,
+  "generated_relations": 4480,
+  "max_generated_residual": 9.336303583925646e-16,
+  "not_generated": 2,
+  "elementary_outside_nullspace": -2,
+  "not_generated_examples": [
+   {
+    "dropped": "Re[Tr[P^\u03b3 \u2202_aP^\u03bc \u2202_iP^\u03bd \u2202_jP^\u03bd]]",
+    "equals": {
+     "Re[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bc \u2202_jP^\u03bd]]": "1"
+    },
+    "max_fraction_deviation": 4.440892098500626e-16,
+    "free_columns": 86
+   },
+   {
+    "dropped": "Re[Tr[P^\u03b3 \u2202_aP^\u03bc \u2202_iP^\u03bc \u2202_jP^\u03bd]]",
+    "equals": {
+     "Re[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bc \u2202_jP^\u03bd]]": "-1"
+    },
+    "max_fraction_deviation": 5.440092820663267e-15,
+    "free_columns": 86
+   }
+  ],
+  "with_structure_identity": {
+   "elementary_rank": 1375,
+   "union_rank": 1377,
+   "max_generated_residual": 1.231687634086795e-15,
+   "not_generated": 2,
+   "not_generated_examples": [
+    {
+     "dropped": "Re[Tr[P^\u03b3 \u2202_aP^\u03bc \u2202_iP^\u03bd \u2202_jP^\u03bd]]",
+     "equals": {
+      "Re[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bc \u2202_jP^\u03bd]]": "1"
+     },
+     "max_fraction_deviation": 1.1102230246251565e-15,
+     "free_columns": 86
+    },
+    {
+     "dropped": "Re[Tr[P^\u03b3 \u2202_aP^\u03bc \u2202_iP^\u03bc \u2202_jP^\u03bd]]",
+     "equals": {
+      "Re[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bc \u2202_jP^\u03bd]]": "-1"
+     },
+     "max_fraction_deviation": 1.1102230246251565e-15,
+     "free_columns": 86
+    }
+   ]
+  }
+ },
+ "\u03bd\u03b3\u03bc n3": {
+  "library_columns": 873,
+  "auxiliary_columns": 24,
+  "identically_zero_columns": 267,
+  "nullity": 843,
+  "elementary_rank": 843,
+  "union_rank": 843,
+  "generated_relations": 2451,
+  "max_generated_residual": 1.237186986568153e-15,
+  "not_generated": 0,
+  "elementary_outside_nullspace": 0
+ },
+ "\u03bd\u03b3\u03bc 2D": {
+  "library_columns": 1461,
+  "auxiliary_columns": 24,
+  "identically_zero_columns": 449,
+  "nullity": 1367,
+  "elementary_rank": 1367,
+  "union_rank": 1367,
+  "generated_relations": 6105,
+  "max_generated_residual": 5.405834916920831e-16,
+  "not_generated": 0,
+  "elementary_outside_nullspace": 0
+ }
+}

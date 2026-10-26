@@ -1,0 +1,242 @@
+{
+ "order": 4,
+ "grid": {
+  "2": 8,
+  "3": 5
+ },
+ "tol": 1e-10,
+ "groups": {
+  "\u03bd": {
+   "fixed": [
+    "\u03bd"
+   ],
+   "lower": 0,
+   "own": 83,
+   "summed": 556,
+   "general": {
+    "zero": 14,
+    "rank": 113,
+    "singular_gap": [
+     0.0006405320913477846,
+     1.7724920740309256e-15
+    ],
+    "kept": 113,
+    "recheck_all_rows": 6.992808694935667e-13,
+    "relation_count": 512,
+    "relations_with_sum": 458,
+    "max_relative_residual": 1.3914773710516209e-09
+   },
+   "n4_only": {
+    "zero": 0,
+    "rank": 113,
+    "singular_gap": [
+     1.3798831481471615e-05,
+     null
+    ],
+    "relation_count": 0,
+    "relations_with_sum": 0,
+    "max_relative_residual": 0.0
+   },
+   "n3_only": {
+    "zero": 0,
+    "rank": 90,
+    "singular_gap": [
+     0.00010710296455812423,
+     6.211965655597285e-16
+    ],
+    "relation_count": 23,
+    "relations_with_sum": 23,
+    "max_relative_residual": 7.790937158004719e-13
+   },
+   "2D_only": {
+    "zero": 0,
+    "rank": 76,
+    "singular_gap": [
+     0.00021428993775434962,
+     5.255833273434448e-16
+    ],
+    "relation_count": 14,
+    "relations_with_sum": 11,
+    "max_relative_residual": 1.8279117607772758e-13
+   },
+   "2D_and_n4_only": {
+    "zero": 0,
+    "rank": 76,
+    "singular_gap": [
+     4.572439201088486e-06,
+     null
+    ],
+    "relation_count": 0,
+    "relations_with_sum": 0,
+    "max_relative_residual": 0.0
+   },
+   "2D_and_n3_only": {
+    "zero": 0,
+    "rank": 69,
+    "singular_gap": [
+     4.050458907648779e-05,
+     3.319709143781669e-16
+    ],
+    "relation_count": 7,
+    "relations_with_sum": 7,
+    "max_relative_residual": 1.8870417426326414e-12
+   }
+  },
+  "\u03bd\u03b3": {
+   "fixed": [
+    "\u03bd",
+    "\u03b3"
+   ],
+   "lower": 226,
+   "own": 842,
+   "summed": 556,
+   "general": {
+    "zero": 14,
+    "rank": 456,
+    "singular_gap": [
+     6.246572968023448e-06,
+     8.414797200716965e-16
+    ],
+    "kept": 456,
+    "recheck_all_rows": 3.3961907706491674e-13,
+    "relation_count": 1154,
+    "relations_with_sum": 487,
+    "max_relative_residual": 2.7524625131461227e-08
+   },
+   "n4_only": {
+    "zero": 0,
+    "rank": 410,
+    "singular_gap": [
+     2.7823078961606023e-05,
+     1.348344990178637e-15
+    ],
+    "relation_count": 46,
+    "relations_with_sum": 46,
+    "max_relative_residual": 2.476843006437261e-10
+   },
+   "n3_only": {
+    "zero": 0,
+    "rank": 201,
+    "singular_gap": [
+     0.00033750775701235424,
+     5.270643600548535e-16
+    ],
+    "relation_count": 209,
+    "relations_with_sum": 209,
+    "max_relative_residual": 2.539315963563041e-10
+   },
+   "2D_only": {
+    "zero": 0,
+    "rank": 179,
+    "singular_gap": [
+     0.0001909942665997164,
+     3.113460762755309e-16
+    ],
+    "relation_count": 22,
+    "relations_with_sum": 21,
+    "max_relative_residual": 1.2271300830473066e-12
+   },
+   "2D_and_n4_only": {
+    "zero": 0,
+    "rank": 179,
+    "singular_gap": [
+     3.889504268426113e-06,
+     null
+    ],
+    "relation_count": 0,
+    "relations_with_sum": 0,
+    "max_relative_residual": 0.0
+   },
+   "2D_and_n3_only": {
+    "zero": 0,
+    "rank": 156,
+    "singular_gap": [
+     1.5290126462853648e-05,
+     2.9398179502884363e-16
+    ],
+    "relation_count": 23,
+    "relations_with_sum": 23,
+    "max_relative_residual": 4.592679060984831e-12
+   }
+  },
+  "\u03bd\u03b3\u03bc": {
+   "fixed": [
+    "\u03bd",
+    "\u03b3",
+    "\u03bc"
+   ],
+   "lower": 1029,
+   "own": 1824,
+   "summed": 0,
+   "general": {
+    "zero": 0,
+    "rank": 1239,
+    "singular_gap": [
+     1.7968229415278324e-05,
+     6.519278058599057e-16
+    ],
+    "kept": 1239,
+    "recheck_all_rows": 1.9106131905710896e-11,
+    "relation_count": 1614,
+    "relations_with_sum": 617,
+    "max_relative_residual": 3.101241387404638e-06
+   },
+   "n4_only": {
+    "zero": 0,
+    "rank": 822,
+    "singular_gap": [
+     0.00011061751025188239,
+     5.124383709904563e-16
+    ],
+    "relation_count": 417,
+    "relations_with_sum": 417,
+    "max_relative_residual": 1.401282902762657e-07
+   },
+   "n3_only": {
+    "zero": 0,
+    "rank": 201,
+    "singular_gap": [
+     0.0025002237192423456,
+     9.475011743115103e-16
+    ],
+    "relation_count": 621,
+    "relations_with_sum": 592,
+    "max_relative_residual": 4.051339021744258e-08
+   },
+   "2D_only": {
+    "zero": 0,
+    "rank": 179,
+    "singular_gap": [
+     0.0002044248466688045,
+     9.38923940298051e-16
+    ],
+    "relation_count": 22,
+    "relations_with_sum": 21,
+    "max_relative_residual": 7.039206538536601e-13
+   },
+   "2D_and_n4_only": {
+    "zero": 0,
+    "rank": 179,
+    "singular_gap": [
+     3.5461699455161075e-06,
+     null
+    ],
+    "relation_count": 0,
+    "relations_with_sum": 0,
+    "max_relative_residual": 0.0
+   },
+   "2D_and_n3_only": {
+    "zero": 0,
+    "rank": 156,
+    "singular_gap": [
+     2.841928349578916e-05,
+     2.8432040301443516e-16
+    ],
+    "relation_count": 23,
+    "relations_with_sum": 23,
+    "max_relative_residual": 3.994970191065953e-12
+   }
+  }
+ },
+ "note": "Order-4 relation lists dropped for size (130 MB); counts, residuals and ranks kept. Regenerate with words_rank.py 4."
+}

@@ -23,7 +23,7 @@ def main():
              'Free index letters a, i, j (k at order 4); Re[…], Im[…] are real and imaginary parts; Σ_{σ∉{…}} sums over',
              'every band outside the set, distinct summed labels taking distinct bands. Coefficients are exact',
              'fractions (largest deviation of the fitted coefficient from the fraction is shown as dev).', '']
-    for order in (1, 2, 3, 4):
+    for order in (1, 2, 3):          # order 4 (Task E) is summarized in docs/results/phu_phase3a.md, Section 7.3
         try:
             r = read(HERE/'results'/f'words_rank_{order}.json')
         except FileNotFoundError:
