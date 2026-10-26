@@ -23,6 +23,10 @@ SPECS = {
         (3, 3, [('normal', 1), ('small_gap', 1)]), (3, 4, [('normal', 1), ('small_gap', 1)])]),
     'two_band.json': dict(seed=20261103, prefix='PHU_T', groups=[
         (2, 2, [('normal', 3), ('small_gap', 1)])]),
+    # Added for Task D/E only (label-free rank tests): with n = 5 every group of up to three fixed bands
+    # has at least two further bands, so relations that hold only for n = 4 can be told apart.
+    'development_n5.json': dict(seed=20261107, prefix='PHU_F', groups=[
+        (2, 5, [('normal', 2)]), (3, 5, [('normal', 2)])]),
 }
 
 
