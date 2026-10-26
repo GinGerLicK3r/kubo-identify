@@ -1,0 +1,205 @@
+{
+ "order 2 \u03bd": {
+  "named_ranks": [
+   {
+    "subset": "single-state Q^\u03b1",
+    "columns": 4,
+    "rank": 2
+   },
+   {
+    "subset": "+ two-state Q^{\u03b1\u03b2}",
+    "columns": 4,
+    "rank": 2
+   },
+   {
+    "subset": "+ band sums \u03a3 Q^{\u03b1\u03bc}",
+    "columns": 8,
+    "rank": 2
+   }
+  ],
+  "word_group_rank": 2
+ },
+ "order 2 \u03bd\u03b3": {
+  "named_ranks": [
+   {
+    "subset": "single-state Q^\u03b1",
+    "columns": 8,
+    "rank": 4
+   },
+   {
+    "subset": "+ two-state Q^{\u03b1\u03b2}",
+    "columns": 16,
+    "rank": 6
+   },
+   {
+    "subset": "+ band sums \u03a3 Q^{\u03b1\u03bc}",
+    "columns": 24,
+    "rank": 6
+   }
+  ],
+  "word_group_rank": 6
+ },
+ "order 2 \u03bd\u03b3\u03bc": {
+  "named_ranks": [
+   {
+    "subset": "single-state Q^\u03b1",
+    "columns": 12,
+    "rank": 6
+   },
+   {
+    "subset": "+ two-state Q^{\u03b1\u03b2}",
+    "columns": 36,
+    "rank": 12
+   },
+   {
+    "subset": "+ band sums \u03a3 Q^{\u03b1\u03bc}",
+    "columns": 48,
+    "rank": 12
+   }
+  ],
+  "word_group_rank": 12
+ },
+ "order 3 \u03bd": {
+  "named_ranks": [
+   {
+    "subset": "single-state Q^\u03b1_{a,ij}, \u2202Q^\u03b1",
+    "columns": 24,
+    "rank": 6
+   },
+   {
+    "subset": "+ C^{\u03b1\u03b2}",
+    "columns": 24,
+    "rank": 6
+   },
+   {
+    "subset": "+ \u2202Q^{\u03b1\u03b2}",
+    "columns": 24,
+    "rank": 6
+   },
+   {
+    "subset": "+ triple",
+    "columns": 24,
+    "rank": 6
+   },
+   {
+    "subset": "+ band sums of C^{\u03b1\u03bc}, C^{\u03bc\u03b1}, \u2202Q^{\u03b1\u03bc}",
+    "columns": 60,
+    "rank": 12
+   },
+   {
+    "subset": "+ band sums of the triple",
+    "columns": 60,
+    "rank": 12
+   }
+  ],
+  "word_group_rank": 12
+ },
+ "order 3 \u03bd\u03b3": {
+  "named_ranks": [
+   {
+    "subset": "single-state Q^\u03b1_{a,ij}, \u2202Q^\u03b1",
+    "columns": 48,
+    "rank": 12
+   },
+   {
+    "subset": "+ C^{\u03b1\u03b2}",
+    "columns": 72,
+    "rank": 24
+   },
+   {
+    "subset": "+ \u2202Q^{\u03b1\u03b2}",
+    "columns": 96,
+    "rank": 24
+   },
+   {
+    "subset": "+ triple",
+    "columns": 96,
+    "rank": 24
+   },
+   {
+    "subset": "+ band sums of C^{\u03b1\u03bc}, C^{\u03bc\u03b1}, \u2202Q^{\u03b1\u03bc}",
+    "columns": 168,
+    "rank": 36
+   },
+   {
+    "subset": "+ band sums of the triple",
+    "columns": 192,
+    "rank": 42
+   }
+  ],
+  "word_group_rank": 42,
+  "unsummed": {
+   "rank_unsummed_named": 24,
+   "rank_unsummed_words": 30,
+   "rank_union": 30,
+   "words_outside_unsummed_named": [
+    "Re[Tr[P^\u03b3 \u2202_a\u2202_i\u2202_jP^\u03bd]]",
+    "Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_i\u2202_jP^\u03bd]]",
+    "Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03b3 \u2202_jP^\u03bd]]",
+    "Im[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03b3 \u2202_jP^\u03bd]]",
+    "Re[Tr[P^\u03b3 \u2202_a\u2202_jP^\u03b3 \u2202_iP^\u03bd]]",
+    "Im[Tr[P^\u03b3 \u2202_a\u2202_jP^\u03b3 \u2202_iP^\u03bd]]"
+   ]
+  }
+ },
+ "order 3 \u03bd\u03b3\u03bc": {
+  "named_ranks": [
+   {
+    "subset": "single-state Q^\u03b1_{a,ij}, \u2202Q^\u03b1",
+    "columns": 72,
+    "rank": 18
+   },
+   {
+    "subset": "+ C^{\u03b1\u03b2}",
+    "columns": 144,
+    "rank": 54
+   },
+   {
+    "subset": "+ \u2202Q^{\u03b1\u03b2}",
+    "columns": 216,
+    "rank": 54
+   },
+   {
+    "subset": "+ triple",
+    "columns": 288,
+    "rank": 66
+   },
+   {
+    "subset": "+ band sums of C^{\u03b1\u03bc}, C^{\u03bc\u03b1}, \u2202Q^{\u03b1\u03bc}",
+    "columns": 396,
+    "rank": 84
+   },
+   {
+    "subset": "+ band sums of the triple",
+    "columns": 468,
+    "rank": 102
+   }
+  ],
+  "word_group_rank": 102,
+  "unsummed": {
+   "rank_unsummed_named": 66,
+   "rank_unsummed_words": 84,
+   "rank_union": 84,
+   "words_outside_unsummed_named": [
+    "Re[Tr[P^\u03b3 \u2202_a\u2202_i\u2202_jP^\u03bc]]",
+    "Re[Tr[P^\u03b3 \u2202_a\u2202_i\u2202_jP^\u03bd]]",
+    "Re[Tr[P^\u03bc \u2202_a\u2202_i\u2202_jP^\u03bd]]",
+    "Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_i\u2202_jP^\u03bc]]",
+    "Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_i\u2202_jP^\u03bd]]",
+    "Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03b3 \u2202_jP^\u03bc]]",
+    "Im[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03b3 \u2202_jP^\u03bc]]",
+    "Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03b3 \u2202_jP^\u03bd]]",
+    "Im[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03b3 \u2202_jP^\u03bd]]",
+    "Re[Tr[P^\u03b3 \u2202_a\u2202_jP^\u03b3 \u2202_iP^\u03bc]]",
+    "Im[Tr[P^\u03b3 \u2202_a\u2202_jP^\u03b3 \u2202_iP^\u03bc]]",
+    "Re[Tr[P^\u03b3 \u2202_a\u2202_jP^\u03b3 \u2202_iP^\u03bd]]",
+    "Im[Tr[P^\u03b3 \u2202_a\u2202_jP^\u03b3 \u2202_iP^\u03bd]]",
+    "Im[Tr[P^\u03bc \u2202_aP^\u03bc \u2202_i\u2202_jP^\u03bd]]",
+    "Re[Tr[P^\u03bc \u2202_a\u2202_iP^\u03bc \u2202_jP^\u03bd]]",
+    "Im[Tr[P^\u03bc \u2202_a\u2202_iP^\u03bc \u2202_jP^\u03bd]]",
+    "Re[Tr[P^\u03bc \u2202_a\u2202_jP^\u03bc \u2202_iP^\u03bd]]",
+    "Im[Tr[P^\u03bc \u2202_a\u2202_jP^\u03bc \u2202_iP^\u03bd]]"
+   ]
+  }
+ }
+}

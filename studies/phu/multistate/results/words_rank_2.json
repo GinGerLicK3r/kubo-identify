@@ -1,0 +1,837 @@
+{
+ "order": 2,
+ "grid": {
+  "2": 8,
+  "3": 5
+ },
+ "tol": 1e-10,
+ "groups": {
+  "\u03bd": {
+   "fixed": [
+    "\u03bd"
+   ],
+   "lower": 0,
+   "own": 5,
+   "summed": 12,
+   "general": {
+    "zero": [
+     "Re[Tr[P^\u03bd \u2202_aP^\u03bd P^\u03bd \u2202_iP^\u03bd]]"
+    ],
+    "rank": 2,
+    "singular_gap": [
+     0.8819171036881975,
+     5.487980753940837e-16
+    ],
+    "relations": [
+     {
+      "dropped": "\u03a3_{\u03b3\u2209{\u03bd}} Im[Tr[P^\u03b3 \u2202_iP^\u03b3 P^\u03bd \u2202_aP^\u03bd]]",
+      "equals": {
+       "Im[Tr[P^\u03bd \u2202_aP^\u03bd \u2202_iP^\u03bd]]": "-1"
+      },
+      "max_fraction_deviation": 4.440892098500626e-16,
+      "relative_residual": 7.525128238697276e-16,
+      "involves_sum": true,
+      "readable": "\u03a3_{\u03b3\u2209{\u03bd}} Im[Tr[P^\u03b3 \u2202_iP^\u03b3 P^\u03bd \u2202_aP^\u03bd]] = \u2212 Im[Tr[P^\u03bd \u2202_aP^\u03bd \u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "\u03a3_{\u03b3\u2209{\u03bd}} Re[Tr[P^\u03b3 \u2202_iP^\u03b3 P^\u03bd \u2202_aP^\u03bd]]",
+      "equals": {
+       "Re[Tr[P^\u03bd \u2202_a\u2202_iP^\u03bd]]": "1/2"
+      },
+      "max_fraction_deviation": 1.509903313490213e-14,
+      "relative_residual": 3.014181829904689e-14,
+      "involves_sum": true,
+      "readable": "\u03a3_{\u03b3\u2209{\u03bd}} Re[Tr[P^\u03b3 \u2202_iP^\u03b3 P^\u03bd \u2202_aP^\u03bd]] = 1/2 Re[Tr[P^\u03bd \u2202_a\u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "\u03a3_{\u03b3\u2209{\u03bd}} Im[Tr[P^\u03b3 \u2202_aP^\u03b3 P^\u03bd \u2202_iP^\u03bd]]",
+      "equals": {
+       "Im[Tr[P^\u03bd \u2202_aP^\u03bd \u2202_iP^\u03bd]]": "1"
+      },
+      "max_fraction_deviation": 1.4432899320127035e-15,
+      "relative_residual": 1.681230403946526e-15,
+      "involves_sum": true,
+      "readable": "\u03a3_{\u03b3\u2209{\u03bd}} Im[Tr[P^\u03b3 \u2202_aP^\u03b3 P^\u03bd \u2202_iP^\u03bd]] = Im[Tr[P^\u03bd \u2202_aP^\u03bd \u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "\u03a3_{\u03b3\u2209{\u03bd}} Re[Tr[P^\u03b3 \u2202_aP^\u03b3 P^\u03bd \u2202_iP^\u03bd]]",
+      "equals": {
+       "Re[Tr[P^\u03bd \u2202_a\u2202_iP^\u03bd]]": "1/2"
+      },
+      "max_fraction_deviation": 2.5757174171303632e-14,
+      "relative_residual": 5.161150647844711e-14,
+      "involves_sum": true,
+      "readable": "\u03a3_{\u03b3\u2209{\u03bd}} Re[Tr[P^\u03b3 \u2202_aP^\u03b3 P^\u03bd \u2202_iP^\u03bd]] = 1/2 Re[Tr[P^\u03bd \u2202_a\u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "\u03a3_{\u03b3\u2209{\u03bd}} Im[Tr[P^\u03b3 \u2202_aP^\u03b3 P^\u03bd \u2202_iP^\u03b3]]",
+      "equals": {
+       "Im[Tr[P^\u03bd \u2202_aP^\u03bd \u2202_iP^\u03bd]]": "-1"
+      },
+      "max_fraction_deviation": 1.5543122344752192e-15,
+      "relative_residual": 1.9120719986418146e-15,
+      "involves_sum": true,
+      "readable": "\u03a3_{\u03b3\u2209{\u03bd}} Im[Tr[P^\u03b3 \u2202_aP^\u03b3 P^\u03bd \u2202_iP^\u03b3]] = \u2212 Im[Tr[P^\u03bd \u2202_aP^\u03bd \u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "\u03a3_{\u03b3\u2209{\u03bd}} Re[Tr[P^\u03b3 \u2202_aP^\u03b3 P^\u03bd \u2202_iP^\u03b3]]",
+      "equals": {
+       "Re[Tr[P^\u03bd \u2202_a\u2202_iP^\u03bd]]": "-1/2"
+      },
+      "max_fraction_deviation": 3.9968028886505635e-15,
+      "relative_residual": 8.16076449269037e-15,
+      "involves_sum": true,
+      "readable": "\u03a3_{\u03b3\u2209{\u03bd}} Re[Tr[P^\u03b3 \u2202_aP^\u03b3 P^\u03bd \u2202_iP^\u03b3]] = \u2212 1/2 Re[Tr[P^\u03bd \u2202_a\u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "\u03a3_{\u03b3\u2209{\u03bd}} Im[Tr[\u2202_aP^\u03b3 \u2202_iP^\u03b3 P^\u03bd]]",
+      "equals": {
+       "Im[Tr[P^\u03bd \u2202_aP^\u03bd \u2202_iP^\u03bd]]": "1"
+      },
+      "max_fraction_deviation": 4.440892098500626e-16,
+      "relative_residual": 6.178027594690812e-16,
+      "involves_sum": true,
+      "readable": "\u03a3_{\u03b3\u2209{\u03bd}} Im[Tr[\u2202_aP^\u03b3 \u2202_iP^\u03b3 P^\u03bd]] = Im[Tr[P^\u03bd \u2202_aP^\u03bd \u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "\u03a3_{\u03b3\u2209{\u03bd}} Re[Tr[\u2202_aP^\u03b3 \u2202_iP^\u03b3 P^\u03bd]]",
+      "equals": {
+       "Re[Tr[P^\u03bd \u2202_a\u2202_iP^\u03bd]]": "-1/2"
+      },
+      "max_fraction_deviation": 1.199040866595169e-14,
+      "relative_residual": 2.397037091087446e-14,
+      "involves_sum": true,
+      "readable": "\u03a3_{\u03b3\u2209{\u03bd}} Re[Tr[\u2202_aP^\u03b3 \u2202_iP^\u03b3 P^\u03bd]] = \u2212 1/2 Re[Tr[P^\u03bd \u2202_a\u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "\u03a3_{\u03b3\u2209{\u03bd}} Im[Tr[P^\u03b3 \u2202_iP^\u03b3 \u2202_aP^\u03bd]]",
+      "equals": {
+       "Im[Tr[P^\u03bd \u2202_aP^\u03bd \u2202_iP^\u03bd]]": "-1"
+      },
+      "max_fraction_deviation": 0.0,
+      "relative_residual": 9.146261607622433e-16,
+      "involves_sum": true,
+      "readable": "\u03a3_{\u03b3\u2209{\u03bd}} Im[Tr[P^\u03b3 \u2202_iP^\u03b3 \u2202_aP^\u03bd]] = \u2212 Im[Tr[P^\u03bd \u2202_aP^\u03bd \u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "\u03a3_{\u03b3\u2209{\u03bd}} Re[Tr[P^\u03b3 \u2202_iP^\u03b3 \u2202_aP^\u03bd]]",
+      "equals": {
+       "Re[Tr[P^\u03bd \u2202_a\u2202_iP^\u03bd]]": "1/2"
+      },
+      "max_fraction_deviation": 1.7763568394002505e-14,
+      "relative_residual": 3.552202275152038e-14,
+      "involves_sum": true,
+      "readable": "\u03a3_{\u03b3\u2209{\u03bd}} Re[Tr[P^\u03b3 \u2202_iP^\u03b3 \u2202_aP^\u03bd]] = 1/2 Re[Tr[P^\u03bd \u2202_a\u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "\u03a3_{\u03b3\u2209{\u03bd}} Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd]]",
+      "equals": {
+       "Im[Tr[P^\u03bd \u2202_aP^\u03bd \u2202_iP^\u03bd]]": "1"
+      },
+      "max_fraction_deviation": 2.1094237467877974e-15,
+      "relative_residual": 2.3535979645580026e-15,
+      "involves_sum": true,
+      "readable": "\u03a3_{\u03b3\u2209{\u03bd}} Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd]] = Im[Tr[P^\u03bd \u2202_aP^\u03bd \u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "\u03a3_{\u03b3\u2209{\u03bd}} Re[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd]]",
+      "equals": {
+       "Re[Tr[P^\u03bd \u2202_a\u2202_iP^\u03bd]]": "1/2"
+      },
+      "max_fraction_deviation": 0.0,
+      "relative_residual": 1.3038021417769193e-15,
+      "involves_sum": true,
+      "readable": "\u03a3_{\u03b3\u2209{\u03bd}} Re[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd]] = 1/2 Re[Tr[P^\u03bd \u2202_a\u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "Re[Tr[P^\u03bd \u2202_aP^\u03bd \u2202_iP^\u03bd]]",
+      "equals": {
+       "Re[Tr[P^\u03bd \u2202_a\u2202_iP^\u03bd]]": "-1/2"
+      },
+      "max_fraction_deviation": 2.220446049250313e-15,
+      "relative_residual": 4.5220277618235406e-15,
+      "involves_sum": false,
+      "readable": "Re[Tr[P^\u03bd \u2202_aP^\u03bd \u2202_iP^\u03bd]] = \u2212 1/2 Re[Tr[P^\u03bd \u2202_a\u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "Re[Tr[\u2202_aP^\u03bd \u2202_iP^\u03bd]]",
+      "equals": {
+       "Re[Tr[P^\u03bd \u2202_a\u2202_iP^\u03bd]]": "-1"
+      },
+      "max_fraction_deviation": 2.7533531010703882e-14,
+      "relative_residual": 2.7564128159747327e-14,
+      "involves_sum": false,
+      "readable": "Re[Tr[\u2202_aP^\u03bd \u2202_iP^\u03bd]] = \u2212 Re[Tr[P^\u03bd \u2202_a\u2202_iP^\u03bd]]"
+     }
+    ],
+    "kept": 2,
+    "recheck_all_rows": 1.3038021417769185e-15
+   },
+   "n4_only": {
+    "zero": [],
+    "relations": [],
+    "rank": 2,
+    "singular_gap": [
+     0.9999999999999992,
+     null
+    ]
+   },
+   "n3_only": {
+    "zero": [],
+    "relations": [],
+    "rank": 2,
+    "singular_gap": [
+     0.9999999999999996,
+     null
+    ]
+   },
+   "2D_only": {
+    "zero": [],
+    "relations": [],
+    "rank": 2,
+    "singular_gap": [
+     0.9999999999999996,
+     null
+    ]
+   },
+   "2D_and_n4_only": {
+    "zero": [],
+    "relations": [],
+    "rank": 2,
+    "singular_gap": [
+     0.9999999999999996,
+     null
+    ]
+   },
+   "2D_and_n3_only": {
+    "zero": [],
+    "relations": [],
+    "rank": 2,
+    "singular_gap": [
+     0.9999999999999998,
+     null
+    ]
+   },
+   "named_span": {
+    "named_columns": 8,
+    "rank_named": 2,
+    "rank_words": 2,
+    "rank_union": 2,
+    "words_outside_named_span": [],
+    "named_outside_word_span": 0
+   }
+  },
+  "\u03bd\u03b3": {
+   "fixed": [
+    "\u03bd",
+    "\u03b3"
+   ],
+   "lower": 4,
+   "own": 24,
+   "summed": 0,
+   "general": {
+    "zero": [],
+    "rank": 6,
+    "singular_gap": [
+     0.18055882348992883,
+     4.578587317142801e-16
+    ],
+    "relations": [
+     {
+      "dropped": "Im[Tr[P^\u03b3 \u2202_aP^\u03bd P^\u03bd \u2202_iP^\u03bd]]",
+      "equals": {
+       "Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd]]": "-1"
+      },
+      "max_fraction_deviation": 1.5543122344752192e-15,
+      "relative_residual": 1.7371052889087886e-15,
+      "involves_sum": false,
+      "readable": "Im[Tr[P^\u03b3 \u2202_aP^\u03bd P^\u03bd \u2202_iP^\u03bd]] = \u2212 Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "Re[Tr[P^\u03b3 \u2202_aP^\u03bd P^\u03bd \u2202_iP^\u03bd]]",
+      "equals": {
+       "Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bd]]": "1/2"
+      },
+      "max_fraction_deviation": 4.1300296516055823e-14,
+      "relative_residual": 8.257671894025371e-14,
+      "involves_sum": false,
+      "readable": "Re[Tr[P^\u03b3 \u2202_aP^\u03bd P^\u03bd \u2202_iP^\u03bd]] = 1/2 Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "Im[Tr[P^\u03b3 \u2202_iP^\u03b3 P^\u03bd \u2202_aP^\u03bd]]",
+      "equals": {
+       "Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd]]": "-1"
+      },
+      "max_fraction_deviation": 5.551115123125783e-15,
+      "relative_residual": 5.6475241968353645e-15,
+      "involves_sum": false,
+      "readable": "Im[Tr[P^\u03b3 \u2202_iP^\u03b3 P^\u03bd \u2202_aP^\u03bd]] = \u2212 Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "Re[Tr[P^\u03b3 \u2202_iP^\u03b3 P^\u03bd \u2202_aP^\u03bd]]",
+      "equals": {
+       "Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bd]]": "-1/2"
+      },
+      "max_fraction_deviation": 2.7755575615628914e-14,
+      "relative_residual": 5.561700670918217e-14,
+      "involves_sum": false,
+      "readable": "Re[Tr[P^\u03b3 \u2202_iP^\u03b3 P^\u03bd \u2202_aP^\u03bd]] = \u2212 1/2 Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "Im[Tr[P^\u03b3 \u2202_aP^\u03b3 P^\u03bd \u2202_iP^\u03bd]]",
+      "equals": {
+       "Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd]]": "1"
+      },
+      "max_fraction_deviation": 1.6209256159527285e-14,
+      "relative_residual": 1.6207905522190256e-14,
+      "involves_sum": false,
+      "readable": "Im[Tr[P^\u03b3 \u2202_aP^\u03b3 P^\u03bd \u2202_iP^\u03bd]] = Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "Re[Tr[P^\u03b3 \u2202_aP^\u03b3 P^\u03bd \u2202_iP^\u03bd]]",
+      "equals": {
+       "Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bd]]": "-1/2"
+      },
+      "max_fraction_deviation": 1.3933298959045715e-14,
+      "relative_residual": 2.782290455743691e-14,
+      "involves_sum": false,
+      "readable": "Re[Tr[P^\u03b3 \u2202_aP^\u03b3 P^\u03bd \u2202_iP^\u03bd]] = \u2212 1/2 Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "Im[Tr[P^\u03b3 \u2202_aP^\u03b3 P^\u03bd \u2202_iP^\u03b3]]",
+      "equals": {
+       "Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd]]": "-1"
+      },
+      "max_fraction_deviation": 3.552713678800501e-15,
+      "relative_residual": 3.6212384686240995e-15,
+      "involves_sum": false,
+      "readable": "Im[Tr[P^\u03b3 \u2202_aP^\u03b3 P^\u03bd \u2202_iP^\u03b3]] = \u2212 Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "Re[Tr[P^\u03b3 \u2202_aP^\u03b3 P^\u03bd \u2202_iP^\u03b3]]",
+      "equals": {
+       "Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bd]]": "1/2"
+      },
+      "max_fraction_deviation": 5.101474798152594e-14,
+      "relative_residual": 1.0196061955189788e-13,
+      "involves_sum": false,
+      "readable": "Re[Tr[P^\u03b3 \u2202_aP^\u03b3 P^\u03bd \u2202_iP^\u03b3]] = 1/2 Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "Im[Tr[\u2202_iP^\u03b3 P^\u03bd \u2202_aP^\u03bd]]",
+      "equals": {
+       "Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd]]": "-1"
+      },
+      "max_fraction_deviation": 7.105427357601002e-15,
+      "relative_residual": 7.27206857646316e-15,
+      "involves_sum": false,
+      "readable": "Im[Tr[\u2202_iP^\u03b3 P^\u03bd \u2202_aP^\u03bd]] = \u2212 Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "Re[Tr[\u2202_iP^\u03b3 P^\u03bd \u2202_aP^\u03bd]]",
+      "equals": {
+       "Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bd]]": "-1/2"
+      },
+      "max_fraction_deviation": 4.030109579389318e-14,
+      "relative_residual": 8.063313928726683e-14,
+      "involves_sum": false,
+      "readable": "Re[Tr[\u2202_iP^\u03b3 P^\u03bd \u2202_aP^\u03bd]] = \u2212 1/2 Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "Im[Tr[\u2202_aP^\u03b3 P^\u03bd \u2202_iP^\u03bd]]",
+      "equals": {
+       "Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd]]": "1"
+      },
+      "max_fraction_deviation": 8.43769498715119e-15,
+      "relative_residual": 8.54192108277738e-15,
+      "involves_sum": false,
+      "readable": "Im[Tr[\u2202_aP^\u03b3 P^\u03bd \u2202_iP^\u03bd]] = Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "Re[Tr[\u2202_aP^\u03b3 P^\u03bd \u2202_iP^\u03bd]]",
+      "equals": {
+       "Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bd]]": "-1/2"
+      },
+      "max_fraction_deviation": 4.4075854077618715e-14,
+      "relative_residual": 8.815042981648958e-14,
+      "involves_sum": false,
+      "readable": "Re[Tr[\u2202_aP^\u03b3 P^\u03bd \u2202_iP^\u03bd]] = \u2212 1/2 Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "Im[Tr[\u2202_aP^\u03b3 \u2202_iP^\u03b3 P^\u03bd]]",
+      "equals": {
+       "Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd]]": "1"
+      },
+      "max_fraction_deviation": 7.105427357601002e-15,
+      "relative_residual": 7.200145446903684e-15,
+      "involves_sum": false,
+      "readable": "Im[Tr[\u2202_aP^\u03b3 \u2202_iP^\u03b3 P^\u03bd]] = Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "Re[Tr[\u2202_aP^\u03b3 \u2202_iP^\u03b3 P^\u03bd]]",
+      "equals": {
+       "Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bd]]": "1/2"
+      },
+      "max_fraction_deviation": 1.9984014443252818e-14,
+      "relative_residual": 3.997262776452019e-14,
+      "involves_sum": false,
+      "readable": "Re[Tr[\u2202_aP^\u03b3 \u2202_iP^\u03b3 P^\u03bd]] = 1/2 Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "Im[Tr[P^\u03b3 \u2202_aP^\u03bd \u2202_iP^\u03bd]]",
+      "equals": {
+       "Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd]]": "-1"
+      },
+      "max_fraction_deviation": 1.887379141862766e-15,
+      "relative_residual": 2.0253113849392825e-15,
+      "involves_sum": false,
+      "readable": "Im[Tr[P^\u03b3 \u2202_aP^\u03bd \u2202_iP^\u03bd]] = \u2212 Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "Re[Tr[P^\u03b3 \u2202_aP^\u03bd \u2202_iP^\u03bd]]",
+      "equals": {
+       "Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bd]]": "1/2"
+      },
+      "max_fraction_deviation": 1.0436096431476471e-14,
+      "relative_residual": 2.090465316202491e-14,
+      "involves_sum": false,
+      "readable": "Re[Tr[P^\u03b3 \u2202_aP^\u03bd \u2202_iP^\u03bd]] = 1/2 Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "Im[Tr[P^\u03b3 \u2202_iP^\u03b3 \u2202_aP^\u03bd]]",
+      "equals": {
+       "Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd]]": "-1"
+      },
+      "max_fraction_deviation": 5.10702591327572e-15,
+      "relative_residual": 5.227399147424028e-15,
+      "involves_sum": false,
+      "readable": "Im[Tr[P^\u03b3 \u2202_iP^\u03b3 \u2202_aP^\u03bd]] = \u2212 Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "Re[Tr[P^\u03b3 \u2202_iP^\u03b3 \u2202_aP^\u03bd]]",
+      "equals": {
+       "Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bd]]": "-1/2"
+      },
+      "max_fraction_deviation": 2.6700863742235015e-14,
+      "relative_residual": 5.339676351024211e-14,
+      "involves_sum": false,
+      "readable": "Re[Tr[P^\u03b3 \u2202_iP^\u03b3 \u2202_aP^\u03bd]] = \u2212 1/2 Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "Re[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd]]",
+      "equals": {
+       "Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bd]]": "-1/2"
+      },
+      "max_fraction_deviation": 1.9262369477246466e-14,
+      "relative_residual": 3.8523022428629026e-14,
+      "involves_sum": false,
+      "readable": "Re[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd]] = \u2212 1/2 Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "Re[Tr[\u2202_iP^\u03b3 \u2202_aP^\u03bd]]",
+      "equals": {
+       "Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bd]]": "-1"
+      },
+      "max_fraction_deviation": 2.55351295663786e-15,
+      "relative_residual": 2.8373518352943338e-15,
+      "involves_sum": false,
+      "readable": "Re[Tr[\u2202_iP^\u03b3 \u2202_aP^\u03bd]] = \u2212 Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "Re[Tr[\u2202_a\u2202_iP^\u03b3 P^\u03bd]]",
+      "equals": {
+       "Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bd]]": "1"
+      },
+      "max_fraction_deviation": 4.884981308350689e-15,
+      "relative_residual": 5.3745391324719e-15,
+      "involves_sum": false,
+      "readable": "Re[Tr[\u2202_a\u2202_iP^\u03b3 P^\u03bd]] = Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "Re[Tr[\u2202_aP^\u03b3 \u2202_iP^\u03bd]]",
+      "equals": {
+       "Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bd]]": "-1"
+      },
+      "max_fraction_deviation": 6.994405055138486e-15,
+      "relative_residual": 7.123580415850792e-15,
+      "involves_sum": false,
+      "readable": "Re[Tr[\u2202_aP^\u03b3 \u2202_iP^\u03bd]] = \u2212 Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bd]]"
+     }
+    ],
+    "kept": 6,
+    "recheck_all_rows": 2.2961622088938882e-15
+   },
+   "n4_only": {
+    "zero": [],
+    "relations": [],
+    "rank": 6,
+    "singular_gap": [
+     0.3943681684638951,
+     null
+    ]
+   },
+   "n3_only": {
+    "zero": [],
+    "relations": [],
+    "rank": 6,
+    "singular_gap": [
+     0.2982983744768662,
+     null
+    ]
+   },
+   "2D_only": {
+    "zero": [],
+    "relations": [],
+    "rank": 6,
+    "singular_gap": [
+     0.4362296895089078,
+     null
+    ]
+   },
+   "2D_and_n4_only": {
+    "zero": [],
+    "relations": [],
+    "rank": 6,
+    "singular_gap": [
+     0.3990652871003803,
+     null
+    ]
+   },
+   "2D_and_n3_only": {
+    "zero": [],
+    "relations": [],
+    "rank": 6,
+    "singular_gap": [
+     0.30645572433521284,
+     null
+    ]
+   },
+   "named_span": {
+    "named_columns": 24,
+    "rank_named": 6,
+    "rank_words": 6,
+    "rank_union": 6,
+    "words_outside_named_span": [],
+    "named_outside_word_span": 0
+   }
+  },
+  "\u03bd\u03b3\u03bc": {
+   "fixed": [
+    "\u03bd",
+    "\u03b3",
+    "\u03bc"
+   ],
+   "lower": 12,
+   "own": 12,
+   "summed": 0,
+   "general": {
+    "zero": [
+     "Re[Tr[P^\u03b3 \u2202_aP^\u03bc \u2202_iP^\u03bd]]",
+     "Im[Tr[P^\u03b3 \u2202_aP^\u03bc \u2202_iP^\u03bd]]",
+     "Re[Tr[P^\u03b3 \u2202_iP^\u03bc \u2202_aP^\u03bd]]",
+     "Im[Tr[P^\u03b3 \u2202_iP^\u03bc \u2202_aP^\u03bd]]",
+     "Re[Tr[\u2202_aP^\u03b3 P^\u03bc \u2202_iP^\u03bd]]",
+     "Im[Tr[\u2202_aP^\u03b3 P^\u03bc \u2202_iP^\u03bd]]",
+     "Re[Tr[\u2202_aP^\u03b3 \u2202_iP^\u03bc P^\u03bd]]",
+     "Im[Tr[\u2202_aP^\u03b3 \u2202_iP^\u03bc P^\u03bd]]",
+     "Re[Tr[\u2202_iP^\u03b3 P^\u03bc \u2202_aP^\u03bd]]",
+     "Im[Tr[\u2202_iP^\u03b3 P^\u03bc \u2202_aP^\u03bd]]",
+     "Re[Tr[\u2202_iP^\u03b3 \u2202_aP^\u03bc P^\u03bd]]",
+     "Im[Tr[\u2202_iP^\u03b3 \u2202_aP^\u03bc P^\u03bd]]"
+    ],
+    "rank": 12,
+    "singular_gap": [
+     0.2645008070818407,
+     null
+    ],
+    "relations": [],
+    "kept": 12,
+    "recheck_all_rows": 0.0
+   },
+   "n4_only": {
+    "zero": [],
+    "relations": [],
+    "rank": 12,
+    "singular_gap": [
+     0.2003998580301982,
+     null
+    ]
+   },
+   "n3_only": {
+    "zero": [],
+    "relations": [
+     {
+      "dropped": "Im[Tr[P^\u03bc \u2202_aP^\u03bc \u2202_iP^\u03b3]]",
+      "equals": {
+       "Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03b3]]": "1",
+       "Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd]]": "1"
+      },
+      "max_fraction_deviation": 2.220446049250313e-15,
+      "relative_residual": 2.4773314447814983e-15,
+      "involves_sum": false,
+      "readable": "Im[Tr[P^\u03bc \u2202_aP^\u03bc \u2202_iP^\u03b3]] = Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03b3]] + Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "Re[Tr[P^\u03bc \u2202_a\u2202_iP^\u03b3]]",
+      "equals": {
+       "Re[Tr[P^\u03bd \u2202_a\u2202_iP^\u03bd]]": "1/2",
+       "Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03b3]]": "-1/2",
+       "Re[Tr[P^\u03bc \u2202_a\u2202_iP^\u03bc]]": "-1/2"
+      },
+      "max_fraction_deviation": 5.551115123125783e-16,
+      "relative_residual": 1.2986509005431975e-15,
+      "involves_sum": false,
+      "readable": "Re[Tr[P^\u03bc \u2202_a\u2202_iP^\u03b3]] = 1/2 Re[Tr[P^\u03bd \u2202_a\u2202_iP^\u03bd]] \u2212 1/2 Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03b3]] \u2212 1/2 Re[Tr[P^\u03bc \u2202_a\u2202_iP^\u03bc]]"
+     },
+     {
+      "dropped": "Im[Tr[P^\u03bc \u2202_aP^\u03bc \u2202_iP^\u03bd]]",
+      "equals": {
+       "Im[Tr[P^\u03bd \u2202_aP^\u03bd \u2202_iP^\u03bd]]": "1",
+       "Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd]]": "-1"
+      },
+      "max_fraction_deviation": 1.1102230246251565e-15,
+      "relative_residual": 2.2221676372037303e-15,
+      "involves_sum": false,
+      "readable": "Im[Tr[P^\u03bc \u2202_aP^\u03bc \u2202_iP^\u03bd]] = Im[Tr[P^\u03bd \u2202_aP^\u03bd \u2202_iP^\u03bd]] \u2212 Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "Re[Tr[P^\u03bc \u2202_a\u2202_iP^\u03bd]]",
+      "equals": {
+       "Re[Tr[P^\u03bd \u2202_a\u2202_iP^\u03bd]]": "-1/2",
+       "Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03b3]]": "1/2",
+       "Re[Tr[P^\u03bc \u2202_a\u2202_iP^\u03bc]]": "-1/2"
+      },
+      "max_fraction_deviation": 5.551115123125783e-16,
+      "relative_residual": 1.3450879603988521e-15,
+      "involves_sum": false,
+      "readable": "Re[Tr[P^\u03bc \u2202_a\u2202_iP^\u03bd]] = \u2212 1/2 Re[Tr[P^\u03bd \u2202_a\u2202_iP^\u03bd]] + 1/2 Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03b3]] \u2212 1/2 Re[Tr[P^\u03bc \u2202_a\u2202_iP^\u03bc]]"
+     },
+     {
+      "dropped": "Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bd]]",
+      "equals": {
+       "Re[Tr[P^\u03bd \u2202_a\u2202_iP^\u03bd]]": "-1/2",
+       "Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03b3]]": "-1/2",
+       "Re[Tr[P^\u03bc \u2202_a\u2202_iP^\u03bc]]": "1/2"
+      },
+      "max_fraction_deviation": 3.3306690738754696e-16,
+      "relative_residual": 1.328545914822989e-15,
+      "involves_sum": false,
+      "readable": "Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bd]] = \u2212 1/2 Re[Tr[P^\u03bd \u2202_a\u2202_iP^\u03bd]] \u2212 1/2 Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03b3]] + 1/2 Re[Tr[P^\u03bc \u2202_a\u2202_iP^\u03bc]]"
+     },
+     {
+      "dropped": "Im[Tr[P^\u03bc \u2202_aP^\u03bc \u2202_iP^\u03bc]]",
+      "equals": {
+       "Im[Tr[P^\u03bd \u2202_aP^\u03bd \u2202_iP^\u03bd]]": "-1",
+       "Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03b3]]": "-1"
+      },
+      "max_fraction_deviation": 1.5543122344752192e-15,
+      "relative_residual": 2.13789779907585e-15,
+      "involves_sum": false,
+      "readable": "Im[Tr[P^\u03bc \u2202_aP^\u03bc \u2202_iP^\u03bc]] = \u2212 Im[Tr[P^\u03bd \u2202_aP^\u03bd \u2202_iP^\u03bd]] \u2212 Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03b3]]"
+     }
+    ],
+    "rank": 6,
+    "singular_gap": [
+     0.5525606402160426,
+     7.034274265001474e-16
+    ]
+   },
+   "2D_only": {
+    "zero": [],
+    "relations": [],
+    "rank": 6,
+    "singular_gap": [
+     0.44027837354761185,
+     null
+    ]
+   },
+   "2D_and_n4_only": {
+    "zero": [],
+    "relations": [],
+    "rank": 6,
+    "singular_gap": [
+     0.401839476494261,
+     null
+    ]
+   },
+   "2D_and_n3_only": {
+    "zero": [],
+    "relations": [],
+    "rank": 6,
+    "singular_gap": [
+     0.3130421478279105,
+     null
+    ]
+   },
+   "named_span": {
+    "named_columns": 48,
+    "rank_named": 12,
+    "rank_words": 12,
+    "rank_union": 12,
+    "words_outside_named_span": [],
+    "named_outside_word_span": 0
+   }
+  },
+  "\u03bd\u03b3\u03bc\u03bb": {
+   "fixed": [
+    "\u03bd",
+    "\u03b3",
+    "\u03bc",
+    "\u03bb"
+   ],
+   "lower": 20,
+   "own": 0,
+   "summed": 0,
+   "general": {
+    "zero": [],
+    "rank": 20,
+    "singular_gap": [
+     0.13515800069832715,
+     null
+    ],
+    "relations": [],
+    "kept": 20,
+    "recheck_all_rows": 0.0
+   },
+   "n4_only": {
+    "zero": [],
+    "relations": [
+     {
+      "dropped": "Im[Tr[P^\u03bb \u2202_aP^\u03bb \u2202_iP^\u03bc]]",
+      "equals": {
+       "Im[Tr[P^\u03bc \u2202_aP^\u03bc \u2202_iP^\u03bc]]": "1",
+       "Im[Tr[P^\u03bc \u2202_aP^\u03bc \u2202_iP^\u03bd]]": "1",
+       "Im[Tr[P^\u03bc \u2202_aP^\u03bc \u2202_iP^\u03b3]]": "1"
+      },
+      "max_fraction_deviation": 1.3322676295501878e-15,
+      "relative_residual": 2.936804724628252e-15,
+      "involves_sum": false,
+      "readable": "Im[Tr[P^\u03bb \u2202_aP^\u03bb \u2202_iP^\u03bc]] = Im[Tr[P^\u03bc \u2202_aP^\u03bc \u2202_iP^\u03bc]] + Im[Tr[P^\u03bc \u2202_aP^\u03bc \u2202_iP^\u03bd]] + Im[Tr[P^\u03bc \u2202_aP^\u03bc \u2202_iP^\u03b3]]"
+     },
+     {
+      "dropped": "Re[Tr[P^\u03bb \u2202_a\u2202_iP^\u03bc]]",
+      "equals": {
+       "Re[Tr[P^\u03bd \u2202_a\u2202_iP^\u03bd]]": "1/2",
+       "Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03b3]]": "1/2",
+       "Re[Tr[P^\u03bc \u2202_a\u2202_iP^\u03bc]]": "-1/2",
+       "Re[Tr[P^\u03bb \u2202_a\u2202_iP^\u03bb]]": "-1/2",
+       "Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bd]]": "1"
+      },
+      "max_fraction_deviation": 2.220446049250313e-15,
+      "relative_residual": 4.2479494961150936e-15,
+      "involves_sum": false,
+      "readable": "Re[Tr[P^\u03bb \u2202_a\u2202_iP^\u03bc]] = 1/2 Re[Tr[P^\u03bd \u2202_a\u2202_iP^\u03bd]] + 1/2 Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03b3]] \u2212 1/2 Re[Tr[P^\u03bc \u2202_a\u2202_iP^\u03bc]] \u2212 1/2 Re[Tr[P^\u03bb \u2202_a\u2202_iP^\u03bb]] + Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "Im[Tr[P^\u03bb \u2202_aP^\u03bb \u2202_iP^\u03b3]]",
+      "equals": {
+       "Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03b3]]": "1",
+       "Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd]]": "1",
+       "Im[Tr[P^\u03bc \u2202_aP^\u03bc \u2202_iP^\u03b3]]": "-1"
+      },
+      "max_fraction_deviation": 1.9984014443252818e-15,
+      "relative_residual": 4.011690773084264e-15,
+      "involves_sum": false,
+      "readable": "Im[Tr[P^\u03bb \u2202_aP^\u03bb \u2202_iP^\u03b3]] = Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03b3]] + Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd]] \u2212 Im[Tr[P^\u03bc \u2202_aP^\u03bc \u2202_iP^\u03b3]]"
+     },
+     {
+      "dropped": "Re[Tr[P^\u03bb \u2202_a\u2202_iP^\u03b3]]",
+      "equals": {
+       "Re[Tr[P^\u03bd \u2202_a\u2202_iP^\u03bd]]": "1/2",
+       "Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03b3]]": "-1/2",
+       "Re[Tr[P^\u03bc \u2202_a\u2202_iP^\u03bc]]": "1/2",
+       "Re[Tr[P^\u03bb \u2202_a\u2202_iP^\u03bb]]": "-1/2",
+       "Re[Tr[P^\u03bc \u2202_a\u2202_iP^\u03bd]]": "1"
+      },
+      "max_fraction_deviation": 2.942091015256665e-15,
+      "relative_residual": 5.3173942133709054e-15,
+      "involves_sum": false,
+      "readable": "Re[Tr[P^\u03bb \u2202_a\u2202_iP^\u03b3]] = 1/2 Re[Tr[P^\u03bd \u2202_a\u2202_iP^\u03bd]] \u2212 1/2 Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03b3]] + 1/2 Re[Tr[P^\u03bc \u2202_a\u2202_iP^\u03bc]] \u2212 1/2 Re[Tr[P^\u03bb \u2202_a\u2202_iP^\u03bb]] + Re[Tr[P^\u03bc \u2202_a\u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "Re[Tr[P^\u03bc \u2202_a\u2202_iP^\u03b3]]",
+      "equals": {
+       "Re[Tr[P^\u03bd \u2202_a\u2202_iP^\u03bd]]": "-1/2",
+       "Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03b3]]": "-1/2",
+       "Re[Tr[P^\u03bc \u2202_a\u2202_iP^\u03bc]]": "-1/2",
+       "Re[Tr[P^\u03bb \u2202_a\u2202_iP^\u03bb]]": "1/2",
+       "Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bd]]": "-1",
+       "Re[Tr[P^\u03bc \u2202_a\u2202_iP^\u03bd]]": "-1"
+      },
+      "max_fraction_deviation": 2.220446049250313e-15,
+      "relative_residual": 4.201531263728962e-15,
+      "involves_sum": false,
+      "readable": "Re[Tr[P^\u03bc \u2202_a\u2202_iP^\u03b3]] = \u2212 1/2 Re[Tr[P^\u03bd \u2202_a\u2202_iP^\u03bd]] \u2212 1/2 Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03b3]] \u2212 1/2 Re[Tr[P^\u03bc \u2202_a\u2202_iP^\u03bc]] + 1/2 Re[Tr[P^\u03bb \u2202_a\u2202_iP^\u03bb]] \u2212 Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bd]] \u2212 Re[Tr[P^\u03bc \u2202_a\u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "Im[Tr[P^\u03bb \u2202_aP^\u03bb \u2202_iP^\u03bd]]",
+      "equals": {
+       "Im[Tr[P^\u03bd \u2202_aP^\u03bd \u2202_iP^\u03bd]]": "1",
+       "Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd]]": "-1",
+       "Im[Tr[P^\u03bc \u2202_aP^\u03bc \u2202_iP^\u03bd]]": "-1"
+      },
+      "max_fraction_deviation": 2.4424906541753444e-15,
+      "relative_residual": 3.238892655505551e-15,
+      "involves_sum": false,
+      "readable": "Im[Tr[P^\u03bb \u2202_aP^\u03bb \u2202_iP^\u03bd]] = Im[Tr[P^\u03bd \u2202_aP^\u03bd \u2202_iP^\u03bd]] \u2212 Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03bd]] \u2212 Im[Tr[P^\u03bc \u2202_aP^\u03bc \u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "Re[Tr[P^\u03bb \u2202_a\u2202_iP^\u03bd]]",
+      "equals": {
+       "Re[Tr[P^\u03bd \u2202_a\u2202_iP^\u03bd]]": "-1",
+       "Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bd]]": "-1",
+       "Re[Tr[P^\u03bc \u2202_a\u2202_iP^\u03bd]]": "-1"
+      },
+      "max_fraction_deviation": 7.771561172376096e-16,
+      "relative_residual": 2.9413590087239634e-15,
+      "involves_sum": false,
+      "readable": "Re[Tr[P^\u03bb \u2202_a\u2202_iP^\u03bd]] = \u2212 Re[Tr[P^\u03bd \u2202_a\u2202_iP^\u03bd]] \u2212 Re[Tr[P^\u03b3 \u2202_a\u2202_iP^\u03bd]] \u2212 Re[Tr[P^\u03bc \u2202_a\u2202_iP^\u03bd]]"
+     },
+     {
+      "dropped": "Im[Tr[P^\u03bb \u2202_aP^\u03bb \u2202_iP^\u03bb]]",
+      "equals": {
+       "Im[Tr[P^\u03bd \u2202_aP^\u03bd \u2202_iP^\u03bd]]": "-1",
+       "Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03b3]]": "-1",
+       "Im[Tr[P^\u03bc \u2202_aP^\u03bc \u2202_iP^\u03bc]]": "-1"
+      },
+      "max_fraction_deviation": 3.885780586188048e-15,
+      "relative_residual": 3.341451745956475e-15,
+      "involves_sum": false,
+      "readable": "Im[Tr[P^\u03bb \u2202_aP^\u03bb \u2202_iP^\u03bb]] = \u2212 Im[Tr[P^\u03bd \u2202_aP^\u03bd \u2202_iP^\u03bd]] \u2212 Im[Tr[P^\u03b3 \u2202_aP^\u03b3 \u2202_iP^\u03b3]] \u2212 Im[Tr[P^\u03bc \u2202_aP^\u03bc \u2202_iP^\u03bc]]"
+     }
+    ],
+    "rank": 12,
+    "singular_gap": [
+     0.500322636731246,
+     9.534262996988112e-16
+    ]
+   },
+   "2D_only": {
+    "zero": [],
+    "relations": [],
+    "rank": 12,
+    "singular_gap": [
+     0.21477126298270285,
+     null
+    ]
+   },
+   "2D_and_n4_only": {
+    "zero": [],
+    "relations": [],
+    "rank": 12,
+    "singular_gap": [
+     0.17308617864709275,
+     null
+    ]
+   },
+   "named_span": {
+    "named_columns": 64,
+    "rank_named": 20,
+    "rank_words": 20,
+    "rank_union": 20,
+    "words_outside_named_span": [],
+    "named_outside_word_span": 0
+   }
+  }
+ }
+}
