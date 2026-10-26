@@ -10,7 +10,8 @@ sys.path.insert(0, str(HERE.parent/'q1_exact_geometry'))
 from multiband_model import build, grid, adjacent_gaps, ordered_assignments  # noqa: E402,F401
 from study import read, write, sha256  # noqa: E402,F401
 
-MODEL_FILES = dict(development='development.json', heldout='heldout.json', two_band='two_band.json')
+MODEL_FILES = dict(development='development.json', heldout='heldout.json', two_band='two_band.json',
+                   development_n5='development_n5.json')
 
 
 def models(which, dimension=None, bands=None):
