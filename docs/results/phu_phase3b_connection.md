@@ -198,8 +198,8 @@ looked at a label). Columns are (third-band weight) × (energy factor) × (form)
   - *two_state:* no third band.
   - *inv:* invariant columns, triples with the weight (ε^μ − ε^ν)/(ε^γ − ε^ν) only.
   - *inv_w2:* inv plus triples with (ε^γ − ε^μ)/(ε^γ − ε^ν). Together the two weights span the unit-weight triple
-    sum, which is i × Tr[P^ν ∂_xP^γ ∂_yP^γ ∂_zP^ν], the second trace in the definition of C^{γν} (not an invariant;
-    not named, conventions v11).
+    sum, a combination of three-state invariants (it also equals i × Tr[P^ν ∂_xP^γ ∂_yP^γ ∂_zP^ν], the second trace in
+    the definition of C^{γν}, which is not a building block and is not named, conventions v11).
   - *inv_H:* inv plus the H-inserted words (velocity-inserted words of 3a S2, velocity-dressed torsion).
   - *all.*
 
@@ -227,12 +227,14 @@ orders, pair-resolved and band-summed (residuals ≤ 1.4e−15).
 
 **What this settles.**
 - **Order q⁰:** invariant-expressible per pair, with two-state forms of (ν, γ) and single-state forms, no third band.
-- **Order q¹, per pair: not expressible in invariants.** It needs one more direction, which either the unit-weight
-  triple sum (equivalently the second trace in C^{γν}, which is not an invariant) or the velocity-inserted words supply. Following M5, this is reported, not
-  hidden. The pair-resolved order-q¹ integrand is not invariant-expressible at the level of named invariants.
-- **Order q¹, after the band sum** over occupied ν and unoccupied γ: **invariant-expressible with the oriented
-  library.** No w2 triples, no velocity insertion, no unoccupied-pair tensor are needed. The non-invariant direction
-  cancels in the band sum.
+- **Order q¹, per pair: expressible in invariants** (classification corrected 2026-10-28, no rerun): two-state
+  invariants plus third-band sums of three-state invariants. It is **not** expressible with two-state invariants plus
+  energy-weighted three-state terms alone (inv: residual 3e−2): it needs one more independent real function, supplied by
+  the unit-weight third-band sum of Im[triple] (inv_w2; a combination of invariants) or by the velocity-inserted traces
+  (inv_H; not invariants).
+- **Order q¹, after the band sum** over occupied ν and unoccupied γ: **expressible with the oriented inv library.** No w2
+  triples, no velocity insertion, no unoccupied-pair tensor are needed: the unit-weight piece becomes the torsion of
+  occupied pairs.
 - **The velocity-dressed torsion is not needed** as an independent column. By I9 it equals
   i (ε^γ − ε^ν) Σ_{μ≠ν,γ} ((ε^μ − ε^ν)/(ε^γ − ε^ν)) (Tr[e^{νγ}_a e^{γμ}_b e^{μν}_c] − Tr[e^{νγ}_a e^{γμ}_c e^{μν}_b]),
   so it lies in the w1-weighted triple columns, which inv already contains.
@@ -397,9 +399,9 @@ Band-summed = oriented library, every M5 occupation pattern. Points where every 
   label to ≤ 6.9e−15. With the composite columns (Ξ, Im[Q]) the spans meet in 12–16 dimensions (I5, I12 put intrinsic
   pieces inside them), so the split is canonical only after decomposing. For n = 2 (2D) the decomposed extrinsic set
   meets the intrinsic span in 1 dimension: T^{αβ} is intrinsic there (L2).
-- The pair-resolved order-q¹ rows use the decomposed extrinsic set with w1 and w2 weights; the w2 weight supplies the
-  direction of the non-invariant trace (Phase 3b report, Section 1.2), so "residual on intrinsic + decomposed extrinsic"
-  ≤ 6.9e−15 there does not make the n ≥ 4 summand invariant-expressible.
+- The pair-resolved order-q¹ rows use the decomposed extrinsic set with w1 and w2 weights; together they contain the
+  unit-weight third-band sum of Im[triple], the one independent real function that energy-weighted three-state terms
+  alone do not supply (Phase 3b report, Section 1.2).
 - The first, pooled run (`t4_intrinsic.py` → `results/t4_intrinsic.json`, `labels`; n = 4 with 5, 2D with 3D, L1 and L2
   only) agrees with this table and is superseded by it.
 
@@ -446,5 +448,7 @@ code it is the real part of `Torsion_A_ab` (`multistate_invariants.py`) and the 
   `observables/interband_kernel.py` (raw label, no geometry import), `tests/test_phu_interband.py`.
 - **No existing file was edited**, apart from the conventions sheet copy (v10, commit ba76387).
 - **Tasks G–K:** see `docs/results/phu_phase3b.md`.
-- **Conventions v11 (2026-10-28):** building-block rule. A single (ν, γ) order-q¹ summand that needs the second trace
-  of C^{γν} is reported as not expressible in invariants (n ≥ 4); that trace is not named and is never a building block.
+- **Conventions v11 (2026-10-28):** building-block rule. The second trace of C^{γν} is not named and is never a building
+  block. The term it would describe is written as the unit-weight third-band sum of Im[triple], a combination of
+  three-state invariants, so every (ν, γ) order-q¹ summand is expressible in invariants (classification corrected
+  2026-10-28).

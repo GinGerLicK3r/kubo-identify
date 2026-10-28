@@ -83,12 +83,15 @@ to ≤ 1.4e−15, and after I6, I11 and I2 it simplifies to)
   −Re[𝒯^{νγ}_{i,jh}] (I11, I2), so the third and fourth lines together equal
   −Σ_{μ≠ν,γ} ((ε^γ − ε^μ)/(ε^γ − ε^ν)) Re[−i (Tr[e^{νγ}_i e^{γμ}_h e^{μν}_j] − Tr[e^{νγ}_i e^{γμ}_j e^{μν}_h]) + (i ↔ j)]
   (≤ 9.3e−16 against the labels, [W]).
-- **For n ≥ 4 this (ν, γ) summand is not expressible in invariants** (conventions v11; your decision of 2026-10-28).
-  The last line is a trace that is not an invariant: the ij-symmetrized second trace in the definition of
-  C^{γν}_{i,hj}. It carries exactly one real function beyond the invariants ([T3]: residual 3e−2 without it, rank + 1
-  with it). It is not named and is not a building block. By B.3.5 it equals the unit-weight third-band sum
-  Σ_{μ≠ν,γ} Im[Tr[e^{νγ}_i e^{γμ}_h e^{μν}_j] + (i ↔ j)] (≤ 5e−14, [W]); a velocity-inserted word can also supply it
-  ([H], `order q^1 pair inv_H`), and that is not an invariant either.
+- **This (ν, γ) summand is expressible in invariants for every n** (your correction of 2026-10-28): two-state
+  invariants plus third-band sums of three-state invariants. By B.3.5 the last line equals the unit-weight third-band
+  sum Σ_{μ≠ν,γ} Im[Tr[e^{νγ}_i e^{γμ}_h e^{μν}_j] + (i ↔ j)] (≤ 5e−14, [W]), a combination of three-state invariants; it is
+  used in that form. Written as the trace Re[Tr[P^ν ∂_iP^γ ∂_hP^γ ∂_jP^ν] + (i ↔ j)] (the second trace in the definition
+  of C^{γν}_{i,hj}) it is not a building block and is not named (conventions v11).
+- **It is not expressible with two-state invariants plus energy-weighted three-state terms alone.** The unit-weight sum
+  carries exactly one independent real function beyond them ([T3]: residual 3e−2 without it, rank + 1 with it). A
+  velocity-inserted trace can supply the same independent real function ([H], `order q^1 pair inv_H`); it is not an
+  invariant.
 - **The totally antisymmetric part of Re[𝒯]** cannot enter any order-q¹ label: the label is symmetric in ij, and a
   totally antisymmetric tensor vanishes under ij symmetrization (its columns are ≤ 3.5e−18 after symmetrization; [Z]).
 - **Energy dependence.** The third band enters only through ε^μ, linearly, as (ε^μ − ε^ν)/(ε^γ − ε^ν), and through its
@@ -118,8 +121,8 @@ and the sum rule Σ_{ν∈occ} Σ_{γ∉occ} g^{νγ} = −Σ_ν g^ν − 2Σ_{�
 - **Status.** ≤ 1.7e−15 against the frozen formula ([D]) and ≤ 9.0e−16 against the labels ([W]), n = 2–5, every M5
   occupation pattern including non-adjacent ones. With the contorsion: replace each Re[𝒯_{i,jh} + 𝒯_{j,ih}] by
   −Re[𝒦_{h,ij} + 𝒦_{h,ji}] (≤ 1.7e−15, [D]).
-- **This is invariant-expressible.** The non-invariant line of 1.2 becomes, after the band sum, the real torsion of
-  occupied pairs:
+- **The unit-weight piece becomes the torsion of occupied pairs.** The last line of 1.2 becomes, after the band sum,
+  the real torsion of occupied pairs, so no unit-weight three-state term remains:
 
     Σ_{ν∈occ} Σ_{γ∉occ} Re[Tr[P^ν ∂_iP^γ ∂_hP^γ ∂_jP^ν] + (i ↔ j)] = Σ_{ν<ν′∈occ} Re[𝒯^{νν′}_{i,jh} + 𝒯^{νν′}_{j,ih}]
 
@@ -173,16 +176,17 @@ and the sum rule Σ_{ν∈occ} Σ_{γ∉occ} g^{νγ} = −Σ_ν g^ν − 2Σ_{�
 
 checked to ≤ 6.9e−16 [W]. Everything that survives is intrinsic.
 - Both torsion lines vanish, because 𝒯 = 0 for n = 2 (I3).
-- The non-invariant last line vanishes: with no third band it is an empty sum.
+- The unit-weight third-band line vanishes: with no third band it is an empty sum.
 - What remains is the quantum metric of the valence band, its Christoffel symbols and the band velocities.
 - Decomposed into intrinsic and extrinsic: all intrinsic (for n = 2 the whole of C^{αβ} is intrinsic, T4).
 
 ## 3. Notable points
 - **The order-q⁰ term per pair is just −Ω^{νγ}.** The band-summed static Hall response is −Σ_ν Ω^ν, a known result,
   here with the sign and factor of this label definition.
-- **The one non-invariant direction cancels in the conductivity.** For n ≥ 4 a single (ν, γ) order-q¹ summand is not
-  expressible in invariants: it needs one real function supplied by the ij-symmetrized second trace in C^{γν}. In the
-  band sum over occupied ν and unoccupied γ that function becomes the real torsion of occupied pairs.
+- **The unit-weight third-band sum turns into occupied-pair torsion.** Every (ν, γ) order-q¹ summand is expressible in
+  invariants: two-state invariants plus third-band sums of three-state invariants, among them one unit-weight sum (one
+  independent real function beyond two-state invariants plus energy-weighted three-state terms). In the band sum over
+  occupied ν and unoccupied γ that unit-weight piece becomes the real torsion of occupied pairs.
 - **What the order-q¹ term depends on.** In decomposed blocks: Γ and g of pairs with velocities, the real torsion of
   pairs, its third-band resolution weighted by energy ratios, and occupied-pair real torsion. No Berry curvature, no Γ̃,
   no skewness tensor (T^{νγ}, T^ν) appears. Ξ and Re[Q] appear in the fitted form only through their real parts,
