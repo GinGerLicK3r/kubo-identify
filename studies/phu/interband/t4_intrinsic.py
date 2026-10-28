@@ -214,7 +214,10 @@ TARGETS = {
     'Im[Torsion] cyclic part': cyclic_im_torsion, 'Im[Torsion] non-cyclic part': noncyclic_im_torsion,
     'Re[Xi]': part('Xi_ab', 'real'), 'Im[Xi]': part('Xi_ab', 'imag'),
     'Re[K]': part('Contorsion_ab', 'real'), 'Im[K]': part('Contorsion_ab', 'imag'),
+    'Re[Torsion] totally antisymmetric part': part('Torsion_A_ab', 'real'),
+    'Re[Torsion] rest': lambda ctx, bands, axes: part('Torsion_ab', 'real')(ctx, bands, axes)-part('Torsion_A_ab', 'real')(ctx, bands, axes),
 }
+NEW_TARGETS = ('Re[Torsion] totally antisymmetric part', 'Re[Torsion] rest')
 CONTROLS = {
     'control Gamma^{ab} in L1': (part('Gamma_ab', 'real'), 'L1'),
     'control cyclic Im[Torsion] in L1': (cyclic_im_torsion, 'L1'),
@@ -246,7 +249,7 @@ def test(mats, y, libs):
     return {L: dict(new=new_functions(mats[L], y)[0], residual=fit(mats[L], y[:, 0], [])['residual']) for L in libs}
 
 
-def run_dataset(params, seed=20261114):
+def run_dataset(params, seed=20261114, only=None):
     ctxs = contexts(params, GRID)
     blks, mask = good_blocks(ctxs, np.random.default_rng(seed))
     libs = dict(L1=L1())
@@ -261,6 +264,8 @@ def run_dataset(params, seed=20261114):
     for cname, (f, lib) in CONTROLS.items():
         out[cname] = test(mats, matrix({cname: f}, blks)[mask], ('L1', 'L2'))
     for tname, f in TARGETS.items():
+        if only and tname not in only:
+            continue
         out[tname] = test(mats, matrix({tname: f}, blks)[mask], ('L1', 'L2', 'L3'))
     return out
 
@@ -483,5 +488,26 @@ def main():
                                                                  max_blocks=MAX_BLOCKS)))
 
 
+def antisym_job(args):
+    key, params = args
+    return key, run_dataset(params, only=NEW_TARGETS)
+
+
+def main_antisym():
+    """Classify the totally antisymmetric part of Re[Torsion] and the rest (user, 2026-10-28); same libraries, blocks and
+    seed as main(), so the controls are reproduced too. -> results/t4_antisym.json"""
+    from multiprocessing import Pool
+    sets = {}
+    for case, p in model_sets().items():
+        sets.setdefault((p['dimension'], p['bands']), []).append(p)
+    jobs = [(f'{d}D n = {n}', params) for (d, n), params in sorted(sets.items()) if not (n == 2 and d == 3)]
+    with Pool(7) as pool:
+        report = dict(pool.map(antisym_job, jobs))
+    for key, r in report.items():
+        print(key, {k: r[k] for k in NEW_TARGETS}, flush=True)
+    write(HERE/'results'/'t4_antisym.json', dict(report=report, settings=dict(grid=GRID, cond_max=COND_MAX, max_blocks=MAX_BLOCKS)))
+
+
 if __name__ == '__main__':
-    main()
+    import sys
+    main_antisym() if sys.argv[1:] == ['antisym'] else main()
