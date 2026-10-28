@@ -1,0 +1,64 @@
+PHU_M1 2 3 7.5e-16
+PHU_M2 2 3 7.8e-16
+PHU_M3 2 3 7.0e-16
+PHU_M4 2 3 1.3e-15
+PHU_M5 2 4 9.4e-16
+PHU_M6 2 4 1.2e-15
+PHU_M7 2 4 1.6e-15
+PHU_M8 2 4 1.1e-15
+PHU_M9 3 3 9.5e-16
+PHU_M10 3 3 1.2e-15
+PHU_M11 3 3 1.1e-15
+PHU_M12 3 4 1.7e-15
+PHU_M13 3 4 1.4e-15
+PHU_M14 3 4 1.3e-15
+PHU_F1 2 5 1.1e-15
+PHU_F2 2 5 1.2e-15
+PHU_F3 3 5 2.1e-15
+PHU_F4 3 5 2.1e-15
+PHU_D1 2 4 1.1e-15
+PHU_D2 2 4 6.2e-15
+PHU_D3 2 5 1.5e-15
+PHU_D4 2 5 1.3e-14
+PHU_D5 2 5 1.2e-15
+PHU_D6 3 5 1.8e-15
+PHU_D7 3 5 2.0e-15
+PHU_T1 2 2 2.6e-16
+PHU_T2 2 2 3.4e-16
+PHU_T3 2 2 4.5e-16
+PHU_T4 2 2 7.0e-16
+T1_3D_n2_seed0 3 2 6.3e-16
+T1_3D_n2_seed1 3 2 4.0e-16
+2.5e-15  I2 C^{ba} = (C^{ab})*
+2.4e-15  I2 Xi^{ba} = (Xi^{ab})*
+5.9e-16  I2 Torsion^{ba} = (Torsion^{ab})*
+3.6e-16  I3 torsion = three-state sum
+3.5e-16  I11 torsion = sum of resolved triples
+1.3e-15  I4 compatibility
+1.3e-15  I5 Re[Xi]
+5.0e-16  I5 Im[Xi]
+2.4e-16  T^{ab} = six-ordering average of Im[C]
+1.4e-15  I6 symmetric combination
+1.3e-15  I12 C = Gamma + i(T + Gamma_tilde/2) + K
+1.2e-15  I12 Re[K] = Re[C] - Gamma
+1.7e-16  I12 Re[K_{h,ij} + K_{h,ji}] = -Re[Torsion_{i,jh} + Torsion_{j,ih}]
+4.5e-16  I12 K^{ba} = (K^{ab})*
+9.1e-18  I12 K has no totally symmetric part
+4.9e-16  I9 energy-weighted band sum
+9.4e-16  I2 Q^{ba} = (Q^{ab})*
+6.1e-16  Q^{ab} = g^{ab} - (i/2) Omega^{ab}
+7.3e-16  I7 connection sum rule
+2.9e-16  I7 Christoffel band sum
+2.5e-16  I7 Q band sum
+1.2e-15  I10 sum_{g != n} Omega^{ng} = Omega^n
+1.3e-14  I8 partition identity
+1.3e-14  I8 partition identity (non-adjacent splits)
+2.1e-15  I10 two-state Bianchi identity
+3.8e-16  I5 n = 2: Re[Xi] = Gamma^{ab}
+8.8e-17  I5 n = 2: T^{ab} = (T^a - T^b)/2
+3.8e-15  I1 covariant form C = -A^{ba}_a nabla_iA^{ab}_j
+3.8e-15  Xi covariant form
+3.5e-30  I0 gauge covariance
+9.9e-32  I0 conjugation (nabla_iA^{ab}_j)* = nabla_iA^{ba}_j
+1.7e-30  I0 curl
+7.6e-30  I0 product rule
