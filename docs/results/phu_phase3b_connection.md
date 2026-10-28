@@ -198,7 +198,8 @@ looked at a label). Columns are (third-band weight) × (energy factor) × (form)
   - *two_state:* no third band.
   - *inv:* invariant columns, triples with the weight (ε^μ − ε^ν)/(ε^γ − ε^ν) only.
   - *inv_w2:* inv plus triples with (ε^γ − ε^μ)/(ε^γ − ε^ν). Together the two weights span the unit-weight triple
-    sum, which is i × the second word of C.
+    sum, which is i × Tr[P^ν ∂_xP^γ ∂_yP^γ ∂_zP^ν], the second trace in the definition of C^{γν} (not an invariant;
+    not named, conventions v11).
   - *inv_H:* inv plus the H-inserted words (velocity-inserted words of 3a S2, velocity-dressed torsion).
   - *all.*
 
@@ -227,7 +228,7 @@ orders, pair-resolved and band-summed (residuals ≤ 1.4e−15).
 **What this settles.**
 - **Order q⁰:** invariant-expressible per pair, with two-state forms of (ν, γ) and single-state forms, no third band.
 - **Order q¹, per pair: not expressible in invariants.** It needs one more direction, which either the unit-weight
-  triple sum (the second word of C^{νγ}) or the velocity-inserted words supply. Following M5, this is reported, not
+  triple sum (equivalently the second trace in C^{γν}, which is not an invariant) or the velocity-inserted words supply. Following M5, this is reported, not
   hidden. The pair-resolved order-q¹ integrand is not invariant-expressible at the level of named invariants.
 - **Order q¹, after the band sum** over occupied ν and unoccupied γ: **invariant-expressible with the oriented
   library.** No w2 triples, no velocity insertion, no unoccupied-pair tensor are needed. The non-invariant direction
@@ -260,6 +261,34 @@ rule (`split_model.py`). Three draws per pattern; development n = 4 and 5 models
 - **Next.** Which of its terms carry the unoccupied dependence is settled after the fit (Task J), term by term.
 
 ## 6. T4: intrinsic versus extrinsic
+
+### 6.0 Status of each T4 item (audit of 2026-10-28)
+
+| Item | Before the audit | Now | Script → output | Commit |
+|---|---|---|---|---|
+| (a) Jacobian sanity check, n = 2 and 3, 3D | done | done | `t4_intrinsic.py` → `results/t4_intrinsic.json` (`jacobian`) | f2b76c7 |
+| (b) controls: Γ^{αβ} and the cyclic part of Im[𝒯^{αβ}] in L1; T^α in L2 for n = 2, not for n ≥ 3 | partial: 3D n = 2 not run | done; 3D n = 2 against L1 only (L2, L3 not defined there, see 6.1) | `t4_intrinsic.py` → `results/t4_intrinsic.json` (`report`); `t4_complete.py` → `results/t4_complete.json` (`n2_3d_targets`) | f2b76c7; the commit adding this section |
+| (c1) targets T^{αβ}, Re[𝒯], Im[𝒯] cyclic and non-cyclic, Re[Ξ], Im[Ξ], Re[𝒦], Im[𝒦], against L1–L3 | partial: 3D n = 2 not run | done | same as (b) | f2b76c7; the commit adding this section |
+| (c2) the totally antisymmetric part A of Re[𝒯] and the rest of Re[𝒯], as separate targets | done (2D n = 2–5, 3D n = 3–5) | done; 3D n = 2: both identically zero | `t4_intrinsic.py antisym` → `results/t4_antisym.json`; `t4_complete.py` | bec985d; the commit adding this section |
+| (c3) labels, orders q⁰ and q¹, per (ν, γ) summand and band-summed, against L1–L3, n = 2–5, 2D and 3D | partial: data pooled (n = 4 with 5, 2D with 3D), only L1 and L2, n = 2 only in 2D | done, every (n, d) separately, L1–L3; 3D n = 2 against L1 only | `t4_complete.py` → `results/t4_complete.json` (`labels`) | the commit adding this section |
+
+No run failed. Two coding errors were found and fixed while the scripts were written, before any result was recorded
+(an empty band sum returned a scalar; a band-summed array lost its leading axis). The only item that cannot be done as
+specified is L2 and L3 for 3D n = 2, for the mathematical reason in 6.1; the specification already says to use 2D
+models for n = 2.
+
+### 6.1 3D n = 2
+For two bands in 3D the single-state metric g^α has rank ≤ 2 (CP¹ is two-dimensional), so (g^α)^{-1} does not exist:
+the median condition number of g^α is 3.9e16–5.3e16 on the seeded models. L2 and L3 are therefore not defined. Against
+L1 ([T4c] = `t4_complete.py` → `results/t4_complete.json`, `n2_3d_targets`):
+- controls: Γ^{αβ} in L1 (residual 1.1e−15); the cyclic part of Im[𝒯] is identically 0; T^α is not in L1 (residual 1.0),
+  as in 2D, where it needs L2;
+- targets: Re[Ξ^{αβ}] in L1 (1.2e−15); Im[Ξ^{αβ}] and T^{αβ} not in L1 (0.54, 1.0); Re[𝒯], Im[𝒯] (both parts), 𝒦, A and the
+  rest of Re[𝒯] identically 0;
+- labels: see 6.6.
+
+
+### 6.2 Libraries, controls and targets (2D n = 2–5, 3D n = 3–5)
 
 **Definition (yours, conventions v10).** A quantity is intrinsic if an explicit covariant construction gives it
 from g^{αβ}, Ω^{αβ} of all pairs and their derivatives. Tested as a linear span with constant coefficients at third
@@ -308,29 +337,77 @@ order (letters a, i, j, every placement) [T4]:
 - **Re[Ξ^{αβ}]** is the closest to intrinsic (residual 0.4–5%). Its extrinsic part is the symmetric torsion term
   −½Re[𝒯^{αβ}_{i,ja} + 𝒯^{αβ}_{j,ia}] of I5.
 
-**Labels** [T4, `labels`]. Intrinsic columns are band_library columns whose form is g, Ω, ∂g, ∂Ω or Re[Q] (= Γ), or
-none, plus the L2 contractions of the pair with unit energy factor. Extrinsic columns are the other invariant columns
-(Ξ, 𝒯, T^{νγ}, Im[Q], triples with both weights). Band-summed means oriented, over every M5 pattern.
+### 6.3 Labels: complete run, every (n, d), against L1, L2, L3
 
-| Label | Residual on intrinsic L1 / L2 | New functions beyond intrinsic L2 | Intersection of intrinsic and extrinsic spans |
-|---|---|---|---|
-| order q⁰, pair-resolved and band-summed, every n | ≤ 1.8e−15 / ≤ 1.8e−15: **intrinsic** | 0 | 0 |
-| order q¹, n = 2 (2D), pair-resolved and band-summed | ≤ 1.3e−15 / —: **intrinsic** | 0 | 4 |
-| order q¹, n = 3, pair-resolved / band-summed | 1.0e−2 / 8.7e−3; 8.1e−3 / 6.4e−3 | 1 / 1 | 15 / 12 |
-| order q¹, n = 4, 5, pair-resolved / band-summed | 7.2e−2 / 5.8e−2; 5.7e−2 / 4.0e−2 | 1 / 1 | 16 / 13 |
+[T4c] `t4_complete.py` → `results/t4_complete.json` (`labels`). Columns: those of the T3 library (`results/t3_span.json`),
+classified as
+- **intrinsic L1:** energy factors × forms g, Ω, ∂g, ∂Ω, Re[Q] (= Γ) of any pair or band (third-band sums included), and
+  energy factors alone;
+- **L2:** L1 + the L2 contractions of the pair (ν, γ) (unit energy factor);
+- **L3:** L2 + the single-state extrinsic columns Im[Q^κ] (κ = ν, γ, or a summed μ, with their energy factors; for band
+  sums also Σ_{ν∈occ} Im[Q^ν]); with L2, Im[Q] = T + ½Γ̃ spans T^κ and the Σ_{a′}Ω̃K contractions;
+- **extrinsic, all:** every other invariant column (Ξ, 𝒯, T^{νγ}, triples; H-inserted words excluded);
+- **extrinsic, decomposed:** only Re[𝒯], Im[𝒯] and T of two-state pairs, and the triples (w1 and w2 weights), i.e. no Ξ
+  and no Im[Q].
 
-- **Order q⁰ is intrinsic** (two-state g^{νγ}, Ω^{νγ} with energy factors). **Order q¹ is not intrinsic for n ≥ 3**,
-  pair-resolved or band-summed. **For n = 2 both orders are intrinsic, with L1 alone.**
-- **The decomposition into an intrinsic and an extrinsic part is not canonical with these columns.** The two spans
-  intersect (12–16 dimensions for n ≥ 3), so the extrinsic part is fixed only modulo that intersection. The likely
-  source is I5 and I12: Ξ = Γ + i(T + ½Γ̃) + 𝒦 mixes intrinsic and extrinsic pieces inside one named invariant, and Im[Q] = T + ½Γ̃
-  does the same for single states. A canonical split would need an extrinsic basis without Ξ and Im[Q], i.e.
-  T^{νγ}, Re[𝒯], the non-cyclic part of Im[𝒯], T^ν, T^γ and the triples. I have not run that; it is your decision
-  whether it is the split you want.
+Band-summed = oriented library, every M5 occupation pattern. Points where every g^band has condition number < 1e4
+(for 3D n = 2: L1 only, every point; "n/d" = not defined). Grids 2D N = 5, 3D N = 3.
 
-**Jacobian sanity check** (one random point, 3D; θ = the Hermitian Taylor coefficients of H to order 3; fourth-order
+| Data set | Label | Residual on L1 / L2 / L3 | New functions beyond the largest library | ∩ intrinsic (L2) with all extrinsic | ∩ intrinsic (L2) with decomposed extrinsic | Residual on intrinsic + decomposed extrinsic |
+|---|---|---|---|---|---|---|
+| 2D n = 2 | q⁰ per (ν, γ) | 2.2e−16 / 2.2e−16 / 2.2e−16 | 0 | 0 | 0 | 2.2e−16 |
+| 2D n = 2 | q⁰ band-summed | 3.1e−16 / 3.1e−16 / 3.1e−16 | 0 | 0 | 0 | 3.1e−16 |
+| 2D n = 2 | q¹ per (ν, γ) | 1.3e−15 / 1.1e−14 / 9.5e−15 | 0 | 4 | 1 | 1.3e−14 |
+| 2D n = 2 | q¹ band-summed | 6.3e−16 / 9.4e−15 / 1.2e−14 | 0 | 4 | 1 | 1.5e−14 |
+| 2D n = 3 | q⁰ per (ν, γ) | 5.9e−16 / 5.9e−16 / 5.9e−16 | 0 | 0 | 0 | 5.9e−16 |
+| 2D n = 3 | q⁰ band-summed | 5.1e−16 / 5.1e−16 / 5.1e−16 | 0 | 0 | 0 | 5.1e−16 |
+| 2D n = 3 | q¹ per (ν, γ) | 7.6e−3 / 5.8e−3 / 5.8e−3 | 1 | 15 | 0 | 5.3e−15 |
+| 2D n = 3 | q¹ band-summed | 5.3e−3 / 3.1e−3 / 3.1e−3 | 1 | 12 | 0 | 3.1e−15 |
+| 2D n = 4 | q⁰ per (ν, γ) | 1.5e−15 / 1.5e−15 / 1.5e−15 | 0 | 0 | 0 | 1.5e−15 |
+| 2D n = 4 | q⁰ band-summed | 1.2e−15 / 1.2e−15 / 1.2e−15 | 0 | 0 | 0 | 1.2e−15 |
+| 2D n = 4 | q¹ per (ν, γ) | 5.5e−2 / 4.2e−2 / 4.2e−2 | 1 | 16 | 0 | 5.5e−15 |
+| 2D n = 4 | q¹ band-summed | 4.2e−2 / 2.7e−2 / 2.7e−2 | 1 | 12 | 0 | 5.8e−15 |
+| 2D n = 5 | q⁰ per (ν, γ) | 1.4e−15 / 1.4e−15 / 1.4e−15 | 0 | 0 | 0 | 1.4e−15 |
+| 2D n = 5 | q⁰ band-summed | 1.2e−15 / 1.2e−15 / 1.2e−15 | 0 | 0 | 0 | 1.2e−15 |
+| 2D n = 5 | q¹ per (ν, γ) | 7.8e−2 / 5.9e−2 / 5.9e−2 | 1 | 16 | 0 | 6.9e−15 |
+| 2D n = 5 | q¹ band-summed | 5.7e−2 / 3.6e−2 / 3.6e−2 | 1 | 12 | 0 | 4.0e−15 |
+| 3D n = 2 | q⁰ per (ν, γ) | 5.0e−16 / n/d / n/d | 0 | 0 | 0 | 5.0e−16 |
+| 3D n = 2 | q⁰ band-summed | 4.5e−16 / n/d / n/d | 0 | 0 | 0 | 4.5e−16 |
+| 3D n = 2 | q¹ per (ν, γ) | 2.9e−15 / n/d / n/d | 0 | 3 | 0 | 2.2e−15 |
+| 3D n = 2 | q¹ band-summed | 1.5e−15 / n/d / n/d | 0 | 3 | 0 | 1.2e−15 |
+| 3D n = 3 | q⁰ per (ν, γ) | 1.3e−15 / 1.3e−15 / 1.3e−15 | 0 | 0 | 0 | 1.3e−15 |
+| 3D n = 3 | q⁰ band-summed | 1.3e−15 / 1.3e−15 / 1.3e−15 | 0 | 0 | 0 | 1.3e−15 |
+| 3D n = 3 | q¹ per (ν, γ) | 8.9e−2 / 7.3e−2 / 7.3e−2 | 1 | 15 | 0 | 6.0e−15 |
+| 3D n = 3 | q¹ band-summed | 7.7e−2 / 5.7e−2 / 5.7e−2 | 1 | 12 | 0 | 6.5e−15 |
+| 3D n = 4 | q⁰ per (ν, γ) | 1.2e−15 / 1.2e−15 / 1.2e−15 | 0 | 0 | 0 | 1.2e−15 |
+| 3D n = 4 | q⁰ band-summed | 7.9e−16 / 7.9e−16 / 7.9e−16 | 0 | 0 | 0 | 7.9e−16 |
+| 3D n = 4 | q¹ per (ν, γ) | 3.0e−2 / 2.5e−2 / 2.5e−2 | 1 | 16 | 0 | 5.1e−15 |
+| 3D n = 4 | q¹ band-summed | 2.7e−2 / 1.9e−2 / 1.9e−2 | 1 | 12 | 0 | 2.5e−15 |
+| 3D n = 5 | q⁰ per (ν, γ) | 2.5e−15 / 2.5e−15 / 2.5e−15 | 0 | 0 | 0 | 2.5e−15 |
+| 3D n = 5 | q⁰ band-summed | 2.1e−15 / 2.1e−15 / 2.1e−15 | 0 | 0 | 0 | 2.1e−15 |
+| 3D n = 5 | q¹ per (ν, γ) | 7.7e−2 / 7.0e−2 / 7.0e−2 | 1 | 16 | 0 | 3.9e−15 |
+| 3D n = 5 | q¹ band-summed | 6.8e−2 / 5.7e−2 / 5.7e−2 | 1 | 12 | 0 | 3.5e−15 |
+
+- **Order q⁰ is intrinsic** for every n and dimension, per summand and band-summed.
+- **Order q¹ is intrinsic for n = 2** (L1 alone, 2D and 3D) and **not intrinsic for n ≥ 3**, per summand and band-summed,
+  in 2D and 3D: exactly 1 real function beyond L3 in every data set. L3 lowers the residual nowhere below L2, so the
+  single-state extrinsic content (T^ν, T^γ, Σ_{a′}Ω̃K) does not supply it.
+- **The split into an intrinsic and an extrinsic part is canonical in the decomposed basis.** For n ≥ 3 the intrinsic span
+  meets the decomposed extrinsic columns only in 0 (every data set), and intrinsic + decomposed extrinsic reproduces every
+  label to ≤ 6.9e−15. With the composite columns (Ξ, Im[Q]) the spans meet in 12–16 dimensions (I5, I12 put intrinsic
+  pieces inside them), so the split is canonical only after decomposing. For n = 2 (2D) the decomposed extrinsic set
+  meets the intrinsic span in 1 dimension: T^{αβ} is intrinsic there (L2).
+- The pair-resolved order-q¹ rows use the decomposed extrinsic set with w1 and w2 weights; the w2 weight supplies the
+  direction of the non-invariant trace (Phase 3b report, Section 1.2), so "residual on intrinsic + decomposed extrinsic"
+  ≤ 6.9e−15 there does not make the n ≥ 4 summand invariant-expressible.
+- The first, pooled run (`t4_intrinsic.py` → `results/t4_intrinsic.json`, `labels`; n = 4 with 5, 2D with 3D, L1 and L2
+  only) agrees with this table and is superseded by it.
+
+### 6.4 Jacobian sanity check
+
+Item (a), `t4_intrinsic.py` → `results/t4_intrinsic.json` (`jacobian`), commit f2b76c7. One random point, 3D; θ = the Hermitian Taylor coefficients of H to order 3; fourth-order
 central differences in θ, step 1e−3; intrinsic data = g^{αβ}, Ω^{αβ} of all pairs with first and second
-derivatives):
+derivatives.
 
 | | parameters | rank of the intrinsic data | rank with T^{αβ} / 𝒯^{αβ} / Ξ^{αβ} added | singular-value gap |
 |---|---|---|---|---|
@@ -342,7 +419,7 @@ T^{αβ}, 𝒯^{αβ} and Ξ^{αβ}. Yet the linear covariant constructions L1�
 determination is not the criterion, as your definition says.
 
 
-## 6a. Addendum (user's request, 2026-10-28): the totally antisymmetric part of Re[𝒯^{αβ}]
+### 6.5 The totally antisymmetric part of Re[𝒯^{αβ}] (your request, 2026-10-28)
 
 Define A^{αβ}_{aij} = (1/6) Σ over the six orderings (x, y, z) of (a, i, j), with signs, of Re[𝒯^{αβ}_{x,yz}]. In the
 code it is the real part of `Torsion_A_ab` (`multistate_invariants.py`) and the library column `AReTorsion`
@@ -352,8 +429,8 @@ code it is the real part of `Torsion_A_ab` (`multistate_invariants.py`) and the 
   - The rest of Re[𝒯] adds 0 beyond (c), and Re[𝒯] adds 0 once A is in the span.
   - So **the extra 3D direction of Re[𝒯^{αβ}] is exactly A^{αβ}**.
   - In 2D, A vanishes identically, as any totally antisymmetric 3-index tensor in two dimensions does.
-- **T4 classification** (`t4_intrinsic.py antisym` → `results/t4_antisym.json`; same libraries, blocks and seed as
-  Section 6):
+- **T4 classification** (`t4_intrinsic.py antisym` → `results/t4_antisym.json`, commit bec985d; same libraries, blocks
+  and seed as 6.2; 3D n = 2 in 6.1):
   - A is **not intrinsic**: residual on L1 / L2 / L3 = 0.997 / 0.51 / 0.51 (n = 3), 0.998 / 0.62 / 0.62 (n = 4),
     0.999 / 0.67 / 0.67 (n = 5), 3D.
   - The rest of Re[𝒯] is also not intrinsic, in 2D and 3D (residual on L3 0.55–0.75).
@@ -369,3 +446,5 @@ code it is the real part of `Torsion_A_ab` (`multistate_invariants.py`) and the 
   `observables/interband_kernel.py` (raw label, no geometry import), `tests/test_phu_interband.py`.
 - **No existing file was edited**, apart from the conventions sheet copy (v10, commit ba76387).
 - **Tasks G–K:** see `docs/results/phu_phase3b.md`.
+- **Conventions v11 (2026-10-28):** building-block rule. A single (ν, γ) order-q¹ summand that needs the second trace
+  of C^{γν} is reported as not expressible in invariants (n ≥ 4); that trace is not named and is never a building block.

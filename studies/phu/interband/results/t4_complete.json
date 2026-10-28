@@ -1,0 +1,486 @@
+{
+ "report": {
+  "n2_3d_targets": {
+   "median_condition_number_of_g": [
+    3.879145865142084e+16,
+    3.879145865142084e+16,
+    5.320231062336946e+16,
+    5.320231062336946e+16
+   ],
+   "library_rank_L1": 5,
+   "control Gamma^{ab} in L1": {
+    "L1": {
+     "new": 0,
+     "residual": 1.1430843458224433e-15
+    },
+    "L2": "not defined (g^alpha singular in 3D for n = 2)",
+    "L3": "not defined"
+   },
+   "control cyclic Im[Torsion] in L1": "identically zero",
+   "control T^alpha in L2": {
+    "L1": {
+     "new": 1,
+     "residual": 1.0
+    },
+    "L2": "not defined (g^alpha singular in 3D for n = 2)",
+    "L3": "not defined"
+   },
+   "T^{ab}": {
+    "L1": {
+     "new": 1,
+     "residual": 1.0
+    },
+    "L2": "not defined (g^alpha singular in 3D for n = 2)",
+    "L3": "not defined"
+   },
+   "Re[Torsion]": "identically zero",
+   "Im[Torsion] cyclic part": "identically zero",
+   "Im[Torsion] non-cyclic part": "identically zero",
+   "Re[Xi]": {
+    "L1": {
+     "new": 0,
+     "residual": 1.1679595569475653e-15
+    },
+    "L2": "not defined (g^alpha singular in 3D for n = 2)",
+    "L3": "not defined"
+   },
+   "Im[Xi]": {
+    "L1": {
+     "new": 1,
+     "residual": 0.5425409915349884
+    },
+    "L2": "not defined (g^alpha singular in 3D for n = 2)",
+    "L3": "not defined"
+   },
+   "Re[K]": "identically zero",
+   "Im[K]": "identically zero",
+   "Re[Torsion] totally antisymmetric part": "identically zero",
+   "Re[Torsion] rest": "identically zero"
+  },
+  "labels": {
+   "2D n = 2": {
+    "order q^0 pair-resolved": {
+     "points": 784,
+     "residual_L1": 2.240760505415419e-16,
+     "residual_L2": 2.240760505415419e-16,
+     "residual_L3": 2.240760505415419e-16,
+     "new_beyond_largest_library": 0,
+     "largest_library": "L3",
+     "residual_all_invariant_columns": 2.240760505415419e-16,
+     "intersection_intrinsic_with_all_extrinsic": 0,
+     "intersection_intrinsic_with_decomposed_extrinsic": 0,
+     "residual_intrinsic_plus_decomposed_extrinsic": 2.240760505415419e-16
+    },
+    "order q^0 band-summed (oriented)": {
+     "points": 784,
+     "residual_L1": 3.1197477243874515e-16,
+     "residual_L2": 3.1197477243874515e-16,
+     "residual_L3": 3.1197477243874515e-16,
+     "new_beyond_largest_library": 0,
+     "largest_library": "L3",
+     "residual_all_invariant_columns": 3.1197477243874515e-16,
+     "intersection_intrinsic_with_all_extrinsic": 0,
+     "intersection_intrinsic_with_decomposed_extrinsic": 0,
+     "residual_intrinsic_plus_decomposed_extrinsic": 3.1197477243874515e-16
+    },
+    "order q^1 pair-resolved": {
+     "points": 1568,
+     "residual_L1": 1.2672285703863974e-15,
+     "residual_L2": 1.0645739911287111e-14,
+     "residual_L3": 9.472156514187811e-15,
+     "new_beyond_largest_library": 0,
+     "largest_library": "L3",
+     "residual_all_invariant_columns": 1.8262194293877472e-14,
+     "intersection_intrinsic_with_all_extrinsic": 4,
+     "intersection_intrinsic_with_decomposed_extrinsic": 1,
+     "residual_intrinsic_plus_decomposed_extrinsic": 1.2578338356203854e-14
+    },
+    "order q^1 band-summed (oriented)": {
+     "points": 1568,
+     "residual_L1": 6.334404854229414e-16,
+     "residual_L2": 9.392640255124752e-15,
+     "residual_L3": 1.22304231773502e-14,
+     "new_beyond_largest_library": 0,
+     "largest_library": "L3",
+     "residual_all_invariant_columns": 1.0860525253880032e-14,
+     "intersection_intrinsic_with_all_extrinsic": 4,
+     "intersection_intrinsic_with_decomposed_extrinsic": 1,
+     "residual_intrinsic_plus_decomposed_extrinsic": 1.4654242456571758e-14
+    }
+   },
+   "2D n = 3": {
+    "order q^0 pair-resolved": {
+     "points": 2400,
+     "residual_L1": 5.912974453673608e-16,
+     "residual_L2": 5.912974453673608e-16,
+     "residual_L3": 5.912974453673608e-16,
+     "new_beyond_largest_library": 0,
+     "largest_library": "L3",
+     "residual_all_invariant_columns": 5.912974453673608e-16,
+     "intersection_intrinsic_with_all_extrinsic": 0,
+     "intersection_intrinsic_with_decomposed_extrinsic": 0,
+     "residual_intrinsic_plus_decomposed_extrinsic": 5.912974453673608e-16
+    },
+    "order q^0 band-summed (oriented)": {
+     "points": 2400,
+     "residual_L1": 5.090353859610582e-16,
+     "residual_L2": 5.090353859610582e-16,
+     "residual_L3": 5.090353859610582e-16,
+     "new_beyond_largest_library": 0,
+     "largest_library": "L3",
+     "residual_all_invariant_columns": 5.090353859610582e-16,
+     "intersection_intrinsic_with_all_extrinsic": 0,
+     "intersection_intrinsic_with_decomposed_extrinsic": 0,
+     "residual_intrinsic_plus_decomposed_extrinsic": 5.090353859610582e-16
+    },
+    "order q^1 pair-resolved": {
+     "points": 4800,
+     "residual_L1": 0.007631474611073379,
+     "residual_L2": 0.005797337235695081,
+     "residual_L3": 0.005797008053271835,
+     "new_beyond_largest_library": 1,
+     "largest_library": "L3",
+     "residual_all_invariant_columns": 3.470273246568581e-15,
+     "intersection_intrinsic_with_all_extrinsic": 15,
+     "intersection_intrinsic_with_decomposed_extrinsic": 0,
+     "residual_intrinsic_plus_decomposed_extrinsic": 5.320650685205514e-15
+    },
+    "order q^1 band-summed (oriented)": {
+     "points": 4800,
+     "residual_L1": 0.0052959783122205695,
+     "residual_L2": 0.0030525318134508876,
+     "residual_L3": 0.0030525312619262518,
+     "new_beyond_largest_library": 1,
+     "largest_library": "L3",
+     "residual_all_invariant_columns": 3.518594735544542e-15,
+     "intersection_intrinsic_with_all_extrinsic": 12,
+     "intersection_intrinsic_with_decomposed_extrinsic": 0,
+     "residual_intrinsic_plus_decomposed_extrinsic": 3.10192775546132e-15
+    }
+   },
+   "2D n = 4": {
+    "order q^0 pair-resolved": {
+     "points": 7200,
+     "residual_L1": 1.5296488761640884e-15,
+     "residual_L2": 1.5296488761640884e-15,
+     "residual_L3": 1.5296488761640884e-15,
+     "new_beyond_largest_library": 0,
+     "largest_library": "L3",
+     "residual_all_invariant_columns": 1.5296488761640884e-15,
+     "intersection_intrinsic_with_all_extrinsic": 0,
+     "intersection_intrinsic_with_decomposed_extrinsic": 0,
+     "residual_intrinsic_plus_decomposed_extrinsic": 1.5296488761640884e-15
+    },
+    "order q^0 band-summed (oriented)": {
+     "points": 6000,
+     "residual_L1": 1.1796924635295629e-15,
+     "residual_L2": 1.1796924635295629e-15,
+     "residual_L3": 1.1796924635295629e-15,
+     "new_beyond_largest_library": 0,
+     "largest_library": "L3",
+     "residual_all_invariant_columns": 1.1796924635295629e-15,
+     "intersection_intrinsic_with_all_extrinsic": 0,
+     "intersection_intrinsic_with_decomposed_extrinsic": 0,
+     "residual_intrinsic_plus_decomposed_extrinsic": 1.1796924635295629e-15
+    },
+    "order q^1 pair-resolved": {
+     "points": 14400,
+     "residual_L1": 0.05519300860960723,
+     "residual_L2": 0.04218637956892019,
+     "residual_L3": 0.042162075945429076,
+     "new_beyond_largest_library": 1,
+     "largest_library": "L3",
+     "residual_all_invariant_columns": 4.57183053196262e-15,
+     "intersection_intrinsic_with_all_extrinsic": 16,
+     "intersection_intrinsic_with_decomposed_extrinsic": 0,
+     "residual_intrinsic_plus_decomposed_extrinsic": 5.537160265222079e-15
+    },
+    "order q^1 band-summed (oriented)": {
+     "points": 12000,
+     "residual_L1": 0.041651805852735535,
+     "residual_L2": 0.026608788585901346,
+     "residual_L3": 0.02660878476441162,
+     "new_beyond_largest_library": 1,
+     "largest_library": "L3",
+     "residual_all_invariant_columns": 3.892237817656285e-15,
+     "intersection_intrinsic_with_all_extrinsic": 12,
+     "intersection_intrinsic_with_decomposed_extrinsic": 0,
+     "residual_intrinsic_plus_decomposed_extrinsic": 5.811573032101652e-15
+    }
+   },
+   "2D n = 5": {
+    "order q^0 pair-resolved": {
+     "points": 10000,
+     "residual_L1": 1.4085138574920678e-15,
+     "residual_L2": 1.4085138574920678e-15,
+     "residual_L3": 1.4085138574920678e-15,
+     "new_beyond_largest_library": 0,
+     "largest_library": "L3",
+     "residual_all_invariant_columns": 1.4085138574920678e-15,
+     "intersection_intrinsic_with_all_extrinsic": 0,
+     "intersection_intrinsic_with_decomposed_extrinsic": 0,
+     "residual_intrinsic_plus_decomposed_extrinsic": 1.4085138574920678e-15
+    },
+    "order q^0 band-summed (oriented)": {
+     "points": 12500,
+     "residual_L1": 1.1647113693593068e-15,
+     "residual_L2": 1.1647113693593068e-15,
+     "residual_L3": 1.1647113693593068e-15,
+     "new_beyond_largest_library": 0,
+     "largest_library": "L3",
+     "residual_all_invariant_columns": 1.1647113693593068e-15,
+     "intersection_intrinsic_with_all_extrinsic": 0,
+     "intersection_intrinsic_with_decomposed_extrinsic": 0,
+     "residual_intrinsic_plus_decomposed_extrinsic": 1.1647113693593068e-15
+    },
+    "order q^1 pair-resolved": {
+     "points": 20000,
+     "residual_L1": 0.07795117769680598,
+     "residual_L2": 0.05871167395308999,
+     "residual_L3": 0.058708851785231296,
+     "new_beyond_largest_library": 1,
+     "largest_library": "L3",
+     "residual_all_invariant_columns": 7.0902538529551594e-15,
+     "intersection_intrinsic_with_all_extrinsic": 16,
+     "intersection_intrinsic_with_decomposed_extrinsic": 0,
+     "residual_intrinsic_plus_decomposed_extrinsic": 6.935416786427303e-15
+    },
+    "order q^1 band-summed (oriented)": {
+     "points": 25000,
+     "residual_L1": 0.05745461410267757,
+     "residual_L2": 0.035889045577949696,
+     "residual_L3": 0.03588904556243454,
+     "new_beyond_largest_library": 1,
+     "largest_library": "L3",
+     "residual_all_invariant_columns": 5.498211128426806e-15,
+     "intersection_intrinsic_with_all_extrinsic": 12,
+     "intersection_intrinsic_with_decomposed_extrinsic": 0,
+     "residual_intrinsic_plus_decomposed_extrinsic": 4.032286481305861e-15
+    }
+   },
+   "3D n = 2": {
+    "order q^0 pair-resolved": {
+     "points": 972,
+     "residual_L1": 4.982966463458898e-16,
+     "residual_L2": "not defined",
+     "residual_L3": "not defined",
+     "new_beyond_largest_library": 0,
+     "largest_library": "L1",
+     "residual_all_invariant_columns": 4.982966463458898e-16,
+     "intersection_intrinsic_with_all_extrinsic": 0,
+     "intersection_intrinsic_with_decomposed_extrinsic": 0,
+     "residual_intrinsic_plus_decomposed_extrinsic": 4.982966463458898e-16
+    },
+    "order q^0 band-summed (oriented)": {
+     "points": 972,
+     "residual_L1": 4.469104030999064e-16,
+     "residual_L2": "not defined",
+     "residual_L3": "not defined",
+     "new_beyond_largest_library": 0,
+     "largest_library": "L1",
+     "residual_all_invariant_columns": 4.469104030999064e-16,
+     "intersection_intrinsic_with_all_extrinsic": 0,
+     "intersection_intrinsic_with_decomposed_extrinsic": 0,
+     "residual_intrinsic_plus_decomposed_extrinsic": 4.469104030999064e-16
+    },
+    "order q^1 pair-resolved": {
+     "points": 2916,
+     "residual_L1": 2.874599976733044e-15,
+     "residual_L2": "not defined",
+     "residual_L3": "not defined",
+     "new_beyond_largest_library": 0,
+     "largest_library": "L1",
+     "residual_all_invariant_columns": 1.63031959848678e-15,
+     "intersection_intrinsic_with_all_extrinsic": 3,
+     "intersection_intrinsic_with_decomposed_extrinsic": 0,
+     "residual_intrinsic_plus_decomposed_extrinsic": 2.2235696796788244e-15
+    },
+    "order q^1 band-summed (oriented)": {
+     "points": 2916,
+     "residual_L1": 1.4759658171996644e-15,
+     "residual_L2": "not defined",
+     "residual_L3": "not defined",
+     "new_beyond_largest_library": 0,
+     "largest_library": "L1",
+     "residual_all_invariant_columns": 1.6126260986030337e-15,
+     "intersection_intrinsic_with_all_extrinsic": 3,
+     "intersection_intrinsic_with_decomposed_extrinsic": 0,
+     "residual_intrinsic_plus_decomposed_extrinsic": 1.1844782504300144e-15
+    }
+   },
+   "3D n = 3": {
+    "order q^0 pair-resolved": {
+     "points": 4266,
+     "residual_L1": 1.280453654199279e-15,
+     "residual_L2": 1.280453654199279e-15,
+     "residual_L3": 1.280453654199279e-15,
+     "new_beyond_largest_library": 0,
+     "largest_library": "L3",
+     "residual_all_invariant_columns": 1.280453654199279e-15,
+     "intersection_intrinsic_with_all_extrinsic": 0,
+     "intersection_intrinsic_with_decomposed_extrinsic": 0,
+     "residual_intrinsic_plus_decomposed_extrinsic": 1.280453654199279e-15
+    },
+    "order q^0 band-summed (oriented)": {
+     "points": 4266,
+     "residual_L1": 1.3310086331722672e-15,
+     "residual_L2": 1.3310086331722672e-15,
+     "residual_L3": 1.3310086331722672e-15,
+     "new_beyond_largest_library": 0,
+     "largest_library": "L3",
+     "residual_all_invariant_columns": 1.3310086331722672e-15,
+     "intersection_intrinsic_with_all_extrinsic": 0,
+     "intersection_intrinsic_with_decomposed_extrinsic": 0,
+     "residual_intrinsic_plus_decomposed_extrinsic": 1.3310086331722672e-15
+    },
+    "order q^1 pair-resolved": {
+     "points": 12798,
+     "residual_L1": 0.08934575955796804,
+     "residual_L2": 0.07263778263029662,
+     "residual_L3": 0.0726343654359482,
+     "new_beyond_largest_library": 1,
+     "largest_library": "L3",
+     "residual_all_invariant_columns": 6.117605453783179e-15,
+     "intersection_intrinsic_with_all_extrinsic": 15,
+     "intersection_intrinsic_with_decomposed_extrinsic": 0,
+     "residual_intrinsic_plus_decomposed_extrinsic": 6.0284815744660526e-15
+    },
+    "order q^1 band-summed (oriented)": {
+     "points": 12798,
+     "residual_L1": 0.0768718419759158,
+     "residual_L2": 0.05689392653411285,
+     "residual_L3": 0.05689384696051812,
+     "new_beyond_largest_library": 1,
+     "largest_library": "L3",
+     "residual_all_invariant_columns": 7.393435232225983e-15,
+     "intersection_intrinsic_with_all_extrinsic": 12,
+     "intersection_intrinsic_with_decomposed_extrinsic": 0,
+     "residual_intrinsic_plus_decomposed_extrinsic": 6.4876294644602205e-15
+    }
+   },
+   "3D n = 4": {
+    "order q^0 pair-resolved": {
+     "points": 8748,
+     "residual_L1": 1.2462388331980286e-15,
+     "residual_L2": 1.2462388331980286e-15,
+     "residual_L3": 1.2462388331980286e-15,
+     "new_beyond_largest_library": 0,
+     "largest_library": "L3",
+     "residual_all_invariant_columns": 1.2462388331980286e-15,
+     "intersection_intrinsic_with_all_extrinsic": 0,
+     "intersection_intrinsic_with_decomposed_extrinsic": 0,
+     "residual_intrinsic_plus_decomposed_extrinsic": 1.2462388331980286e-15
+    },
+    "order q^0 band-summed (oriented)": {
+     "points": 7290,
+     "residual_L1": 7.900893816839883e-16,
+     "residual_L2": 7.900893816839883e-16,
+     "residual_L3": 7.900893816839883e-16,
+     "new_beyond_largest_library": 0,
+     "largest_library": "L3",
+     "residual_all_invariant_columns": 7.900893816839883e-16,
+     "intersection_intrinsic_with_all_extrinsic": 0,
+     "intersection_intrinsic_with_decomposed_extrinsic": 0,
+     "residual_intrinsic_plus_decomposed_extrinsic": 7.900893816839883e-16
+    },
+    "order q^1 pair-resolved": {
+     "points": 26244,
+     "residual_L1": 0.029614895015234798,
+     "residual_L2": 0.0247553856808435,
+     "residual_L3": 0.024745700928375424,
+     "new_beyond_largest_library": 1,
+     "largest_library": "L3",
+     "residual_all_invariant_columns": 2.7660571865165973e-15,
+     "intersection_intrinsic_with_all_extrinsic": 16,
+     "intersection_intrinsic_with_decomposed_extrinsic": 0,
+     "residual_intrinsic_plus_decomposed_extrinsic": 5.080746247350425e-15
+    },
+    "order q^1 band-summed (oriented)": {
+     "points": 21870,
+     "residual_L1": 0.027454120805791512,
+     "residual_L2": 0.01888007782236146,
+     "residual_L3": 0.01888007618886376,
+     "new_beyond_largest_library": 1,
+     "largest_library": "L3",
+     "residual_all_invariant_columns": 3.771361322659449e-15,
+     "intersection_intrinsic_with_all_extrinsic": 12,
+     "intersection_intrinsic_with_decomposed_extrinsic": 0,
+     "residual_intrinsic_plus_decomposed_extrinsic": 2.5303981173998322e-15
+    }
+   },
+   "3D n = 5": {
+    "order q^0 pair-resolved": {
+     "points": 19440,
+     "residual_L1": 2.4566882232465843e-15,
+     "residual_L2": 2.4566882232465843e-15,
+     "residual_L3": 2.4566882232465843e-15,
+     "new_beyond_largest_library": 0,
+     "largest_library": "L3",
+     "residual_all_invariant_columns": 2.4566882232465843e-15,
+     "intersection_intrinsic_with_all_extrinsic": 0,
+     "intersection_intrinsic_with_decomposed_extrinsic": 0,
+     "residual_intrinsic_plus_decomposed_extrinsic": 2.4566882232465843e-15
+    },
+    "order q^0 band-summed (oriented)": {
+     "points": 24300,
+     "residual_L1": 2.1141966035657094e-15,
+     "residual_L2": 2.1141966035657094e-15,
+     "residual_L3": 2.1141966035657094e-15,
+     "new_beyond_largest_library": 0,
+     "largest_library": "L3",
+     "residual_all_invariant_columns": 2.1141966035657094e-15,
+     "intersection_intrinsic_with_all_extrinsic": 0,
+     "intersection_intrinsic_with_decomposed_extrinsic": 0,
+     "residual_intrinsic_plus_decomposed_extrinsic": 2.1141966035657094e-15
+    },
+    "order q^1 pair-resolved": {
+     "points": 58320,
+     "residual_L1": 0.07682147664151934,
+     "residual_L2": 0.07002525766935608,
+     "residual_L3": 0.07002420790512708,
+     "new_beyond_largest_library": 1,
+     "largest_library": "L3",
+     "residual_all_invariant_columns": 3.909591996857753e-15,
+     "intersection_intrinsic_with_all_extrinsic": 16,
+     "intersection_intrinsic_with_decomposed_extrinsic": 0,
+     "residual_intrinsic_plus_decomposed_extrinsic": 3.891422344434142e-15
+    },
+    "order q^1 band-summed (oriented)": {
+     "points": 60000,
+     "residual_L1": 0.068377429793052,
+     "residual_L2": 0.057013747012155565,
+     "residual_L3": 0.05701357270106249,
+     "new_beyond_largest_library": 1,
+     "largest_library": "L3",
+     "residual_all_invariant_columns": 6.083503522345604e-15,
+     "intersection_intrinsic_with_all_extrinsic": 12,
+     "intersection_intrinsic_with_decomposed_extrinsic": 0,
+     "residual_intrinsic_plus_decomposed_extrinsic": 3.5448564337516695e-15
+    }
+   }
+  }
+ },
+ "settings": {
+  "grid": {
+   "2": 6,
+   "3": 4
+  },
+  "label_grid": {
+   "2": 5,
+   "3": 3
+  },
+  "l3_forms": [
+   "ImQ3",
+   "Omega",
+   "ReQ3",
+   "dOmega",
+   "dg",
+   "g"
+  ],
+  "decomposed_extrinsic": [
+   "ImTorsion",
+   "ReTorsion",
+   "T"
+  ]
+ }
+}

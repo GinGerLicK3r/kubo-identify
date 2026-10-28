@@ -3,7 +3,7 @@
 *Branch `feature/phu-phase3`, 2026-10-28. Exploratory work in the user's lane, not a ticket. macOS 15.2 (arm64),
 Python 3.12.7, NumPy 2.5.4, mpmath 1.3.0. Code written with Claude Code (Opus 5.5) under the user's direction;
 disclose as AI-tool use per the course rules. Notation: `docs/notes/CONVENTIONS.md` v10 and Appendix N of the Phase 3
-specification. The torsion is 𝒯 (`\mathscr{T}`) throughout. Companion report (T1–T4, label checks):
+specification; building blocks per conventions v11. The torsion is 𝒯 (`\mathscr{T}`) throughout. Companion report (T1–T4, label checks):
 `docs/results/phu_phase3b_connection.md`.*
 
 **Blind rule.** Manuscript Eqs. (13), (15), (18) and (24) (including its q-linear part), the user's multiband hand
@@ -18,6 +18,8 @@ reconstructed or used. Every result below comes from the labels of manuscript Eq
 - [O] `heldout_eval.py` → `results/heldout.json` (commit aa9aed0)
 - [J] `j_check.py` → `results/j_check.json`
 - [W] `written_forms.py` → `results/written_forms.json`
+- [D] `decomposed_forms.py` → `results/decomposed_forms.json` (decomposed forms against the frozen formula; development rows only)
+- [T4c] `t4_complete.py` → `results/t4_complete.json` (T4 completion: labels per (n, d) against L1–L3, canonical split)
 - [T3], [T4] as in the companion report
 
 **Label.** The (ν, γ) summand of manuscript Eq. (23) at fixed k, including its prefactor −i (e = ħ = 1):
@@ -48,85 +50,111 @@ A^{νγ}_x A^{γμ}_y A^{μν}_z (code name `triple`, no physical name).
 
 ### 1.2 Order-q¹ term, pair-resolved
 
+Every expression below is symmetrized in ij like the label, written as ½[ … + (i ↔ j)] or with explicit "+ (i ↔ j)".
+
+**As fitted** (the invariants of the frozen library, composites included; [H], `order q^1 pair inv_w2`, 9 terms,
+integer coefficients, residual 9.3e−16, validation 1.2e−15):
+
+  Im[Y^{νγ}_{ij,h}] = ½[ −∂_h g^{νγ}_{ij}
+    + 2(v^ν_i + v^γ_i) g^{νγ}_{hj}/(ε^γ − ε^ν) − 2(v^ν_h + v^γ_h) g^{νγ}_{ij}/(ε^γ − ε^ν)
+    + 4 Re[Ξ^{νγ}_{i,hj}]
+    + (2/(ε^γ − ε^ν)) Σ_{μ≠ν,γ} ( (ε^μ − ε^ν)(2 Im[Tr[e^{νγ}_i e^{γμ}_h e^{μν}_j]] − Im[Tr[e^{νγ}_i e^{γμ}_j e^{μν}_h]])
+                                 + (ε^γ − ε^μ) Im[Tr[e^{νγ}_i e^{γμ}_h e^{μν}_j]] )
+    + (i ↔ j) ].
+
+**Decomposed** (conventions v11 building blocks: Γ, g, velocities, the torsion, and the three-state I11 terms; the
+direct substitution Re[Ξ^{νγ}_{i,hj}] = Γ^{νγ}_{i,hj} − ½Re[𝒯^{νγ}_{h,ji} + 𝒯^{νγ}_{j,hi}] (I5) reproduces the frozen formula
+to ≤ 1.4e−15, and after I6, I11 and I2 it simplifies to)
+
   **Im[Y^{νγ}_{ij,h}]**
-  = ∂_h g^{νγ}_{ij}
+  = Γ^{νγ}_{i,jh} + Γ^{νγ}_{j,ih}
   + [(v^ν_i + v^γ_i) g^{νγ}_{hj} + (v^ν_j + v^γ_j) g^{νγ}_{hi} − 2(v^ν_h + v^γ_h) g^{νγ}_{ij}] / (ε^γ − ε^ν)
   + Re[𝒯^{νγ}_{i,jh} + 𝒯^{νγ}_{j,ih}]
   + Σ_{μ≠ν,γ} ((ε^μ − ε^ν)/(ε^γ − ε^ν)) Re[−i (Tr[e^{νγ}_i e^{γμ}_h e^{μν}_j] − Tr[e^{νγ}_i e^{γμ}_j e^{μν}_h]) + (i ↔ j)]
   + Re[Tr[P^ν ∂_iP^γ ∂_hP^γ ∂_jP^ν] + (i ↔ j)].
 
-- **Status.** Exact: the written form matches the labels to ≤ 9.2e−16 for n = 2–5 [W]. The fitted columns are
-  9 terms with integer coefficients ([H], `order q^1 pair inv_w2`).
-- **The third-band term.** The Σ_{μ≠ν,γ} term is the energy-weighted third-band resolution (I11) of
-  Re[𝒯^{γν}_{i,hj} + 𝒯^{γν}_{j,hi}]: each μ contributes its I11 term with weight (ε^μ − ε^ν)/(ε^γ − ε^ν).
-- **Compact form of the torsion terms.** With unit weight, the third-band sum is Re[𝒯^{γν}_{i,hj}] =
-  −Re[𝒯^{νγ}_{i,jh}] (I11, I2, antisymmetry in the last two indices). So the third and fourth lines together equal
-
-    −Σ_{μ≠ν,γ} ((ε^γ − ε^μ)/(ε^γ − ε^ν)) Re[−i (Tr[e^{νγ}_i e^{γμ}_h e^{μν}_j] − Tr[e^{νγ}_i e^{γμ}_j e^{μν}_h]) + (i ↔ j)],
-
-  checked to ≤ 9.3e−16 [W]. Both forms are given, as M4 asks. The first uses the named torsion 𝒯^{νγ}; the second is
-  shorter.
-- **The last line is not an invariant.** Re[Tr[P^ν ∂_iP^γ ∂_hP^γ ∂_jP^ν]] is the second word of C^{γν}_{i,hj}. By B.3.5
-  it equals the unit-weight third-band sum Σ_{μ≠ν,γ} Im[Tr[e^{νγ}_i e^{γμ}_h e^{μν}_j]] (≤ 5e−14 [W]).
-  - The pair-resolved order-q¹ term therefore **needs exactly one real function beyond the named invariants**
-    ([T3]: residual 3e−2 without it, rank + 1, in span with it). The trace above supplies it.
-  - **Alternative, with no enumerated third band:** a velocity-inserted word, ([H], `order q^1 pair inv_H`, 9
-    terms). The term 2 Re[Tr[P^ν ∂_iP^γ P^γ ∂_hH ∂_jP^ν P^ν]]/(ε^γ − ε^ν) replaces the last line, and the
-    coefficient of v^γ_h g^{νγ}_{ij}/(ε^γ − ε^ν) changes from −2 to −4. Not an invariant either.
-- **The totally antisymmetric part of Re[𝒯]** (your named column) cannot enter any order-q¹ label. The label is
-  symmetric in ij, and a totally antisymmetric tensor vanishes under ij symmetrization: its columns are ≤ 3.5e−18
-  after symmetrization ([Z]; `library_freeze.py` log).
-- **Energy dependence.** The third band enters only through ε^μ, linearly, as the ratio (ε^μ − ε^ν)/(ε^γ − ε^ν)
-  (equivalently (ε^γ − ε^μ)/(ε^γ − ε^ν)), and through its projector. There are no third-band velocities and no
-  powers of 1/(ε^γ − ε^ν) beyond the first.
+- **Status.** Agrees with the frozen formula to ≤ 1.7e−15 on the development rows, n = 2–5 ([D]), and with the labels
+  to ≤ 9.2e−16 ([W]). Γ^{νγ}_{i,jh} + Γ^{νγ}_{j,ih} = ∂_h g^{νγ}_{ij}.
+- **With the contorsion** instead of the torsion (I12): the third line is −Re[𝒦^{νγ}_{h,ij} + 𝒦^{νγ}_{h,ji}] (≤ 1.7e−15
+  against the frozen formula, [D]).
+- **The third-band term** is the energy-weighted third-band resolution (I11) of Re[𝒯^{γν}_{i,hj} + 𝒯^{γν}_{j,hi}]:
+  each μ contributes its I11 term with weight (ε^μ − ε^ν)/(ε^γ − ε^ν). Each such term is a three-state invariant.
+- **Compact alternative for the two torsion lines.** With unit weight the third-band sum is Re[𝒯^{γν}_{i,hj}] =
+  −Re[𝒯^{νγ}_{i,jh}] (I11, I2), so the third and fourth lines together equal
+  −Σ_{μ≠ν,γ} ((ε^γ − ε^μ)/(ε^γ − ε^ν)) Re[−i (Tr[e^{νγ}_i e^{γμ}_h e^{μν}_j] − Tr[e^{νγ}_i e^{γμ}_j e^{μν}_h]) + (i ↔ j)]
+  (≤ 9.3e−16 against the labels, [W]).
+- **For n ≥ 4 this (ν, γ) summand is not expressible in invariants** (conventions v11; your decision of 2026-10-28).
+  The last line is a trace that is not an invariant: the ij-symmetrized second trace in the definition of
+  C^{γν}_{i,hj}. It carries exactly one real function beyond the invariants ([T3]: residual 3e−2 without it, rank + 1
+  with it). It is not named and is not a building block. By B.3.5 it equals the unit-weight third-band sum
+  Σ_{μ≠ν,γ} Im[Tr[e^{νγ}_i e^{γμ}_h e^{μν}_j] + (i ↔ j)] (≤ 5e−14, [W]); a velocity-inserted word can also supply it
+  ([H], `order q^1 pair inv_H`), and that is not an invariant either.
+- **The totally antisymmetric part of Re[𝒯]** cannot enter any order-q¹ label: the label is symmetric in ij, and a
+  totally antisymmetric tensor vanishes under ij symmetrization (its columns are ≤ 3.5e−18 after symmetrization; [Z]).
+- **Energy dependence.** The third band enters only through ε^μ, linearly, as (ε^μ − ε^ν)/(ε^γ − ε^ν), and through its
+  projector. There are no third-band velocities and no powers of 1/(ε^γ − ε^ν) beyond the first.
 
 ### 1.3 Order-q¹ term, band-summed (the conductivity integrand)
 
+**As fitted** ([H], `order q^1 summed oriented inv`, the main library: 9 terms, integer coefficients, residual
+8.3e−16, validation 1.3e−15; the unrestricted libraries return the same 9 terms):
+
+  Σ_{ν∈occ} Σ_{γ∉occ} Im[Y^{νγ}_{ij,h}] = ½[ Σ_{ν∈occ} Σ_{γ∉occ} { 2(v^ν_i + v^γ_i) g^{νγ}_{hj}/(ε^γ − ε^ν) − 2(v^ν_h + v^γ_h) g^{νγ}_{ij}/(ε^γ − ε^ν)
+      + 4 Re[Ξ^{νγ}_{i,hj}]
+      + (2/(ε^γ − ε^ν)) Σ_{μ≠ν,γ} (ε^μ − ε^ν)(Im[Tr[e^{νγ}_i e^{γμ}_h e^{μν}_j]] − Im[Tr[e^{νγ}_i e^{γμ}_j e^{μν}_h]]) }
+    + 2 Σ_{ν∈occ} Re[Q^ν_{i,jh}] + 4 Σ_{ν<ν′∈occ} Re[Ξ^{νν′}_{i,jh}]
+    + (i ↔ j) ].
+
+**Decomposed** (Re[Q^ν] = Γ^ν, I5 for Re[Ξ]; direct substitution ≤ 1.7e−15 against the frozen formula, [D]; with I6
+and the sum rule Σ_{ν∈occ} Σ_{γ∉occ} g^{νγ} = −Σ_ν g^ν − 2Σ_{ν<ν′} g^{νν′} it simplifies to)
+
   **Σ_{ν∈occ} Σ_{γ∉occ} Im[Y^{νγ}_{ij,h}]**
-  = Σ_{ν∈occ} Σ_{γ∉occ} { ∂_h g^{νγ}_{ij}
+  = Σ_{ν∈occ} Σ_{γ∉occ} { Γ^{νγ}_{i,jh} + Γ^{νγ}_{j,ih}
       + [(v^ν_i + v^γ_i) g^{νγ}_{hj} + (v^ν_j + v^γ_j) g^{νγ}_{hi} − 2(v^ν_h + v^γ_h) g^{νγ}_{ij}] / (ε^γ − ε^ν)
       + Re[𝒯^{νγ}_{i,jh} + 𝒯^{νγ}_{j,ih}]
       + Σ_{μ≠ν,γ} ((ε^μ − ε^ν)/(ε^γ − ε^ν)) Re[−i (Tr[e^{νγ}_i e^{γμ}_h e^{μν}_j] − Tr[e^{νγ}_i e^{γμ}_j e^{μν}_h]) + (i ↔ j)] }
   + Σ_{ν<ν′∈occ} Re[𝒯^{νν′}_{i,jh} + 𝒯^{νν′}_{j,ih}].
 
-- **Status.** Exact: ≤ 9.0e−16 for n = 2–5 and every M5 occupation pattern, including non-adjacent ones [W].
-  - The fit with the main library (oriented inv) has 9 terms with integer coefficients, residual 8.3e−16 and
-    validation residual 1.3e−15 ([H], `order q^1 summed oriented inv`).
-  - The fitted columns use Re[Ξ^{νγ}], Re[Q^ν] and Re[Ξ^{νν′}]. The form above follows from them with I6 and the
-    sum rule Σ_{ν∈occ} Σ_{γ∉occ} g^{νγ} = −Σ_ν g^ν − 2Σ_{ν<ν′} g^{νν′}.
-- **What the band sum does.** It turns the non-invariant last line of 1.2 into the occupied-pair real torsion:
+- **Status.** ≤ 1.7e−15 against the frozen formula ([D]) and ≤ 9.0e−16 against the labels ([W]), n = 2–5, every M5
+  occupation pattern including non-adjacent ones. With the contorsion: replace each Re[𝒯_{i,jh} + 𝒯_{j,ih}] by
+  −Re[𝒦_{h,ij} + 𝒦_{h,ji}] (≤ 1.7e−15, [D]).
+- **This is invariant-expressible.** The non-invariant line of 1.2 becomes, after the band sum, the real torsion of
+  occupied pairs:
 
     Σ_{ν∈occ} Σ_{γ∉occ} Re[Tr[P^ν ∂_iP^γ ∂_hP^γ ∂_jP^ν] + (i ↔ j)] = Σ_{ν<ν′∈occ} Re[𝒯^{νν′}_{i,jh} + 𝒯^{νν′}_{j,ih}]
 
-  (≤ 1.4e−14 [W], n = 3, 4, 5, every pattern). This is an identity of the same type as the partition identity I8. Here
-  the doubled band is the unoccupied γ, the index placement differs, and the right side is the torsion of occupied
-  pairs.
-  - So **the band-summed integrand is invariant-expressible** with two-state invariants of the pairs (ν, γ), the
-    energy-weighted third-band resolution of the torsion, and the torsion of occupied pairs.
-  - It obeys your orientation rule: an unoccupied band appears only as the γ of an (occupied ν, unoccupied γ) pair.
-    The third-band sum is internal to that pair and not split by occupation. No tensor carries two unoccupied
-    labels.
-- **The unrestricted library returns the same 9 terms.** The orientation costs nothing ([H],
-  `order q^1 summed unrestricted inv` and `… all`).
-- **Computational form of the third-band term, without an enumerated third band (I9; not an invariant).** For each
-  pair,
+  (≤ 1.4e−14 [W], n = 3, 4, 5, every pattern). This is an identity of the same type as the partition identity I8; here
+  the doubled band is the unoccupied γ, the index placement differs, and the right side is the torsion of occupied pairs.
+- **Orientation rule.** An unoccupied band appears only as the γ of an (occupied ν, unoccupied γ) pair; the third-band
+  sum is internal to that pair and not split by occupation; no tensor carries two unoccupied labels.
+- **Computational form of the third-band term, without an enumerated third band (I9; not an invariant).** For each pair,
 
     Σ_{μ≠ν,γ} (ε^μ − ε^ν) Re[−i (Tr[e^{νγ}_i e^{γμ}_h e^{μν}_j] − Tr[e^{νγ}_i e^{γμ}_j e^{μν}_h])]
     = Im[−i Tr[P^ν ∂_iP^γ P^γ ∂_hP^γ (𝕀 − P^ν − P^γ) ∂_jH] + i Tr[P^ν ∂_iP^γ P^γ ∂_jP^γ (𝕀 − P^ν − P^γ) ∂_hH]],
 
-  divided by ε^γ − ε^ν in the formula above (band-summed, checked to ≤ 1.7e−14 [J]).
-- **Intrinsic and extrinsic.**
-  - The first two lines (g^{νγ}, its derivative and the velocities) are intrinsic.
-  - The torsion lines are extrinsic: Re[𝒯] is not intrinsic for n ≥ 3 ([T4]).
-  - Written this way, the integrand splits into an explicit intrinsic part and a torsion part. Whether this split is
-    canonical, i.e. whether no combination of the torsion lines is intrinsic, was not tested (companion report, T4).
+  divided by ε^γ − ε^ν in the formula above (band-summed, ≤ 1.7e−14 [J]).
+- **Intrinsic and extrinsic split** (decomposed blocks):
+  - intrinsic: Γ^{νγ}_{i,jh} + Γ^{νγ}_{j,ih} and the velocity–metric terms;
+  - extrinsic: the three torsion lines (the real torsion of the pair, its energy-weighted third-band resolution, the
+    real torsion of occupied pairs). Re[𝒯] is not intrinsic for n ≥ 3 ([T4]).
+  - **This split is canonical** in the decomposed blocks: for every n ≥ 3 data set (2D and 3D), the intrinsic span
+    (energy factors × g, Ω, Γ and their derivatives, plus inverse-metric contractions) meets the span of the decomposed
+    extrinsic blocks (𝒯, T^{νγ}, the three-state terms) only in 0 ([T4c]). In the composite blocks of the fitted form it is
+    not canonical: Ξ and Im[Q] contain intrinsic pieces (I5, I12), and the spans meet in 12–16 dimensions.
+  - The same split holds for the (ν, γ) summand of 1.2, whose last line (n ≥ 4) is neither intrinsic nor an invariant.
 
 ## 2. Reductions
 
 **n = 3** (one third band μ for each pair) [U], [W].
 - The general formulas hold unchanged: ≤ 1.6e−15 [U], [W].
-- **Per pair:** the last line of 1.2 is the single triple Σ_{μ≠ν,γ} Im[Tr[e^{νγ}_i e^{γμ}_h e^{μν}_j] + (i ↔ j)] with one term,
-  a three-state invariant. So for n = 3 the pair-resolved order-q¹ term **is** invariant-expressible.
+- **Per pair:** the last line of 1.2 equals Σ_{μ≠ν,γ} Im[Tr[e^{νγ}_i e^{γμ}_h e^{μν}_j] + (i ↔ j)] (B.3.5), which for n = 3 has
+  one term: a single three-state invariant. So for n = 3 the (ν, γ) summand **is** invariant-expressible:
+
+    Im[Y^{νγ}_{ij,h}] = Γ^{νγ}_{i,jh} + Γ^{νγ}_{j,ih} + [velocity–metric terms of 1.2]
+      − ((ε^γ − ε^μ)/(ε^γ − ε^ν)) Re[−i (Tr[e^{νγ}_i e^{γμ}_h e^{μν}_j] − Tr[e^{νγ}_i e^{γμ}_j e^{μν}_h]) + (i ↔ j)]
+      + Im[Tr[e^{νγ}_i e^{γμ}_h e^{μν}_j] + Tr[e^{νγ}_j e^{γμ}_h e^{μν}_i]],
+
+  with μ the third band (the compact torsion form of 1.2; checked as part of [W], ≤ 8.6e−16 for n = 3).
 - **The M5 n = 3 test** [U]. The order-q¹ term can be written with two-state invariants, the single third band's
   triple and the energy ratios (ε^μ − ε^ν)/(ε^γ − ε^ν), (ε^γ − ε^μ)/(ε^γ − ε^ν), **without any velocity insertion**:
   - per pair: in span, residual 4.6e−15;
@@ -141,22 +169,24 @@ A^{νγ}_x A^{γμ}_y A^{μν}_z (code name `triple`, no physical name).
 **n = 2** (no third band; 𝒯 = 0; g^{νγ} = −g^ν and Ω^{νγ} = Ω^ν by I7 and I10) [U], [W]:
 
   Y^{νγ}_{ij} = −Ω^ν_{ij},
-  Im[Y^{νγ}_{ij,h}] = −∂_h g^ν_{ij} − [(v^ν_i + v^γ_i) g^ν_{hj} + (v^ν_j + v^γ_j) g^ν_{hi} − 2(v^ν_h + v^γ_h) g^ν_{ij}] / (ε^γ − ε^ν),
+  Im[Y^{νγ}_{ij,h}] = −Γ^ν_{i,jh} − Γ^ν_{j,ih} − [(v^ν_i + v^γ_i) g^ν_{hj} + (v^ν_j + v^γ_j) g^ν_{hi} − 2(v^ν_h + v^γ_h) g^ν_{ij}] / (ε^γ − ε^ν),
 
 checked to ≤ 6.9e−16 [W]. Everything that survives is intrinsic.
 - Both torsion lines vanish, because 𝒯 = 0 for n = 2 (I3).
 - The non-invariant last line vanishes: with no third band it is an empty sum.
-- What remains is the quantum metric of the valence band, its derivative and the band velocities.
+- What remains is the quantum metric of the valence band, its Christoffel symbols and the band velocities.
+- Decomposed into intrinsic and extrinsic: all intrinsic (for n = 2 the whole of C^{αβ} is intrinsic, T4).
 
 ## 3. Notable points
 - **The order-q⁰ term per pair is just −Ω^{νγ}.** The band-summed static Hall response is −Σ_ν Ω^ν, a known result,
   here with the sign and factor of this label definition.
-- **The one non-invariant direction cancels in the conductivity.** The pair-resolved order-q¹ integrand needs one
-  non-invariant real function (the second word of C^{γν}). In the band sum over occupied ν and unoccupied γ, that
-  function becomes the real torsion of occupied pairs.
-- **What the order-q¹ term depends on.** It contains the metric of pairs, the real torsion of pairs, the third-band
-  torsion resolution weighted by energy ratios, and occupied-pair torsion. It contains no Berry curvature, no Ξ, no
-  T^{νγ} and no single-state skewness once written this way. Ξ appears in the fitted columns only through I6.
+- **The one non-invariant direction cancels in the conductivity.** For n ≥ 4 a single (ν, γ) order-q¹ summand is not
+  expressible in invariants: it needs one real function supplied by the ij-symmetrized second trace in C^{γν}. In the
+  band sum over occupied ν and unoccupied γ that function becomes the real torsion of occupied pairs.
+- **What the order-q¹ term depends on.** In decomposed blocks: Γ and g of pairs with velocities, the real torsion of
+  pairs, its third-band resolution weighted by energy ratios, and occupied-pair real torsion. No Berry curvature, no Γ̃,
+  no skewness tensor (T^{νγ}, T^ν) appears. Ξ and Re[Q] appear in the fitted form only through their real parts,
+  which are Γ plus torsion (I5).
 - **Unoccupied-band dependence** ([J], unoccupied-split test with the occupied bands kept).
   - The two occupied-band terms of the fitted form, Σ_ν Re[Q^ν] and Σ_{ν<ν′} Re[Ξ^{νν′}], are unchanged
     (≤ 3e−14).
