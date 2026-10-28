@@ -44,3 +44,25 @@ def split_context(model, k, occ, order, seed, e0_margin=2.0, min_gap=0.05, tries
             ctx = band_jets(hj, e, u, d, order)
             return ctx, dict(E0=E0, min_gap=float((e[..., 1:]-e[..., :-1]).min()))
     raise RuntimeError('no non-degenerate split found')
+
+
+def subspace_context(model, k, occ, order, seed, min_gap=0.05, tries=20):
+    """C2 test S4: keep only the occupied subspace P_occ[k] (not its bands or energies):
+    H' = P_occ M1 P_occ + P^u (M2 + E0) P^u with random smooth Fourier M1, M2; E0 puts the unoccupied block above."""
+    d = model.metadata.dimensionality
+    base = model_band_jets(model, k, order+1)
+    n = base['bands']
+    rng = np.random.default_rng(seed)
+    indices = [()]+multi_indices(d, order+1)
+    eye = np.eye(n)
+    Pocc = {I: sum(base['P'][b][I] for b in occ) for I in indices}
+    Pu = {I: (eye if I == () else 0*eye)-Pocc[I] for I in indices}
+    for _ in range(tries):
+        M1 = model_jets(build(random_parameters(rng, n, d, 0.5*(n-1), 0.3)), k, {}, multi_indices(d, order+1))
+        M2 = model_jets(build(random_parameters(rng, n, d, 0.5*(n-1), 0.3)), k, {}, multi_indices(d, order+1))
+        E0 = 2.0+float(np.abs(M1[()]).sum(-1).max()+np.abs(M2[()]).sum(-1).max())
+        hj = {I: triple_leibniz(Pocc, M1, Pocc, I)+triple_leibniz(Pu, M2, Pu, I)+E0*Pu[I] for I in indices}
+        e, u = np.linalg.eigh(hj[()])
+        if (e[..., 1:]-e[..., :-1]).min() > min_gap:
+            return band_jets(hj, e, u, d, order), dict(E0=E0, min_gap=float((e[..., 1:]-e[..., :-1]).min()))
+    raise RuntimeError('no non-degenerate split found')

@@ -341,6 +341,26 @@ This reproduces the Project-chat statement: the intrinsic data of all pairs, wit
 T^{αβ}, 𝒯^{αβ} and Ξ^{αβ}. Yet the linear covariant constructions L1–L3 do not reach them. So pointwise
 determination is not the criterion, as your definition says.
 
+
+## 6a. Addendum (user's request, 2026-10-28): the totally antisymmetric part of Re[𝒯^{αβ}]
+
+Define A^{αβ}_{aij} = (1/6) Σ over the six orderings (x, y, z) of (a, i, j), with signs, of Re[𝒯^{αβ}_{x,yz}]. In the
+code it is the real part of `Torsion_A_ab` (`multistate_invariants.py`) and the library column `AReTorsion`
+(`band_library.py`). The rest of Re[𝒯] is `ReTorsionRest`.
+- **T2 confirmation** ([T2], `antisymmetric_ReTorsion`; 3D n = 3, 4, 5):
+  - A adds exactly 1 real function beyond span (c), with or without the rest of Re[𝒯] in the span.
+  - The rest of Re[𝒯] adds 0 beyond (c), and Re[𝒯] adds 0 once A is in the span.
+  - So **the extra 3D direction of Re[𝒯^{αβ}] is exactly A^{αβ}**.
+  - In 2D, A vanishes identically, as any totally antisymmetric 3-index tensor in two dimensions does.
+- **T4 classification** (`t4_intrinsic.py antisym` → `results/t4_antisym.json`; same libraries, blocks and seed as
+  Section 6):
+  - A is **not intrinsic**: residual on L1 / L2 / L3 = 0.997 / 0.51 / 0.51 (n = 3), 0.998 / 0.62 / 0.62 (n = 4),
+    0.999 / 0.67 / 0.67 (n = 5), 3D.
+  - The rest of Re[𝒯] is also not intrinsic, in 2D and 3D (residual on L3 0.55–0.75).
+- **In the labels:** A cannot enter any order-q¹ label, pair-resolved or band-summed. The order-q¹ label is symmetric
+  in ij, and a totally antisymmetric tensor vanishes under ij symmetrization. Its library columns are ≤ 3.5e−18 after
+  symmetrization (Phase 3b report, Section 1.2).
+
 ## 7. Methods and deviations
 - **Rank tests** (`rank_tools.py`): RMS-scaled columns; rank = singular values above 1e−10 × the largest.
   Columns with RMS below 1e−12 × the largest column RMS of the test count as identically zero. That zero test was
@@ -348,4 +368,4 @@ determination is not the criterion, as your definition says.
 - **New modules (for the collaborator's review):** `geometry/multistate_invariants.py`, `geometry/band_library.py`,
   `observables/interband_kernel.py` (raw label, no geometry import), `tests/test_phu_interband.py`.
 - **No existing file was edited**, apart from the conventions sheet copy (v10, commit ba76387).
-- **Not done here:** Tasks G–K (word-level fit, named fit, universality, held-out, band-summed check, write-up).
+- **Tasks G–K:** see `docs/results/phu_phase3b.md`.
