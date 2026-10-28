@@ -1,0 +1,23 @@
+order q^0 {'library': 80, 'identically_zero': 76, 'basis': 3, 'library_by_content': {'two': 32, 'three': 40, 'four': 8}, 'basis_by_content': {'two': 3}, 'surviving_by_content': {'two': 3}, 'rows': 32320, 'residual': 3.24599824457075e-14, 'n_terms': 3, 'rational_residual': 3.417247321476016e-15, 'validation_residual': 3.418541792881669e-15}
+          2  (2e-15)  ε^ν ε^ν Im[Tr[P^ν ∂_iP^ν P^γ ∂_jP^ν]] / (ε^γ − ε^ν)^2
+          4  (2e-15)  ε^ν ε^γ Im[Tr[P^ν ∂_iP^ν P^γ ∂_jP^γ]] / (ε^γ − ε^ν)^2
+          2  (4e-15)  ε^γ ε^γ Im[Tr[P^ν ∂_iP^γ P^γ ∂_jP^γ]] / (ε^γ − ε^ν)^2
+order q^1 {'library': 480, 'identically_zero': 407, 'basis': 32, 'library_by_content': {'two': 192, 'three': 240, 'four': 48}, 'basis_by_content': {'two': 24, 'three': 8}, 'surviving_by_content': {'two': 14, 'three': 4}, 'rows': 37120, 'residual': 1.0473157018114297e-14, 'n_terms': 18, 'rational_residual': 3.9471236433615385e-15, 'validation_residual': 3.1388132824972568e-15}
+         -2  (5e-15)  ε^ν ε^ν Re[Tr[P^ν ∂_ihP^ν P^γ ∂_jP^ν]] / (ε^γ − ε^ν)^2
+         -2  (4e-15)  ε^ν ε^γ Re[Tr[P^ν ∂_ihP^ν P^γ ∂_jP^γ]] / (ε^γ − ε^ν)^2
+         -2  (7e-15)  ε^γ ε^ν Re[Tr[P^ν ∂_ihP^γ P^γ ∂_jP^ν]] / (ε^γ − ε^ν)^2
+         -2  (5e-15)  ε^γ ε^γ Re[Tr[P^ν ∂_ihP^γ P^γ ∂_jP^γ]] / (ε^γ − ε^ν)^2
+          2  (9e-16)  ∂_iε^ν ε^ν Re[Tr[P^ν ∂_hP^ν P^γ ∂_jP^ν]] / (ε^γ − ε^ν)^2
+          2  (0e+00)  ∂_iε^ν ε^γ Re[Tr[P^ν ∂_hP^ν P^γ ∂_jP^γ]] / (ε^γ − ε^ν)^2
+         -2  (3e-15)  ∂_iε^γ ε^ν Re[Tr[P^ν ∂_hP^γ P^γ ∂_jP^ν]] / (ε^γ − ε^ν)^2
+         -2  (4e-15)  ∂_iε^γ ε^γ Re[Tr[P^ν ∂_hP^γ P^γ ∂_jP^γ]] / (ε^γ − ε^ν)^2
+         -2  (5e-15)  ∂_hε^ν ε^ν Re[Tr[P^ν ∂_iP^ν P^γ ∂_jP^ν]] / (ε^γ − ε^ν)^2
+         -2  (3e-15)  ∂_hε^ν ε^γ Re[Tr[P^ν ∂_iP^ν P^γ ∂_jP^γ]] / (ε^γ − ε^ν)^2
+          2  (2e-15)  ∂_hε^γ ε^ν Re[Tr[P^ν ∂_iP^γ P^γ ∂_jP^ν]] / (ε^γ − ε^ν)^2
+          2  (3e-15)  ∂_hε^γ ε^γ Re[Tr[P^ν ∂_iP^γ P^γ ∂_jP^γ]] / (ε^γ − ε^ν)^2
+         -2  (4e-15)  ε^ν ε^ν Re[Tr[P^ν ∂_iP^ν ∂_hP^γ ∂_jP^ν]] / (ε^γ − ε^ν)^2
+         -4  (1e-15)  ε^ν ε^γ Re[Tr[P^ν ∂_iP^ν ∂_hP^γ ∂_jP^γ]] / (ε^γ − ε^ν)^2
+         -2  (6e-15)  Σ_{μ≠ν,γ} ε^μ ε^ν Re[Tr[P^ν ∂_ihP^μ P^γ ∂_jP^ν]] / (ε^γ − ε^ν)^2
+         -2  (7e-15)  Σ_{μ≠ν,γ} ε^μ ε^γ Re[Tr[P^ν ∂_ihP^μ P^γ ∂_jP^γ]] / (ε^γ − ε^ν)^2
+         -4  (6e-15)  Σ_{μ≠ν,γ} ε^ν ε^μ Re[Tr[P^ν ∂_iP^ν ∂_hP^γ ∂_jP^μ]] / (ε^γ − ε^ν)^2
+         -4  (4e-15)  Σ_{μ≠ν,γ} ε^γ ε^μ Re[Tr[P^ν ∂_iP^γ ∂_hP^γ ∂_jP^μ]] / (ε^γ − ε^ν)^2

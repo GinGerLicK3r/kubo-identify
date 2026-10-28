@@ -29,6 +29,9 @@ from . import multistate_invariants as mi
 
 LETTERS = {0: ('i', 'j'), 1: ('i', 'j', 'h')}
 TWO_RANK = dict(g=2, Omega=2, dg=3, dOmega=3, ReXi=3, ImXi=3, ReTorsion=3, ImTorsion=3, T=3)
+# split_torsion=True (user, 2026-10-28): Re[Torsion] = AReTorsion (totally antisymmetric part, a named column, zero in
+# 2D) + ReTorsionRest (the rest); the span is unchanged.
+TWO_RANK_SPLIT = dict(g=2, Omega=2, dg=3, dOmega=3, ReXi=3, ImXi=3, ReTorsionRest=3, AReTorsion=3, ImTorsion=3, T=3)
 SINGLE_RANK = dict(g=2, Omega=2, dg=3, dOmega=3, ReQ3=3, ImQ3=3)
 PAIRS = (('n', 'g'), ('n', 'm'), ('g', 'm'))
 SYMBOL = dict(n='ν', g='γ', m='μ')
@@ -54,6 +57,10 @@ def _form_expr(kind, name, bands, idx):
             return mi.two_state(name+'_ab', a, b, idx)
         if name in ('dg', 'dOmega'):
             return mi.derivative(mi.two_state(name[1:]+'_ab', a, b, idx[1:]), (idx[0],))
+        if name == 'AReTorsion':
+            return mi.re(mi.two_state('Torsion_A_ab', a, b, idx))
+        if name == 'ReTorsionRest':
+            return mi.add(mi.re(mi.two_state('Torsion_ab', a, b, idx)), mi.scale(mi.re(mi.two_state('Torsion_A_ab', a, b, idx)), -1))
         base = dict(ReXi='Xi_ab', ImXi='Xi_ab', ReTorsion='Torsion_ab', ImTorsion='Torsion_ab', T='T_ab')[name]
         e = mi.two_state(base, a, b, idx)
         return mi.im(e) if name.startswith('Im') else mi.re(e)
@@ -77,7 +84,7 @@ def _form_expr(kind, name, bands, idx):
 
 
 def form_rank(kind, name):
-    return dict(two=TWO_RANK, single=SINGLE_RANK).get(kind, {}).get(name, 3)
+    return dict(two=TWO_RANK_SPLIT, single=SINGLE_RANK).get(kind, {}).get(name, 3)
 
 
 def energy_atom_sets(m, bands):
@@ -91,13 +98,13 @@ def energy_atom_sets(m, bands):
     return out
 
 
-def generate(order, third_band=True, h_inserted=False, w2=False, energy_only=True):
+def generate(order, third_band=True, h_inserted=False, w2=False, energy_only=True, split_torsion=False):
     """All columns of the named library at order q^order (before placement deduplication)."""
     letters = LETTERS[order]
     total = 2+order
     cols = []
     forms = [(None, None, (), 0)]
-    for name, r in TWO_RANK.items():
+    for name, r in (TWO_RANK_SPLIT if split_torsion else TWO_RANK).items():
         for pr in PAIRS:
             forms.append(('two', name, pr, r))
     for name, r in SINGLE_RANK.items():
@@ -177,6 +184,10 @@ def render(c, letters):
         if kind == 'two' or kind == 'single':
             if name.startswith('d'):
                 parts.append(f'∂_{s[0]}{name[1:]}^{b}_{s[1:]}')
+            elif name == 'AReTorsion':
+                parts.append(f'(1/6) Σ_(xyz) sgn Re[𝒯^{b}_x,yz] over ({s})')
+            elif name == 'ReTorsionRest':
+                parts.append(f'(Re[𝒯^{b}_{s[0]},{s[1:]}] − its totally antisymmetric part)')
             elif name in ('ReXi', 'ImXi', 'ReTorsion', 'ImTorsion', 'ReQ3', 'ImQ3'):
                 base = dict(ReXi='Ξ', ImXi='Ξ', ReTorsion='𝒯', ImTorsion='𝒯', ReQ3='Q', ImQ3='Q')[name]
                 parts.append(f'{name[:2]}[{base}^{b}_{s[0]},{s[1:]}]')

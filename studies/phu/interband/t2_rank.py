@@ -116,6 +116,28 @@ def antisymmetric_torsion(ctxs):
     return fit(x, y, ['d_aOmega^{ab}_ij + d_iOmega^{ab}_ja + d_jOmega^{ab}_ai'])
 
 
+def antisymmetric_re_torsion(blks, xb, parts):
+    """Totally antisymmetric part of Re[Torsion^{ab}] (user, 2026-10-28) and the rest of Re[Torsion^{ab}]:
+    new functions beyond span (c) without Re[Torsion], and Re[Torsion] - A beyond (c)."""
+    A = matrix({'A': lambda ctx, bands, axes: mi.evaluate(ctx, mi.two_state('Torsion_A_ab', bands[0], bands[1], axes)).real},
+               blks)
+    rest = matrix({label('ReTorsion_rest', perm): (lambda perm: lambda ctx, bands, axes:
+                   mi.evaluate(ctx, mi.two_state('Torsion_ab', bands[0], bands[1], place(perm, axes))).real
+                   - mi.evaluate(ctx, mi.two_state('Torsion_A_ab', bands[0], bands[1], place(perm, axes))).real)(perm)
+                   for perm in PLACEMENTS}, blks)
+    others = np.concatenate([xb]+[parts[q] for q in PARTS if q != 'ReTorsion'], 1)
+    ref = np.sqrt(np.mean(xb**2, axis=0)).max()
+    zero = np.sqrt(np.mean(A**2)) < 1e-12*ref
+    out = dict(A_identically_zero=bool(zero))
+    if not zero:
+        out['A_beyond_c_without_ReTorsion'] = new_functions(others, A)[0]
+        out['A_beyond_c_with_ReTorsion_rest'] = new_functions(np.concatenate([others, rest], 1), A)[0]
+        out['ReTorsion_rest_beyond_c'] = new_functions(others, rest)[0]
+        out['ReTorsion_beyond_c_plus_A'] = new_functions(np.concatenate([others, A], 1), parts['ReTorsion'])[0]
+        out['rank_ReTorsion_rest'] = new_functions(rest[:, :0], rest, ref=ref)[0]
+    return out
+
+
 def datasets():
     sets = model_sets()
     out = {}
@@ -145,6 +167,9 @@ def main():
             entry['n2_limits'] = n2_limits(ctxs)
         if d == 3:
             entry['antisymmetric_ImTorsion_vs_cyclic_dOmega'] = antisymmetric_torsion(ctxs)
+        if n >= 3:
+            entry['antisymmetric_ReTorsion'] = antisymmetric_re_torsion(blks, xb, parts)
+            print('   antisymmetric part of Re[Torsion]', entry['antisymmetric_ReTorsion'], flush=True)
         report[f'{d}D n = {n}'] = entry
         print(f'{d}D n = {n}', {p: (v['own_rank'], v['beyond_a'], v['beyond_b'], v['beyond_c']) for p, v in r.items()},
               flush=True)

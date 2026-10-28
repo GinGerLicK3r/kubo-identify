@@ -13,6 +13,8 @@ Two-state objects of the pair (alpha, beta), indices as subscripts read left to 
   Gamma_tilde_ab Gamma_tilde_{a,ij} = -1/3 (d_i Omega_aj + d_j Omega_ai)
   T_ab           T_{aij} = 1/3 (Im[Xi_{a,ij}] + Im[Xi_{i,ja}] + Im[Xi_{j,ai}])   (skewness tensor, provisional name)
   Contorsion_ab  K_{a,ij} = 1/2 T_{a,ij} - 1/2 Re[T_{i,ja} + T_{j,ia}] + (i/6) Im[T_{i,ja} + T_{j,ia}]  (T = torsion)
+  Torsion_A_ab   (1/6) sum over the six orderings (x, y, z) of (a, i, j), with signs, of T_{x,yz}: the totally
+                 antisymmetric part of the torsion (its real part is a named column, user 2026-10-28; zero in 2D)
 Three-state objects of (alpha, beta, lambda):
   triple            Tr[e^{ab}_x e^{bl}_y e^{la}_z]                                 (no physical name)
   torsion_resolved  (-i)(Tr[e^{ba}_x e^{al}_y e^{lb}_z] - Tr[e^{ba}_x e^{al}_z e^{lb}_y])  (I11: the lambda term of T^{ab}_{x,yz})
@@ -178,6 +180,10 @@ def two_state(name, a, b, idx):
     if name == 'T_ab':
         _, i, j = idx
         return scale(add(*(im(two_state('Xi_ab', a, b, p)) for p in ((x, i, j), (i, j, x), (j, x, i)))), 1/3)
+    if name == 'Torsion_A_ab':
+        sign = lambda p: round(np.linalg.det(np.eye(3)[list(p)]))
+        return scale(add(*(scale(_torsion(a, b, *(idx[q] for q in p)), sign(p)) for p in itertools.permutations(range(3)))),
+                     1/6)
     if name == 'Contorsion_ab':
         _, i, j = idx
         s = add(_torsion(a, b, i, j, x), _torsion(a, b, j, i, x))
