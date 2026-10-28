@@ -1,0 +1,1536 @@
+{
+ "report": {
+  "2D n = 2": {
+   "models": [
+    "PHU_T1",
+    "PHU_T2",
+    "PHU_T3",
+    "PHU_T4"
+   ],
+   "parts": {
+    "ReXi": {
+     "beyond_a": 0,
+     "beyond_b": 0,
+     "beyond_c": 0,
+     "own_rank": 3,
+     "detail": {
+      "a": {
+       "span_rank": 5,
+       "total_rank": 5,
+       "gap": [
+        0.2671688732022827,
+        2.1015830711429443e-16
+       ]
+      },
+      "b": {
+       "span_rank": 6,
+       "total_rank": 6,
+       "gap": [
+        0.2671688732022826,
+        2.1174570007552892e-16
+       ]
+      },
+      "c": {
+       "span_rank": 6,
+       "total_rank": 6,
+       "gap": [
+        0.2671688732022826,
+        2.4956333338192287e-16
+       ]
+      }
+     }
+    },
+    "ImXi": {
+     "beyond_a": 1,
+     "beyond_b": 0,
+     "beyond_c": 0,
+     "own_rank": 3,
+     "detail": {
+      "a": {
+       "span_rank": 5,
+       "total_rank": 6,
+       "gap": [
+        0.17307965728948208,
+        2.2341225948393454e-16
+       ]
+      },
+      "b": {
+       "span_rank": 6,
+       "total_rank": 6,
+       "gap": [
+        0.25016918687974565,
+        2.184840821761873e-16
+       ]
+      },
+      "c": {
+       "span_rank": 6,
+       "total_rank": 6,
+       "gap": [
+        0.2671688732022826,
+        2.2094428303794857e-16
+       ]
+      }
+     }
+    },
+    "ReTorsion": {
+     "beyond_a": 0,
+     "beyond_b": 0,
+     "beyond_c": 0,
+     "own_rank": 0,
+     "detail": {
+      "a": {
+       "span_rank": 5,
+       "total_rank": 5,
+       "gap": [
+        0.1730796572894821,
+        1.6964131982394665e-16
+       ]
+      },
+      "b": {
+       "span_rank": 6,
+       "total_rank": 6,
+       "gap": [
+        0.25016918687974565,
+        1.9160736006058107e-16
+       ]
+      },
+      "c": {
+       "span_rank": 6,
+       "total_rank": 6,
+       "gap": [
+        0.2671688732022826,
+        1.9152092157820875e-16
+       ]
+      }
+     }
+    },
+    "ImTorsion": {
+     "beyond_a": 0,
+     "beyond_b": 0,
+     "beyond_c": 0,
+     "own_rank": 0,
+     "detail": {
+      "a": {
+       "span_rank": 5,
+       "total_rank": 5,
+       "gap": [
+        0.1730796572894821,
+        1.6964131982394665e-16
+       ]
+      },
+      "b": {
+       "span_rank": 6,
+       "total_rank": 6,
+       "gap": [
+        0.25016918687974565,
+        1.9160736006058107e-16
+       ]
+      },
+      "c": {
+       "span_rank": 6,
+       "total_rank": 6,
+       "gap": [
+        0.2671688732022826,
+        1.9152092157820875e-16
+       ]
+      }
+     }
+    },
+    "T_ab": {
+     "beyond_a": 1,
+     "beyond_b": 0,
+     "beyond_c": 0,
+     "own_rank": 1,
+     "detail": {
+      "a": {
+       "span_rank": 5,
+       "total_rank": 6,
+       "gap": [
+        0.16811671270932757,
+        1.8189674345623604e-16
+       ]
+      },
+      "b": {
+       "span_rank": 6,
+       "total_rank": 6,
+       "gap": [
+        0.2501691868797456,
+        1.9919491956567423e-16
+       ]
+      },
+      "c": {
+       "span_rank": 6,
+       "total_rank": 6,
+       "gap": [
+        0.2671688732022826,
+        2.1780384609979525e-16
+       ]
+      }
+     }
+    }
+   },
+   "n2_limits": {
+    "ReXi_a,ij": {
+     "residual": 4.223914677281221e-16,
+     "terms": [
+      {
+       "column": "Gamma^alpha_a,ij",
+       "value": -0.9999999999999996,
+       "fraction": "-1",
+       "deviation": 4.440892098500626e-16
+      }
+     ]
+    },
+    "ImXi_a,ij": {
+     "residual": 4.4253025594949065e-16,
+     "terms": [
+      {
+       "column": "Gamma_tilde^alpha_a,ij",
+       "value": 0.33333333333333337,
+       "fraction": "1/3",
+       "deviation": 5.551115123125783e-17
+      },
+      {
+       "column": "Gamma_tilde^alpha_i,aj",
+       "value": -0.1666666666666666,
+       "fraction": "-1/6",
+       "deviation": 5.551115123125783e-17
+      },
+      {
+       "column": "Gamma_tilde^alpha_j,ai",
+       "value": -0.16666666666666655,
+       "fraction": "-1/6",
+       "deviation": 1.1102230246251565e-16
+      },
+      {
+       "column": "T^alpha_aij",
+       "value": 1.0,
+       "fraction": "1",
+       "deviation": 0.0
+      }
+     ]
+    },
+    "ReTorsion_a,ij": {
+     "residual": 0.8796840401692244,
+     "terms": []
+    },
+    "ImTorsion_a,ij": {
+     "residual": 0.8601898084691236,
+     "terms": []
+    },
+    "T_ab_a,ij": {
+     "residual": 3.784901295673184e-16,
+     "terms": [
+      {
+       "column": "T^alpha_aij",
+       "value": 0.9999999999999998,
+       "fraction": "1",
+       "deviation": 2.220446049250313e-16
+      }
+     ]
+    }
+   }
+  },
+  "2D n = 3": {
+   "models": [
+    "PHU_M1",
+    "PHU_M2",
+    "PHU_M3",
+    "PHU_M4"
+   ],
+   "parts": {
+    "ReXi": {
+     "beyond_a": 2,
+     "beyond_b": 2,
+     "beyond_c": 0,
+     "own_rank": 3,
+     "detail": {
+      "a": {
+       "span_rank": 5,
+       "total_rank": 7,
+       "gap": [
+        0.0033547251346564564,
+        4.1036678938459766e-16
+       ]
+      },
+      "b": {
+       "span_rank": 17,
+       "total_rank": 19,
+       "gap": [
+        0.0021703506049822654,
+        4.939995102233724e-16
+       ]
+      },
+      "c": {
+       "span_rank": 22,
+       "total_rank": 22,
+       "gap": [
+        0.04575164615205674,
+        4.898920563612995e-16
+       ]
+      }
+     }
+    },
+    "ImXi": {
+     "beyond_a": 3,
+     "beyond_b": 3,
+     "beyond_c": 0,
+     "own_rank": 3,
+     "detail": {
+      "a": {
+       "span_rank": 5,
+       "total_rank": 8,
+       "gap": [
+        0.00616374845597956,
+        5.898870957908058e-16
+       ]
+      },
+      "b": {
+       "span_rank": 17,
+       "total_rank": 20,
+       "gap": [
+        0.0032148433278316553,
+        3.7466600821986024e-16
+       ]
+      },
+      "c": {
+       "span_rank": 22,
+       "total_rank": 22,
+       "gap": [
+        0.045751646152056735,
+        4.637309633654493e-16
+       ]
+      }
+     }
+    },
+    "ReTorsion": {
+     "beyond_a": 2,
+     "beyond_b": 2,
+     "beyond_c": 0,
+     "own_rank": 2,
+     "detail": {
+      "a": {
+       "span_rank": 5,
+       "total_rank": 7,
+       "gap": [
+        0.09391942174027595,
+        5.726839578751324e-16
+       ]
+      },
+      "b": {
+       "span_rank": 17,
+       "total_rank": 19,
+       "gap": [
+        0.0270542141842747,
+        3.775721053778086e-16
+       ]
+      },
+      "c": {
+       "span_rank": 22,
+       "total_rank": 22,
+       "gap": [
+        0.045751646152056756,
+        4.887925236246895e-16
+       ]
+      }
+     }
+    },
+    "ImTorsion": {
+     "beyond_a": 2,
+     "beyond_b": 2,
+     "beyond_c": 0,
+     "own_rank": 2,
+     "detail": {
+      "a": {
+       "span_rank": 5,
+       "total_rank": 7,
+       "gap": [
+        0.09396053073206027,
+        5.751337169343314e-16
+       ]
+      },
+      "b": {
+       "span_rank": 17,
+       "total_rank": 19,
+       "gap": [
+        0.02706378768762241,
+        3.7764397561725983e-16
+       ]
+      },
+      "c": {
+       "span_rank": 22,
+       "total_rank": 22,
+       "gap": [
+        0.04575164615205674,
+        4.786397094735145e-16
+       ]
+      }
+     }
+    },
+    "T_ab": {
+     "beyond_a": 1,
+     "beyond_b": 1,
+     "beyond_c": 0,
+     "own_rank": 1,
+     "detail": {
+      "a": {
+       "span_rank": 5,
+       "total_rank": 6,
+       "gap": [
+        0.0931418188270567,
+        5.649403089554251e-16
+       ]
+      },
+      "b": {
+       "span_rank": 17,
+       "total_rank": 18,
+       "gap": [
+        0.027063787687622385,
+        3.9999083789132605e-16
+       ]
+      },
+      "c": {
+       "span_rank": 22,
+       "total_rank": 22,
+       "gap": [
+        0.04575164615205674,
+        4.984256395714989e-16
+       ]
+      }
+     }
+    }
+   }
+  },
+  "2D n = 4": {
+   "models": [
+    "PHU_M5",
+    "PHU_M6",
+    "PHU_M7",
+    "PHU_M8",
+    "PHU_D1",
+    "PHU_D2"
+   ],
+   "parts": {
+    "ReXi": {
+     "beyond_a": 2,
+     "beyond_b": 2,
+     "beyond_c": 0,
+     "own_rank": 3,
+     "detail": {
+      "a": {
+       "span_rank": 5,
+       "total_rank": 7,
+       "gap": [
+        0.016835844720633042,
+        4.964166121199982e-16
+       ]
+      },
+      "b": {
+       "span_rank": 17,
+       "total_rank": 19,
+       "gap": [
+        0.011927620280886656,
+        4.447226343488916e-16
+       ]
+      },
+      "c": {
+       "span_rank": 22,
+       "total_rank": 22,
+       "gap": [
+        0.08214148858448708,
+        5.486132767377367e-16
+       ]
+      }
+     }
+    },
+    "ImXi": {
+     "beyond_a": 3,
+     "beyond_b": 3,
+     "beyond_c": 0,
+     "own_rank": 3,
+     "detail": {
+      "a": {
+       "span_rank": 5,
+       "total_rank": 8,
+       "gap": [
+        0.02098231149303112,
+        6.235229021756752e-16
+       ]
+      },
+      "b": {
+       "span_rank": 17,
+       "total_rank": 20,
+       "gap": [
+        0.011846033014246103,
+        4.715885268435504e-16
+       ]
+      },
+      "c": {
+       "span_rank": 22,
+       "total_rank": 22,
+       "gap": [
+        0.08214148858448705,
+        5.240757683596725e-16
+       ]
+      }
+     }
+    },
+    "ReTorsion": {
+     "beyond_a": 2,
+     "beyond_b": 2,
+     "beyond_c": 0,
+     "own_rank": 2,
+     "detail": {
+      "a": {
+       "span_rank": 5,
+       "total_rank": 7,
+       "gap": [
+        0.12766062475115958,
+        5.216098065104537e-16
+       ]
+      },
+      "b": {
+       "span_rank": 17,
+       "total_rank": 19,
+       "gap": [
+        0.048952605617978484,
+        4.969381613890257e-16
+       ]
+      },
+      "c": {
+       "span_rank": 22,
+       "total_rank": 22,
+       "gap": [
+        0.08214148858448704,
+        5.227214843106433e-16
+       ]
+      }
+     }
+    },
+    "ImTorsion": {
+     "beyond_a": 2,
+     "beyond_b": 2,
+     "beyond_c": 0,
+     "own_rank": 2,
+     "detail": {
+      "a": {
+       "span_rank": 5,
+       "total_rank": 7,
+       "gap": [
+        0.13199515584078264,
+        5.228155097565742e-16
+       ]
+      },
+      "b": {
+       "span_rank": 17,
+       "total_rank": 19,
+       "gap": [
+        0.050724250937150515,
+        4.4330917015363406e-16
+       ]
+      },
+      "c": {
+       "span_rank": 22,
+       "total_rank": 22,
+       "gap": [
+        0.08214148858448701,
+        5.437491465147204e-16
+       ]
+      }
+     }
+    },
+    "T_ab": {
+     "beyond_a": 1,
+     "beyond_b": 1,
+     "beyond_c": 0,
+     "own_rank": 1,
+     "detail": {
+      "a": {
+       "span_rank": 5,
+       "total_rank": 6,
+       "gap": [
+        0.12975384837052173,
+        5.187293033709592e-16
+       ]
+      },
+      "b": {
+       "span_rank": 17,
+       "total_rank": 18,
+       "gap": [
+        0.050724250937150515,
+        4.711535140297431e-16
+       ]
+      },
+      "c": {
+       "span_rank": 22,
+       "total_rank": 22,
+       "gap": [
+        0.08214148858448704,
+        5.334642842804431e-16
+       ]
+      }
+     }
+    }
+   }
+  },
+  "2D n = 5": {
+   "models": [
+    "PHU_F1",
+    "PHU_F2",
+    "PHU_D3",
+    "PHU_D4",
+    "PHU_D5"
+   ],
+   "parts": {
+    "ReXi": {
+     "beyond_a": 2,
+     "beyond_b": 2,
+     "beyond_c": 0,
+     "own_rank": 3,
+     "detail": {
+      "a": {
+       "span_rank": 5,
+       "total_rank": 7,
+       "gap": [
+        0.002972389156238461,
+        4.716105314351404e-16
+       ]
+      },
+      "b": {
+       "span_rank": 17,
+       "total_rank": 19,
+       "gap": [
+        0.0021894746807426856,
+        1.5410350228541124e-15
+       ]
+      },
+      "c": {
+       "span_rank": 22,
+       "total_rank": 22,
+       "gap": [
+        0.030639319638009525,
+        1.7022214763604453e-15
+       ]
+      }
+     }
+    },
+    "ImXi": {
+     "beyond_a": 3,
+     "beyond_b": 3,
+     "beyond_c": 0,
+     "own_rank": 3,
+     "detail": {
+      "a": {
+       "span_rank": 5,
+       "total_rank": 8,
+       "gap": [
+        0.013885451434030376,
+        4.291908570196108e-16
+       ]
+      },
+      "b": {
+       "span_rank": 17,
+       "total_rank": 20,
+       "gap": [
+        0.007963257054130148,
+        9.952213733452642e-16
+       ]
+      },
+      "c": {
+       "span_rank": 22,
+       "total_rank": 22,
+       "gap": [
+        0.03063931963800947,
+        1.6907513504765732e-15
+       ]
+      }
+     }
+    },
+    "ReTorsion": {
+     "beyond_a": 2,
+     "beyond_b": 2,
+     "beyond_c": 0,
+     "own_rank": 2,
+     "detail": {
+      "a": {
+       "span_rank": 5,
+       "total_rank": 7,
+       "gap": [
+        0.04116816959970643,
+        5.265031628670901e-16
+       ]
+      },
+      "b": {
+       "span_rank": 17,
+       "total_rank": 19,
+       "gap": [
+        0.017820034358021,
+        1.0003174552483544e-15
+       ]
+      },
+      "c": {
+       "span_rank": 22,
+       "total_rank": 22,
+       "gap": [
+        0.030639319638009484,
+        1.676663830202423e-15
+       ]
+      }
+     }
+    },
+    "ImTorsion": {
+     "beyond_a": 2,
+     "beyond_b": 2,
+     "beyond_c": 0,
+     "own_rank": 2,
+     "detail": {
+      "a": {
+       "span_rank": 5,
+       "total_rank": 7,
+       "gap": [
+        0.04170426961353241,
+        4.343615548335953e-16
+       ]
+      },
+      "b": {
+       "span_rank": 17,
+       "total_rank": 19,
+       "gap": [
+        0.01804876042590969,
+        9.91004222081927e-16
+       ]
+      },
+      "c": {
+       "span_rank": 22,
+       "total_rank": 22,
+       "gap": [
+        0.030639319638009498,
+        1.6793981313205628e-15
+       ]
+      }
+     }
+    },
+    "T_ab": {
+     "beyond_a": 1,
+     "beyond_b": 1,
+     "beyond_c": 0,
+     "own_rank": 1,
+     "detail": {
+      "a": {
+       "span_rank": 5,
+       "total_rank": 6,
+       "gap": [
+        0.04163192430990267,
+        4.37284494062351e-16
+       ]
+      },
+      "b": {
+       "span_rank": 17,
+       "total_rank": 18,
+       "gap": [
+        0.018048760425909686,
+        9.981991875077875e-16
+       ]
+      },
+      "c": {
+       "span_rank": 22,
+       "total_rank": 22,
+       "gap": [
+        0.030639319638009487,
+        1.682486997964677e-15
+       ]
+      }
+     }
+    }
+   }
+  },
+  "3D n = 2": {
+   "models": [
+    "T1_3D_n2_seed0",
+    "T1_3D_n2_seed1"
+   ],
+   "parts": {
+    "ReXi": {
+     "beyond_a": 0,
+     "beyond_b": 0,
+     "beyond_c": 0,
+     "own_rank": 3,
+     "detail": {
+      "a": {
+       "span_rank": 5,
+       "total_rank": 5,
+       "gap": [
+        0.296210012155202,
+        2.9337054724303455e-16
+       ]
+      },
+      "b": {
+       "span_rank": 6,
+       "total_rank": 6,
+       "gap": [
+        0.29621001215520204,
+        2.511787451475898e-16
+       ]
+      },
+      "c": {
+       "span_rank": 6,
+       "total_rank": 6,
+       "gap": [
+        0.2962100121552021,
+        2.725270573438228e-16
+       ]
+      }
+     }
+    },
+    "ImXi": {
+     "beyond_a": 1,
+     "beyond_b": 0,
+     "beyond_c": 0,
+     "own_rank": 3,
+     "detail": {
+      "a": {
+       "span_rank": 5,
+       "total_rank": 6,
+       "gap": [
+        0.19286263198306194,
+        4.654264041711499e-16
+       ]
+      },
+      "b": {
+       "span_rank": 6,
+       "total_rank": 6,
+       "gap": [
+        0.2772807979173061,
+        2.484986264282986e-16
+       ]
+      },
+      "c": {
+       "span_rank": 6,
+       "total_rank": 6,
+       "gap": [
+        0.2962100121552021,
+        3.0769941605216967e-16
+       ]
+      }
+     }
+    },
+    "ReTorsion": {
+     "beyond_a": 0,
+     "beyond_b": 0,
+     "beyond_c": 0,
+     "own_rank": 0,
+     "detail": {
+      "a": {
+       "span_rank": 5,
+       "total_rank": 5,
+       "gap": [
+        0.19286263198306197,
+        3.870637284852368e-16
+       ]
+      },
+      "b": {
+       "span_rank": 6,
+       "total_rank": 6,
+       "gap": [
+        0.27728079791730603,
+        2.6107653104930893e-16
+       ]
+      },
+      "c": {
+       "span_rank": 6,
+       "total_rank": 6,
+       "gap": [
+        0.2962100121552021,
+        2.743237149817522e-16
+       ]
+      }
+     }
+    },
+    "ImTorsion": {
+     "beyond_a": 0,
+     "beyond_b": 0,
+     "beyond_c": 0,
+     "own_rank": 0,
+     "detail": {
+      "a": {
+       "span_rank": 5,
+       "total_rank": 5,
+       "gap": [
+        0.19286263198306197,
+        3.870637284852368e-16
+       ]
+      },
+      "b": {
+       "span_rank": 6,
+       "total_rank": 6,
+       "gap": [
+        0.27728079791730603,
+        2.6107653104930893e-16
+       ]
+      },
+      "c": {
+       "span_rank": 6,
+       "total_rank": 6,
+       "gap": [
+        0.2962100121552021,
+        2.743237149817522e-16
+       ]
+      }
+     }
+    },
+    "T_ab": {
+     "beyond_a": 1,
+     "beyond_b": 0,
+     "beyond_c": 0,
+     "own_rank": 1,
+     "detail": {
+      "a": {
+       "span_rank": 5,
+       "total_rank": 6,
+       "gap": [
+        0.18606586591311,
+        3.9041341987596305e-16
+       ]
+      },
+      "b": {
+       "span_rank": 6,
+       "total_rank": 6,
+       "gap": [
+        0.2772807979173061,
+        3.07537668695569e-16
+       ]
+      },
+      "c": {
+       "span_rank": 6,
+       "total_rank": 6,
+       "gap": [
+        0.2962100121552021,
+        2.8504359712801815e-16
+       ]
+      }
+     }
+    }
+   },
+   "n2_limits": {
+    "ReXi_a,ij": {
+     "residual": 1.0038029904395193e-15,
+     "terms": [
+      {
+       "column": "Gamma^alpha_a,ij",
+       "value": -0.9999999999999988,
+       "fraction": "-1",
+       "deviation": 1.2212453270876722e-15
+      }
+     ]
+    },
+    "ImXi_a,ij": {
+     "residual": 9.080517551396056e-16,
+     "terms": [
+      {
+       "column": "Gamma_tilde^alpha_a,ij",
+       "value": 0.33333333333333304,
+       "fraction": "1/3",
+       "deviation": 2.7755575615628914e-16
+      },
+      {
+       "column": "Gamma_tilde^alpha_i,aj",
+       "value": -0.1666666666666667,
+       "fraction": "-1/6",
+       "deviation": 5.551115123125783e-17
+      },
+      {
+       "column": "Gamma_tilde^alpha_j,ai",
+       "value": -0.16666666666666652,
+       "fraction": "-1/6",
+       "deviation": 1.3877787807814457e-16
+      },
+      {
+       "column": "T^alpha_aij",
+       "value": 1.0000000000000009,
+       "fraction": "1",
+       "deviation": 8.881784197001252e-16
+      }
+     ]
+    },
+    "ReTorsion_a,ij": {
+     "residual": 0.9996721330093494,
+     "terms": []
+    },
+    "ImTorsion_a,ij": {
+     "residual": 0.995292233416597,
+     "terms": []
+    },
+    "T_ab_a,ij": {
+     "residual": 9.792421138736227e-16,
+     "terms": [
+      {
+       "column": "T^alpha_aij",
+       "value": 1.0000000000000009,
+       "fraction": "1",
+       "deviation": 8.881784197001252e-16
+      }
+     ]
+    }
+   },
+   "antisymmetric_ImTorsion_vs_cyclic_dOmega": {
+    "residual": 0.9981291903829671,
+    "terms": [
+     {
+      "column": "d_aOmega^{ab}_ij + d_iOmega^{ab}_ja + d_jOmega^{ab}_ai",
+      "value": 0.001358365930993375,
+      "fraction": "1/736",
+      "deviation": 3.297211805378987e-07
+     }
+    ]
+   }
+  },
+  "3D n = 3": {
+   "models": [
+    "PHU_M9",
+    "PHU_M10",
+    "PHU_M11"
+   ],
+   "parts": {
+    "ReXi": {
+     "beyond_a": 2,
+     "beyond_b": 2,
+     "beyond_c": 0,
+     "own_rank": 3,
+     "detail": {
+      "a": {
+       "span_rank": 6,
+       "total_rank": 8,
+       "gap": [
+        0.0008649508702207306,
+        5.867286073206326e-16
+       ]
+      },
+      "b": {
+       "span_rank": 18,
+       "total_rank": 20,
+       "gap": [
+        0.0005705134469256836,
+        9.232460912333837e-16
+       ]
+      },
+      "c": {
+       "span_rank": 24,
+       "total_rank": 24,
+       "gap": [
+        0.05193347700743287,
+        1.0025659774367874e-15
+       ]
+      }
+     }
+    },
+    "ImXi": {
+     "beyond_a": 3,
+     "beyond_b": 3,
+     "beyond_c": 0,
+     "own_rank": 3,
+     "detail": {
+      "a": {
+       "span_rank": 6,
+       "total_rank": 9,
+       "gap": [
+        0.0010682888365541677,
+        8.392544649556484e-16
+       ]
+      },
+      "b": {
+       "span_rank": 18,
+       "total_rank": 21,
+       "gap": [
+        0.0005592081012647324,
+        9.333218593276625e-16
+       ]
+      },
+      "c": {
+       "span_rank": 24,
+       "total_rank": 24,
+       "gap": [
+        0.051933477007432845,
+        9.696944776592323e-16
+       ]
+      }
+     }
+    },
+    "ReTorsion": {
+     "beyond_a": 3,
+     "beyond_b": 3,
+     "beyond_c": 1,
+     "own_rank": 3,
+     "detail": {
+      "a": {
+       "span_rank": 6,
+       "total_rank": 9,
+       "gap": [
+        0.0020731340280348166,
+        8.262288616916827e-16
+       ]
+      },
+      "b": {
+       "span_rank": 18,
+       "total_rank": 21,
+       "gap": [
+        0.0010868237425552345,
+        9.442727993818683e-16
+       ]
+      },
+      "c": {
+       "span_rank": 23,
+       "total_rank": 24,
+       "gap": [
+        0.05193347700743285,
+        9.54528536463096e-16
+       ]
+      }
+     }
+    },
+    "ImTorsion": {
+     "beyond_a": 2,
+     "beyond_b": 2,
+     "beyond_c": 0,
+     "own_rank": 3,
+     "detail": {
+      "a": {
+       "span_rank": 6,
+       "total_rank": 8,
+       "gap": [
+        0.10761709685305026,
+        8.66700340109201e-16
+       ]
+      },
+      "b": {
+       "span_rank": 18,
+       "total_rank": 20,
+       "gap": [
+        0.031097115027055738,
+        9.983172830308343e-16
+       ]
+      },
+      "c": {
+       "span_rank": 24,
+       "total_rank": 24,
+       "gap": [
+        0.05193347700743284,
+        9.493277916750294e-16
+       ]
+      }
+     }
+    },
+    "T_ab": {
+     "beyond_a": 1,
+     "beyond_b": 1,
+     "beyond_c": 0,
+     "own_rank": 1,
+     "detail": {
+      "a": {
+       "span_rank": 6,
+       "total_rank": 7,
+       "gap": [
+        0.0020495333637870683,
+        9.128148673107657e-16
+       ]
+      },
+      "b": {
+       "span_rank": 18,
+       "total_rank": 19,
+       "gap": [
+        0.0010868237425552404,
+        9.382266336620208e-16
+       ]
+      },
+      "c": {
+       "span_rank": 24,
+       "total_rank": 24,
+       "gap": [
+        0.05193347700743287,
+        9.684331475358153e-16
+       ]
+      }
+     }
+    }
+   },
+   "antisymmetric_ImTorsion_vs_cyclic_dOmega": {
+    "residual": 7.35202126657555e-14,
+    "terms": [
+     {
+      "column": "d_aOmega^{ab}_ij + d_iOmega^{ab}_ja + d_jOmega^{ab}_ai",
+      "value": 0.16666666666666674,
+      "fraction": "1/6",
+      "deviation": 8.326672684688674e-17
+     }
+    ]
+   }
+  },
+  "3D n = 4": {
+   "models": [
+    "PHU_M12",
+    "PHU_M13",
+    "PHU_M14"
+   ],
+   "parts": {
+    "ReXi": {
+     "beyond_a": 2,
+     "beyond_b": 2,
+     "beyond_c": 0,
+     "own_rank": 3,
+     "detail": {
+      "a": {
+       "span_rank": 6,
+       "total_rank": 8,
+       "gap": [
+        0.022822204654095193,
+        6.1048768709177e-16
+       ]
+      },
+      "b": {
+       "span_rank": 18,
+       "total_rank": 20,
+       "gap": [
+        0.016404968639639275,
+        8.048159864165013e-16
+       ]
+      },
+      "c": {
+       "span_rank": 24,
+       "total_rank": 24,
+       "gap": [
+        0.1357352369329505,
+        8.112893225834291e-16
+       ]
+      }
+     }
+    },
+    "ImXi": {
+     "beyond_a": 3,
+     "beyond_b": 3,
+     "beyond_c": 0,
+     "own_rank": 3,
+     "detail": {
+      "a": {
+       "span_rank": 6,
+       "total_rank": 9,
+       "gap": [
+        0.02363405947380208,
+        7.427516023772846e-16
+       ]
+      },
+      "b": {
+       "span_rank": 18,
+       "total_rank": 21,
+       "gap": [
+        0.013919837506123982,
+        6.541143625637137e-16
+       ]
+      },
+      "c": {
+       "span_rank": 24,
+       "total_rank": 24,
+       "gap": [
+        0.13573523693295056,
+        8.173106454996303e-16
+       ]
+      }
+     }
+    },
+    "ReTorsion": {
+     "beyond_a": 3,
+     "beyond_b": 3,
+     "beyond_c": 1,
+     "own_rank": 3,
+     "detail": {
+      "a": {
+       "span_rank": 6,
+       "total_rank": 9,
+       "gap": [
+        0.031149411550573994,
+        7.640608045891545e-16
+       ]
+      },
+      "b": {
+       "span_rank": 18,
+       "total_rank": 21,
+       "gap": [
+        0.018348740626276727,
+        6.490057186553553e-16
+       ]
+      },
+      "c": {
+       "span_rank": 23,
+       "total_rank": 24,
+       "gap": [
+        0.13573523693295053,
+        7.888973593043221e-16
+       ]
+      }
+     }
+    },
+    "ImTorsion": {
+     "beyond_a": 2,
+     "beyond_b": 2,
+     "beyond_c": 0,
+     "own_rank": 3,
+     "detail": {
+      "a": {
+       "span_rank": 6,
+       "total_rank": 8,
+       "gap": [
+        0.21651079009229265,
+        7.429687424179469e-16
+       ]
+      },
+      "b": {
+       "span_rank": 18,
+       "total_rank": 20,
+       "gap": [
+        0.08605589165816403,
+        6.381544662400044e-16
+       ]
+      },
+      "c": {
+       "span_rank": 24,
+       "total_rank": 24,
+       "gap": [
+        0.13573523693295056,
+        7.903803885160719e-16
+       ]
+      }
+     }
+    },
+    "T_ab": {
+     "beyond_a": 1,
+     "beyond_b": 1,
+     "beyond_c": 0,
+     "own_rank": 1,
+     "detail": {
+      "a": {
+       "span_rank": 6,
+       "total_rank": 7,
+       "gap": [
+        0.029784481934228998,
+        7.356901086952872e-16
+       ]
+      },
+      "b": {
+       "span_rank": 18,
+       "total_rank": 19,
+       "gap": [
+        0.018348740626276738,
+        6.443172456531259e-16
+       ]
+      },
+      "c": {
+       "span_rank": 24,
+       "total_rank": 24,
+       "gap": [
+        0.13573523693295045,
+        7.776289325608644e-16
+       ]
+      }
+     }
+    }
+   },
+   "antisymmetric_ImTorsion_vs_cyclic_dOmega": {
+    "residual": 7.686042504759416e-15,
+    "terms": [
+     {
+      "column": "d_aOmega^{ab}_ij + d_iOmega^{ab}_ja + d_jOmega^{ab}_ai",
+      "value": 0.1666666666666666,
+      "fraction": "1/6",
+      "deviation": 5.551115123125783e-17
+     }
+    ]
+   }
+  },
+  "3D n = 5": {
+   "models": [
+    "PHU_F3",
+    "PHU_F4",
+    "PHU_D6",
+    "PHU_D7"
+   ],
+   "parts": {
+    "ReXi": {
+     "beyond_a": 2,
+     "beyond_b": 2,
+     "beyond_c": 0,
+     "own_rank": 3,
+     "detail": {
+      "a": {
+       "span_rank": 6,
+       "total_rank": 8,
+       "gap": [
+        0.009377993630432723,
+        4.100694296199404e-16
+       ]
+      },
+      "b": {
+       "span_rank": 18,
+       "total_rank": 20,
+       "gap": [
+        0.0069280080000546215,
+        5.864902469497257e-16
+       ]
+      },
+      "c": {
+       "span_rank": 24,
+       "total_rank": 24,
+       "gap": [
+        0.1234558610740037,
+        1.0127005752132908e-15
+       ]
+      }
+     }
+    },
+    "ImXi": {
+     "beyond_a": 3,
+     "beyond_b": 3,
+     "beyond_c": 0,
+     "own_rank": 3,
+     "detail": {
+      "a": {
+       "span_rank": 6,
+       "total_rank": 9,
+       "gap": [
+        0.011913796318712467,
+        5.588783656507512e-16
+       ]
+      },
+      "b": {
+       "span_rank": 18,
+       "total_rank": 21,
+       "gap": [
+        0.007103893762386681,
+        6.5657603731157055e-16
+       ]
+      },
+      "c": {
+       "span_rank": 24,
+       "total_rank": 24,
+       "gap": [
+        0.12345586107400372,
+        1.0144242127010963e-15
+       ]
+      }
+     }
+    },
+    "ReTorsion": {
+     "beyond_a": 3,
+     "beyond_b": 3,
+     "beyond_c": 1,
+     "own_rank": 3,
+     "detail": {
+      "a": {
+       "span_rank": 6,
+       "total_rank": 9,
+       "gap": [
+        0.01823303944848585,
+        6.943899266088213e-16
+       ]
+      },
+      "b": {
+       "span_rank": 18,
+       "total_rank": 21,
+       "gap": [
+        0.010879070611152153,
+        6.566595424657541e-16
+       ]
+      },
+      "c": {
+       "span_rank": 23,
+       "total_rank": 24,
+       "gap": [
+        0.12345586107400372,
+        1.0157387118180517e-15
+       ]
+      }
+     }
+    },
+    "ImTorsion": {
+     "beyond_a": 2,
+     "beyond_b": 2,
+     "beyond_c": 0,
+     "own_rank": 3,
+     "detail": {
+      "a": {
+       "span_rank": 6,
+       "total_rank": 8,
+       "gap": [
+        0.17027119013508676,
+        5.227211578746262e-16
+       ]
+      },
+      "b": {
+       "span_rank": 18,
+       "total_rank": 20,
+       "gap": [
+        0.07592539641875769,
+        6.549045096721208e-16
+       ]
+      },
+      "c": {
+       "span_rank": 24,
+       "total_rank": 24,
+       "gap": [
+        0.12345586107400373,
+        1.0149344399041588e-15
+       ]
+      }
+     }
+    },
+    "T_ab": {
+     "beyond_a": 1,
+     "beyond_b": 1,
+     "beyond_c": 0,
+     "own_rank": 1,
+     "detail": {
+      "a": {
+       "span_rank": 6,
+       "total_rank": 7,
+       "gap": [
+        0.017726353568930413,
+        5.327408867881037e-16
+       ]
+      },
+      "b": {
+       "span_rank": 18,
+       "total_rank": 19,
+       "gap": [
+        0.010879070611152175,
+        6.443801459701223e-16
+       ]
+      },
+      "c": {
+       "span_rank": 24,
+       "total_rank": 24,
+       "gap": [
+        0.12345586107400372,
+        1.0165268386196573e-15
+       ]
+      }
+     }
+    }
+   },
+   "antisymmetric_ImTorsion_vs_cyclic_dOmega": {
+    "residual": 1.2865657124534067e-14,
+    "terms": [
+     {
+      "column": "d_aOmega^{ab}_ij + d_iOmega^{ab}_ja + d_jOmega^{ab}_ai",
+      "value": 0.16666666666666605,
+      "fraction": "1/6",
+      "deviation": 6.106226635438361e-16
+     }
+    ]
+   }
+  }
+ },
+ "settings": {
+  "grid": {
+   "2": 6,
+   "3": 4
+  },
+  "tol": 1e-10
+ }
+}
