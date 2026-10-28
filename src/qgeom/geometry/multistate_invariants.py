@@ -98,7 +98,7 @@ def _factor(ctx, symbol, axes):
 
 def evaluate(ctx, expr):
     """Complex value of an expression at every point of a multiband_jets context."""
-    total = 0
+    total = np.zeros(ctx['energies'].shape[:-1], dtype=complex)
     cache = ctx.setdefault('_trace_cache', {})
     for c, f in expr:
         mats = tuple(x for x in f if x[0] != 'I')
