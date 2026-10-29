@@ -2,6 +2,7 @@
 identities.
 
 python identities4.py [sums|partition]   (from this folder) -> results/identities4_sums.json, results/identities4_partition.json
+python identities4.py sums D n          one data set -> results/identities4_sums_{D}D_n{n}.json
 
 Sum rules (3D n = 5 and n = 6, 2D n = 6; development models, normal and Chern gaps; grids 2D N = 6, 3D N = 4):
   SR1  Σ_{β≠α} of the J3 traces Tr[e^{βα}_i ∂_a∂_b e^{αβ}_j], Tr[e^{αβ}_i ∂_a∂_b e^{βα}_j] and of the J4 trace
@@ -98,13 +99,34 @@ def single_state(F):
     return ct.unique(cols+cs.products(F))
 
 
-def sums(rng, log):
+def independent(cols, blocks):
+    """The columns of an independent subset spanning cols on these blocks (order respected). Exact for weighted libraries:
+    a relation that holds on every row still holds after every row is multiplied by its own energy weight."""
+    sp = ct.Span(blocks.rows)
+    acc, _ = sp.add(ct.evaluate(cols, blocks))
+    return [cols[t] for t in acc]
+
+
+class Results(dict):
+    """Logs every entry as soon as it is computed."""
+    def __init__(self, key, log):
+        super().__init__()
+        self.key, self.log = key, log
+
+    def __setitem__(self, k, v):
+        super().__setitem__(k, v)
+        self.log(f'  {self.key} {k}: {v if isinstance(v, float) else {kk: v[kk] for kk in ("beyond", "residual") if kk in v}}')
+
+
+def sums(rng, log, only=None):
     out = {}
     for d, n in ((3, 5), (3, 6), (2, 6)):
+        if only and (d, n) != only:
+            continue
         ps = [p for p in models(dimension=d, bands=n).values() if p['category'] != 'small_gap'][:3]
         data = ct.Data(ps, GRID[d])
         key = f'{d}D n = {n}'
-        res = {}
+        res = Results(key, log)
         # SR1
         F1 = ('nu',)
         b1 = data.blocks(F1, L, rng, 250)
@@ -140,6 +162,9 @@ def sums(rng, log):
                 sym.append(ct.Col([(.5, (('c', e),)), (.5, (('c', e2),))], p, ('mu', 'nu'), (S1,), f'sym {p} {"".join(s)}'))
                 anti.append(ct.Col([(.5, (('c', e),)), (-.5, (('c', e2),))], p, ('mu', 'nu'), (S1,), f'antisym {p} {"".join(s)}'))
         lib3 = named_upto(F3, n)
+        n_lib3 = len(lib3)
+        lib3 = independent(lib3, b3)          # same span, far fewer columns for the tests below and the energy library
+        log(f'  {key} three-state library: {n_lib3} columns, {len(lib3)} independent')
         j6only = [c for c in named_upto(F3, n, exact=True) if c.kind == 'named' and 'e^' in c.name and '∂_' in c.name and 'Σ' not in c.name]
         res['SR3 antisymmetric in (k, l) (J8) against J6, ∂(triple) and products of the three bands'] = test(ct.unique(anti), j6only+cs.products(F3), b3)
         res['SR3 antisymmetric in (k, l) against three-state forms'] = test(ct.unique(anti), lib3, b3)
@@ -175,9 +200,8 @@ def sums(rng, log):
             test(ct.unique(w_targets), energy_lib, b3, fit_first=False)
         res['SR4 the same with the velocity-inserted traces added'] = \
             test(ct.unique(w_targets), energy_lib+comp_rhs, b3, fit_first=False)
-        out[key] = res
-        for k, v in res.items():
-            log(f'  {key} {k}: {v if isinstance(v, float) else {kk: v[kk] for kk in ("beyond", "residual") if kk in v}}')
+        res['three-state library columns (independent)'] = dict(columns=n_lib3, independent=len(lib3))
+        out[key] = dict(res)
     return out
 
 
@@ -302,7 +326,11 @@ def main():
     rng = np.random.default_rng(20261138)
     log = lambda s: print(s, flush=True)
     what = sys.argv[1] if len(sys.argv) > 1 else 'sums'
-    if what == 'sums':
+    if what == 'sums' and len(sys.argv) == 4:      # one data set: sums D n -> results/identities4_sums_{D}D_n{n}.json
+        d, n = int(sys.argv[2]), int(sys.argv[3])
+        rng = np.random.default_rng(20261138+10*d+n)
+        write(HERE/'results'/f'identities4_sums_{d}D_n{n}.json', sums(rng, log, (d, n)))
+    elif what == 'sums':
         write(HERE/'results'/'identities4_sums.json', sums(rng, log))
     else:
         write(HERE/'results'/'identities4_partition.json', partition(rng, log))

@@ -215,3 +215,68 @@ Each entry: new independent real functions / remaining after L0, L1, L2 / rank a
   factors): span ranks 1017 / 1155 / 1201 / 1303, and the three-point expansion adds **2**.
 - **They are spanned at layer L1**: adding the J6 traces (and J3, J4 of the pairs) to the Phase 3a span leaves 0.
 - The explicit combination is extracted in the final report.
+
+---
+
+# Process incident, 2026-10-29: two runs stalled for hours (Claude Code's error)
+
+This section records a mistake by the Claude Code session that ran Phase 4a. It wasted several hours of the user's time
+and of the machine's computing. It is written so that whoever drafts the next phase prompt (the user or Claude chat) can
+copy the guardrails at the end into the prompt as hard rules. The final report `phu_phase4a.md` repeats it.
+
+## What happened
+- **Task E sum rules** (`studies/phu/fourth_order/identities4.py sums`, meant to write `results/identities4_sums.json`):
+  started 2026-10-28 23:49 and ran 3 h 34 min **without producing a single result**. Its log
+  (`results/log_identities4_sums.txt`) stayed empty, because the script printed only after a whole data set had finished.
+  At the end it held 19.2 GB of memory and kept about 9 cores busy. Claude Code stopped it at 03:23; all of that
+  computation was thrown away.
+- **Task D reductions** (`normal_frame.py`, writing `results/normal_frame.json`): started 23:29. Its last output
+  (`results/log_normal_frame.txt`) was at 01:05, at 54 of 74 columns. It then made **no progress for more than 2 h 18 min**,
+  because the machine was out of memory (below).
+- **The machine** (64 GB of memory, 16 cores) was out of memory: 25.5 of 26.6 GB of disk swap in use, about 64 MB of
+  memory free, load average 16.7. Once a computer swaps this hard, it spends its time moving data between memory and disk
+  and computes almost nothing.
+- **Status reporting was wrong too.** When the user asked whether the runs had finished, Claude Code said Task D had "about
+  30–40 minutes left" and that it could not estimate the sum rules. It said this without looking at memory, swap or the time
+  of the last log line, which would have shown both runs had stalled. The user had to ask twice before the problem was found.
+
+## Root cause
+1. **No size estimate before launch.** In the energy-weight test (SR4) every column of the three-state library (8,568
+   columns for 3D n = 5) was multiplied by two energy differences, giving about 17,300 columns. Their rank was tested
+   on 25,600 rows (400 blocks × 64 points). That is about 3.5 GB for one real matrix before any complex intermediates,
+   and a rank test whose cost grows as rows × columns², done twice per data set. The 3D n = 6 library is larger still. None
+   of this was estimated in the plan.
+2. **Redundant columns.** The library has far fewer independent functions than columns. Because each energy difference
+   is a single number at each point for a given choice of bands, it is exact to reduce the library to an independent
+   spanning subset first and then apply the weights. The script did not do this.
+3. **Two heavy runs at once** with no check of the total memory.
+4. **No progress output and no watchdog**, so a run could stay silent for hours without anyone noticing.
+
+## Fix (applied)
+- Stopped the sum-rule run.
+- `identities4.py` now reduces the three-state library to an independent spanning subset before the tests and the
+  energy weights. It also prints every result as soon as it is computed, and runs one data set per process
+  (`python identities4.py sums 3 5` → `results/identities4_sums_3D_n5.json`, log `results/log_identities4_sums_3D_n5.txt`).
+- After the fix, the first sum-rule result appeared about 2 minutes after launch (using 2.3 GB at that point). The old run had
+  produced nothing in 3.5 hours.
+
+## Proposed compute guardrails (paste into the next phase prompt as hard rules)
+1. **Size every run before launching it.** In the plan, list each large matrix (rows × columns), its memory
+   (rows × columns × 8 bytes, doubled for complex intermediates), the cost of the largest rank or SVD test, and the predicted
+   peak memory and run time of each run.
+2. **Memory budget.** The peak memory of all runs going at the same time must stay below half of physical memory (32 GB on
+   the user's Mac). Before launching, check free memory and swap (`vm_stat`, `sysctl vm.swapusage`). Do not launch while swap
+   is in use or growing.
+3. **Reduce before multiplying.** Libraries that get weighted, multiplied or combined are first reduced to an independent
+   spanning subset. Choose the number of rows as 3–4 times the number of columns, not as a fixed number of blocks.
+4. **Pilot first.** Run the smallest data set alone and measure its time and peak memory (`/usr/bin/time -l`).
+   Extrapolate to the other data sets and report the numbers before launching them.
+5. **Progress output.** Every run prints after each test and at least every 10 minutes. Results are written per data set,
+   so partial work survives if a run is stopped.
+6. **Watchdog.** If a run prints nothing for 30 minutes, or for twice its estimate, check CPU, memory and swap
+   immediately. Stop it if it is swapping or stalled, and tell the user in the same turn. Never leave a silent run going on
+   the hope that it will finish.
+7. **Honest status.** When the user asks about status, report what was measured: the time of the last output, memory and
+   swap. Give a remaining-time estimate only together with what it is based on.
+8. **Approval thresholds.** Any single run predicted to take more than 1 hour or more than 16 GB needs the user's OK with
+   its estimate. Any run that exceeds its approved time by a factor of 2 is stopped and reported.
