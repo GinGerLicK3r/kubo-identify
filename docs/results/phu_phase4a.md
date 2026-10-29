@@ -246,7 +246,9 @@ library contains the band-summed target itself, so the "0" is automatic and only
   as n = 5: SR1 leaves 35 (residual 0.063), SR2 leaves 94 (0.82), SR3 antisymmetric reduces to J6 (1.4e−14), SR4 leaves 46
   (0.38) and closes with the velocity-inserted traces (7.9e−15); the computational form holds to 2.1e−15. The
   three-state library has 1,446 independent columns of 8,568. So the counts do not change from n = 5 to n = 6.
-- **2D n = 6**: still running when this report was committed (started 06:32); it will be added in a follow-up commit.
+- **2D n = 6** (06:32–07:29): the same structure with lower counts, as expected in 2D: SR1 leaves 23 (residual 0.083), SR2
+  leaves 64 (0.72), SR3 antisymmetric reduces to J6 (5.0e−15), SR4 leaves 28 (0.19) and closes with the velocity-inserted
+  traces (4.9e−15); the computational form holds to 2.2e−15. Three-state library: 987 independent columns of 8,568.
 
 **Partition-type identities** [E-part]. For every split of all bands into 𝒜 and ℬ (non-adjacent splits included), cross
 sums Σ_{α∈𝒜} Σ_{β∈ℬ} X^{αβ} of two-state fourth-order traces and invariants (internal third-band sums kept whole),
