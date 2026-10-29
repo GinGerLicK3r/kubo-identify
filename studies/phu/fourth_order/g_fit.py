@@ -165,14 +165,15 @@ def run_bandsum():
         Yp = {pr: pair_coefficients(ctx, pr[0], pr[1], ORDER)[ORDER] for pr in prs}
         axs = axes_list(d, ORDER)
         axs = [axs[t] for t in rng.choice(len(axs), min(12, len(axs)), replace=False)]
-        worst = 0.
+        err, scale = 0., 0.
         for ax in axs:
             F = {pr: formula_value(ctx, terms, pr[0], pr[1], ax) for pr in prs}
             for occ in occupations(n, SIZES[n]):
                 sel = [pr for pr in prs if pr[0] in occ and pr[1] not in occ]
                 lab = sum(target(Yp[pr], ax, ORDER) for pr in sel)
                 fo = sum(F[pr] for pr in sel)
-                worst = max(worst, float(np.abs(fo-lab).max()/max(np.abs(lab).max(), 1e-300)))
+                err, scale = max(err, float(np.abs(fo-lab).max())), max(scale, float(np.abs(lab).max()))
+        worst = err/scale        # largest pointwise error over the largest |summed label| of the model
         mi.clear_cache(ctx)
         out[p['case_id']] = dict(d=d, n=n, category=p['category'], worst_pointwise_over_max=worst)
         print(p['case_id'], d, n, f'{worst:.1e}', flush=True)

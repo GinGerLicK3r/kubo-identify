@@ -1,0 +1,108 @@
+{
+ "n2_limit": {
+  "2D": {
+   "models": [
+    "PHU_T1",
+    "PHU_T2",
+    "PHU_T3",
+    "PHU_T4"
+   ],
+   "library": 216,
+   "basis": 20,
+   "fits": {
+    "Re[Tr[e^{\u03b3\u03bd}_i \u2202_a\u2202_j e^{\u03bd\u03b3}_k]]": {
+     "residual": 1.4734634139129734e-14,
+     "rational_residual": 6.014615592880698e-16,
+     "terms": {
+      "Re[Q^\u03bd_{ai}] Re[Q^\u03bd_{jk}]": "2",
+      "Im[Q^\u03bd_{ai}] Im[Q^\u03bd_{jk}]": "-2",
+      "Re[Q^\u03bd_{i,ajk}]": "1"
+     }
+    },
+    "Im[Tr[e^{\u03b3\u03bd}_i \u2202_a\u2202_j e^{\u03bd\u03b3}_k]]": {
+     "residual": 1.3384583144819994e-15,
+     "rational_residual": 1.3188820748822791e-15,
+     "terms": {
+      "Im[Q^\u03bd_{a,ijk}]": "-1/4",
+      "Im[\u2202_aQ^\u03bd_{i,jk}]": "-1/4",
+      "Re[Q^\u03bd_{ai}] Im[Q^\u03bd_{jk}]": "2",
+      "Im[Q^\u03bd_{i,ajk}]": "-3/4",
+      "Im[\u2202_iQ^\u03bd_{a,jk}]": "1/4"
+     }
+    },
+    "Re[Tr[\u2202_a e^{\u03b3\u03bd}_i \u2202_j e^{\u03bd\u03b3}_k]]": {
+     "residual": 1.1306887494377746e-14,
+     "rational_residual": 5.1837837307216905e-16,
+     "terms": {
+      "Re[\u2202_aQ^\u03bd_{i,jk}]": "1",
+      "Re[Q^\u03bd_{ai}] Re[Q^\u03bd_{jk}]": "-2",
+      "Im[Q^\u03bd_{ai}] Im[Q^\u03bd_{jk}]": "2",
+      "Re[Q^\u03bd_{i,ajk}]": "-1"
+     }
+    },
+    "Im[Tr[\u2202_a e^{\u03b3\u03bd}_i \u2202_j e^{\u03bd\u03b3}_k]]": {
+     "residual": 2.53110303249623e-15,
+     "rational_residual": 1.2306800932920395e-15,
+     "terms": {
+      "Im[Q^\u03bd_{a,ijk}]": "1/4",
+      "Im[\u2202_aQ^\u03bd_{i,jk}]": "-3/4",
+      "Re[Q^\u03bd_{ai}] Im[Q^\u03bd_{jk}]": "-2",
+      "Im[Q^\u03bd_{i,ajk}]": "3/4",
+      "Im[\u2202_iQ^\u03bd_{a,jk}]": "-1/4"
+     }
+    }
+   }
+  },
+  "3D": {
+   "models": [
+    "3D_n2_seed0",
+    "3D_n2_seed1"
+   ],
+   "library": 216,
+   "basis": 20,
+   "fits": {
+    "Re[Tr[e^{\u03b3\u03bd}_i \u2202_a\u2202_j e^{\u03bd\u03b3}_k]]": {
+     "residual": 1.743065062202647e-15,
+     "rational_residual": 6.060165312635652e-16,
+     "terms": {
+      "Re[Q^\u03bd_{ai}] Re[Q^\u03bd_{jk}]": "2",
+      "Im[Q^\u03bd_{ai}] Im[Q^\u03bd_{jk}]": "-2",
+      "Re[Q^\u03bd_{i,ajk}]": "1"
+     }
+    },
+    "Im[Tr[e^{\u03b3\u03bd}_i \u2202_a\u2202_j e^{\u03bd\u03b3}_k]]": {
+     "residual": 1.196708472151966e-15,
+     "rational_residual": 6.465503879471589e-16,
+     "terms": {
+      "Im[Q^\u03bd_{a,ijk}]": "-1/4",
+      "Im[\u2202_aQ^\u03bd_{i,jk}]": "-1/4",
+      "Re[Q^\u03bd_{ai}] Im[Q^\u03bd_{jk}]": "2",
+      "Im[Q^\u03bd_{i,ajk}]": "-3/4",
+      "Im[\u2202_iQ^\u03bd_{a,jk}]": "1/4"
+     }
+    },
+    "Re[Tr[\u2202_a e^{\u03b3\u03bd}_i \u2202_j e^{\u03bd\u03b3}_k]]": {
+     "residual": 3.463008791231738e-15,
+     "rational_residual": 5.397722173223618e-16,
+     "terms": {
+      "Re[\u2202_aQ^\u03bd_{i,jk}]": "1",
+      "Re[Q^\u03bd_{ai}] Re[Q^\u03bd_{jk}]": "-2",
+      "Im[Q^\u03bd_{ai}] Im[Q^\u03bd_{jk}]": "2",
+      "Re[Q^\u03bd_{i,ajk}]": "-1"
+     }
+    },
+    "Im[Tr[\u2202_a e^{\u03b3\u03bd}_i \u2202_j e^{\u03bd\u03b3}_k]]": {
+     "residual": 5.940255988986234e-15,
+     "rational_residual": 8.432219575047989e-16,
+     "terms": {
+      "Im[Q^\u03bd_{a,ijk}]": "1/4",
+      "Im[\u2202_aQ^\u03bd_{i,jk}]": "-3/4",
+      "Re[Q^\u03bd_{ai}] Im[Q^\u03bd_{jk}]": "-2",
+      "Im[Q^\u03bd_{i,ajk}]": "3/4",
+      "Im[\u2202_iQ^\u03bd_{a,jk}]": "-1/4"
+     }
+    }
+   }
+  }
+ }
+}

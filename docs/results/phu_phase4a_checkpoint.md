@@ -129,3 +129,89 @@ The Phase 3b checker (`studies/phu/interband/t1_identities.py`) was run unchange
   checkpoint 3.
 - New files (for the collaborator's review): `src/qgeom/geometry/dipole_loops.py`, `tests/test_phu_dipole_loops.py`
   (4 tests, pass), and `studies/phu/fourth_order/`. No existing file was edited apart from the conventions copy.
+
+---
+
+# Checkpoint 3: the label-free fourth-order census (Task C, layers L0–L2)
+
+*Appended 2026-10-29. Script `studies/phu/fourth_order/census.py` → `results/census_<d>D_n<n>.json`, logs
+`results/log_census_<d>D_n<n>.txt`; machinery `census_tools.py`. No label is used.*
+
+## What is counted
+- **Traces.** Tr[∂^{I₁}P^{b₁} ⋯ ∂^{I_m}P^{b_m}] with m ≤ 5 factors and the four index letters a, i, j, k each used once (total
+  derivative count 4).
+  - Band labels: the group labels, all of them present, plus summed labels σ, τ. These run over the bands outside the
+    group, and each appears at least twice.
+  - Duplicates under cyclic rotation and under renaming the summed labels are removed. Each trace is paired with its
+    reverse (its complex conjugate). Real and imaginary parts are separate columns.
+  - Trace pairs per group: 1,373 (single-state), 3,375 (two-state), 5,637 (three-state), 5,436 (four-state).
+- **Baseline B** of a group:
+  - the independent columns kept for every smaller group of the same data set, relabeled onto each subset of the group;
+  - products of two second-order invariants (Re and Im of Q^x_ab, Q^{xy}_ab) whose bands together are exactly the group.
+- **New independent real functions** = rank(B + traces) − rank(B). Rows include every tensor component (letter
+  assignment), every ordered band assignment and every grid point, so a relation counts only if it holds as a tensor
+  identity.
+- **Layers** (named columns with band content exactly the group; each layer contains the previous ones):
+  - L0: ∂∂Q^x, ∂Q^x_{a,ij}, Q^x_{a,ijk} (Λ, Λ̃), ∂∂Q^{xy}, ∂C^{xy} (Ξ, the torsion 𝒯 and T^{xy} are inside C), and
+    ∂(triple);
+  - L1: L0 plus the loop traces J3, J4, J6 (every link and orientation) and J7;
+  - L2: L1 plus unit-weight band sums over bands outside the group (of loops, ∂C, ∂∂Q, ∂(triple), and of products that
+    share the summed band).
+- **remaining after Lk** = rank(B + Lk + traces) − rank(B + Lk).
+- **Named outside the trace span** = rank(B + Lk + traces) − rank(B + traces). It is 0 everywhere, except for the one
+  numerical direction in the 2D four-state groups (see the notes).
+
+## Census tables
+Development models with normal or Chern gaps:
+- 2D n = 4: PHU_M5–M7; 2D n = 5: PHU_F1, F2, D3; 2D n = 6: PHU_S1–S3;
+- 3D n = 4: PHU_M12, M13; 3D n = 5: PHU_F3, F4, D6; 3D n = 6: PHU_S6.
+
+Grids 2D N = 8, 3D N = 4. Rows per group: 12k, 20k, 30k, 40k. Every rank is below one tenth of the rows.
+
+Each entry: new independent real functions / remaining after L0, L1, L2 / rank added by the lower-order products.
+
+| Group | 2D n = 4 | 2D n = 5 | 2D n = 6 | 3D n = 4 | 3D n = 5 | 3D n = 6 |
+|---|---|---|---|---|---|---|
+| single-state | 75 / 61, 61, **0** / +8 | 75 / 61, 61, **0** / +8 | 75 / 61, 61, **0** / +8 | 102 / 88, 88, **0** / +11 | 102 / 88, 88, **0** / +11 | 102 / 88, 88, **0** / +11 |
+| two-state | 99 / 76, 67, **0** / +48 | 124 / 101, 92, **0** / +48 | 124 / 101, 92, **0** / +48 | 138 / 103, 91, **0** / +75 | 178 / 143, 131, **0** / +75 | 178 / 143, 131, **0** / +75 |
+| three-state | 14 / 10, **0**, 0 / +11 | 102 / 74, 23, **0** / +84 | 138 / 110, 54, **0** / +84 | 17 / 10, **0**, 0 / +17 | 153 / 107, 26, **0** / +138 | 210 / 164, 72, **0** / +138 |
+| four-state | 0 / — / +0 | 6* / 6, 1*, 1* / +2 | 49* / 49, 1*, 1* / +42 | 0 / — / +0 | 5 / 5, **0**, 0 / +2 | 81 / 81, **0**, 0 / +69 |
+
+**Bold**: the first layer at which nothing remains.
+
+## Reading
+- **Every fourth-order trace is spanned by named columns, at the latest by the unit-weight band sums (L2).** So
+  layers L3 (inverse-metric contractions) and L4 (normal-frame columns) are not needed for any group. Task D's columns
+  are reported separately, with their reductions.
+- **Single state.** The derivatives of single-state forms and Q^x_{a,ijk} (L0) give 14 (3D) of the 102 new
+  functions. Band sums over the other bands of two-state loops and of ∂C, ∂∂Q (L2) give the rest. This is the
+  fourth-order analogue of the connection sum rule (I7): single-band content hidden in Σ_{σ≠ν} sums.
+- **Two state.** L0 (∂∂Q^{νγ}, ∂C^{νγ}) gives 35 functions, and J3, J4 a further 12 (3D). The rest needs third-band
+  sums of J6 and ∂(triple) (L2).
+- **Three state.** ∂(triple) and the J6 traces span 46 + 92 of 210 (3D, n = 6). The unit-weight fourth-band sums of
+  J7 give the remaining 72.
+- **Four state.** For n = 4 there is no band outside the quadruple. Then J7 equals the one-term band sum of a
+  three-state trace, so the four-state group adds nothing. For n ≥ 5, J7 spans every new four-state function (3D: 5
+  at n = 5, 81 at n = 6).
+- **Dependence on n.** The counts grow with the number of bands outside the group: the lower groups' band sums contain
+  the group's bands whenever few bands are left outside. They are equal for n = 5 and n = 6 in the single- and
+  two-state groups, but still grow from n = 5 to n = 6 in the three- and four-state groups. So the n = 6 numbers are
+  lower bounds for general n. The statement "L2 spans everything" holds for every n tested.
+- **2D against 3D.** The 2D counts are lower: three-index antisymmetrization vanishes in 2D. Per group (n = 6):
+  27 (single), 54 (two), 72 (three), 32 (four) fewer independent real functions than in 3D.
+- **Numerical notes.**
+  - Every gap is clean (kept singular value ≥ 1e−5, dropped ≤ 3e−10), except the 2D four-state groups (\*). There the
+    kept and dropped singular values are 2e−9 / 5e−10 (n = 5) and 1e−9 / 6e−10 (n = 6), and one direction is
+    borderline.
+  - That direction is reported both as "remaining" and as "named outside the trace span". The second is impossible:
+    J7 is itself one of the 5-factor traces. So it is a numerical artifact, and the 2D four-state count is 5 (n = 5)
+    and 48 (n = 6) to within one.
+  - An earlier zero test (relative to the block median) let identically zero traces through as new functions. It was
+    replaced by a test relative to the largest column norm before these runs. The Phase 3a numbers are reproduced
+    exactly with it (`leftover.py`: 1017, 1155, 1201, 1303, then +2).
+
+## The 2 leftover three-state functions of Phase 3a (B.5)
+- `leftover.py` reproduces the Phase 3a setting exactly (3D n = 5, PHU_F3, F4, grid N = 5, traces with at most 4
+  factors): span ranks 1017 / 1155 / 1201 / 1303, and the three-point expansion adds **2**.
+- **They are spanned at layer L1**: adding the J6 traces (and J3, J4 of the pairs) to the Phase 3a span leaves 0.
+- The explicit combination is extracted in the final report.

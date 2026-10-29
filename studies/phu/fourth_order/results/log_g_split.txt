@@ -1,0 +1,38 @@
+PHU_M5 2 4 {'two-state terms': '2.8e-01..4.7e+00', 'three-state terms': '2.0e+00..1.7e+02', 'four-state terms': '1.1e+00..1.2e+03', 'whole label': '2.0e-01..4.2e-01'}
+PHU_M6 2 4 {'two-state terms': '2.6e-01..2.3e+00', 'three-state terms': '1.8e+00..2.1e+01', 'four-state terms': '1.0e+00..3.6e+02', 'whole label': '2.2e-01..4.3e-01'}
+PHU_M7 2 4 {'two-state terms': '2.7e-01..1.3e+00', 'three-state terms': '1.1e+00..1.8e+01', 'four-state terms': '8.7e-01..8.0e+01', 'whole label': '2.4e-01..4.4e-01'}
+PHU_M12 3 4 {'two-state terms': '6.2e-01..4.6e+00', 'three-state terms': '1.8e+00..1.6e+01', 'four-state terms': '1.2e+00..2.1e+02', 'whole label': '5.6e-01..8.7e-01'}
+PHU_M13 3 4 {'two-state terms': '4.3e-01..1.7e+00', 'three-state terms': '1.5e+00..1.4e+01', 'four-state terms': '8.4e-01..1.4e+02', 'whole label': '3.2e-01..1.1e+00'}
+PHU_F1 2 5 {'two-state terms': '2.6e-01..1.2e+01', 'three-state terms': '1.4e+00..1.5e+02', 'four-state terms': '1.0e+00..3.7e+02', 'whole label': '2.4e-01..3.8e-01'}
+PHU_F2 2 5 {'two-state terms': '2.6e-01..1.1e+01', 'three-state terms': '1.4e+00..7.1e+01', 'four-state terms': '1.1e+00..7.1e+02', 'whole label': '2.0e-01..4.3e-01'}
+PHU_F3 3 5 {'two-state terms': '5.4e-01..2.2e+01', 'three-state terms': '1.2e+00..7.2e+01', 'four-state terms': '9.2e-01..1.4e+02', 'whole label': '4.4e-01..7.5e-01'}
+PHU_F4 3 5 {'two-state terms': '2.0e-01..1.5e+01', 'three-state terms': '2.0e+00..9.7e+01', 'four-state terms': '9.4e-01..4.8e+02', 'whole label': '2.0e-01..6.5e-01'}
+PHU_D1 2 4 {'two-state terms': '2.9e-01..1.8e+00', 'three-state terms': '9.8e-01..1.2e+01', 'four-state terms': '1.0e+00..1.6e+01', 'whole label': '3.3e-01..5.4e-01'}
+PHU_D2 2 4 {'two-state terms': '2.5e-01..4.0e+00', 'three-state terms': '6.8e-01..1.5e+01', 'four-state terms': '8.2e-01..9.1e+01', 'whole label': '1.5e-01..1.4e+00'}
+PHU_D3 2 5 {'two-state terms': '3.1e-01..2.8e+00', 'three-state terms': '9.6e-01..2.7e+01', 'four-state terms': '9.9e-01..5.0e+02', 'whole label': '3.4e-01..5.8e-01'}
+Traceback (most recent call last):
+  File "/Users/phunguyen/Projects/kubo-identify/studies/phu/fourth_order/g_post.py", line 157, in <module>
+    dict(split=run_split, census=run_census, heldout=run_heldout)[sys.argv[1]]()
+  File "/Users/phunguyen/Projects/kubo-identify/studies/phu/fourth_order/g_post.py", line 65, in run_split
+    ctx2, _ = split_context(model, k, list(occ), 3, seed=int(rng.integers(1 << 30)))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/phunguyen/Projects/kubo-identify/studies/phu/interband/split_model.py", line 44, in split_context
+    ctx = band_jets(hj, e, u, d, order)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/phunguyen/Projects/kubo-identify/src/qgeom/geometry/multiband_jets.py", line 32, in band_jets
+    p = [projector_jets(energies, vectors, hjets, b, indices, gap_tol) for b in range(nb)]
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/phunguyen/Projects/kubo-identify/src/qgeom/geometry/projector_jets.py", line 127, in projector_jets
+    x, _, adjoint = _eigenbasis_jets(energies, vectors, jets, band_index, indices, gap_tol)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/phunguyen/Projects/kubo-identify/src/qgeom/geometry/projector_jets.py", line 117, in _eigenbasis_jets
+    jet(tuple(sorted(index)))
+  File "/Users/phunguyen/Projects/kubo-identify/src/qgeom/geometry/projector_jets.py", line 112, in jet
+    r = sum((h(a)@jet(b)-jet(b)@h(a) for a, b in _splits(index)), zero)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/phunguyen/Projects/kubo-identify/src/qgeom/geometry/projector_jets.py", line 112, in <genexpr>
+    r = sum((h(a)@jet(b)-jet(b)@h(a) for a, b in _splits(index)), zero)
+             ^^^^
+  File "/Users/phunguyen/Projects/kubo-identify/src/qgeom/geometry/projector_jets.py", line 101, in h
+    raise ValueError('Hamiltonian derivative must be Hermitian')
+ValueError: Hamiltonian derivative must be Hermitian

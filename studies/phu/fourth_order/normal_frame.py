@@ -200,15 +200,22 @@ def inv_library(F, letters, n):
     return out
 
 
+_LIB = {}
+
+
 def fit(data, F, letters, target_expr, rng, n):
-    lib = inv_library(F, letters, n)
-    blocks = data.blocks(F, letters, rng, max(60, 3*len(lib)//data.pts+40))
-    X = ct.evaluate(lib, blocks)
+    key = (F, tuple(letters))
+    if key not in _LIB:
+        lib = inv_library(F, letters, n)
+        blocks = data.blocks(F, letters, rng, max(60, 3*len(lib)//data.pts+40))
+        X = ct.evaluate(lib, blocks)
+        sp = ct.Span(blocks.rows)
+        acc, _ = sp.add(X)
+        _LIB[key] = (lib, blocks, X, acc)
+    lib, blocks, X, acc = _LIB[key]
     y = ct.expr_col(target_expr, 're', F).values(blocks)
     if np.linalg.norm(y) < 1e-12*max(1., np.abs(X).max()):
         return dict(identically_zero=True)
-    sp = ct.Span(blocks.rows)
-    acc, _ = sp.add(X)
     Xb = X[:, acc]
     coef, *_ = np.linalg.lstsq(Xb, y, rcond=None)
     resid = float(np.linalg.norm(Xb@coef-y)/np.linalg.norm(y))

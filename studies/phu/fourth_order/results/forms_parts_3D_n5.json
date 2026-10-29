@@ -1,0 +1,976 @@
+{
+ "datasets": {
+  "3D n = 5": {
+   "models": [
+    "PHU_F3",
+    "PHU_F4",
+    "PHU_D6"
+   ],
+   "results": {
+    "J3": {
+     "parts": {
+      "all": {
+       "Re": {
+        "rank": 12,
+        "beyond der": 6,
+        "beyond der4": 6,
+        "beyond prod": 6,
+        "beyond sums": 6,
+        "beyond other loops": 0
+       },
+       "Im": {
+        "rank": 12,
+        "beyond der": 6,
+        "beyond der4": 6,
+        "beyond prod": 6,
+        "beyond sums": 6,
+        "beyond other loops": 0
+       }
+      },
+      "sym in (i, j)": {
+       "Re": {
+        "rank": 6,
+        "beyond der": 6,
+        "beyond der4": 6,
+        "beyond prod": 6,
+        "beyond sums": 6,
+        "beyond other loops": 0
+       },
+       "Im": {
+        "rank": 6,
+        "beyond der": 0,
+        "beyond der4": 0,
+        "beyond prod": 0,
+        "beyond sums": 0,
+        "beyond other loops": 0
+       }
+      },
+      "antisym in (i, j)": {
+       "Re": {
+        "rank": 6,
+        "beyond der": 0,
+        "beyond der4": 0,
+        "beyond prod": 0,
+        "beyond sums": 0,
+        "beyond other loops": 0
+       },
+       "Im": {
+        "rank": 6,
+        "beyond der": 6,
+        "beyond der4": 6,
+        "beyond prod": 6,
+        "beyond sums": 6,
+        "beyond other loops": 0
+       }
+      },
+      "sym in (i, j), sym under (i, j) <-> (a, b)": {
+       "Re": {
+        "rank": 9,
+        "beyond der": 3,
+        "beyond der4": 3,
+        "beyond prod": 3,
+        "beyond sums": 3,
+        "beyond other loops": 0
+       },
+       "Im": {
+        "rank": 9,
+        "beyond der": 6,
+        "beyond der4": 6,
+        "beyond prod": 6,
+        "beyond sums": 6,
+        "beyond other loops": 0
+       }
+      },
+      "sym in (i, j), antisym under (i, j) <-> (a, b)": {
+       "Re": {
+        "rank": 9,
+        "beyond der": 3,
+        "beyond der4": 3,
+        "beyond prod": 3,
+        "beyond sums": 3,
+        "beyond other loops": 0
+       },
+       "Im": {
+        "rank": 9,
+        "beyond der": 6,
+        "beyond der4": 6,
+        "beyond prod": 6,
+        "beyond sums": 6,
+        "beyond other loops": 0
+       }
+      },
+      "totally symmetric": {
+       "Re": {
+        "rank": 1,
+        "beyond der": 1,
+        "beyond der4": 1,
+        "beyond prod": 1,
+        "beyond sums": 1,
+        "beyond other loops": 0
+       },
+       "Im": {
+        "rank": 1,
+        "beyond der": 0,
+        "beyond der4": 0,
+        "beyond prod": 0,
+        "beyond sums": 0,
+        "beyond other loops": 0
+       }
+      },
+      "isotypic [4]": {
+       "Re": {
+        "rank": 1,
+        "beyond der": 1,
+        "beyond der4": 1,
+        "beyond prod": 1,
+        "beyond sums": 1,
+        "beyond other loops": 0
+       },
+       "Im": {
+        "rank": 1,
+        "beyond der": 0,
+        "beyond der4": 0,
+        "beyond prod": 0,
+        "beyond sums": 0,
+        "beyond other loops": 0
+       }
+      },
+      "isotypic [3,1]": {
+       "Re": {
+        "rank": 6,
+        "beyond der": 3,
+        "beyond der4": 3,
+        "beyond prod": 3,
+        "beyond sums": 3,
+        "beyond other loops": 0
+       },
+       "Im": {
+        "rank": 6,
+        "beyond der": 3,
+        "beyond der4": 3,
+        "beyond prod": 3,
+        "beyond sums": 3,
+        "beyond other loops": 0
+       }
+      },
+      "isotypic [2,2]": {
+       "Re": {
+        "rank": 2,
+        "beyond der": 2,
+        "beyond der4": 2,
+        "beyond prod": 2,
+        "beyond sums": 2,
+        "beyond other loops": 0
+       },
+       "Im": {
+        "rank": 2,
+        "beyond der": 0,
+        "beyond der4": 0,
+        "beyond prod": 0,
+        "beyond sums": 0,
+        "beyond other loops": 0
+       }
+      },
+      "isotypic [2,1,1]": {
+       "Re": {
+        "rank": 3,
+        "beyond der": 0,
+        "beyond der4": 0,
+        "beyond prod": 0,
+        "beyond sums": 0,
+        "beyond other loops": 0
+       },
+       "Im": {
+        "rank": 3,
+        "beyond der": 3,
+        "beyond der4": 3,
+        "beyond prod": 3,
+        "beyond sums": 3,
+        "beyond other loops": 0
+       }
+      },
+      "isotypic [1^4]": {
+       "Re": {
+        "rank": 0,
+        "beyond der": 0,
+        "beyond der4": 0,
+        "beyond prod": 0,
+        "beyond sums": 0,
+        "beyond other loops": 0
+       },
+       "Im": {
+        "rank": 0,
+        "beyond der": 0,
+        "beyond der4": 0,
+        "beyond prod": 0,
+        "beyond sums": 0,
+        "beyond other loops": 0
+       }
+      }
+     },
+     "orientations": [
+      "(\u03bd, \u03b3)",
+      "(\u03b3, \u03bd)"
+     ],
+     "span_ranks": {
+      "der": 61,
+      "der4": 69,
+      "prod": 160,
+      "sums": 253
+     },
+     "span_gaps": {
+      "der": [
+       0.03435023710786133,
+       4.193576447892352e-15,
+       0.034127165161404675,
+       1.024354967009511e-14,
+       0
+      ],
+      "der4": [
+       0.03435023710786128,
+       4.3975265408651636e-15,
+       0.03410759070698405,
+       1.0494843148142026e-14,
+       0
+      ],
+      "prod": [
+       0.03435023710786131,
+       3.6287983144412266e-14,
+       0.033364002385079604,
+       6.453635433510993e-14,
+       0
+      ],
+      "sums": [
+       0.021455034278070603,
+       3.6287983144412266e-14,
+       0.028207755391860878,
+       6.445582044622324e-14,
+       0
+      ]
+     },
+     "rank_with_other_loops": 265,
+     "blocks": 150,
+     "rows": 9600
+    },
+    "J4": {
+     "parts": {
+      "all": {
+       "Re": {
+        "rank": 11,
+        "beyond der": 6,
+        "beyond der4": 6,
+        "beyond prod": 6,
+        "beyond sums": 6,
+        "beyond other loops": 0
+       },
+       "Im": {
+        "rank": 12,
+        "beyond der": 6,
+        "beyond der4": 6,
+        "beyond prod": 6,
+        "beyond sums": 6,
+        "beyond other loops": 0
+       }
+      },
+      "sym in (a, b)": {
+       "Re": {
+        "rank": 6,
+        "beyond der": 6,
+        "beyond der4": 6,
+        "beyond prod": 6,
+        "beyond sums": 6,
+        "beyond other loops": 0
+       },
+       "Im": {
+        "rank": 6,
+        "beyond der": 6,
+        "beyond der4": 6,
+        "beyond prod": 6,
+        "beyond sums": 6,
+        "beyond other loops": 0
+       }
+      },
+      "antisym in (a, b)": {
+       "Re": {
+        "rank": 5,
+        "beyond der": 0,
+        "beyond der4": 0,
+        "beyond prod": 0,
+        "beyond sums": 0,
+        "beyond other loops": 0
+       },
+       "Im": {
+        "rank": 6,
+        "beyond der": 0,
+        "beyond der4": 0,
+        "beyond prod": 0,
+        "beyond sums": 0,
+        "beyond other loops": 0
+       }
+      },
+      "sym in (i, j)": {
+       "Re": {
+        "rank": 6,
+        "beyond der": 6,
+        "beyond der4": 6,
+        "beyond prod": 6,
+        "beyond sums": 6,
+        "beyond other loops": 0
+       },
+       "Im": {
+        "rank": 6,
+        "beyond der": 0,
+        "beyond der4": 0,
+        "beyond prod": 0,
+        "beyond sums": 0,
+        "beyond other loops": 0
+       }
+      },
+      "antisym in (i, j)": {
+       "Re": {
+        "rank": 5,
+        "beyond der": 0,
+        "beyond der4": 0,
+        "beyond prod": 0,
+        "beyond sums": 0,
+        "beyond other loops": 0
+       },
+       "Im": {
+        "rank": 6,
+        "beyond der": 6,
+        "beyond der4": 6,
+        "beyond prod": 6,
+        "beyond sums": 6,
+        "beyond other loops": 0
+       }
+      },
+      "sym in (a, b) and in (i, j)": {
+       "Re": {
+        "rank": 6,
+        "beyond der": 6,
+        "beyond der4": 6,
+        "beyond prod": 6,
+        "beyond sums": 6,
+        "beyond other loops": 0
+       },
+       "Im": {
+        "rank": 0,
+        "beyond der": 0,
+        "beyond der4": 0,
+        "beyond prod": 0,
+        "beyond sums": 0,
+        "beyond other loops": 0
+       }
+      },
+      "antisym in (a, b) and in (i, j)": {
+       "Re": {
+        "rank": 5,
+        "beyond der": 0,
+        "beyond der4": 0,
+        "beyond prod": 0,
+        "beyond sums": 0,
+        "beyond other loops": 0
+       },
+       "Im": {
+        "rank": 0,
+        "beyond der": 0,
+        "beyond der4": 0,
+        "beyond prod": 0,
+        "beyond sums": 0,
+        "beyond other loops": 0
+       }
+      },
+      "totally symmetric": {
+       "Re": {
+        "rank": 1,
+        "beyond der": 1,
+        "beyond der4": 1,
+        "beyond prod": 1,
+        "beyond sums": 1,
+        "beyond other loops": 0
+       },
+       "Im": {
+        "rank": 0,
+        "beyond der": 0,
+        "beyond der4": 0,
+        "beyond prod": 0,
+        "beyond sums": 0,
+        "beyond other loops": 0
+       }
+      },
+      "isotypic [4]": {
+       "Re": {
+        "rank": 1,
+        "beyond der": 1,
+        "beyond der4": 1,
+        "beyond prod": 1,
+        "beyond sums": 1,
+        "beyond other loops": 0
+       },
+       "Im": {
+        "rank": 0,
+        "beyond der": 0,
+        "beyond der4": 0,
+        "beyond prod": 0,
+        "beyond sums": 0,
+        "beyond other loops": 0
+       }
+      },
+      "isotypic [3,1]": {
+       "Re": {
+        "rank": 3,
+        "beyond der": 3,
+        "beyond der4": 3,
+        "beyond prod": 3,
+        "beyond sums": 3,
+        "beyond other loops": 0
+       },
+       "Im": {
+        "rank": 6,
+        "beyond der": 3,
+        "beyond der4": 3,
+        "beyond prod": 3,
+        "beyond sums": 3,
+        "beyond other loops": 0
+       }
+      },
+      "isotypic [2,2]": {
+       "Re": {
+        "rank": 4,
+        "beyond der": 2,
+        "beyond der4": 2,
+        "beyond prod": 2,
+        "beyond sums": 2,
+        "beyond other loops": 0
+       },
+       "Im": {
+        "rank": 0,
+        "beyond der": 0,
+        "beyond der4": 0,
+        "beyond prod": 0,
+        "beyond sums": 0,
+        "beyond other loops": 0
+       }
+      },
+      "isotypic [2,1,1]": {
+       "Re": {
+        "rank": 3,
+        "beyond der": 0,
+        "beyond der4": 0,
+        "beyond prod": 0,
+        "beyond sums": 0,
+        "beyond other loops": 0
+       },
+       "Im": {
+        "rank": 6,
+        "beyond der": 3,
+        "beyond der4": 3,
+        "beyond prod": 3,
+        "beyond sums": 3,
+        "beyond other loops": 0
+       }
+      },
+      "isotypic [1^4]": {
+       "Re": {
+        "rank": 0,
+        "beyond der": 0,
+        "beyond der4": 0,
+        "beyond prod": 0,
+        "beyond sums": 0,
+        "beyond other loops": 0
+       },
+       "Im": {
+        "rank": 0,
+        "beyond der": 0,
+        "beyond der4": 0,
+        "beyond prod": 0,
+        "beyond sums": 0,
+        "beyond other loops": 0
+       }
+      },
+      "Hermitian check: Re symmetric, Im antisymmetric under (a, i) <-> (b, j)": {
+       "re": 6.377322605355556e-16,
+       "im": 7.866196521232016e-16
+      }
+     },
+     "orientations": [
+      "(\u03bd, \u03b3)"
+     ],
+     "span_ranks": {
+      "der": 61,
+      "der4": 69,
+      "prod": 160,
+      "sums": 253
+     },
+     "span_gaps": {
+      "der": [
+       0.03435023710786133,
+       4.193576447892352e-15,
+       0.034127165161404675,
+       1.024354967009511e-14,
+       0
+      ],
+      "der4": [
+       0.03435023710786128,
+       4.3975265408651636e-15,
+       0.03410759070698405,
+       1.0494843148142026e-14,
+       0
+      ],
+      "prod": [
+       0.03435023710786131,
+       3.6287983144412266e-14,
+       0.033364002385079604,
+       6.453635433510993e-14,
+       0
+      ],
+      "sums": [
+       0.021455034278070603,
+       3.6287983144412266e-14,
+       0.028207755391860878,
+       6.445582044622324e-14,
+       0
+      ]
+     },
+     "rank_with_other_loops": 265,
+     "blocks": 150,
+     "rows": 9600
+    },
+    "J6": {
+     "parts": {
+      "all": {
+       "Re": {
+        "rank": 69,
+        "beyond der": 46,
+        "beyond der4": 46,
+        "beyond prod": 46,
+        "beyond sums": 46,
+        "beyond other loops": 46
+       },
+       "Im": {
+        "rank": 69,
+        "beyond der": 46,
+        "beyond der4": 46,
+        "beyond prod": 46,
+        "beyond sums": 46,
+        "beyond other loops": 46
+       }
+      },
+      "sym in the last two slots": {
+       "Re": {
+        "rank": 36,
+        "beyond der": 35,
+        "beyond der4": 35,
+        "beyond prod": 35,
+        "beyond sums": 35,
+        "beyond other loops": 35
+       },
+       "Im": {
+        "rank": 36,
+        "beyond der": 35,
+        "beyond der4": 35,
+        "beyond prod": 35,
+        "beyond sums": 35,
+        "beyond other loops": 35
+       }
+      },
+      "antisym in the last two slots": {
+       "Re": {
+        "rank": 33,
+        "beyond der": 33,
+        "beyond der4": 33,
+        "beyond prod": 33,
+        "beyond sums": 33,
+        "beyond other loops": 33
+       },
+       "Im": {
+        "rank": 33,
+        "beyond der": 33,
+        "beyond der4": 33,
+        "beyond prod": 33,
+        "beyond sums": 33,
+        "beyond other loops": 33
+       }
+      },
+      "totally symmetric": {
+       "Re": {
+        "rank": 3,
+        "beyond der": 2,
+        "beyond der4": 2,
+        "beyond prod": 2,
+        "beyond sums": 2,
+        "beyond other loops": 2
+       },
+       "Im": {
+        "rank": 3,
+        "beyond der": 2,
+        "beyond der4": 2,
+        "beyond prod": 2,
+        "beyond sums": 2,
+        "beyond other loops": 2
+       }
+      },
+      "isotypic [4]": {
+       "Re": {
+        "rank": 3,
+        "beyond der": 2,
+        "beyond der4": 2,
+        "beyond prod": 2,
+        "beyond sums": 2,
+        "beyond other loops": 2
+       },
+       "Im": {
+        "rank": 3,
+        "beyond der": 2,
+        "beyond der4": 2,
+        "beyond prod": 2,
+        "beyond sums": 2,
+        "beyond other loops": 2
+       }
+      },
+      "isotypic [3,1]": {
+       "Re": {
+        "rank": 27,
+        "beyond der": 18,
+        "beyond der4": 18,
+        "beyond prod": 18,
+        "beyond sums": 18,
+        "beyond other loops": 18
+       },
+       "Im": {
+        "rank": 27,
+        "beyond der": 18,
+        "beyond der4": 18,
+        "beyond prod": 18,
+        "beyond sums": 18,
+        "beyond other loops": 18
+       }
+      },
+      "isotypic [2,2]": {
+       "Re": {
+        "rank": 12,
+        "beyond der": 8,
+        "beyond der4": 8,
+        "beyond prod": 8,
+        "beyond sums": 8,
+        "beyond other loops": 8
+       },
+       "Im": {
+        "rank": 12,
+        "beyond der": 8,
+        "beyond der4": 8,
+        "beyond prod": 8,
+        "beyond sums": 8,
+        "beyond other loops": 8
+       }
+      },
+      "isotypic [2,1,1]": {
+       "Re": {
+        "rank": 27,
+        "beyond der": 18,
+        "beyond der4": 18,
+        "beyond prod": 18,
+        "beyond sums": 18,
+        "beyond other loops": 18
+       },
+       "Im": {
+        "rank": 27,
+        "beyond der": 18,
+        "beyond der4": 18,
+        "beyond prod": 18,
+        "beyond sums": 18,
+        "beyond other loops": 18
+       }
+      },
+      "isotypic [1^4]": {
+       "Re": {
+        "rank": 0,
+        "beyond der": 0,
+        "beyond der4": 0,
+        "beyond prod": 0,
+        "beyond sums": 0,
+        "beyond other loops": 0
+       },
+       "Im": {
+        "rank": 0,
+        "beyond der": 0,
+        "beyond der4": 0,
+        "beyond prod": 0,
+        "beyond sums": 0,
+        "beyond other loops": 0
+       }
+      }
+     },
+     "orientations": [
+      "(\u03bd, \u03b3, \u03bc)",
+      "(\u03bd, \u03bc, \u03b3)",
+      "(\u03b3, \u03bd, \u03bc)",
+      "(\u03b3, \u03bc, \u03bd)",
+      "(\u03bc, \u03bd, \u03b3)",
+      "(\u03bc, \u03b3, \u03bd)"
+     ],
+     "span_ranks": {
+      "der": 190,
+      "der4": 202,
+      "prod": 589,
+      "sums": 799
+     },
+     "span_gaps": {
+      "der": [
+       0.02413416449737195,
+       9.588199074879591e-15,
+       0.017439107217562637,
+       1.7166631911409335e-14,
+       0
+      ],
+      "der4": [
+       0.02413416449737195,
+       9.588199074879591e-15,
+       0.017439107217562637,
+       1.7166631911409335e-14,
+       0
+      ],
+      "prod": [
+       0.02296350028051412,
+       2.0526596971041433e-14,
+       0.017439107217562637,
+       5.67813023080972e-14,
+       0
+      ],
+      "sums": [
+       0.013084403395626555,
+       2.0526596971041433e-14,
+       0.016255602041863364,
+       1.5208646794220052e-13,
+       0
+      ]
+     },
+     "rank_with_other_loops": 835,
+     "blocks": 150,
+     "rows": 9600
+    },
+    "J7": {
+     "parts": {
+      "all": {
+       "Re": {
+        "rank": 69,
+        "beyond der": 69,
+        "beyond der4": 69,
+        "beyond prod": 69,
+        "beyond sums": 69,
+        "beyond other loops": 57
+       },
+       "Im": {
+        "rank": 69,
+        "beyond der": 69,
+        "beyond der4": 69,
+        "beyond prod": 69,
+        "beyond sums": 69,
+        "beyond other loops": 51
+       }
+      },
+      "sym in the last two slots": {
+       "Re": {
+        "rank": 54,
+        "beyond der": 54,
+        "beyond der4": 54,
+        "beyond prod": 54,
+        "beyond sums": 54,
+        "beyond other loops": 48
+       },
+       "Im": {
+        "rank": 54,
+        "beyond der": 54,
+        "beyond der4": 54,
+        "beyond prod": 54,
+        "beyond sums": 54,
+        "beyond other loops": 45
+       }
+      },
+      "antisym in the last two slots": {
+       "Re": {
+        "rank": 51,
+        "beyond der": 51,
+        "beyond der4": 51,
+        "beyond prod": 51,
+        "beyond sums": 51,
+        "beyond other loops": 45
+       },
+       "Im": {
+        "rank": 51,
+        "beyond der": 51,
+        "beyond der4": 51,
+        "beyond prod": 51,
+        "beyond sums": 51,
+        "beyond other loops": 33
+       }
+      },
+      "totally symmetric": {
+       "Re": {
+        "rank": 3,
+        "beyond der": 3,
+        "beyond der4": 3,
+        "beyond prod": 3,
+        "beyond sums": 3,
+        "beyond other loops": 3
+       },
+       "Im": {
+        "rank": 3,
+        "beyond der": 3,
+        "beyond der4": 3,
+        "beyond prod": 3,
+        "beyond sums": 3,
+        "beyond other loops": 3
+       }
+      },
+      "isotypic [4]": {
+       "Re": {
+        "rank": 3,
+        "beyond der": 3,
+        "beyond der4": 3,
+        "beyond prod": 3,
+        "beyond sums": 3,
+        "beyond other loops": 3
+       },
+       "Im": {
+        "rank": 3,
+        "beyond der": 3,
+        "beyond der4": 3,
+        "beyond prod": 3,
+        "beyond sums": 3,
+        "beyond other loops": 3
+       }
+      },
+      "isotypic [3,1]": {
+       "Re": {
+        "rank": 27,
+        "beyond der": 27,
+        "beyond der4": 27,
+        "beyond prod": 27,
+        "beyond sums": 27,
+        "beyond other loops": 27
+       },
+       "Im": {
+        "rank": 27,
+        "beyond der": 27,
+        "beyond der4": 27,
+        "beyond prod": 27,
+        "beyond sums": 27,
+        "beyond other loops": 27
+       }
+      },
+      "isotypic [2,2]": {
+       "Re": {
+        "rank": 12,
+        "beyond der": 12,
+        "beyond der4": 12,
+        "beyond prod": 12,
+        "beyond sums": 12,
+        "beyond other loops": 0
+       },
+       "Im": {
+        "rank": 12,
+        "beyond der": 12,
+        "beyond der4": 12,
+        "beyond prod": 12,
+        "beyond sums": 12,
+        "beyond other loops": 12
+       }
+      },
+      "isotypic [2,1,1]": {
+       "Re": {
+        "rank": 27,
+        "beyond der": 27,
+        "beyond der4": 27,
+        "beyond prod": 27,
+        "beyond sums": 27,
+        "beyond other loops": 27
+       },
+       "Im": {
+        "rank": 27,
+        "beyond der": 27,
+        "beyond der4": 27,
+        "beyond prod": 27,
+        "beyond sums": 27,
+        "beyond other loops": 9
+       }
+      },
+      "isotypic [1^4]": {
+       "Re": {
+        "rank": 0,
+        "beyond der": 0,
+        "beyond der4": 0,
+        "beyond prod": 0,
+        "beyond sums": 0,
+        "beyond other loops": 0
+       },
+       "Im": {
+        "rank": 0,
+        "beyond der": 0,
+        "beyond der4": 0,
+        "beyond prod": 0,
+        "beyond sums": 0,
+        "beyond other loops": 0
+       }
+      }
+     },
+     "orientations": [
+      "(\u03bd, \u03b3, \u03bc, \u03bb)",
+      "(\u03bd, \u03b3, \u03bb, \u03bc)",
+      "(\u03bd, \u03bc, \u03b3, \u03bb)",
+      "(\u03bd, \u03bc, \u03bb, \u03b3)",
+      "(\u03bd, \u03bb, \u03b3, \u03bc)",
+      "(\u03bd, \u03bb, \u03bc, \u03b3)"
+     ],
+     "span_ranks": {
+      "der": 446,
+      "der4": 462,
+      "prod": 1545,
+      "sums": 1545
+     },
+     "span_gaps": {
+      "der": [
+       0.022811953558510727,
+       1.1465646125583952e-14,
+       0.014828340819314766,
+       1.4360410816443247e-14,
+       0
+      ],
+      "der4": [
+       0.022811953558510727,
+       1.1465646125583952e-14,
+       0.014828340819314766,
+       1.4360410816443247e-14,
+       0
+      ],
+      "prod": [
+       0.012346245358654587,
+       1.9229839645905553e-14,
+       0.014828340819314766,
+       9.671680246980529e-14,
+       0
+      ],
+      "sums": [
+       0.012346245358654587,
+       1.9229839645905553e-14,
+       0.014828340819314766,
+       9.671680246980529e-14,
+       0
+      ]
+     },
+     "rank_with_other_loops": 1985,
+     "blocks": 150,
+     "rows": 9600
+    }
+   }
+  }
+ },
+ "algebraic": {
+  "3D n = 5": {
+   "N1 \u2207_aA^{\u03b3\u03bd}_i \u2207_bA^{\u03bd\u03b3}_j Q^{\u03bd\u03b3}_{kc} = \u2212C^{\u03bd\u03b3}_{k,bj} (C^{\u03bd\u03b3}_{c,ai})*": 1.6677794069329628e-15,
+   "N2 A^{\u03b3\u03bd}_i \u2207_b\u2207_aA^{\u03bd\u03b3}_j Q^{\u03bd\u03b3}_{kc} = A^{\u03b3\u03bd}_k \u2207_b\u2207_aA^{\u03bd\u03b3}_j Q^{\u03bd\u03b3}_{ic}": 3.31060313782445e-16,
+   "N3 Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_i \u2202_j e^{\u03bc\u03bd}_k] (Tr[e^{\u03bd\u03b3}_b e^{\u03b3\u03bc}_c e^{\u03bc\u03bd}_d])* = \u2212Q^{\u03b3\u03bd}_{ab} Q^{\u03bc\u03b3}_{ic} (C^{\u03bd\u03bc}_{d,jk})*": 4.9022607816932765e-15,
+   "N4 Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_i e^{\u03bc\u03bb}_j e^{\u03bb\u03bd}_k] (Tr[e^{\u03bd\u03b3}_b e^{\u03b3\u03bc}_c e^{\u03bc\u03bd}_d])* = Q^{\u03b3\u03bd}_{ab} Q^{\u03bc\u03b3}_{ic} Tr[e^{\u03bc\u03bb}_j e^{\u03bb\u03bd}_k e^{\u03bd\u03bc}_d]": 2.9511550699813128e-15
+  }
+ }
+}

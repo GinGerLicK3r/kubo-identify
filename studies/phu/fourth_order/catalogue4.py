@@ -1,0 +1,130 @@
+"""Phase 4a Task E: catalogue of the exact linear relations among the named fourth-order columns of each group.
+
+python catalogue4.py   (from this folder) -> results/catalogue4.json, results/relations4.md
+
+Columns per group F (band content exactly F): the census layers L0 (derivatives of the third-order named invariants), L1
+(J3, J4, J6, J7 traces), L2 (unit-weight band sums of loops, ∂C, ∂∂Q, ∂(triple) and products sharing the summed band), and the
+products of second-order invariants. Relations = null space of the RMS-scaled columns (rows: random blocks, at least 4 x
+the column count). Each relation is reduced (row echelon form, exact fractions), dropping in this order: band sums, loops,
+derivatives; products are kept to the end. Classes:
+  conjugation/symmetry: two columns (index symmetry of a derivative, band exchange, a reversed loop);
+  Leibniz: L0 and L1 columns only (derivatives of J1, J2 and of the triple, i.e. ∂C = J3 + J4 type, ∂(triple) = Σ J6);
+  sum rule: a band-summed column is involved;
+  products: products of second-order invariants with loops (J7 with a repeated band and the like);
+  other.
+General data: 3D n = 6. Relations that hold only in 2D (2D n = 6 nullity above 3D) and only for small n (3D n = 4, 5
+nullity above n = 6) are counted per group. Readable forms: every sum rule and every 'other' relation (relations4.md);
+the other classes are counted.
+"""
+import itertools
+from fractions import Fraction
+from collections import Counter
+import numpy as np
+from common import models, HERE, write
+import census_tools as ct
+import census as cs
+
+GL = ct.GROUP_LABELS
+L = ct.FREE_LETTERS
+GRID = {2: 6, 3: 4}
+
+
+def named(F, n):
+    cols = [(c, 'L0') for c in cs.L0(F)]+[(c, 'L1') for c in cs.L1(F)]+[(c, 'L2') for c in cs.L2(F, n)]
+    cols += [(c, 'P') for c in cs.products(F)]
+    return cols
+
+
+def nullspace(X):
+    s = np.sqrt(np.mean(X*X, 0))
+    keep = s > 1e-10*s.max()
+    Xs = X[:, keep]/s[keep]
+    _, sv, vt = np.linalg.svd(Xs, full_matrices=False)
+    rank = int((sv/sv[0] > 1e-10).sum())
+    N = np.zeros((vt.shape[0]-rank, X.shape[1]))
+    N[:, keep] = vt[rank:]/s[keep]
+    return N, rank, int((~keep).sum()), [float(sv[rank-1]/sv[0]), float(sv[rank]/sv[0]) if rank < len(sv) else None]
+
+
+def rref(N, order):
+    N = N.copy()
+    piv = []
+    for r in range(N.shape[0]):
+        j = next(c for c in order if c not in piv and abs(N[r, c]) > 1e-8*np.abs(N[r]).max())
+        piv.append(j)
+        N[r] /= N[r, j]
+        for q in range(N.shape[0]):
+            if q != r:
+                N[q] -= N[q, j]*N[r]
+    return N, piv
+
+
+def classify(terms, kinds):
+    ks = [kinds[c] for c in terms]
+    if any(k == 'L2' for k in ks):
+        return 'sum rule'
+    if len(terms) <= 2:
+        return 'conjugation/symmetry'
+    if set(ks) <= {'L0', 'L1'}:
+        return 'Leibniz'
+    if 'P' in ks and set(ks) <= {'P', 'L1', 'L0'}:
+        return 'products'
+    return 'other'
+
+
+def run_group(d, n, F, rng, full=True):
+    ps = [p for p in models(dimension=d, bands=n).values() if p['category'] != 'small_gap'][:3]
+    data = ct.Data(ps, GRID[d])
+    cols = named(F, n)
+    cols = list({(c.key(), c.part): (c, k) for c, k in cols}.values())
+    blocks = data.blocks(F, L, rng, max(80, 4*len(cols)//data.pts+1))
+    X = ct.evaluate([c for c, _ in cols], blocks)
+    N, rank, zero, gap = nullspace(X)
+    res = dict(columns=len(cols), identically_zero=zero, rank=rank, nullity=N.shape[0], gap=gap)
+    if full and N.shape[0]:
+        pref = {'L2': 3, 'L1': 2, 'L0': 1, 'P': 0}
+        order = sorted(range(len(cols)), key=lambda c: (pref[cols[c][1]], c), reverse=True)
+        R, piv = rref(N, order)
+        rels, cls = [], Counter()
+        kinds = {c: cols[c][1] for c in range(len(cols))}
+        for r, j in enumerate(piv):
+            terms = {c: R[r, c] for c in range(len(cols)) if abs(R[r, c]) > 1e-9}
+            fr = {c: Fraction(float(v)).limit_denominator(48) for c, v in terms.items()}
+            k = classify(list(terms), kinds)
+            cls[k] += 1
+            y = X[:, list(terms)]@np.array([float(fr[c]) for c in terms])
+            dev = float(np.linalg.norm(y)/max(np.linalg.norm(X[:, j]), 1e-300))
+            if k in ('sum rule', 'other'):
+                rels.append(dict(cls=k, rational_residual=dev,
+                                 text=' '.join(f"{'+' if fr[c] > 0 else '−'} {abs(fr[c]) if abs(fr[c]) != 1 else ''}{cols[c][0].display()}"
+                                               for c in terms).lstrip('+ ')+' = 0'))
+        res.update(classes=dict(cls), readable=rels)
+    return res
+
+
+def main():
+    rng = np.random.default_rng(20261144)
+    out = {}
+    for f in (1, 2, 3, 4):
+        F = GL[:f]
+        g = {}
+        g['3D n = 6'] = run_group(3, 6, F, rng, True)
+        for d, n in ((2, 6), (3, 5), (3, 4)):
+            if n >= f:
+                g[f'{d}D n = {n}'] = run_group(d, n, F, rng, False)
+        g['2D-only relations'] = g['2D n = 6']['nullity']-g['3D n = 6']['nullity'] if '2D n = 6' in g else None
+        out[['single', 'two', 'three', 'four'][f-1]] = g
+        print(F, {k: (v['columns'], v['rank'], v['nullity']) if isinstance(v, dict) else v for k, v in g.items()},
+              g['3D n = 6'].get('classes'), flush=True)
+    write(HERE/'results'/'catalogue4.json', out)
+    lines = ['# Phase 4a: readable fourth-order relations (sum rules and others), 3D n = 6', '']
+    for gname, g in out.items():
+        lines.append(f'## {gname}-state group: classes {g["3D n = 6"].get("classes")}')
+        for r in g['3D n = 6'].get('readable', []):
+            lines.append(f"- [{r['cls']}, residual {r['rational_residual']:.1e}] {r['text']}")
+        lines.append('')
+    (HERE/'results'/'relations4.md').write_text('\n'.join(lines))
+
+
+if __name__ == '__main__':
+    main()

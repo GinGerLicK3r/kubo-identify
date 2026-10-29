@@ -1,0 +1,17 @@
+2D n = 4
+  group 1: lower 0 -> 0, products 96 -> +8, traces 2715 (461 zero) -> +75  [68 s, rows 12032]
+    L0: 56 columns, rank beyond B 14, remaining 61, outside trace span 0
+    L1: 0 columns, rank beyond B 14, remaining 61, outside trace span 0
+    L2: 984 columns, rank beyond B 75, remaining 0, outside trace span 0
+  group 2: lower 166 -> 163, products 384 -> +48, traces 6702 (1478 zero) -> +99  [153 s, rows 20032]
+    L0: 72 columns, rank beyond B 23, remaining 76, outside trace span 0
+    L1: 144 columns, rank beyond B 32, remaining 67, outside trace span 0
+    L2: 720 columns, rank beyond B 99, remaining 0, outside trace span 0
+  group 3: lower 690 -> 605, products 576 -> +11, traces 11256 (3528 zero) -> +14  [239 s, rows 30016]
+    L0: 48 columns, rank beyond B 4, remaining 10, outside trace span 0
+    L1: 288 columns, rank beyond B 14, remaining 0, outside trace span 0
+    L2: 288 columns, rank beyond B 14, remaining 0, outside trace span 0
+  group 4: lower 1314 -> 630, products 288 -> +0, traces 10872 (4896 zero) -> +0  [247 s, rows 40000]
+    L0: 0 columns, rank beyond B 0, remaining 0, outside trace span 0
+    L1: 288 columns, rank beyond B 0, remaining 0, outside trace span 0
+    L2: 0 columns, rank beyond B 0, remaining 0, outside trace span 0
