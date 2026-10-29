@@ -1,0 +1,143 @@
+{
+ "models": [
+  "PHU_M9",
+  "PHU_M10"
+ ],
+ "groups": {
+  "single": {
+   "ranks": {
+    "L1": 9,
+    "L2": 92,
+    "L3": 97
+   },
+   "rows": 9571,
+   "targets": {},
+   "controls": {
+    "gauss": {
+     "L1": {
+      "residual": 0.9429988753214964,
+      "beyond": 2,
+      "columns": 24
+     },
+     "L2": {
+      "residual": 2.5559380292110585e-14,
+      "beyond": 0,
+      "columns": 24
+     },
+     "L3": {
+      "residual": 2.554564186849191e-14,
+      "beyond": 0,
+      "columns": 24
+     }
+    },
+    "KK": {
+     "L1": {
+      "residual": 0.9759176497997071,
+      "beyond": 3,
+      "columns": 24
+     },
+     "L2": {
+      "residual": 0.8619936785720406,
+      "beyond": 1,
+      "columns": 24
+     },
+     "L3": {
+      "residual": 1.2782710407684979e-14,
+      "beyond": 0,
+      "columns": 24
+     }
+    }
+   }
+  },
+  "two": {
+   "ranks": {
+    "L1": 30,
+    "L2": 1281,
+    "L3": 1320
+   },
+   "rows": 9543,
+   "targets": {
+    "J3": {
+     "L1": {
+      "residual": 0.5953749036472226,
+      "beyond": 24,
+      "columns": 96
+     },
+     "L2": {
+      "residual": 0.3189639147735608,
+      "beyond": 24,
+      "columns": 96
+     },
+     "L3": {
+      "residual": 0.044981812042214527,
+      "beyond": 7,
+      "columns": 96
+     }
+    },
+    "J4": {
+     "L1": {
+      "residual": 0.7106305965036057,
+      "beyond": 23,
+      "columns": 48
+     },
+     "L2": {
+      "residual": 0.29174817535837955,
+      "beyond": 18,
+      "columns": 48
+     },
+     "L3": {
+      "residual": 0.061005096842143176,
+      "beyond": 7,
+      "columns": 48
+     }
+    },
+    "\u03a3_\u03c3 J6 over a third band (census L2)": {
+     "L1": {
+      "residual": 0.982563671075063,
+      "beyond": 126,
+      "columns": 432
+     },
+     "L2": {
+      "residual": 0.7376002310429169,
+      "beyond": 69,
+      "columns": 432
+     },
+     "L3": {
+      "residual": 0.6580640256861504,
+      "beyond": 50,
+      "columns": 432
+     }
+    }
+   },
+   "controls": {}
+  },
+  "three": {
+   "ranks": {
+    "L1": 30,
+    "L2": 1647,
+    "L3": 1710
+   },
+   "rows": 9523,
+   "targets": {
+    "J6": {
+     "L1": {
+      "residual": 0.9810246220093055,
+      "beyond": 120,
+      "columns": 288
+     },
+     "L2": {
+      "residual": 0.8078273860565107,
+      "beyond": 69,
+      "columns": 288
+     },
+     "L3": {
+      "residual": 0.6195659890710963,
+      "beyond": 30,
+      "columns": 288
+     }
+    }
+   },
+   "controls": {}
+  }
+ }
+}

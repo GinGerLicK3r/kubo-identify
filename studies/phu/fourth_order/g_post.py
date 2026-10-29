@@ -5,6 +5,8 @@ python g_post.py census   -> results/g_census.json
 python g_post.py heldout  -> results/g_heldout.json   (PHU_V1-V9; only after the frozen formula is committed)
 
 Frozen formula: g_formula_frozen.json (commit a1217b6). Its terms are grouped by state content (two-, three-, four-state).
+Only the count-4 traces (terms whose energy factors carry no momentum derivative) belong to the fourth-order census; the
+traces of terms with velocity or acceleration factors have derivative count 3 or 2 and are counted separately.
 Unoccupied split (as Phase 3b T3): H′ = Σ_{ν∈occ} ε^ν P^ν + P^u M P^u + E₀ P^u keeps every occupied P^ν[k] and ε^ν[k] and
 changes how the unoccupied subspace splits into bands (studies/phu/interband/split_model.py). For each band-summed part
 Σ_{ν∈occ} Σ_{γ∉occ} (terms of one content), the relative change between H and H′; three draws of M per pattern; development
@@ -90,10 +92,15 @@ MAP_B = dict(n='nu', g='ga', m='mu', l='la')
 MAP_L = {0: 'a', 1: 'i', 2: 'j', 3: 'k'}
 
 
+def trace_count(col):
+    return sum(len(T) for _, T in col.word)
+
+
 def trace_columns(terms, content):
+    """Count-4 geometric traces of the terms of one content (the terms whose energy factors carry no derivative)."""
     cols = []
     for col, _ in terms:
-        if col.content != content:
+        if col.content != content or trace_count(col) != 4:
             continue
         F = tuple(cs.GL[:{'two': 2, 'three': 3, 'four': 4}[content]])
         for perm in itertools.permutations(range(4)):
@@ -105,7 +112,10 @@ def trace_columns(terms, content):
 def run_census():
     terms = gf.frozen()
     rng = np.random.default_rng(20261146)
-    out = {}
+    out = dict(terms_by_content_and_trace_count={f'{c}-state, trace count {k}': sum(1 for col, _ in terms if col.content == c and
+                                                                               trace_count(col) == k)
+                                                 for c in ('two', 'three', 'four') for k in (2, 3, 4)})
+    print(out, flush=True)
     for d, n in ((3, 5),):
         res, data, kept, state = cs.run_dataset(d, n, rng, lambda s: print(s, flush=True))
         r = {}

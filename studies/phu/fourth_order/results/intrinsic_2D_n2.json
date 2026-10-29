@@ -1,0 +1,100 @@
+{
+ "models": [
+  "PHU_T1",
+  "PHU_T2",
+  "PHU_T3",
+  "PHU_T4"
+ ],
+ "groups": {
+  "single": {
+   "ranks": {
+    "L1": 9,
+    "L2": 53,
+    "L3": 57
+   },
+   "rows": 4512,
+   "targets": {},
+   "controls": {
+    "gauss": {
+     "L1": {
+      "residual": 0.9296068417198049,
+      "beyond": 5,
+      "columns": 24
+     },
+     "L2": {
+      "residual": 0.3762306939173763,
+      "beyond": 5,
+      "columns": 24
+     },
+     "L3": {
+      "residual": 0.37622040912020777,
+      "beyond": 5,
+      "columns": 24
+     }
+    },
+    "KK": {
+     "L1": {
+      "residual": 0.9648522610021274,
+      "beyond": 6,
+      "columns": 24
+     },
+     "L2": {
+      "residual": 0.6903980644949854,
+      "beyond": 6,
+      "columns": 24
+     },
+     "L3": {
+      "residual": 0.6903278088167193,
+      "beyond": 6,
+      "columns": 24
+     }
+    }
+   }
+  },
+  "two": {
+   "ranks": {
+    "L1": 9,
+    "L2": 53,
+    "L3": 57
+   },
+   "rows": 4512,
+   "targets": {
+    "J3": {
+     "L1": {
+      "residual": 0.5395786435454769,
+      "beyond": 10,
+      "columns": 96
+     },
+     "L2": {
+      "residual": 0.32242906791777914,
+      "beyond": 4,
+      "columns": 96
+     },
+     "L3": {
+      "residual": 2.748472079111236e-15,
+      "beyond": 0,
+      "columns": 96
+     }
+    },
+    "J4": {
+     "L1": {
+      "residual": 0.8550256670400546,
+      "beyond": 9,
+      "columns": 48
+     },
+     "L2": {
+      "residual": 0.25978167820207826,
+      "beyond": 3,
+      "columns": 48
+     },
+     "L3": {
+      "residual": 4.712999871962319e-15,
+      "beyond": 0,
+      "columns": 48
+     }
+    }
+   },
+   "controls": {}
+  }
+ }
+}

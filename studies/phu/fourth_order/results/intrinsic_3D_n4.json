@@ -1,0 +1,188 @@
+{
+ "models": [
+  "PHU_M12",
+  "PHU_M13"
+ ],
+ "groups": {
+  "single": {
+   "ranks": {
+    "L1": 9,
+    "L2": 92,
+    "L3": 97
+   },
+   "rows": 9600,
+   "targets": {},
+   "controls": {
+    "gauss": {
+     "L1": {
+      "residual": 0.8604666257036048,
+      "beyond": 2,
+      "columns": 24
+     },
+     "L2": {
+      "residual": 1.1189036953004625e-14,
+      "beyond": 0,
+      "columns": 24
+     },
+     "L3": {
+      "residual": 1.1154595695815127e-14,
+      "beyond": 0,
+      "columns": 24
+     }
+    },
+    "KK": {
+     "L1": {
+      "residual": 0.9130100395490294,
+      "beyond": 3,
+      "columns": 24
+     },
+     "L2": {
+      "residual": 0.743595384122487,
+      "beyond": 1,
+      "columns": 24
+     },
+     "L3": {
+      "residual": 6.824504781718873e-15,
+      "beyond": 0,
+      "columns": 24
+     }
+    }
+   }
+  },
+  "two": {
+   "ranks": {
+    "L1": 30,
+    "L2": 1291,
+    "L3": 1330
+   },
+   "rows": 9600,
+   "targets": {
+    "J3": {
+     "L1": {
+      "residual": 0.6046383186959402,
+      "beyond": 24,
+      "columns": 96
+     },
+     "L2": {
+      "residual": 0.28568460172739363,
+      "beyond": 24,
+      "columns": 96
+     },
+     "L3": {
+      "residual": 0.06995853897304426,
+      "beyond": 12,
+      "columns": 96
+     }
+    },
+    "J4": {
+     "L1": {
+      "residual": 0.755947920469153,
+      "beyond": 23,
+      "columns": 48
+     },
+     "L2": {
+      "residual": 0.2530725847018801,
+      "beyond": 23,
+      "columns": 48
+     },
+     "L3": {
+      "residual": 0.09804990131019163,
+      "beyond": 12,
+      "columns": 48
+     }
+    },
+    "\u03a3_\u03c3 J6 over a third band (census L2)": {
+     "L1": {
+      "residual": 0.9882545147593007,
+      "beyond": 195,
+      "columns": 720
+     },
+     "L2": {
+      "residual": 0.8025339458916213,
+      "beyond": 161,
+      "columns": 720
+     },
+     "L3": {
+      "residual": 0.7637135487231167,
+      "beyond": 142,
+      "columns": 720
+     }
+    }
+   },
+   "controls": {}
+  },
+  "three": {
+   "ranks": {
+    "L1": 63,
+    "L2": 4602,
+    "L3": 4695
+   },
+   "rows": 9600,
+   "targets": {
+    "J6": {
+     "L1": {
+      "residual": 0.9787840493612249,
+      "beyond": 138,
+      "columns": 288
+     },
+     "L2": {
+      "residual": 0.5504344843570053,
+      "beyond": 138,
+      "columns": 288
+     },
+     "L3": {
+      "residual": 0.4926116583460814,
+      "beyond": 138,
+      "columns": 288
+     }
+    },
+    "\u03a3_\u03c3 J7 over a fourth band (census L2)": {
+     "L1": {
+      "residual": 0.9913880646176539,
+      "beyond": 138,
+      "columns": 288
+     },
+     "L2": {
+      "residual": 0.5804058689479938,
+      "beyond": 138,
+      "columns": 288
+     },
+     "L3": {
+      "residual": 0.5711219821520617,
+      "beyond": 138,
+      "columns": 288
+     }
+    }
+   },
+   "controls": {}
+  },
+  "four": {
+   "ranks": {
+    "L1": 63,
+    "L2": 3948,
+    "L3": 4104
+   },
+   "rows": 12800,
+   "targets": {
+    "J7": {
+     "L1": {
+      "residual": 0.9937763470767343,
+      "beyond": 138,
+      "columns": 288
+     },
+     "L2": {
+      "residual": 0.7032213296097914,
+      "beyond": 138,
+      "columns": 288
+     },
+     "L3": {
+      "residual": 0.6902319053675879,
+      "beyond": 138,
+      "columns": 288
+     }
+    }
+   },
+   "controls": {}
+  }
+ }
+}
