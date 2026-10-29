@@ -1,0 +1,176 @@
+{
+ "3D n = 6": {
+  "SR1 against single-state forms of \u03b1": {
+   "library": 152,
+   "library_rank": 25,
+   "targets": 96,
+   "beyond": 35,
+   "residual": 0.06337084483405156,
+   "gap": [
+    0.02801020749578165,
+    5.309895435051661e-15,
+    0.14396134169732425,
+    1.3593658858820755e-14,
+    0
+   ]
+  },
+  "SR1 with single-state forms and the census L2 of a single band (two summed bands)": {
+   "library": 1288,
+   "library_rank": 113,
+   "targets": 96,
+   "beyond": 0,
+   "residual": 5.464915025521345e-15,
+   "gap": [
+    0.0028768270866183824,
+    5.390444368138581e-13,
+    0.004028110910705083,
+    6.066910575429341e-14,
+    0
+   ],
+   "example": {
+    "target": "\u03a3_{\u03c3\u2209{\u03bd}} Re[Tr[e^{\u03c3\u03bd}_a \u2202_i\u2202_j e^{\u03bd\u03c3}_k]]",
+    "rational_residual": 0.0,
+    "terms": {
+     "\u03a3_{\u03c3\u2209{\u03bd}} Re[Tr[e^{\u03c3\u03bd}_a \u2202_i\u2202_j e^{\u03bd\u03c3}_k]]": "1"
+    }
+   }
+  },
+  "SR2 against two-state forms of the pair (no band sums)": {
+   "library": 904,
+   "library_rank": 172,
+   "targets": 288,
+   "beyond": 94,
+   "residual": 0.8180801463297375,
+   "gap": [
+    0.0041118155071747835,
+    1.6209779933327817e-14,
+    0.01670789337950739,
+    5.216076800245857e-14,
+    0
+   ]
+  },
+  "SR2 against two-state forms of the pair with band-summed loops": {
+   "library": 3592,
+   "library_rank": 479,
+   "targets": 288,
+   "beyond": 0,
+   "residual": 9.028115396360786e-15,
+   "gap": [
+    0.0027847039331454554,
+    1.117660247445511e-11,
+    0.00166566018136086,
+    1.1515668050333446e-13,
+    0
+   ],
+   "example": {
+    "target": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03c3}_i \u2202_j e^{\u03c3\u03bd}_k]]",
+    "rational_residual": 0.0,
+    "terms": {
+     "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03c3}_i \u2202_j e^{\u03c3\u03bd}_k]]": "1"
+    }
+   }
+  },
+  "SR3 antisymmetric in (k, l) (J8) against J6, \u2202(triple) and products of the three bands": {
+   "library": 912,
+   "library_rank": 276,
+   "targets": 48,
+   "beyond": 0,
+   "residual": 1.3885026083905193e-14,
+   "gap": [
+    0.09239822803894737,
+    4.673019789619928e-14,
+    0.07761148993272333,
+    1.2960121434354433e-14,
+    0
+   ],
+   "example": {
+    "target": "antisym re aijk",
+    "rational_residual": 1.5164960492084181e-15,
+    "terms": {
+     "Im[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_i \u2202_j e^{\u03bc\u03bd}_k]]": "1/2",
+     "Im[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_i \u2202_k e^{\u03bc\u03bd}_j]]": "-1/2"
+    }
+   }
+  },
+  "SR3 antisymmetric in (k, l) against three-state forms": {
+   "library": 1446,
+   "library_rank": 1446,
+   "targets": 48,
+   "beyond": 0,
+   "residual": 1.6640683937489803e-14,
+   "gap": [
+    0.0026998540942112194,
+    0.0,
+    0.00012230403338147822,
+    null,
+    0
+   ],
+   "example": {
+    "target": "antisym re aijk",
+    "rational_residual": 1.5164960492084181e-15,
+    "terms": {
+     "Im[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_i \u2202_j e^{\u03bc\u03bd}_k]]": "1/2",
+     "Im[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_i \u2202_k e^{\u03bc\u03bd}_j]]": "-1/2"
+    }
+   }
+  },
+  "SR3 symmetric in (k, l) against three-state forms": {
+   "library": 1446,
+   "library_rank": 1446,
+   "targets": 24,
+   "beyond": 0,
+   "residual": 1.2381742458250512e-14,
+   "gap": [
+    0.0026998540942112194,
+    0.0,
+    0.00012230403338147822,
+    null,
+    0
+   ],
+   "example": {
+    "target": "sym re aijk",
+    "rational_residual": 2.550046089692123e-15,
+    "terms": {
+     "Re[Q^{\u03bd\u03b3}_{ak}] Re[Q^{\u03b3\u03bc}_{ij}]": "1",
+     "Im[Q^{\u03bd\u03b3}_{ak}] Im[Q^{\u03b3\u03bc}_{ij}]": "-1",
+     "Im[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_i \u2202_j e^{\u03bc\u03bd}_k]]": "-1/2",
+     "Im[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_i \u2202_k e^{\u03bc\u03bd}_j]]": "1/2",
+     "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_i e^{\u03bc\u03c3}_j e^{\u03c3\u03bd}_k]]": "1"
+    }
+   }
+  },
+  "SR4 computational form: \u03a3_{\u03c3\u2209{\u03bb,\u03b1}} (\u03b5^\u03c3 \u2212 \u03b5^\u03bb) Tr[e^{\u03b1\u03b2}_a e^{\u03b2\u03bb}_i e^{\u03bb\u03c3}_k e^{\u03c3\u03b1}_l] = \u2212Tr[e^{\u03b1\u03b2}_a e^{\u03b2\u03bb}_i P^\u03bb \u2202_kH (\ud835\udd40 \u2212 P^\u03bb \u2212 P^\u03b1) \u2202_lP^\u03b1 P^\u03b1] (velocity insertion; not an invariant)": 2.1185865780282534e-15,
+  "SR4 \u03a3_\u03c3 (\u03b5^\u03c3 \u2212 \u03b5^\u03bd) J7 against energy differences of the group times invariants of the group": {
+   "library": 3036,
+   "library_rank": 2892,
+   "targets": 48,
+   "beyond": 46,
+   "residual": 0.37976836752809456,
+   "gap": [
+    0.00233588664387261,
+    4.6113847759413384e-30,
+    9.997106421257517e-05,
+    4.247836432479091e-15,
+    0
+   ]
+  },
+  "SR4 the same with the velocity-inserted traces added": {
+   "library": 3084,
+   "library_rank": 2938,
+   "targets": 48,
+   "beyond": 0,
+   "residual": 7.931152475523044e-15,
+   "gap": [
+    0.0023358866438726363,
+    6.1431032510990585e-15,
+    9.992065262002778e-05,
+    4.2681565039063975e-15,
+    0
+   ]
+  },
+  "three-state library columns (independent)": {
+   "columns": 8568,
+   "independent": 1446
+  }
+ }
+}

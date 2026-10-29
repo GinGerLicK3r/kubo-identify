@@ -1,0 +1,19 @@
+  group 1: lower 0 -> 0, products 96 -> +11, traces 2715 (458 zero) -> +102  [39 s, rows 12032]
+    L0: 56 columns, rank beyond B 14, remaining 88, outside trace span 0
+    L1: 0 columns, rank beyond B 14, remaining 88, outside trace span 0
+    L2: 984 columns, rank beyond B 102, remaining 0, outside trace span 0
+  group 2: lower 226 -> 220, products 384 -> +75, traces 6702 (1478 zero) -> +138  [81 s, rows 20032]
+    L0: 72 columns, rank beyond B 35, remaining 103, outside trace span 0
+    L1: 144 columns, rank beyond B 47, remaining 91, outside trace span 0
+    L2: 720 columns, rank beyond B 138, remaining 0, outside trace span 0
+  group 3: lower 978 -> 857, products 576 -> +17, traces 11256 (3528 zero) -> +17  [144 s, rows 30016]
+    L0: 48 columns, rank beyond B 7, remaining 10, outside trace span 0
+    L1: 288 columns, rank beyond B 17, remaining 0, outside trace span 0
+    L2: 288 columns, rank beyond B 17, remaining 0, outside trace span 0
+  group 4: lower 1866 -> 891, products 288 -> +0, traces 10872 (4896 zero) -> +0  [184 s, rows 40000]
+    L0: 0 columns, rank beyond B 0, remaining 0, outside trace span 0
+    L1: 288 columns, rank beyond B 0, remaining 0, outside trace span 0
+    L2: 0 columns, rank beyond B 0, remaining 0, outside trace span 0
+3D n = 4 two: label rank beyond B 109, first spanning set 138, irreducible 138 {'L0': 35, 'L1': 12, 'L2': 91}, residual 3.4e-14  [643 s]
+3D n = 4 three: label rank beyond B 17, first spanning set 17, irreducible 17 {'L0': 7, 'L1': 10}, residual 2.1e-11  [670 s]
+3D n = 4 four: label traces spanned by B

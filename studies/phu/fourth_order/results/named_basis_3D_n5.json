@@ -1,0 +1,1278 @@
+{
+ "models": [
+  "PHU_F3",
+  "PHU_F4",
+  "PHU_D6"
+ ],
+ "d": 3,
+ "n": 5,
+ "two": {
+  "label_trace_columns": 188,
+  "label_rank_beyond_B": 109,
+  "candidates": 936,
+  "independent_candidates": 178,
+  "residual_on_all_independent": 1.0535016492864863e-14,
+  "first_spanning_set": 147,
+  "irreducible_set": 147,
+  "residual": 9.755350632837626e-15,
+  "by_layer": {
+   "L0": 35,
+   "L1": 12,
+   "L2": 100
+  },
+  "columns": [
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_a\u2202_iQ^{\u03bd\u03b3}_{jk}]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_a\u2202_iQ^{\u03bd\u03b3}_{jk}]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_aC^{\u03bd\u03b3}_{i,jk}]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_aC^{\u03bd\u03b3}_{i,jk}]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_aC^{\u03bd\u03b3}_{i,kj}]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_aC^{\u03bd\u03b3}_{i,kj}]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_a\u2202_jQ^{\u03bd\u03b3}_{ik}]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_a\u2202_jQ^{\u03bd\u03b3}_{ik}]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_aC^{\u03bd\u03b3}_{j,ik}]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_aC^{\u03bd\u03b3}_{j,ik}]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_aC^{\u03bd\u03b3}_{j,ki}]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_aC^{\u03bd\u03b3}_{j,ki}]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_iC^{\u03bd\u03b3}_{a,jk}]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_iC^{\u03bd\u03b3}_{a,jk}]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_iC^{\u03bd\u03b3}_{a,kj}]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_iC^{\u03bd\u03b3}_{a,kj}]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_i\u2202_jQ^{\u03bd\u03b3}_{ak}]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_i\u2202_jQ^{\u03bd\u03b3}_{ak}]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_iC^{\u03bd\u03b3}_{j,ak}]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_iC^{\u03bd\u03b3}_{j,ak}]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_iC^{\u03bd\u03b3}_{j,ka}]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_iC^{\u03bd\u03b3}_{j,ka}]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_jC^{\u03bd\u03b3}_{a,ik}]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_jC^{\u03bd\u03b3}_{a,ik}]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_jC^{\u03bd\u03b3}_{a,ki}]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_jC^{\u03bd\u03b3}_{a,ki}]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_jC^{\u03bd\u03b3}_{i,ak}]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_jC^{\u03bd\u03b3}_{i,ak}]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_jC^{\u03bd\u03b3}_{i,ka}]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_jC^{\u03bd\u03b3}_{i,ka}]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_kC^{\u03bd\u03b3}_{a,ij}]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_kC^{\u03bd\u03b3}_{a,ij}]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_kC^{\u03bd\u03b3}_{a,ji}]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_kC^{\u03bd\u03b3}_{a,ji}]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_kC^{\u03bd\u03b3}_{i,aj}]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03b3\u03bd}_a \u2202_i\u2202_j e^{\u03bd\u03b3}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03b3\u03bd}_a \u2202_i\u2202_j e^{\u03bd\u03b3}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[\u2202_a e^{\u03b3\u03bd}_i \u2202_j e^{\u03bd\u03b3}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[\u2202_a e^{\u03b3\u03bd}_i \u2202_j e^{\u03bd\u03b3}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03b3\u03bd}_a \u2202_i\u2202_k e^{\u03bd\u03b3}_j]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03b3\u03bd}_a \u2202_i\u2202_k e^{\u03bd\u03b3}_j]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[\u2202_a e^{\u03b3\u03bd}_i \u2202_k e^{\u03bd\u03b3}_j]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[\u2202_a e^{\u03b3\u03bd}_i \u2202_k e^{\u03bd\u03b3}_j]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[\u2202_a e^{\u03b3\u03bd}_j \u2202_i e^{\u03bd\u03b3}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[\u2202_a e^{\u03b3\u03bd}_j \u2202_i e^{\u03bd\u03b3}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03b3\u03bd}_a \u2202_j\u2202_k e^{\u03bd\u03b3}_i]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03b3\u03bd}_a \u2202_j\u2202_k e^{\u03bd\u03b3}_i]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03c3}_i \u2202_j e^{\u03c3\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03c3}_i \u2202_j e^{\u03c3\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_a e^{\u03c3\u03b3}_i \u2202_j e^{\u03b3\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03c3}_a e^{\u03c3\u03b3}_i \u2202_j e^{\u03b3\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03c3\u03bd}_a e^{\u03bd\u03b3}_i \u2202_j e^{\u03b3\u03c3}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03c3\u03bd}_a e^{\u03bd\u03b3}_i \u2202_j e^{\u03b3\u03c3}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03c3\u03b3}_a e^{\u03b3\u03bd}_i \u2202_j e^{\u03bd\u03c3}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03c3\u03b3}_a e^{\u03b3\u03bd}_i \u2202_j e^{\u03bd\u03c3}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\u2202_aTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[\u2202_aTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Q^{\u03bd\u03c3}_{ai}] Re[Q^{\u03c3\u03b3}_{jk}]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Q^{\u03bd\u03c3}_{ai}] Im[Q^{\u03c3\u03b3}_{jk}]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Q^{\u03bd\u03c3}_{ai}] Re[Q^{\u03c3\u03b3}_{jk}]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Q^{\u03bd\u03c3}_{ai}] Im[Q^{\u03c3\u03b3}_{jk}]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03c3}_i e^{\u03c3\u03c4}_j e^{\u03c4\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03c3}_i e^{\u03c3\u03c4}_j e^{\u03c4\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_a e^{\u03c3\u03c4}_i e^{\u03c4\u03b3}_j e^{\u03b3\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03c3}_a e^{\u03c3\u03c4}_i e^{\u03c4\u03b3}_j e^{\u03b3\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_a e^{\u03c3\u03b3}_i \u2202_k e^{\u03b3\u03bd}_j]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03c3}_a e^{\u03c3\u03b3}_i \u2202_k e^{\u03b3\u03bd}_j]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03b3\u03bd}_a e^{\u03bd\u03c3}_i \u2202_k e^{\u03c3\u03b3}_j]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03b3\u03bd}_a e^{\u03bd\u03c3}_i \u2202_k e^{\u03c3\u03b3}_j]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_a e^{\u03c3\u03b3}_i e^{\u03b3\u03c4}_k e^{\u03c4\u03bd}_j]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03c3}_a e^{\u03c3\u03b3}_i e^{\u03b3\u03c4}_k e^{\u03c4\u03bd}_j]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_a e^{\u03c3\u03c4}_i e^{\u03c4\u03b3}_k e^{\u03b3\u03bd}_j]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03c3}_a e^{\u03c3\u03c4}_i e^{\u03c4\u03b3}_k e^{\u03b3\u03bd}_j]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03c3}_j \u2202_i e^{\u03c3\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03c3}_j \u2202_i e^{\u03c3\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_a e^{\u03c3\u03b3}_j \u2202_i e^{\u03b3\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03c3}_a e^{\u03c3\u03b3}_j \u2202_i e^{\u03b3\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03b3\u03bd}_a e^{\u03bd\u03c3}_j \u2202_i e^{\u03c3\u03b3}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03b3\u03bd}_a e^{\u03bd\u03c3}_j \u2202_i e^{\u03c3\u03b3}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03c3\u03bd}_a e^{\u03bd\u03b3}_j \u2202_i e^{\u03b3\u03c3}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03c3\u03bd}_a e^{\u03bd\u03b3}_j \u2202_i e^{\u03b3\u03c3}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\u2202_aTr[e^{\u03bd\u03b3}_j e^{\u03b3\u03c3}_i e^{\u03c3\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[\u2202_aTr[e^{\u03bd\u03b3}_j e^{\u03b3\u03c3}_i e^{\u03c3\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Q^{\u03bd\u03c3}_{aj}] Re[Q^{\u03c3\u03b3}_{ik}]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Q^{\u03bd\u03c3}_{aj}] Im[Q^{\u03c3\u03b3}_{ik}]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Q^{\u03bd\u03c3}_{aj}] Re[Q^{\u03c3\u03b3}_{ik}]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Q^{\u03bd\u03c3}_{aj}] Im[Q^{\u03c3\u03b3}_{ik}]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03c3}_j e^{\u03c3\u03c4}_i e^{\u03c4\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03c3}_j e^{\u03c3\u03c4}_i e^{\u03c4\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03c3}_j \u2202_k e^{\u03c3\u03bd}_i]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03c3}_j \u2202_k e^{\u03c3\u03bd}_i]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_a e^{\u03c3\u03b3}_j \u2202_k e^{\u03b3\u03bd}_i]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03c3}_a e^{\u03c3\u03b3}_j \u2202_k e^{\u03b3\u03bd}_i]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03c3\u03b3}_a e^{\u03b3\u03bd}_j \u2202_k e^{\u03bd\u03c3}_i]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03c3\u03b3}_a e^{\u03b3\u03bd}_j \u2202_k e^{\u03bd\u03c3}_i]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_a e^{\u03c3\u03b3}_j e^{\u03b3\u03c4}_k e^{\u03c4\u03bd}_i]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03c3}_a e^{\u03c3\u03b3}_j e^{\u03b3\u03c4}_k e^{\u03c4\u03bd}_i]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_a e^{\u03c3\u03c4}_j e^{\u03c4\u03b3}_k e^{\u03b3\u03bd}_i]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03c3}_a e^{\u03c3\u03c4}_j e^{\u03c4\u03b3}_k e^{\u03b3\u03bd}_i]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03c3}_k \u2202_i e^{\u03c3\u03bd}_j]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03c3}_k \u2202_i e^{\u03c3\u03bd}_j]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_a e^{\u03c3\u03b3}_k \u2202_i e^{\u03b3\u03bd}_j]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03c3}_a e^{\u03c3\u03b3}_k \u2202_i e^{\u03b3\u03bd}_j]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03c3\u03bd}_a e^{\u03bd\u03b3}_k \u2202_i e^{\u03b3\u03c3}_j]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03c3\u03bd}_a e^{\u03bd\u03b3}_k \u2202_i e^{\u03b3\u03c3}_j]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\u2202_aTr[e^{\u03bd\u03b3}_k e^{\u03b3\u03c3}_i e^{\u03c3\u03bd}_j]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[\u2202_aTr[e^{\u03bd\u03b3}_k e^{\u03b3\u03c3}_i e^{\u03c3\u03bd}_j]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_a e^{\u03c3\u03b3}_k e^{\u03b3\u03c4}_i e^{\u03c4\u03bd}_j]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03c3}_a e^{\u03c3\u03b3}_k e^{\u03b3\u03c4}_i e^{\u03c4\u03bd}_j]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_a e^{\u03c3\u03b3}_k \u2202_j e^{\u03b3\u03bd}_i]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03c3}_a e^{\u03c3\u03b3}_k \u2202_j e^{\u03b3\u03bd}_i]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03c3\u03b3}_a e^{\u03b3\u03bd}_k \u2202_j e^{\u03bd\u03c3}_i]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03c3\u03b3}_a e^{\u03b3\u03bd}_k \u2202_j e^{\u03bd\u03c3}_i]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\u2202_iTr[e^{\u03bd\u03b3}_a e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[\u2202_iTr[e^{\u03bd\u03b3}_a e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_a e^{\u03c3\u03c4}_j e^{\u03c4\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_a e^{\u03c3\u03c4}_j e^{\u03c4\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_i e^{\u03c3\u03c4}_a e^{\u03c4\u03b3}_j e^{\u03b3\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03c3}_i e^{\u03c3\u03c4}_a e^{\u03c4\u03b3}_j e^{\u03b3\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_i e^{\u03c3\u03b3}_a e^{\u03b3\u03c4}_k e^{\u03c4\u03bd}_j]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03c3}_i e^{\u03c3\u03b3}_a e^{\u03b3\u03c4}_k e^{\u03c4\u03bd}_j]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_i e^{\u03c3\u03c4}_a e^{\u03c4\u03b3}_k e^{\u03b3\u03bd}_j]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03c3}_i e^{\u03c3\u03c4}_a e^{\u03c4\u03b3}_k e^{\u03b3\u03bd}_j]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j \u2202_a e^{\u03c3\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j \u2202_a e^{\u03c3\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_i e^{\u03c3\u03b3}_j \u2202_a e^{\u03b3\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03c3}_i e^{\u03c3\u03b3}_j \u2202_a e^{\u03b3\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03c3\u03bd}_i e^{\u03bd\u03b3}_j \u2202_a e^{\u03b3\u03c3}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03c3\u03bd}_i e^{\u03bd\u03b3}_j \u2202_a e^{\u03b3\u03c3}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\u2202_iTr[e^{\u03bd\u03b3}_j e^{\u03b3\u03c3}_a e^{\u03c3\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[\u2202_iTr[e^{\u03bd\u03b3}_j e^{\u03b3\u03c3}_a e^{\u03c3\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Q^{\u03bd\u03c3}_{ij}] Re[Q^{\u03c3\u03b3}_{ak}]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Q^{\u03bd\u03c3}_{ij}] Im[Q^{\u03c3\u03b3}_{ak}]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Q^{\u03bd\u03c3}_{ij}] Re[Q^{\u03c3\u03b3}_{ak}]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Q^{\u03bd\u03c3}_{ij}] Im[Q^{\u03c3\u03b3}_{ak}]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j e^{\u03c3\u03c4}_a e^{\u03c4\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j e^{\u03c3\u03c4}_a e^{\u03c4\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_i e^{\u03c3\u03c4}_j e^{\u03c4\u03b3}_a e^{\u03b3\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03c3}_i e^{\u03c3\u03c4}_j e^{\u03c4\u03b3}_a e^{\u03b3\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_i e^{\u03c3\u03b3}_j \u2202_k e^{\u03b3\u03bd}_a]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03c3}_i e^{\u03c3\u03b3}_j \u2202_k e^{\u03b3\u03bd}_a]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03c3\u03bd}_i e^{\u03bd\u03b3}_j \u2202_k e^{\u03b3\u03c3}_a]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03c3\u03bd}_i e^{\u03bd\u03b3}_j \u2202_k e^{\u03b3\u03c3}_a]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03c3\u03bd}_i e^{\u03bd\u03b3}_k \u2202_a e^{\u03b3\u03c3}_j]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03c3\u03bd}_i e^{\u03bd\u03b3}_k \u2202_a e^{\u03b3\u03c3}_j]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_i e^{\u03c3\u03b3}_k e^{\u03b3\u03c4}_a e^{\u03c4\u03bd}_j]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03c3}_i e^{\u03c3\u03b3}_k e^{\u03b3\u03c4}_a e^{\u03c4\u03bd}_j]]"
+   }
+  ]
+ },
+ "three": {
+  "label_trace_columns": 184,
+  "label_rank_beyond_B": 113,
+  "candidates": 624,
+  "independent_candidates": 153,
+  "residual_on_all_independent": 5.691432059300404e-12,
+  "first_spanning_set": 153,
+  "irreducible_set": 153,
+  "residual": 5.691432059300404e-12,
+  "by_layer": {
+   "L0": 46,
+   "L1": 81,
+   "L2": 26
+  },
+  "columns": [
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_aTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_j e^{\u03bc\u03bd}_k]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_aTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_j e^{\u03bc\u03bd}_k]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_aTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_k e^{\u03bc\u03bd}_j]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_aTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_k e^{\u03bc\u03bd}_j]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_aTr[e^{\u03bd\u03b3}_j e^{\u03b3\u03bc}_i e^{\u03bc\u03bd}_k]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_aTr[e^{\u03bd\u03b3}_j e^{\u03b3\u03bc}_i e^{\u03bc\u03bd}_k]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_aTr[e^{\u03bd\u03b3}_j e^{\u03b3\u03bc}_k e^{\u03bc\u03bd}_i]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_aTr[e^{\u03bd\u03b3}_j e^{\u03b3\u03bc}_k e^{\u03bc\u03bd}_i]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_aTr[e^{\u03bd\u03b3}_k e^{\u03b3\u03bc}_i e^{\u03bc\u03bd}_j]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_aTr[e^{\u03bd\u03b3}_k e^{\u03b3\u03bc}_i e^{\u03bc\u03bd}_j]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_aTr[e^{\u03bd\u03b3}_k e^{\u03b3\u03bc}_j e^{\u03bc\u03bd}_i]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_aTr[e^{\u03bd\u03b3}_k e^{\u03b3\u03bc}_j e^{\u03bc\u03bd}_i]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_iTr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_j e^{\u03bc\u03bd}_k]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_iTr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_j e^{\u03bc\u03bd}_k]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_iTr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_k e^{\u03bc\u03bd}_j]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_iTr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_k e^{\u03bc\u03bd}_j]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_iTr[e^{\u03bd\u03b3}_j e^{\u03b3\u03bc}_a e^{\u03bc\u03bd}_k]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_iTr[e^{\u03bd\u03b3}_j e^{\u03b3\u03bc}_a e^{\u03bc\u03bd}_k]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_iTr[e^{\u03bd\u03b3}_j e^{\u03b3\u03bc}_k e^{\u03bc\u03bd}_a]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_iTr[e^{\u03bd\u03b3}_j e^{\u03b3\u03bc}_k e^{\u03bc\u03bd}_a]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_iTr[e^{\u03bd\u03b3}_k e^{\u03b3\u03bc}_a e^{\u03bc\u03bd}_j]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_iTr[e^{\u03bd\u03b3}_k e^{\u03b3\u03bc}_a e^{\u03bc\u03bd}_j]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_iTr[e^{\u03bd\u03b3}_k e^{\u03b3\u03bc}_j e^{\u03bc\u03bd}_a]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_iTr[e^{\u03bd\u03b3}_k e^{\u03b3\u03bc}_j e^{\u03bc\u03bd}_a]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_jTr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_i e^{\u03bc\u03bd}_k]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_jTr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_i e^{\u03bc\u03bd}_k]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_jTr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_k e^{\u03bc\u03bd}_i]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_jTr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_k e^{\u03bc\u03bd}_i]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_jTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_a e^{\u03bc\u03bd}_k]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_jTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_a e^{\u03bc\u03bd}_k]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_jTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_k e^{\u03bc\u03bd}_a]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_jTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_k e^{\u03bc\u03bd}_a]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_jTr[e^{\u03bd\u03b3}_k e^{\u03b3\u03bc}_a e^{\u03bc\u03bd}_i]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_jTr[e^{\u03bd\u03b3}_k e^{\u03b3\u03bc}_a e^{\u03bc\u03bd}_i]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_jTr[e^{\u03bd\u03b3}_k e^{\u03b3\u03bc}_i e^{\u03bc\u03bd}_a]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_jTr[e^{\u03bd\u03b3}_k e^{\u03b3\u03bc}_i e^{\u03bc\u03bd}_a]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_kTr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_i e^{\u03bc\u03bd}_j]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_kTr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_i e^{\u03bc\u03bd}_j]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_kTr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_j e^{\u03bc\u03bd}_i]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_kTr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_j e^{\u03bc\u03bd}_i]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_kTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_a e^{\u03bc\u03bd}_j]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_kTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_a e^{\u03bc\u03bd}_j]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_kTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_j e^{\u03bc\u03bd}_a]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_kTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_j e^{\u03bc\u03bd}_a]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Re[\u2202_kTr[e^{\u03bd\u03b3}_j e^{\u03b3\u03bc}_a e^{\u03bc\u03bd}_i]]"
+   },
+   {
+    "layer": "L0",
+    "column": "Im[\u2202_kTr[e^{\u03bd\u03b3}_j e^{\u03b3\u03bc}_a e^{\u03bc\u03bd}_i]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_i \u2202_j e^{\u03bc\u03bd}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_i \u2202_j e^{\u03bc\u03bd}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03bd\u03bc}_a e^{\u03bc\u03b3}_i \u2202_j e^{\u03b3\u03bd}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03bd\u03bc}_a e^{\u03bc\u03b3}_i \u2202_j e^{\u03b3\u03bd}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03b3\u03bd}_a e^{\u03bd\u03bc}_i \u2202_j e^{\u03bc\u03b3}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03b3\u03bd}_a e^{\u03bd\u03bc}_i \u2202_j e^{\u03bc\u03b3}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03b3\u03bc}_a e^{\u03bc\u03bd}_i \u2202_j e^{\u03bd\u03b3}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03b3\u03bc}_a e^{\u03bc\u03bd}_i \u2202_j e^{\u03bd\u03b3}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03bc\u03bd}_a e^{\u03bd\u03b3}_i \u2202_j e^{\u03b3\u03bc}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03bc\u03bd}_a e^{\u03bd\u03b3}_i \u2202_j e^{\u03b3\u03bc}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03bc\u03b3}_a e^{\u03b3\u03bd}_i \u2202_j e^{\u03bd\u03bc}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03bc\u03b3}_a e^{\u03b3\u03bd}_i \u2202_j e^{\u03bd\u03bc}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_i \u2202_k e^{\u03bc\u03bd}_j]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_i \u2202_k e^{\u03bc\u03bd}_j]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03bd\u03bc}_a e^{\u03bc\u03b3}_i \u2202_k e^{\u03b3\u03bd}_j]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03bd\u03bc}_a e^{\u03bc\u03b3}_i \u2202_k e^{\u03b3\u03bd}_j]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03b3\u03bd}_a e^{\u03bd\u03bc}_i \u2202_k e^{\u03bc\u03b3}_j]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03b3\u03bd}_a e^{\u03bd\u03bc}_i \u2202_k e^{\u03bc\u03b3}_j]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03b3\u03bc}_a e^{\u03bc\u03bd}_i \u2202_k e^{\u03bd\u03b3}_j]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03b3\u03bc}_a e^{\u03bc\u03bd}_i \u2202_k e^{\u03bd\u03b3}_j]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03bc\u03bd}_a e^{\u03bd\u03b3}_i \u2202_k e^{\u03b3\u03bc}_j]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03bc\u03bd}_a e^{\u03bd\u03b3}_i \u2202_k e^{\u03b3\u03bc}_j]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_j \u2202_i e^{\u03bc\u03bd}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_j \u2202_i e^{\u03bc\u03bd}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03bd\u03bc}_a e^{\u03bc\u03b3}_j \u2202_i e^{\u03b3\u03bd}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03bd\u03bc}_a e^{\u03bc\u03b3}_j \u2202_i e^{\u03b3\u03bd}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03b3\u03bd}_a e^{\u03bd\u03bc}_j \u2202_i e^{\u03bc\u03b3}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03b3\u03bd}_a e^{\u03bd\u03bc}_j \u2202_i e^{\u03bc\u03b3}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03b3\u03bc}_a e^{\u03bc\u03bd}_j \u2202_i e^{\u03bd\u03b3}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03b3\u03bc}_a e^{\u03bc\u03bd}_j \u2202_i e^{\u03bd\u03b3}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03bc\u03bd}_a e^{\u03bd\u03b3}_j \u2202_i e^{\u03b3\u03bc}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03bc\u03bd}_a e^{\u03bd\u03b3}_j \u2202_i e^{\u03b3\u03bc}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03bc\u03b3}_a e^{\u03b3\u03bd}_j \u2202_i e^{\u03bd\u03bc}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03bc\u03b3}_a e^{\u03b3\u03bd}_j \u2202_i e^{\u03bd\u03bc}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_j \u2202_k e^{\u03bc\u03bd}_i]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_j \u2202_k e^{\u03bc\u03bd}_i]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03bd\u03bc}_a e^{\u03bc\u03b3}_j \u2202_k e^{\u03b3\u03bd}_i]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03bd\u03bc}_a e^{\u03bc\u03b3}_j \u2202_k e^{\u03b3\u03bd}_i]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03b3\u03bd}_a e^{\u03bd\u03bc}_j \u2202_k e^{\u03bc\u03b3}_i]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03b3\u03bd}_a e^{\u03bd\u03bc}_j \u2202_k e^{\u03bc\u03b3}_i]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03b3\u03bc}_a e^{\u03bc\u03bd}_j \u2202_k e^{\u03bd\u03b3}_i]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03b3\u03bc}_a e^{\u03bc\u03bd}_j \u2202_k e^{\u03bd\u03b3}_i]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03bc\u03bd}_a e^{\u03bd\u03b3}_j \u2202_k e^{\u03b3\u03bc}_i]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03bc\u03bd}_a e^{\u03bd\u03b3}_j \u2202_k e^{\u03b3\u03bc}_i]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_k \u2202_i e^{\u03bc\u03bd}_j]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_k \u2202_i e^{\u03bc\u03bd}_j]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03bd\u03bc}_a e^{\u03bc\u03b3}_k \u2202_i e^{\u03b3\u03bd}_j]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03bd\u03bc}_a e^{\u03bc\u03b3}_k \u2202_i e^{\u03b3\u03bd}_j]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03b3\u03bd}_a e^{\u03bd\u03bc}_k \u2202_i e^{\u03bc\u03b3}_j]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03b3\u03bd}_a e^{\u03bd\u03bc}_k \u2202_i e^{\u03bc\u03b3}_j]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03b3\u03bc}_a e^{\u03bc\u03bd}_k \u2202_i e^{\u03bd\u03b3}_j]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03b3\u03bc}_a e^{\u03bc\u03bd}_k \u2202_i e^{\u03bd\u03b3}_j]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03bc\u03bd}_a e^{\u03bd\u03b3}_k \u2202_i e^{\u03b3\u03bc}_j]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03bc\u03bd}_a e^{\u03bd\u03b3}_k \u2202_i e^{\u03b3\u03bc}_j]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03bc\u03b3}_a e^{\u03b3\u03bd}_k \u2202_i e^{\u03bd\u03bc}_j]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_k \u2202_j e^{\u03bc\u03bd}_i]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_k \u2202_j e^{\u03bc\u03bd}_i]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03bd\u03bc}_a e^{\u03bc\u03b3}_k \u2202_j e^{\u03b3\u03bd}_i]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03bd\u03bc}_a e^{\u03bc\u03b3}_k \u2202_j e^{\u03b3\u03bd}_i]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03b3\u03bd}_a e^{\u03bd\u03bc}_k \u2202_j e^{\u03bc\u03b3}_i]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03b3\u03bd}_a e^{\u03bd\u03bc}_k \u2202_j e^{\u03bc\u03b3}_i]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03b3\u03bc}_a e^{\u03bc\u03bd}_k \u2202_j e^{\u03bd\u03b3}_i]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03b3\u03bc}_a e^{\u03bc\u03bd}_k \u2202_j e^{\u03bd\u03b3}_i]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03bc\u03bd}_a e^{\u03bd\u03b3}_k \u2202_j e^{\u03b3\u03bc}_i]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03bc\u03bd}_a e^{\u03bd\u03b3}_k \u2202_j e^{\u03b3\u03bc}_i]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_j \u2202_a e^{\u03bc\u03bd}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_j \u2202_a e^{\u03bc\u03bd}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03bd\u03bc}_i e^{\u03bc\u03b3}_j \u2202_a e^{\u03b3\u03bd}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03bd\u03bc}_i e^{\u03bc\u03b3}_j \u2202_a e^{\u03b3\u03bd}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03b3\u03bd}_i e^{\u03bd\u03bc}_j \u2202_a e^{\u03bc\u03b3}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03b3\u03bd}_i e^{\u03bd\u03bc}_j \u2202_a e^{\u03bc\u03b3}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03b3\u03bc}_i e^{\u03bc\u03bd}_j \u2202_a e^{\u03bd\u03b3}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03b3\u03bc}_i e^{\u03bc\u03bd}_j \u2202_a e^{\u03bd\u03b3}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03bc\u03bd}_i e^{\u03bd\u03b3}_j \u2202_a e^{\u03b3\u03bc}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03bc\u03bd}_i e^{\u03bd\u03b3}_j \u2202_a e^{\u03b3\u03bc}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_k \u2202_a e^{\u03bc\u03bd}_j]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_k \u2202_a e^{\u03bc\u03bd}_j]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03bd\u03bc}_i e^{\u03bc\u03b3}_k \u2202_a e^{\u03b3\u03bd}_j]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03b3\u03bd}_i e^{\u03bd\u03bc}_k \u2202_a e^{\u03bc\u03b3}_j]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03b3\u03bd}_i e^{\u03bd\u03bc}_k \u2202_a e^{\u03bc\u03b3}_j]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03bc\u03bd}_i e^{\u03bd\u03b3}_k \u2202_a e^{\u03b3\u03bc}_j]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_i e^{\u03bc\u03c3}_j e^{\u03c3\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_i e^{\u03bc\u03c3}_j e^{\u03c3\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03c3}_i e^{\u03c3\u03bc}_j e^{\u03bc\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03c3}_i e^{\u03c3\u03bc}_j e^{\u03bc\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[e^{\u03bd\u03bc}_a e^{\u03bc\u03b3}_i e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03bc}_a e^{\u03bc\u03b3}_i e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[e^{\u03bd\u03bc}_a e^{\u03bc\u03c3}_i e^{\u03c3\u03b3}_j e^{\u03b3\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[e^{\u03bd\u03c3}_a e^{\u03c3\u03b3}_i e^{\u03b3\u03bc}_j e^{\u03bc\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03c3}_a e^{\u03c3\u03b3}_i e^{\u03b3\u03bc}_j e^{\u03bc\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03c3}_i e^{\u03c3\u03bc}_k e^{\u03bc\u03bd}_j]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03c3}_i e^{\u03c3\u03bc}_k e^{\u03bc\u03bd}_j]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[e^{\u03bd\u03bc}_a e^{\u03bc\u03c3}_i e^{\u03c3\u03b3}_k e^{\u03b3\u03bd}_j]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[e^{\u03bd\u03c3}_a e^{\u03c3\u03b3}_i e^{\u03b3\u03bc}_k e^{\u03bc\u03bd}_j]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_j e^{\u03bc\u03c3}_i e^{\u03c3\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_j e^{\u03bc\u03c3}_i e^{\u03c3\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03bc}_a e^{\u03bc\u03b3}_j e^{\u03b3\u03c3}_i e^{\u03c3\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[e^{\u03bd\u03c3}_a e^{\u03c3\u03b3}_j e^{\u03b3\u03bc}_i e^{\u03bc\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03c3}_a e^{\u03c3\u03b3}_j e^{\u03b3\u03bc}_i e^{\u03bc\u03bd}_k]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03c3}_j e^{\u03c3\u03bc}_k e^{\u03bc\u03bd}_i]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03c3}_j e^{\u03c3\u03bc}_k e^{\u03bc\u03bd}_i]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[e^{\u03bd\u03bc}_a e^{\u03bc\u03c3}_j e^{\u03c3\u03b3}_k e^{\u03b3\u03bd}_i]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bc}_k e^{\u03bc\u03c3}_i e^{\u03c3\u03bd}_j]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03bc}_a e^{\u03bc\u03b3}_k e^{\u03b3\u03c3}_i e^{\u03c3\u03bd}_j]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[e^{\u03bd\u03c3}_a e^{\u03c3\u03b3}_k e^{\u03b3\u03bc}_i e^{\u03bc\u03bd}_j]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03c3}_a e^{\u03c3\u03b3}_k e^{\u03b3\u03bc}_i e^{\u03bc\u03bd}_j]]"
+   },
+   {
+    "layer": "L2",
+    "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_a e^{\u03bc\u03c3}_j e^{\u03c3\u03bd}_k]]"
+   }
+  ]
+ },
+ "four": {
+  "label_trace_columns": 54,
+  "label_rank_beyond_B": 5,
+  "candidates": 288,
+  "independent_candidates": 5,
+  "residual_on_all_independent": 5.415559139297608e-10,
+  "first_spanning_set": 5,
+  "irreducible_set": 5,
+  "residual": 5.415559139297608e-10,
+  "by_layer": {
+   "L1": 5
+  },
+  "columns": [
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bb}_i e^{\u03bb\u03bc}_j e^{\u03bc\u03bd}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bb}_i e^{\u03bb\u03bc}_j e^{\u03bc\u03bd}_k]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bb}_i e^{\u03bb\u03bc}_k e^{\u03bc\u03bd}_j]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Im[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bb}_i e^{\u03bb\u03bc}_k e^{\u03bc\u03bd}_j]]"
+   },
+   {
+    "layer": "L1",
+    "column": "Re[Tr[e^{\u03bd\u03b3}_a e^{\u03b3\u03bb}_j e^{\u03bb\u03bc}_i e^{\u03bc\u03bd}_k]]"
+   }
+  ]
+ }
+}

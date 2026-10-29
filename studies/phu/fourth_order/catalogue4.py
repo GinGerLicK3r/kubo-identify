@@ -47,16 +47,33 @@ def nullspace(X):
 
 
 def rref(N, order):
-    N = N.copy()
+    """Reduced row echelon form of the relation rows N with pivots chosen greedily in the preference order: a column
+    becomes a pivot when it is independent of the pivots chosen so far (relative tolerance 1e-8); then R = N[:, piv]^-1 N.
+    (The first version eliminated row by row without regard to pivot size and produced ill-conditioned rows.)"""
+    k = N.shape[0]
+    Q = np.zeros((k, 0))
     piv = []
-    for r in range(N.shape[0]):
-        j = next(c for c in order if c not in piv and abs(N[r, c]) > 1e-8*np.abs(N[r]).max())
-        piv.append(j)
-        N[r] /= N[r, j]
-        for q in range(N.shape[0]):
-            if q != r:
-                N[q] -= N[q, j]*N[r]
-    return N, piv
+    scale = np.linalg.norm(N, axis=0).max()
+    for c in order:
+        v = N[:, c]-Q@(Q.T@N[:, c])
+        if np.linalg.norm(v) > 1e-8*scale:
+            Q = np.column_stack([Q, v/np.linalg.norm(v)])
+            piv.append(c)
+            if len(piv) == k:
+                break
+    R = np.linalg.solve(N[:, piv], N)
+    return R, piv
+
+
+def fractions(terms, X, j):
+    """Exact fractions (denominators up to 48, then 1000); None when neither reproduces the relation to 1e-10."""
+    for limit in (48, 1000):
+        fr = {c: Fraction(float(v)).limit_denominator(limit) for c, v in terms.items()}
+        y = X[:, list(fr)]@np.array([float(f) for f in fr.values()])
+        dev = float(np.linalg.norm(y)/max(np.linalg.norm(X[:, j]), 1e-300))
+        if dev <= 1e-10:
+            return {c: f for c, f in fr.items() if f != 0}, dev
+    return None, dev
 
 
 def classify(terms, kinds):
@@ -85,25 +102,35 @@ def run_group(d, n, F, rng, full=True):
         pref = {'L2': 3, 'L1': 2, 'L0': 1, 'P': 0}
         order = sorted(range(len(cols)), key=lambda c: (pref[cols[c][1]], c), reverse=True)
         R, piv = rref(N, order)
-        rels, cls = [], Counter()
+        rels, cls, not_rational = [], Counter(), Counter()
         kinds = {c: cols[c][1] for c in range(len(cols))}
         for r, j in enumerate(piv):
             terms = {c: R[r, c] for c in range(len(cols)) if abs(R[r, c]) > 1e-9}
-            fr = {c: Fraction(float(v)).limit_denominator(48) for c, v in terms.items()}
+            fr, dev = fractions(terms, X, j)
             k = classify(list(terms), kinds)
             cls[k] += 1
-            y = X[:, list(terms)]@np.array([float(fr[c]) for c in terms])
-            dev = float(np.linalg.norm(y)/max(np.linalg.norm(X[:, j]), 1e-300))
+            if fr is None:
+                not_rational[k] += 1
+                continue
             if k in ('sum rule', 'other'):
                 rels.append(dict(cls=k, rational_residual=dev,
                                  text=' '.join(f"{'+' if fr[c] > 0 else '−'} {abs(fr[c]) if abs(fr[c]) != 1 else ''}{cols[c][0].display()}"
-                                               for c in terms).lstrip('+ ')+' = 0'))
-        res.update(classes=dict(cls), readable=rels)
+                                               for c in fr).lstrip('+ ')+' = 0'))
+        res.update(classes=dict(cls), not_rational_by_class=dict(not_rational), readable=rels)
     return res
 
 
 def main():
+    import sys
+    from common import read
     rng = np.random.default_rng(20261144)
+    if sys.argv[1:] == ['readable']:      # redo only the 3D n = 6 reduction (stable pivots); keep the other counts
+        rng = np.random.default_rng(20261151)
+        out = read(HERE/'results'/'catalogue4.json')
+        for f in (1, 2, 3, 4):
+            out[['single', 'two', 'three', 'four'][f-1]]['3D n = 6'] = g6 = run_group(3, 6, GL[:f], rng, True)
+            print(GL[:f], g6['columns'], g6['rank'], g6['nullity'], g6.get('classes'), g6.get('not_rational_by_class'), flush=True)
+        return finish(out)
     out = {}
     for f in (1, 2, 3, 4):
         F = GL[:f]
@@ -116,10 +143,15 @@ def main():
         out[['single', 'two', 'three', 'four'][f-1]] = g
         print(F, {k: (v['columns'], v['rank'], v['nullity']) if isinstance(v, dict) else v for k, v in g.items()},
               g['3D n = 6'].get('classes'), flush=True)
+    finish(out)
+
+
+def finish(out):
     write(HERE/'results'/'catalogue4.json', out)
     lines = ['# Phase 4a: readable fourth-order relations (sum rules and others), 3D n = 6', '']
     for gname, g in out.items():
-        lines.append(f'## {gname}-state group: classes {g["3D n = 6"].get("classes")}')
+        lines.append(f'## {gname}-state group: classes {g["3D n = 6"].get("classes")}; not reproduced by fractions with '
+                     f'denominators up to 1000 (counted, not listed): {g["3D n = 6"].get("not_rational_by_class", {})}')
         for r in g['3D n = 6'].get('readable', []):
             lines.append(f"- [{r['cls']}, residual {r['rational_residual']:.1e}] {r['text']}")
         lines.append('')
