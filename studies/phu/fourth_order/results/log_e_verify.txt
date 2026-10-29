@@ -1,0 +1,39 @@
+PHU_S1 2 6 1.5e-15
+PHU_S2 2 6 9.1e-15
+PHU_S3 2 6 5.4e-15
+PHU_S4 2 6 4.2e-15
+PHU_S5 2 6 1.0e-14
+PHU_S6 3 6 3.2e-15
+PHU_S7 3 6 1.7e-15
+2.9e-15  I2 C^{ba} = (C^{ab})*
+2.9e-15  I2 Xi^{ba} = (Xi^{ab})*
+5.2e-16  I2 Torsion^{ba} = (Torsion^{ab})*
+3.1e-16  I3 torsion = three-state sum
+2.9e-16  I11 torsion = sum of resolved triples
+1.7e-15  I4 compatibility
+1.8e-15  I5 Re[Xi]
+3.5e-16  I5 Im[Xi]
+1.8e-16  T^{ab} = six-ordering average of Im[C]
+1.8e-15  I6 symmetric combination
+1.5e-15  I12 C = Gamma + i(T + Gamma_tilde/2) + K
+1.5e-15  I12 Re[K] = Re[C] - Gamma
+9.5e-17  I12 Re[K_{h,ij} + K_{h,ji}] = -Re[Torsion_{i,jh} + Torsion_{j,ih}]
+4.5e-16  I12 K^{ba} = (K^{ab})*
+5.0e-18  I12 K has no totally symmetric part
+5.7e-16  I9 energy-weighted band sum
+1.1e-15  I2 Q^{ba} = (Q^{ab})*
+5.4e-16  Q^{ab} = g^{ab} - (i/2) Omega^{ab}
+8.7e-16  I7 connection sum rule
+2.8e-16  I7 Christoffel band sum
+2.5e-16  I7 Q band sum
+1.1e-15  I10 sum_{g != n} Omega^{ng} = Omega^n
+1.0e-14  I8 partition identity
+1.0e-14  I8 partition identity (non-adjacent splits)
+1.7e-15  I10 two-state Bianchi identity
+5.9e-15  I1 covariant form C = -A^{ba}_a nabla_iA^{ab}_j
+5.9e-15  Xi covariant form
+3.1e-30  I0 gauge covariance
+4.7e-32  I0 conjugation (nabla_iA^{ab}_j)* = nabla_iA^{ba}_j
+3.6e-31  I0 curl
+2.3e-30  I0 product rule
+python e_verify.py  11.26s user 0.20s system 99% cpu 11.531 total
