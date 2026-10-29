@@ -1,6 +1,6 @@
-# Quantum-geometry conventions for the code (v11, 2026-10-28)
+# Quantum-geometry conventions for the code (v12, 2026-10-28)
 
-*Transcribed from the user's notes and updated with the user's decisions through 2026-10-27 (v4: two-state torsion definition, transition-dipole typo, multi-state identities; v5: two-state Q^{αβ}_{a,bc}; v6: Q^{αβ}_{a,bc} removed as not an invariant, torsion-free part (later Ξ) and two-state T^{αβ} added, connection identities; v7: symbol Ξ^{αβ}_{a,ij} for the torsion-free connection, occupied-subspace forms, band-sum orientation rule; v8: name "two-state torsionless quantum connection", script torsion 𝒯 = `\mathscr{T}`, occupied-subspace forms removed, partition identity; v9: covariant derivative ∇ defined, two-state contorsion 𝒦 = `\mathscr{K}`; v10: intrinsic/extrinsic definition and provisional classification; v11: building-block rule). The code follows this sheet. For T and Γ̃ the handwritten notes are authoritative (Section 2). Elsewhere the manuscript tables are canonical.*
+*Transcribed from the user's notes and updated with the user's decisions through 2026-10-27 (v4: two-state torsion definition, transition-dipole typo, multi-state identities; v5: two-state Q^{αβ}_{a,bc}; v6: Q^{αβ}_{a,bc} removed as not an invariant, torsion-free part (later Ξ) and two-state T^{αβ} added, connection identities; v7: symbol Ξ^{αβ}_{a,ij} for the torsion-free connection, occupied-subspace forms, band-sum orientation rule; v8: name "two-state torsionless quantum connection", script torsion 𝒯 = `\mathscr{T}`, occupied-subspace forms removed, partition identity; v9: covariant derivative ∇ defined, two-state contorsion 𝒦 = `\mathscr{K}`; v10: intrinsic/extrinsic definition and provisional classification; v11: building-block rule; v12: dipole loops and fourth-order objects, Section 3b). The code follows this sheet. For T and Γ̃ the handwritten notes are authoritative (Section 2). Elsewhere the manuscript tables are canonical.*
 
 **Sources (the user's own work, unpublished):**
 - **Manuscript:** P. Nguyen and V. Kozii, *Quantum Geometry Description of Conductivity in an Inhomogeneous Electric Field*. In-progress manuscript. Its numbering (Eq. (n), Tables I–II) is used throughout this sheet as "manuscript Eq. (n)".
@@ -134,6 +134,38 @@ These come from the local expansion of the interband Wilson loop W^{αβ}_ij[k, 
 - Three-state triple phases are not two-state data.
 
 These objects are needed from Phase 3 on.
+
+## 3b. Dipole loops and fourth-order objects (v12, 2026-10-28; Phase 4)
+The user's decision (2026-10-28): the fourth-order multi-state basis is built from **dipole loops**, traces of products of transition-dipole operators at displaced momenta. They generalize the interband Wilson loop of Section 3.
+
+| Quantity (code name) | Definition |
+|---|---|
+| Transition-dipole operator `e_dip` | e^{αβ}_i = iP^α ∂_iP^β P^β = \|α⟩A^{αβ}_i⟨β\| (α ≠ β). Gauge invariant as an operator; (e^{αβ}_i)† = e^{βα}_i. |
+| Second covariant derivative `nabla2A` | ∇_b∇_aA^{αβ}_j = ∂_b(∇_aA^{αβ}_j) − i(A^{αα}_b − A^{ββ}_b)∇_aA^{αβ}_j (the momentum index a is treated as flat). Only products along closed band cycles are gauge invariant. |
+| Two-point loop `loop2` | W^{αβ}_ij[k₁, k₂] = Tr[e^{βα}_i[k₁] e^{αβ}_j[k₂]] (manuscript Eq. (19) with k₁ = k, k₂ = k + q) |
+| Three-point loop `loop3` | Tr[e^{αβ}_a[k₁] e^{βλ}_i[k₂] e^{λα}_k[k₃]] |
+| Four-point loop `loop4` | Tr[e^{αβ}_a[k₁] e^{βλ}_i[k₂] e^{λμ}_k[k₃] e^{μα}_l[k₄]] |
+| Fourth-order two-state traces `loop2_dd`, `loop2_d_d` | Tr[e^{βα}_i ∂_a∂_b e^{αβ}_j] and Tr[∂_a e^{βα}_i ∂_b e^{αβ}_j]. No names yet (the user names them). |
+| Fourth-order three- and four-state traces `loop3_d`, `loop4` | Tr[e^{αβ}_a e^{βλ}_i ∂_b e^{λα}_k] and Tr[e^{αβ}_a e^{βλ}_i e^{λμ}_k e^{μα}_l]. No names yet. |
+
+**Derivative count.** Each A carries one momentum derivative: Q^{αβ} has count 2; C^{αβ} and the triple count 3; the two-point loop at second order, the three-point loop at first order, the four-point loop, and products of two count-2 objects have count 4. The order-q² term of the conductivity integrand has total count 4 (energy factors included).
+
+**Loop identities (proved in the Project chat, 2026-10-28; checked to ≤ 8e−35 with 90-digit arithmetic, n = 3, 4, 3D; J2b to 1.4e−15).** Distinct band labels; Q^α_{ab} = Tr[P^α ∂_aP^α ∂_bP^α].
+- J1. Tr[e^{βα}_i e^{αβ}_j] = −Q^{αβ}_ij = A^{βα}_i A^{αβ}_j.
+- J2. Tr[e^{βα}_i ∂_a e^{αβ}_j] = −C^{αβ}_{i,aj} = A^{βα}_i ∇_aA^{αβ}_j; Tr[∂_a e^{βα}_i e^{αβ}_j] = −(C^{αβ}_{j,ai})*.
+- J3. Tr[e^{βα}_i ∂_a∂_b e^{αβ}_j] = A^{βα}_i ∇_b∇_aA^{αβ}_j + (Q^α_{ba} + Q^β_{ab}) Q^{αβ}_ij.
+- J4. Tr[∂_a e^{βα}_i ∂_b e^{αβ}_j] = ∇_aA^{βα}_i ∇_bA^{αβ}_j − (Q^α_{ab} + Q^β_{ba}) Q^{αβ}_ij; a Hermitian form in the index pairs (a, i) and (b, j).
+- J5 (Ricci identity). ∇_a∇_bA^{αβ}_j − ∇_b∇_aA^{αβ}_j = −i(Ω^α_ab − Ω^β_ab) A^{αβ}_j; equivalent to the ab-symmetry of the left side of J3.
+- J6. Tr[e^{αβ}_a e^{βλ}_i ∂_b e^{λα}_k] = A^{αβ}_a A^{βλ}_i ∇_bA^{λα}_k (other placements by cyclicity); ∂_b of the triple is the sum of the three placements.
+- J7. Tr[e^{αβ}_a e^{βλ}_i e^{λμ}_k e^{μα}_l] = A^{αβ}_a A^{βλ}_i A^{λμ}_k A^{μα}_l.
+- J8 (curl, from I0). Σ_{μ∉{λ,α}} (A^{λμ}_k A^{μα}_l − A^{λμ}_l A^{μα}_k) = −i(∇_kA^{λα}_l − ∇_lA^{λα}_k).
+- Two-point expansion: W^{αβ}_ij[k + x, k + y] = −Q^{αβ}_ij − x^a (C^{αβ}_{j,ai})* − y^a C^{αβ}_{i,aj} + ½x^a x^b (Tr[e^{βα}_j ∂_a∂_b e^{αβ}_i])* + x^a y^b Tr[∂_a e^{βα}_i ∂_b e^{αβ}_j] + ½y^a y^b Tr[e^{βα}_i ∂_a∂_b e^{αβ}_j] + (third order).
+- J3 and J4 give projector-only forms of A^{βα}_i ∇_b∇_aA^{αβ}_j and ∇_aA^{βα}_i ∇_bA^{αβ}_j; compute them that way (no gauge fixing).
+
+**Normal-frame contractions (frame-free).** For one band μ (P = P^μ) and Hermitian X, Z: Σ_{a′} ½Tr[N_{a′}X] ½Tr[N_{a′}Z] = ½Tr[X_off Z] − (g^μ)^{bc} ½Tr[∂_bP X] ½Tr[∂_cP Z], with X_off = PX(𝕀 − P) + (𝕀 − P)XP; K^{a′}_ik = ½Tr[N_{a′}∂_i∂_kP], Ω̃_{ha′} = Tr[N_{a′} i(P∂_hP − ∂_hP P)]. For non-Hermitian Y use Re[Tr[N Y]] = Tr[N ½(Y + Y†)], Im[Tr[N Y]] = Tr[N (1/(2i))(Y − Y†)]. Inverse single-state metrics are allowed (user, 2026-10-28) but must be flagged, and used only where g^μ is invertible.
+
+**Open (Phase 4a):** the parts and independent real functions of the fourth-order loops; the 2 three-state fourth-order functions left unspanned in Phase 3a Task E; fourth-order sum rules and partition-type identities; intrinsic/extrinsic classification at fourth order.
+
 
 ## 4. Response setup, manuscript Eqs. (2)–(4), (12), (16), (23); handwritten notes Eqs. (2)–(4)
 - **Kubo formula (Matsubara):** manuscript Eq. (2).
