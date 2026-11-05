@@ -1,0 +1,21 @@
+[22:15:57 +0 s, peak 0.0 GB] 3D n = 6: census (census.run_dataset), then the label traces
+[22:18:45 +168 s, peak 0.9 GB]   group 1: lower 0 -> 0, products 96 -> +11, traces 2715 (458 zero) -> +102  [168 s, rows 12032]
+[22:18:46 +169 s, peak 1.1 GB]     L0: 56 columns, rank beyond B 14, remaining 88, outside trace span 0
+[22:18:46 +169 s, peak 1.1 GB]     L1: 0 columns, rank beyond B 14, remaining 88, outside trace span 0
+[22:23:59 +483 s, peak 2.3 GB]     L2: 984 columns, rank beyond B 102, remaining 0, outside trace span 0
+[22:28:04 +727 s, peak 2.9 GB]   group 2: lower 226 -> 226, products 384 -> +75, traces 6702 (1478 zero) -> +178  [244 s, rows 20032]
+[22:28:06 +730 s, peak 2.9 GB]     L0: 72 columns, rank beyond B 35, remaining 143, outside trace span 0
+[22:28:18 +741 s, peak 3.0 GB]     L1: 144 columns, rank beyond B 47, remaining 131, outside trace span 0
+[22:31:40 +944 s, peak 3.2 GB]     L2: 720 columns, rank beyond B 178, remaining 0, outside trace span 0
+[22:37:24 +1288 s, peak 3.5 GB]   group 3: lower 1098 -> 1098, products 576 -> +138, traces 11256 (3528 zero) -> +210  [344 s, rows 30016]
+[22:37:32 +1295 s, peak 3.5 GB]     L0: 48 columns, rank beyond B 46, remaining 164, outside trace span 0
+[22:37:49 +1313 s, peak 3.5 GB]     L1: 288 columns, rank beyond B 138, remaining 72, outside trace span 0
+[22:38:38 +1362 s, peak 3.7 GB]     L2: 288 columns, rank beyond B 210, remaining 0, outside trace span 0
+[22:45:37 +1780 s, peak 5.9 GB]   group 4: lower 3362 -> 3327, products 288 -> +69, traces 10872 (4896 zero) -> +81  [418 s, rows 40000]
+[22:45:37 +1781 s, peak 5.9 GB]     L0: 0 columns, rank beyond B 0, remaining 81, outside trace span 0
+[22:46:00 +1803 s, peak 5.9 GB]     L1: 288 columns, rank beyond B 81, remaining 0, outside trace span 0
+[22:46:00 +1803 s, peak 5.9 GB]     L2: 0 columns, rank beyond B 81, remaining 0, outside trace span 0
+[22:46:02 +1805 s, peak 5.9 GB] 3D n = 6 two: {'label_trace_columns': 236, 'nonzero': 236, 'new_functions_beyond_B': 109, 'remaining_after': {'L0': 74, 'L1': 62, 'L2': 0}, 'outside_census_trace_span': 0}
+[22:46:06 +1810 s, peak 5.9 GB] 3D n = 6 three: {'label_trace_columns': 244, 'nonzero': 244, 'new_functions_beyond_B': 118, 'remaining_after': {'L0': 118, 'L1': 72, 'L2': 0}, 'outside_census_trace_span': 0}
+[22:46:08 +1811 s, peak 5.9 GB] 3D n = 6 four: {'label_trace_columns': 60, 'nonzero': 60, 'new_functions_beyond_B': 35, 'remaining_after': {'L0': 35, 'L1': 0, 'L2': 0}, 'outside_census_trace_span': 0}
+[22:46:08 +1811 s, peak 5.9 GB] L2 suffices
