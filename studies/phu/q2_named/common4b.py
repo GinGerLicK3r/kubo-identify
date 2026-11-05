@@ -23,7 +23,11 @@ def models(which=c4.DEVELOPMENT, dimension=None, bands=None):
         out = {p['case_id']: p for p in read(HELDOUT_4B)['models']}
         return {k: p for k, p in out.items()
                 if (dimension is None or p['dimension'] == dimension) and (bands is None or p['bands'] == bands)}
-    return c4.models(which, dimension, bands)
+    out = c4.models(which, dimension, bands)
+    if which == c4.DEVELOPMENT and (HERE/'development_4b.json').exists():     # Phase 4b: PHU_K1 (3D n = 7)
+        out.update({p['case_id']: p for p in read(HERE/'development_4b.json')['models']
+                    if (dimension is None or p['dimension'] == dimension) and (bands is None or p['bands'] == bands)})
+    return out
 
 
 T0 = time.time()
