@@ -1,0 +1,814 @@
+{
+ "candidate": "3D n = 6",
+ "datasets": {
+  "3D n = 4": {
+   "models": [
+    "PHU_M12",
+    "PHU_M13"
+   ],
+   "worst_relative_residual": 1.5468721152996994e-14,
+   "vanishing_blocks": [],
+   "blocks": {
+    "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 9.058163204029398e-16
+    },
+    "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 2.4961121046751813e-15
+    },
+    "(\u03b5^\u03bb \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 1.5468721152996994e-14
+    },
+    "(\u03b5^\u03bc \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 1.0149312636317688e-14
+    },
+    "v^\u03b3_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 6.812718505529438e-16
+    },
+    "v^\u03b3_h (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 3.586630071850254e-15
+    },
+    "v^\u03b3_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 5.745556611471868e-16
+    },
+    "v^\u03b3_i (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 2.3954730162389282e-15
+    },
+    "v^\u03bc_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 3.5713921337824976e-15
+    },
+    "v^\u03bc_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 1.7231225244607043e-15
+    },
+    "v^\u03bd_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 6.769685750764246e-16
+    },
+    "v^\u03bd_h (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 3.963968972592176e-15
+    },
+    "v^\u03bd_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 9.664412049559143e-16
+    },
+    "v^\u03bd_i (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 3.3500172216802564e-15
+    },
+    "\u2202_h\u2202_i\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 6.69121111638899e-16
+    },
+    "\u2202_h\u2202_k\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 6.464986559744301e-16
+    },
+    "v^\u03b3_h v^\u03b3_i": {
+     "vanishes": false,
+     "relative_residual": 8.296247704645368e-16
+    },
+    "v^\u03b3_h v^\u03b3_k": {
+     "vanishes": false,
+     "relative_residual": 7.189801034325663e-16
+    },
+    "v^\u03b3_h v^\u03bd_i": {
+     "vanishes": false,
+     "relative_residual": 1.0698092115517244e-15
+    },
+    "v^\u03b3_h v^\u03bd_k": {
+     "vanishes": false,
+     "relative_residual": 5.089658619714952e-16
+    },
+    "v^\u03b3_i v^\u03bd_h": {
+     "vanishes": false,
+     "relative_residual": 6.945067945463627e-16
+    },
+    "\u2202_h\u2202_i\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 9.951505290245432e-16
+    },
+    "\u2202_h\u2202_k\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 5.277022886095194e-16
+    },
+    "v^\u03bd_h v^\u03bd_i": {
+     "vanishes": false,
+     "relative_residual": 1.0948710379269996e-15
+    },
+    "v^\u03bd_h v^\u03bd_k": {
+     "vanishes": false,
+     "relative_residual": 9.82342774777159e-16
+    }
+   }
+  },
+  "3D n = 5": {
+   "models": [
+    "PHU_F3",
+    "PHU_F4",
+    "PHU_D6"
+   ],
+   "worst_relative_residual": 1.4541896380794203e-14,
+   "vanishing_blocks": [],
+   "blocks": {
+    "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 8.088817535013383e-16
+    },
+    "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 3.1092744124296176e-15
+    },
+    "(\u03b5^\u03bb \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 1.4541896380794203e-14
+    },
+    "(\u03b5^\u03bc \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 2.5800808743090183e-15
+    },
+    "v^\u03b3_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 7.111056216411419e-16
+    },
+    "v^\u03b3_h (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 3.058503647348397e-15
+    },
+    "v^\u03b3_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 8.248945693112422e-16
+    },
+    "v^\u03b3_i (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 3.832818449277611e-15
+    },
+    "v^\u03bc_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 3.6707150267070515e-15
+    },
+    "v^\u03bc_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 2.582406897610144e-15
+    },
+    "v^\u03bd_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 7.664164937275737e-16
+    },
+    "v^\u03bd_h (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 3.876085140534729e-15
+    },
+    "v^\u03bd_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 1.1031289295293715e-15
+    },
+    "v^\u03bd_i (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 2.9999218596319468e-15
+    },
+    "\u2202_h\u2202_i\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 8.27912585989005e-16
+    },
+    "\u2202_h\u2202_k\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 6.06865207835441e-16
+    },
+    "v^\u03b3_h v^\u03b3_i": {
+     "vanishes": false,
+     "relative_residual": 7.916269491047247e-16
+    },
+    "v^\u03b3_h v^\u03b3_k": {
+     "vanishes": false,
+     "relative_residual": 5.926795714293832e-16
+    },
+    "v^\u03b3_h v^\u03bd_i": {
+     "vanishes": false,
+     "relative_residual": 1.3972407775056712e-15
+    },
+    "v^\u03b3_h v^\u03bd_k": {
+     "vanishes": false,
+     "relative_residual": 5.883745257674635e-16
+    },
+    "v^\u03b3_i v^\u03bd_h": {
+     "vanishes": false,
+     "relative_residual": 8.227878200376043e-16
+    },
+    "\u2202_h\u2202_i\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 1.154356547545495e-15
+    },
+    "\u2202_h\u2202_k\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 5.721015126194632e-16
+    },
+    "v^\u03bd_h v^\u03bd_i": {
+     "vanishes": false,
+     "relative_residual": 1.2606257484586355e-15
+    },
+    "v^\u03bd_h v^\u03bd_k": {
+     "vanishes": false,
+     "relative_residual": 6.363319943394637e-16
+    }
+   }
+  },
+  "3D n = 6": {
+   "models": [
+    "PHU_S6"
+   ],
+   "worst_relative_residual": 1.498393051155551e-14,
+   "vanishing_blocks": [],
+   "blocks": {
+    "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 6.880115098438045e-16
+    },
+    "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 2.9944568398770725e-15
+    },
+    "(\u03b5^\u03bb \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 1.498393051155551e-14
+    },
+    "(\u03b5^\u03bc \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 1.1328204130572606e-14
+    },
+    "v^\u03b3_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 5.210921713815161e-16
+    },
+    "v^\u03b3_h (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 3.3001757216952423e-15
+    },
+    "v^\u03b3_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 6.957565719463374e-16
+    },
+    "v^\u03b3_i (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 5.2741512757292125e-15
+    },
+    "v^\u03bc_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 3.9885436821219365e-15
+    },
+    "v^\u03bc_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 1.979697303060158e-15
+    },
+    "v^\u03bd_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 5.945729533493183e-16
+    },
+    "v^\u03bd_h (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 3.550849614865577e-15
+    },
+    "v^\u03bd_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 8.993806005488959e-16
+    },
+    "v^\u03bd_i (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 4.3362712903554705e-15
+    },
+    "\u2202_h\u2202_i\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 6.22356946908628e-16
+    },
+    "\u2202_h\u2202_k\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 5.948536975793849e-16
+    },
+    "v^\u03b3_h v^\u03b3_i": {
+     "vanishes": false,
+     "relative_residual": 6.683628246076851e-16
+    },
+    "v^\u03b3_h v^\u03b3_k": {
+     "vanishes": false,
+     "relative_residual": 7.028654397057746e-16
+    },
+    "v^\u03b3_h v^\u03bd_i": {
+     "vanishes": false,
+     "relative_residual": 9.87100550562914e-16
+    },
+    "v^\u03b3_h v^\u03bd_k": {
+     "vanishes": false,
+     "relative_residual": 5.692498582465245e-16
+    },
+    "v^\u03b3_i v^\u03bd_h": {
+     "vanishes": false,
+     "relative_residual": 5.4545805832976625e-16
+    },
+    "\u2202_h\u2202_i\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 1.0891393091251776e-15
+    },
+    "\u2202_h\u2202_k\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 6.286113395238984e-16
+    },
+    "v^\u03bd_h v^\u03bd_i": {
+     "vanishes": false,
+     "relative_residual": 1.0134532257075455e-15
+    },
+    "v^\u03bd_h v^\u03bd_k": {
+     "vanishes": false,
+     "relative_residual": 6.088380235369113e-16
+    }
+   }
+  },
+  "3D n = 7": {
+   "models": [
+    "PHU_K1"
+   ],
+   "worst_relative_residual": 2.0403027708449736e-14,
+   "vanishing_blocks": [],
+   "blocks": {
+    "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 5.990633152724558e-16
+    },
+    "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 3.58961677468334e-15
+    },
+    "(\u03b5^\u03bb \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 2.0403027708449736e-14
+    },
+    "(\u03b5^\u03bc \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 4.129466123728893e-15
+    },
+    "v^\u03b3_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 6.466446012933089e-16
+    },
+    "v^\u03b3_h (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 3.5103450101018085e-15
+    },
+    "v^\u03b3_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 6.669724655934251e-16
+    },
+    "v^\u03b3_i (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 2.9473662832795317e-15
+    },
+    "v^\u03bc_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 2.6267484052930865e-15
+    },
+    "v^\u03bc_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 2.4708594438202133e-15
+    },
+    "v^\u03bd_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 7.873594137983237e-16
+    },
+    "v^\u03bd_h (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 4.514895396668426e-15
+    },
+    "v^\u03bd_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 1.2499576186792263e-15
+    },
+    "v^\u03bd_i (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 3.340324871692026e-15
+    },
+    "\u2202_h\u2202_i\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 1.0099587879532808e-15
+    },
+    "\u2202_h\u2202_k\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 6.997061891886735e-16
+    },
+    "v^\u03b3_h v^\u03b3_i": {
+     "vanishes": false,
+     "relative_residual": 8.872126205921173e-16
+    },
+    "v^\u03b3_h v^\u03b3_k": {
+     "vanishes": false,
+     "relative_residual": 7.71050490769774e-16
+    },
+    "v^\u03b3_h v^\u03bd_i": {
+     "vanishes": false,
+     "relative_residual": 1.6374285417221231e-15
+    },
+    "v^\u03b3_h v^\u03bd_k": {
+     "vanishes": false,
+     "relative_residual": 4.949090570551756e-16
+    },
+    "v^\u03b3_i v^\u03bd_h": {
+     "vanishes": false,
+     "relative_residual": 7.896658106946431e-16
+    },
+    "\u2202_h\u2202_i\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 1.0611408880663287e-15
+    },
+    "\u2202_h\u2202_k\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 5.784901153860002e-16
+    },
+    "v^\u03bd_h v^\u03bd_i": {
+     "vanishes": false,
+     "relative_residual": 1.2337789755709411e-15
+    },
+    "v^\u03bd_h v^\u03bd_k": {
+     "vanishes": false,
+     "relative_residual": 7.902198254643767e-16
+    }
+   }
+  },
+  "2D n = 4": {
+   "models": [
+    "PHU_M5",
+    "PHU_M6",
+    "PHU_M7"
+   ],
+   "worst_relative_residual": 4.363032243721377e-15,
+   "vanishing_blocks": [
+    "(\u03b5^\u03bb \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)",
+    "(\u03b5^\u03bc \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)"
+   ],
+   "blocks": {
+    "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 6.93346369785102e-16
+    },
+    "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 2.3009103658156976e-15
+    },
+    "(\u03b5^\u03bb \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": true,
+     "ratio": 3.1201661647207283e-16,
+     "form_norm_over_scale": 2.691995431351049e-17
+    },
+    "(\u03b5^\u03bc \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": true,
+     "ratio": 5.849055330593694e-16,
+     "form_norm_over_scale": 3.152718166381899e-17
+    },
+    "v^\u03b3_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 7.632160132706166e-16
+    },
+    "v^\u03b3_h (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 3.4123658134869694e-15
+    },
+    "v^\u03b3_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 7.067311214355478e-16
+    },
+    "v^\u03b3_i (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 3.8373578526116314e-15
+    },
+    "v^\u03bc_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 3.8805476684809094e-15
+    },
+    "v^\u03bc_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 2.0979860867693293e-15
+    },
+    "v^\u03bd_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 7.424985779940574e-16
+    },
+    "v^\u03bd_h (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 4.018506680712093e-15
+    },
+    "v^\u03bd_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 1.1680469942236462e-15
+    },
+    "v^\u03bd_i (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 4.363032243721377e-15
+    },
+    "\u2202_h\u2202_i\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 7.896117353039385e-16
+    },
+    "\u2202_h\u2202_k\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 7.472100480422428e-16
+    },
+    "v^\u03b3_h v^\u03b3_i": {
+     "vanishes": false,
+     "relative_residual": 9.02153574268463e-16
+    },
+    "v^\u03b3_h v^\u03b3_k": {
+     "vanishes": false,
+     "relative_residual": 6.508017310558921e-16
+    },
+    "v^\u03b3_h v^\u03bd_i": {
+     "vanishes": false,
+     "relative_residual": 1.0916269294987638e-15
+    },
+    "v^\u03b3_h v^\u03bd_k": {
+     "vanishes": false,
+     "relative_residual": 6.975921216407124e-16
+    },
+    "v^\u03b3_i v^\u03bd_h": {
+     "vanishes": false,
+     "relative_residual": 8.886346622831677e-16
+    },
+    "\u2202_h\u2202_i\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 1.079310106595267e-15
+    },
+    "\u2202_h\u2202_k\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 6.609059171197764e-16
+    },
+    "v^\u03bd_h v^\u03bd_i": {
+     "vanishes": false,
+     "relative_residual": 1.0758351103781884e-15
+    },
+    "v^\u03bd_h v^\u03bd_k": {
+     "vanishes": false,
+     "relative_residual": 6.491181781951966e-16
+    }
+   }
+  },
+  "2D n = 5": {
+   "models": [
+    "PHU_F1",
+    "PHU_F2",
+    "PHU_D3"
+   ],
+   "worst_relative_residual": 5.0926071805507025e-15,
+   "vanishing_blocks": [
+    "(\u03b5^\u03bb \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)",
+    "(\u03b5^\u03bc \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)"
+   ],
+   "blocks": {
+    "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 5.451797569093274e-16
+    },
+    "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 2.3874080478095887e-15
+    },
+    "(\u03b5^\u03bb \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": true,
+     "ratio": 4.838996522911003e-16,
+     "form_norm_over_scale": 6.425603036362595e-17
+    },
+    "(\u03b5^\u03bc \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": true,
+     "ratio": 3.1086462893179087e-16,
+     "form_norm_over_scale": 3.6892885955791556e-17
+    },
+    "v^\u03b3_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 7.113028413727303e-16
+    },
+    "v^\u03b3_h (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 3.273579398661604e-15
+    },
+    "v^\u03b3_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 6.275986963013203e-16
+    },
+    "v^\u03b3_i (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 3.7225293814155725e-15
+    },
+    "v^\u03bc_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 2.5763209722586502e-15
+    },
+    "v^\u03bc_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 1.7122614443256354e-15
+    },
+    "v^\u03bd_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 5.540132249310799e-16
+    },
+    "v^\u03bd_h (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 5.0926071805507025e-15
+    },
+    "v^\u03bd_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 1.4730158902703422e-15
+    },
+    "v^\u03bd_i (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 4.285678738790874e-15
+    },
+    "\u2202_h\u2202_i\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 6.146176787313877e-16
+    },
+    "\u2202_h\u2202_k\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 3.2568516382389867e-16
+    },
+    "v^\u03b3_h v^\u03b3_i": {
+     "vanishes": false,
+     "relative_residual": 9.971394725260458e-16
+    },
+    "v^\u03b3_h v^\u03b3_k": {
+     "vanishes": false,
+     "relative_residual": 7.994522182985321e-16
+    },
+    "v^\u03b3_h v^\u03bd_i": {
+     "vanishes": false,
+     "relative_residual": 8.755490076998195e-16
+    },
+    "v^\u03b3_h v^\u03bd_k": {
+     "vanishes": false,
+     "relative_residual": 3.4172533376144133e-16
+    },
+    "v^\u03b3_i v^\u03bd_h": {
+     "vanishes": false,
+     "relative_residual": 7.80684876603593e-16
+    },
+    "\u2202_h\u2202_i\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 1.6104509459794203e-15
+    },
+    "\u2202_h\u2202_k\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 3.7166718980748924e-16
+    },
+    "v^\u03bd_h v^\u03bd_i": {
+     "vanishes": false,
+     "relative_residual": 1.3054721806941016e-15
+    },
+    "v^\u03bd_h v^\u03bd_k": {
+     "vanishes": false,
+     "relative_residual": 5.07734681550211e-16
+    }
+   }
+  },
+  "2D n = 6": {
+   "models": [
+    "PHU_S1",
+    "PHU_S2",
+    "PHU_S3"
+   ],
+   "worst_relative_residual": 4.511483313890088e-15,
+   "vanishing_blocks": [
+    "(\u03b5^\u03bb \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)",
+    "(\u03b5^\u03bc \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)"
+   ],
+   "blocks": {
+    "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 6.040621019890133e-16
+    },
+    "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 3.1960004244021844e-15
+    },
+    "(\u03b5^\u03bb \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": true,
+     "ratio": 1.4307357167109272e-16,
+     "form_norm_over_scale": 2.102102904451893e-17
+    },
+    "(\u03b5^\u03bc \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": true,
+     "ratio": 3.177247393957631e-16,
+     "form_norm_over_scale": 1.0589640218221145e-16
+    },
+    "v^\u03b3_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 6.930593767252027e-16
+    },
+    "v^\u03b3_h (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 3.4286493269357277e-15
+    },
+    "v^\u03b3_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 9.563231246094477e-16
+    },
+    "v^\u03b3_i (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 3.0378837979572775e-15
+    },
+    "v^\u03bc_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 2.6365718086604513e-15
+    },
+    "v^\u03bc_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 2.4928777329741066e-15
+    },
+    "v^\u03bd_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 1.159841695787856e-15
+    },
+    "v^\u03bd_h (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 3.2540439145288264e-15
+    },
+    "v^\u03bd_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 9.959313264899068e-16
+    },
+    "v^\u03bd_i (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 4.511483313890088e-15
+    },
+    "\u2202_h\u2202_i\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 9.77951969937077e-16
+    },
+    "\u2202_h\u2202_k\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 6.61227369134221e-16
+    },
+    "v^\u03b3_h v^\u03b3_i": {
+     "vanishes": false,
+     "relative_residual": 7.302280711332083e-16
+    },
+    "v^\u03b3_h v^\u03b3_k": {
+     "vanishes": false,
+     "relative_residual": 6.982813286292804e-16
+    },
+    "v^\u03b3_h v^\u03bd_i": {
+     "vanishes": false,
+     "relative_residual": 1.3591594741844705e-15
+    },
+    "v^\u03b3_h v^\u03bd_k": {
+     "vanishes": false,
+     "relative_residual": 5.312167441342697e-16
+    },
+    "v^\u03b3_i v^\u03bd_h": {
+     "vanishes": false,
+     "relative_residual": 7.791210454757421e-16
+    },
+    "\u2202_h\u2202_i\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 9.190763870922843e-16
+    },
+    "\u2202_h\u2202_k\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 6.077796618583896e-16
+    },
+    "v^\u03bd_h v^\u03bd_i": {
+     "vanishes": false,
+     "relative_residual": 8.192563161813142e-16
+    },
+    "v^\u03bd_h v^\u03bd_k": {
+     "vanishes": false,
+     "relative_residual": 7.745379514901912e-16
+    }
+   }
+  }
+ },
+ "n_specific": {
+  "n = 4 form of (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) on 3D n = 6": {
+   "vanishes": false,
+   "relative_residual": 0.01042194049796055
+  },
+  "n = 4 form of (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd) on 3D n = 6": {
+   "vanishes": false,
+   "relative_residual": 2.3054434695326056
+  },
+  "n = 4 form of (\u03b5^\u03bb \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd) on 3D n = 6": {
+   "vanishes": false,
+   "relative_residual": 20.00503271486951
+  },
+  "n = 4 form of (\u03b5^\u03bc \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd) on 3D n = 6": {
+   "vanishes": false,
+   "relative_residual": 1.5378791732914427
+  },
+  "n = 5 form of (\u03b5^\u03bb \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd) on 3D n = 6": {
+   "vanishes": false,
+   "relative_residual": 8.741534062468688
+  }
+ }
+}

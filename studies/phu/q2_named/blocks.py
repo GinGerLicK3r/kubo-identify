@@ -79,7 +79,15 @@ def raw_blocks():
             for fi in _expand(*vi):
                 for fj in _expand(*vj):
                     M = tuple(sorted((fi, fj)))
-                    out[M].append((Fraction(sign, 4)*c, word, col.part.lower(), tuple(BAND[b] for b in col.bands)))
+                    w, bands = word, tuple(BAND[b] for b in col.bands)
+                    if 'la' in monomial_bands(M) and 'mu' not in monomial_bands(M):
+                        # λ and μ are dummy summed bands of the same double sum: rename so that the monomial's summed band
+                        # is μ (ε^ν w^λ and ε^ν w^μ are the same monomial after renaming; their coefficients add)
+                        sw = dict(mu='la', la='mu')
+                        M = tuple(sorted((x[0], sw.get(x[1], x[1]), *x[2:]) if x[0] in ('d', 'w') else x for x in M))
+                        w = tuple((sw.get(b, b), l) for b, l in word)
+                        bands = tuple(sw.get(b, b) for b in bands)
+                    out[M].append((Fraction(sign, 4)*c, w, col.part.lower(), bands))
     return out
 
 
