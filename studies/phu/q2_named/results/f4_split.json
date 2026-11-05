@@ -1,0 +1,88 @@
+{
+ "models": [
+  "PHU_M5",
+  "PHU_M12",
+  "PHU_F1",
+  "PHU_F3",
+  "PHU_F4",
+  "PHU_S1",
+  "PHU_S2",
+  "PHU_S6"
+ ],
+ "terms": {
+  "\u2202_h\u2202_k\u03a9^{\u03bd\u03b3}_{ij}": {
+   "min": 1.047202460905297e-15,
+   "max": 4.667587521572992e-13,
+   "unchanged": true
+  },
+  "g^\u03bd_{hi} \u03a9^{\u03bd\u03b3}_{jk}": {
+   "min": 1.5517300309778488e-15,
+   "max": 1.0913246001290381e-14,
+   "unchanged": true
+  },
+  "\u03a9^\u03bd_{hi} g^{\u03bd\u03b3}_{jk}": {
+   "min": 1.2848543326344526e-15,
+   "max": 1.2405623076895496e-14,
+   "unchanged": true
+  },
+  "g^\u03b3_{hi} \u03a9^{\u03bd\u03b3}_{jk}": {
+   "min": 0.21421072135385652,
+   "max": 419.81349949309777,
+   "unchanged": false
+  },
+  "g^\u03b3_{hk} \u03a9^{\u03bd\u03b3}_{ij}": {
+   "min": 0.2142107213538565,
+   "max": 386.59907133264846,
+   "unchanged": false
+  },
+  "\u03a9^\u03b3_{hi} g^{\u03bd\u03b3}_{jk}": {
+   "min": 0.1725262916860883,
+   "max": 698.1665423229582,
+   "unchanged": false
+  },
+  "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\u2202_hTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]": {
+   "min": 2.0108981447978427,
+   "max": 205.59392065931118,
+   "unchanged": false
+  },
+  "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\u2202_iTr[e^{\u03bd\u03b3}_j e^{\u03b3\u03c3}_h e^{\u03c3\u03bd}_k]]": {
+   "min": 0.7542514842570569,
+   "max": 92.12910273642471,
+   "unchanged": false
+  },
+  "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_h \u2202_j e^{\u03c3\u03bd}_k]]": {
+   "min": 1.1880593205253718,
+   "max": 116.66191650385254,
+   "unchanged": false
+  },
+  "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03b3}_i \u2202_k e^{\u03b3\u03bd}_j]]": {
+   "min": 1.0838052872722121,
+   "max": 134.78676681286132,
+   "unchanged": false
+  },
+  "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03b3}_k \u2202_i e^{\u03b3\u03bd}_j]]": {
+   "min": 2.6134027186048394,
+   "max": 445.09100424396337,
+   "unchanged": false
+  },
+  "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} g^{\u03bd\u03c3}_{hk} \u03a9^{\u03b3\u03c3}_{ij}": {
+   "min": 1.0916187326788203,
+   "max": 835.4884522940796,
+   "unchanged": false
+  },
+  "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_h e^{\u03c3\u03c4}_j e^{\u03c4\u03bd}_k]]": {
+   "min": 1.5638979332429184,
+   "max": 104.88049443022531,
+   "unchanged": false
+  },
+  "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03b3}_i e^{\u03b3\u03c4}_j e^{\u03c4\u03bd}_k]]": {
+   "min": 1.7477741419206494,
+   "max": 76.40297602206022,
+   "unchanged": false
+  }
+ },
+ "energy_free_part": {
+  "min": 0.11297785663668612,
+  "max": 85.14701126016095
+ }
+}

@@ -1,0 +1,38 @@
+[01:09:05 +0 s, peak 0.0 GB] blocks with plain derivatives of g or Ω: ['(ε^γ − ε^ν) (ε^γ − ε^ν)', 'v^γ_h (ε^γ − ε^ν)', 'v^γ_i (ε^γ − ε^ν)', 'v^ν_h (ε^γ − ε^ν)', 'v^ν_i (ε^γ − ε^ν)']
+[01:15:34 +389 s, peak 2.3 GB]   (ε^γ − ε^ν) (ε^γ − ε^ν) F=nu,ga L=ijhk: 1441 columns (243 zero) -> kept 118; rows 5056; span residual 3.8e-15; 15 terms; rational residual 9.0e-16 ACCEPTED  [389 s]
+[01:15:34 +389 s, peak 2.3 GB]          3/8  ∂_hΓ̃^{νγ}_{i,jk}
+[01:15:34 +389 s, peak 2.3 GB]         -3/8  ∂_iΓ̃^{νγ}_{h,jk}
+[01:15:34 +389 s, peak 2.3 GB]         -1/4  g^ν_{hi} Ω^{νγ}_{jk}
+[01:15:34 +389 s, peak 2.3 GB]         -1/4  Ω^ν_{hi} g^{νγ}_{jk}
+[01:15:34 +389 s, peak 2.3 GB]          1/4  g^γ_{hi} Ω^{νγ}_{jk}
+[01:15:34 +389 s, peak 2.3 GB]          1/4  g^γ_{hk} Ω^{νγ}_{ij}
+[01:15:34 +389 s, peak 2.3 GB]         -3/4  Ω^γ_{hi} g^{νγ}_{jk}
+[01:15:34 +389 s, peak 2.3 GB]          1/2  Σ_{σ∉{ν,γ}} Re[∂_hTr[e^{νγ}_i e^{γσ}_j e^{σν}_k]]
+[01:15:34 +389 s, peak 2.3 GB]         -1/2  Σ_{σ∉{ν,γ}} Re[∂_iTr[e^{νγ}_j e^{γσ}_h e^{σν}_k]]
+[01:15:34 +389 s, peak 2.3 GB]         -1/2  Σ_{σ∉{ν,γ}} Re[Tr[e^{νγ}_i e^{γσ}_h ∂_j e^{σν}_k]]
+[01:15:34 +389 s, peak 2.3 GB]         -1/2  Σ_{σ∉{ν,γ}} Re[Tr[e^{νσ}_h e^{σγ}_i ∂_k e^{γν}_j]]
+[01:15:34 +389 s, peak 2.3 GB]          1/2  Σ_{σ∉{ν,γ}} Re[Tr[e^{νσ}_h e^{σγ}_k ∂_i e^{γν}_j]]
+[01:15:34 +389 s, peak 2.3 GB]         -1/4  Σ_{σ∉{ν,γ}} g^{νσ}_{hk} Ω^{γσ}_{ij}
+[01:15:34 +389 s, peak 2.3 GB]         -1/2  Σ_{σ,τ∉{ν,γ}} Im[Tr[e^{νγ}_i e^{γσ}_h e^{στ}_j e^{τν}_k]]
+[01:15:34 +389 s, peak 2.3 GB]          1/2  Σ_{σ,τ∉{ν,γ}} Im[Tr[e^{νσ}_h e^{σγ}_i e^{γτ}_j e^{τν}_k]]
+[01:15:38 +393 s, peak 2.3 GB]   v^γ_h (ε^γ − ε^ν) F=nu,ga L=ijk: 131 columns (22 zero) -> kept 18; rows 2560; span residual 1.9e-15; 3 terms; rational residual 7.5e-16 ACCEPTED  [4 s]
+[01:15:38 +393 s, peak 2.3 GB]         -3/4  Γ̃^{νγ}_{i,jk}
+[01:15:38 +393 s, peak 2.3 GB]          1/4  ∂_iΩ^{νγ}_{jk}
+[01:15:38 +393 s, peak 2.3 GB]           -1  Σ_{σ∉{ν,γ}} Re[Tr[e^{νγ}_i e^{γσ}_j e^{σν}_k]]
+[01:15:41 +396 s, peak 2.3 GB]   v^γ_i (ε^γ − ε^ν) F=nu,ga L=jhk: 88 columns (13 zero) -> kept 24; rows 2560; span residual 2.1e-15; 5 terms; rational residual 1.1e-15 ACCEPTED  [3 s]
+[01:15:41 +396 s, peak 2.3 GB]          1/2  Γ̃^{νγ}_{h,jk}
+[01:15:41 +396 s, peak 2.3 GB]          1/4  T^{νγ}_{hjk}
+[01:15:41 +396 s, peak 2.3 GB]        -1/12  Im[𝒯^{νγ}_{h,jk}]
+[01:15:41 +396 s, peak 2.3 GB]          1/2  Σ_{σ∉{ν,γ}} Re[Tr[e^{νγ}_h e^{γσ}_j e^{σν}_k]]
+[01:15:41 +396 s, peak 2.3 GB]         -1/4  Σ_{σ∉{ν,γ}} Re[Tr[e^{νγ}_j e^{γσ}_h e^{σν}_k]]
+[01:15:45 +401 s, peak 2.3 GB]   v^ν_h (ε^γ − ε^ν) F=nu,ga L=ijk: 131 columns (22 zero) -> kept 18; rows 2560; span residual 2.2e-15; 4 terms; rational residual 8.3e-16 ACCEPTED  [5 s]
+[01:15:45 +401 s, peak 2.3 GB]         -3/4  Γ̃^{νγ}_{i,jk}
+[01:15:45 +401 s, peak 2.3 GB]          1/4  ∂_iΩ^{νγ}_{jk}
+[01:15:45 +401 s, peak 2.3 GB]          1/2  Im[𝒯^{νγ}_{i,jk}]
+[01:15:45 +401 s, peak 2.3 GB]           -1  Σ_{σ∉{ν,γ}} Re[Tr[e^{νγ}_i e^{γσ}_j e^{σν}_k]]
+[01:15:48 +403 s, peak 2.3 GB]   v^ν_i (ε^γ − ε^ν) F=nu,ga L=jhk: 88 columns (13 zero) -> kept 24; rows 2560; span residual 1.9e-15; 5 terms; rational residual 8.1e-16 ACCEPTED  [3 s]
+[01:15:48 +403 s, peak 2.3 GB]            1  Γ̃^{νγ}_{h,jk}
+[01:15:48 +403 s, peak 2.3 GB]         -1/4  T^{νγ}_{hjk}
+[01:15:48 +403 s, peak 2.3 GB]         1/12  Im[𝒯^{νγ}_{h,jk}]
+[01:15:48 +403 s, peak 2.3 GB]          1/2  Σ_{σ∉{ν,γ}} Re[Tr[e^{νγ}_h e^{γσ}_j e^{σν}_k]]
+[01:15:48 +403 s, peak 2.3 GB]         -1/4  Σ_{σ∉{ν,γ}} Re[Tr[e^{νγ}_j e^{γσ}_h e^{σν}_k]]

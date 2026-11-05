@@ -1,0 +1,1240 @@
+{
+ "d": 2,
+ "n": 2,
+ "models": [
+  "PHU_T1",
+  "PHU_T2",
+  "PHU_T3",
+  "PHU_T4"
+ ],
+ "blocks": [
+  {
+   "block": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+   "monomial": [
+    [
+     "w",
+     "ga"
+    ],
+    [
+     "w",
+     "ga"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga"
+   ],
+   "letters": "ijhk",
+   "stabilizer": 4,
+   "mu_la_symmetrized": false,
+   "cap": 2,
+   "columns": 233,
+   "columns_by_item": {
+    "1": 38,
+    "2": 118,
+    "3": 25,
+    "5": 52
+   },
+   "zero": 119,
+   "kept": 4,
+   "kept_by_item": {
+    "1": 4,
+    "2": 0,
+    "3": 0,
+    "5": 0
+   },
+   "rows": 2560,
+   "gap": [
+    0.34894640288854245,
+    7.416640841116163e-16,
+    2.1655328490188666,
+    1.253238871325185e-15,
+    0
+   ],
+   "target_norm": 22.74500797423715,
+   "span_residual": 9.444376281117534e-16,
+   "float_residual": 7.575259051406904e-16,
+   "rational_residual": 7.365714806568077e-16,
+   "accepted": true,
+   "largest_dropped_coefficient": 6.72048196626406e-17,
+   "worst_rounding": 4.996003610813204e-16,
+   "n_terms": 3,
+   "terms_by_item": {
+    "1": 3,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+   },
+   "terms": [
+    {
+     "fraction": "1/6",
+     "float": 0.16666666666666657,
+     "item": 1,
+     "index": 4,
+     "column": "\u2202_h\u2202_i\u03a9^\u03bd_{jk}"
+    },
+    {
+     "fraction": "1/4",
+     "float": 0.2500000000000005,
+     "item": 1,
+     "index": 11,
+     "column": "\u2202_iT^\u03bd_{hjk}"
+    },
+    {
+     "fraction": "-1/8",
+     "float": -0.1250000000000002,
+     "item": 1,
+     "index": 17,
+     "column": "\u039b\u0303^\u03bd_{i,hjk}"
+    }
+   ],
+   "kept_columns": [
+    "\u2202_h\u2202_ig^\u03bd_{jk}",
+    "\u2202_h\u2202_i\u03a9^\u03bd_{jk}",
+    "\u2202_iT^\u03bd_{hjk}",
+    "\u039b\u0303^\u03bd_{i,hjk}"
+   ],
+   "seconds": 1.1948189735412598
+  },
+  {
+   "block": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)",
+   "absent": true,
+   "terms": []
+  },
+  {
+   "block": "(\u03b5^\u03bb \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)",
+   "absent": true,
+   "terms": []
+  },
+  {
+   "block": "(\u03b5^\u03bc \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)",
+   "absent": true,
+   "terms": []
+  },
+  {
+   "block": "v^\u03b3_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+   "monomial": [
+    [
+     "d",
+     "ga",
+     "('h',)"
+    ],
+    [
+     "w",
+     "ga"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga"
+   ],
+   "letters": "ijk",
+   "stabilizer": 2,
+   "mu_la_symmetrized": false,
+   "cap": 2,
+   "columns": 27,
+   "columns_by_item": {
+    "1": 14,
+    "2": 6,
+    "3": 7
+   },
+   "zero": 12,
+   "kept": 2,
+   "kept_by_item": {
+    "1": 2,
+    "2": 0,
+    "3": 0
+   },
+   "rows": 2560,
+   "gap": [
+    0.9999999937258441,
+    7.461979839905057e-20,
+    2.4494896966777437,
+    2.4411876782020583e-16,
+    0
+   ],
+   "target_norm": 7.7555402053573586,
+   "span_residual": 5.951236979658176e-16,
+   "float_residual": 5.015753917975629e-16,
+   "rational_residual": 3.331725220983926e-16,
+   "accepted": true,
+   "largest_dropped_coefficient": 1.543360197020282e-17,
+   "worst_rounding": 1.1102230246251565e-16,
+   "n_terms": 1,
+   "terms_by_item": {
+    "1": 1,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+   },
+   "terms": [
+    {
+     "fraction": "-1/2",
+     "float": -0.5000000000000001,
+     "item": 1,
+     "index": 3,
+     "column": "\u2202_i\u03a9^\u03bd_{jk}"
+    }
+   ],
+   "kept_columns": [
+    "\u2202_ig^\u03bd_{jk}",
+    "\u2202_i\u03a9^\u03bd_{jk}"
+   ],
+   "seconds": 0.058191776275634766
+  },
+  {
+   "block": "v^\u03b3_h (\u03b5^\u03bc \u2212 \u03b5^\u03bd)",
+   "absent": true,
+   "terms": []
+  },
+  {
+   "block": "v^\u03b3_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+   "monomial": [
+    [
+     "d",
+     "ga",
+     "('i',)"
+    ],
+    [
+     "w",
+     "ga"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga"
+   ],
+   "letters": "jhk",
+   "stabilizer": 2,
+   "mu_la_symmetrized": false,
+   "cap": 2,
+   "columns": 25,
+   "columns_by_item": {
+    "1": 12,
+    "2": 6,
+    "3": 7
+   },
+   "zero": 9,
+   "kept": 4,
+   "kept_by_item": {
+    "1": 4,
+    "2": 0,
+    "3": 0
+   },
+   "rows": 2560,
+   "gap": [
+    0.2797913181717644,
+    2.930178591211216e-16,
+    0.3697949664441957,
+    7.510566675584631e-16,
+    0
+   ],
+   "target_norm": 6.0450768863728905,
+   "span_residual": 5.021269904347144e-16,
+   "float_residual": 4.212938379860633e-16,
+   "rational_residual": 4.597067277403558e-16,
+   "accepted": true,
+   "largest_dropped_coefficient": 2.0919259527705072e-17,
+   "worst_rounding": 2.220446049250313e-16,
+   "n_terms": 2,
+   "terms_by_item": {
+    "1": 2,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+   },
+   "terms": [
+    {
+     "fraction": "1/6",
+     "float": 0.16666666666666663,
+     "item": 1,
+     "index": 2,
+     "column": "\u2202_h\u03a9^\u03bd_{jk}"
+    },
+    {
+     "fraction": "1/4",
+     "float": 0.2500000000000002,
+     "item": 1,
+     "index": 5,
+     "column": "T^\u03bd_{hjk}"
+    }
+   ],
+   "kept_columns": [
+    "\u2202_hg^\u03bd_{jk}",
+    "\u2202_jg^\u03bd_{hk}",
+    "\u2202_h\u03a9^\u03bd_{jk}",
+    "T^\u03bd_{hjk}"
+   ],
+   "seconds": 0.0625
+  },
+  {
+   "block": "v^\u03b3_i (\u03b5^\u03bc \u2212 \u03b5^\u03bd)",
+   "absent": true,
+   "terms": []
+  },
+  {
+   "block": "v^\u03bc_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+   "absent": true,
+   "terms": []
+  },
+  {
+   "block": "v^\u03bc_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+   "absent": true,
+   "terms": []
+  },
+  {
+   "block": "v^\u03bd_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+   "monomial": [
+    [
+     "d",
+     "nu",
+     "('h',)"
+    ],
+    [
+     "w",
+     "ga"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga"
+   ],
+   "letters": "ijk",
+   "stabilizer": 2,
+   "mu_la_symmetrized": false,
+   "cap": 2,
+   "columns": 27,
+   "columns_by_item": {
+    "1": 14,
+    "2": 6,
+    "3": 7
+   },
+   "zero": 12,
+   "kept": 2,
+   "kept_by_item": {
+    "1": 2,
+    "2": 0,
+    "3": 0
+   },
+   "rows": 2560,
+   "gap": [
+    0.9893162183734864,
+    2.8986877455055196e-16,
+    2.378385806344515,
+    7.930763756367334e-16,
+    0
+   ],
+   "target_norm": 8.203060428732849,
+   "span_residual": 7.084642851187784e-16,
+   "float_residual": 2.922165885969165e-16,
+   "rational_residual": 2.0409617561856344e-16,
+   "accepted": true,
+   "largest_dropped_coefficient": 0.0,
+   "worst_rounding": 1.1102230246251565e-16,
+   "n_terms": 1,
+   "terms_by_item": {
+    "1": 1,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+   },
+   "terms": [
+    {
+     "fraction": "-1/2",
+     "float": -0.5000000000000001,
+     "item": 1,
+     "index": 3,
+     "column": "\u2202_i\u03a9^\u03bd_{jk}"
+    }
+   ],
+   "kept_columns": [
+    "\u2202_ig^\u03bd_{jk}",
+    "\u2202_i\u03a9^\u03bd_{jk}"
+   ],
+   "seconds": 0.06402301788330078
+  },
+  {
+   "block": "v^\u03bd_h (\u03b5^\u03bc \u2212 \u03b5^\u03bd)",
+   "absent": true,
+   "terms": []
+  },
+  {
+   "block": "v^\u03bd_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+   "monomial": [
+    [
+     "d",
+     "nu",
+     "('i',)"
+    ],
+    [
+     "w",
+     "ga"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga"
+   ],
+   "letters": "jhk",
+   "stabilizer": 2,
+   "mu_la_symmetrized": false,
+   "cap": 2,
+   "columns": 25,
+   "columns_by_item": {
+    "1": 12,
+    "2": 6,
+    "3": 7
+   },
+   "zero": 9,
+   "kept": 4,
+   "kept_by_item": {
+    "1": 4,
+    "2": 0,
+    "3": 0
+   },
+   "rows": 2560,
+   "gap": [
+    0.3084848831941378,
+    1.5217916562327732e-16,
+    0.3963192364766878,
+    5.565009512031488e-16,
+    0
+   ],
+   "target_norm": 9.718877590475573,
+   "span_residual": 1.711568290184108e-15,
+   "float_residual": 8.478946155465117e-16,
+   "rational_residual": 4.619013237597866e-16,
+   "accepted": true,
+   "largest_dropped_coefficient": 1.7942969054677662e-16,
+   "worst_rounding": 2.7755575615628914e-16,
+   "n_terms": 2,
+   "terms_by_item": {
+    "1": 2,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+   },
+   "terms": [
+    {
+     "fraction": "1/3",
+     "float": 0.33333333333333304,
+     "item": 1,
+     "index": 2,
+     "column": "\u2202_h\u03a9^\u03bd_{jk}"
+    },
+    {
+     "fraction": "-1/4",
+     "float": -0.25000000000000006,
+     "item": 1,
+     "index": 5,
+     "column": "T^\u03bd_{hjk}"
+    }
+   ],
+   "kept_columns": [
+    "\u2202_hg^\u03bd_{jk}",
+    "\u2202_jg^\u03bd_{hk}",
+    "\u2202_h\u03a9^\u03bd_{jk}",
+    "T^\u03bd_{hjk}"
+   ],
+   "seconds": 0.061480045318603516
+  },
+  {
+   "block": "v^\u03bd_i (\u03b5^\u03bc \u2212 \u03b5^\u03bd)",
+   "absent": true,
+   "terms": []
+  },
+  {
+   "block": "\u2202_h\u2202_i\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+   "monomial": [
+    [
+     "d",
+     "ga",
+     "('h', 'i')"
+    ],
+    [
+     "w",
+     "ga"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga"
+   ],
+   "letters": "jk",
+   "stabilizer": 1,
+   "mu_la_symmetrized": false,
+   "cap": 2,
+   "columns": 6,
+   "columns_by_item": {
+    "1": 4,
+    "2": 2
+   },
+   "zero": 0,
+   "kept": 2,
+   "kept_by_item": {
+    "1": 2,
+    "2": 0
+   },
+   "rows": 2048,
+   "gap": [
+    0.9999999999999998,
+    0.0,
+    1.7320508075688767,
+    4.283315033334138e-16,
+    0
+   ],
+   "target_norm": 0.9175407610476826,
+   "span_residual": 6.0281845639810645e-16,
+   "float_residual": 3.4319669049516783e-16,
+   "rational_residual": 3.9935550137330134e-16,
+   "accepted": true,
+   "largest_dropped_coefficient": 1.4693322102188183e-18,
+   "worst_rounding": 2.7755575615628914e-17,
+   "n_terms": 1,
+   "terms_by_item": {
+    "1": 1,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+   },
+   "terms": [
+    {
+     "fraction": "1/8",
+     "float": 0.12499999999999997,
+     "item": 1,
+     "index": 1,
+     "column": "\u03a9^\u03bd_{jk}"
+    }
+   ],
+   "kept_columns": [
+    "g^\u03bd_{jk}",
+    "\u03a9^\u03bd_{jk}"
+   ],
+   "seconds": 0.004801034927368164
+  },
+  {
+   "block": "\u2202_h\u2202_k\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+   "monomial": [
+    [
+     "d",
+     "ga",
+     "('h', 'k')"
+    ],
+    [
+     "w",
+     "ga"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga"
+   ],
+   "letters": "ij",
+   "stabilizer": 4,
+   "mu_la_symmetrized": false,
+   "cap": 2,
+   "columns": 6,
+   "columns_by_item": {
+    "1": 4,
+    "2": 2
+   },
+   "zero": 3,
+   "kept": 1,
+   "kept_by_item": {
+    "1": 1,
+    "2": 0
+   },
+   "rows": 2048,
+   "gap": [
+    1.0,
+    0.0,
+    1.7320508075688763,
+    4.278262938736026e-16,
+    0
+   ],
+   "target_norm": 5.505244566286096,
+   "span_residual": 4.0335598975621185e-16,
+   "float_residual": 4.0144476395770175e-16,
+   "rational_residual": 3.0027488385455864e-16,
+   "accepted": true,
+   "largest_dropped_coefficient": 0.0,
+   "worst_rounding": 1.1102230246251565e-16,
+   "n_terms": 1,
+   "terms_by_item": {
+    "1": 1,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+   },
+   "terms": [
+    {
+     "fraction": "3/4",
+     "float": 0.7500000000000001,
+     "item": 1,
+     "index": 1,
+     "column": "\u03a9^\u03bd_{ij}"
+    }
+   ],
+   "kept_columns": [
+    "\u03a9^\u03bd_{ij}"
+   ],
+   "seconds": 0.00698399543762207
+  },
+  {
+   "block": "v^\u03b3_h v^\u03b3_i",
+   "monomial": [
+    [
+     "d",
+     "ga",
+     "('h',)"
+    ],
+    [
+     "d",
+     "ga",
+     "('i',)"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga"
+   ],
+   "letters": "jk",
+   "stabilizer": 1,
+   "mu_la_symmetrized": false,
+   "cap": 2,
+   "columns": 6,
+   "columns_by_item": {
+    "1": 4,
+    "2": 2
+   },
+   "zero": 0,
+   "kept": 2,
+   "kept_by_item": {
+    "1": 2,
+    "2": 0
+   },
+   "rows": 2048,
+   "gap": [
+    0.9999999999999998,
+    0.0,
+    1.7320508075688767,
+    4.283315033334138e-16,
+    0
+   ],
+   "target_norm": 2.7526222831430474,
+   "span_residual": 4.550742102579901e-16,
+   "float_residual": 5.194324549132762e-16,
+   "rational_residual": 4.467697659866357e-16,
+   "accepted": true,
+   "largest_dropped_coefficient": 2.971809620244421e-18,
+   "worst_rounding": 5.551115123125783e-17,
+   "n_terms": 1,
+   "terms_by_item": {
+    "1": 1,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+   },
+   "terms": [
+    {
+     "fraction": "-3/8",
+     "float": -0.37500000000000006,
+     "item": 1,
+     "index": 1,
+     "column": "\u03a9^\u03bd_{jk}"
+    }
+   ],
+   "kept_columns": [
+    "g^\u03bd_{jk}",
+    "\u03a9^\u03bd_{jk}"
+   ],
+   "seconds": 0.00476384162902832
+  },
+  {
+   "block": "v^\u03b3_h v^\u03b3_k",
+   "monomial": [
+    [
+     "d",
+     "ga",
+     "('h',)"
+    ],
+    [
+     "d",
+     "ga",
+     "('k',)"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga"
+   ],
+   "letters": "ij",
+   "stabilizer": 4,
+   "mu_la_symmetrized": false,
+   "cap": 2,
+   "columns": 6,
+   "columns_by_item": {
+    "1": 4,
+    "2": 2
+   },
+   "zero": 3,
+   "kept": 1,
+   "kept_by_item": {
+    "1": 1,
+    "2": 0
+   },
+   "rows": 2048,
+   "gap": [
+    1.0,
+    0.0,
+    1.7320508075688763,
+    4.278262938736026e-16,
+    0
+   ],
+   "target_norm": 9.175407610476825,
+   "span_residual": 4.181186494430228e-16,
+   "float_residual": 2.4974131255540363e-16,
+   "rational_residual": 2.4974131255540363e-16,
+   "accepted": true,
+   "largest_dropped_coefficient": 0.0,
+   "worst_rounding": 0.0,
+   "n_terms": 1,
+   "terms_by_item": {
+    "1": 1,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+   },
+   "terms": [
+    {
+     "fraction": "-5/4",
+     "float": -1.25,
+     "item": 1,
+     "index": 1,
+     "column": "\u03a9^\u03bd_{ij}"
+    }
+   ],
+   "kept_columns": [
+    "\u03a9^\u03bd_{ij}"
+   ],
+   "seconds": 0.006905078887939453
+  },
+  {
+   "block": "v^\u03b3_h v^\u03bd_i",
+   "monomial": [
+    [
+     "d",
+     "ga",
+     "('h',)"
+    ],
+    [
+     "d",
+     "nu",
+     "('i',)"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga"
+   ],
+   "letters": "jk",
+   "stabilizer": 1,
+   "mu_la_symmetrized": false,
+   "cap": 2,
+   "columns": 6,
+   "columns_by_item": {
+    "1": 4,
+    "2": 2
+   },
+   "zero": 0,
+   "kept": 2,
+   "kept_by_item": {
+    "1": 2,
+    "2": 0
+   },
+   "rows": 2048,
+   "gap": [
+    0.9999999999999998,
+    0.0,
+    1.7320508075688767,
+    4.283315033334138e-16,
+    0
+   ],
+   "target_norm": 2.752622283143048,
+   "span_residual": 4.974346546485456e-16,
+   "float_residual": 5.806013362848522e-16,
+   "rational_residual": 4.1783552294797095e-16,
+   "accepted": true,
+   "largest_dropped_coefficient": 6.128480320599621e-19,
+   "worst_rounding": 1.1102230246251565e-16,
+   "n_terms": 1,
+   "terms_by_item": {
+    "1": 1,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+   },
+   "terms": [
+    {
+     "fraction": "-3/8",
+     "float": -0.3750000000000001,
+     "item": 1,
+     "index": 1,
+     "column": "\u03a9^\u03bd_{jk}"
+    }
+   ],
+   "kept_columns": [
+    "g^\u03bd_{jk}",
+    "\u03a9^\u03bd_{jk}"
+   ],
+   "seconds": 0.0047321319580078125
+  },
+  {
+   "block": "v^\u03b3_h v^\u03bd_k",
+   "monomial": [
+    [
+     "d",
+     "ga",
+     "('h',)"
+    ],
+    [
+     "d",
+     "nu",
+     "('k',)"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga"
+   ],
+   "letters": "ij",
+   "stabilizer": 2,
+   "mu_la_symmetrized": false,
+   "cap": 2,
+   "columns": 6,
+   "columns_by_item": {
+    "1": 4,
+    "2": 2
+   },
+   "zero": 3,
+   "kept": 1,
+   "kept_by_item": {
+    "1": 1,
+    "2": 0
+   },
+   "rows": 2048,
+   "gap": [
+    1.0,
+    0.0,
+    1.7320508075688763,
+    4.2770349002230646e-16,
+    0
+   ],
+   "target_norm": 5.505244566286096,
+   "span_residual": 4.0646677656090735e-16,
+   "float_residual": 4.018458754330862e-16,
+   "rational_residual": 3.008494657167762e-16,
+   "accepted": true,
+   "largest_dropped_coefficient": 0.0,
+   "worst_rounding": 1.1102230246251565e-16,
+   "n_terms": 1,
+   "terms_by_item": {
+    "1": 1,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+   },
+   "terms": [
+    {
+     "fraction": "-3/4",
+     "float": -0.7500000000000001,
+     "item": 1,
+     "index": 1,
+     "column": "\u03a9^\u03bd_{ij}"
+    }
+   ],
+   "kept_columns": [
+    "\u03a9^\u03bd_{ij}"
+   ],
+   "seconds": 0.005689859390258789
+  },
+  {
+   "block": "v^\u03b3_i v^\u03bd_h",
+   "monomial": [
+    [
+     "d",
+     "ga",
+     "('i',)"
+    ],
+    [
+     "d",
+     "nu",
+     "('h',)"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga"
+   ],
+   "letters": "jk",
+   "stabilizer": 1,
+   "mu_la_symmetrized": false,
+   "cap": 2,
+   "columns": 6,
+   "columns_by_item": {
+    "1": 4,
+    "2": 2
+   },
+   "zero": 0,
+   "kept": 2,
+   "kept_by_item": {
+    "1": 2,
+    "2": 0
+   },
+   "rows": 2048,
+   "gap": [
+    0.9999999999999998,
+    0.0,
+    1.7320508075688767,
+    4.283315033334138e-16,
+    0
+   ],
+   "target_norm": 0.9175407610476826,
+   "span_residual": 6.0281845639810645e-16,
+   "float_residual": 3.4319669049516783e-16,
+   "rational_residual": 3.9935550137330134e-16,
+   "accepted": true,
+   "largest_dropped_coefficient": 1.4693322102188183e-18,
+   "worst_rounding": 2.7755575615628914e-17,
+   "n_terms": 1,
+   "terms_by_item": {
+    "1": 1,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+   },
+   "terms": [
+    {
+     "fraction": "-1/8",
+     "float": -0.12499999999999997,
+     "item": 1,
+     "index": 1,
+     "column": "\u03a9^\u03bd_{jk}"
+    }
+   ],
+   "kept_columns": [
+    "g^\u03bd_{jk}",
+    "\u03a9^\u03bd_{jk}"
+   ],
+   "seconds": 0.004748821258544922
+  },
+  {
+   "block": "\u2202_h\u2202_i\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+   "monomial": [
+    [
+     "d",
+     "nu",
+     "('h', 'i')"
+    ],
+    [
+     "w",
+     "ga"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga"
+   ],
+   "letters": "jk",
+   "stabilizer": 1,
+   "mu_la_symmetrized": false,
+   "cap": 2,
+   "columns": 6,
+   "columns_by_item": {
+    "1": 4,
+    "2": 2
+   },
+   "zero": 0,
+   "kept": 2,
+   "kept_by_item": {
+    "1": 2,
+    "2": 0
+   },
+   "rows": 2048,
+   "gap": [
+    0.9999999999999998,
+    0.0,
+    1.7320508075688767,
+    4.283315033334138e-16,
+    0
+   ],
+   "target_norm": 0.9175407610476826,
+   "span_residual": 6.0281845639810645e-16,
+   "float_residual": 3.4319669049516783e-16,
+   "rational_residual": 3.9935550137330134e-16,
+   "accepted": true,
+   "largest_dropped_coefficient": 1.4693322102188183e-18,
+   "worst_rounding": 2.7755575615628914e-17,
+   "n_terms": 1,
+   "terms_by_item": {
+    "1": 1,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+   },
+   "terms": [
+    {
+     "fraction": "1/8",
+     "float": 0.12499999999999997,
+     "item": 1,
+     "index": 1,
+     "column": "\u03a9^\u03bd_{jk}"
+    }
+   ],
+   "kept_columns": [
+    "g^\u03bd_{jk}",
+    "\u03a9^\u03bd_{jk}"
+   ],
+   "seconds": 0.0046808719635009766
+  },
+  {
+   "block": "\u2202_h\u2202_k\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+   "monomial": [
+    [
+     "d",
+     "nu",
+     "('h', 'k')"
+    ],
+    [
+     "w",
+     "ga"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga"
+   ],
+   "letters": "ij",
+   "stabilizer": 4,
+   "mu_la_symmetrized": false,
+   "cap": 2,
+   "columns": 6,
+   "columns_by_item": {
+    "1": 4,
+    "2": 2
+   },
+   "zero": 3,
+   "kept": 1,
+   "kept_by_item": {
+    "1": 1,
+    "2": 0
+   },
+   "rows": 2048,
+   "gap": [
+    1.0,
+    0.0,
+    1.7320508075688763,
+    4.278262938736026e-16,
+    0
+   ],
+   "target_norm": 1.8350815220953651,
+   "span_residual": 4.4364086773298493e-16,
+   "float_residual": 1.9836518938869902e-16,
+   "rational_residual": 2.5627933116068745e-16,
+   "accepted": true,
+   "largest_dropped_coefficient": 0.0,
+   "worst_rounding": 5.551115123125783e-17,
+   "n_terms": 1,
+   "terms_by_item": {
+    "1": 1,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+   },
+   "terms": [
+    {
+     "fraction": "1/4",
+     "float": 0.24999999999999994,
+     "item": 1,
+     "index": 1,
+     "column": "\u03a9^\u03bd_{ij}"
+    }
+   ],
+   "kept_columns": [
+    "\u03a9^\u03bd_{ij}"
+   ],
+   "seconds": 0.006887912750244141
+  },
+  {
+   "block": "v^\u03bd_h v^\u03bd_i",
+   "monomial": [
+    [
+     "d",
+     "nu",
+     "('h',)"
+    ],
+    [
+     "d",
+     "nu",
+     "('i',)"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga"
+   ],
+   "letters": "jk",
+   "stabilizer": 1,
+   "mu_la_symmetrized": false,
+   "cap": 2,
+   "columns": 6,
+   "columns_by_item": {
+    "1": 4,
+    "2": 2
+   },
+   "zero": 0,
+   "kept": 2,
+   "kept_by_item": {
+    "1": 2,
+    "2": 0
+   },
+   "rows": 2048,
+   "gap": [
+    0.9999999999999998,
+    0.0,
+    1.7320508075688767,
+    4.283315033334138e-16,
+    0
+   ],
+   "target_norm": 0.9175407610476826,
+   "span_residual": 6.015576248016067e-16,
+   "float_residual": 3.267996217783883e-16,
+   "rational_residual": 3.695344184613099e-16,
+   "accepted": true,
+   "largest_dropped_coefficient": 4.879109770488635e-19,
+   "worst_rounding": 2.7755575615628914e-17,
+   "n_terms": 1,
+   "terms_by_item": {
+    "1": 1,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+   },
+   "terms": [
+    {
+     "fraction": "-1/8",
+     "float": -0.12499999999999997,
+     "item": 1,
+     "index": 1,
+     "column": "\u03a9^\u03bd_{jk}"
+    }
+   ],
+   "kept_columns": [
+    "g^\u03bd_{jk}",
+    "\u03a9^\u03bd_{jk}"
+   ],
+   "seconds": 0.0047130584716796875
+  },
+  {
+   "block": "v^\u03bd_h v^\u03bd_k",
+   "monomial": [
+    [
+     "d",
+     "nu",
+     "('h',)"
+    ],
+    [
+     "d",
+     "nu",
+     "('k',)"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga"
+   ],
+   "letters": "ij",
+   "stabilizer": 4,
+   "mu_la_symmetrized": false,
+   "cap": 2,
+   "columns": 6,
+   "columns_by_item": {
+    "1": 4,
+    "2": 2
+   },
+   "zero": 3,
+   "kept": 1,
+   "kept_by_item": {
+    "1": 1,
+    "2": 0
+   },
+   "rows": 2048,
+   "gap": [
+    1.0,
+    0.0,
+    1.7320508075688763,
+    4.278262938736026e-16,
+    0
+   ],
+   "target_norm": 1.8350815220953651,
+   "span_residual": 4.4364086773298493e-16,
+   "float_residual": 1.9836518938869902e-16,
+   "rational_residual": 2.5627933116068745e-16,
+   "accepted": true,
+   "largest_dropped_coefficient": 0.0,
+   "worst_rounding": 5.551115123125783e-17,
+   "n_terms": 1,
+   "terms_by_item": {
+    "1": 1,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+   },
+   "terms": [
+    {
+     "fraction": "-1/4",
+     "float": -0.24999999999999994,
+     "item": 1,
+     "index": 1,
+     "column": "\u03a9^\u03bd_{ij}"
+    }
+   ],
+   "kept_columns": [
+    "\u03a9^\u03bd_{ij}"
+   ],
+   "seconds": 0.006922245025634766
+  }
+ ]
+}
