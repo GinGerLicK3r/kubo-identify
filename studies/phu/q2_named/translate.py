@@ -52,9 +52,13 @@ def cap_of(b):
     return 2-sum(1 for x in b['fixed'] if x in ('mu', 'la'))
 
 
-def ordered_columns(b, n):
+DECOMPOSED = False          # Task F1: Γ, Γ̃ (and their derivatives) listed before ∂g, ∂Ω
+
+
+def ordered_columns(b, n, decomposed=None):
     """The block's ordered named columns, projected like G_M, exact duplicates removed (deterministic: the order of C2)."""
-    raw, items = nc.columns(b['fixed'], b['letters'], n, cap_of(b))
+    dec = DECOMPOSED if decomposed is None else decomposed
+    raw, items = nc.columns(b['fixed'], b['letters'], n, cap_of(b), dec)
     cols, its = [], []
     seen = set()
     for c, it in zip(raw, items):

@@ -103,6 +103,25 @@ PAIR3 = {   # parts of C^{xy}
 }
 
 
+# --- decomposed variant (Task F1): Christoffel symbols before the plain derivatives --------------------------------------
+DEC_SINGLE = {
+    3: [('Γ', [(1, 2)], True, lambda x, s: mi.single('Gamma', x, s), lambda x, s: f'Γ^{lab(x)}_{{{s[0]},{sub(*s[1:])}}}'),
+        ('Γ̃', [(1, 2)], True, lambda x, s: mi.single('Gamma_tilde', x, s), lambda x, s: f'Γ̃^{lab(x)}_{{{s[0]},{sub(*s[1:])}}}')],
+    4: [('∂Γ', [(2, 3)], True, lambda x, s: d_(mi.single('Gamma', x, s[1:]), s[:1]), lambda x, s: f'∂_{s[0]}Γ^{lab(x)}_{{{s[1]},{sub(*s[2:])}}}'),
+        ('∂Γ̃', [(2, 3)], True, lambda x, s: d_(mi.single('Gamma_tilde', x, s[1:]), s[:1]),
+         lambda x, s: f'∂_{s[0]}Γ̃^{lab(x)}_{{{s[1]},{sub(*s[2:])}}}')],
+}
+DEC_PAIR = {
+    3: [('Γ2', [(1, 2)], True, lambda x, y, s: mi.two_state('Gamma_ab', x, y, s), lambda x, y, s: f'Γ^{{{pn(x, y)}}}_{{{s[0]},{sub(*s[1:])}}}'),
+        ('Γ̃2', [(1, 2)], True, lambda x, y, s: mi.two_state('Gamma_tilde_ab', x, y, s),
+         lambda x, y, s: f'Γ̃^{{{pn(x, y)}}}_{{{s[0]},{sub(*s[1:])}}}')],
+    4: [('∂Γ2', [(2, 3)], True, lambda x, y, s: d_(mi.two_state('Gamma_ab', x, y, s[1:]), s[:1]),
+         lambda x, y, s: f'∂_{s[0]}Γ^{{{pn(x, y)}}}_{{{s[1]},{sub(*s[2:])}}}'),
+        ('∂Γ̃2', [(2, 3)], True, lambda x, y, s: d_(mi.two_state('Gamma_tilde_ab', x, y, s[1:]), s[:1]),
+         lambda x, y, s: f'∂_{s[0]}Γ̃^{{{pn(x, y)}}}_{{{s[1]},{sub(*s[2:])}}}')],
+}
+
+
 def triple_name(x, y, z, s):
     return f'Tr[e^{{{pn(x, y)}}}_{s[0]} e^{{{pn(y, z)}}}_{s[1]} e^{{{pn(z, x)}}}_{s[2]}]'
 
@@ -194,7 +213,7 @@ def has_F(labels, F):
     return any(x in F for x in labels)
 
 
-def columns(F, letters, n, cap):
+def columns(F, letters, n, cap, decomposed=False):
     """Ordered named columns for fixed labels F and free letters `letters`; cap = largest number of summed labels allowed
     in a column (option C budget left after the monomial's own summed bands); n = number of bands (summed labels need
     bands outside F)."""
@@ -204,12 +223,12 @@ def columns(F, letters, n, cap):
     pairs = list(itertools.combinations(F, 2))
     # item 1
     for x in F:
-        for kind, groups, real, ex, nm in SINGLE[c]:
+        for kind, groups, real, ex, nm in (DEC_SINGLE.get(c, []) if decomposed else [])+SINGLE[c]:
             for s in placements(L, groups):
                 bld.add(1, ex(x, s), real, nm(x, s))
     # item 2
     for x, y in pairs:
-        for kind, groups, real, ex, nm in PAIR2[c]:
+        for kind, groups, real, ex, nm in (DEC_PAIR.get(c, []) if decomposed else [])+PAIR2[c]:
             for s in placements(L, groups):
                 bld.add(2, ex(x, y, s), real, nm(x, y, s))
     if c == 4:

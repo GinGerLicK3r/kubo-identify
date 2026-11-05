@@ -6,7 +6,7 @@ python e_validate.py MODE RESULT N_SOURCE   (RESULT = results/translate_<tag>.js
              pattern with 1 … 3 occupied bands (non-adjacent included)          -> results/e_pointwise.json
   finiteq    3 models: the literal summand of manuscript Eq. (23) (observables/interband_kernel.literal_summand) at
              q = ±t u, t = 0.04, 0.02, 0.01; c(t) = (Y[tu] + Y[−tu] − 2 Y[0]) / (2 t²), Richardson in t² twice; compared
-             with Σ_{h ≤ k} Y_{ij,hk} u^h u^k of the named result; 3 points, every pair, 3 directions -> results/e_finiteq.json
+             with Y_{ij,hk} u^h u^k of the named result (Einstein sum; the stored components are the symmetric tensor); 3 points, every pair, 3 directions -> results/e_finiteq.json
   universality  n = 6 (PHU_S1-S4, S6): every term of a block with a summed band split into one column per summed band
              (μ ranked by energy among the bands other than ν, γ); least squares on the labels minus the two-state
              blocks; deviation from the tied coefficients                       -> results/e_universality.json
@@ -99,7 +99,7 @@ def run_finiteq(result):
                 rows = [(0, nu, ga, (i, j, h, kk)) for h, kk in ms for i in range(d) for j in range(d)]
                 V = nr.rows_value(data, rows, result)
                 for t, (_, _, _, (i, j, h, kk)) in enumerate(rows):
-                    named[:, i, j] += u[h]*u[kk]*V[t]
+                    named[:, i, j] += (1 if h == kk else 2)*u[h]*u[kk]*V[t]     # Y_{ij,hk} q^h q^k, h ≤ k listed once
                 worst = max(worst, float(np.abs(named-rich).max()/max(np.abs(rich).max(), 1e-300)))
         out[case] = dict(d=d, n=n, category=p['category'], worst_relative=worst)
         log(f'{case}: {out[case]}')
@@ -177,8 +177,10 @@ def run_symmetry(result):
                     vs = nr.block_value(data, 0, nu, ga, (i, j, kk, h), b, [(1, col)])
                     s = max(float(np.abs(v).max()), 1e-300)
                     ea, es = float(np.abs(v+va).max())/s, float(np.abs(v-vs).max())/s
+                    if s <= 1e-12:              # the component vanishes (e.g. i = j); no ratio
+                        continue
                     worst_a, worst_s = max(worst_a, ea), max(worst_s, es)
-                    if (ea > 1e-12 or es > 1e-12) and s > 1e-12:
+                    if ea > 1e-12 or es > 1e-12:
                         bad.append(f"{b['name']} | {col.display()}")
     out = dict(model='PHU_F3', terms=sum(len(t) for _, t in result), worst_ij_antisymmetry=worst_a,
                worst_hk_symmetry=worst_s, failing=sorted(set(bad)))

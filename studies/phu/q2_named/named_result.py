@@ -166,3 +166,26 @@ def rows_value(data, rows, result):
         X = block_rows(data, rows, b, [c for _, c in terms])
         tot += X@np.array([float(f) for f, _ in terms])
     return tot.reshape(len(rows), data.pts)
+
+
+class DataCtx(ct.Data):
+    """census_tools.Data built from existing jet contexts (e.g. the unoccupied-split contexts of split_model)."""
+
+    def __init__(self, ctxs, d, order=3):
+        import itertools
+        from qgeom.geometry.projector_jets import multi_indices
+        self.d, self.n = d, len(ctxs[0]['P'])
+        self.cases = None
+        self.mi = [()]+multi_indices(d, order)
+        mi_id = {m: t for t, m in enumerate(self.mi)}
+        self.ctxs = ctxs
+        self.pts = ctxs[0]['P'][0][()].shape[0]
+        self.P = np.stack([np.stack([np.stack([c['P'][b][m] for m in self.mi]) for b in range(self.n)]) for c in ctxs])
+        self.eps = np.stack([np.stack([np.stack([c['eps'][b][m] for m in self.mi]) for b in range(self.n)]) for c in ctxs])
+        self.H = np.stack([np.stack([c['H'][m] for m in self.mi]) for c in ctxs])
+        self.table = {}
+        for r in range(order+1):
+            t = np.zeros((d,)*r, dtype=int)
+            for ax in itertools.product(range(d), repeat=r):
+                t[ax] = mi_id[tuple(sorted(ax))]
+            self.table[r] = t
