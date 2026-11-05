@@ -1,0 +1,6 @@
+[00:28:15 +0 s, peak 0.0 GB] library d_library_frozen.json SHA-256 ea7bee405075c298104e751f7f42a6fb3583564bf5c0196c5634cdc0d7a5b755: 1990 columns
+[00:47:54 +1178 s, peak 2.3 GB] fit rows 6976 x 1990 columns (0.10 GB)  [1177 s]
+[01:07:22 +2347 s, peak 2.3 GB] validation rows 6976 x 1990 columns (0.10 GB)  [2346 s]
+[01:07:23 +2348 s, peak 2.5 GB] least squares + pruning: 108 terms, residual 2.5e-14, rational 1.5e-14, validation 2.2e-14
+[01:08:45 +2430 s, peak 2.6 GB] LASSO: {'lam': 1.4425078184666973e-08, 'converged': False, 'sweeps': 20000, 'kkt_normalized': 1.0415347788032071e-05, 'selected': 1515, 'residual': 0.0015119111745889168, 'validation_residual': 0.010514421050003388, 'seconds': 81.39704298973083}
+[01:08:56 +2441 s, peak 2.7 GB] comparison with the canonical form: worst block difference 1.2e-12; terms fitted 108 vs canonical 110
