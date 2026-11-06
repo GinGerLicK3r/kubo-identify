@@ -1,0 +1,88 @@
+trace PHU_M1 2 3 8.9e-16
+trace PHU_M2 2 3 9.1e-16
+trace PHU_M3 2 3 8.4e-16
+mp PHU_M1 2 3 1.8e-15
+expansion PHU_M1 2 3 2.8e-15
+trace PHU_D1 2 4 2.5e-15
+trace PHU_D2 2 4 2.7e-15
+trace PHU_M5 2 4 2.4e-15
+mp PHU_D1 2 4 9.0e-15
+expansion PHU_D1 2 4 6.4e-15
+trace PHU_D3 2 5 2.9e-15
+trace PHU_D4 2 5 3.3e-15
+trace PHU_D5 2 5 3.0e-15
+mp PHU_D3 2 5 7.2e-15
+expansion PHU_D3 2 5 1.2e-14
+trace PHU_S1 2 6 2.9e-15
+trace PHU_S2 2 6 2.5e-15
+trace PHU_S3 2 6 3.4e-15
+mp PHU_S1 2 6 8.5e-15
+expansion PHU_S1 2 6 2.6e-15
+trace PHU_M9 3 3 7.7e-16
+trace PHU_M10 3 3 9.9e-16
+trace PHU_M11 3 3 1.5e-15
+mp PHU_M9 3 3 3.4e-15
+expansion PHU_M9 3 3 3.1e-15
+trace PHU_M12 3 4 2.6e-15
+trace PHU_M13 3 4 2.2e-15
+trace PHU_M14 3 4 2.5e-15
+mp PHU_M12 3 4 2.7e-15
+expansion PHU_M12 3 4 3.4e-15
+trace PHU_D6 3 5 2.9e-15
+trace PHU_D7 3 5 3.4e-15
+trace PHU_F3 3 5 2.9e-15
+mp PHU_D6 3 5 7.0e-15
+expansion PHU_D6 3 5 4.2e-15
+trace PHU_S6 3 6 3.0e-15
+trace PHU_S7 3 6 3.2e-15
+mp PHU_S6 3 6 5.6e-15
+expansion PHU_S6 3 6 6.0e-15
+[149 s] written J1_J8__loops_checks.json
+gauge loop2_dd                                                              2D n = 3: 9.0e-16  2D n = 4: 1.7e-15  2D n = 5: 8.8e-16  2D n = 6: 9.1e-16  3D n = 3: 7.5e-16  3D n = 4: 8.9e-16  3D n = 5: 8.5e-16  3D n = 6: 8.4e-16
+gauge loop2_d_d                                                             2D n = 3: 9.1e-16  2D n = 4: 1.4e-15  2D n = 5: 9.8e-16  2D n = 6: 1.1e-15  3D n = 3: 6.5e-16  3D n = 4: 6.9e-16  3D n = 5: 8.5e-16  3D n = 6: 7.5e-16
+gauge A_nab2A                                                               2D n = 3: 8.8e-16  2D n = 4: 1.7e-15  2D n = 5: 9.6e-16  2D n = 6: 8.8e-16  3D n = 3: 7.5e-16  3D n = 4: 9.2e-16  3D n = 5: 8.6e-16  3D n = 6: 8.9e-16
+gauge nabA_nabA                                                             2D n = 3: 9.1e-16  2D n = 4: 9.7e-16  2D n = 5: 1.1e-15  2D n = 6: 9.3e-16  3D n = 3: 6.5e-16  3D n = 4: 7.6e-16  3D n = 5: 8.6e-16  3D n = 6: 7.6e-16
+J5 projector form (J3 antisymmetric part)                                   2D n = 3: 8.7e-17  2D n = 4: 9.6e-17  2D n = 5: 1.2e-16  2D n = 6: 8.5e-17  3D n = 3: 8.1e-17  3D n = 4: 1.2e-16  3D n = 5: 1.1e-16  3D n = 6: 1.1e-16
+gauge loop3_d                                                               2D n = 3: 8.9e-16  2D n = 4: 1.1e-15  2D n = 5: 1.7e-15  2D n = 6: 1.2e-15  3D n = 3: 1.2e-15  3D n = 4: 9.9e-16  3D n = 5: 1.1e-15  3D n = 6: 9.7e-16
+J8 (closed by A^{ab}_x A^{bl}_i), band sum                                  2D n = 3: 3.3e-16  2D n = 4: 1.4e-15  2D n = 5: 1.4e-15  2D n = 6: 1.1e-15  3D n = 3: 1.5e-15  3D n = 4: 5.8e-16  3D n = 5: 1.2e-15  3D n = 6: 8.8e-16
+J8 ||single fourth-band term|| / ||band sum||                               2D n = 3: 1.00-1.00  2D n = 4: 0.03-1.15  2D n = 5: 0.01-1.70  2D n = 6: 0.02-1.52  3D n = 3: 1.00-1.00  3D n = 4: 0.05-1.55  3D n = 5: 0.02-1.40  3D n = 6: 0.01-1.35
+gauge loop4                                                                 2D n = 4: 1.2e-15  2D n = 5: 1.2e-15  2D n = 6: 1.3e-15  3D n = 4: 1.1e-15  3D n = 5: 1.1e-15  3D n = 6: 1.1e-15
+loop4 = 5-factor trace Tr[P^a d_xP^b d_iP^l d_kP^m d_wP^a]                  2D n = 4: 2.7e-15  2D n = 5: 3.3e-15  2D n = 6: 3.4e-15  3D n = 4: 2.6e-15  3D n = 5: 3.4e-15  3D n = 6: 3.2e-15
+check: single-state Q^a from connections vs trace                           2D n = 3: 6.2e-16  2D n = 4: 3.8e-15  2D n = 5: 1.1e-15  2D n = 6: 3.6e-15  3D n = 3: 1.4e-15  3D n = 4: 1.1e-15  3D n = 5: 4.1e-15  3D n = 6: 3.1e-15
+J1 Tr[e^{ba}_i e^{ab}_j] = A^{ba}_i A^{ab}_j                                2D n = 3: 8.8e-16  2D n = 4: 5.3e-15  2D n = 5: 9.6e-16  2D n = 6: 6.3e-15  3D n = 3: 1.8e-15  3D n = 4: 1.8e-15  3D n = 5: 5.2e-15  3D n = 6: 4.6e-15
+J1 = -Q^{ab}_ij                                                             2D n = 3: 3.5e-16  2D n = 4: 1.3e-15  2D n = 5: 3.4e-16  2D n = 6: 2.3e-15  3D n = 3: 5.0e-16  3D n = 4: 8.5e-16  3D n = 5: 8.8e-16  3D n = 6: 1.4e-15
+J2 Tr[e^{ba}_i d_x e^{ab}_j] = A^{ba}_i nabla_xA^{ab}_j                     2D n = 3: 1.4e-15  2D n = 4: 6.2e-15  2D n = 5: 4.3e-15  2D n = 6: 7.8e-15  3D n = 3: 3.1e-15  3D n = 4: 1.7e-15  3D n = 5: 5.9e-15  3D n = 6: 5.2e-15
+J2 = -C^{ab}_{i,xj}                                                         2D n = 3: 5.0e-16  2D n = 4: 1.3e-15  2D n = 5: 8.3e-16  2D n = 6: 3.0e-15  3D n = 3: 7.3e-16  3D n = 4: 7.7e-16  3D n = 5: 8.8e-16  3D n = 6: 1.4e-15
+J2 Tr[d_x e^{ba}_i e^{ab}_j] = -(C^{ab}_{j,xi})*                            2D n = 3: 5.9e-16  2D n = 4: 1.5e-15  2D n = 5: 1.1e-15  2D n = 6: 3.1e-15  3D n = 3: 8.7e-16  3D n = 4: 1.0e-15  3D n = 5: 1.1e-15  3D n = 6: 1.5e-15
+J3 Tr[e^{ba}_i d_x d_y e^{ab}_j]                                            2D n = 3: 1.3e-15  2D n = 4: 8.9e-15  2D n = 5: 1.5e-15  2D n = 6: 8.3e-15  3D n = 3: 3.3e-15  3D n = 4: 2.7e-15  3D n = 5: 7.0e-15  3D n = 6: 5.6e-15
+J3 covariant form A_nab2A (projector-only)                                  2D n = 3: 1.3e-15  2D n = 4: 9.0e-15  2D n = 5: 1.7e-15  2D n = 6: 8.2e-15  3D n = 3: 3.4e-15  3D n = 4: 2.7e-15  3D n = 5: 6.9e-15  3D n = 6: 5.5e-15
+J4 Tr[d_x e^{ba}_i d_y e^{ab}_j]                                            2D n = 3: 1.6e-15  2D n = 4: 7.7e-15  2D n = 5: 3.9e-15  2D n = 6: 8.5e-15  3D n = 3: 3.2e-15  3D n = 4: 1.3e-15  3D n = 5: 6.2e-15  3D n = 6: 5.6e-15
+J4 covariant form nabA_nabA (projector-only)                                2D n = 3: 1.8e-15  2D n = 4: 7.1e-15  2D n = 5: 7.2e-15  2D n = 6: 8.5e-15  3D n = 3: 3.3e-15  3D n = 4: 1.3e-15  3D n = 5: 6.1e-15  3D n = 6: 5.5e-15
+J5 Ricci identity (90 digits, gauge covariant)                              2D n = 3: 9.0e-42  2D n = 4: 2.4e-40  2D n = 5: 1.8e-39  2D n = 6: 1.6e-41  3D n = 3: 1.4e-41  3D n = 4: 1.1e-41  3D n = 5: 1.8e-41  3D n = 6: 2.1e-41
+J6 Tr[e^{ab}_x e^{bl}_i d_y e^{la}_k] = A^{ab}_x A^{bl}_i nabla_yA^{la}_k   2D n = 3: 1.6e-15  2D n = 4: 6.9e-15  2D n = 5: 4.1e-15  2D n = 6: 6.8e-15  3D n = 3: 2.2e-15  3D n = 4: 1.9e-15  3D n = 5: 3.7e-15  3D n = 6: 4.9e-15
+J8 curl (90 digits, gauge covariant)                                        2D n = 3: 4.2e-41  2D n = 4: 4.9e-40  2D n = 5: 9.7e-40  2D n = 6: 3.6e-41  3D n = 3: 3.0e-41  3D n = 4: 3.9e-41  3D n = 5: 3.5e-41  3D n = 6: 6.3e-41
+J6 d_y triple = sum of the three placements                                 2D n = 3: 1.1e-16  2D n = 4: 1.2e-16  2D n = 5: 1.4e-16  2D n = 6: 1.2e-16  3D n = 3: 1.0e-16  3D n = 4: 1.2e-16  3D n = 5: 1.2e-16  3D n = 6: 1.2e-16
+J6 d_y triple, covariant (90 digits)                                        2D n = 3: 1.5e-15  2D n = 4: 6.4e-15  2D n = 5: 4.0e-15  2D n = 6: 7.5e-15  3D n = 3: 2.3e-15  3D n = 4: 1.9e-15  3D n = 5: 3.7e-15  3D n = 6: 4.8e-15
+J7 Tr[e^{ab}_x e^{bl}_i e^{lm}_k e^{ma}_w] = A A A A                        2D n = 4: 7.9e-15  2D n = 5: 2.2e-15  2D n = 6: 8.2e-15  3D n = 4: 1.8e-15  3D n = 5: 4.7e-15  3D n = 6: 4.2e-15
+two-point expansion, order 0                                                2D n = 3: 1.8e-15  2D n = 4: 3.9e-15  2D n = 5: 4.8e-15  2D n = 6: 1.6e-15  3D n = 3: 2.1e-15  3D n = 4: 2.7e-15  3D n = 5: 2.7e-15  3D n = 6: 4.7e-15
+two-point expansion, order 1                                                2D n = 3: 2.1e-15  2D n = 4: 5.6e-15  2D n = 5: 1.2e-14  2D n = 6: 2.6e-15  3D n = 3: 2.0e-15  3D n = 4: 1.7e-15  3D n = 5: 2.8e-15  3D n = 6: 4.4e-15
+two-point expansion, order 2                                                2D n = 3: 2.8e-15  2D n = 4: 6.4e-15  2D n = 5: 6.0e-15  2D n = 6: 2.4e-15  3D n = 3: 3.1e-15  3D n = 4: 3.4e-15  3D n = 5: 4.2e-15  3D n = 6: 6.0e-15
+finished in 149 s
+      149.43 real       147.21 user         1.45 sys
+           399704064  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               42052  page reclaims
+                   8  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  29  voluntary context switches
+               67741  involuntary context switches
+       3580572879691  instructions retired
+        589741805238  cycles elapsed
+           279069608  peak memory footprint
