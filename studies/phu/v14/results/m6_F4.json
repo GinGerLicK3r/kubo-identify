@@ -1,0 +1,107 @@
+{
+ "targets": {
+  "n4_xx": {
+   "rank4_terms": {
+    "Delta*dx_epsC | dx_Lambda_x,xxx": -0.015624999999802573,
+    "Delta*dx_Delta | dx_Lambda_x,xxx": 0.015625000000142525,
+    "dx_epsC*dx_epsC | Lambda_x,xxx": -0.08333333333514108,
+    "dx_epsC*dx_Delta | Lambda_x,xxx": 0.09375000000082735,
+    "dx_Delta*dx_Delta | Lambda_x,xxx": -0.010416666666982455
+   },
+   "changed_g_coefficients": {}
+  },
+  "n4_xy": {
+   "rank4_terms": {
+    "Delta*dx_epsC | dx_Lambda_x,xxy": -0.01041666666670298,
+    "Delta*dx_epsC | dy_Lambda_x,xxx": 0.002604166666621874,
+    "Delta*dx_Delta | dx_Lambda_x,xxy": 0.010416666666695617,
+    "Delta*dx_Delta | dy_Lambda_x,xxx": -0.002604166666632914,
+    "Delta*dy_epsC | dx_Lambda_x,xxx": -0.007812499999927715,
+    "Delta*dy_Delta | dx_Lambda_x,xxx": 0.0078124999999844725,
+    "dx_epsC*dy_epsC | Lambda_x,xxx": -0.0833333333332186,
+    "dx_epsC*dy_Delta | Lambda_x,xxx": 0.04687500000005608,
+    "dx_Delta*dy_epsC | Lambda_x,xxx": 0.04687500000010437,
+    "dx_Delta*dy_Delta | Lambda_x,xxx": -0.010416666666721742
+   },
+   "changed_g_coefficients": {
+    "Delta*dx_epsC | dxdxdy_g_xx": [
+     0.022135416666540186,
+     0.019531249999864442
+    ],
+    "Delta*dx_epsC | dxdxdx_g_xy": [
+     -0.03645833333332883,
+     -0.033854166666653085
+    ],
+    "Delta*dx_Delta | dxdxdy_g_xx": [
+     -0.02213541666661097,
+     -0.019531249999937064
+    ],
+    "Delta*dx_Delta | dxdxdx_g_xy": [
+     0.03645833333331103,
+     0.033854166666637125
+    ]
+   }
+  },
+  "n4_yy": {
+   "rank4_terms": {
+    "Delta*dy_epsC | dx_Lambda_x,xxy": -0.02083333333322426,
+    "Delta*dy_epsC | dy_Lambda_x,xxx": 0.0052083333332001045,
+    "Delta*dy_Delta | dx_Lambda_x,xxy": 0.020833333333279438,
+    "Delta*dy_Delta | dy_Lambda_x,xxx": -0.00520833333326424,
+    "dy_epsC*dy_epsC | Lambda_x,xxx": -0.0833333333333435,
+    "dy_epsC*dy_Delta | Lambda_x,xxx": 0.0937499999998704,
+    "dy_Delta*dy_Delta | Lambda_x,xxx": -0.01041666666660804
+   },
+   "changed_g_coefficients": {
+    "Delta*dy_epsC | dxdxdy_g_xx": [
+     0.044270833333335466,
+     0.0390625000000294
+    ],
+    "Delta*dy_epsC | dxdxdx_g_xy": [
+     -0.07291666666672875,
+     -0.06770833333342269
+    ],
+    "Delta*dy_Delta | dxdxdy_g_xx": [
+     -0.04427083333332948,
+     -0.03906250000000962
+    ],
+    "Delta*dy_Delta | dxdxdx_g_xy": [
+     0.07291666666669959,
+     0.06770833333337974
+    ]
+   }
+  }
+ },
+ "models": {
+  "H1": {
+   "n4_xx": 9.07684355034685e-16,
+   "n4_xy": 1.0284380056799294e-15,
+   "n4_yy": 7.030024409867471e-16
+  },
+  "H2": {
+   "n4_xx": 7.23477554422156e-16,
+   "n4_xy": 7.874485382882863e-16,
+   "n4_yy": 1.1028855230431413e-15
+  },
+  "H3": {
+   "n4_xx": 7.819880027036281e-16,
+   "n4_xy": 6.801516343177847e-16,
+   "n4_yy": 8.695659457848291e-16
+  },
+  "H4": {
+   "n4_xx": 8.348151421779465e-16,
+   "n4_xy": 8.750163519761385e-16,
+   "n4_yy": 9.85557444058264e-16
+  },
+  "H5": {
+   "n4_xx": 5.4827821802151e-16,
+   "n4_xy": 7.590377551450245e-16,
+   "n4_yy": 1.0189755224877175e-15
+  },
+  "H6": {
+   "n4_xx": 8.872161460422195e-16,
+   "n4_xy": 1.009850654624772e-15,
+   "n4_yy": 1.1647277200114163e-15
+  }
+ }
+}
