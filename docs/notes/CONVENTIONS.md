@@ -1,6 +1,6 @@
-# Quantum-geometry conventions for the code (v13, 2026-11-04)
+# Quantum-geometry conventions for the code (v14, 2026-11-05)
 
-*Transcribed from the user's notes and updated with the user's decisions through 2026-10-27 (v4: two-state torsion definition, transition-dipole typo, multi-state identities; v5: two-state Q^{αβ}_{a,bc}; v6: Q^{αβ}_{a,bc} removed as not an invariant, torsion-free part (later Ξ) and two-state T^{αβ} added, connection identities; v7: symbol Ξ^{αβ}_{a,ij} for the torsion-free connection, occupied-subspace forms, band-sum orientation rule; v8: name "two-state torsionless quantum connection", script torsion 𝒯 = `\mathscr{T}`, occupied-subspace forms removed, partition identity; v9: covariant derivative ∇ defined, two-state contorsion 𝒦 = `\mathscr{K}`; v10: intrinsic/extrinsic definition and provisional classification; v11: building-block rule; v12: dipole loops and fourth-order objects, Section 3b; v13: Phase 4a results, internal band sums, naming status). The code follows this sheet. For T and Γ̃ the handwritten notes are authoritative (Section 2). Elsewhere the manuscript tables are canonical.*
+*Transcribed from the user's notes and updated with the user's decisions through 2026-10-27 (v4: two-state torsion definition, transition-dipole typo, multi-state identities; v5: two-state Q^{αβ}_{a,bc}; v6: Q^{αβ}_{a,bc} removed as not an invariant, torsion-free part (later Ξ) and two-state T^{αβ} added, connection identities; v7: symbol Ξ^{αβ}_{a,ij} for the torsion-free connection, occupied-subspace forms, band-sum orientation rule; v8: name "two-state torsionless quantum connection", script torsion 𝒯 = `\mathscr{T}`, occupied-subspace forms removed, partition identity; v9: covariant derivative ∇ defined, two-state contorsion 𝒦 = `\mathscr{K}`; v10: intrinsic/extrinsic definition and provisional classification; v11: building-block rule; v12: dipole loops and fourth-order objects, Section 3b; v13: Phase 4a results, internal band sums, naming status; **v14 (user, 2026-11-05): the two-state forms Q^{αβ} and C^{αβ} are defined by their projector traces for every pair of bands, α = β included, and their dipole and covariant forms and band exchange hold only for α ≠ β; rank 4: the kurtosis tensor Λ_aijk = Re[Q_(a,ijk)] replaces the old Λ_{a,ijk} and Λ̃_{a,ijk}; intrinsic ambient curvature 𝓡 replaces C_{ai,jk}; cyclic index brackets**; see Section 6 for how earlier results translate). The code follows this sheet. For T and Γ̃ the handwritten notes are authoritative (Section 2). Elsewhere the manuscript tables are canonical.*
 
 **Sources (the user's own work, unpublished):**
 - **Manuscript:** P. Nguyen and V. Kozii, *Quantum Geometry Description of Conductivity in an Inhomogeneous Electric Field*. In-progress manuscript. Its numbering (Eq. (n), Tables I–II) is used throughout this sheet as "manuscript Eq. (n)".
@@ -20,12 +20,18 @@ Both PDFs are stored as files in the claude.ai Project. **They stay out of the r
 - **Other notation rules (user, 2026-10-21):**
   - Never write D_i for the band-velocity difference; write v^C_i − v^V_i or ∂_iΔ (Δ = ε^C − ε^V). The user uses D for a partial derivative.
   - No non-standard index notation, such as vertical bars inside index lists; write sums out.
-  - To separate groups of indices (e.g. to show symmetry within a group), use a comma, as in Q_{a,ijk} or C_{ai,jk}.
+  - To separate groups of indices (e.g. to show symmetry within a group), use a comma, as in Q_{a,ijk} or 𝓡_{ai,jk}.
   - A derivative acts only on the symbol directly after it; do not add parentheses to the user's expressions.
   - Q without indices = 𝕀 − P (for two bands, the conduction-band projector |C⟩⟨C|).
 - ∂_i = ∂/∂k^i.
-- Round brackets around indices mean **cyclic symmetrization, including the factor 1/3**:
-  X_(a,ij) = ⅓ (X_{a,ij} + X_{i,ja} + X_{j,ai}).
+- **Index brackets (user, v14).** Round brackets around **three or more** indices denote **cyclic** symmetrization with unit weight (the average over the cyclic orderings). Only the enclosed indices are permuted cyclically:
+  - X_(a,ij) = ⅓(X_{a,ij} + X_{i,ja} + X_{j,ai});
+  - X_(a,ijk) = ¼(X_{a,ijk} + X_{i,jka} + X_{j,kai} + X_{k,aij});
+  - ∂_(i ∂_j Ω_k)a = ⅓(∂_i∂_jΩ_ka + ∂_j∂_kΩ_ia + ∂_k∂_iΩ_ja), a not permuted;
+  - g_a(i g_jk) = ⅓(g_ai g_jk + g_aj g_ki + g_ak g_ij), a not permuted;
+  - the same bracket for tensors antisymmetric after the comma: ∂_(a Ω_ij) = ⅓(∂_aΩ_ij + ∂_iΩ_ja + ∂_jΩ_ai). There is no antisymmetrization bracket.
+  - Cyclic symmetrization equals complete symmetrization only when the tensor is already symmetric in the indices after the comma (Q_{a,ij}, Q_{a,ijk}, Ξ^{αβ}_{a,ij}); it differs otherwise (C^{αβ}_{a,ij}).
+  - The bracket is never used for two indices: write ½(C^{αβ}_{a,ij} + C^{αβ}_{a,ji}) out. Square brackets remain only for function arguments.
 - **Immersion:** handwritten notes p. 2: a two-band system is immersed as M → CP³, with the projector P seen as a point of the ambient Kähler manifold of operators; it is **not** CP¹. Manuscript Eq. (9) refers to the immersion M → CP^{n−1}. In the real vector space of Hermitian n×n operators (inner product ½Tr[AB]), at P the off-diagonal operators (PXP = QXQ = 0) are tangent to CP^{n−1} and the block-diagonal operators (commuting with P) are normal to it. In code, nothing changes: every object is a trace of projectors.
 - Band labels:
   - Two-band systems: V is the valence band, C the conduction band, and P = |V⟩⟨V| (the occupied-band projector).
@@ -46,9 +52,10 @@ These come from the local expansion of the geodesic triangle Tr[P[x]P[y]P[z]] of
 | Imaginary part of Q3 `ImQ3` | Im[Q_{a,ij}] = −½ (Ω_ab Γ^b_ij + Σ_{a′} Ω̃_{aa′} K^{a′}_ij)  (handwritten notes Eq. 33; proved for every n) | −(i/2) Tr[P(∂_aP ∂_i∂_jP − ∂_i∂_jP ∂_aP)] |
 | Skewness tensor `T` | T_aij = ⅓(Im[Q_{a,ij}] + Im[Q_{i,ja}] + Im[Q_{j,ai}])  (handwritten notes Eq. 35) | from Q3 |
 | Symplectic Christoffel symbol, first kind `Gamma_tilde` | Γ̃_{a,ij} = 2(Im[Q_{a,ij}] − T_aij) = −⅓(∂_iΩ_aj + ∂_jΩ_ai)  (handwritten notes Eqs. 37–38) | from Ω |
-| Quantum geometric curvature (rank 4) `Q4` | Q_{a,ijk} = Λ_{a,ijk} − (i/2) Λ̃_{a,ijk} | Tr[P ∂_aP ∂_i∂_j∂_kP] |
-| Quantum curvature `Lambda` | manuscript Eq. (10); handwritten notes Eq. (42) | ½ Tr[∂_aP ∂_i∂_j∂_kP] |
-| Quantum symplectic curvature `Lambda_tilde` | manuscript Eq. (11); handwritten notes Eqs. (45)–(47) | −2 Im[Tr[P ∂_aP ∂_i∂_j∂_kP]] |
+| Quantum geometric curvature (rank 4) `Q4` | Q_{a,ijk} = Λ_aijk + ¾(∂_(i ∂_j g_k)a − ∂_a ∂_(i g_jk)) + i(2∂_(a T_ijk) − ∂_a T_ijk + ¼ ∂_(i ∂_j Ω_k)a − 3 g_(ij Ω_k)a)  (v14 decomposition; every n) | Tr[P ∂_aP ∂_i∂_j∂_kP] |
+| Kurtosis tensor `Kurtosis` (user's name, v14) | Λ_aijk = Re[Q_(a,ijk)], totally symmetric (no comma). The only new rank-4 information in Re[Q_{a,ijk}]; contains the totally symmetric part of δ_{b′d′}K^{b′}_ai K^{d′}_jk | from Q4 |
+| Full real and imaginary parts of Q4 `ReQ4`, `ImQ4` (no names) | Re[Q_{a,ijk}] = ½Tr[∂_aP ∂_i∂_j∂_kP] (was the "quantum curvature" Λ_{a,ijk}, retired); Im[Q_{a,ijk}] (−2Im[Q_{a,ijk}] was the "quantum symplectic curvature" Λ̃_{a,ijk}, retired). Write them with the decomposition above. | from Q4 |
+| Intrinsic ambient curvature `R_amb` (user's name and symbol, v14; LaTeX `\mathcal R`): the curvature of the ambient manifold CP^{N−1} in which P[M] is embedded, on the tangent vectors ∂_aP; its part antisymmetric in i and k is the curvature tensor of CP^{N−1}: 𝓡_{ai,jk} − 𝓡_{ak,ji} = g_ai g_jk − g_ak g_ji + ¼(Ω_ai Ω_jk − Ω_ak Ω_ji + 2Ω_aj Ω_ik) | 𝓡_{ai,jk} = 2g_ai g_jk + g_ij g_ak + g_ik g_aj − ¼(Ω_ij Ω_ka + Ω_ik Ω_ja) (replaces the v13 symbol C_{ai,jk}) | ½Tr[(P ∂_a∂_iP P + (𝕀−P) ∂_a∂_iP (𝕀−P)) ∂_j∂_kP] |
 
 **Normal-frame objects**, manuscript Eqs. (7)–(9) (revised 2026-10-22):
 
@@ -75,30 +82,34 @@ These come from the local expansion of the geodesic triangle Tr[P[x]P[y]P[z]] of
 - **General T:** T_aij = −⅙(Ω_abΓ^b_ij + Ω_ibΓ^b_ja + Ω_jbΓ^b_ai) − ⅙Σ_{a′}(Ω̃_{aa′}K^{a′}_ij + Ω̃_{ia′}K^{a′}_ja + Ω̃_{ja′}K^{a′}_ai). For two bands, only the first group is present.
 - **Berry-curvature zeros:** for any smooth, gapped two-band model in 2D, Ω_xy vanishes somewhere (the Bloch-sphere map T² → S² cannot be a covering). There, det[g] = Ω_xy²/4 = 0 and g⁻¹ is undefined. Identities with g⁻¹ hold where Ω_xy ≠ 0; use the forms without g⁻¹ globally.
 
-**Rank-4 relations (proved for every n; proofs in `normal_operator_report.pdf`):**
-- Λ_{a,ijk} = ∂_iΓ_{a,jk} − ½Tr[∂_a∂_iP ∂_j∂_kP].
-- Λ_{a,ijk} = ∂_iΓ_{a,jk} − g_bdΓ^b_aiΓ^d_jk − Σ_{b′,d′}g̃_{b′d′}K^{b′}_aiK^{d′}_jk − C_{ai,jk}, with C_{ai,jk} = 2g_ai g_jk + g_ij g_ak + g_ik g_aj − ¼(Ω_ijΩ_ka + Ω_ikΩ_ja). Compared with manuscript Eq. (10), the term −C_{ai,jk} is additional; it comes from the block-diagonal part of ∂_i∂_jP.
-- Λ̃ = −2Im[Q_{a,ijk}] in terms of T, every n: Λ̃_{a,ijk} = ∂_aT_ijk − (∂_iT_jka + ∂_jT_kia + ∂_kT_ija) + (1/6)(∂_i∂_jΩ_ak + ∂_j∂_kΩ_ai + ∂_k∂_iΩ_aj) − 2(g_ijΩ_ak + g_jkΩ_ai + g_kiΩ_aj).
-- Two-band-only forms (Λ with −4g_ai g_jk, Λ̃ with −4Ω_ai g_jk, T from g and Ω alone, Gaussian curvature 4) hold only when W = {0}.
+**Rank-4 relations (v14; every n; checked in the Project chat with exact jets to ≤ 3e−16):**
+- Re[Q_{a,ijk}] = ∂_iΓ_{a,jk} − ½Tr[∂_a∂_iP ∂_j∂_kP] = ∂_iΓ_{a,jk} − g_bd Γ^b_ai Γ^d_jk − δ_{b′d′} K^{b′}_ai K^{d′}_jk − 𝓡_{ai,jk} (Gauss formula ∂_i∂_jP = Γ^h_ij ∂_hP + K^{a′}_ij N_a′ − 2g_ij P + (𝕀−P)(∂_iP∂_jP + ∂_jP∂_iP)(𝕀−P)).
+- Kurtosis tensor in these pieces: Λ_aijk = ¼(∂_a ∂_(i g_jk) + ∂_(i ∂_j g_k)a) − g_bd Γ^b_a(i Γ^d_jk) − δ_{b′d′} K^{b′}_a(i K^{d′}_jk) − 4 g_a(i g_jk).
+- Gauss equation (the ij-symmetry of Re[Q_{a,ijk}]): R_akij = δ_{b′d′}(K^{b′}_ai K^{d′}_jk − K^{b′}_aj K^{d′}_ik) + 𝓡_{ai,jk} − 𝓡_{aj,ik}, with R_akij = ∂_iΓ_{a,jk} − ∂_jΓ_{a,ik} − Γ_{b,ai} g^{bd} Γ_{d,jk} + Γ_{b,aj} g^{bd} Γ_{d,ik} the Riemann tensor of g.
+- The second-derivative term ¾(∂_(i ∂_j g_k)a − ∂_a ∂_(i g_jk)) of Re[Q_{a,ijk}] and the imaginary part are not named (user, v14). Every term with an explicit derivative in the decomposition is a total derivative of a periodic function.
+- Zone integrals and cumulants: second cumulant ∫g_ij; third ∫T_aij (up to sign); fourth ∫(−Λ_aijk − 6 g_a(i g_jk)); ∫Re[Q_{a,ijk}] = ∫Λ_aijk; ∫Im[Q_{a,ijk}] = −3∫g_(ij Ω_k)a.
+- Compact orbital (one orbital on sites τ_s with weights p_s; δr from its centre): g_ij = ⟨δr_iδr_j⟩, T_aij = ⟨δr_aδr_iδr_j⟩, Λ_aijk = −⟨δr_aδr_iδr_jδr_k⟩ − 3g_a(i g_jk), Ω_ij = 0.
+- 𝓡_a(i,jk) = 4 g_a(i g_jk); for two bands 𝓡_{ai,jk} = 4 g_ai g_jk.
+- Two-band-only forms (T from g and Ω alone, Gaussian curvature 4) hold only when W = {0}.
 - Physical role (manuscript Table I and handwritten notes):
   - g ~ ⟨x_i x_j⟩ of the wavepacket, and linear injection current.
   - Ω ~ ⟨x × v⟩, Chern number, and circular injection current.
   - Γ contains metric dipoles; Im[Q_{a,ij}] contains Berry-curvature dipoles (shift currents).
   - T ~ ⟨x_i x_j x_k⟩, the gauge-invariant part of the third cumulant of position.
-  - Q4 (Λ, Λ̃) is the new rank-4 object, not described in the existing literature.
+  - The kurtosis tensor Λ_aijk is the new rank-4 information (fourth cumulant of position); the rest of Q4 is fixed by g, Ω, T and their derivatives.
 
 ## 3. Two-state and three-state objects for multiband systems, manuscript Table II and Eqs. (19)–(22)
 These come from the local expansion of the interband Wilson loop W^{αβ}_ij[k, q] = Tr[e^{βα}_i[k] e^{αβ}_j[k + q]] of the immersion into the partial flag manifold F[1,1,n].
 
 | Quantity (code name) | Definition |
 |---|---|
-| Interband transition dipole `e_dip` | e^{αβ}_i = i P^α ∂_iP^β P^β (manuscript Eq. (20)) |
-| Two-state geometric tensor `Q2_ab` | Q^{αβ}_ij = g^{αβ}_ij − (i/2) Ω^{αβ}_ij = Tr[P^β ∂_iP^α ∂_jP^β] |
+| Interband transition dipole `e_dip` | e^{αβ}_i = i P^α ∂_iP^β P^β (manuscript Eq. (20)); zero for α = β, since P^α ∂_iP^α P^α = 0 |
+| Two-state geometric tensor `Q2_ab` | Q^{αβ}_ij = g^{αβ}_ij − (i/2) Ω^{αβ}_ij = Tr[P^β ∂_iP^α ∂_jP^β], for **every pair** α, β (α = β included); Q^{αα}_ij = Q^α_ij |
 | Two-state metric `g_ab` | g^{αβ}_ij = ½ Tr[∂_iP^α ∂_jP^β] |
 | Two-state Berry curvature `Omega_ab` | Ω^{αβ}_ij = iTr[P^β(∂_iP^α ∂_jP^β − ∂_jP^β ∂_iP^α)]. The commutator was missing in manuscript Table II (a typo); this form is the one consistent with Q^{αβ} = g^{αβ} − (i/2)Ω^{αβ}. |
-| Two-state connection `C_ab` | C^{αβ}_{a,ij} = Tr[P^β ∂_aP^α ∂_i∂_jP^β + P^β ∂_aP^α ∂_iP^α ∂_jP^β] (the first index sits on ∂_aP^α) |
-| Two-state torsionless quantum connection `Xi_ab` (user's name and symbol, 2026-10-27; LaTeX `\Xi`) | Ξ^{αβ}_{a,ij} = ½(C^{αβ}_{a,ij} + C^{αβ}_{a,ji}), so C^{αβ} = Ξ^{αβ} + ½𝒯^{αβ}. Ξ^{αβ} and 𝒯^{αβ} (real and imaginary parts) are the third-order two-state invariants. Covariant form: Ξ^{αβ}_{a,ij} = −½A^{βα}_a(∇_iA^{αβ}_j + ∇_jA^{αβ}_i). For n = 2, Ξ^{αβ} = C^{αβ}. |
-| Two-state skewness tensor `T_ab` (user's name, 2026-10-28) | T^{αβ}_{aij} = ⅓(Im[Ξ^{αβ}_{a,ij}] + Im[Ξ^{αβ}_{i,ja}] + Im[Ξ^{αβ}_{j,ai}]), the totally symmetric part of Im[C^{αβ}] (same as the six-ordering average of Im[C^{αβ}]). Two-state analogue of T_aij. For n = 2, T^{αβ} = ½(T^α − T^β). |
+| Two-state connection `C_ab` | C^{αβ}_{a,ij} = Tr[P^β ∂_aP^α ∂_i∂_jP^β + P^β ∂_aP^α ∂_iP^α ∂_jP^β] (the first index sits on ∂_aP^α), for **every pair** α, β; C^{αα}_{a,ij} = Q^α_{a,ij} |
+| Two-state torsionless quantum connection `Xi_ab` (user's name and symbol, 2026-10-27; LaTeX `\Xi`) | Ξ^{αβ}_{a,ij} = ½(C^{αβ}_{a,ij} + C^{αβ}_{a,ji}), so C^{αβ} = Ξ^{αβ} + ½𝒯^{αβ}. Ξ^{αβ} and 𝒯^{αβ} (real and imaginary parts) are the third-order two-state invariants. Covariant form (α ≠ β): Ξ^{αβ}_{a,ij} = −½A^{βα}_a(∇_iA^{αβ}_j + ∇_jA^{αβ}_i). For n = 2, Ξ^{αβ} = C^{αβ}. |
+| Two-state skewness tensor `T_ab` (user's name, 2026-10-28) | T^{αβ}_{aij} = Im[Ξ^{αβ}_(a,ij)] = ⅓(Im[Ξ^{αβ}_{a,ij}] + Im[Ξ^{αβ}_{i,ja}] + Im[Ξ^{αβ}_{j,ai}]) (use Ξ, not C: Im[C^{αβ}_(a,ij)] = T^{αβ}_aij + ½Im[𝒯^{αβ}_(a,ij)]), the totally symmetric part of Im[C^{αβ}] (same as the six-ordering average of Im[C^{αβ}]). Two-state analogue of T_aij. T^{αα} = T^α. For n = 2 and α ≠ β, T^{αβ} = ½(T^α − T^β). |
 | *Not a named quantity:* `Tr[P^β ∂_aP^α ∂_b∂_cP^β]` | The first word of C^{αβ} (called Q^{αβ}_{a,bc} in v5). It is not a quantum geometric invariant (user, 2026-10-26): it equals C^{αβ}_{a,bc} + i Σ_{λ≠α,β} A^{βα}_a A^{αλ}_b A^{λβ}_c. Do not use it as a library column or in results. |
 | Two-state torsion tensor `Torsion_ab` (LaTeX `\mathscr{T}` from the `mathrsfs` package, so that it is distinct from the skewness tensors T) | 𝒯^{αβ}_{a,ij} = Tr[P^β ∂_aP^α ∂_iP^α ∂_jP^β − P^β ∂_aP^α ∂_jP^α ∂_iP^β] = C^{αβ}_{a,ij} − C^{αβ}_{a,ji} (user's definition, 2026-10-26; checked to 2e−16). The form C^{αβ}_{j,ai} − C^{αβ}_{i,aj} is Mitscherling et al.'s index order and does not equal the trace in this convention. |
 | Two-state contorsion tensor `Contorsion_ab` (user, 2026-10-27; LaTeX `\mathscr{K}`, same script style as 𝒯) | 𝒦^{αβ}_{a,ij} = ½𝒯^{αβ}_{a,ij} − ½Re[𝒯^{αβ}_{i,ja} + 𝒯^{αβ}_{j,ia}] + (i/6)Im[𝒯^{αβ}_{i,ja} + 𝒯^{αβ}_{j,ia}], so that C^{αβ}_{a,ij} = Γ^{αβ}_{a,ij} + i(T^{αβ}_{aij} + ½Γ̃^{αβ}_{a,ij}) + 𝒦^{αβ}_{a,ij}. Re[𝒦] = Re[C] − Γ^{αβ} (Riemann–Cartan contorsion, first kind); ij-antisymmetric part = ½𝒯; no totally symmetric part; 𝒦^{βα} = (𝒦^{αβ})*; zero for n = 2. Not an independent column: it is a fixed combination of torsion components. |
@@ -107,21 +118,28 @@ These come from the local expansion of the interband Wilson loop W^{αβ}_ij[k, 
 | Covariant derivative of the interband connection `nablaA` | ∇_iA^{αβ}_j = ∂_iA^{αβ}_j − i(A^{αα}_i − A^{ββ}_i)A^{αβ}_j for α ≠ β, with A^{αα}_i = i⟨α\|∂_iα⟩ the intraband Berry connection. Under \|α⟩ → e^{iφ^α}\|α⟩ it changes by e^{i(φ^β−φ^α)}, like A^{αβ}_j, so only products along closed band cycles (for example A^{βα}_a ∇_iA^{αβ}_j) are gauge invariant. (∇_iA^{αβ}_j)* = ∇_iA^{βα}_j. Same as the generalized derivative r^{αβ}_{j;i} of Sipe and Shkrebtii. Numerically: use a smooth gauge on the stencil, or use only the gauge-invariant products. |
 
 
+**Scope of the two-state forms (user, v14, 2026-11-05).**
+- The projector traces above **define** Q^{αβ} and C^{αβ} for every pair of bands, α = β included. For α = β they are the single-band forms: Q^{αα}_ij = Q^α_ij, C^{αα}_{a,ij} = Q^α_{a,ij}; then 𝒯^{αα} = 𝒦^{αα} = 0, T^{αα} = T^α, and the decompositions of C reduce to the single-band decomposition.
+- Dipole forms are identities, not definitions: Q^{αβ}_ij = δ^{αβ}Q^α_ij − Tr[e^{βα}_i e^{αβ}_j] and C^{αβ}_{a,ij} = δ^{αβ}Q^α_{a,ij} − Tr[e^{βα}_a ∂_ie^{αβ}_j]. **Never write −Tr[e^{βα}_i e^{αβ}_j] or −Tr[e^{βα}_a ∂_ie^{αβ}_j] as the definition**: they are only the α ≠ β part (for α = β the dipole traces vanish).
+- Every pair (α = β included): compatibility; completeness Σ_α Q^{αβ}_ij = 0 (sum over all α, β included); the decompositions C = Ξ + ½𝒯 = Γ + i(T + ½Γ̃) + 𝒦; the Bianchi identity (for α = β it reads ∂_(a Ω^α_ij) = 0).
+- Only α ≠ β: the covariant forms −A^{βα}_iA^{αβ}_j and −A^{βα}_a∇_iA^{αβ}_j; band exchange (it fails for α = β by order one, because Q^α_ij is Hermitian in ij, not real); Σ_{α≠β} Q^{αβ}_ij = −Q^β_ij; the connection sum rule −Σ_{α≠β} C^{αβ}_{i,hj} = Q^β_{i,hj} + iΣ_{α≠β}Σ_{λ∉{α,β}} Tr[e^{βα}_i e^{αλ}_h e^{λβ}_j] (including α = β: Σ_α C^{αβ}_{i,hj} = −iΣ_{α≠β}Σ_{λ∉{α,β}} Tr[e^{βα}_i e^{αλ}_h e^{λβ}_j]); the expansion of the interband Wilson loop; the third-band form of the torsion; J1–J8 of Section 3b.
+- Code: functions that implement a covariant, dipole or band-exchange form must refuse α = β (raise an error), not return a value.
+
 **Multi-state identities (proved in the Project chat, 2026-10-26; checked numerically to ≤ 1.6e−15; see `phase3_plan.tex`):**
 - Band selection: P^α ∂_iP^λ P^β = 0 for λ ∉ {α, β}; P^α ∂_iP^α P^β = −P^α ∂_iP^β P^β for α ≠ β.
-- Rank-one form: e^{αβ}_a = \|α⟩A^{αβ}_a⟨β\|, so Q^{αβ}_ij = −A^{βα}_i A^{αβ}_j.
+- Rank-one form (α ≠ β): e^{αβ}_a = \|α⟩A^{αβ}_a⟨β\|, so Q^{αβ}_ij = −A^{βα}_i A^{αβ}_j for α ≠ β (for α = β, Q^{αα}_ij = Q^α_ij).
 - The modulus of the three-state triple is two-state: Tr[e^{αβ}_a e^{βλ}_i e^{λα}_k] Tr[e^{αλ}_{k′} e^{λβ}_{i′} e^{βα}_{a′}] = −Q^{αβ}_{a′a} Q^{βλ}_{i′i} Q^{λα}_{k′k}.
 - Unit-weight band sum: Tr[P^β ∂_aP^α ∂_iP^α ∂_jP^β] = −i Σ_{λ≠α,β} A^{βα}_a A^{αλ}_i A^{λβ}_j; its ij-antisymmetric part is 𝒯^{αβ}_{a,ij}.
 - Energy-weighted band sum: Σ_{μ≠ν,γ} (ε^μ − ε^ν) A^{γν}_i A^{νμ}_j A^{μγ}_h = −i Tr[P^γ ∂_iP^ν P^ν ∂_jH (𝕀 − P^ν − P^γ) ∂_hP^γ P^γ].
 
 **Connection identities (proved in the Project chat, 2026-10-26, `phase3a_report.tex` v2 Sections 6–7; checked numerically to ≤ 4.4e−16 for n = 2–5):**
-- Covariant form: C^{αβ}_{a,ij} = −A^{βα}_a ∇_iA^{αβ}_j, with ∇_iA^{αβ}_j = ∂_iA^{αβ}_j − i(A^{αα}_i − A^{ββ}_i)A^{αβ}_j (Ahn et al., Nat. Phys. 18, 290 (2022), up to sign and index order).
-- Band exchange: C^{βα} = (C^{αβ})*, 𝒯^{βα} = (𝒯^{αβ})*, Q^{βα} = (Q^{αβ})*. Real parts are band-symmetric, imaginary parts band-antisymmetric; never use both orders as separate columns.
-- Torsion is three-state: 𝒯^{αβ}_{a,ij} = −A^{βα}_a(∇_iA^{αβ}_j − ∇_jA^{αβ}_i) = −i Σ_{λ≠α,β} A^{βα}_a (A^{αλ}_i A^{λβ}_j − A^{αλ}_j A^{λβ}_i); zero for n = 2.
-- Compatibility: ∂_iQ^{αβ}_{aj} = C^{αβ}_{a,ij} + (C^{αβ}_{j,ia})*.
+- Covariant form (α ≠ β): C^{αβ}_{a,ij} = −A^{βα}_a ∇_iA^{αβ}_j, with ∇_iA^{αβ}_j = ∂_iA^{αβ}_j − i(A^{αα}_i − A^{ββ}_i)A^{αβ}_j (Ahn et al., Nat. Phys. 18, 290 (2022), up to sign and index order).
+- Band exchange (α ≠ β only; for α = β it fails, because Q^α_ij is Hermitian in ij, not real): C^{βα} = (C^{αβ})*, 𝒯^{βα} = (𝒯^{αβ})*, Q^{βα} = (Q^{αβ})*. Real parts are band-symmetric, imaginary parts band-antisymmetric; never use both orders as separate columns.
+- Torsion is three-state (α ≠ β; 𝒯^{αα} = 0): 𝒯^{αβ}_{a,ij} = −A^{βα}_a(∇_iA^{αβ}_j − ∇_jA^{αβ}_i) = −i Σ_{λ≠α,β} A^{βα}_a (A^{αλ}_i A^{λβ}_j − A^{αλ}_j A^{λβ}_i); zero for n = 2.
+- Compatibility (every pair, α = β included): ∂_iQ^{αβ}_{aj} = C^{αβ}_{a,ij} + (C^{αβ}_{j,ia})*.
 - Real part of Ξ: Re[Ξ^{αβ}_{a,ij}] = Γ^{αβ}_{a,ij} − ½Re[𝒯^{αβ}_{i,ja} + 𝒯^{αβ}_{j,ia}], with Γ^{αβ}_{a,ij} = ½(∂_i g^{αβ}_{aj} + ∂_j g^{αβ}_{ai} − ∂_a g^{αβ}_{ij}).
 - Imaginary part of Ξ: Im[Ξ^{αβ}_{a,ij}] = T^{αβ}_{aij} + ½Γ̃^{αβ}_{a,ij} + (1/6)Im[𝒯^{αβ}_{i,ja} + 𝒯^{αβ}_{j,ia}], with Γ̃^{αβ}_{a,ij} = −⅓(∂_iΩ^{αβ}_{aj} + ∂_jΩ^{αβ}_{ai}). (Single state: Q_{a,ij} = Γ_{a,ij} + i(T_aij + ½Γ̃_{a,ij}), the same without torsion.)
-- Two-state Bianchi identity: ∂_aΩ^{νγ}_{ij} + ∂_iΩ^{νγ}_{ja} + ∂_jΩ^{νγ}_{ai} = −2 Im[𝒯^{γν}_{a,ij} + 𝒯^{γν}_{i,ja} + 𝒯^{γν}_{j,ai}]; Σ_{γ≠ν} Ω^{νγ} = Ω^ν.
+- Two-state Bianchi identity, ∂_(a Ω^{νγ}_ij) = −2Im[𝒯^{γν}_(a,ij)], written out: ∂_aΩ^{νγ}_{ij} + ∂_iΩ^{νγ}_{ja} + ∂_jΩ^{νγ}_{ai} = −2 Im[𝒯^{γν}_{a,ij} + 𝒯^{γν}_{i,ja} + 𝒯^{γν}_{j,ai}]; Σ_{γ≠ν} Ω^{νγ} = Ω^ν.
 - Torsion terms in Ξ: Ξ^{αβ}_{a,ij} has no antisymmetric part in ij, but its real and imaginary parts contain the torsion with other index placements (𝒯_{i,ja} + 𝒯_{j,ia}, symmetric in ij), because compatibility mixes the first index of C into the last pair. Symmetric combination: Re[Ξ^{αβ}_{i,jh} + Ξ^{αβ}_{j,ih}] = ∂_h g^{αβ}_{ij} + ½Re[𝒯^{αβ}_{i,jh} + 𝒯^{αβ}_{j,ih}].
 - Partition identity (any split of all bands into two groups 𝒜 and ℬ that together contain every band): Σ_{α∈𝒜} Σ_{β∈ℬ} Re[Tr[P^β ∂_iP^α ∂_jP^α ∂_hP^β] + Tr[P^β ∂_jP^α ∂_iP^α ∂_hP^β]] = −Σ_{α<α′∈𝒜} Re[𝒯^{αα′}_{i,jh} + 𝒯^{αα′}_{j,ih}]. Checked to ≤ 5.3e−16 (n = 3–5, ten splits).
 - Christoffel band sum: Σ_{β≠α} Γ^{βα}_{a,ij} = −Γ^α_{a,ij} (from Σ_{β≠α} g^{βα} = −g^α).
@@ -206,9 +224,22 @@ The user's decision (2026-10-28): the fourth-order multi-state basis is built fr
 - Compute every geometric object from **numerical projectors**, using the projector definitions above as the primary definitions.
 - Momentum derivatives must be **high-accuracy**: periodic FFT derivatives, which are exact for smooth periodic models, or the exact method chosen in the Phase 0 design note. Never use plain finite differences for new geometry.
 - **Building blocks (user's decision, 2026-10-20):** express results in **tangent-index objects**.
-  - For two-band work the extrinsic building block is **T_aij**, together with g, Ω, their derivatives, and later Λ, Λ̃.
+  - For two-band work the extrinsic building block is **T_aij**, together with g, Ω, their derivatives, and, at rank 4, the kurtosis tensor Λ_aijk (with Re/Im of Q_{a,ijk} written through the v14 decomposition, not as columns).
   - Ω̃_{aa′} and K^{a′}_ij depend on the normal basis, so use them only in a′-summed forms such as Σ_{a′}Ω̃_{aa′}K^{a′}_ij. Leave them out until the discovery phase.
   - Other contractions, such as Σ_{a′,b′}g̃_{a′b′}K^{a′}K^{b′}, would define **new higher-order forms**. They need a geometric and physical interpretation first. Treat them as candidates in the discovery phase, never as default library members.
 - **Band-sum orientation (user, 2026-10-27).** Write band-summed results with explicit sums over occupied bands (finite in real systems). Unoccupied bands may appear only as the single unoccupied member γ of an (occupied ν, unoccupied γ) pair, as in the Kubo formula. Do not use tensors of two unoccupied bands or nested sums over unoccupied bands; use occupied-pair invariants, completeness (Σ_{γ∈unocc} P^γ = 𝕀 − Σ_{ν∈occ} P^ν), the partition identity of Section 3, and two-state traces (which contain all third bands without enumerating them). Every superscript on a geometric quantity must be a band label; never put a set name such as "occ" in the band slot (write the sum over the bands instead). Where a term genuinely depends on the individual unoccupied bands, say so with the evidence. **Internal band sums (user, 2026-11-04, option C).** In a pair-resolved (ν, γ) term, a sum over the bands other than ν and γ (regardless of occupation) is an internal sum of that pair's term and is allowed, single (as in the order-q¹ result, Σ_{μ∉{ν,γ}}) or double (Σ_{σ∉{ν,γ}} Σ_{τ∉{ν,γ,σ}}). Present every term with a double internal sum in two forms: (i) in invariants with the explicit sums, and (ii) next to it, the collapsed computational form in which one sum is removed by completeness, for example Σ_{τ∉{ν,γ,σ}} Tr[e^{νγ}_a e^{γσ}_i e^{στ}_k e^{τν}_l] = Tr[e^{νγ}_a e^{γσ}_i P^σ ∂_kP^σ (𝕀 − P^ν − P^γ − P^σ) ∂_lP^ν P^ν] (with an energy weight of τ, insert H next to the complement projector), clearly marked as not an invariant.
 - **Building blocks (user, 2026-10-28).** Only quantum geometric invariants are building blocks: real and imaginary parts, and parts symmetric or antisymmetric in index pairs, of the Hermitian forms (and their combinations). Composite invariants (Q_{a,ij}, Im[Q], Ξ^{αβ}, C^{αβ}) are allowed. Where it costs no extra run time, effort or accuracy, also give the final result in the decomposed blocks, which are preferred for their symmetry and interpretation: g, Ω, Γ, Γ̃, the skewness tensors T^α and T^{αβ}, and the torsion 𝒯^{αβ} (or contorsion 𝒦^{αβ}), using Q_{a,ij} = Γ_{a,ij} + i(T_{aij} + ½Γ̃_{a,ij}) and C^{αβ} = Γ^{αβ} + i(T^{αβ} + ½Γ̃^{αβ}) + 𝒦^{αβ}. Traces that are not invariants (for example the second trace of C^{αβ}, whose ij-symmetric part is not an invariant) are never building blocks and are not named; a term that needs one is reported as not expressible in invariants.
 - If a definition can't be implemented unambiguously, or two of the user's definitions disagree numerically, **report it to the user. Do not change the definition.**
+
+
+## 6. Translating results written before v14 (user, 2026-11-05)
+**Rank 4 (presentation only; no number changes).**
+- Old Λ_{a,ijk} (comma; "quantum curvature"; code `Lambda` = ½Tr[∂_aP ∂_i∂_j∂_kP]) is Re[Q_{a,ijk}] = Λ_aijk + ¾(∂_(i ∂_j g_k)a − ∂_a ∂_(i g_jk)).
+  - Contracted with four equal momenta it is the kurtosis tensor: Re[Q_{h,klm}]q^hq^kq^lq^m = Λ_hklm q^hq^kq^lq^m.
+  - Contracted with three: Re[Q_{k,lmj}]q^kq^lq^m = (Λ_klmj + ¼(∂_j∂_l g_mk − ∂_l∂_m g_jk))q^kq^lq^m.
+  - Two-band, q along x: Re[Q_{x,xxx}] = Λ_xxxx; Re[Q_{x,xxy}] = Λ_xxxy + ¼(∂_x∂_y g_xx − ∂_x∂_x g_xy).
+- Old Λ̃_{a,ijk} (code `Lambda_tilde`) is −2Im[Q_{a,ijk}] = −2(2∂_(a T_ijk) − ∂_a T_ijk + ¼∂_(i ∂_j Ω_k)a − 3g_(ij Ω_k)a).
+- Old C_{ai,jk} is 𝓡_{ai,jk}; old g̃_{b′d′} is δ_{b′d′}.
+- Code: keep `Lambda` and `Lambda_tilde` as deprecated aliases with that meaning (so old scripts and tests still run); add `Kurtosis`, `ReQ4`, `ImQ4`. New results use Λ_aijk, the derivative terms and −3g_(ij Ω_k)a, never Re/Im of Q_{a,ijk} as columns.
+
+**Two states.** Every result computed so far uses pairs of distinct bands (ν occupied, γ unoccupied; distinct occupied pairs; internal sums with exclusions), where the trace definitions and the dipole/covariant forms agree. No number changes. Statements written without "α ≠ β" (rank-one form, covariant forms, band exchange) must carry the restriction from v14 on.
