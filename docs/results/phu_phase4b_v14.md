@@ -31,7 +31,7 @@
 
 ## 2. The general result (unchanged)
 
-The next three subsections are `phu_phase4b.md` §1.1–§1.3 word for word. No term uses a retired symbol, and none uses an index bracket, so the v14 bracket rule changes nothing in them. The option C computational forms (§2.2) are unchanged because they use no retired symbol. Conventions v14 adds only the scope statements: every two-state form here is taken for a pair of distinct bands.
+The next three subsections are `phu_phase4b.md` §1.1–§1.3 verbatim. No term uses a retired symbol, and none uses an index bracket, so the v14 bracket rule changes nothing in them. The option C computational forms (§2.2) are unchanged because they use no retired symbol. Conventions v14 adds only the scope statements: every two-state form here is taken for a pair of distinct bands.
 
 ### 2.1 Pair-resolved (the (ν, γ) summand of manuscript Eq. (23), order-q² term)
 

@@ -94,7 +94,7 @@ Method: the source was parsed, not run. All 363 calls in the lane to a two-state
 | Label hash, PHU_S1 (Phase 4a cache; also Phase 4b's labels) | 81e742c6798df3d3… | 81e742c6798df3d3… | yes |
 | Phase 1 (1b) formula, primary and pruned, N = 128 | H1 3.77e-14, 1.33e-14; PHU_R1 3.79e-14, 1.33e-14 | same | yes |
 | Phase 2 F^(n), pruned and primary (H1, H2) | stored `assembly_check.json` | largest difference 0.0 | yes |
-| Phase 2b C1–C3 and integrand | stored record | PHU_A1, PHU_B1: identical before and after; identical to the stored `assembly_check.json` record: {'PHU_A1': True, 'PHU_B1': True} (392 s) | see left |
+| Phase 2b C1–C3 and integrand | stored record | PHU_A1, PHU_B1: identical before and after; identical to the stored `assembly_check.json` record for both (392 s) | see left |
 | Phase 3b formulas, all 5 (PHU_M5, M12) | worst 1.68e-15 | same | yes |
 | Phase 4a 79-term formula (PHU_F3, S1) | 2.86e-15, 5.27e-15 | same | yes; identical to stored `a_check.json`: True |
 | Phase 4b named result (PHU_M5, M12, D1, F3, S6) | pair-resolved ≤ 2.10e-15, band-summed ≤ 2.28e-15 | same | yes |
@@ -168,7 +168,7 @@ Section "Conventions v14 note (2026-11-05)" added after the title; original text
 
 ## 9. Git (M8)
 
-Commits on `feature/phu-phase4`, on top of 828c29a, nothing pushed: 7625c7d conventions v14; 5a0e995 v14 tests; 7b7b4ac v14 code names; d6e26e4 test fix; ee91717 Phase 2b restated in v14; 8b32367 v14 errata notes; d855c00 Phase 4b restated in v14; and the commit that adds this report with the M5 scripts and results.
+Commits on `feature/phu-phase4`, on top of 828c29a, nothing pushed: 7625c7d conventions v14; 5a0e995 v14 tests; 7b7b4ac v14 code names; d6e26e4 test fix; ee91717 Phase 2b restated in v14; 8b32367 v14 errata notes; d855c00 Phase 4b restated in v14; c142b29 report with the M5 scripts and results; and a wording fix.
 
 - **Pushed files that now carry a note** (their note reaches origin only when this branch is pushed): `phu_phase1.md`, `phu_phase1b.md`, `phu_phase2.md`, `phu_phase2b.md`, `phu_phase3a.md`, `phu_phase3b.md`, `phu_phase3b_connection.md`, `phu_phase4a.md`, `phu_phase4a_checkpoint.md`. Phase 4b's own 11 commits are not on origin, so "everything is pushed" holds for Phases 0–4a only.
 - **Draft note for the collaborator:** "I issued conventions v14: the two-state forms are now scoped (traces for every pair; rank-one, covariant and band-exchange forms for α ≠ β only), and Λ_{a,ijk}, Λ̃_{a,ijk} are retired in favor of the kurtosis tensor Λ_aijk, with `Lambda` and `Lambda_tilde` kept as deprecated aliases. No number in any result changed, and none of your code or tickets was touched; my write-ups on the `feature/phu-*` branches carry an errata note at the top."
