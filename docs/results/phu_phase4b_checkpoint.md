@@ -1,5 +1,13 @@
 # Phase 4b checkpoint: setup (Task A) and the n = 6 label census (Task B)
 
+## Conventions v14 note (2026-11-05)
+
+In this file Λ_{a,ijk} (comma; code `Lambda`) means Re[Q_{a,ijk}] and Λ̃_{a,ijk} (code `Lambda_tilde`) means −2Im[Q_{a,ijk}]. Both names are retired in v14. The translation is Re[Q_{a,ijk}] = Λ_aijk + ¾(∂_(i ∂_j g_k)a − ∂_a ∂_(i g_jk)) and −2Im[Q_{a,ijk}] = −2(2∂_(a T_ijk) − ∂_a T_ijk + ¼∂_(i ∂_j Ω_k)a − 3g_(ij Ω_k)a), where Λ_aijk = Re[Q_(a,ijk)] is the kurtosis tensor (no comma).
+
+The statement "no T^ν, Λ, Λ̃" about the general result stands. Pointer: `docs/results/phu_phase4b_v14.md`.
+
+Every number in this file is unchanged (`docs/results/phu_conventions_v14_migration.md`). The text below is left as written.
+
 *Branch `feature/phu-phase4`, 2026-11-04. Exploratory work in the user's lane, not a ticket. macOS 15.2 (arm64), Python
 3.12.7, NumPy 2.5.4. Code written with Claude Code (Opus 5.5) under the user's direction; disclose as AI-tool use per the
 course rules. Notation: `docs/notes/CONVENTIONS.md` v13 (commit d47a5fa) and Appendix N of the Phase 4b specification.*

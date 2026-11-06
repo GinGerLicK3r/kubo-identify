@@ -1,5 +1,13 @@
 # Phase 2 results: intraband correlator to q⁴ along x
 
+## Conventions v14 note (2026-11-05)
+
+In this file Λ_{a,ijk} (comma; code `Lambda`) means Re[Q_{a,ijk}] and Λ̃_{a,ijk} (code `Lambda_tilde`) means −2Im[Q_{a,ijk}]. Both names are retired in v14. The translation is Re[Q_{a,ijk}] = Λ_aijk + ¾(∂_(i ∂_j g_k)a − ∂_a ∂_(i g_jk)) and −2Im[Q_{a,ijk}] = −2(2∂_(a T_ijk) − ∂_a T_ijk + ¼∂_(i ∂_j Ω_k)a − 3g_(ij Ω_k)a), where Λ_aijk = Re[Q_(a,ijk)] is the kurtosis tensor (no comma).
+
+For q along x: Re[Q_{x,xxx}] = Λ_xxxx and Re[Q_{x,xxy}] = Λ_xxxy + ¼(∂_x∂_y g_xx − ∂_x∂_x g_xy). The order-q⁴ terms are restated in the migration report (M6); `Lambda_xxxx`-type names of Phase 2a (`formulas_epsV.md`) translate the same way.
+
+Every number in this file is unchanged (`docs/results/phu_conventions_v14_migration.md`). The text below is left as written.
+
 *Branch `feature/phu-phase2`, 2026-10-22. Exploratory work in the user's lane, not a ticket.
 macOS 15.2 (arm64), Python 3.12.7, NumPy 2.5.4, sympy 1.14.0 (installed into the project
 environment for Task F). Code written with Claude Code (Opus 5.5) under the user's direction;

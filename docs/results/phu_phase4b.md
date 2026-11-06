@@ -1,5 +1,13 @@
 # Phase 4b: the order-q² interband integrand in named invariants
 
+## Conventions v14 note (2026-11-05)
+
+Written under v13. **The v14 statement of this result is `docs/results/phu_phase4b_v14.md`.** In this file Λ_{a,ijk} (comma; code `Lambda`) means Re[Q_{a,ijk}] and Λ̃_{a,ijk} (code `Lambda_tilde`) means −2Im[Q_{a,ijk}]. Both names are retired in v14. The translation is Re[Q_{a,ijk}] = Λ_aijk + ¾(∂_(i ∂_j g_k)a − ∂_a ∂_(i g_jk)) and −2Im[Q_{a,ijk}] = −2(2∂_(a T_ijk) − ∂_a T_ijk + ¼∂_(i ∂_j Ω_k)a − 3g_(ij Ω_k)a), where Λ_aijk = Re[Q_(a,ijk)] is the kurtosis tensor (no comma).
+
+The general 76-term result has no rank-4 term and is unchanged, and no term uses a two-state form with α = β. **One reading changes:** "all in the symplectic sector" and "no quantum metric appears" (§0 item 8, §2) hold only for the v13 columns. In v14 columns Λ̃ is replaced by its decomposition, ∂_iT^ν cancels, and the n = 2 form contains −¼ g^ν_{hi} Ω^ν_{jk} + ⅛ g^ν_{hk} Ω^ν_{ij}.
+
+Every number in this file is unchanged (`docs/results/phu_conventions_v14_migration.md`). The text below is left as written.
+
 *Branch `feature/phu-phase4`, 2026-11-04/05. Exploratory work in the user's lane, not a ticket. macOS 15.2 (arm64), Python
 3.12.7, NumPy 2.5.4. Code written with Claude Code (Opus 5.5) under the user's direction; disclose as AI-tool use per the
 course rules. Notation: `docs/notes/CONVENTIONS.md` v13 (commit d47a5fa) and Appendix N of the Phase 4b specification.

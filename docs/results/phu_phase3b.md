@@ -1,5 +1,13 @@
 # Phase 3b results: the pair-resolved interband correlator and conductivity integrand to the order-q¹ term
 
+## Conventions v14 note (2026-11-05)
+
+Two-state scope: the projector traces define Q^{αβ} and C^{αβ} for every pair, α = β included. The rank-one form −A^{βα}A^{αβ}, the covariant forms −A^{βα}∇A^{αβ}, band exchange and −Tr[e^{βα}e^{αβ}] hold only for α ≠ β (conventions Section 3); read that restriction into every such statement here.
+
+Every pair (ν, γ) here has distinct bands, and every third-band sum excludes the pair.
+
+Every number in this file is unchanged (`docs/results/phu_conventions_v14_migration.md`). The text below is left as written.
+
 *Branch `feature/phu-phase3`, 2026-10-28. Exploratory work in the user's lane, not a ticket. macOS 15.2 (arm64),
 Python 3.12.7, NumPy 2.5.4, mpmath 1.3.0. Code written with Claude Code (Opus 5.5) under the user's direction;
 disclose as AI-tool use per the course rules. Notation: `docs/notes/CONVENTIONS.md` v10 and Appendix N of the Phase 3

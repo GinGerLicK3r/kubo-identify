@@ -1,5 +1,13 @@
 # Phase 1b results: normal frame, rank-4 identities, C = +1 coverage
 
+## Conventions v14 note (2026-11-05)
+
+In this file Λ_{a,ijk} (comma; code `Lambda`) means Re[Q_{a,ijk}] and Λ̃_{a,ijk} (code `Lambda_tilde`) means −2Im[Q_{a,ijk}]. Both names are retired in v14. The translation is Re[Q_{a,ijk}] = Λ_aijk + ¾(∂_(i ∂_j g_k)a − ∂_a ∂_(i g_jk)) and −2Im[Q_{a,ijk}] = −2(2∂_(a T_ijk) − ∂_a T_ijk + ¼∂_(i ∂_j Ω_k)a − 3g_(ij Ω_k)a), where Λ_aijk = Re[Q_(a,ijk)] is the kurtosis tensor (no comma).
+
+C_{aijk} (written C_{ai,jk} in the conventions up to v13) is renamed 𝓡_{ai,jk}, the intrinsic ambient curvature, and g̃_{b′d′} is δ_{b′d′}.
+
+Every number in this file is unchanged (`docs/results/phu_conventions_v14_migration.md`). The text below is left as written.
+
 *Branch `feature/phu-phase1b`, 2026-10-22. Exploratory work in the user's lane, not a ticket.
 macOS 15.2 (arm64), Python 3.12.7, NumPy 2.5.4. Code written with Claude Code (Opus 5.5)
 under the user's direction; disclose as AI-tool use per the course rules. Notation follows

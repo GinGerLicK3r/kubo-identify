@@ -1,5 +1,13 @@
 # Phase 2b results: intraband correlator and conductivity in general index form
 
+## Conventions v14 note (2026-11-05)
+
+In this file Λ_{a,ijk} (comma; code `Lambda`) means Re[Q_{a,ijk}] and Λ̃_{a,ijk} (code `Lambda_tilde`) means −2Im[Q_{a,ijk}]. Both names are retired in v14. The translation is Re[Q_{a,ijk}] = Λ_aijk + ¾(∂_(i ∂_j g_k)a − ∂_a ∂_(i g_jk)) and −2Im[Q_{a,ijk}] = −2(2∂_(a T_ijk) − ∂_a T_ijk + ¼∂_(i ∂_j Ω_k)a − 3g_(ij Ω_k)a), where Λ_aijk = Re[Q_(a,ijk)] is the kurtosis tensor (no comma).
+
+C1–C3 and the conductivity through the order-q² term contain no rank-4 form and are unchanged. The restated C4 is in the migration report (M6): the coefficients of Δ(v^V_i ∂_h∂_k∂_l g_mj + (i ↔ j)) and Δ(v^V_i ∂_h∂_k∂_j g_lm + (i ↔ j)) become −1/384 and +1/256 once Λ_{k,lmj} is written with Λ_klmj; this is a rewriting of the same function. The relation counts by old columns stand as counts of the v13 column list.
+
+Every number in this file is unchanged (`docs/results/phu_conventions_v14_migration.md`). The text below is left as written.
+
 *Branch `feature/phu-phase2b`, 2026-10-22. Exploratory work in the user's lane, not a ticket.
 macOS 15.2 (arm64), Python 3.12.7, NumPy 2.5.4, sympy 1.14.0. Code written with Claude Code (Opus 5.5)
 under the user's direction; disclose as AI-tool use per the course rules. Notation follows
