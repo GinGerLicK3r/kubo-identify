@@ -23,8 +23,11 @@ H-inserted words of the pair (nu, gamma) (not invariants; addendum M2, M5):
   vel_word     Tr[P^g d_xP^n d_yH d_zP^g]
   I9_trace     -i Tr[P^n d_xP^g P^g d_yP^g (1 - P^n - P^g) d_zH]  = sum_{mu != n, g} (eps^mu - eps^n) A^{ng}_x A^{gm}_y A^{mn}_z
   vel_torsion  Tr[P^n d_xP^g P^g d_yP^g (1 - P^n - P^g) d_zH] - (y <-> z)   (velocity-dressed torsion)
-Single-state forms of one band (single): Q2, g, Omega, Q3, Gamma, ImQ3, T, Gamma_tilde, Q4, Lambda,
-Lambda_tilde, as in hermitian_forms.
+Single-state forms of one band (single): Q2, g, Omega, Q3, Gamma, ImQ3, T, Gamma_tilde, Q4, ReQ4, ImQ4, Kurtosis, R_amb and the
+deprecated Lambda, Lambda_tilde, as in hermitian_forms.
+Scope (conventions v14, Section 3): two_state uses the projector traces, which define the forms for every pair, α = β included
+(Q^{αα} = Q^α, C^{αα}_{a,ij} = Q^α_{a,ij}, 𝒯^{αα} = 𝒦^{αα} = 0, T^{αα} = T^α). Band exchange (exchanged) and the triple
+(three_state) hold only for distinct bands and raise ValueError otherwise.
 """
 import itertools
 import numpy as np
@@ -127,6 +130,9 @@ def single(name, band, indices):
     if name == 'T':
         a, i, j = indices
         return scale(add(*(single('ImQ3', band, p) for p in ((a, i, j), (i, j, a), (j, a, i)))), 1/3)
+    if name == 'Kurtosis':
+        a, i, j, k = indices
+        return scale(add(*(single('ReQ4', band, p) for p in ((a, i, j, k), (i, j, k, a), (j, k, a, i), (k, a, i, j)))), 1/4)
     if name == 'Gamma_tilde':
         a, i, j = indices
         return scale(add(derivative(single('Omega', band, (a, j)), (i,)),
@@ -150,7 +156,7 @@ def _triple(a, b, l, x, y, z):
 
 
 def two_state(name, a, b, idx):
-    """Two-state object of the pair (alpha, beta) = (a, b) as an expression."""
+    """Two-state object of the pair (alpha, beta) = (a, b) as an expression (projector traces: every pair, a = b included)."""
     if name == 'Q2_ab':
         i, j = idx
         return [(1, ((b, ()), (a, (i,)), (b, (j,))))]
@@ -191,8 +197,20 @@ def two_state(name, a, b, idx):
     raise KeyError(name)
 
 
+def exchanged(name, a, b, idx):
+    """The form of the pair (b, a) from band exchange of the pair (a, b): (X^{ab})*. Only a != b (v14): for a = b it fails by
+    order one, because Q^a_ij is Hermitian in ij, not real."""
+    if a == b:
+        raise ValueError('band exchange holds only for distinct bands')
+    if name not in ('Q2_ab', 'C_ab', 'Xi_ab', 'Torsion_ab', 'Contorsion_ab'):
+        raise ValueError(f'no band exchange by conjugation for {name}')
+    return conj(two_state(name, a, b, idx))
+
+
 def three_state(name, a, b, l, idx):
-    """Three-state object of the bands (alpha, beta, lambda) = (a, b, l)."""
+    """Three-state object of the bands (alpha, beta, lambda) = (a, b, l), a dipole trace: adjacent bands must differ (v14)."""
+    if a == b or b == l or l == a:
+        raise ValueError('three-state forms need three distinct bands')
     x, y, z = idx
     if name == 'triple':
         return _triple(a, b, l, x, y, z)

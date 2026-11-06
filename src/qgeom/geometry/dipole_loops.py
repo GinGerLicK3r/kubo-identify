@@ -29,7 +29,9 @@ from . import multistate_invariants as mi
 
 
 def e_op(a, b, i):
-    assert a != b
+    """e^{ab}_i as an operator expression. Loops and the J1-J8 forms are dipole forms: distinct bands only (v14)."""
+    if a == b:
+        raise ValueError('dipole loops need adjacent bands to differ')
     return [(1j, ((a, ()), (b, (i,)), (b, ())))]
 
 

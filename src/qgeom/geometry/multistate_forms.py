@@ -16,6 +16,11 @@ context. Every public object is gauge invariant:
              Berry connections A^{alpha beta}_i = i<alpha|d_i beta> (each factor alone is gauge dependent)
 Single-state forms of each band reuse hermitian_forms.hermitian_form on that band's jets.
 
+Scope (conventions v14, Section 3). Q2_ab, g_ab, Omega_ab, C_ab, Torsion_ab are projector traces and hold for every pair, alpha =
+beta included. e_dip is the definition of the dipole and is zero for alpha = beta (the delta identities use that value). The
+forms that need distinct bands raise ValueError otherwise: triple, wilson, _connection, cycle and through it the energy-weighted
+triples. Q^{ab}_ij = -Tr[e^{ba}_i e^{ab}_j] is only the alpha != beta part: the identity is delta^{ab} Q^a_ij - Tr[e^{ba}_i e^{ab}_j].
+
 A form is a list of trace terms (coefficient, ((band, axes), ...)); a factor (band, axes) is
 d^axes P^band, with axes () for P^band itself. Momentum derivatives of a form follow from the Leibniz
 rule (band_trace), so d_h Q^{alpha beta}_ij and similar are exact.
@@ -83,22 +88,31 @@ def single_form(ctx, name, band, indices, derivative=()):
     return hermitian_form(name, ctx['P'][band], indices, derivative)
 
 
+def _distinct(*bands):
+    if any(bands[r] == bands[(r+1) % len(bands)] for r in range(len(bands))):
+        raise ValueError(f'adjacent bands must differ: {bands}')
+
+
 def e_dip(ctx, a, b, i):
+    """e^{ab}_i = i P^a d_iP^b P^b, for every pair (zero for a = b)."""
     p = ctx['P']
     return 1j*p[a][()]@p[b][(i,)]@p[b][()]
 
 
 def triple(ctx, a, b, l, x, i, k):
+    _distinct(a, b, l)
     return _tr(e_dip(ctx, a, b, x)@e_dip(ctx, b, l, i)@e_dip(ctx, l, a, k))
 
 
 def wilson(ctx_k, ctx_kq, a, b, i, j):
-    """W^{alpha beta}_ij[k, q] from the jets at k and at k + q (same band ordering)."""
+    """W^{alpha beta}_ij[k, q] from the jets at k and at k + q (same band ordering); alpha != beta only."""
+    _distinct(a, b)
     return _tr(e_dip(ctx_k, b, a, i)@e_dip(ctx_kq, a, b, j))
 
 
 def _connection(ctx, a, b, i):
     """A^{ab}_i = i<a|d_i b> = i<a|d_iH|b>/(eps^b - eps^a) for a != b. Gauge dependent: private."""
+    _distinct(a, b)
     u, e = ctx['vectors'], ctx['energies']
     elem = np.einsum('...r,...rs,...s->...', u[..., :, a].conj(), ctx['H'][(i,)], u[..., :, b])
     return 1j*elem/(e[..., b]-e[..., a])

@@ -5,6 +5,11 @@ T and Gamma_tilde follow [H] Eqs. (35), (37)-(38). Every form is a combination o
 traces Tr[X_I1 X_I2 ...] of projector derivatives X_I = d^I P (X_() = P), so the
 momentum derivatives of a form follow exactly from the Leibniz rule.
 Normal-bundle objects (N, K, Omega_tilde, g_tilde) are deliberately absent.
+
+Rank 4 (conventions v14, Sections 2 and 6): the named object is the kurtosis tensor `Kurtosis`, Λ_aijk = Re[Q_(a,ijk)], totally
+symmetric. `ReQ4`, `ImQ4` are Re[Q_{a,ijk}], Im[Q_{a,ijk}] (no names). `R_amb` is the intrinsic ambient curvature 𝓡_{ai,jk} (the
+v13 symbol C_{ai,jk}). DEPRECATED: `Lambda` (= Re[Q_{a,ijk}]) and `Lambda_tilde` (= −2Im[Q_{a,ijk}]) are retired names, kept
+with their old meaning so that old scripts, tests and frozen libraries still run; new results do not use them.
 """
 import itertools
 import numpy as np
@@ -22,6 +27,12 @@ FORMS = {
     'Gamma': (3, 'real', ((.5, ((0,), (1, 2))),)),
     'ImQ3': (3, 'imag', ((1, ((), (0,), (1, 2))),)),
     'Q4': (4, 'complex', ((1, ((), (0,), (1, 2, 3))),)),
+    'ReQ4': (4, 'real', ((1, ((), (0,), (1, 2, 3))),)),
+    'ImQ4': (4, 'imag', ((1, ((), (0,), (1, 2, 3))),)),
+    # R_{ai,jk} = 1/2 Tr[(P A P + (1 - P) A (1 - P)) B], A = d_a d_iP, B = d_j d_kP, with the bracket expanded.
+    'R_amb': (4, 'real', ((1, ((), (0, 1), (), (2, 3))), (-.5, ((), (0, 1), (2, 3))), (-.5, ((0, 1), (), (2, 3))),
+                          (.5, ((0, 1), (2, 3))))),
+    # Deprecated aliases (v14): Lambda = ReQ4, Lambda_tilde = -2 ImQ4.
     'Lambda': (4, 'real', ((.5, ((0,), (1, 2, 3))),)),
     'Lambda_tilde': (4, 'real', ((1j, ((), (0,), (1, 2, 3))), (-1j, ((), (1, 2, 3), (0,))))),
     # Rank 5 (Phase 2): Q_{a,ijkl} = Tr[P d_aP d_i d_j d_k d_lP]; the user names its parts ReQ5 and ImQ5.
@@ -31,9 +42,10 @@ FORMS = {
 }
 # Number of momentum derivatives acting on P (StructuralChannel.derivative_order).
 BASE_ORDER = dict(Q2=2, g=2, Omega=2, Q3=3, Gamma=3, ImQ3=3, T=3, Gamma_tilde=3,
-                  Q4=4, Lambda=4, Lambda_tilde=4, Q5=5, ReQ5=5, ImQ5=5)
-REAL_FORMS = ('g', 'Omega', 'Gamma', 'ImQ3', 'T', 'Gamma_tilde', 'Lambda', 'Lambda_tilde', 'ReQ5', 'ImQ5')
-SEPARATED = ('ReQ5', 'ImQ5')   # channel labels with the first index set off by a comma, e.g. ReQ5_x,xxxy
+                  Q4=4, Lambda=4, Lambda_tilde=4, ReQ4=4, ImQ4=4, Kurtosis=4, R_amb=4, Q5=5, ReQ5=5, ImQ5=5)
+REAL_FORMS = ('g', 'Omega', 'Gamma', 'ImQ3', 'T', 'Gamma_tilde', 'Lambda', 'Lambda_tilde', 'ReQ4', 'ImQ4', 'Kurtosis', 'R_amb',
+              'ReQ5', 'ImQ5')
+SEPARATED = ('ReQ4', 'ImQ4', 'ReQ5', 'ImQ5')   # channel labels with the first index set off by a comma, e.g. ReQ5_x,xxxy
 
 
 def _axes(indices):
@@ -65,7 +77,8 @@ def hermitian_form(name, jets, indices, derivative=()):
     jets maps sorted multi-indices to d^I P (with () -> P), e.g. from
     projector_jets or periodic_projector_jets. indices follow the sheet's
     subscripts: Gamma_{a,ij} -> (a, i, j); axes may be ints or 'x', 'y', 'z'.
-    Q2, Q3, Q4 are complex; every other form is real.
+    Q2, Q3, Q4 are complex; every other form is real. Lambda and Lambda_tilde are deprecated (v14): use
+    ReQ4, ImQ4 or the kurtosis tensor Kurtosis.
     """
     indices, derivative = _axes(indices), _axes(derivative)
     if name == 'T':
@@ -75,6 +88,9 @@ def hermitian_form(name, jets, indices, derivative=()):
         a, i, j = indices
         return -(hermitian_form('Omega', jets, (a, j), derivative+(i,))
                  +hermitian_form('Omega', jets, (a, i), derivative+(j,)))/3
+    if name == 'Kurtosis':
+        a, i, j, k = indices
+        return sum(hermitian_form('ReQ4', jets, p, derivative) for p in ((a, i, j, k), (i, j, k, a), (j, k, a, i), (k, a, i, j)))/4
     if name not in FORMS:
         raise ValueError(f'Unknown form {name}')
     rank, part, terms = FORMS[name]
