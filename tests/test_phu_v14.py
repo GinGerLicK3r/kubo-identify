@@ -197,8 +197,9 @@ class TwoStateScope(unittest.TestCase):
                                             two(c, 'Q2_ab', b, a, (i, j))), TOL)
                     for name in ('C_ab', 'Xi_ab', 'Torsion_ab', 'Contorsion_ab'):
                         for x, i, j in comps(d, 3):
+                            # scale: the size of C, since 𝒯 and 𝒦 vanish for n = 2 and a ratio of roundoff means nothing
                             self.assertLess(rel(mi.evaluate(c, mi.exchanged(name, a, b, (x, i, j))),
-                                                two(c, name, b, a, (x, i, j))), TOL)
+                                                two(c, name, b, a, (x, i, j)), np.abs(two(c, 'C_ab', a, b, (x, i, j))).max()), TOL)
 
     def test_band_exchange_fails_for_equal_bands_by_order_one(self):
         c = context(3, 2)
