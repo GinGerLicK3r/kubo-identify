@@ -1,0 +1,32 @@
+[03:12:35 +0 s, peak 0.0 GB] library f_library_frozen.json SHA-256 ce56c6c4b0907fcfd4431ff23e6ea162310adaa857965c8ad15ec5554ff0b8c8: 655 columns
+[03:12:59 +25 s, peak 1.6 GB]   fit: block (ε^γ − ε^ν) (ε^γ − ε^ν) done  [24 s]
+[03:14:44 +130 s, peak 1.9 GB]   fit: block (ε^γ − ε^ν) (ε^μ − ε^ν) done  [129 s]
+[03:14:45 +130 s, peak 1.9 GB]   fit: block v^γ_h (ε^γ − ε^ν) done  [129 s]
+[03:14:46 +131 s, peak 1.9 GB]   fit: block v^γ_i (ε^γ − ε^ν) done  [131 s]
+[03:14:49 +135 s, peak 1.9 GB]   fit: block v^μ_h (ε^γ − ε^ν) done  [134 s]
+[03:14:55 +141 s, peak 1.9 GB]   fit: block v^μ_i (ε^γ − ε^ν) done  [140 s]
+[03:14:56 +141 s, peak 1.9 GB]   fit: block v^ν_h (ε^γ − ε^ν) done  [140 s]
+[03:14:57 +142 s, peak 1.9 GB]   fit: block v^ν_i (ε^γ − ε^ν) done  [142 s]
+[03:14:57 +142 s, peak 1.9 GB]   fit: block ∂_h∂_iε^γ (ε^γ − ε^ν) done  [142 s]
+[03:14:57 +142 s, peak 1.9 GB]   fit: block ∂_h∂_kε^γ (ε^γ − ε^ν) done  [142 s]
+[03:14:57 +143 s, peak 1.9 GB]   fit: block ∂_h∂_iε^ν (ε^γ − ε^ν) done  [142 s]
+[03:14:57 +143 s, peak 1.9 GB]   fit: block ∂_h∂_kε^ν (ε^γ − ε^ν) done  [142 s]
+[03:14:57 +143 s, peak 1.9 GB] fit rows 2304 x 655 columns (0.011 GB)  [142 s]
+[03:15:21 +166 s, peak 1.9 GB]   validation: block (ε^γ − ε^ν) (ε^γ − ε^ν) done  [166 s]
+[03:17:06 +271 s, peak 1.9 GB]   validation: block (ε^γ − ε^ν) (ε^μ − ε^ν) done  [271 s]
+[03:17:07 +272 s, peak 1.9 GB]   validation: block v^γ_h (ε^γ − ε^ν) done  [271 s]
+[03:17:08 +273 s, peak 1.9 GB]   validation: block v^γ_i (ε^γ − ε^ν) done  [273 s]
+[03:17:11 +277 s, peak 1.9 GB]   validation: block v^μ_h (ε^γ − ε^ν) done  [276 s]
+[03:17:17 +283 s, peak 1.9 GB]   validation: block v^μ_i (ε^γ − ε^ν) done  [282 s]
+[03:17:18 +283 s, peak 1.9 GB]   validation: block v^ν_h (ε^γ − ε^ν) done  [282 s]
+[03:17:19 +284 s, peak 1.9 GB]   validation: block v^ν_i (ε^γ − ε^ν) done  [284 s]
+[03:17:19 +285 s, peak 1.9 GB]   validation: block ∂_h∂_iε^γ (ε^γ − ε^ν) done  [284 s]
+[03:17:19 +285 s, peak 1.9 GB]   validation: block ∂_h∂_kε^γ (ε^γ − ε^ν) done  [284 s]
+[03:17:19 +285 s, peak 1.9 GB]   validation: block ∂_h∂_iε^ν (ε^γ − ε^ν) done  [284 s]
+[03:17:19 +285 s, peak 1.9 GB]   validation: block ∂_h∂_kε^ν (ε^γ − ε^ν) done  [284 s]
+[03:17:19 +285 s, peak 1.9 GB] validation rows 2304 x 655 columns (0.011 GB)  [284 s]
+[03:17:19 +285 s, peak 1.9 GB] least squares + pruning: 47 terms, residual 9.3e-15, rational 3.8e-15, validation 2.5e-15
+[03:17:34 +299 s, peak 1.9 GB] LASSO: {'lam': 6.005904513218363e-10, 'converged': False, 'sweeps': 20000, 'kkt_normalized': 0.00013225839254968054, 'selected': 651, 'residual': 0.019990230345668422, 'validation_residual': 0.06810645871598577, 'seconds': 14.382310152053833}
+[03:17:43 +308 s, peak 1.9 GB] comparison on 3D n = 6 rows done
+[03:17:49 +314 s, peak 1.9 GB] comparison on 3D n = 5 rows done
+[03:17:49 +314 s, peak 1.9 GB] summary: {'lasso': 651, 'least_squares': 47, 'canonical_n6': 47, 'canonical_n5': 47}
