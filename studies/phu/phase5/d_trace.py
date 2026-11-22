@@ -116,6 +116,43 @@ def col_value(ctx, col, bmap, axes, I):
     return .25*total
 
 
+def block_value(ctx, block, col, bmap, axes):
+    """Block-form term at the model's own energies: projected (energy factor) x part(Tr[word]) / (ε^γ − ε^ν); the energy
+    factor is ε^γ − ε^ν (block '1'), ε^μ − ε^ν ('w^μ') or the energy jet of the block's band at the letters S."""
+    E = ctx['eps']
+    total = np.zeros(ctx['energies'].shape[:-1])
+    for perm, sign in GROUP:
+        ax = tuple(axes[perm[s]] for s in range(4))
+        if block['kind'] == '1':
+            f = E[bmap['g']][()]-E[bmap['n']][()]
+        elif block['kind'] == 'w':
+            f = E[bmap['m']][()]-E[bmap['n']][()]
+        else:
+            f = E[bmap[block['role']]][tuple(sorted(ax[s] for s in col['S']))]
+        w = mi.evaluate(ctx, [(1, tuple((bmap[b], tuple(sorted(ax[s] for s in T))) for b, T in col['word']))])
+        total = total+sign*f*(w.real if col['part'] == 'Re' else w.imag)
+    return .25*total/(E[bmap['g']][()]-E[bmap['n']][()])
+
+
+def block_formula_value(ctx, bterms, nu, ga, axes, n):
+    """The correction from the block form (internal sums over μ explicit)."""
+    others = [m for m in range(n) if m not in (nu, ga)]
+    out = 0.
+    for block in BLOCKS:
+        for c, col in bterms[block['name']]:
+            for m in (others if 'm' in block['bands'] else [None]):
+                bmap = dict(n=nu, g=ga) if m is None else dict(n=nu, g=ga, m=m)
+                out = out+float(c)*block_value(ctx, block, col, bmap, axes)
+    return out
+
+
+def frozen_blocks():
+    """{block: [(Fraction, col)]} of the frozen correction (block form)."""
+    f = read(FROZEN)['block_terms']
+    return {k: [(Fraction(t['fraction']), dict(S=tuple(t['S']), word=tuple((w[0], tuple(w[1])) for w in t['word']), part=t['part']))
+                for t in v] for k, v in f.items()}
+
+
 # --- data -----------------------------------------------------------------------------------------------------------
 
 def load_sets():
@@ -339,7 +376,9 @@ def run_compare():
                             'from the exact route D2 (agreed with the fit D1); schema of fourth_order/g_formula_frozen.json; '
                             'frozen before any held-out evaluation.', terms=terms,
                        blocks={k: [dict(fraction=str(c), column=render(next(b for b in BLOCKS if b['name'] == k), col)) for c, col in v]
-                               for k, v in d2.items()}))
+                               for k, v in d2.items()},
+                       block_terms={k: [dict(fraction=str(c), S=list(col['S']), word=[[w[0], list(w[1])] for w in col['word']],
+                                             part=col['part']) for c, col in v] for k, v in d2.items()}))
     out['frozen'] = dict(file=FROZEN.name, sha256=sha256(FROZEN), terms=len(terms))
     out['frozen_vs_labels'] = frozen_vs_labels()
     write(RESULTS/'d_compare.json', out)
@@ -366,14 +405,18 @@ def frozen_vs_labels(cases=('PHU_M1', 'PHU_M12', 'PHU_F3', 'PHU_S1', 'PHU_S4', '
         p = sets[case]
         d = p['dimension']
         ctx = model_band_jets(build(p), z['k'][sel], 3)
-        err = scale = 0.
+        bterms = frozen_blocks()
+        err = err_b = scale = 0.
         for t, (nu, ga) in enumerate(pairs(p['bands'])):
             for ax in itertools.product(range(d), repeat=4):
                 f = sum(float(c)*ll.value(ctx, col, nu, ga, ax) for col, c in terms)
+                fb = block_formula_value(ctx, bterms, nu, ga, ax, p['bands'])
                 y = z['C2'][sel, t, ax[0], ax[1], list(multisets(d, 2)).index(tuple(sorted(ax[2:])))]
-                err, scale = max(err, float(np.abs(f-y).max())), max(scale, float(np.abs(y).max()))
+                err, err_b = max(err, float(np.abs(f-y).max())), max(err_b, float(np.abs(fb-y).max()))
+                scale = max(scale, float(np.abs(y).max()))
+        big = max(float(np.abs(ctx['P'][b][a]).max()) for b in range(p['bands']) for a in ctx['P'][b] if len(a) == 3)
         mi.clear_cache(ctx)
-        out[case] = err/scale
+        out[case] = dict(block_form=err_b/scale, raw_energy_schema=err/scale, largest_third_derivative_of_P_over_largest_correction=big/scale)
     return out
 
 

@@ -1,0 +1,550 @@
+{
+ "library_sha256": "07b61305920f89684a22bdd18fe394bf872d8aabe9cca49e35f3224c59934861",
+ "blocks": [
+  {
+   "block": "1",
+   "columns": 33,
+   "rows": 3840,
+   "residual": 3.278780453963497e-15,
+   "n_terms": 1,
+   "terms": [
+    {
+     "index": 3,
+     "column": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) Im[Tr[P^\u03bd \u2202_ihkP^\u03b3 \u2202_jP^\u03b3 P^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+     "value": 0.1666666666666666,
+     "fraction": "1/6",
+     "deviation": 3.330669073875471e-16,
+     "spec": {
+      "S": [],
+      "word": [
+       [
+        "n",
+        []
+       ],
+       [
+        "g",
+        [
+         0,
+         2,
+         3
+        ]
+       ],
+       [
+        "g",
+        [
+         1
+        ]
+       ],
+       [
+        "n",
+        []
+       ]
+      ],
+      "part": "Im"
+     }
+    }
+   ],
+   "rational_residual": 3.22850545262542e-15,
+   "validation_residual": 1.1114419688711216e-14
+  },
+  {
+   "block": "w^\u03bc",
+   "columns": 36,
+   "rows": 3840,
+   "residual": 4.434612277634115e-15,
+   "n_terms": 1,
+   "terms": [
+    {
+     "index": 1,
+     "column": "\u03a3_{\u03bc\u2209{\u03bd,\u03b3}} (\u03b5^\u03bc \u2212 \u03b5^\u03bd) Im[Tr[P^\u03bd \u2202_ihkP^\u03bc \u2202_jP^\u03b3 P^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+     "value": 0.16666666666666669,
+     "fraction": "1/6",
+     "deviation": 1.6653345369377346e-16,
+     "spec": {
+      "S": [],
+      "word": [
+       [
+        "n",
+        []
+       ],
+       [
+        "m",
+        [
+         0,
+         2,
+         3
+        ]
+       ],
+       [
+        "g",
+        [
+         1
+        ]
+       ],
+       [
+        "n",
+        []
+       ]
+      ],
+      "part": "Im"
+     }
+    }
+   ],
+   "rational_residual": 4.4258082471234885e-15,
+   "validation_residual": 3.8933685179311025e-15
+  },
+  {
+   "block": "v^\u03bd",
+   "columns": 18,
+   "rows": 3840,
+   "residual": 1.8261336943105053e-15,
+   "n_terms": 3,
+   "terms": [
+    {
+     "index": 5,
+     "column": "v^\u03bd_i Im[Tr[P^\u03bd \u2202_jP^\u03bd \u2202_hkP^\u03b3 P^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+     "value": -0.16666666666666666,
+     "fraction": "-1/6",
+     "deviation": 0.0,
+     "spec": {
+      "S": [
+       0
+      ],
+      "word": [
+       [
+        "n",
+        []
+       ],
+       [
+        "n",
+        [
+         1
+        ]
+       ],
+       [
+        "g",
+        [
+         2,
+         3
+        ]
+       ],
+       [
+        "n",
+        []
+       ]
+      ],
+      "part": "Im"
+     }
+    },
+    {
+     "index": 9,
+     "column": "v^\u03bd_i Im[Tr[P^\u03bd \u2202_jP^\u03bd \u2202_hP^\u03b3 \u2202_kP^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+     "value": -0.3333333333333349,
+     "fraction": "-1/3",
+     "deviation": 4.829470157119408e-15,
+     "spec": {
+      "S": [
+       0
+      ],
+      "word": [
+       [
+        "n",
+        []
+       ],
+       [
+        "n",
+        [
+         1
+        ]
+       ],
+       [
+        "g",
+        [
+         2
+        ]
+       ],
+       [
+        "n",
+        [
+         3
+        ]
+       ]
+      ],
+      "part": "Im"
+     }
+    },
+    {
+     "index": 11,
+     "column": "v^\u03bd_h Im[Tr[P^\u03bd \u2202_ikP^\u03bd \u2202_jP^\u03b3 P^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+     "value": 0.33333333333333376,
+     "fraction": "1/3",
+     "deviation": 1.332267629550186e-15,
+     "spec": {
+      "S": [
+       2
+      ],
+      "word": [
+       [
+        "n",
+        []
+       ],
+       [
+        "n",
+        [
+         0,
+         3
+        ]
+       ],
+       [
+        "g",
+        [
+         1
+        ]
+       ],
+       [
+        "n",
+        []
+       ]
+      ],
+      "part": "Im"
+     }
+    }
+   ],
+   "rational_residual": 1.5762357899773638e-15,
+   "validation_residual": 1.8054715058759577e-15
+  },
+  {
+   "block": "v^\u03b3",
+   "columns": 18,
+   "rows": 3840,
+   "residual": 1.509587376890901e-15,
+   "n_terms": 2,
+   "terms": [
+    {
+     "index": 7,
+     "column": "v^\u03b3_i Im[Tr[P^\u03bd \u2202_jP^\u03b3 \u2202_hkP^\u03b3 P^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+     "value": -0.16666666666666674,
+     "fraction": "-1/6",
+     "deviation": 4.996003610813202e-16,
+     "spec": {
+      "S": [
+       0
+      ],
+      "word": [
+       [
+        "n",
+        []
+       ],
+       [
+        "g",
+        [
+         1
+        ]
+       ],
+       [
+        "g",
+        [
+         2,
+         3
+        ]
+       ],
+       [
+        "n",
+        []
+       ]
+      ],
+      "part": "Im"
+     }
+    },
+    {
+     "index": 13,
+     "column": "v^\u03b3_h Im[Tr[P^\u03bd \u2202_ikP^\u03b3 \u2202_jP^\u03b3 P^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+     "value": 0.3333333333333332,
+     "fraction": "1/3",
+     "deviation": 3.330669073875471e-16,
+     "spec": {
+      "S": [
+       2
+      ],
+      "word": [
+       [
+        "n",
+        []
+       ],
+       [
+        "g",
+        [
+         0,
+         3
+        ]
+       ],
+       [
+        "g",
+        [
+         1
+        ]
+       ],
+       [
+        "n",
+        []
+       ]
+      ],
+      "part": "Im"
+     }
+    }
+   ],
+   "rational_residual": 1.4997019843392638e-15,
+   "validation_residual": 1.6077565601421777e-15
+  },
+  {
+   "block": "v^\u03bc",
+   "columns": 12,
+   "rows": 3840,
+   "residual": 5.4347606613488495e-15,
+   "n_terms": 2,
+   "terms": [
+    {
+     "index": 5,
+     "column": "\u03a3_{\u03bc\u2209{\u03bd,\u03b3}} v^\u03bc_i Im[Tr[P^\u03bd \u2202_jP^\u03bd \u2202_hP^\u03b3 \u2202_kP^\u03bc]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+     "value": -0.33333333333333265,
+     "fraction": "-1/3",
+     "deviation": 1.9984014443252857e-15,
+     "spec": {
+      "S": [
+       0
+      ],
+      "word": [
+       [
+        "n",
+        []
+       ],
+       [
+        "n",
+        [
+         1
+        ]
+       ],
+       [
+        "g",
+        [
+         2
+        ]
+       ],
+       [
+        "m",
+        [
+         3
+        ]
+       ]
+      ],
+      "part": "Im"
+     }
+    },
+    {
+     "index": 7,
+     "column": "\u03a3_{\u03bc\u2209{\u03bd,\u03b3}} v^\u03bc_h Im[Tr[P^\u03bd \u2202_ikP^\u03bc \u2202_jP^\u03b3 P^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+     "value": 0.3333333333333334,
+     "fraction": "1/3",
+     "deviation": 3.3306690738754686e-16,
+     "spec": {
+      "S": [
+       2
+      ],
+      "word": [
+       [
+        "n",
+        []
+       ],
+       [
+        "m",
+        [
+         0,
+         3
+        ]
+       ],
+       [
+        "g",
+        [
+         1
+        ]
+       ],
+       [
+        "n",
+        []
+       ]
+      ],
+      "part": "Im"
+     }
+    }
+   ],
+   "rational_residual": 5.46949365315034e-15,
+   "validation_residual": 5.463099863172708e-15
+  },
+  {
+   "block": "\u2202\u2202\u03b5^\u03bd",
+   "columns": 3,
+   "rows": 3840,
+   "residual": 1.2473657883100053e-15,
+   "n_terms": 2,
+   "terms": [
+    {
+     "index": 1,
+     "column": "\u2202_i\u2202_h\u03b5^\u03bd Im[Tr[P^\u03bd \u2202_jP^\u03bd \u2202_kP^\u03b3 P^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+     "value": -0.33333333333333337,
+     "fraction": "-1/3",
+     "deviation": 1.6653345369377346e-16,
+     "spec": {
+      "S": [
+       0,
+       2
+      ],
+      "word": [
+       [
+        "n",
+        []
+       ],
+       [
+        "n",
+        [
+         1
+        ]
+       ],
+       [
+        "g",
+        [
+         3
+        ]
+       ],
+       [
+        "n",
+        []
+       ]
+      ],
+      "part": "Im"
+     }
+    },
+    {
+     "index": 2,
+     "column": "\u2202_h\u2202_k\u03b5^\u03bd Im[Tr[P^\u03bd \u2202_iP^\u03bd \u2202_jP^\u03b3 P^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+     "value": 0.1666666666666668,
+     "fraction": "1/6",
+     "deviation": 8.326672684688667e-16,
+     "spec": {
+      "S": [
+       2,
+       3
+      ],
+      "word": [
+       [
+        "n",
+        []
+       ],
+       [
+        "n",
+        [
+         0
+        ]
+       ],
+       [
+        "g",
+        [
+         1
+        ]
+       ],
+       [
+        "n",
+        []
+       ]
+      ],
+      "part": "Im"
+     }
+    }
+   ],
+   "rational_residual": 1.3447778470921364e-15,
+   "validation_residual": 1.145560656706069e-15
+  },
+  {
+   "block": "\u2202\u2202\u03b5^\u03b3",
+   "columns": 3,
+   "rows": 3840,
+   "residual": 1.0166867110600647e-15,
+   "n_terms": 2,
+   "terms": [
+    {
+     "index": 1,
+     "column": "\u2202_i\u2202_h\u03b5^\u03b3 Im[Tr[P^\u03bd \u2202_jP^\u03bd \u2202_kP^\u03b3 P^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+     "value": 0.3333333333333335,
+     "fraction": "1/3",
+     "deviation": 4.996003610813202e-16,
+     "spec": {
+      "S": [
+       0,
+       2
+      ],
+      "word": [
+       [
+        "n",
+        []
+       ],
+       [
+        "n",
+        [
+         1
+        ]
+       ],
+       [
+        "g",
+        [
+         3
+        ]
+       ],
+       [
+        "n",
+        []
+       ]
+      ],
+      "part": "Im"
+     }
+    },
+    {
+     "index": 2,
+     "column": "\u2202_h\u2202_k\u03b5^\u03b3 Im[Tr[P^\u03bd \u2202_iP^\u03bd \u2202_jP^\u03b3 P^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+     "value": -0.16666666666666657,
+     "fraction": "-1/6",
+     "deviation": 4.996003610813207e-16,
+     "spec": {
+      "S": [
+       2,
+       3
+      ],
+      "word": [
+       [
+        "n",
+        []
+       ],
+       [
+        "n",
+        [
+         0
+        ]
+       ],
+       [
+        "g",
+        [
+         1
+        ]
+       ],
+       [
+        "n",
+        []
+       ]
+      ],
+      "part": "Im"
+     }
+    }
+   ],
+   "rational_residual": 1.0211366216315987e-15,
+   "validation_residual": 9.510085285036071e-16
+  }
+ ]
+}

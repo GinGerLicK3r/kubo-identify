@@ -1,0 +1,331 @@
+{
+ "blocks": [
+  {
+   "block": "1",
+   "d1_terms": 1,
+   "d2_terms": 1,
+   "rows": 5760,
+   "d1_vs_d2": 3.5473114015820516e-16,
+   "d2_vs_target": 3.369945831502949e-15,
+   "d1_vs_target": 3.015214691344744e-15,
+   "d2": [
+    {
+     "fraction": "-1/6",
+     "column": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) Im[Tr[P^\u03bd \u2202_ihkP^\u03b3 P^\u03b3 \u2202_jP^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)"
+    }
+   ],
+   "d1": [
+    {
+     "fraction": "1/6",
+     "column": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) Im[Tr[P^\u03bd \u2202_ihkP^\u03b3 \u2202_jP^\u03b3 P^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)"
+    }
+   ],
+   "d2_in_d1": [
+    {
+     "d2_column": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) Im[Tr[P^\u03bd \u2202_ihkP^\u03b3 P^\u03b3 \u2202_jP^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+     "in_d1_columns": {
+      "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) Im[Tr[P^\u03bd \u2202_ihkP^\u03b3 \u2202_jP^\u03b3 P^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": "-1"
+     },
+     "residual": 4.787368425720514e-16
+    }
+   ]
+  },
+  {
+   "block": "w^\u03bc",
+   "d1_terms": 1,
+   "d2_terms": 1,
+   "rows": 5760,
+   "d1_vs_d2": 2.3118521147880034e-15,
+   "d2_vs_target": 4.816358572475007e-15,
+   "d1_vs_target": 4.880576686774674e-15,
+   "d2": [
+    {
+     "fraction": "-1/6",
+     "column": "\u03a3_{\u03bc\u2209{\u03bd,\u03b3}} (\u03b5^\u03bc \u2212 \u03b5^\u03bd) Im[Tr[P^\u03bd \u2202_ihkP^\u03bc P^\u03b3 \u2202_jP^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)"
+    }
+   ],
+   "d1": [
+    {
+     "fraction": "1/6",
+     "column": "\u03a3_{\u03bc\u2209{\u03bd,\u03b3}} (\u03b5^\u03bc \u2212 \u03b5^\u03bd) Im[Tr[P^\u03bd \u2202_ihkP^\u03bc \u2202_jP^\u03b3 P^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)"
+    }
+   ],
+   "d2_in_d1": [
+    {
+     "d2_column": "\u03a3_{\u03bc\u2209{\u03bd,\u03b3}} (\u03b5^\u03bc \u2212 \u03b5^\u03bd) Im[Tr[P^\u03bd \u2202_ihkP^\u03bc P^\u03b3 \u2202_jP^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+     "in_d1_columns": {
+      "\u03a3_{\u03bc\u2209{\u03bd,\u03b3}} (\u03b5^\u03bc \u2212 \u03b5^\u03bd) Im[Tr[P^\u03bd \u2202_ihkP^\u03bc \u2202_jP^\u03b3 P^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": "-1"
+     },
+     "residual": 1.454179676047949e-15
+    }
+   ]
+  },
+  {
+   "block": "v^\u03bd",
+   "d1_terms": 3,
+   "d2_terms": 2,
+   "rows": 5760,
+   "d1_vs_d2": 1.3182869538038066e-15,
+   "d2_vs_target": 1.3182869538038066e-15,
+   "d1_vs_target": 1.2712052768822421e-15,
+   "d2": [
+    {
+     "fraction": "-1/6",
+     "column": "v^\u03bd_i Im[Tr[P^\u03bd \u2202_hkP^\u03bd P^\u03b3 \u2202_jP^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)"
+    },
+    {
+     "fraction": "-1/3",
+     "column": "v^\u03bd_h Im[Tr[P^\u03bd \u2202_ikP^\u03bd P^\u03b3 \u2202_jP^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)"
+    }
+   ],
+   "d1": [
+    {
+     "fraction": "-1/6",
+     "column": "v^\u03bd_i Im[Tr[P^\u03bd \u2202_jP^\u03bd \u2202_hkP^\u03b3 P^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)"
+    },
+    {
+     "fraction": "-1/3",
+     "column": "v^\u03bd_i Im[Tr[P^\u03bd \u2202_jP^\u03bd \u2202_hP^\u03b3 \u2202_kP^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)"
+    },
+    {
+     "fraction": "1/3",
+     "column": "v^\u03bd_h Im[Tr[P^\u03bd \u2202_ikP^\u03bd \u2202_jP^\u03b3 P^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)"
+    }
+   ],
+   "d2_in_d1": [
+    {
+     "d2_column": "v^\u03bd_i Im[Tr[P^\u03bd \u2202_hkP^\u03bd P^\u03b3 \u2202_jP^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+     "in_d1_columns": {
+      "v^\u03bd_i Im[Tr[P^\u03bd \u2202_jP^\u03bd \u2202_hkP^\u03b3 P^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": "1",
+      "v^\u03bd_i Im[Tr[P^\u03bd \u2202_jP^\u03bd \u2202_hP^\u03b3 \u2202_kP^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": "2"
+     },
+     "residual": 1.115158473057586e-15
+    },
+    {
+     "d2_column": "v^\u03bd_h Im[Tr[P^\u03bd \u2202_ikP^\u03bd P^\u03b3 \u2202_jP^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+     "in_d1_columns": {
+      "v^\u03bd_h Im[Tr[P^\u03bd \u2202_ikP^\u03bd \u2202_jP^\u03b3 P^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": "-1"
+     },
+     "residual": 8.102229641088409e-16
+    }
+   ]
+  },
+  {
+   "block": "v^\u03b3",
+   "d1_terms": 2,
+   "d2_terms": 2,
+   "rows": 5760,
+   "d1_vs_d2": 5.342755906146842e-16,
+   "d2_vs_target": 1.2021200788830395e-15,
+   "d1_vs_target": 6.678444882683553e-16,
+   "d2": [
+    {
+     "fraction": "-1/6",
+     "column": "v^\u03b3_i Im[Tr[P^\u03bd \u2202_hkP^\u03b3 P^\u03b3 \u2202_jP^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)"
+    },
+    {
+     "fraction": "-1/3",
+     "column": "v^\u03b3_h Im[Tr[P^\u03bd \u2202_ikP^\u03b3 P^\u03b3 \u2202_jP^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)"
+    }
+   ],
+   "d1": [
+    {
+     "fraction": "-1/6",
+     "column": "v^\u03b3_i Im[Tr[P^\u03bd \u2202_jP^\u03b3 \u2202_hkP^\u03b3 P^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)"
+    },
+    {
+     "fraction": "1/3",
+     "column": "v^\u03b3_h Im[Tr[P^\u03bd \u2202_ikP^\u03b3 \u2202_jP^\u03b3 P^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)"
+    }
+   ],
+   "d2_in_d1": [
+    {
+     "d2_column": "v^\u03b3_i Im[Tr[P^\u03bd \u2202_hkP^\u03b3 P^\u03b3 \u2202_jP^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+     "in_d1_columns": {
+      "v^\u03b3_i Im[Tr[P^\u03bd \u2202_jP^\u03b3 \u2202_hkP^\u03b3 P^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": "1"
+     },
+     "residual": 7.920155631935955e-16
+    },
+    {
+     "d2_column": "v^\u03b3_h Im[Tr[P^\u03bd \u2202_ikP^\u03b3 P^\u03b3 \u2202_jP^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+     "in_d1_columns": {
+      "v^\u03b3_h Im[Tr[P^\u03bd \u2202_ikP^\u03b3 \u2202_jP^\u03b3 P^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": "-1"
+     },
+     "residual": 6.468990507352064e-16
+    }
+   ]
+  },
+  {
+   "block": "v^\u03bc",
+   "d1_terms": 2,
+   "d2_terms": 2,
+   "rows": 5760,
+   "d1_vs_d2": 2.5282398502857592e-15,
+   "d2_vs_target": 2.5919283350639504e-14,
+   "d1_vs_target": 2.6015781054848882e-14,
+   "d2": [
+    {
+     "fraction": "-1/6",
+     "column": "\u03a3_{\u03bc\u2209{\u03bd,\u03b3}} v^\u03bc_i Im[Tr[P^\u03bd \u2202_hkP^\u03bc P^\u03b3 \u2202_jP^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)"
+    },
+    {
+     "fraction": "-1/3",
+     "column": "\u03a3_{\u03bc\u2209{\u03bd,\u03b3}} v^\u03bc_h Im[Tr[P^\u03bd \u2202_ikP^\u03bc P^\u03b3 \u2202_jP^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)"
+    }
+   ],
+   "d1": [
+    {
+     "fraction": "-1/3",
+     "column": "\u03a3_{\u03bc\u2209{\u03bd,\u03b3}} v^\u03bc_i Im[Tr[P^\u03bd \u2202_jP^\u03bd \u2202_hP^\u03b3 \u2202_kP^\u03bc]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)"
+    },
+    {
+     "fraction": "1/3",
+     "column": "\u03a3_{\u03bc\u2209{\u03bd,\u03b3}} v^\u03bc_h Im[Tr[P^\u03bd \u2202_ikP^\u03bc \u2202_jP^\u03b3 P^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)"
+    }
+   ],
+   "d2_in_d1": [
+    {
+     "d2_column": "\u03a3_{\u03bc\u2209{\u03bd,\u03b3}} v^\u03bc_i Im[Tr[P^\u03bd \u2202_hkP^\u03bc P^\u03b3 \u2202_jP^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+     "in_d1_columns": {
+      "\u03a3_{\u03bc\u2209{\u03bd,\u03b3}} v^\u03bc_i Im[Tr[P^\u03bd \u2202_jP^\u03bd \u2202_hP^\u03b3 \u2202_kP^\u03bc]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": "2"
+     },
+     "residual": 2.495874289388369e-15
+    },
+    {
+     "d2_column": "\u03a3_{\u03bc\u2209{\u03bd,\u03b3}} v^\u03bc_h Im[Tr[P^\u03bd \u2202_ikP^\u03bc P^\u03b3 \u2202_jP^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+     "in_d1_columns": {
+      "\u03a3_{\u03bc\u2209{\u03bd,\u03b3}} v^\u03bc_h Im[Tr[P^\u03bd \u2202_ikP^\u03bc \u2202_jP^\u03b3 P^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": "-1"
+     },
+     "residual": 2.106191617337674e-15
+    }
+   ]
+  },
+  {
+   "block": "\u2202\u2202\u03b5^\u03bd",
+   "d1_terms": 2,
+   "d2_terms": 2,
+   "rows": 5760,
+   "d1_vs_d2": 1.1802891322784629e-15,
+   "d2_vs_target": 7.691636718958445e-16,
+   "d1_vs_target": 1.1016031901265654e-15,
+   "d2": [
+    {
+     "fraction": "-1/3",
+     "column": "\u2202_i\u2202_h\u03b5^\u03bd Im[Tr[P^\u03bd \u2202_kP^\u03bd P^\u03b3 \u2202_jP^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)"
+    },
+    {
+     "fraction": "-1/6",
+     "column": "\u2202_h\u2202_k\u03b5^\u03bd Im[Tr[P^\u03bd \u2202_iP^\u03bd P^\u03b3 \u2202_jP^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)"
+    }
+   ],
+   "d1": [
+    {
+     "fraction": "-1/3",
+     "column": "\u2202_i\u2202_h\u03b5^\u03bd Im[Tr[P^\u03bd \u2202_jP^\u03bd \u2202_kP^\u03b3 P^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)"
+    },
+    {
+     "fraction": "1/6",
+     "column": "\u2202_h\u2202_k\u03b5^\u03bd Im[Tr[P^\u03bd \u2202_iP^\u03bd \u2202_jP^\u03b3 P^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)"
+    }
+   ],
+   "d2_in_d1": [
+    {
+     "d2_column": "\u2202_i\u2202_h\u03b5^\u03bd Im[Tr[P^\u03bd \u2202_kP^\u03bd P^\u03b3 \u2202_jP^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+     "in_d1_columns": {
+      "\u2202_i\u2202_h\u03b5^\u03bd Im[Tr[P^\u03bd \u2202_jP^\u03bd \u2202_kP^\u03b3 P^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": "1"
+     },
+     "residual": 1.0907433026239121e-15
+    },
+    {
+     "d2_column": "\u2202_h\u2202_k\u03b5^\u03bd Im[Tr[P^\u03bd \u2202_iP^\u03bd P^\u03b3 \u2202_jP^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+     "in_d1_columns": {
+      "\u2202_h\u2202_k\u03b5^\u03bd Im[Tr[P^\u03bd \u2202_iP^\u03bd \u2202_jP^\u03b3 P^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": "-1"
+     },
+     "residual": 8.132426041222543e-16
+    }
+   ]
+  },
+  {
+   "block": "\u2202\u2202\u03b5^\u03b3",
+   "d1_terms": 2,
+   "d2_terms": 2,
+   "rows": 5760,
+   "d1_vs_d2": 1.124443262250439e-15,
+   "d2_vs_target": 2.2020347219071094e-15,
+   "d1_vs_target": 2.7642563530323292e-15,
+   "d2": [
+    {
+     "fraction": "-1/3",
+     "column": "\u2202_i\u2202_h\u03b5^\u03b3 Im[Tr[P^\u03bd \u2202_kP^\u03b3 P^\u03b3 \u2202_jP^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)"
+    },
+    {
+     "fraction": "-1/6",
+     "column": "\u2202_h\u2202_k\u03b5^\u03b3 Im[Tr[P^\u03bd \u2202_iP^\u03b3 P^\u03b3 \u2202_jP^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)"
+    }
+   ],
+   "d1": [
+    {
+     "fraction": "1/3",
+     "column": "\u2202_i\u2202_h\u03b5^\u03b3 Im[Tr[P^\u03bd \u2202_jP^\u03bd \u2202_kP^\u03b3 P^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)"
+    },
+    {
+     "fraction": "-1/6",
+     "column": "\u2202_h\u2202_k\u03b5^\u03b3 Im[Tr[P^\u03bd \u2202_iP^\u03bd \u2202_jP^\u03b3 P^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)"
+    }
+   ],
+   "d2_in_d1": [
+    {
+     "d2_column": "\u2202_i\u2202_h\u03b5^\u03b3 Im[Tr[P^\u03bd \u2202_kP^\u03b3 P^\u03b3 \u2202_jP^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+     "in_d1_columns": {
+      "\u2202_i\u2202_h\u03b5^\u03b3 Im[Tr[P^\u03bd \u2202_jP^\u03bd \u2202_kP^\u03b3 P^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": "-1"
+     },
+     "residual": 9.502112254809899e-16
+    },
+    {
+     "d2_column": "\u2202_h\u2202_k\u03b5^\u03b3 Im[Tr[P^\u03bd \u2202_iP^\u03b3 P^\u03b3 \u2202_jP^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+     "in_d1_columns": {
+      "\u2202_h\u2202_k\u03b5^\u03b3 Im[Tr[P^\u03bd \u2202_iP^\u03bd \u2202_jP^\u03b3 P^\u03bd]] / (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": "1"
+     },
+     "residual": 7.781093311473729e-16
+    }
+   ]
+  }
+ ],
+ "frozen": {
+  "file": "correction_trace_frozen.json",
+  "sha256": "5ae7a3121ef667f38cb87bda5bb48cebb3de4d522d744332a74f0ea3911c6ff9",
+  "terms": 26
+ },
+ "frozen_vs_labels": {
+  "PHU_M1": {
+   "block_form": 1.6550652013355527e-15,
+   "raw_energy_schema": 1.6550652013355527e-15,
+   "largest_third_derivative_of_P_over_largest_correction": 105.87422463299107
+  },
+  "PHU_M12": {
+   "block_form": 3.3604690610545924e-15,
+   "raw_energy_schema": 5.950830628950841e-15,
+   "largest_third_derivative_of_P_over_largest_correction": 111.52821859281929
+  },
+  "PHU_F3": {
+   "block_form": 4.010422165500105e-15,
+   "raw_energy_schema": 5.7457009871107276e-15,
+   "largest_third_derivative_of_P_over_largest_correction": 113.61481490662548
+  },
+  "PHU_S1": {
+   "block_form": 7.04537816705963e-15,
+   "raw_energy_schema": 1.363411145292095e-14,
+   "largest_third_derivative_of_P_over_largest_correction": 84.28960054477696
+  },
+  "PHU_S4": {
+   "block_form": 5.783371120415395e-13,
+   "raw_energy_schema": 6.459138080741234e-11,
+   "largest_third_derivative_of_P_over_largest_correction": 909.354296698077
+  },
+  "PHU_S6": {
+   "block_form": 7.937904029795449e-15,
+   "raw_energy_schema": 9.490972209538036e-15,
+   "largest_third_derivative_of_P_over_largest_correction": 74.68327563816074
+  }
+ }
+}

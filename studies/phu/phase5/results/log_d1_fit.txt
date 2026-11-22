@@ -1,0 +1,20 @@
+[02:01:58 +1 s, peak 0.1 GB] D1 fit 1: 33 columns, rows 3840; 1 terms; residual 3.3e-15, rational 3.2e-15, validation 1.1e-14
+[02:01:58 +1 s, peak 0.1 GB]          1/6  (ε^γ − ε^ν) Im[Tr[P^ν ∂_ihkP^γ ∂_jP^γ P^ν]] / (ε^γ − ε^ν)
+[02:01:58 +2 s, peak 0.1 GB] D1 fit w^μ: 36 columns, rows 3840; 1 terms; residual 4.4e-15, rational 4.4e-15, validation 3.9e-15
+[02:01:58 +2 s, peak 0.1 GB]          1/6  Σ_{μ∉{ν,γ}} (ε^μ − ε^ν) Im[Tr[P^ν ∂_ihkP^μ ∂_jP^γ P^ν]] / (ε^γ − ε^ν)
+[02:01:59 +2 s, peak 0.1 GB] D1 fit v^ν: 18 columns, rows 3840; 3 terms; residual 1.8e-15, rational 1.6e-15, validation 1.8e-15
+[02:01:59 +2 s, peak 0.1 GB]         -1/6  v^ν_i Im[Tr[P^ν ∂_jP^ν ∂_hkP^γ P^ν]] / (ε^γ − ε^ν)
+[02:01:59 +2 s, peak 0.1 GB]         -1/3  v^ν_i Im[Tr[P^ν ∂_jP^ν ∂_hP^γ ∂_kP^ν]] / (ε^γ − ε^ν)
+[02:01:59 +2 s, peak 0.1 GB]          1/3  v^ν_h Im[Tr[P^ν ∂_ikP^ν ∂_jP^γ P^ν]] / (ε^γ − ε^ν)
+[02:01:59 +2 s, peak 0.1 GB] D1 fit v^γ: 18 columns, rows 3840; 2 terms; residual 1.5e-15, rational 1.5e-15, validation 1.6e-15
+[02:01:59 +2 s, peak 0.1 GB]         -1/6  v^γ_i Im[Tr[P^ν ∂_jP^γ ∂_hkP^γ P^ν]] / (ε^γ − ε^ν)
+[02:01:59 +2 s, peak 0.1 GB]          1/3  v^γ_h Im[Tr[P^ν ∂_ikP^γ ∂_jP^γ P^ν]] / (ε^γ − ε^ν)
+[02:01:59 +2 s, peak 0.1 GB] D1 fit v^μ: 12 columns, rows 3840; 2 terms; residual 5.4e-15, rational 5.5e-15, validation 5.5e-15
+[02:01:59 +2 s, peak 0.1 GB]         -1/3  Σ_{μ∉{ν,γ}} v^μ_i Im[Tr[P^ν ∂_jP^ν ∂_hP^γ ∂_kP^μ]] / (ε^γ − ε^ν)
+[02:01:59 +2 s, peak 0.1 GB]          1/3  Σ_{μ∉{ν,γ}} v^μ_h Im[Tr[P^ν ∂_ikP^μ ∂_jP^γ P^ν]] / (ε^γ − ε^ν)
+[02:01:59 +2 s, peak 0.1 GB] D1 fit ∂∂ε^ν: 3 columns, rows 3840; 2 terms; residual 1.2e-15, rational 1.3e-15, validation 1.1e-15
+[02:01:59 +2 s, peak 0.1 GB]         -1/3  ∂_i∂_hε^ν Im[Tr[P^ν ∂_jP^ν ∂_kP^γ P^ν]] / (ε^γ − ε^ν)
+[02:01:59 +2 s, peak 0.1 GB]          1/6  ∂_h∂_kε^ν Im[Tr[P^ν ∂_iP^ν ∂_jP^γ P^ν]] / (ε^γ − ε^ν)
+[02:01:59 +2 s, peak 0.1 GB] D1 fit ∂∂ε^γ: 3 columns, rows 3840; 2 terms; residual 1.0e-15, rational 1.0e-15, validation 9.5e-16
+[02:01:59 +2 s, peak 0.1 GB]          1/3  ∂_i∂_hε^γ Im[Tr[P^ν ∂_jP^ν ∂_kP^γ P^ν]] / (ε^γ − ε^ν)
+[02:01:59 +2 s, peak 0.1 GB]         -1/6  ∂_h∂_kε^γ Im[Tr[P^ν ∂_iP^ν ∂_jP^γ P^ν]] / (ε^γ − ε^ν)
