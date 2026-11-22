@@ -1,0 +1,1345 @@
+{
+ "d": 2,
+ "n": 3,
+ "models": [
+  "PHU_M1",
+  "PHU_M2",
+  "PHU_M3"
+ ],
+ "blocks": [
+  {
+   "block": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+   "monomial": [
+    [
+     "w",
+     "ga"
+    ],
+    [
+     "w",
+     "ga"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga"
+   ],
+   "letters": "ijhk",
+   "stabilizer": 4,
+   "mu_la_symmetrized": false,
+   "cap": 2,
+   "columns": 675,
+   "columns_by_item": {
+    "1": 38,
+    "2": 118,
+    "3": 25,
+    "5": 52,
+    "6": 442
+   },
+   "zero": 149,
+   "kept": 33,
+   "kept_by_item": {
+    "1": 8,
+    "2": 12,
+    "3": 3,
+    "5": 2,
+    "6": 8
+   },
+   "rows": 2560,
+   "gap": [
+    0.02998751329229634,
+    1.518881263211148e-14,
+    0.06809884321903917,
+    1.6275943592594288e-13,
+    0
+   ],
+   "target_norm": 0.32753500254567575,
+   "span_residual": 2.4193913051681045e-15,
+   "float_residual": 3.1243261419849546e-15,
+   "rational_residual": 1.7348392929499826e-15,
+   "accepted": true,
+   "largest_dropped_coefficient": 2.3194973011204712e-15,
+   "worst_rounding": 2.3194973011204712e-15,
+   "n_terms": 12,
+   "terms_by_item": {
+    "1": 4,
+    "2": 3,
+    "3": 1,
+    "4": 0,
+    "5": 1,
+    "6": 3
+   },
+   "terms": [
+    {
+     "fraction": "-1/12",
+     "float": -0.08333333333333325,
+     "item": 1,
+     "index": 11,
+     "column": "\u2202_iT^\u03bd_{hjk}"
+    },
+    {
+     "fraction": "1/18",
+     "float": 0.055555555555555476,
+     "item": 1,
+     "index": 23,
+     "column": "\u2202_h\u2202_i\u03a9^\u03b3_{jk}"
+    },
+    {
+     "fraction": "1/12",
+     "float": 0.0833333333333338,
+     "item": 1,
+     "index": 30,
+     "column": "\u2202_iT^\u03b3_{hjk}"
+    },
+    {
+     "fraction": "1/24",
+     "float": 0.04166666666666659,
+     "item": 1,
+     "index": 36,
+     "column": "\u039b\u0303^\u03b3_{i,hjk}"
+    },
+    {
+     "fraction": "1/9",
+     "float": 0.11111111111111101,
+     "item": 2,
+     "index": 44,
+     "column": "\u2202_h\u2202_i\u03a9^{\u03bd\u03b3}_{jk}"
+    },
+    {
+     "fraction": "-1/6",
+     "float": -0.1666666666666669,
+     "item": 2,
+     "index": 123,
+     "column": "g^\u03b3_{hi} \u03a9^{\u03bd\u03b3}_{jk}"
+    },
+    {
+     "fraction": "1/6",
+     "float": 0.166666666666668,
+     "item": 2,
+     "index": 132,
+     "column": "\u03a9^\u03b3_{hi} g^{\u03bd\u03b3}_{jk}"
+    },
+    {
+     "fraction": "1/4",
+     "float": 0.25000000000000056,
+     "item": 3,
+     "index": 157,
+     "column": "\u2202_iT^{\u03bd\u03b3}_{hjk}"
+    },
+    {
+     "fraction": "1/6",
+     "float": 0.16666666666666702,
+     "item": 5,
+     "index": 182,
+     "column": "Im[Tr[\u2202_h e^{\u03b3\u03bd}_i \u2202_j e^{\u03bd\u03b3}_k]]"
+    },
+    {
+     "fraction": "1/12",
+     "float": 0.08333333333333381,
+     "item": 6,
+     "index": 234,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} \u2202_iT^{\u03bd\u03c3}_{hjk}"
+    },
+    {
+     "fraction": "2/9",
+     "float": 0.22222222222222204,
+     "item": 6,
+     "index": 237,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[\u2202_h\ud835\udcaf^{\u03bd\u03c3}_{i,jk}]"
+    },
+    {
+     "fraction": "1/6",
+     "float": 0.166666666666667,
+     "item": 6,
+     "index": 356,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[\u2202_h e^{\u03c3\u03b3}_i \u2202_j e^{\u03b3\u03c3}_k]]"
+    }
+   ],
+   "kept_columns": [
+    "\u2202_h\u2202_ig^\u03bd_{jk}",
+    "\u2202_h\u2202_i\u03a9^\u03bd_{jk}",
+    "\u2202_iT^\u03bd_{hjk}",
+    "\u039b\u0303^\u03bd_{i,hjk}",
+    "\u2202_h\u2202_ig^\u03b3_{jk}",
+    "\u2202_h\u2202_i\u03a9^\u03b3_{jk}",
+    "\u2202_iT^\u03b3_{hjk}",
+    "\u039b\u0303^\u03b3_{i,hjk}",
+    "\u2202_h\u2202_ig^{\u03bd\u03b3}_{jk}",
+    "\u2202_h\u2202_i\u03a9^{\u03bd\u03b3}_{jk}",
+    "g^\u03bd_{hi} g^\u03b3_{jk}",
+    "g^\u03bd_{hi} \u03a9^\u03b3_{jk}",
+    "g^\u03bd_{hi} g^{\u03bd\u03b3}_{jk}",
+    "g^\u03bd_{hi} \u03a9^{\u03bd\u03b3}_{jk}",
+    "\u03a9^\u03bd_{hi} g^\u03b3_{jk}",
+    "\u03a9^\u03bd_{hi} g^{\u03bd\u03b3}_{jk}",
+    "g^\u03b3_{hi} g^{\u03bd\u03b3}_{jk}",
+    "g^\u03b3_{hi} \u03a9^{\u03bd\u03b3}_{jk}",
+    "\u03a9^\u03b3_{hi} g^{\u03bd\u03b3}_{jk}",
+    "g^{\u03bd\u03b3}_{hi} \u03a9^{\u03bd\u03b3}_{jk}",
+    "\u2202_iT^{\u03bd\u03b3}_{hjk}",
+    "Re[\u2202_h\ud835\udcaf^{\u03bd\u03b3}_{i,jk}]",
+    "Im[\u2202_h\ud835\udcaf^{\u03bd\u03b3}_{i,jk}]",
+    "Re[Tr[\u2202_h e^{\u03b3\u03bd}_i \u2202_j e^{\u03bd\u03b3}_k]]",
+    "Im[Tr[\u2202_h e^{\u03b3\u03bd}_i \u2202_j e^{\u03bd\u03b3}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} \u2202_iT^{\u03bd\u03c3}_{hjk}",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\u2202_h\ud835\udcaf^{\u03bd\u03c3}_{i,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[\u2202_h\ud835\udcaf^{\u03bd\u03c3}_{i,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[\u2202_iTr[e^{\u03bd\u03b3}_h e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[\u2202_h e^{\u03c3\u03bd}_i \u2202_j e^{\u03bd\u03c3}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[\u2202_h e^{\u03c3\u03bd}_i \u2202_j e^{\u03bd\u03c3}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[\u2202_h e^{\u03c3\u03b3}_i \u2202_j e^{\u03b3\u03c3}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[\u2202_h e^{\u03c3\u03b3}_i \u2202_j e^{\u03b3\u03c3}_k]]"
+   ],
+   "seconds": 8.96284794807434
+  },
+  {
+   "block": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)",
+   "monomial": [
+    [
+     "w",
+     "ga"
+    ],
+    [
+     "w",
+     "mu"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga",
+    "mu"
+   ],
+   "letters": "ijhk",
+   "stabilizer": 4,
+   "mu_la_symmetrized": false,
+   "cap": 1,
+   "columns": 942,
+   "columns_by_item": {
+    "1": 57,
+    "2": 462,
+    "3": 75,
+    "4": 48,
+    "5": 300
+   },
+   "zero": 258,
+   "kept": 33,
+   "kept_by_item": {
+    "1": 11,
+    "2": 10,
+    "3": 5,
+    "4": 1,
+    "5": 6
+   },
+   "rows": 3328,
+   "gap": [
+    0.02622156390224838,
+    1.8242077705592138e-14,
+    0.25503955286708485,
+    3.25312469588157e-14,
+    0
+   ],
+   "target_norm": 0.053151970485439126,
+   "span_residual": 3.8166869212155075e-15,
+   "float_residual": 1.5040278493360156e-14,
+   "rational_residual": 1.0995755217758874e-14,
+   "accepted": true,
+   "largest_dropped_coefficient": 2.0333680178929775e-15,
+   "worst_rounding": 2.0333680178929775e-15,
+   "n_terms": 16,
+   "terms_by_item": {
+    "1": 8,
+    "2": 4,
+    "3": 2,
+    "4": 0,
+    "5": 2,
+    "6": 0
+   },
+   "terms": [
+    {
+     "fraction": "-1/18",
+     "float": -0.055555555555555663,
+     "item": 1,
+     "index": 4,
+     "column": "\u2202_h\u2202_i\u03a9^\u03bd_{jk}"
+    },
+    {
+     "fraction": "-7/144",
+     "float": -0.048611111111110876,
+     "item": 1,
+     "index": 11,
+     "column": "\u2202_iT^\u03bd_{hjk}"
+    },
+    {
+     "fraction": "-1/32",
+     "float": -0.031249999999999934,
+     "item": 1,
+     "index": 17,
+     "column": "\u039b\u0303^\u03bd_{i,hjk}"
+    },
+    {
+     "fraction": "-1/18",
+     "float": -0.05555555555555596,
+     "item": 1,
+     "index": 23,
+     "column": "\u2202_h\u2202_i\u03a9^\u03b3_{jk}"
+    },
+    {
+     "fraction": "-7/144",
+     "float": -0.04861111111111048,
+     "item": 1,
+     "index": 30,
+     "column": "\u2202_iT^\u03b3_{hjk}"
+    },
+    {
+     "fraction": "-1/32",
+     "float": -0.03125000000000031,
+     "item": 1,
+     "index": 36,
+     "column": "\u039b\u0303^\u03b3_{i,hjk}"
+    },
+    {
+     "fraction": "5/144",
+     "float": 0.03472222222222186,
+     "item": 1,
+     "index": 49,
+     "column": "\u2202_iT^\u03bc_{hjk}"
+    },
+    {
+     "fraction": "1/96",
+     "float": 0.010416666666666893,
+     "item": 1,
+     "index": 55,
+     "column": "\u039b\u0303^\u03bc_{i,hjk}"
+    },
+    {
+     "fraction": "1/12",
+     "float": 0.08333333333333307,
+     "item": 2,
+     "index": 106,
+     "column": "g^\u03bd_{hi} \u03a9^\u03b3_{jk}"
+    },
+    {
+     "fraction": "-1/6",
+     "float": -0.16666666666666743,
+     "item": 2,
+     "index": 128,
+     "column": "g^\u03bd_{hi} \u03a9^{\u03bd\u03b3}_{jk}"
+    },
+    {
+     "fraction": "1/12",
+     "float": 0.0833333333333329,
+     "item": 2,
+     "index": 161,
+     "column": "\u03a9^\u03bd_{hi} g^\u03b3_{jk}"
+    },
+    {
+     "fraction": "1/6",
+     "float": 0.16666666666666516,
+     "item": 2,
+     "index": 246,
+     "column": "g^\u03b3_{hi} \u03a9^{\u03bd\u03b3}_{jk}"
+    },
+    {
+     "fraction": "2/9",
+     "float": 0.2222222222222224,
+     "item": 3,
+     "index": 523,
+     "column": "Im[\u2202_h\ud835\udcaf^{\u03bd\u03b3}_{i,jk}]"
+    },
+    {
+     "fraction": "-4/9",
+     "float": -0.4444444444444446,
+     "item": 3,
+     "index": 548,
+     "column": "Im[\u2202_h\ud835\udcaf^{\u03bd\u03bc}_{i,jk}]"
+    },
+    {
+     "fraction": "-1/6",
+     "float": -0.1666666666666665,
+     "item": 5,
+     "index": 667,
+     "column": "Im[Tr[\u2202_h e^{\u03bc\u03bd}_i \u2202_j e^{\u03bd\u03bc}_k]]"
+    },
+    {
+     "fraction": "-1/6",
+     "float": -0.1666666666666669,
+     "item": 5,
+     "index": 691,
+     "column": "Im[Tr[\u2202_h e^{\u03bc\u03b3}_i \u2202_j e^{\u03b3\u03bc}_k]]"
+    }
+   ],
+   "kept_columns": [
+    "\u2202_h\u2202_ig^\u03bd_{jk}",
+    "\u2202_h\u2202_i\u03a9^\u03bd_{jk}",
+    "\u2202_iT^\u03bd_{hjk}",
+    "\u039b\u0303^\u03bd_{i,hjk}",
+    "\u2202_h\u2202_ig^\u03b3_{jk}",
+    "\u2202_h\u2202_i\u03a9^\u03b3_{jk}",
+    "\u2202_iT^\u03b3_{hjk}",
+    "\u039b\u0303^\u03b3_{i,hjk}",
+    "\u2202_h\u2202_ig^\u03bc_{jk}",
+    "\u2202_iT^\u03bc_{hjk}",
+    "\u039b\u0303^\u03bc_{i,hjk}",
+    "\u2202_h\u2202_i\u03a9^{\u03bd\u03b3}_{jk}",
+    "g^\u03bd_{hi} g^\u03b3_{jk}",
+    "g^\u03bd_{hi} \u03a9^\u03b3_{jk}",
+    "g^\u03bd_{hi} g^\u03bc_{jk}",
+    "g^\u03bd_{hi} \u03a9^{\u03bd\u03b3}_{jk}",
+    "\u03a9^\u03bd_{hi} g^\u03b3_{jk}",
+    "\u03a9^\u03bd_{hi} g^\u03bc_{jk}",
+    "g^\u03b3_{hi} g^\u03bc_{jk}",
+    "g^\u03b3_{hi} \u03a9^{\u03bd\u03b3}_{jk}",
+    "g^\u03bc_{hi} \u03a9^{\u03bd\u03b3}_{jk}",
+    "\u2202_iT^{\u03bd\u03b3}_{hjk}",
+    "Re[\u2202_h\ud835\udcaf^{\u03bd\u03b3}_{i,jk}]",
+    "Im[\u2202_h\ud835\udcaf^{\u03bd\u03b3}_{i,jk}]",
+    "Re[\u2202_h\ud835\udcaf^{\u03bd\u03bc}_{i,jk}]",
+    "Im[\u2202_h\ud835\udcaf^{\u03bd\u03bc}_{i,jk}]",
+    "Im[\u2202_iTr[e^{\u03bd\u03b3}_h e^{\u03b3\u03bc}_j e^{\u03bc\u03bd}_k]]",
+    "Re[Tr[\u2202_h e^{\u03b3\u03bd}_i \u2202_j e^{\u03bd\u03b3}_k]]",
+    "Im[Tr[\u2202_h e^{\u03b3\u03bd}_i \u2202_j e^{\u03bd\u03b3}_k]]",
+    "Re[Tr[\u2202_h e^{\u03bc\u03bd}_i \u2202_j e^{\u03bd\u03bc}_k]]",
+    "Im[Tr[\u2202_h e^{\u03bc\u03bd}_i \u2202_j e^{\u03bd\u03bc}_k]]",
+    "Re[Tr[\u2202_h e^{\u03bc\u03b3}_i \u2202_j e^{\u03b3\u03bc}_k]]",
+    "Im[Tr[\u2202_h e^{\u03bc\u03b3}_i \u2202_j e^{\u03b3\u03bc}_k]]"
+   ],
+   "seconds": 13.832836151123047
+  },
+  {
+   "block": "v^\u03b3_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+   "monomial": [
+    [
+     "d",
+     "ga",
+     "('h',)"
+    ],
+    [
+     "w",
+     "ga"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga"
+   ],
+   "letters": "ijk",
+   "stabilizer": 2,
+   "mu_la_symmetrized": false,
+   "cap": 2,
+   "columns": 65,
+   "columns_by_item": {
+    "1": 14,
+    "2": 6,
+    "3": 7,
+    "6": 38
+   },
+   "zero": 8,
+   "kept": 10,
+   "kept_by_item": {
+    "1": 4,
+    "2": 2,
+    "3": 2,
+    "6": 2
+   },
+   "rows": 2560,
+   "gap": [
+    0.5581019660543907,
+    1.688335306268236e-15,
+    0.6244066301686687,
+    3.069719050749737e-15,
+    0
+   ],
+   "target_norm": 0.20735889358298343,
+   "span_residual": 2.574001894088583e-15,
+   "float_residual": 8.225397391700935e-16,
+   "rational_residual": 4.889728337667557e-16,
+   "accepted": true,
+   "largest_dropped_coefficient": 8.255713988548696e-17,
+   "worst_rounding": 1.942890293094024e-16,
+   "n_terms": 2,
+   "terms_by_item": {
+    "1": 0,
+    "2": 1,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 1
+   },
+   "terms": [
+    {
+     "fraction": "1/12",
+     "float": 0.08333333333333338,
+     "item": 2,
+     "index": 17,
+     "column": "\u2202_i\u03a9^{\u03bd\u03b3}_{jk}"
+    },
+    {
+     "fraction": "1/6",
+     "float": 0.16666666666666646,
+     "item": 6,
+     "index": 29,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[\ud835\udcaf^{\u03bd\u03c3}_{i,jk}]"
+    }
+   ],
+   "kept_columns": [
+    "\u2202_ig^\u03bd_{jk}",
+    "\u2202_i\u03a9^\u03bd_{jk}",
+    "\u2202_ig^\u03b3_{jk}",
+    "\u2202_i\u03a9^\u03b3_{jk}",
+    "\u2202_ig^{\u03bd\u03b3}_{jk}",
+    "\u2202_i\u03a9^{\u03bd\u03b3}_{jk}",
+    "Re[\ud835\udcaf^{\u03bd\u03b3}_{i,jk}]",
+    "Im[\ud835\udcaf^{\u03bd\u03b3}_{i,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\ud835\udcaf^{\u03bd\u03c3}_{i,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[\ud835\udcaf^{\u03bd\u03c3}_{i,jk}]"
+   ],
+   "seconds": 0.28859472274780273
+  },
+  {
+   "block": "v^\u03b3_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+   "monomial": [
+    [
+     "d",
+     "ga",
+     "('i',)"
+    ],
+    [
+     "w",
+     "ga"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga"
+   ],
+   "letters": "jhk",
+   "stabilizer": 2,
+   "mu_la_symmetrized": false,
+   "cap": 2,
+   "columns": 51,
+   "columns_by_item": {
+    "1": 12,
+    "2": 6,
+    "3": 7,
+    "6": 26
+   },
+   "zero": 9,
+   "kept": 18,
+   "kept_by_item": {
+    "1": 8,
+    "2": 3,
+    "3": 3,
+    "6": 4
+   },
+   "rows": 2560,
+   "gap": [
+    0.09463002930233805,
+    1.9080409757253595e-15,
+    0.06840675045460216,
+    2.214920479467954e-15,
+    0
+   ],
+   "target_norm": 0.1751547893964034,
+   "span_residual": 2.453843474823715e-15,
+   "float_residual": 3.802456374810044e-15,
+   "rational_residual": 8.097110107899771e-16,
+   "accepted": true,
+   "largest_dropped_coefficient": 5.46067233171655e-16,
+   "worst_rounding": 5.46067233171655e-16,
+   "n_terms": 5,
+   "terms_by_item": {
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 0,
+    "5": 0,
+    "6": 2
+   },
+   "terms": [
+    {
+     "fraction": "1/24",
+     "float": 0.0416666666666666,
+     "item": 1,
+     "index": 5,
+     "column": "T^\u03bd_{hjk}"
+    },
+    {
+     "fraction": "1/36",
+     "float": 0.027777777777777825,
+     "item": 2,
+     "index": 15,
+     "column": "\u2202_h\u03a9^{\u03bd\u03b3}_{jk}"
+    },
+    {
+     "fraction": "-1/8",
+     "float": -0.12499999999999971,
+     "item": 3,
+     "index": 18,
+     "column": "T^{\u03bd\u03b3}_{hjk}"
+    },
+    {
+     "fraction": "-1/24",
+     "float": -0.04166666666666657,
+     "item": 6,
+     "index": 25,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} T^{\u03bd\u03c3}_{hjk}"
+    },
+    {
+     "fraction": "1/18",
+     "float": 0.055555555555555636,
+     "item": 6,
+     "index": 27,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[\ud835\udcaf^{\u03bd\u03c3}_{h,jk}]"
+    }
+   ],
+   "kept_columns": [
+    "\u2202_hg^\u03bd_{jk}",
+    "\u2202_jg^\u03bd_{hk}",
+    "\u2202_h\u03a9^\u03bd_{jk}",
+    "T^\u03bd_{hjk}",
+    "\u2202_hg^\u03b3_{jk}",
+    "\u2202_jg^\u03b3_{hk}",
+    "\u2202_h\u03a9^\u03b3_{jk}",
+    "T^\u03b3_{hjk}",
+    "\u2202_hg^{\u03bd\u03b3}_{jk}",
+    "\u2202_jg^{\u03bd\u03b3}_{hk}",
+    "\u2202_h\u03a9^{\u03bd\u03b3}_{jk}",
+    "T^{\u03bd\u03b3}_{hjk}",
+    "Re[\ud835\udcaf^{\u03bd\u03b3}_{h,jk}]",
+    "Im[\ud835\udcaf^{\u03bd\u03b3}_{h,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} T^{\u03bd\u03c3}_{hjk}",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\ud835\udcaf^{\u03bd\u03c3}_{h,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[\ud835\udcaf^{\u03bd\u03c3}_{h,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03b3}_h e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]"
+   ],
+   "seconds": 0.3040750026702881
+  },
+  {
+   "block": "v^\u03bc_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+   "monomial": [
+    [
+     "d",
+     "mu",
+     "('h',)"
+    ],
+    [
+     "w",
+     "ga"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga",
+    "mu"
+   ],
+   "letters": "ijk",
+   "stabilizer": 2,
+   "mu_la_symmetrized": false,
+   "cap": 1,
+   "columns": 84,
+   "columns_by_item": {
+    "1": 21,
+    "2": 18,
+    "3": 21,
+    "4": 24
+   },
+   "zero": 12,
+   "kept": 10,
+   "kept_by_item": {
+    "1": 5,
+    "2": 1,
+    "3": 4,
+    "4": 0
+   },
+   "rows": 2560,
+   "gap": [
+    0.4854824079541634,
+    1.2737503295298805e-15,
+    1.3355866334765385,
+    3.1126210791827376e-15,
+    0
+   ],
+   "target_norm": 0.01932425569279279,
+   "span_residual": 1.6417292503967656e-15,
+   "float_residual": 1.9213186613070354e-14,
+   "rational_residual": 1.6202208162300452e-15,
+   "accepted": true,
+   "largest_dropped_coefficient": 2.8202459729655327e-16,
+   "worst_rounding": 3.3306690738754696e-16,
+   "n_terms": 2,
+   "terms_by_item": {
+    "1": 0,
+    "2": 0,
+    "3": 2,
+    "4": 0,
+    "5": 0,
+    "6": 0
+   },
+   "terms": [
+    {
+     "fraction": "1/6",
+     "float": 0.166666666666667,
+     "item": 3,
+     "index": 41,
+     "column": "Im[\ud835\udcaf^{\u03bd\u03b3}_{i,jk}]"
+    },
+    {
+     "fraction": "-1/3",
+     "float": -0.3333333333333332,
+     "item": 3,
+     "index": 48,
+     "column": "Im[\ud835\udcaf^{\u03bd\u03bc}_{i,jk}]"
+    }
+   ],
+   "kept_columns": [
+    "\u2202_ig^\u03bd_{jk}",
+    "\u2202_i\u03a9^\u03bd_{jk}",
+    "\u2202_ig^\u03b3_{jk}",
+    "\u2202_i\u03a9^\u03b3_{jk}",
+    "\u2202_ig^\u03bc_{jk}",
+    "\u2202_i\u03a9^{\u03bd\u03b3}_{jk}",
+    "Re[\ud835\udcaf^{\u03bd\u03b3}_{i,jk}]",
+    "Im[\ud835\udcaf^{\u03bd\u03b3}_{i,jk}]",
+    "Re[\ud835\udcaf^{\u03bd\u03bc}_{i,jk}]",
+    "Im[\ud835\udcaf^{\u03bd\u03bc}_{i,jk}]"
+   ],
+   "seconds": 0.3760251998901367
+  },
+  {
+   "block": "v^\u03bc_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+   "monomial": [
+    [
+     "d",
+     "mu",
+     "('i',)"
+    ],
+    [
+     "w",
+     "ga"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga",
+    "mu"
+   ],
+   "letters": "jhk",
+   "stabilizer": 2,
+   "mu_la_symmetrized": false,
+   "cap": 1,
+   "columns": 69,
+   "columns_by_item": {
+    "1": 18,
+    "2": 18,
+    "3": 21,
+    "4": 12
+   },
+   "zero": 12,
+   "kept": 18,
+   "kept_by_item": {
+    "1": 11,
+    "2": 1,
+    "3": 5,
+    "4": 1
+   },
+   "rows": 2560,
+   "gap": [
+    0.22921996466370048,
+    1.0444543320302632e-15,
+    0.32681862027547554,
+    2.407394810375609e-15,
+    0
+   ],
+   "target_norm": 0.02354700242341686,
+   "span_residual": 2.6345191319281238e-15,
+   "float_residual": 5.712322881381882e-15,
+   "rational_residual": 2.2203567196689705e-15,
+   "accepted": true,
+   "largest_dropped_coefficient": 1.938765315400068e-16,
+   "worst_rounding": 1.938765315400068e-16,
+   "n_terms": 5,
+   "terms_by_item": {
+    "1": 3,
+    "2": 0,
+    "3": 2,
+    "4": 0,
+    "5": 0,
+    "6": 0
+   },
+   "terms": [
+    {
+     "fraction": "-1/36",
+     "float": -0.027777777777777797,
+     "item": 1,
+     "index": 5,
+     "column": "T^\u03bd_{hjk}"
+    },
+    {
+     "fraction": "-1/36",
+     "float": -0.027777777777777762,
+     "item": 1,
+     "index": 11,
+     "column": "T^\u03b3_{hjk}"
+    },
+    {
+     "fraction": "-1/36",
+     "float": -0.02777777777777778,
+     "item": 1,
+     "index": 17,
+     "column": "T^\u03bc_{hjk}"
+    },
+    {
+     "fraction": "1/18",
+     "float": 0.055555555555555684,
+     "item": 3,
+     "index": 38,
+     "column": "Im[\ud835\udcaf^{\u03bd\u03b3}_{h,jk}]"
+    },
+    {
+     "fraction": "-1/9",
+     "float": -0.11111111111111113,
+     "item": 3,
+     "index": 45,
+     "column": "Im[\ud835\udcaf^{\u03bd\u03bc}_{h,jk}]"
+    }
+   ],
+   "kept_columns": [
+    "\u2202_hg^\u03bd_{jk}",
+    "\u2202_jg^\u03bd_{hk}",
+    "\u2202_h\u03a9^\u03bd_{jk}",
+    "T^\u03bd_{hjk}",
+    "\u2202_hg^\u03b3_{jk}",
+    "\u2202_jg^\u03b3_{hk}",
+    "\u2202_h\u03a9^\u03b3_{jk}",
+    "T^\u03b3_{hjk}",
+    "\u2202_hg^\u03bc_{jk}",
+    "\u2202_jg^\u03bc_{hk}",
+    "T^\u03bc_{hjk}",
+    "\u2202_h\u03a9^{\u03bd\u03b3}_{jk}",
+    "T^{\u03bd\u03b3}_{hjk}",
+    "Re[\ud835\udcaf^{\u03bd\u03b3}_{h,jk}]",
+    "Im[\ud835\udcaf^{\u03bd\u03b3}_{h,jk}]",
+    "Re[\ud835\udcaf^{\u03bd\u03bc}_{h,jk}]",
+    "Im[\ud835\udcaf^{\u03bd\u03bc}_{h,jk}]",
+    "Im[Tr[e^{\u03bd\u03b3}_h e^{\u03b3\u03bc}_j e^{\u03bc\u03bd}_k]]"
+   ],
+   "seconds": 0.36503124237060547
+  },
+  {
+   "block": "v^\u03bd_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+   "monomial": [
+    [
+     "d",
+     "nu",
+     "('h',)"
+    ],
+    [
+     "w",
+     "ga"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga"
+   ],
+   "letters": "ijk",
+   "stabilizer": 2,
+   "mu_la_symmetrized": false,
+   "cap": 2,
+   "columns": 65,
+   "columns_by_item": {
+    "1": 14,
+    "2": 6,
+    "3": 7,
+    "6": 38
+   },
+   "zero": 8,
+   "kept": 10,
+   "kept_by_item": {
+    "1": 4,
+    "2": 2,
+    "3": 2,
+    "6": 2
+   },
+   "rows": 2560,
+   "gap": [
+    0.6049685016121017,
+    1.6474291285936515e-15,
+    0.6916231671935299,
+    1.9932457000422902e-15,
+    0
+   ],
+   "target_norm": 0.20092014544965064,
+   "span_residual": 1.3156530386684003e-15,
+   "float_residual": 1.1332128435619782e-15,
+   "rational_residual": 4.2245771777683884e-16,
+   "accepted": true,
+   "largest_dropped_coefficient": 7.01297594312179e-17,
+   "worst_rounding": 1.1102230246251565e-16,
+   "n_terms": 3,
+   "terms_by_item": {
+    "1": 0,
+    "2": 1,
+    "3": 1,
+    "4": 0,
+    "5": 0,
+    "6": 1
+   },
+   "terms": [
+    {
+     "fraction": "-1/12",
+     "float": -0.0833333333333333,
+     "item": 2,
+     "index": 17,
+     "column": "\u2202_i\u03a9^{\u03bd\u03b3}_{jk}"
+    },
+    {
+     "fraction": "-1/6",
+     "float": -0.16666666666666677,
+     "item": 3,
+     "index": 22,
+     "column": "Im[\ud835\udcaf^{\u03bd\u03b3}_{i,jk}]"
+    },
+    {
+     "fraction": "1/6",
+     "float": 0.16666666666666657,
+     "item": 6,
+     "index": 29,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[\ud835\udcaf^{\u03bd\u03c3}_{i,jk}]"
+    }
+   ],
+   "kept_columns": [
+    "\u2202_ig^\u03bd_{jk}",
+    "\u2202_i\u03a9^\u03bd_{jk}",
+    "\u2202_ig^\u03b3_{jk}",
+    "\u2202_i\u03a9^\u03b3_{jk}",
+    "\u2202_ig^{\u03bd\u03b3}_{jk}",
+    "\u2202_i\u03a9^{\u03bd\u03b3}_{jk}",
+    "Re[\ud835\udcaf^{\u03bd\u03b3}_{i,jk}]",
+    "Im[\ud835\udcaf^{\u03bd\u03b3}_{i,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\ud835\udcaf^{\u03bd\u03c3}_{i,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[\ud835\udcaf^{\u03bd\u03c3}_{i,jk}]"
+   ],
+   "seconds": 0.2843968868255615
+  },
+  {
+   "block": "v^\u03bd_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+   "monomial": [
+    [
+     "d",
+     "nu",
+     "('i',)"
+    ],
+    [
+     "w",
+     "ga"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga"
+   ],
+   "letters": "jhk",
+   "stabilizer": 2,
+   "mu_la_symmetrized": false,
+   "cap": 2,
+   "columns": 51,
+   "columns_by_item": {
+    "1": 12,
+    "2": 6,
+    "3": 7,
+    "6": 26
+   },
+   "zero": 9,
+   "kept": 18,
+   "kept_by_item": {
+    "1": 8,
+    "2": 3,
+    "3": 3,
+    "6": 4
+   },
+   "rows": 2560,
+   "gap": [
+    0.14573493722184172,
+    1.4435432941606427e-15,
+    0.15727931173867563,
+    1.3893458307183684e-15,
+    0
+   ],
+   "target_norm": 0.19239910155120143,
+   "span_residual": 2.25495414454098e-15,
+   "float_residual": 1.5779691716257566e-15,
+   "rational_residual": 4.465472805624412e-16,
+   "accepted": true,
+   "largest_dropped_coefficient": 6.99897769849777e-17,
+   "worst_rounding": 9.71445146547012e-17,
+   "n_terms": 6,
+   "terms_by_item": {
+    "1": 1,
+    "2": 1,
+    "3": 2,
+    "4": 0,
+    "5": 0,
+    "6": 2
+   },
+   "terms": [
+    {
+     "fraction": "1/24",
+     "float": 0.04166666666666668,
+     "item": 1,
+     "index": 5,
+     "column": "T^\u03bd_{hjk}"
+    },
+    {
+     "fraction": "-1/36",
+     "float": -0.027777777777777755,
+     "item": 2,
+     "index": 15,
+     "column": "\u2202_h\u03a9^{\u03bd\u03b3}_{jk}"
+    },
+    {
+     "fraction": "1/24",
+     "float": 0.04166666666666673,
+     "item": 3,
+     "index": 18,
+     "column": "T^{\u03bd\u03b3}_{hjk}"
+    },
+    {
+     "fraction": "-1/18",
+     "float": -0.05555555555555565,
+     "item": 3,
+     "index": 20,
+     "column": "Im[\ud835\udcaf^{\u03bd\u03b3}_{h,jk}]"
+    },
+    {
+     "fraction": "-1/24",
+     "float": -0.04166666666666666,
+     "item": 6,
+     "index": 25,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} T^{\u03bd\u03c3}_{hjk}"
+    },
+    {
+     "fraction": "1/18",
+     "float": 0.055555555555555546,
+     "item": 6,
+     "index": 27,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[\ud835\udcaf^{\u03bd\u03c3}_{h,jk}]"
+    }
+   ],
+   "kept_columns": [
+    "\u2202_hg^\u03bd_{jk}",
+    "\u2202_jg^\u03bd_{hk}",
+    "\u2202_h\u03a9^\u03bd_{jk}",
+    "T^\u03bd_{hjk}",
+    "\u2202_hg^\u03b3_{jk}",
+    "\u2202_jg^\u03b3_{hk}",
+    "\u2202_h\u03a9^\u03b3_{jk}",
+    "T^\u03b3_{hjk}",
+    "\u2202_hg^{\u03bd\u03b3}_{jk}",
+    "\u2202_jg^{\u03bd\u03b3}_{hk}",
+    "\u2202_h\u03a9^{\u03bd\u03b3}_{jk}",
+    "T^{\u03bd\u03b3}_{hjk}",
+    "Re[\ud835\udcaf^{\u03bd\u03b3}_{h,jk}]",
+    "Im[\ud835\udcaf^{\u03bd\u03b3}_{h,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} T^{\u03bd\u03c3}_{hjk}",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\ud835\udcaf^{\u03bd\u03c3}_{h,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[\ud835\udcaf^{\u03bd\u03c3}_{h,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03b3}_h e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]"
+   ],
+   "seconds": 0.30759692192077637
+  },
+  {
+   "block": "\u2202_h\u2202_i\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+   "monomial": [
+    [
+     "d",
+     "ga",
+     "('h', 'i')"
+    ],
+    [
+     "w",
+     "ga"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga"
+   ],
+   "letters": "jk",
+   "stabilizer": 1,
+   "mu_la_symmetrized": false,
+   "cap": 2,
+   "columns": 6,
+   "columns_by_item": {
+    "1": 4,
+    "2": 2
+   },
+   "zero": 0,
+   "kept": 6,
+   "kept_by_item": {
+    "1": 4,
+    "2": 2
+   },
+   "rows": 2560,
+   "gap": [
+    0.584326792559881,
+    0.0,
+    0.47865120817098056,
+    null,
+    0
+   ],
+   "target_norm": 0.06669473001827239,
+   "span_residual": 1.1528550240174393e-15,
+   "float_residual": 1.1737449263095988e-15,
+   "rational_residual": 5.605929475932356e-16,
+   "accepted": true,
+   "largest_dropped_coefficient": 4.511139259743108e-17,
+   "worst_rounding": 4.511139259743108e-17,
+   "n_terms": 1,
+   "terms_by_item": {
+    "1": 0,
+    "2": 1,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+   },
+   "terms": [
+    {
+     "fraction": "1/24",
+     "float": 0.041666666666666685,
+     "item": 2,
+     "index": 5,
+     "column": "\u03a9^{\u03bd\u03b3}_{jk}"
+    }
+   ],
+   "kept_columns": [
+    "g^\u03bd_{jk}",
+    "\u03a9^\u03bd_{jk}",
+    "g^\u03b3_{jk}",
+    "\u03a9^\u03b3_{jk}",
+    "g^{\u03bd\u03b3}_{jk}",
+    "\u03a9^{\u03bd\u03b3}_{jk}"
+   ],
+   "seconds": 0.016942739486694336
+  },
+  {
+   "block": "\u2202_h\u2202_k\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+   "monomial": [
+    [
+     "d",
+     "ga",
+     "('h', 'k')"
+    ],
+    [
+     "w",
+     "ga"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga"
+   ],
+   "letters": "ij",
+   "stabilizer": 4,
+   "mu_la_symmetrized": false,
+   "cap": 2,
+   "columns": 6,
+   "columns_by_item": {
+    "1": 4,
+    "2": 2
+   },
+   "zero": 3,
+   "kept": 3,
+   "kept_by_item": {
+    "1": 2,
+    "2": 1
+   },
+   "rows": 2560,
+   "gap": [
+    0.44695015976841473,
+    0.0,
+    0.360268126083722,
+    null,
+    0
+   ],
+   "target_norm": 0.16956902649736996,
+   "span_residual": 9.430260090539268e-16,
+   "float_residual": 7.041294258360707e-16,
+   "rational_residual": 4.1596899058731924e-16,
+   "accepted": true,
+   "largest_dropped_coefficient": 4.618972122112806e-17,
+   "worst_rounding": 4.618972122112806e-17,
+   "n_terms": 1,
+   "terms_by_item": {
+    "1": 0,
+    "2": 1,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+   },
+   "terms": [
+    {
+     "fraction": "-1/12",
+     "float": -0.08333333333333334,
+     "item": 2,
+     "index": 5,
+     "column": "\u03a9^{\u03bd\u03b3}_{ij}"
+    }
+   ],
+   "kept_columns": [
+    "\u03a9^\u03bd_{ij}",
+    "\u03a9^\u03b3_{ij}",
+    "\u03a9^{\u03bd\u03b3}_{ij}"
+   ],
+   "seconds": 0.022696971893310547
+  },
+  {
+   "block": "\u2202_h\u2202_i\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+   "monomial": [
+    [
+     "d",
+     "nu",
+     "('h', 'i')"
+    ],
+    [
+     "w",
+     "ga"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga"
+   ],
+   "letters": "jk",
+   "stabilizer": 1,
+   "mu_la_symmetrized": false,
+   "cap": 2,
+   "columns": 6,
+   "columns_by_item": {
+    "1": 4,
+    "2": 2
+   },
+   "zero": 0,
+   "kept": 6,
+   "kept_by_item": {
+    "1": 4,
+    "2": 2
+   },
+   "rows": 2560,
+   "gap": [
+    0.5214262908921157,
+    0.0,
+    0.42439438584599704,
+    null,
+    0
+   ],
+   "target_norm": 0.06915030944327885,
+   "span_residual": 1.5520364377181827e-15,
+   "float_residual": 8.107463332998744e-16,
+   "rational_residual": 6.52995868447159e-16,
+   "accepted": true,
+   "largest_dropped_coefficient": 1.0104032807986939e-17,
+   "worst_rounding": 1.0104032807986939e-17,
+   "n_terms": 1,
+   "terms_by_item": {
+    "1": 0,
+    "2": 1,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+   },
+   "terms": [
+    {
+     "fraction": "-1/24",
+     "float": -0.04166666666666666,
+     "item": 2,
+     "index": 5,
+     "column": "\u03a9^{\u03bd\u03b3}_{jk}"
+    }
+   ],
+   "kept_columns": [
+    "g^\u03bd_{jk}",
+    "\u03a9^\u03bd_{jk}",
+    "g^\u03b3_{jk}",
+    "\u03a9^\u03b3_{jk}",
+    "g^{\u03bd\u03b3}_{jk}",
+    "\u03a9^{\u03bd\u03b3}_{jk}"
+   ],
+   "seconds": 0.016615867614746094
+  },
+  {
+   "block": "\u2202_h\u2202_k\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+   "monomial": [
+    [
+     "d",
+     "nu",
+     "('h', 'k')"
+    ],
+    [
+     "w",
+     "ga"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga"
+   ],
+   "letters": "ij",
+   "stabilizer": 4,
+   "mu_la_symmetrized": false,
+   "cap": 2,
+   "columns": 6,
+   "columns_by_item": {
+    "1": 4,
+    "2": 2
+   },
+   "zero": 3,
+   "kept": 3,
+   "kept_by_item": {
+    "1": 2,
+    "2": 1
+   },
+   "rows": 2560,
+   "gap": [
+    0.5122924222896689,
+    0.0,
+    0.41217844227756995,
+    null,
+    0
+   ],
+   "target_norm": 0.1551662495010475,
+   "span_residual": 9.950478739417457e-16,
+   "float_residual": 7.418282226650437e-16,
+   "rational_residual": 4.540315530013965e-16,
+   "accepted": true,
+   "largest_dropped_coefficient": 3.0900975545810935e-17,
+   "worst_rounding": 6.938893903907228e-17,
+   "n_terms": 1,
+   "terms_by_item": {
+    "1": 0,
+    "2": 1,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+   },
+   "terms": [
+    {
+     "fraction": "1/12",
+     "float": 0.0833333333333334,
+     "item": 2,
+     "index": 5,
+     "column": "\u03a9^{\u03bd\u03b3}_{ij}"
+    }
+   ],
+   "kept_columns": [
+    "\u03a9^\u03bd_{ij}",
+    "\u03a9^\u03b3_{ij}",
+    "\u03a9^{\u03bd\u03b3}_{ij}"
+   ],
+   "seconds": 0.022649288177490234
+  }
+ ]
+}

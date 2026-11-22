@@ -15,7 +15,13 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT/'studies'/'phu'/'phase5'))
+# Other study tests load modules with the same names (labels, common) from other study folders; drop them so that the
+# Phase 3b-4b ones are loaded here (common = fourth_order, labels = interband, as Phase 4b and 5 use them).
+for _m in ('labels', 'common', 'common4b', 'common5', 'census_tools', 'blocks', 'named_columns', 'translate',
+           'named_result', 'g_fit', 'label_library', 'fit_tools', 'library_eval', 'correction', 'd_trace', 'frozen5'):
+    sys.modules.pop(_m, None)
+for _p in ('interband', 'fourth_order', 'q2_named', 'phase5'):
+    sys.path.insert(0, str(ROOT/'studies'/'phu'/_p))
 
 import common5  # noqa: E402,F401  (paths to the Phase 3b-4b study code)
 import correction as cr  # noqa: E402

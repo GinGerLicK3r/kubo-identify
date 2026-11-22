@@ -1,0 +1,448 @@
+{
+ "models": [
+  "PHU_F3",
+  "PHU_F4",
+  "PHU_D6"
+ ],
+ "reduction": "count 4 without the inverse-metric contractions",
+ "blocks": {
+  "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+   "library_columns": 450,
+   "library_rank": 50,
+   "rows": 2560,
+   "terms": [
+    {
+     "term": "\u2202_h\u2202_k\u03a9^{\u03bd\u03b3}_{ij}",
+     "coefficient": "-1/24",
+     "residual": 2.058810687387284e-15,
+     "classification": "intrinsic"
+    },
+    {
+     "term": "g^\u03bd_{hi} \u03a9^{\u03bd\u03b3}_{jk}",
+     "coefficient": "-1/12",
+     "residual": 2.7736183563444298e-15,
+     "classification": "intrinsic"
+    },
+    {
+     "term": "g^\u03bd_{hk} \u03a9^{\u03bd\u03b3}_{ij}",
+     "coefficient": "-1/12",
+     "residual": 2.303131200915774e-15,
+     "classification": "intrinsic"
+    },
+    {
+     "term": "\u03a9^\u03bd_{hi} g^{\u03bd\u03b3}_{jk}",
+     "coefficient": "-1/12",
+     "residual": 2.2130081382184255e-15,
+     "classification": "intrinsic"
+    },
+    {
+     "term": "g^\u03b3_{hi} \u03a9^{\u03bd\u03b3}_{jk}",
+     "coefficient": "-1/4",
+     "residual": 2.4916928947663204e-15,
+     "classification": "intrinsic"
+    },
+    {
+     "term": "\u03a9^\u03b3_{hi} g^{\u03bd\u03b3}_{jk}",
+     "coefficient": "1/12",
+     "residual": 2.1595550391191733e-15,
+     "classification": "intrinsic"
+    },
+    {
+     "term": "Im[Tr[\u2202_h e^{\u03b3\u03bd}_i \u2202_k e^{\u03bd\u03b3}_j]]",
+     "coefficient": "1/6",
+     "residual": 0.6648900275001743,
+     "classification": "mixed"
+    },
+    {
+     "term": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\u2202_hTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]",
+     "coefficient": "1/6",
+     "residual": 0.8316941401471751,
+     "classification": "mixed"
+    },
+    {
+     "term": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\u2202_iTr[e^{\u03bd\u03b3}_j e^{\u03b3\u03c3}_h e^{\u03c3\u03bd}_k]]",
+     "coefficient": "-1/6",
+     "residual": 0.7905362574962611,
+     "classification": "mixed"
+    },
+    {
+     "term": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_h \u2202_j e^{\u03c3\u03bd}_k]]",
+     "coefficient": "-1/6",
+     "residual": 0.7781564752497381,
+     "classification": "mixed"
+    },
+    {
+     "term": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03b3}_i \u2202_k e^{\u03b3\u03bd}_j]]",
+     "coefficient": "1/6",
+     "residual": 0.7919924831571588,
+     "classification": "mixed"
+    },
+    {
+     "term": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03b3}_k \u2202_i e^{\u03b3\u03bd}_j]]",
+     "coefficient": "1/6",
+     "residual": 0.2355972462006694,
+     "classification": "mixed"
+    },
+    {
+     "term": "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_h e^{\u03c3\u03c4}_j e^{\u03c4\u03bd}_k]]",
+     "coefficient": "-1/6",
+     "residual": 0.9079501255266231,
+     "classification": "mixed"
+    }
+   ],
+   "intrinsic_terms": 6,
+   "other_terms": 7,
+   "intersection_of_spans": 0,
+   "canonical_split": true,
+   "intrinsic_fraction_of_the_other_part": 0.7663252947534829,
+   "block_norm": 0.11804445125838617
+  },
+  "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+   "library_columns": 708,
+   "library_rank": 153,
+   "rows": 2560,
+   "terms": [
+    {
+     "term": "g^{\u03bd\u03b3}_{hi} \u03a9^{\u03bd\u03bc}_{jk}",
+     "coefficient": "-1/12",
+     "residual": 2.39856307897263e-15,
+     "classification": "intrinsic"
+    },
+    {
+     "term": "g^{\u03bd\u03b3}_{hi} \u03a9^{\u03b3\u03bc}_{jk}",
+     "coefficient": "-1/12",
+     "residual": 2.825553798941209e-15,
+     "classification": "intrinsic"
+    },
+    {
+     "term": "\u03a9^{\u03bd\u03b3}_{hi} g^{\u03bd\u03bc}_{jk}",
+     "coefficient": "1/4",
+     "residual": 2.59316333284584e-15,
+     "classification": "intrinsic"
+    },
+    {
+     "term": "\u03a9^{\u03bd\u03b3}_{hi} g^{\u03b3\u03bc}_{jk}",
+     "coefficient": "-1/4",
+     "residual": 2.4139128252666824e-15,
+     "classification": "intrinsic"
+    },
+    {
+     "term": "Re[\u2202_hTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_j e^{\u03bc\u03bd}_k]]",
+     "coefficient": "-1/3",
+     "residual": 0.7963859536196198,
+     "classification": "mixed"
+    },
+    {
+     "term": "Re[\u2202_hTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_k e^{\u03bc\u03bd}_j]]",
+     "coefficient": "-1/6",
+     "residual": 0.7728830033370757,
+     "classification": "mixed"
+    },
+    {
+     "term": "Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_h \u2202_k e^{\u03bc\u03bd}_j]]",
+     "coefficient": "-1/6",
+     "residual": 0.7717009407148832,
+     "classification": "mixed"
+    },
+    {
+     "term": "Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_j \u2202_h e^{\u03bc\u03bd}_k]]",
+     "coefficient": "1/6",
+     "residual": 0.7634141893204633,
+     "classification": "mixed"
+    },
+    {
+     "term": "Re[Tr[e^{\u03bd\u03bc}_h e^{\u03bc\u03b3}_i \u2202_k e^{\u03b3\u03bd}_j]]",
+     "coefficient": "-1/3",
+     "residual": 0.9053770815821846,
+     "classification": "mixed"
+    },
+    {
+     "term": "Re[Tr[e^{\u03bd\u03bc}_i e^{\u03bc\u03b3}_h \u2202_k e^{\u03b3\u03bd}_j]]",
+     "coefficient": "-1/6",
+     "residual": 0.7891879228280442,
+     "classification": "mixed"
+    },
+    {
+     "term": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_h e^{\u03bc\u03c3}_j e^{\u03c3\u03bd}_k]]",
+     "coefficient": "1/3",
+     "residual": 0.8257337994867301,
+     "classification": "mixed"
+    },
+    {
+     "term": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_j e^{\u03bc\u03c3}_h e^{\u03c3\u03bd}_k]]",
+     "coefficient": "1/6",
+     "residual": 0.822202656193505,
+     "classification": "mixed"
+    },
+    {
+     "term": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_h e^{\u03c3\u03bc}_j e^{\u03bc\u03bd}_k]]",
+     "coefficient": "-1/3",
+     "residual": 0.7830877713183859,
+     "classification": "mixed"
+    },
+    {
+     "term": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_h e^{\u03c3\u03bc}_k e^{\u03bc\u03bd}_j]]",
+     "coefficient": "-1/6",
+     "residual": 0.8013998298061907,
+     "classification": "mixed"
+    }
+   ],
+   "intrinsic_terms": 4,
+   "other_terms": 10,
+   "intersection_of_spans": 0,
+   "canonical_split": true,
+   "intrinsic_fraction_of_the_other_part": 0.5952144292596814,
+   "block_norm": 0.025566446111907993
+  },
+  "v^\u03b3_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+   "library_columns": 30,
+   "library_rank": 7,
+   "rows": 2560,
+   "terms": [
+    {
+     "term": "\u2202_k\u03a9^{\u03bd\u03b3}_{ij}",
+     "coefficient": "-1/24",
+     "residual": 8.229747828719428e-16,
+     "classification": "intrinsic"
+    },
+    {
+     "term": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]",
+     "coefficient": "1/6",
+     "residual": 0.9629926536816695,
+     "classification": "mixed"
+    }
+   ],
+   "intrinsic_terms": 1,
+   "other_terms": 1,
+   "intersection_of_spans": 0,
+   "canonical_split": true,
+   "intrinsic_fraction_of_the_other_part": 0.2695276404288364,
+   "block_norm": 0.08518826147567084
+  },
+  "v^\u03b3_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+   "library_columns": 28,
+   "library_rank": 9,
+   "rows": 2560,
+   "terms": [
+    {
+     "term": "\u2202_h\u03a9^{\u03bd\u03b3}_{jk}",
+     "coefficient": "1/36",
+     "residual": 1.02087880171169e-15,
+     "classification": "intrinsic"
+    },
+    {
+     "term": "T^{\u03bd\u03b3}_{hjk}",
+     "coefficient": "-1/12",
+     "residual": 0.9482842718115636,
+     "classification": "mixed"
+    },
+    {
+     "term": "Im[\ud835\udcaf^{\u03bd\u03b3}_{h,jk}]",
+     "coefficient": "1/36",
+     "residual": 0.9907131704604482,
+     "classification": "mixed"
+    },
+    {
+     "term": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_j e^{\u03b3\u03c3}_h e^{\u03c3\u03bd}_k]]",
+     "coefficient": "-1/12",
+     "residual": 0.9895252594581143,
+     "classification": "mixed"
+    }
+   ],
+   "intrinsic_terms": 1,
+   "other_terms": 3,
+   "intersection_of_spans": 0,
+   "canonical_split": true,
+   "intrinsic_fraction_of_the_other_part": 0.30777793813224585,
+   "block_norm": 0.0599486167456638
+  },
+  "v^\u03bc_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+   "library_columns": 54,
+   "library_rank": 15,
+   "rows": 2560,
+   "terms": [
+    {
+     "term": "Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_j e^{\u03bc\u03bd}_k]]",
+     "coefficient": "-1/6",
+     "residual": 0.9342875869348864,
+     "classification": "mixed"
+    },
+    {
+     "term": "Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_k e^{\u03bc\u03bd}_j]]",
+     "coefficient": "-1/6",
+     "residual": 0.8745228322380677,
+     "classification": "mixed"
+    }
+   ],
+   "intrinsic_terms": 0,
+   "other_terms": 2,
+   "intersection_of_spans": 0,
+   "canonical_split": true,
+   "intrinsic_fraction_of_the_other_part": 0.16102557682837507,
+   "block_norm": 0.005984107032873959
+  },
+  "v^\u03bc_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+   "library_columns": 51,
+   "library_rank": 18,
+   "rows": 2560,
+   "terms": [
+    {
+     "term": "Re[Tr[e^{\u03bd\u03b3}_j e^{\u03b3\u03bc}_h e^{\u03bc\u03bd}_k]]",
+     "coefficient": "1/6",
+     "residual": 0.9921425849178466,
+     "classification": "mixed"
+    }
+   ],
+   "intrinsic_terms": 0,
+   "other_terms": 1,
+   "intersection_of_spans": 0,
+   "canonical_split": true,
+   "intrinsic_fraction_of_the_other_part": 0.12511231431211528,
+   "block_norm": 0.007303440275158421
+  },
+  "v^\u03bd_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+   "library_columns": 30,
+   "library_rank": 7,
+   "rows": 2560,
+   "terms": [
+    {
+     "term": "\u2202_k\u03a9^{\u03bd\u03b3}_{ij}",
+     "coefficient": "1/24",
+     "residual": 9.34748611361053e-16,
+     "classification": "intrinsic"
+    },
+    {
+     "term": "Im[\ud835\udcaf^{\u03bd\u03b3}_{i,jk}]",
+     "coefficient": "-1/6",
+     "residual": 0.869641977408883,
+     "classification": "mixed"
+    },
+    {
+     "term": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]",
+     "coefficient": "1/6",
+     "residual": 0.9405928917499072,
+     "classification": "mixed"
+    }
+   ],
+   "intrinsic_terms": 1,
+   "other_terms": 2,
+   "intersection_of_spans": 0,
+   "canonical_split": true,
+   "intrinsic_fraction_of_the_other_part": 0.2696544190499196,
+   "block_norm": 0.05237238138684789
+  },
+  "v^\u03bd_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+   "library_columns": 28,
+   "library_rank": 9,
+   "rows": 2560,
+   "terms": [
+    {
+     "term": "\u2202_h\u03a9^{\u03bd\u03b3}_{jk}",
+     "coefficient": "-1/36",
+     "residual": 1.6808266531240668e-15,
+     "classification": "intrinsic"
+    },
+    {
+     "term": "T^{\u03bd\u03b3}_{hjk}",
+     "coefficient": "1/12",
+     "residual": 0.9894655826047373,
+     "classification": "mixed"
+    },
+    {
+     "term": "Im[\ud835\udcaf^{\u03bd\u03b3}_{h,jk}]",
+     "coefficient": "-1/36",
+     "residual": 0.9954757728215284,
+     "classification": "mixed"
+    },
+    {
+     "term": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_j e^{\u03b3\u03c3}_h e^{\u03c3\u03bd}_k]]",
+     "coefficient": "-1/12",
+     "residual": 0.993344371330854,
+     "classification": "mixed"
+    }
+   ],
+   "intrinsic_terms": 1,
+   "other_terms": 3,
+   "intersection_of_spans": 0,
+   "canonical_split": true,
+   "intrinsic_fraction_of_the_other_part": 0.14113982832276561,
+   "block_norm": 0.06931523170529186
+  },
+  "\u2202_h\u2202_i\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+   "library_columns": 10,
+   "library_rank": 6,
+   "rows": 2560,
+   "terms": [
+    {
+     "term": "\u03a9^{\u03bd\u03b3}_{jk}",
+     "coefficient": "1/24",
+     "residual": 1.3603293164530698e-15,
+     "classification": "intrinsic"
+    }
+   ],
+   "intrinsic_terms": 1,
+   "other_terms": 0,
+   "intersection_of_spans": 0,
+   "canonical_split": true,
+   "intrinsic_fraction_of_the_other_part": 0.0,
+   "block_norm": 0.049382842458671805
+  },
+  "\u2202_h\u2202_k\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+   "library_columns": 10,
+   "library_rank": 3,
+   "rows": 2560,
+   "terms": [
+    {
+     "term": "\u03a9^{\u03bd\u03b3}_{ij}",
+     "coefficient": "-1/12",
+     "residual": 9.068683125542523e-16,
+     "classification": "intrinsic"
+    }
+   ],
+   "intrinsic_terms": 1,
+   "other_terms": 0,
+   "intersection_of_spans": 0,
+   "canonical_split": true,
+   "intrinsic_fraction_of_the_other_part": 0.0,
+   "block_norm": 0.1031313651435982
+  },
+  "\u2202_h\u2202_i\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+   "library_columns": 10,
+   "library_rank": 6,
+   "rows": 2560,
+   "terms": [
+    {
+     "term": "\u03a9^{\u03bd\u03b3}_{jk}",
+     "coefficient": "-1/24",
+     "residual": 1.9154986239908315e-15,
+     "classification": "intrinsic"
+    }
+   ],
+   "intrinsic_terms": 1,
+   "other_terms": 0,
+   "intersection_of_spans": 0,
+   "canonical_split": true,
+   "intrinsic_fraction_of_the_other_part": 0.0,
+   "block_norm": 0.04699832889430086
+  },
+  "\u2202_h\u2202_k\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+   "library_columns": 10,
+   "library_rank": 3,
+   "rows": 2560,
+   "terms": [
+    {
+     "term": "\u03a9^{\u03bd\u03b3}_{ij}",
+     "coefficient": "1/12",
+     "residual": 6.768835671504596e-16,
+     "classification": "intrinsic"
+    }
+   ],
+   "intrinsic_terms": 1,
+   "other_terms": 0,
+   "intersection_of_spans": 0,
+   "canonical_split": true,
+   "intrinsic_fraction_of_the_other_part": 0.0,
+   "block_norm": 0.10805548629968217
+  }
+ }
+}
