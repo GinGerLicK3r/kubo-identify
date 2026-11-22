@@ -1,0 +1,2410 @@
+{
+ "d": 3,
+ "n": 4,
+ "models": [
+  "PHU_M12",
+  "PHU_M13"
+ ],
+ "grid": 4,
+ "rowfac": 3.5,
+ "shift": {
+  "\u03b5^\u03bd \u03b5^\u03bd": {
+   "block": "\u03b5^\u03bd \u03b5^\u03bd",
+   "terms": 24,
+   "ratio": 1.4988644036211052e-17
+  },
+  "\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+   "block": "\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+   "terms": 20,
+   "ratio": 5.712417223131281e-17
+  },
+  "\u03b5^\u03bd (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+   "block": "\u03b5^\u03bd (\u03b5^\u03bc \u2212 \u03b5^\u03bd)",
+   "terms": 8,
+   "ratio": 1.90047109094629e-17
+  },
+  "v^\u03b3_h \u03b5^\u03bd": {
+   "block": "v^\u03b3_h \u03b5^\u03bd",
+   "terms": 4,
+   "ratio": 1.2666264871086678e-17
+  },
+  "v^\u03b3_i \u03b5^\u03bd": {
+   "block": "v^\u03b3_i \u03b5^\u03bd",
+   "terms": 4,
+   "ratio": 0.0
+  },
+  "v^\u03bc_h \u03b5^\u03bd": {
+   "block": "v^\u03bc_h \u03b5^\u03bd",
+   "terms": 4,
+   "ratio": 8.34858250421182e-18
+  },
+  "v^\u03bc_i \u03b5^\u03bd": {
+   "block": "v^\u03bc_i \u03b5^\u03bd",
+   "terms": 4,
+   "ratio": 0.0
+  },
+  "v^\u03bd_h \u03b5^\u03bd": {
+   "block": "v^\u03bd_h \u03b5^\u03bd",
+   "terms": 4,
+   "ratio": 2.1777449989540407e-17
+  },
+  "v^\u03bd_i \u03b5^\u03bd": {
+   "block": "v^\u03bd_i \u03b5^\u03bd",
+   "terms": 4,
+   "ratio": 0.0
+  },
+  "\u2202_h\u2202_i\u03b5^\u03b3 \u03b5^\u03bd": {
+   "block": "\u2202_h\u2202_i\u03b5^\u03b3 \u03b5^\u03bd",
+   "terms": 2,
+   "ratio": 0.0
+  },
+  "\u2202_h\u2202_k\u03b5^\u03b3 \u03b5^\u03bd": {
+   "block": "\u2202_h\u2202_k\u03b5^\u03b3 \u03b5^\u03bd",
+   "terms": 8,
+   "ratio": 3.9327751229989256e-17
+  },
+  "\u2202_h\u2202_i\u03b5^\u03bd \u03b5^\u03bd": {
+   "block": "\u2202_h\u2202_i\u03b5^\u03bd \u03b5^\u03bd",
+   "terms": 2,
+   "ratio": 0.0
+  },
+  "\u2202_h\u2202_k\u03b5^\u03bd \u03b5^\u03bd": {
+   "block": "\u2202_h\u2202_k\u03b5^\u03bd \u03b5^\u03bd",
+   "terms": 8,
+   "ratio": 3.880586030909177e-17
+  }
+ },
+ "blocks": [
+  {
+   "block": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+   "monomial": [
+    [
+     "w",
+     "ga"
+    ],
+    [
+     "w",
+     "ga"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga"
+   ],
+   "letters": "ijhk",
+   "stabilizer": 4,
+   "mu_la_symmetrized": false,
+   "cap": 2,
+   "columns": 1395,
+   "columns_by_item": {
+    "1": 38,
+    "2": 118,
+    "3": 25,
+    "5": 52,
+    "6": 1162
+   },
+   "zero": 229,
+   "kept": 106,
+   "kept_by_item": {
+    "1": 8,
+    "2": 24,
+    "3": 6,
+    "5": 3,
+    "6": 65
+   },
+   "rows": 4928,
+   "gap": [
+    0.0074619714327197615,
+    4.64132366474515e-14,
+    0.01322264813005944,
+    1.7880827083755789e-12,
+    0
+   ],
+   "target_norm": 0.21804337835773807,
+   "span_residual": 2.712036120471414e-15,
+   "float_residual": 4.28195428120388e-15,
+   "rational_residual": 2.173009830041574e-15,
+   "accepted": true,
+   "largest_dropped_coefficient": 3.3889557826682903e-14,
+   "worst_rounding": 3.3889557826682903e-14,
+   "n_terms": 24,
+   "terms_by_item": {
+    "1": 0,
+    "2": 6,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 17
+   },
+   "terms": [
+    {
+     "fraction": "-1/24",
+     "float": -0.04166666666666741,
+     "item": 2,
+     "index": 46,
+     "column": "\u2202_h\u2202_k\u03a9^{\u03bd\u03b3}_{ij}"
+    },
+    {
+     "fraction": "-1/6",
+     "float": -0.166666666666681,
+     "item": 2,
+     "index": 75,
+     "column": "g^\u03bd_{hi} \u03a9^{\u03bd\u03b3}_{jk}"
+    },
+    {
+     "fraction": "-1/12",
+     "float": -0.08333333333332683,
+     "item": 2,
+     "index": 77,
+     "column": "g^\u03bd_{hk} \u03a9^{\u03bd\u03b3}_{ij}"
+    },
+    {
+     "fraction": "-1/4",
+     "float": -0.24999999999999692,
+     "item": 2,
+     "index": 123,
+     "column": "g^\u03b3_{hi} \u03a9^{\u03bd\u03b3}_{jk}"
+    },
+    {
+     "fraction": "1/12",
+     "float": 0.08333333333333091,
+     "item": 2,
+     "index": 132,
+     "column": "\u03a9^\u03b3_{hi} g^{\u03bd\u03b3}_{jk}"
+    },
+    {
+     "fraction": "-1/6",
+     "float": -0.1666666666666727,
+     "item": 2,
+     "index": 147,
+     "column": "g^{\u03bd\u03b3}_{hi} \u03a9^{\u03bd\u03b3}_{jk}"
+    },
+    {
+     "fraction": "1/6",
+     "float": 0.16666666666666421,
+     "item": 5,
+     "index": 184,
+     "column": "Im[Tr[\u2202_h e^{\u03b3\u03bd}_i \u2202_k e^{\u03bd\u03b3}_j]]"
+    },
+    {
+     "fraction": "1/6",
+     "float": 0.16666666666665947,
+     "item": 6,
+     "index": 283,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\u2202_hTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]"
+    },
+    {
+     "fraction": "1/6",
+     "float": 0.1666666666666766,
+     "item": 6,
+     "index": 295,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\u2202_iTr[e^{\u03bd\u03b3}_h e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]"
+    },
+    {
+     "fraction": "-1/6",
+     "float": -0.16666666666666716,
+     "item": 6,
+     "index": 299,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\u2202_iTr[e^{\u03bd\u03b3}_j e^{\u03b3\u03c3}_h e^{\u03c3\u03bd}_k]]"
+    },
+    {
+     "fraction": "1/6",
+     "float": 0.1666666666666705,
+     "item": 6,
+     "index": 435,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_h e^{\u03b3\u03c3}_i \u2202_j e^{\u03c3\u03bd}_k]]"
+    },
+    {
+     "fraction": "-1/6",
+     "float": -0.16666666666666102,
+     "item": 6,
+     "index": 447,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_h \u2202_j e^{\u03c3\u03bd}_k]]"
+    },
+    {
+     "fraction": "1/6",
+     "float": 0.16666666666666854,
+     "item": 6,
+     "index": 459,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03b3}_i \u2202_j e^{\u03b3\u03bd}_k]]"
+    },
+    {
+     "fraction": "1/6",
+     "float": 0.16666666666666183,
+     "item": 6,
+     "index": 461,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03b3}_i \u2202_k e^{\u03b3\u03bd}_j]]"
+    },
+    {
+     "fraction": "1/6",
+     "float": 0.1666666666666637,
+     "item": 6,
+     "index": 467,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03b3}_k \u2202_i e^{\u03b3\u03bd}_j]]"
+    },
+    {
+     "fraction": "1/12",
+     "float": 0.08333333333333241,
+     "item": 6,
+     "index": 585,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} g^\u03c3_{hi} \u03a9^{\u03bd\u03c3}_{jk}"
+    },
+    {
+     "fraction": "-1/12",
+     "float": -0.08333333333334209,
+     "item": 6,
+     "index": 603,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} \u03a9^\u03c3_{hi} g^{\u03bd\u03c3}_{jk}"
+    },
+    {
+     "fraction": "-1/12",
+     "float": -0.08333333333333699,
+     "item": 6,
+     "index": 606,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} \u03a9^\u03c3_{ij} g^{\u03bd\u03c3}_{hk}"
+    },
+    {
+     "fraction": "1/6",
+     "float": 0.16666666666667668,
+     "item": 6,
+     "index": 630,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} g^{\u03bd\u03c3}_{hi} \u03a9^{\u03bd\u03c3}_{jk}"
+    },
+    {
+     "fraction": "-1/12",
+     "float": -0.08333333333332993,
+     "item": 6,
+     "index": 642,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} g^{\u03bd\u03c3}_{hi} \u03a9^{\u03b3\u03c3}_{jk}"
+    },
+    {
+     "fraction": "-1/12",
+     "float": -0.08333333333332846,
+     "item": 6,
+     "index": 644,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} g^{\u03bd\u03c3}_{hk} \u03a9^{\u03b3\u03c3}_{ij}"
+    },
+    {
+     "fraction": "1/12",
+     "float": 0.08333333333332983,
+     "item": 6,
+     "index": 651,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} \u03a9^{\u03bd\u03c3}_{hi} g^{\u03b3\u03c3}_{jk}"
+    },
+    {
+     "fraction": "-1/6",
+     "float": -0.16666666666667074,
+     "item": 6,
+     "index": 771,
+     "column": "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03c4}_i \u2202_j e^{\u03c4\u03bd}_k]]"
+    },
+    {
+     "fraction": "1/6",
+     "float": 0.16666666666665686,
+     "item": 6,
+     "index": 773,
+     "column": "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03c4}_i \u2202_k e^{\u03c4\u03bd}_j]]"
+    }
+   ],
+   "kept_columns": [
+    "\u2202_h\u2202_ig^\u03bd_{jk}",
+    "\u2202_h\u2202_i\u03a9^\u03bd_{jk}",
+    "\u2202_iT^\u03bd_{hjk}",
+    "\u039b\u0303^\u03bd_{i,hjk}",
+    "\u2202_h\u2202_ig^\u03b3_{jk}",
+    "\u2202_h\u2202_i\u03a9^\u03b3_{jk}",
+    "\u2202_iT^\u03b3_{hjk}",
+    "\u039b\u0303^\u03b3_{i,hjk}",
+    "\u2202_h\u2202_ig^{\u03bd\u03b3}_{jk}",
+    "\u2202_h\u2202_i\u03a9^{\u03bd\u03b3}_{jk}",
+    "\u2202_h\u2202_k\u03a9^{\u03bd\u03b3}_{ij}",
+    "g^\u03bd_{hi} \u03a9^\u03bd_{jk}",
+    "g^\u03bd_{hi} g^\u03b3_{jk}",
+    "g^\u03bd_{hi} \u03a9^\u03b3_{jk}",
+    "g^\u03bd_{hk} \u03a9^\u03b3_{ij}",
+    "g^\u03bd_{hi} g^{\u03bd\u03b3}_{jk}",
+    "g^\u03bd_{hi} \u03a9^{\u03bd\u03b3}_{jk}",
+    "g^\u03bd_{hk} \u03a9^{\u03bd\u03b3}_{ij}",
+    "\u03a9^\u03bd_{hi} g^\u03b3_{jk}",
+    "\u03a9^\u03bd_{ij} g^\u03b3_{hk}",
+    "\u03a9^\u03bd_{hi} \u03a9^\u03b3_{jk}",
+    "\u03a9^\u03bd_{hi} g^{\u03bd\u03b3}_{jk}",
+    "\u03a9^\u03bd_{ij} g^{\u03bd\u03b3}_{hk}",
+    "\u03a9^\u03bd_{hi} \u03a9^{\u03bd\u03b3}_{jk}",
+    "g^\u03b3_{hi} \u03a9^\u03b3_{jk}",
+    "g^\u03b3_{hi} g^{\u03bd\u03b3}_{jk}",
+    "g^\u03b3_{hi} \u03a9^{\u03bd\u03b3}_{jk}",
+    "g^\u03b3_{hk} \u03a9^{\u03bd\u03b3}_{ij}",
+    "\u03a9^\u03b3_{hi} g^{\u03bd\u03b3}_{jk}",
+    "\u03a9^\u03b3_{ij} g^{\u03bd\u03b3}_{hk}",
+    "\u03a9^\u03b3_{hi} \u03a9^{\u03bd\u03b3}_{jk}",
+    "g^{\u03bd\u03b3}_{hi} \u03a9^{\u03bd\u03b3}_{jk}",
+    "\u2202_iT^{\u03bd\u03b3}_{hjk}",
+    "Re[\u2202_h\ud835\udcaf^{\u03bd\u03b3}_{i,jk}]",
+    "Im[\u2202_h\ud835\udcaf^{\u03bd\u03b3}_{i,jk}]",
+    "Re[\u2202_h\ud835\udcaf^{\u03bd\u03b3}_{k,ij}]",
+    "Re[\u2202_i\ud835\udcaf^{\u03bd\u03b3}_{h,jk}]",
+    "Im[\u2202_i\ud835\udcaf^{\u03bd\u03b3}_{h,jk}]",
+    "Re[Tr[\u2202_h e^{\u03b3\u03bd}_i \u2202_j e^{\u03bd\u03b3}_k]]",
+    "Im[Tr[\u2202_h e^{\u03b3\u03bd}_i \u2202_j e^{\u03bd\u03b3}_k]]",
+    "Im[Tr[\u2202_h e^{\u03b3\u03bd}_i \u2202_k e^{\u03bd\u03b3}_j]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} \u2202_iT^{\u03bd\u03c3}_{hjk}",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\u2202_h\ud835\udcaf^{\u03bd\u03c3}_{i,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[\u2202_h\ud835\udcaf^{\u03bd\u03c3}_{i,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\u2202_h\ud835\udcaf^{\u03bd\u03c3}_{k,ij}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\u2202_i\ud835\udcaf^{\u03bd\u03c3}_{h,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[\u2202_i\ud835\udcaf^{\u03bd\u03c3}_{h,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} \u2202_iT^{\u03b3\u03c3}_{hjk}",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\u2202_h\ud835\udcaf^{\u03b3\u03c3}_{i,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[\u2202_h\ud835\udcaf^{\u03b3\u03c3}_{i,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\u2202_h\ud835\udcaf^{\u03b3\u03c3}_{k,ij}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\u2202_i\ud835\udcaf^{\u03b3\u03c3}_{h,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[\u2202_i\ud835\udcaf^{\u03b3\u03c3}_{h,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\u2202_hTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[\u2202_hTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\u2202_iTr[e^{\u03bd\u03b3}_h e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[\u2202_iTr[e^{\u03bd\u03b3}_h e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\u2202_iTr[e^{\u03bd\u03b3}_j e^{\u03b3\u03c3}_h e^{\u03c3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[\u2202_iTr[e^{\u03bd\u03b3}_j e^{\u03b3\u03c3}_h e^{\u03c3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[\u2202_h e^{\u03c3\u03bd}_i \u2202_j e^{\u03bd\u03c3}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[\u2202_h e^{\u03c3\u03bd}_i \u2202_j e^{\u03bd\u03c3}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[\u2202_h e^{\u03c3\u03bd}_i \u2202_k e^{\u03bd\u03c3}_j]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[\u2202_h e^{\u03c3\u03b3}_i \u2202_j e^{\u03b3\u03c3}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[\u2202_h e^{\u03c3\u03b3}_i \u2202_j e^{\u03b3\u03c3}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[\u2202_h e^{\u03c3\u03b3}_i \u2202_k e^{\u03b3\u03c3}_j]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_h e^{\u03b3\u03c3}_i \u2202_j e^{\u03c3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03b3}_h e^{\u03b3\u03c3}_i \u2202_j e^{\u03c3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_h e^{\u03b3\u03c3}_i \u2202_k e^{\u03c3\u03bd}_j]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03b3}_h e^{\u03b3\u03c3}_i \u2202_k e^{\u03c3\u03bd}_j]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_h e^{\u03b3\u03c3}_k \u2202_i e^{\u03c3\u03bd}_j]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03b3}_h e^{\u03b3\u03c3}_k \u2202_i e^{\u03c3\u03bd}_j]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_h \u2202_j e^{\u03c3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_h \u2202_j e^{\u03c3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_h \u2202_k e^{\u03c3\u03bd}_j]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_h \u2202_k e^{\u03c3\u03bd}_j]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j \u2202_h e^{\u03c3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j \u2202_h e^{\u03c3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03b3}_i \u2202_j e^{\u03b3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03b3}_i \u2202_j e^{\u03b3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03b3}_i \u2202_k e^{\u03b3\u03bd}_j]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03b3}_i \u2202_k e^{\u03b3\u03bd}_j]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03b3}_k \u2202_i e^{\u03b3\u03bd}_j]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03b3}_k \u2202_i e^{\u03b3\u03bd}_j]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} g^\u03c3_{hi} g^{\u03bd\u03c3}_{jk}",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} g^\u03c3_{hi} \u03a9^{\u03bd\u03c3}_{jk}",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} g^\u03c3_{hk} \u03a9^{\u03bd\u03c3}_{ij}",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} g^\u03c3_{hi} g^{\u03b3\u03c3}_{jk}",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} g^\u03c3_{hi} \u03a9^{\u03b3\u03c3}_{jk}",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} g^\u03c3_{hk} \u03a9^{\u03b3\u03c3}_{ij}",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} \u03a9^\u03c3_{hi} g^{\u03bd\u03c3}_{jk}",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} \u03a9^\u03c3_{ij} g^{\u03bd\u03c3}_{hk}",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} \u03a9^\u03c3_{hi} \u03a9^{\u03bd\u03c3}_{jk}",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} \u03a9^\u03c3_{hi} g^{\u03b3\u03c3}_{jk}",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} \u03a9^\u03c3_{hi} \u03a9^{\u03b3\u03c3}_{jk}",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} g^{\u03bd\u03c3}_{hi} \u03a9^{\u03bd\u03c3}_{jk}",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} g^{\u03bd\u03c3}_{hi} g^{\u03b3\u03c3}_{jk}",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} g^{\u03bd\u03c3}_{hi} \u03a9^{\u03b3\u03c3}_{jk}",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} g^{\u03bd\u03c3}_{hk} \u03a9^{\u03b3\u03c3}_{ij}",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} \u03a9^{\u03bd\u03c3}_{hi} g^{\u03b3\u03c3}_{jk}",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} \u03a9^{\u03bd\u03c3}_{hi} \u03a9^{\u03b3\u03c3}_{jk}",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} g^{\u03b3\u03c3}_{hi} \u03a9^{\u03b3\u03c3}_{jk}",
+    "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03c4}_i \u2202_j e^{\u03c4\u03bd}_k]]",
+    "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03c4}_i \u2202_j e^{\u03c4\u03bd}_k]]",
+    "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03c4}_i \u2202_k e^{\u03c4\u03bd}_j]]",
+    "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03c4}_i \u2202_k e^{\u03c4\u03bd}_j]]",
+    "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03b3\u03c3}_h e^{\u03c3\u03c4}_i \u2202_j e^{\u03c4\u03b3}_k]]"
+   ],
+   "seconds": 53.70109486579895
+  },
+  {
+   "block": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)",
+   "monomial": [
+    [
+     "w",
+     "ga"
+    ],
+    [
+     "w",
+     "mu"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga",
+    "mu"
+   ],
+   "letters": "ijhk",
+   "stabilizer": 4,
+   "mu_la_symmetrized": false,
+   "cap": 1,
+   "columns": 2073,
+   "columns_by_item": {
+    "1": 57,
+    "2": 462,
+    "3": 75,
+    "4": 48,
+    "5": 300,
+    "6": 1131
+   },
+   "zero": 294,
+   "kept": 222,
+   "kept_by_item": {
+    "1": 12,
+    "2": 102,
+    "3": 18,
+    "4": 12,
+    "5": 30,
+    "6": 48
+   },
+   "rows": 7296,
+   "gap": [
+    0.002773133945342908,
+    3.172791714850453e-14,
+    0.003431027948624706,
+    1.3736374260976268e-12,
+    0
+   ],
+   "target_norm": 0.02477839304078044,
+   "span_residual": 2.3107479762204792e-14,
+   "float_residual": 1.7984043021578206e-13,
+   "rational_residual": 2.0149606274353125e-14,
+   "accepted": true,
+   "largest_dropped_coefficient": 3.467304568460783e-13,
+   "worst_rounding": 3.467304568460783e-13,
+   "n_terms": 103,
+   "terms_by_item": {
+    "1": 8,
+    "2": 56,
+    "3": 6,
+    "4": 5,
+    "5": 11,
+    "6": 17
+   },
+   "terms": [
+    {
+     "fraction": "1/24",
+     "float": 0.04166666666667603,
+     "item": 1,
+     "index": 11,
+     "column": "\u2202_iT^\u03bd_{hjk}"
+    },
+    {
+     "fraction": "1/48",
+     "float": 0.020833333333346596,
+     "item": 1,
+     "index": 17,
+     "column": "\u039b\u0303^\u03bd_{i,hjk}"
+    },
+    {
+     "fraction": "-1/24",
+     "float": -0.04166666666667054,
+     "item": 1,
+     "index": 23,
+     "column": "\u2202_h\u2202_i\u03a9^\u03b3_{jk}"
+    },
+    {
+     "fraction": "1/6",
+     "float": 0.16666666666665275,
+     "item": 1,
+     "index": 30,
+     "column": "\u2202_iT^\u03b3_{hjk}"
+    },
+    {
+     "fraction": "-1/24",
+     "float": -0.041666666666662945,
+     "item": 1,
+     "index": 36,
+     "column": "\u039b\u0303^\u03b3_{i,hjk}"
+    },
+    {
+     "fraction": "1/72",
+     "float": 0.013888888888875146,
+     "item": 1,
+     "index": 42,
+     "column": "\u2202_h\u2202_i\u03a9^\u03bc_{jk}"
+    },
+    {
+     "fraction": "-1/8",
+     "float": -0.12499999999998011,
+     "item": 1,
+     "index": 49,
+     "column": "\u2202_iT^\u03bc_{hjk}"
+    },
+    {
+     "fraction": "1/48",
+     "float": 0.020833333333326386,
+     "item": 1,
+     "index": 55,
+     "column": "\u039b\u0303^\u03bc_{i,hjk}"
+    },
+    {
+     "fraction": "1/72",
+     "float": 0.0138888888888765,
+     "item": 2,
+     "index": 63,
+     "column": "\u2202_h\u2202_i\u03a9^{\u03bd\u03b3}_{jk}"
+    },
+    {
+     "fraction": "1/36",
+     "float": 0.027777777777760727,
+     "item": 2,
+     "index": 75,
+     "column": "\u2202_h\u2202_i\u03a9^{\u03bd\u03bc}_{jk}"
+    },
+    {
+     "fraction": "1/72",
+     "float": 0.013888888888881911,
+     "item": 2,
+     "index": 87,
+     "column": "\u2202_h\u2202_i\u03a9^{\u03b3\u03bc}_{jk}"
+    },
+    {
+     "fraction": "-1/6",
+     "float": -0.16666666666674917,
+     "item": 2,
+     "index": 96,
+     "column": "g^\u03bd_{hi} \u03a9^\u03bd_{jk}"
+    },
+    {
+     "fraction": "-1/12",
+     "float": -0.08333333333332155,
+     "item": 2,
+     "index": 106,
+     "column": "g^\u03bd_{hi} \u03a9^\u03b3_{jk}"
+    },
+    {
+     "fraction": "-1/24",
+     "float": -0.04166666666660521,
+     "item": 2,
+     "index": 108,
+     "column": "g^\u03bd_{hk} \u03a9^\u03b3_{ij}"
+    },
+    {
+     "fraction": "1/4",
+     "float": 0.24999999999990555,
+     "item": 2,
+     "index": 116,
+     "column": "g^\u03bd_{hi} \u03a9^\u03bc_{jk}"
+    },
+    {
+     "fraction": "1/4",
+     "float": 0.24999999999997163,
+     "item": 2,
+     "index": 118,
+     "column": "g^\u03bd_{hk} \u03a9^\u03bc_{ij}"
+    },
+    {
+     "fraction": "5/12",
+     "float": 0.4166666666666604,
+     "item": 2,
+     "index": 128,
+     "column": "g^\u03bd_{hi} \u03a9^{\u03bd\u03b3}_{jk}"
+    },
+    {
+     "fraction": "1/8",
+     "float": 0.12500000000003364,
+     "item": 2,
+     "index": 130,
+     "column": "g^\u03bd_{hk} \u03a9^{\u03bd\u03b3}_{ij}"
+    },
+    {
+     "fraction": "1/2",
+     "float": 0.5000000000000024,
+     "item": 2,
+     "index": 140,
+     "column": "g^\u03bd_{hi} \u03a9^{\u03bd\u03bc}_{jk}"
+    },
+    {
+     "fraction": "3/8",
+     "float": 0.3749999999999796,
+     "item": 2,
+     "index": 142,
+     "column": "g^\u03bd_{hk} \u03a9^{\u03bd\u03bc}_{ij}"
+    },
+    {
+     "fraction": "1/3",
+     "float": 0.33333333333318493,
+     "item": 2,
+     "index": 152,
+     "column": "g^\u03bd_{hi} \u03a9^{\u03b3\u03bc}_{jk}"
+    },
+    {
+     "fraction": "7/24",
+     "float": 0.291666666666574,
+     "item": 2,
+     "index": 154,
+     "column": "g^\u03bd_{hk} \u03a9^{\u03b3\u03bc}_{ij}"
+    },
+    {
+     "fraction": "1/12",
+     "float": 0.0833333333333698,
+     "item": 2,
+     "index": 161,
+     "column": "\u03a9^\u03bd_{hi} g^\u03b3_{jk}"
+    },
+    {
+     "fraction": "1/24",
+     "float": 0.04166666666672629,
+     "item": 2,
+     "index": 164,
+     "column": "\u03a9^\u03bd_{ij} g^\u03b3_{hk}"
+    },
+    {
+     "fraction": "-1/4",
+     "float": -0.24999999999995856,
+     "item": 2,
+     "index": 173,
+     "column": "\u03a9^\u03bd_{hi} g^\u03bc_{jk}"
+    },
+    {
+     "fraction": "1/12",
+     "float": 0.08333333333329905,
+     "item": 2,
+     "index": 185,
+     "column": "\u03a9^\u03bd_{hi} g^{\u03bd\u03b3}_{jk}"
+    },
+    {
+     "fraction": "1/8",
+     "float": 0.12500000000000747,
+     "item": 2,
+     "index": 188,
+     "column": "\u03a9^\u03bd_{ij} g^{\u03bd\u03b3}_{hk}"
+    },
+    {
+     "fraction": "-1/6",
+     "float": -0.16666666666664792,
+     "item": 2,
+     "index": 197,
+     "column": "\u03a9^\u03bd_{hi} g^{\u03bd\u03bc}_{jk}"
+    },
+    {
+     "fraction": "1/24",
+     "float": 0.041666666666718845,
+     "item": 2,
+     "index": 200,
+     "column": "\u03a9^\u03bd_{ij} g^{\u03bd\u03bc}_{hk}"
+    },
+    {
+     "fraction": "-1/6",
+     "float": -0.1666666666665711,
+     "item": 2,
+     "index": 209,
+     "column": "\u03a9^\u03bd_{hi} g^{\u03b3\u03bc}_{jk}"
+    },
+    {
+     "fraction": "1/24",
+     "float": 0.04166666666676629,
+     "item": 2,
+     "index": 212,
+     "column": "\u03a9^\u03bd_{ij} g^{\u03b3\u03bc}_{hk}"
+    },
+    {
+     "fraction": "1/3",
+     "float": 0.33333333333328913,
+     "item": 2,
+     "index": 224,
+     "column": "g^\u03b3_{hi} \u03a9^\u03b3_{jk}"
+    },
+    {
+     "fraction": "1/12",
+     "float": 0.08333333333327933,
+     "item": 2,
+     "index": 234,
+     "column": "g^\u03b3_{hi} \u03a9^\u03bc_{jk}"
+    },
+    {
+     "fraction": "1/24",
+     "float": 0.041666666666638694,
+     "item": 2,
+     "index": 236,
+     "column": "g^\u03b3_{hk} \u03a9^\u03bc_{ij}"
+    },
+    {
+     "fraction": "1/12",
+     "float": 0.08333333333328777,
+     "item": 2,
+     "index": 246,
+     "column": "g^\u03b3_{hi} \u03a9^{\u03bd\u03b3}_{jk}"
+    },
+    {
+     "fraction": "-1/12",
+     "float": -0.08333333333337993,
+     "item": 2,
+     "index": 279,
+     "column": "\u03a9^\u03b3_{hi} g^\u03bc_{jk}"
+    },
+    {
+     "fraction": "-1/24",
+     "float": -0.04166666666669028,
+     "item": 2,
+     "index": 282,
+     "column": "\u03a9^\u03b3_{ij} g^\u03bc_{hk}"
+    },
+    {
+     "fraction": "1/12",
+     "float": 0.08333333333333572,
+     "item": 2,
+     "index": 291,
+     "column": "\u03a9^\u03b3_{hi} g^{\u03bd\u03b3}_{jk}"
+    },
+    {
+     "fraction": "-1/6",
+     "float": -0.1666666666666541,
+     "item": 2,
+     "index": 303,
+     "column": "\u03a9^\u03b3_{hi} g^{\u03bd\u03bc}_{jk}"
+    },
+    {
+     "fraction": "-1/12",
+     "float": -0.08333333333325724,
+     "item": 2,
+     "index": 306,
+     "column": "\u03a9^\u03b3_{ij} g^{\u03bd\u03bc}_{hk}"
+    },
+    {
+     "fraction": "1/6",
+     "float": 0.16666666666663427,
+     "item": 2,
+     "index": 315,
+     "column": "\u03a9^\u03b3_{hi} g^{\u03b3\u03bc}_{jk}"
+    },
+    {
+     "fraction": "1/12",
+     "float": 0.08333333333337856,
+     "item": 2,
+     "index": 318,
+     "column": "\u03a9^\u03b3_{ij} g^{\u03b3\u03bc}_{hk}"
+    },
+    {
+     "fraction": "-1/6",
+     "float": -0.1666666666666123,
+     "item": 2,
+     "index": 330,
+     "column": "g^\u03bc_{hi} \u03a9^\u03bc_{jk}"
+    },
+    {
+     "fraction": "1/6",
+     "float": 0.1666666666665896,
+     "item": 2,
+     "index": 342,
+     "column": "g^\u03bc_{hi} \u03a9^{\u03bd\u03b3}_{jk}"
+    },
+    {
+     "fraction": "-1/24",
+     "float": -0.04166666666670067,
+     "item": 2,
+     "index": 344,
+     "column": "g^\u03bc_{hk} \u03a9^{\u03bd\u03b3}_{ij}"
+    },
+    {
+     "fraction": "5/12",
+     "float": 0.416666666666597,
+     "item": 2,
+     "index": 354,
+     "column": "g^\u03bc_{hi} \u03a9^{\u03bd\u03bc}_{jk}"
+    },
+    {
+     "fraction": "-1/24",
+     "float": -0.041666666666702046,
+     "item": 2,
+     "index": 356,
+     "column": "g^\u03bc_{hk} \u03a9^{\u03bd\u03bc}_{ij}"
+    },
+    {
+     "fraction": "-1/12",
+     "float": -0.08333333333337492,
+     "item": 2,
+     "index": 366,
+     "column": "g^\u03bc_{hi} \u03a9^{\u03b3\u03bc}_{jk}"
+    },
+    {
+     "fraction": "-1/24",
+     "float": -0.04166666666666647,
+     "item": 2,
+     "index": 368,
+     "column": "g^\u03bc_{hk} \u03a9^{\u03b3\u03bc}_{ij}"
+    },
+    {
+     "fraction": "1/3",
+     "float": 0.33333333333318177,
+     "item": 2,
+     "index": 375,
+     "column": "\u03a9^\u03bc_{hi} g^{\u03bd\u03b3}_{jk}"
+    },
+    {
+     "fraction": "7/24",
+     "float": 0.29166666666661073,
+     "item": 2,
+     "index": 378,
+     "column": "\u03a9^\u03bc_{ij} g^{\u03bd\u03b3}_{hk}"
+    },
+    {
+     "fraction": "-1/12",
+     "float": -0.08333333333332243,
+     "item": 2,
+     "index": 387,
+     "column": "\u03a9^\u03bc_{hi} g^{\u03bd\u03bc}_{jk}"
+    },
+    {
+     "fraction": "-1/24",
+     "float": -0.04166666666664665,
+     "item": 2,
+     "index": 390,
+     "column": "\u03a9^\u03bc_{ij} g^{\u03bd\u03bc}_{hk}"
+    },
+    {
+     "fraction": "1/12",
+     "float": 0.08333333333340551,
+     "item": 2,
+     "index": 399,
+     "column": "\u03a9^\u03bc_{hi} g^{\u03b3\u03bc}_{jk}"
+    },
+    {
+     "fraction": "1/24",
+     "float": 0.04166666666672467,
+     "item": 2,
+     "index": 402,
+     "column": "\u03a9^\u03bc_{ij} g^{\u03b3\u03bc}_{hk}"
+    },
+    {
+     "fraction": "1/2",
+     "float": 0.5000000000000324,
+     "item": 2,
+     "index": 414,
+     "column": "g^{\u03bd\u03b3}_{hi} \u03a9^{\u03bd\u03b3}_{jk}"
+    },
+    {
+     "fraction": "7/12",
+     "float": 0.5833333333332518,
+     "item": 2,
+     "index": 426,
+     "column": "g^{\u03bd\u03b3}_{hi} \u03a9^{\u03bd\u03bc}_{jk}"
+    },
+    {
+     "fraction": "1/4",
+     "float": 0.24999999999994407,
+     "item": 2,
+     "index": 428,
+     "column": "g^{\u03bd\u03b3}_{hk} \u03a9^{\u03bd\u03bc}_{ij}"
+    },
+    {
+     "fraction": "1/12",
+     "float": 0.08333333333305969,
+     "item": 2,
+     "index": 438,
+     "column": "g^{\u03bd\u03b3}_{hi} \u03a9^{\u03b3\u03bc}_{jk}"
+    },
+    {
+     "fraction": "1/4",
+     "float": 0.24999999999985065,
+     "item": 2,
+     "index": 440,
+     "column": "g^{\u03bd\u03b3}_{hk} \u03a9^{\u03b3\u03bc}_{ij}"
+    },
+    {
+     "fraction": "11/12",
+     "float": 0.9166666666666103,
+     "item": 2,
+     "index": 447,
+     "column": "\u03a9^{\u03bd\u03b3}_{hi} g^{\u03bd\u03bc}_{jk}"
+    },
+    {
+     "fraction": "1/12",
+     "float": 0.08333333333327231,
+     "item": 2,
+     "index": 459,
+     "column": "\u03a9^{\u03bd\u03b3}_{hi} g^{\u03b3\u03bc}_{jk}"
+    },
+    {
+     "fraction": "1/2",
+     "float": 0.5000000000001225,
+     "item": 2,
+     "index": 474,
+     "column": "g^{\u03bd\u03bc}_{hi} \u03a9^{\u03bd\u03bc}_{jk}"
+    },
+    {
+     "fraction": "1/2",
+     "float": 0.499999999999963,
+     "item": 2,
+     "index": 495,
+     "column": "\u03a9^{\u03bd\u03bc}_{hi} g^{\u03b3\u03bc}_{jk}"
+    },
+    {
+     "fraction": "1/12",
+     "float": 0.08333333333327822,
+     "item": 3,
+     "index": 520,
+     "column": "\u2202_iT^{\u03bd\u03b3}_{hjk}"
+    },
+    {
+     "fraction": "-1/9",
+     "float": -0.11111111111112505,
+     "item": 3,
+     "index": 529,
+     "column": "Im[\u2202_i\ud835\udcaf^{\u03bd\u03b3}_{h,jk}]"
+    },
+    {
+     "fraction": "-1/12",
+     "float": -0.08333333333337252,
+     "item": 3,
+     "index": 545,
+     "column": "\u2202_iT^{\u03bd\u03bc}_{hjk}"
+    },
+    {
+     "fraction": "1/9",
+     "float": 0.1111111111110892,
+     "item": 3,
+     "index": 554,
+     "column": "Im[\u2202_i\ud835\udcaf^{\u03bd\u03bc}_{h,jk}]"
+    },
+    {
+     "fraction": "-1/6",
+     "float": -0.16666666666666335,
+     "item": 3,
+     "index": 570,
+     "column": "\u2202_iT^{\u03b3\u03bc}_{hjk}"
+    },
+    {
+     "fraction": "1/18",
+     "float": 0.05555555555554226,
+     "item": 3,
+     "index": 579,
+     "column": "Im[\u2202_i\ud835\udcaf^{\u03b3\u03bc}_{h,jk}]"
+    },
+    {
+     "fraction": "-1/3",
+     "float": -0.3333333333333268,
+     "item": 4,
+     "index": 594,
+     "column": "Re[\u2202_hTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_j e^{\u03bc\u03bd}_k]]"
+    },
+    {
+     "fraction": "-1/6",
+     "float": -0.16666666666665808,
+     "item": 4,
+     "index": 596,
+     "column": "Re[\u2202_hTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_k e^{\u03bc\u03bd}_j]]"
+    },
+    {
+     "fraction": "2/3",
+     "float": 0.6666666666667121,
+     "item": 4,
+     "index": 606,
+     "column": "Re[\u2202_iTr[e^{\u03bd\u03b3}_h e^{\u03b3\u03bc}_j e^{\u03bc\u03bd}_k]]"
+    },
+    {
+     "fraction": "-1/6",
+     "float": -0.16666666666666027,
+     "item": 4,
+     "index": 608,
+     "column": "Re[\u2202_iTr[e^{\u03bd\u03b3}_h e^{\u03b3\u03bc}_k e^{\u03bc\u03bd}_j]]"
+    },
+    {
+     "fraction": "1/6",
+     "float": 0.1666666666666714,
+     "item": 4,
+     "index": 610,
+     "column": "Re[\u2202_iTr[e^{\u03bd\u03b3}_j e^{\u03b3\u03bc}_h e^{\u03bc\u03bd}_k]]"
+    },
+    {
+     "fraction": "1/6",
+     "float": 0.16666666666663052,
+     "item": 5,
+     "index": 643,
+     "column": "Im[Tr[\u2202_h e^{\u03b3\u03bd}_i \u2202_j e^{\u03bd\u03b3}_k]]"
+    },
+    {
+     "fraction": "-1/12",
+     "float": -0.08333333333330878,
+     "item": 5,
+     "index": 645,
+     "column": "Im[Tr[\u2202_h e^{\u03b3\u03bd}_i \u2202_k e^{\u03bd\u03b3}_j]]"
+    },
+    {
+     "fraction": "1/6",
+     "float": 0.16666666666665902,
+     "item": 5,
+     "index": 667,
+     "column": "Im[Tr[\u2202_h e^{\u03bc\u03bd}_i \u2202_j e^{\u03bd\u03bc}_k]]"
+    },
+    {
+     "fraction": "-1/12",
+     "float": -0.08333333333333405,
+     "item": 5,
+     "index": 669,
+     "column": "Im[Tr[\u2202_h e^{\u03bc\u03bd}_i \u2202_k e^{\u03bd\u03bc}_j]]"
+    },
+    {
+     "fraction": "1/2",
+     "float": 0.4999999999999305,
+     "item": 5,
+     "index": 798,
+     "column": "Re[Tr[e^{\u03bd\u03b3}_h e^{\u03b3\u03bc}_i \u2202_j e^{\u03bc\u03bd}_k]]"
+    },
+    {
+     "fraction": "-1/6",
+     "float": -0.1666666666667868,
+     "item": 5,
+     "index": 806,
+     "column": "Re[Tr[e^{\u03bd\u03b3}_h e^{\u03b3\u03bc}_k \u2202_i e^{\u03bc\u03bd}_j]]"
+    },
+    {
+     "fraction": "-1/6",
+     "float": -0.16666666666666502,
+     "item": 5,
+     "index": 810,
+     "column": "Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_h \u2202_j e^{\u03bc\u03bd}_k]]"
+    },
+    {
+     "fraction": "1/6",
+     "float": 0.1666666666666719,
+     "item": 5,
+     "index": 814,
+     "column": "Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_j \u2202_h e^{\u03bc\u03bd}_k]]"
+    },
+    {
+     "fraction": "2/3",
+     "float": 0.6666666666666088,
+     "item": 5,
+     "index": 822,
+     "column": "Re[Tr[e^{\u03bd\u03bc}_h e^{\u03bc\u03b3}_i \u2202_j e^{\u03b3\u03bd}_k]]"
+    },
+    {
+     "fraction": "-1/2",
+     "float": -0.49999999999993266,
+     "item": 5,
+     "index": 824,
+     "column": "Re[Tr[e^{\u03bd\u03bc}_h e^{\u03bc\u03b3}_i \u2202_k e^{\u03b3\u03bd}_j]]"
+    },
+    {
+     "fraction": "-1/6",
+     "float": -0.16666666666669466,
+     "item": 5,
+     "index": 834,
+     "column": "Re[Tr[e^{\u03bd\u03bc}_i e^{\u03bc\u03b3}_h \u2202_j e^{\u03b3\u03bd}_k]]"
+    },
+    {
+     "fraction": "-1/6",
+     "float": -0.16666666666664515,
+     "item": 6,
+     "index": 943,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} \u2202_iT^{\u03bd\u03c3}_{hjk}"
+    },
+    {
+     "fraction": "-1/9",
+     "float": -0.11111111111109473,
+     "item": 6,
+     "index": 952,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[\u2202_i\ud835\udcaf^{\u03bd\u03c3}_{h,jk}]"
+    },
+    {
+     "fraction": "-1/6",
+     "float": -0.16666666666669833,
+     "item": 6,
+     "index": 968,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} \u2202_iT^{\u03b3\u03c3}_{hjk}"
+    },
+    {
+     "fraction": "-1/9",
+     "float": -0.11111111111111358,
+     "item": 6,
+     "index": 977,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[\u2202_i\ud835\udcaf^{\u03b3\u03c3}_{h,jk}]"
+    },
+    {
+     "fraction": "1/12",
+     "float": 0.08333333333327299,
+     "item": 6,
+     "index": 993,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} \u2202_iT^{\u03bc\u03c3}_{hjk}"
+    },
+    {
+     "fraction": "1/18",
+     "float": 0.05555555555550459,
+     "item": 6,
+     "index": 1002,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[\u2202_i\ud835\udcaf^{\u03bc\u03c3}_{h,jk}]"
+    },
+    {
+     "fraction": "-1/6",
+     "float": -0.16666666666655994,
+     "item": 6,
+     "index": 1162,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[\u2202_h e^{\u03c3\u03bd}_i \u2202_j e^{\u03bd\u03c3}_k]]"
+    },
+    {
+     "fraction": "1/12",
+     "float": 0.08333333333328383,
+     "item": 6,
+     "index": 1164,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[\u2202_h e^{\u03c3\u03bd}_i \u2202_k e^{\u03bd\u03c3}_j]]"
+    },
+    {
+     "fraction": "-1/6",
+     "float": -0.16666666666673752,
+     "item": 6,
+     "index": 1186,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[\u2202_h e^{\u03c3\u03b3}_i \u2202_j e^{\u03b3\u03c3}_k]]"
+    },
+    {
+     "fraction": "1/12",
+     "float": 0.08333333333336594,
+     "item": 6,
+     "index": 1188,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[\u2202_h e^{\u03c3\u03b3}_i \u2202_k e^{\u03b3\u03c3}_j]]"
+    },
+    {
+     "fraction": "-1/2",
+     "float": -0.5000000000000543,
+     "item": 6,
+     "index": 1317,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[e^{\u03bd\u03b3}_h e^{\u03b3\u03c3}_i \u2202_j e^{\u03c3\u03bd}_k]]"
+    },
+    {
+     "fraction": "1/6",
+     "float": 0.16666666666668112,
+     "item": 6,
+     "index": 1319,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[e^{\u03bd\u03b3}_h e^{\u03b3\u03c3}_i \u2202_k e^{\u03c3\u03bd}_j]]"
+    },
+    {
+     "fraction": "-1/3",
+     "float": -0.3333333333332507,
+     "item": 6,
+     "index": 1341,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03b3}_i \u2202_j e^{\u03b3\u03bd}_k]]"
+    },
+    {
+     "fraction": "-1/2",
+     "float": -0.500000000000058,
+     "item": 6,
+     "index": 1461,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[e^{\u03bd\u03bc}_h e^{\u03bc\u03c3}_i \u2202_j e^{\u03c3\u03bd}_k]]"
+    },
+    {
+     "fraction": "1/2",
+     "float": 0.49999999999999634,
+     "item": 6,
+     "index": 1463,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[e^{\u03bd\u03bc}_h e^{\u03bc\u03c3}_i \u2202_k e^{\u03c3\u03bd}_j]]"
+    },
+    {
+     "fraction": "1/2",
+     "float": 0.49999999999995065,
+     "item": 6,
+     "index": 1485,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03bc}_i \u2202_j e^{\u03bc\u03bd}_k]]"
+    },
+    {
+     "fraction": "-1/2",
+     "float": -0.5000000000000415,
+     "item": 6,
+     "index": 1487,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03bc}_i \u2202_k e^{\u03bc\u03bd}_j]]"
+    }
+   ],
+   "kept_columns": [
+    "\u2202_h\u2202_ig^\u03bd_{jk}",
+    "\u2202_h\u2202_i\u03a9^\u03bd_{jk}",
+    "\u2202_iT^\u03bd_{hjk}",
+    "\u039b\u0303^\u03bd_{i,hjk}",
+    "\u2202_h\u2202_ig^\u03b3_{jk}",
+    "\u2202_h\u2202_i\u03a9^\u03b3_{jk}",
+    "\u2202_iT^\u03b3_{hjk}",
+    "\u039b\u0303^\u03b3_{i,hjk}",
+    "\u2202_h\u2202_ig^\u03bc_{jk}",
+    "\u2202_h\u2202_i\u03a9^\u03bc_{jk}",
+    "\u2202_iT^\u03bc_{hjk}",
+    "\u039b\u0303^\u03bc_{i,hjk}",
+    "\u2202_h\u2202_ig^{\u03bd\u03b3}_{jk}",
+    "\u2202_h\u2202_i\u03a9^{\u03bd\u03b3}_{jk}",
+    "\u2202_h\u2202_k\u03a9^{\u03bd\u03b3}_{ij}",
+    "\u2202_h\u2202_ig^{\u03bd\u03bc}_{jk}",
+    "\u2202_h\u2202_i\u03a9^{\u03bd\u03bc}_{jk}",
+    "\u2202_h\u2202_k\u03a9^{\u03bd\u03bc}_{ij}",
+    "\u2202_h\u2202_ig^{\u03b3\u03bc}_{jk}",
+    "\u2202_h\u2202_i\u03a9^{\u03b3\u03bc}_{jk}",
+    "\u2202_h\u2202_k\u03a9^{\u03b3\u03bc}_{ij}",
+    "g^\u03bd_{hi} \u03a9^\u03bd_{jk}",
+    "g^\u03bd_{hi} g^\u03b3_{jk}",
+    "g^\u03bd_{hi} \u03a9^\u03b3_{jk}",
+    "g^\u03bd_{hk} \u03a9^\u03b3_{ij}",
+    "g^\u03bd_{hi} g^\u03bc_{jk}",
+    "g^\u03bd_{hi} \u03a9^\u03bc_{jk}",
+    "g^\u03bd_{hk} \u03a9^\u03bc_{ij}",
+    "g^\u03bd_{hi} g^{\u03bd\u03b3}_{jk}",
+    "g^\u03bd_{hi} \u03a9^{\u03bd\u03b3}_{jk}",
+    "g^\u03bd_{hk} \u03a9^{\u03bd\u03b3}_{ij}",
+    "g^\u03bd_{hi} g^{\u03bd\u03bc}_{jk}",
+    "g^\u03bd_{hi} \u03a9^{\u03bd\u03bc}_{jk}",
+    "g^\u03bd_{hk} \u03a9^{\u03bd\u03bc}_{ij}",
+    "g^\u03bd_{hi} g^{\u03b3\u03bc}_{jk}",
+    "g^\u03bd_{hi} \u03a9^{\u03b3\u03bc}_{jk}",
+    "g^\u03bd_{hk} \u03a9^{\u03b3\u03bc}_{ij}",
+    "\u03a9^\u03bd_{hi} g^\u03b3_{jk}",
+    "\u03a9^\u03bd_{ij} g^\u03b3_{hk}",
+    "\u03a9^\u03bd_{hi} \u03a9^\u03b3_{jk}",
+    "\u03a9^\u03bd_{hi} g^\u03bc_{jk}",
+    "\u03a9^\u03bd_{ij} g^\u03bc_{hk}",
+    "\u03a9^\u03bd_{hi} \u03a9^\u03bc_{jk}",
+    "\u03a9^\u03bd_{hi} g^{\u03bd\u03b3}_{jk}",
+    "\u03a9^\u03bd_{ij} g^{\u03bd\u03b3}_{hk}",
+    "\u03a9^\u03bd_{hi} \u03a9^{\u03bd\u03b3}_{jk}",
+    "\u03a9^\u03bd_{hi} g^{\u03bd\u03bc}_{jk}",
+    "\u03a9^\u03bd_{ij} g^{\u03bd\u03bc}_{hk}",
+    "\u03a9^\u03bd_{hi} \u03a9^{\u03bd\u03bc}_{jk}",
+    "\u03a9^\u03bd_{hi} g^{\u03b3\u03bc}_{jk}",
+    "\u03a9^\u03bd_{ij} g^{\u03b3\u03bc}_{hk}",
+    "\u03a9^\u03bd_{hi} \u03a9^{\u03b3\u03bc}_{jk}",
+    "g^\u03b3_{hi} \u03a9^\u03b3_{jk}",
+    "g^\u03b3_{hi} g^\u03bc_{jk}",
+    "g^\u03b3_{hi} \u03a9^\u03bc_{jk}",
+    "g^\u03b3_{hk} \u03a9^\u03bc_{ij}",
+    "g^\u03b3_{hi} g^{\u03bd\u03b3}_{jk}",
+    "g^\u03b3_{hi} \u03a9^{\u03bd\u03b3}_{jk}",
+    "g^\u03b3_{hk} \u03a9^{\u03bd\u03b3}_{ij}",
+    "g^\u03b3_{hi} g^{\u03bd\u03bc}_{jk}",
+    "g^\u03b3_{hi} \u03a9^{\u03bd\u03bc}_{jk}",
+    "g^\u03b3_{hk} \u03a9^{\u03bd\u03bc}_{ij}",
+    "g^\u03b3_{hi} g^{\u03b3\u03bc}_{jk}",
+    "g^\u03b3_{hi} \u03a9^{\u03b3\u03bc}_{jk}",
+    "g^\u03b3_{hk} \u03a9^{\u03b3\u03bc}_{ij}",
+    "\u03a9^\u03b3_{hi} g^\u03bc_{jk}",
+    "\u03a9^\u03b3_{ij} g^\u03bc_{hk}",
+    "\u03a9^\u03b3_{hi} \u03a9^\u03bc_{jk}",
+    "\u03a9^\u03b3_{hi} g^{\u03bd\u03b3}_{jk}",
+    "\u03a9^\u03b3_{ij} g^{\u03bd\u03b3}_{hk}",
+    "\u03a9^\u03b3_{hi} \u03a9^{\u03bd\u03b3}_{jk}",
+    "\u03a9^\u03b3_{hi} g^{\u03bd\u03bc}_{jk}",
+    "\u03a9^\u03b3_{ij} g^{\u03bd\u03bc}_{hk}",
+    "\u03a9^\u03b3_{hi} \u03a9^{\u03bd\u03bc}_{jk}",
+    "\u03a9^\u03b3_{hi} g^{\u03b3\u03bc}_{jk}",
+    "\u03a9^\u03b3_{ij} g^{\u03b3\u03bc}_{hk}",
+    "\u03a9^\u03b3_{hi} \u03a9^{\u03b3\u03bc}_{jk}",
+    "g^\u03bc_{hi} \u03a9^\u03bc_{jk}",
+    "g^\u03bc_{hi} g^{\u03bd\u03b3}_{jk}",
+    "g^\u03bc_{hi} \u03a9^{\u03bd\u03b3}_{jk}",
+    "g^\u03bc_{hk} \u03a9^{\u03bd\u03b3}_{ij}",
+    "g^\u03bc_{hi} g^{\u03bd\u03bc}_{jk}",
+    "g^\u03bc_{hi} \u03a9^{\u03bd\u03bc}_{jk}",
+    "g^\u03bc_{hk} \u03a9^{\u03bd\u03bc}_{ij}",
+    "g^\u03bc_{hi} g^{\u03b3\u03bc}_{jk}",
+    "g^\u03bc_{hi} \u03a9^{\u03b3\u03bc}_{jk}",
+    "g^\u03bc_{hk} \u03a9^{\u03b3\u03bc}_{ij}",
+    "\u03a9^\u03bc_{hi} g^{\u03bd\u03b3}_{jk}",
+    "\u03a9^\u03bc_{ij} g^{\u03bd\u03b3}_{hk}",
+    "\u03a9^\u03bc_{hi} \u03a9^{\u03bd\u03b3}_{jk}",
+    "\u03a9^\u03bc_{hi} g^{\u03bd\u03bc}_{jk}",
+    "\u03a9^\u03bc_{ij} g^{\u03bd\u03bc}_{hk}",
+    "\u03a9^\u03bc_{hi} \u03a9^{\u03bd\u03bc}_{jk}",
+    "\u03a9^\u03bc_{hi} g^{\u03b3\u03bc}_{jk}",
+    "\u03a9^\u03bc_{ij} g^{\u03b3\u03bc}_{hk}",
+    "\u03a9^\u03bc_{hi} \u03a9^{\u03b3\u03bc}_{jk}",
+    "g^{\u03bd\u03b3}_{hi} \u03a9^{\u03bd\u03b3}_{jk}",
+    "g^{\u03bd\u03b3}_{hi} g^{\u03bd\u03bc}_{jk}",
+    "g^{\u03bd\u03b3}_{hi} \u03a9^{\u03bd\u03bc}_{jk}",
+    "g^{\u03bd\u03b3}_{hk} \u03a9^{\u03bd\u03bc}_{ij}",
+    "g^{\u03bd\u03b3}_{hi} g^{\u03b3\u03bc}_{jk}",
+    "g^{\u03bd\u03b3}_{hi} \u03a9^{\u03b3\u03bc}_{jk}",
+    "g^{\u03bd\u03b3}_{hk} \u03a9^{\u03b3\u03bc}_{ij}",
+    "\u03a9^{\u03bd\u03b3}_{hi} g^{\u03bd\u03bc}_{jk}",
+    "\u03a9^{\u03bd\u03b3}_{hi} \u03a9^{\u03bd\u03bc}_{jk}",
+    "\u03a9^{\u03bd\u03b3}_{hi} g^{\u03b3\u03bc}_{jk}",
+    "\u03a9^{\u03bd\u03b3}_{hi} \u03a9^{\u03b3\u03bc}_{jk}",
+    "g^{\u03bd\u03bc}_{hi} \u03a9^{\u03bd\u03bc}_{jk}",
+    "g^{\u03bd\u03bc}_{hi} g^{\u03b3\u03bc}_{jk}",
+    "g^{\u03bd\u03bc}_{hi} \u03a9^{\u03b3\u03bc}_{jk}",
+    "g^{\u03bd\u03bc}_{hk} \u03a9^{\u03b3\u03bc}_{ij}",
+    "\u03a9^{\u03bd\u03bc}_{hi} g^{\u03b3\u03bc}_{jk}",
+    "\u03a9^{\u03bd\u03bc}_{hi} \u03a9^{\u03b3\u03bc}_{jk}",
+    "g^{\u03b3\u03bc}_{hi} \u03a9^{\u03b3\u03bc}_{jk}",
+    "\u2202_iT^{\u03bd\u03b3}_{hjk}",
+    "Re[\u2202_h\ud835\udcaf^{\u03bd\u03b3}_{i,jk}]",
+    "Im[\u2202_h\ud835\udcaf^{\u03bd\u03b3}_{i,jk}]",
+    "Re[\u2202_h\ud835\udcaf^{\u03bd\u03b3}_{k,ij}]",
+    "Re[\u2202_i\ud835\udcaf^{\u03bd\u03b3}_{h,jk}]",
+    "Im[\u2202_i\ud835\udcaf^{\u03bd\u03b3}_{h,jk}]",
+    "\u2202_iT^{\u03bd\u03bc}_{hjk}",
+    "Re[\u2202_h\ud835\udcaf^{\u03bd\u03bc}_{i,jk}]",
+    "Im[\u2202_h\ud835\udcaf^{\u03bd\u03bc}_{i,jk}]",
+    "Re[\u2202_h\ud835\udcaf^{\u03bd\u03bc}_{k,ij}]",
+    "Re[\u2202_i\ud835\udcaf^{\u03bd\u03bc}_{h,jk}]",
+    "Im[\u2202_i\ud835\udcaf^{\u03bd\u03bc}_{h,jk}]",
+    "\u2202_iT^{\u03b3\u03bc}_{hjk}",
+    "Re[\u2202_h\ud835\udcaf^{\u03b3\u03bc}_{i,jk}]",
+    "Im[\u2202_h\ud835\udcaf^{\u03b3\u03bc}_{i,jk}]",
+    "Re[\u2202_h\ud835\udcaf^{\u03b3\u03bc}_{k,ij}]",
+    "Re[\u2202_i\ud835\udcaf^{\u03b3\u03bc}_{h,jk}]",
+    "Im[\u2202_i\ud835\udcaf^{\u03b3\u03bc}_{h,jk}]",
+    "Re[\u2202_hTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_j e^{\u03bc\u03bd}_k]]",
+    "Im[\u2202_hTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_j e^{\u03bc\u03bd}_k]]",
+    "Re[\u2202_hTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_k e^{\u03bc\u03bd}_j]]",
+    "Im[\u2202_hTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_k e^{\u03bc\u03bd}_j]]",
+    "Re[\u2202_hTr[e^{\u03bd\u03b3}_k e^{\u03b3\u03bc}_i e^{\u03bc\u03bd}_j]]",
+    "Im[\u2202_hTr[e^{\u03bd\u03b3}_k e^{\u03b3\u03bc}_i e^{\u03bc\u03bd}_j]]",
+    "Re[\u2202_iTr[e^{\u03bd\u03b3}_h e^{\u03b3\u03bc}_j e^{\u03bc\u03bd}_k]]",
+    "Im[\u2202_iTr[e^{\u03bd\u03b3}_h e^{\u03b3\u03bc}_j e^{\u03bc\u03bd}_k]]",
+    "Re[\u2202_iTr[e^{\u03bd\u03b3}_h e^{\u03b3\u03bc}_k e^{\u03bc\u03bd}_j]]",
+    "Im[\u2202_iTr[e^{\u03bd\u03b3}_h e^{\u03b3\u03bc}_k e^{\u03bc\u03bd}_j]]",
+    "Re[\u2202_iTr[e^{\u03bd\u03b3}_j e^{\u03b3\u03bc}_h e^{\u03bc\u03bd}_k]]",
+    "Im[\u2202_iTr[e^{\u03bd\u03b3}_j e^{\u03b3\u03bc}_h e^{\u03bc\u03bd}_k]]",
+    "Re[Tr[\u2202_h e^{\u03b3\u03bd}_i \u2202_j e^{\u03bd\u03b3}_k]]",
+    "Im[Tr[\u2202_h e^{\u03b3\u03bd}_i \u2202_j e^{\u03bd\u03b3}_k]]",
+    "Im[Tr[\u2202_h e^{\u03b3\u03bd}_i \u2202_k e^{\u03bd\u03b3}_j]]",
+    "Re[Tr[\u2202_h e^{\u03bc\u03bd}_i \u2202_j e^{\u03bd\u03bc}_k]]",
+    "Im[Tr[\u2202_h e^{\u03bc\u03bd}_i \u2202_j e^{\u03bd\u03bc}_k]]",
+    "Im[Tr[\u2202_h e^{\u03bc\u03bd}_i \u2202_k e^{\u03bd\u03bc}_j]]",
+    "Re[Tr[\u2202_h e^{\u03bc\u03b3}_i \u2202_j e^{\u03b3\u03bc}_k]]",
+    "Im[Tr[\u2202_h e^{\u03bc\u03b3}_i \u2202_j e^{\u03b3\u03bc}_k]]",
+    "Im[Tr[\u2202_h e^{\u03bc\u03b3}_i \u2202_k e^{\u03b3\u03bc}_j]]",
+    "Re[Tr[e^{\u03bd\u03b3}_h e^{\u03b3\u03bc}_i \u2202_j e^{\u03bc\u03bd}_k]]",
+    "Im[Tr[e^{\u03bd\u03b3}_h e^{\u03b3\u03bc}_i \u2202_j e^{\u03bc\u03bd}_k]]",
+    "Re[Tr[e^{\u03bd\u03b3}_h e^{\u03b3\u03bc}_i \u2202_k e^{\u03bc\u03bd}_j]]",
+    "Im[Tr[e^{\u03bd\u03b3}_h e^{\u03b3\u03bc}_i \u2202_k e^{\u03bc\u03bd}_j]]",
+    "Re[Tr[e^{\u03bd\u03b3}_h e^{\u03b3\u03bc}_k \u2202_i e^{\u03bc\u03bd}_j]]",
+    "Im[Tr[e^{\u03bd\u03b3}_h e^{\u03b3\u03bc}_k \u2202_i e^{\u03bc\u03bd}_j]]",
+    "Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_h \u2202_j e^{\u03bc\u03bd}_k]]",
+    "Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_h \u2202_j e^{\u03bc\u03bd}_k]]",
+    "Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_h \u2202_k e^{\u03bc\u03bd}_j]]",
+    "Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_j \u2202_h e^{\u03bc\u03bd}_k]]",
+    "Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_j \u2202_h e^{\u03bc\u03bd}_k]]",
+    "Re[Tr[e^{\u03bd\u03bc}_h e^{\u03bc\u03b3}_i \u2202_j e^{\u03b3\u03bd}_k]]",
+    "Im[Tr[e^{\u03bd\u03bc}_h e^{\u03bc\u03b3}_i \u2202_j e^{\u03b3\u03bd}_k]]",
+    "Re[Tr[e^{\u03bd\u03bc}_h e^{\u03bc\u03b3}_i \u2202_k e^{\u03b3\u03bd}_j]]",
+    "Im[Tr[e^{\u03bd\u03bc}_h e^{\u03bc\u03b3}_i \u2202_k e^{\u03b3\u03bd}_j]]",
+    "Re[Tr[e^{\u03bd\u03bc}_h e^{\u03bc\u03b3}_k \u2202_i e^{\u03b3\u03bd}_j]]",
+    "Im[Tr[e^{\u03bd\u03bc}_h e^{\u03bc\u03b3}_k \u2202_i e^{\u03b3\u03bd}_j]]",
+    "Re[Tr[e^{\u03bd\u03bc}_i e^{\u03bc\u03b3}_h \u2202_j e^{\u03b3\u03bd}_k]]",
+    "Im[Tr[e^{\u03bd\u03bc}_i e^{\u03bc\u03b3}_h \u2202_j e^{\u03b3\u03bd}_k]]",
+    "Im[Tr[e^{\u03bd\u03bc}_i e^{\u03bc\u03b3}_h \u2202_k e^{\u03b3\u03bd}_j]]",
+    "Im[Tr[e^{\u03bd\u03bc}_i e^{\u03bc\u03b3}_j \u2202_h e^{\u03b3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} \u2202_iT^{\u03bd\u03c3}_{hjk}",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[\u2202_h\ud835\udcaf^{\u03bd\u03c3}_{i,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[\u2202_h\ud835\udcaf^{\u03bd\u03c3}_{i,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[\u2202_i\ud835\udcaf^{\u03bd\u03c3}_{h,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[\u2202_i\ud835\udcaf^{\u03bd\u03c3}_{h,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} \u2202_iT^{\u03b3\u03c3}_{hjk}",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[\u2202_h\ud835\udcaf^{\u03b3\u03c3}_{i,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[\u2202_h\ud835\udcaf^{\u03b3\u03c3}_{i,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[\u2202_i\ud835\udcaf^{\u03b3\u03c3}_{h,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[\u2202_i\ud835\udcaf^{\u03b3\u03c3}_{h,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} \u2202_iT^{\u03bc\u03c3}_{hjk}",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[\u2202_h\ud835\udcaf^{\u03bc\u03c3}_{i,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[\u2202_i\ud835\udcaf^{\u03bc\u03c3}_{h,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[\u2202_hTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[\u2202_iTr[e^{\u03bd\u03b3}_h e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[\u2202_iTr[e^{\u03bd\u03b3}_j e^{\u03b3\u03c3}_h e^{\u03c3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[\u2202_iTr[e^{\u03bd\u03bc}_h e^{\u03bc\u03c3}_j e^{\u03c3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[\u2202_iTr[e^{\u03b3\u03bc}_h e^{\u03bc\u03c3}_j e^{\u03c3\u03b3}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[\u2202_h e^{\u03c3\u03bd}_i \u2202_j e^{\u03bd\u03c3}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[\u2202_h e^{\u03c3\u03bd}_i \u2202_j e^{\u03bd\u03c3}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[\u2202_h e^{\u03c3\u03bd}_i \u2202_k e^{\u03bd\u03c3}_j]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[\u2202_h e^{\u03c3\u03b3}_i \u2202_j e^{\u03b3\u03c3}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[\u2202_h e^{\u03c3\u03b3}_i \u2202_j e^{\u03b3\u03c3}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[\u2202_h e^{\u03c3\u03b3}_i \u2202_k e^{\u03b3\u03c3}_j]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[\u2202_h e^{\u03c3\u03bc}_i \u2202_j e^{\u03bc\u03c3}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[\u2202_h e^{\u03c3\u03bc}_i \u2202_j e^{\u03bc\u03c3}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[\u2202_h e^{\u03c3\u03bc}_i \u2202_k e^{\u03bc\u03c3}_j]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[e^{\u03bd\u03b3}_h e^{\u03b3\u03c3}_i \u2202_j e^{\u03c3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03b3}_h e^{\u03b3\u03c3}_i \u2202_j e^{\u03c3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[e^{\u03bd\u03b3}_h e^{\u03b3\u03c3}_i \u2202_k e^{\u03c3\u03bd}_j]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03b3}_h e^{\u03b3\u03c3}_i \u2202_k e^{\u03c3\u03bd}_j]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_h \u2202_j e^{\u03c3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_h \u2202_j e^{\u03c3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_h \u2202_k e^{\u03c3\u03bd}_j]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j \u2202_h e^{\u03c3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03b3}_i \u2202_j e^{\u03b3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03b3}_i \u2202_j e^{\u03b3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03b3}_i \u2202_k e^{\u03b3\u03bd}_j]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03b3}_i \u2202_k e^{\u03b3\u03bd}_j]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03b3}_k \u2202_i e^{\u03b3\u03bd}_j]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[e^{\u03bd\u03bc}_h e^{\u03bc\u03c3}_i \u2202_j e^{\u03c3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03bc}_h e^{\u03bc\u03c3}_i \u2202_j e^{\u03c3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[e^{\u03bd\u03bc}_h e^{\u03bc\u03c3}_i \u2202_k e^{\u03c3\u03bd}_j]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03bc}_h e^{\u03bc\u03c3}_i \u2202_k e^{\u03c3\u03bd}_j]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03bc}_i \u2202_j e^{\u03bc\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03bc}_i \u2202_j e^{\u03bc\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03bc}_i \u2202_k e^{\u03bc\u03bd}_j]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03bc}_i \u2202_k e^{\u03bc\u03bd}_j]]"
+   ],
+   "seconds": 78.28488802909851
+  },
+  {
+   "block": "v^\u03b3_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+   "monomial": [
+    [
+     "d",
+     "ga",
+     "('h',)"
+    ],
+    [
+     "w",
+     "ga"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga"
+   ],
+   "letters": "ijk",
+   "stabilizer": 2,
+   "mu_la_symmetrized": false,
+   "cap": 2,
+   "columns": 113,
+   "columns_by_item": {
+    "1": 14,
+    "2": 6,
+    "3": 7,
+    "6": 86
+   },
+   "zero": 16,
+   "kept": 18,
+   "kept_by_item": {
+    "1": 4,
+    "2": 3,
+    "3": 3,
+    "6": 8
+   },
+   "rows": 2560,
+   "gap": [
+    0.0418743391880233,
+    1.9461185155715376e-14,
+    0.692580278991189,
+    2.9415667774479356e-15,
+    0
+   ],
+   "target_norm": 0.14740040439501187,
+   "span_residual": 1.7372214957227526e-15,
+   "float_residual": 1.2866497788110876e-15,
+   "rational_residual": 6.727473152966732e-16,
+   "accepted": true,
+   "largest_dropped_coefficient": 3.742130660499194e-16,
+   "worst_rounding": 3.742130660499194e-16,
+   "n_terms": 2,
+   "terms_by_item": {
+    "1": 0,
+    "2": 1,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 1
+   },
+   "terms": [
+    {
+     "fraction": "-1/24",
+     "float": -0.041666666666666616,
+     "item": 2,
+     "index": 19,
+     "column": "\u2202_k\u03a9^{\u03bd\u03b3}_{ij}"
+    },
+    {
+     "fraction": "1/6",
+     "float": 0.16666666666666682,
+     "item": 6,
+     "index": 41,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]"
+    }
+   ],
+   "kept_columns": [
+    "\u2202_ig^\u03bd_{jk}",
+    "\u2202_i\u03a9^\u03bd_{jk}",
+    "\u2202_ig^\u03b3_{jk}",
+    "\u2202_i\u03a9^\u03b3_{jk}",
+    "\u2202_ig^{\u03bd\u03b3}_{jk}",
+    "\u2202_i\u03a9^{\u03bd\u03b3}_{jk}",
+    "\u2202_k\u03a9^{\u03bd\u03b3}_{ij}",
+    "Re[\ud835\udcaf^{\u03bd\u03b3}_{i,jk}]",
+    "Im[\ud835\udcaf^{\u03bd\u03b3}_{i,jk}]",
+    "Re[\ud835\udcaf^{\u03bd\u03b3}_{k,ij}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\ud835\udcaf^{\u03bd\u03c3}_{i,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[\ud835\udcaf^{\u03bd\u03c3}_{i,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\ud835\udcaf^{\u03bd\u03c3}_{k,ij}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\ud835\udcaf^{\u03b3\u03c3}_{i,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[\ud835\udcaf^{\u03b3\u03c3}_{i,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\ud835\udcaf^{\u03b3\u03c3}_{k,ij}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]"
+   ],
+   "seconds": 0.7228808403015137
+  },
+  {
+   "block": "v^\u03b3_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+   "monomial": [
+    [
+     "d",
+     "ga",
+     "('i',)"
+    ],
+    [
+     "w",
+     "ga"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga"
+   ],
+   "letters": "jhk",
+   "stabilizer": 2,
+   "mu_la_symmetrized": false,
+   "cap": 2,
+   "columns": 75,
+   "columns_by_item": {
+    "1": 12,
+    "2": 6,
+    "3": 7,
+    "6": 50
+   },
+   "zero": 13,
+   "kept": 24,
+   "kept_by_item": {
+    "1": 8,
+    "2": 3,
+    "3": 3,
+    "6": 10
+   },
+   "rows": 2560,
+   "gap": [
+    0.1080046173295218,
+    2.0224719924365783e-15,
+    0.16847506535303958,
+    2.1087822893747815e-15,
+    0
+   ],
+   "target_norm": 0.06626952059127875,
+   "span_residual": 1.935084421474593e-15,
+   "float_residual": 2.2143473436491233e-15,
+   "rational_residual": 5.782084560487358e-16,
+   "accepted": true,
+   "largest_dropped_coefficient": 1.304236059660854e-16,
+   "worst_rounding": 1.304236059660854e-16,
+   "n_terms": 4,
+   "terms_by_item": {
+    "1": 0,
+    "2": 1,
+    "3": 2,
+    "4": 0,
+    "5": 0,
+    "6": 1
+   },
+   "terms": [
+    {
+     "fraction": "1/36",
+     "float": 0.027777777777777766,
+     "item": 2,
+     "index": 15,
+     "column": "\u2202_h\u03a9^{\u03bd\u03b3}_{jk}"
+    },
+    {
+     "fraction": "-1/12",
+     "float": -0.08333333333333329,
+     "item": 3,
+     "index": 18,
+     "column": "T^{\u03bd\u03b3}_{hjk}"
+    },
+    {
+     "fraction": "1/36",
+     "float": 0.027777777777777693,
+     "item": 3,
+     "index": 20,
+     "column": "Im[\ud835\udcaf^{\u03bd\u03b3}_{h,jk}]"
+    },
+    {
+     "fraction": "-1/12",
+     "float": -0.08333333333333326,
+     "item": 6,
+     "index": 43,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_j e^{\u03b3\u03c3}_h e^{\u03c3\u03bd}_k]]"
+    }
+   ],
+   "kept_columns": [
+    "\u2202_hg^\u03bd_{jk}",
+    "\u2202_jg^\u03bd_{hk}",
+    "\u2202_h\u03a9^\u03bd_{jk}",
+    "T^\u03bd_{hjk}",
+    "\u2202_hg^\u03b3_{jk}",
+    "\u2202_jg^\u03b3_{hk}",
+    "\u2202_h\u03a9^\u03b3_{jk}",
+    "T^\u03b3_{hjk}",
+    "\u2202_hg^{\u03bd\u03b3}_{jk}",
+    "\u2202_jg^{\u03bd\u03b3}_{hk}",
+    "\u2202_h\u03a9^{\u03bd\u03b3}_{jk}",
+    "T^{\u03bd\u03b3}_{hjk}",
+    "Re[\ud835\udcaf^{\u03bd\u03b3}_{h,jk}]",
+    "Im[\ud835\udcaf^{\u03bd\u03b3}_{h,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} T^{\u03bd\u03c3}_{hjk}",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\ud835\udcaf^{\u03bd\u03c3}_{h,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[\ud835\udcaf^{\u03bd\u03c3}_{h,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} T^{\u03b3\u03c3}_{hjk}",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\ud835\udcaf^{\u03b3\u03c3}_{h,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[\ud835\udcaf^{\u03b3\u03c3}_{h,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_h e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03b3}_h e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_j e^{\u03b3\u03c3}_h e^{\u03c3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03b3}_j e^{\u03b3\u03c3}_h e^{\u03c3\u03bd}_k]]"
+   ],
+   "seconds": 0.5782730579376221
+  },
+  {
+   "block": "v^\u03bc_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+   "monomial": [
+    [
+     "d",
+     "mu",
+     "('h',)"
+    ],
+    [
+     "w",
+     "ga"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga",
+    "mu"
+   ],
+   "letters": "ijk",
+   "stabilizer": 2,
+   "mu_la_symmetrized": false,
+   "cap": 1,
+   "columns": 177,
+   "columns_by_item": {
+    "1": 21,
+    "2": 18,
+    "3": 21,
+    "4": 24,
+    "6": 93
+   },
+   "zero": 15,
+   "kept": 36,
+   "kept_by_item": {
+    "1": 6,
+    "2": 9,
+    "3": 9,
+    "4": 6,
+    "6": 6
+   },
+   "rows": 2560,
+   "gap": [
+    0.048677068346903496,
+    4.432813871704808e-14,
+    0.48596321457193026,
+    4.631683273216873e-15,
+    0
+   ],
+   "target_norm": 0.008702304428771908,
+   "span_residual": 3.1667040403520663e-15,
+   "float_residual": 2.921471226275653e-15,
+   "rational_residual": 2.605326243424597e-15,
+   "accepted": true,
+   "largest_dropped_coefficient": 2.5227750336643013e-16,
+   "worst_rounding": 2.5227750336643013e-16,
+   "n_terms": 2,
+   "terms_by_item": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 2,
+    "5": 0,
+    "6": 0
+   },
+   "terms": [
+    {
+     "fraction": "-1/6",
+     "float": -0.1666666666666666,
+     "item": 4,
+     "index": 60,
+     "column": "Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_j e^{\u03bc\u03bd}_k]]"
+    },
+    {
+     "fraction": "-1/6",
+     "float": -0.16666666666666677,
+     "item": 4,
+     "index": 62,
+     "column": "Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_k e^{\u03bc\u03bd}_j]]"
+    }
+   ],
+   "kept_columns": [
+    "\u2202_ig^\u03bd_{jk}",
+    "\u2202_i\u03a9^\u03bd_{jk}",
+    "\u2202_ig^\u03b3_{jk}",
+    "\u2202_i\u03a9^\u03b3_{jk}",
+    "\u2202_ig^\u03bc_{jk}",
+    "\u2202_i\u03a9^\u03bc_{jk}",
+    "\u2202_ig^{\u03bd\u03b3}_{jk}",
+    "\u2202_i\u03a9^{\u03bd\u03b3}_{jk}",
+    "\u2202_k\u03a9^{\u03bd\u03b3}_{ij}",
+    "\u2202_ig^{\u03bd\u03bc}_{jk}",
+    "\u2202_i\u03a9^{\u03bd\u03bc}_{jk}",
+    "\u2202_k\u03a9^{\u03bd\u03bc}_{ij}",
+    "\u2202_ig^{\u03b3\u03bc}_{jk}",
+    "\u2202_i\u03a9^{\u03b3\u03bc}_{jk}",
+    "\u2202_k\u03a9^{\u03b3\u03bc}_{ij}",
+    "Re[\ud835\udcaf^{\u03bd\u03b3}_{i,jk}]",
+    "Im[\ud835\udcaf^{\u03bd\u03b3}_{i,jk}]",
+    "Re[\ud835\udcaf^{\u03bd\u03b3}_{k,ij}]",
+    "Re[\ud835\udcaf^{\u03bd\u03bc}_{i,jk}]",
+    "Im[\ud835\udcaf^{\u03bd\u03bc}_{i,jk}]",
+    "Re[\ud835\udcaf^{\u03bd\u03bc}_{k,ij}]",
+    "Re[\ud835\udcaf^{\u03b3\u03bc}_{i,jk}]",
+    "Im[\ud835\udcaf^{\u03b3\u03bc}_{i,jk}]",
+    "Re[\ud835\udcaf^{\u03b3\u03bc}_{k,ij}]",
+    "Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_j e^{\u03bc\u03bd}_k]]",
+    "Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_j e^{\u03bc\u03bd}_k]]",
+    "Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_k e^{\u03bc\u03bd}_j]]",
+    "Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_k e^{\u03bc\u03bd}_j]]",
+    "Re[Tr[e^{\u03bd\u03b3}_k e^{\u03b3\u03bc}_i e^{\u03bc\u03bd}_j]]",
+    "Im[Tr[e^{\u03bd\u03b3}_k e^{\u03b3\u03bc}_i e^{\u03bc\u03bd}_j]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[\ud835\udcaf^{\u03bd\u03c3}_{i,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[\ud835\udcaf^{\u03bd\u03c3}_{i,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[\ud835\udcaf^{\u03b3\u03c3}_{i,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[\ud835\udcaf^{\u03b3\u03c3}_{i,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[\ud835\udcaf^{\u03bc\u03c3}_{i,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]"
+   ],
+   "seconds": 0.8046998977661133
+  },
+  {
+   "block": "v^\u03bc_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+   "monomial": [
+    [
+     "d",
+     "mu",
+     "('i',)"
+    ],
+    [
+     "w",
+     "ga"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga",
+    "mu"
+   ],
+   "letters": "jhk",
+   "stabilizer": 2,
+   "mu_la_symmetrized": false,
+   "cap": 1,
+   "columns": 126,
+   "columns_by_item": {
+    "1": 18,
+    "2": 18,
+    "3": 21,
+    "4": 12,
+    "6": 57
+   },
+   "zero": 18,
+   "kept": 48,
+   "kept_by_item": {
+    "1": 12,
+    "2": 9,
+    "3": 9,
+    "4": 6,
+    "6": 12
+   },
+   "rows": 2560,
+   "gap": [
+    0.11961772921736039,
+    6.079859122496029e-15,
+    0.12596921092124652,
+    2.2022562864958162e-15,
+    0
+   ],
+   "target_norm": 0.0060777077031791225,
+   "span_residual": 2.851936919422146e-15,
+   "float_residual": 3.828167375888968e-15,
+   "rational_residual": 2.3708919481249906e-15,
+   "accepted": true,
+   "largest_dropped_coefficient": 1.7252182654495106e-16,
+   "worst_rounding": 1.7252182654495106e-16,
+   "n_terms": 1,
+   "terms_by_item": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 1,
+    "5": 0,
+    "6": 0
+   },
+   "terms": [
+    {
+     "fraction": "1/6",
+     "float": 0.16666666666666677,
+     "item": 4,
+     "index": 61,
+     "column": "Re[Tr[e^{\u03bd\u03b3}_j e^{\u03b3\u03bc}_h e^{\u03bc\u03bd}_k]]"
+    }
+   ],
+   "kept_columns": [
+    "\u2202_hg^\u03bd_{jk}",
+    "\u2202_jg^\u03bd_{hk}",
+    "\u2202_h\u03a9^\u03bd_{jk}",
+    "T^\u03bd_{hjk}",
+    "\u2202_hg^\u03b3_{jk}",
+    "\u2202_jg^\u03b3_{hk}",
+    "\u2202_h\u03a9^\u03b3_{jk}",
+    "T^\u03b3_{hjk}",
+    "\u2202_hg^\u03bc_{jk}",
+    "\u2202_jg^\u03bc_{hk}",
+    "\u2202_h\u03a9^\u03bc_{jk}",
+    "T^\u03bc_{hjk}",
+    "\u2202_hg^{\u03bd\u03b3}_{jk}",
+    "\u2202_jg^{\u03bd\u03b3}_{hk}",
+    "\u2202_h\u03a9^{\u03bd\u03b3}_{jk}",
+    "\u2202_hg^{\u03bd\u03bc}_{jk}",
+    "\u2202_jg^{\u03bd\u03bc}_{hk}",
+    "\u2202_h\u03a9^{\u03bd\u03bc}_{jk}",
+    "\u2202_hg^{\u03b3\u03bc}_{jk}",
+    "\u2202_jg^{\u03b3\u03bc}_{hk}",
+    "\u2202_h\u03a9^{\u03b3\u03bc}_{jk}",
+    "T^{\u03bd\u03b3}_{hjk}",
+    "Re[\ud835\udcaf^{\u03bd\u03b3}_{h,jk}]",
+    "Im[\ud835\udcaf^{\u03bd\u03b3}_{h,jk}]",
+    "T^{\u03bd\u03bc}_{hjk}",
+    "Re[\ud835\udcaf^{\u03bd\u03bc}_{h,jk}]",
+    "Im[\ud835\udcaf^{\u03bd\u03bc}_{h,jk}]",
+    "T^{\u03b3\u03bc}_{hjk}",
+    "Re[\ud835\udcaf^{\u03b3\u03bc}_{h,jk}]",
+    "Im[\ud835\udcaf^{\u03b3\u03bc}_{h,jk}]",
+    "Re[Tr[e^{\u03bd\u03b3}_h e^{\u03b3\u03bc}_j e^{\u03bc\u03bd}_k]]",
+    "Im[Tr[e^{\u03bd\u03b3}_h e^{\u03b3\u03bc}_j e^{\u03bc\u03bd}_k]]",
+    "Re[Tr[e^{\u03bd\u03b3}_h e^{\u03b3\u03bc}_k e^{\u03bc\u03bd}_j]]",
+    "Im[Tr[e^{\u03bd\u03b3}_h e^{\u03b3\u03bc}_k e^{\u03bc\u03bd}_j]]",
+    "Re[Tr[e^{\u03bd\u03b3}_j e^{\u03b3\u03bc}_h e^{\u03bc\u03bd}_k]]",
+    "Im[Tr[e^{\u03bd\u03b3}_j e^{\u03b3\u03bc}_h e^{\u03bc\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} T^{\u03bd\u03c3}_{hjk}",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[\ud835\udcaf^{\u03bd\u03c3}_{h,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[\ud835\udcaf^{\u03bd\u03c3}_{h,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} T^{\u03b3\u03c3}_{hjk}",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Re[\ud835\udcaf^{\u03b3\u03c3}_{h,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[\ud835\udcaf^{\u03b3\u03c3}_{h,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} T^{\u03bc\u03c3}_{hjk}",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[\ud835\udcaf^{\u03bc\u03c3}_{h,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03b3}_h e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03b3}_j e^{\u03b3\u03c3}_h e^{\u03c3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03bc}_h e^{\u03bc\u03c3}_j e^{\u03c3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03b3\u03bc}_h e^{\u03bc\u03c3}_j e^{\u03c3\u03b3}_k]]"
+   ],
+   "seconds": 0.7164340019226074
+  },
+  {
+   "block": "v^\u03bd_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+   "monomial": [
+    [
+     "d",
+     "nu",
+     "('h',)"
+    ],
+    [
+     "w",
+     "ga"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga"
+   ],
+   "letters": "ijk",
+   "stabilizer": 2,
+   "mu_la_symmetrized": false,
+   "cap": 2,
+   "columns": 113,
+   "columns_by_item": {
+    "1": 14,
+    "2": 6,
+    "3": 7,
+    "6": 86
+   },
+   "zero": 16,
+   "kept": 18,
+   "kept_by_item": {
+    "1": 4,
+    "2": 3,
+    "3": 3,
+    "6": 8
+   },
+   "rows": 2560,
+   "gap": [
+    0.05556410554613134,
+    1.058268342795177e-14,
+    0.72162425933857,
+    3.0973846840862894e-15,
+    0
+   ],
+   "target_norm": 0.09986008960916917,
+   "span_residual": 1.4252163710893175e-15,
+   "float_residual": 9.417613769552189e-16,
+   "rational_residual": 5.85703358576289e-16,
+   "accepted": true,
+   "largest_dropped_coefficient": 1.7957903380906177e-16,
+   "worst_rounding": 1.7957903380906177e-16,
+   "n_terms": 3,
+   "terms_by_item": {
+    "1": 0,
+    "2": 1,
+    "3": 1,
+    "4": 0,
+    "5": 0,
+    "6": 1
+   },
+   "terms": [
+    {
+     "fraction": "1/24",
+     "float": 0.0416666666666667,
+     "item": 2,
+     "index": 19,
+     "column": "\u2202_k\u03a9^{\u03bd\u03b3}_{ij}"
+    },
+    {
+     "fraction": "-1/6",
+     "float": -0.1666666666666667,
+     "item": 3,
+     "index": 22,
+     "column": "Im[\ud835\udcaf^{\u03bd\u03b3}_{i,jk}]"
+    },
+    {
+     "fraction": "1/6",
+     "float": 0.16666666666666657,
+     "item": 6,
+     "index": 41,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]"
+    }
+   ],
+   "kept_columns": [
+    "\u2202_ig^\u03bd_{jk}",
+    "\u2202_i\u03a9^\u03bd_{jk}",
+    "\u2202_ig^\u03b3_{jk}",
+    "\u2202_i\u03a9^\u03b3_{jk}",
+    "\u2202_ig^{\u03bd\u03b3}_{jk}",
+    "\u2202_i\u03a9^{\u03bd\u03b3}_{jk}",
+    "\u2202_k\u03a9^{\u03bd\u03b3}_{ij}",
+    "Re[\ud835\udcaf^{\u03bd\u03b3}_{i,jk}]",
+    "Im[\ud835\udcaf^{\u03bd\u03b3}_{i,jk}]",
+    "Re[\ud835\udcaf^{\u03bd\u03b3}_{k,ij}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\ud835\udcaf^{\u03bd\u03c3}_{i,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[\ud835\udcaf^{\u03bd\u03c3}_{i,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\ud835\udcaf^{\u03bd\u03c3}_{k,ij}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\ud835\udcaf^{\u03b3\u03c3}_{i,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[\ud835\udcaf^{\u03b3\u03c3}_{i,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\ud835\udcaf^{\u03b3\u03c3}_{k,ij}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]"
+   ],
+   "seconds": 0.7067482471466064
+  },
+  {
+   "block": "v^\u03bd_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+   "monomial": [
+    [
+     "d",
+     "nu",
+     "('i',)"
+    ],
+    [
+     "w",
+     "ga"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga"
+   ],
+   "letters": "jhk",
+   "stabilizer": 2,
+   "mu_la_symmetrized": false,
+   "cap": 2,
+   "columns": 75,
+   "columns_by_item": {
+    "1": 12,
+    "2": 6,
+    "3": 7,
+    "6": 50
+   },
+   "zero": 13,
+   "kept": 24,
+   "kept_by_item": {
+    "1": 8,
+    "2": 3,
+    "3": 3,
+    "6": 10
+   },
+   "rows": 2560,
+   "gap": [
+    0.10600902804715183,
+    1.5165536321987051e-15,
+    0.1806845667771759,
+    2.1223862034992403e-15,
+    0
+   ],
+   "target_norm": 0.0976383216356487,
+   "span_residual": 1.6837511021581266e-15,
+   "float_residual": 1.1499888408381326e-15,
+   "rational_residual": 6.925458386799555e-16,
+   "accepted": true,
+   "largest_dropped_coefficient": 2.707507782173237e-16,
+   "worst_rounding": 2.707507782173237e-16,
+   "n_terms": 4,
+   "terms_by_item": {
+    "1": 0,
+    "2": 1,
+    "3": 2,
+    "4": 0,
+    "5": 0,
+    "6": 1
+   },
+   "terms": [
+    {
+     "fraction": "-1/36",
+     "float": -0.027777777777777752,
+     "item": 2,
+     "index": 15,
+     "column": "\u2202_h\u03a9^{\u03bd\u03b3}_{jk}"
+    },
+    {
+     "fraction": "1/12",
+     "float": 0.08333333333333337,
+     "item": 3,
+     "index": 18,
+     "column": "T^{\u03bd\u03b3}_{hjk}"
+    },
+    {
+     "fraction": "-1/36",
+     "float": -0.027777777777777707,
+     "item": 3,
+     "index": 20,
+     "column": "Im[\ud835\udcaf^{\u03bd\u03b3}_{h,jk}]"
+    },
+    {
+     "fraction": "-1/12",
+     "float": -0.08333333333333329,
+     "item": 6,
+     "index": 43,
+     "column": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_j e^{\u03b3\u03c3}_h e^{\u03c3\u03bd}_k]]"
+    }
+   ],
+   "kept_columns": [
+    "\u2202_hg^\u03bd_{jk}",
+    "\u2202_jg^\u03bd_{hk}",
+    "\u2202_h\u03a9^\u03bd_{jk}",
+    "T^\u03bd_{hjk}",
+    "\u2202_hg^\u03b3_{jk}",
+    "\u2202_jg^\u03b3_{hk}",
+    "\u2202_h\u03a9^\u03b3_{jk}",
+    "T^\u03b3_{hjk}",
+    "\u2202_hg^{\u03bd\u03b3}_{jk}",
+    "\u2202_jg^{\u03bd\u03b3}_{hk}",
+    "\u2202_h\u03a9^{\u03bd\u03b3}_{jk}",
+    "T^{\u03bd\u03b3}_{hjk}",
+    "Re[\ud835\udcaf^{\u03bd\u03b3}_{h,jk}]",
+    "Im[\ud835\udcaf^{\u03bd\u03b3}_{h,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} T^{\u03bd\u03c3}_{hjk}",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\ud835\udcaf^{\u03bd\u03c3}_{h,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[\ud835\udcaf^{\u03bd\u03c3}_{h,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} T^{\u03b3\u03c3}_{hjk}",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\ud835\udcaf^{\u03b3\u03c3}_{h,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[\ud835\udcaf^{\u03b3\u03c3}_{h,jk}]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_h e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03b3}_h e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_j e^{\u03b3\u03c3}_h e^{\u03c3\u03bd}_k]]",
+    "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03b3}_j e^{\u03b3\u03c3}_h e^{\u03c3\u03bd}_k]]"
+   ],
+   "seconds": 0.5573101043701172
+  },
+  {
+   "block": "\u2202_h\u2202_i\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+   "monomial": [
+    [
+     "d",
+     "ga",
+     "('h', 'i')"
+    ],
+    [
+     "w",
+     "ga"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga"
+   ],
+   "letters": "jk",
+   "stabilizer": 1,
+   "mu_la_symmetrized": false,
+   "cap": 2,
+   "columns": 6,
+   "columns_by_item": {
+    "1": 4,
+    "2": 2
+   },
+   "zero": 0,
+   "kept": 6,
+   "kept_by_item": {
+    "1": 4,
+    "2": 2
+   },
+   "rows": 2560,
+   "gap": [
+    0.6672614919291938,
+    0.0,
+    0.5439869326878599,
+    null,
+    0
+   ],
+   "target_norm": 0.059290513354199846,
+   "span_residual": 1.1323478141181779e-15,
+   "float_residual": 7.619021751118148e-15,
+   "rational_residual": 6.467848140109733e-16,
+   "accepted": true,
+   "largest_dropped_coefficient": 1.9102987245444843e-16,
+   "worst_rounding": 1.9102987245444843e-16,
+   "n_terms": 1,
+   "terms_by_item": {
+    "1": 0,
+    "2": 1,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+   },
+   "terms": [
+    {
+     "fraction": "1/24",
+     "float": 0.04166666666666667,
+     "item": 2,
+     "index": 5,
+     "column": "\u03a9^{\u03bd\u03b3}_{jk}"
+    }
+   ],
+   "kept_columns": [
+    "g^\u03bd_{jk}",
+    "\u03a9^\u03bd_{jk}",
+    "g^\u03b3_{jk}",
+    "\u03a9^\u03b3_{jk}",
+    "g^{\u03bd\u03b3}_{jk}",
+    "\u03a9^{\u03bd\u03b3}_{jk}"
+   ],
+   "seconds": 0.01666092872619629
+  },
+  {
+   "block": "\u2202_h\u2202_k\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+   "monomial": [
+    [
+     "d",
+     "ga",
+     "('h', 'k')"
+    ],
+    [
+     "w",
+     "ga"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga"
+   ],
+   "letters": "ij",
+   "stabilizer": 4,
+   "mu_la_symmetrized": false,
+   "cap": 2,
+   "columns": 6,
+   "columns_by_item": {
+    "1": 4,
+    "2": 2
+   },
+   "zero": 3,
+   "kept": 3,
+   "kept_by_item": {
+    "1": 2,
+    "2": 1
+   },
+   "rows": 2560,
+   "gap": [
+    0.8147112528492889,
+    0.0,
+    0.6774194936648295,
+    null,
+    0
+   ],
+   "target_norm": 0.07997481080958342,
+   "span_residual": 1.222739772248609e-15,
+   "float_residual": 7.942685855891188e-16,
+   "rational_residual": 5.578340680443532e-16,
+   "accepted": true,
+   "largest_dropped_coefficient": 1.7311237115427437e-17,
+   "worst_rounding": 2.7755575615628914e-17,
+   "n_terms": 1,
+   "terms_by_item": {
+    "1": 0,
+    "2": 1,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+   },
+   "terms": [
+    {
+     "fraction": "-1/12",
+     "float": -0.0833333333333333,
+     "item": 2,
+     "index": 5,
+     "column": "\u03a9^{\u03bd\u03b3}_{ij}"
+    }
+   ],
+   "kept_columns": [
+    "\u03a9^\u03bd_{ij}",
+    "\u03a9^\u03b3_{ij}",
+    "\u03a9^{\u03bd\u03b3}_{ij}"
+   ],
+   "seconds": 0.023760080337524414
+  },
+  {
+   "block": "\u2202_h\u2202_i\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+   "monomial": [
+    [
+     "d",
+     "nu",
+     "('h', 'i')"
+    ],
+    [
+     "w",
+     "ga"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga"
+   ],
+   "letters": "jk",
+   "stabilizer": 1,
+   "mu_la_symmetrized": false,
+   "cap": 2,
+   "columns": 6,
+   "columns_by_item": {
+    "1": 4,
+    "2": 2
+   },
+   "zero": 0,
+   "kept": 6,
+   "kept_by_item": {
+    "1": 4,
+    "2": 2
+   },
+   "rows": 2560,
+   "gap": [
+    0.6824830537997845,
+    0.0,
+    0.56488295966868,
+    null,
+    0
+   ],
+   "target_norm": 0.037866487448314896,
+   "span_residual": 1.251034754487651e-15,
+   "float_residual": 1.4471270941664261e-15,
+   "rational_residual": 8.902538435271712e-16,
+   "accepted": true,
+   "largest_dropped_coefficient": 1.528134326447877e-17,
+   "worst_rounding": 3.469446951953614e-17,
+   "n_terms": 1,
+   "terms_by_item": {
+    "1": 0,
+    "2": 1,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+   },
+   "terms": [
+    {
+     "fraction": "-1/24",
+     "float": -0.0416666666666667,
+     "item": 2,
+     "index": 5,
+     "column": "\u03a9^{\u03bd\u03b3}_{jk}"
+    }
+   ],
+   "kept_columns": [
+    "g^\u03bd_{jk}",
+    "\u03a9^\u03bd_{jk}",
+    "g^\u03b3_{jk}",
+    "\u03a9^\u03b3_{jk}",
+    "g^{\u03bd\u03b3}_{jk}",
+    "\u03a9^{\u03bd\u03b3}_{jk}"
+   ],
+   "seconds": 0.01568603515625
+  },
+  {
+   "block": "\u2202_h\u2202_k\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+   "monomial": [
+    [
+     "d",
+     "nu",
+     "('h', 'k')"
+    ],
+    [
+     "w",
+     "ga"
+    ]
+   ],
+   "fixed": [
+    "nu",
+    "ga"
+   ],
+   "letters": "ij",
+   "stabilizer": 4,
+   "mu_la_symmetrized": false,
+   "cap": 2,
+   "columns": 6,
+   "columns_by_item": {
+    "1": 4,
+    "2": 2
+   },
+   "zero": 3,
+   "kept": 3,
+   "kept_by_item": {
+    "1": 2,
+    "2": 1
+   },
+   "rows": 2560,
+   "gap": [
+    0.6879526465443004,
+    0.0,
+    0.5591802958879166,
+    null,
+    0
+   ],
+   "target_norm": 0.11104141563236045,
+   "span_residual": 1.0830078028034511e-15,
+   "float_residual": 7.042759242825108e-16,
+   "rational_residual": 4.574530770211743e-16,
+   "accepted": true,
+   "largest_dropped_coefficient": 2.4245934286128266e-17,
+   "worst_rounding": 2.7755575615628914e-17,
+   "n_terms": 1,
+   "terms_by_item": {
+    "1": 0,
+    "2": 1,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+   },
+   "terms": [
+    {
+     "fraction": "1/12",
+     "float": 0.0833333333333333,
+     "item": 2,
+     "index": 5,
+     "column": "\u03a9^{\u03bd\u03b3}_{ij}"
+    }
+   ],
+   "kept_columns": [
+    "\u03a9^\u03bd_{ij}",
+    "\u03a9^\u03b3_{ij}",
+    "\u03a9^{\u03bd\u03b3}_{ij}"
+   ],
+   "seconds": 0.02332901954650879
+  }
+ ],
+ "accepted": "12/12"
+}

@@ -1,0 +1,27 @@
+[02:04:29 +0 s, peak 0.1 GB] 3D n = 4: models ['PHU_M12', 'PHU_M13'], grid 4, 64 points
+[02:04:29 +0 s, peak 0.1 GB]   shift check ε^ν ε^ν: ratio 1.5e-17
+[02:04:29 +0 s, peak 0.1 GB]   shift check ε^ν (ε^γ − ε^ν): ratio 5.7e-17
+[02:04:29 +0 s, peak 0.1 GB]   shift check ε^ν (ε^μ − ε^ν): ratio 1.9e-17
+[02:04:29 +0 s, peak 0.1 GB]   shift check v^γ_h ε^ν: ratio 1.3e-17
+[02:04:29 +0 s, peak 0.1 GB]   shift check v^γ_i ε^ν: ratio 0.0e+00
+[02:04:29 +0 s, peak 0.1 GB]   shift check v^μ_h ε^ν: ratio 8.3e-18
+[02:04:29 +0 s, peak 0.1 GB]   shift check v^μ_i ε^ν: ratio 0.0e+00
+[02:04:29 +0 s, peak 0.1 GB]   shift check v^ν_h ε^ν: ratio 2.2e-17
+[02:04:29 +0 s, peak 0.1 GB]   shift check v^ν_i ε^ν: ratio 0.0e+00
+[02:04:29 +0 s, peak 0.1 GB]   shift check ∂_h∂_iε^γ ε^ν: ratio 0.0e+00
+[02:04:29 +0 s, peak 0.1 GB]   shift check ∂_h∂_kε^γ ε^ν: ratio 3.9e-17
+[02:04:29 +0 s, peak 0.1 GB]   shift check ∂_h∂_iε^ν ε^ν: ratio 0.0e+00
+[02:04:29 +0 s, peak 0.1 GB]   shift check ∂_h∂_kε^ν ε^ν: ratio 3.9e-17
+[02:05:23 +54 s, peak 1.7 GB]   (ε^γ − ε^ν) (ε^γ − ε^ν) F=nu,ga L=ijhk: 1395 columns (229 zero) -> kept 106; rows 4928; span residual 2.7e-15; 24 terms; rational residual 2.2e-15 ACCEPTED  [54 s]
+[02:06:41 +132 s, peak 1.9 GB]   (ε^γ − ε^ν) (ε^μ − ε^ν) F=nu,ga,mu L=ijhk: 2073 columns (294 zero) -> kept 222; rows 7296; span residual 2.3e-14; 103 terms; rational residual 2.0e-14 ACCEPTED  [78 s]
+[02:06:42 +133 s, peak 1.9 GB]   v^γ_h (ε^γ − ε^ν) F=nu,ga L=ijk: 113 columns (16 zero) -> kept 18; rows 2560; span residual 1.7e-15; 2 terms; rational residual 6.7e-16 ACCEPTED  [1 s]
+[02:06:43 +134 s, peak 1.9 GB]   v^γ_i (ε^γ − ε^ν) F=nu,ga L=jhk: 75 columns (13 zero) -> kept 24; rows 2560; span residual 1.9e-15; 4 terms; rational residual 5.8e-16 ACCEPTED  [1 s]
+[02:06:43 +135 s, peak 1.9 GB]   v^μ_h (ε^γ − ε^ν) F=nu,ga,mu L=ijk: 177 columns (15 zero) -> kept 36; rows 2560; span residual 3.2e-15; 2 terms; rational residual 2.6e-15 ACCEPTED  [1 s]
+[02:06:44 +135 s, peak 1.9 GB]   v^μ_i (ε^γ − ε^ν) F=nu,ga,mu L=jhk: 126 columns (18 zero) -> kept 48; rows 2560; span residual 2.9e-15; 1 terms; rational residual 2.4e-15 ACCEPTED  [1 s]
+[02:06:45 +136 s, peak 1.9 GB]   v^ν_h (ε^γ − ε^ν) F=nu,ga L=ijk: 113 columns (16 zero) -> kept 18; rows 2560; span residual 1.4e-15; 3 terms; rational residual 5.9e-16 ACCEPTED  [1 s]
+[02:06:45 +137 s, peak 1.9 GB]   v^ν_i (ε^γ − ε^ν) F=nu,ga L=jhk: 75 columns (13 zero) -> kept 24; rows 2560; span residual 1.7e-15; 4 terms; rational residual 6.9e-16 ACCEPTED  [1 s]
+[02:06:45 +137 s, peak 1.9 GB]   ∂_h∂_iε^γ (ε^γ − ε^ν) F=nu,ga L=jk: 6 columns (0 zero) -> kept 6; rows 2560; span residual 1.1e-15; 1 terms; rational residual 6.5e-16 ACCEPTED  [0 s]
+[02:06:45 +137 s, peak 1.9 GB]   ∂_h∂_kε^γ (ε^γ − ε^ν) F=nu,ga L=ij: 6 columns (3 zero) -> kept 3; rows 2560; span residual 1.2e-15; 1 terms; rational residual 5.6e-16 ACCEPTED  [0 s]
+[02:06:45 +137 s, peak 1.9 GB]   ∂_h∂_iε^ν (ε^γ − ε^ν) F=nu,ga L=jk: 6 columns (0 zero) -> kept 6; rows 2560; span residual 1.3e-15; 1 terms; rational residual 8.9e-16 ACCEPTED  [0 s]
+[02:06:45 +137 s, peak 1.9 GB]   ∂_h∂_kε^ν (ε^γ − ε^ν) F=nu,ga L=ij: 6 columns (3 zero) -> kept 3; rows 2560; span residual 1.1e-15; 1 terms; rational residual 4.6e-16 ACCEPTED  [0 s]
+[02:06:45 +137 s, peak 1.9 GB] done: 12/12 blocks accepted

@@ -1,0 +1,396 @@
+{
+ "candidate": "3D n = 6",
+ "term_by_term": {
+  "3D n = 4 against 3D n = 6": {
+   "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": false,
+   "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": false,
+   "v^\u03b3_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": true,
+   "v^\u03b3_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": true,
+   "v^\u03bc_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": true,
+   "v^\u03bc_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": true,
+   "v^\u03bd_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": true,
+   "v^\u03bd_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": true,
+   "\u2202_h\u2202_i\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": true,
+   "\u2202_h\u2202_k\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": true,
+   "\u2202_h\u2202_i\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": true,
+   "\u2202_h\u2202_k\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": true
+  },
+  "3D n = 5 against 3D n = 6": {
+   "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": true,
+   "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": true,
+   "v^\u03b3_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": true,
+   "v^\u03b3_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": true,
+   "v^\u03bc_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": true,
+   "v^\u03bc_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": true,
+   "v^\u03bd_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": true,
+   "v^\u03bd_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": true,
+   "\u2202_h\u2202_i\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": true,
+   "\u2202_h\u2202_k\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": true,
+   "\u2202_h\u2202_i\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": true,
+   "\u2202_h\u2202_k\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": true
+  }
+ },
+ "datasets": {
+  "3D n = 4": {
+   "models": [
+    "PHU_M12",
+    "PHU_M13"
+   ],
+   "worst_relative_residual": 2.3486816063918802e-15,
+   "vanishing_blocks": [],
+   "blocks": {
+    "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 2.1784914447421223e-15
+    },
+    "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 2.301173653306474e-15
+    },
+    "v^\u03b3_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 6.854747353272746e-16
+    },
+    "v^\u03b3_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 7.061511503073777e-16
+    },
+    "v^\u03bc_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 2.3486816063918802e-15
+    },
+    "v^\u03bc_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 2.224891042651941e-15
+    },
+    "v^\u03bd_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 6.914094198929785e-16
+    },
+    "v^\u03bd_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 8.806004364122252e-16
+    },
+    "\u2202_h\u2202_i\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 7.340630675034098e-16
+    },
+    "\u2202_h\u2202_k\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 4.711945479957244e-16
+    },
+    "\u2202_h\u2202_i\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 8.158629162753139e-16
+    },
+    "\u2202_h\u2202_k\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 7.288806612320588e-16
+    }
+   }
+  },
+  "3D n = 5": {
+   "models": [
+    "PHU_F3",
+    "PHU_F4",
+    "PHU_D6"
+   ],
+   "worst_relative_residual": 2.2107040404869416e-15,
+   "vanishing_blocks": [],
+   "blocks": {
+    "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 1.2262668814114046e-15
+    },
+    "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 2.2105069188918274e-15
+    },
+    "v^\u03b3_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 7.952628231395066e-16
+    },
+    "v^\u03b3_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 8.281137927051225e-16
+    },
+    "v^\u03bc_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 2.15009686875009e-15
+    },
+    "v^\u03bc_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 2.2107040404869416e-15
+    },
+    "v^\u03bd_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 7.454049424633117e-16
+    },
+    "v^\u03bd_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 9.362961258202412e-16
+    },
+    "\u2202_h\u2202_i\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 7.676034349872554e-16
+    },
+    "\u2202_h\u2202_k\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 6.833229674171811e-16
+    },
+    "\u2202_h\u2202_i\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 9.781062742963967e-16
+    },
+    "\u2202_h\u2202_k\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 6.951510139977742e-16
+    }
+   }
+  },
+  "3D n = 6": {
+   "models": [
+    "PHU_S6"
+   ],
+   "worst_relative_residual": 3.1044672502493544e-15,
+   "vanishing_blocks": [],
+   "blocks": {
+    "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 7.12972571763388e-16
+    },
+    "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 3.1044672502493544e-15
+    },
+    "v^\u03b3_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 7.852549121147749e-16
+    },
+    "v^\u03b3_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 6.745335955693349e-16
+    },
+    "v^\u03bc_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 3.0448786643188598e-15
+    },
+    "v^\u03bc_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 2.1293580273626596e-15
+    },
+    "v^\u03bd_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 7.71528412767726e-16
+    },
+    "v^\u03bd_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 8.493146982001248e-16
+    },
+    "\u2202_h\u2202_i\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 6.187149321920704e-16
+    },
+    "\u2202_h\u2202_k\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 5.554739697245157e-16
+    },
+    "\u2202_h\u2202_i\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 7.041668286677996e-16
+    },
+    "\u2202_h\u2202_k\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 5.531214849914405e-16
+    }
+   }
+  },
+  "2D n = 4": {
+   "models": [
+    "PHU_M5",
+    "PHU_M6",
+    "PHU_M7"
+   ],
+   "worst_relative_residual": 2.3163597778281138e-15,
+   "vanishing_blocks": [],
+   "blocks": {
+    "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 8.039051878620135e-16
+    },
+    "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 2.246848107181417e-15
+    },
+    "v^\u03b3_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 7.511612073358603e-16
+    },
+    "v^\u03b3_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 5.855409957210748e-16
+    },
+    "v^\u03bc_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 1.7743873734986895e-15
+    },
+    "v^\u03bc_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 2.3163597778281138e-15
+    },
+    "v^\u03bd_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 7.002877251214217e-16
+    },
+    "v^\u03bd_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 7.962550807062178e-16
+    },
+    "\u2202_h\u2202_i\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 7.003833394595292e-16
+    },
+    "\u2202_h\u2202_k\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 6.645776575960314e-16
+    },
+    "\u2202_h\u2202_i\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 7.822405319708509e-16
+    },
+    "\u2202_h\u2202_k\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 6.471829371615824e-16
+    }
+   }
+  },
+  "2D n = 5": {
+   "models": [
+    "PHU_F1",
+    "PHU_F2",
+    "PHU_D3"
+   ],
+   "worst_relative_residual": 2.7006888925670413e-15,
+   "vanishing_blocks": [],
+   "blocks": {
+    "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 1.2768708667662026e-15
+    },
+    "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 2.7006888925670413e-15
+    },
+    "v^\u03b3_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 5.349206035539633e-16
+    },
+    "v^\u03b3_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 8.312369704096888e-16
+    },
+    "v^\u03bc_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 1.909849895885726e-15
+    },
+    "v^\u03bc_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 2.040925931674892e-15
+    },
+    "v^\u03bd_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 5.696800119385433e-16
+    },
+    "v^\u03bd_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 9.108677362989143e-16
+    },
+    "\u2202_h\u2202_i\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 5.257946219064248e-16
+    },
+    "\u2202_h\u2202_k\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 6.047609608305422e-16
+    },
+    "\u2202_h\u2202_i\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 7.260868787571318e-16
+    },
+    "\u2202_h\u2202_k\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 4.711832287292961e-16
+    }
+   }
+  },
+  "2D n = 6": {
+   "models": [
+    "PHU_S1",
+    "PHU_S2",
+    "PHU_S3"
+   ],
+   "worst_relative_residual": 3.0298073536340257e-15,
+   "vanishing_blocks": [],
+   "blocks": {
+    "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 1.3711774394795096e-15
+    },
+    "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 3.0298073536340257e-15
+    },
+    "v^\u03b3_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 6.147483729310706e-16
+    },
+    "v^\u03b3_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 1.0323257138061229e-15
+    },
+    "v^\u03bc_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 1.5480352611312629e-15
+    },
+    "v^\u03bc_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 2.818527612246761e-15
+    },
+    "v^\u03bd_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 6.106718699438142e-16
+    },
+    "v^\u03bd_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 1.7244490915301797e-15
+    },
+    "\u2202_h\u2202_i\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 6.432180591828681e-16
+    },
+    "\u2202_h\u2202_k\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 5.474077508480078e-16
+    },
+    "\u2202_h\u2202_i\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 8.824646584384774e-16
+    },
+    "\u2202_h\u2202_k\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+     "vanishes": false,
+     "relative_residual": 6.075789758455276e-16
+    }
+   }
+  }
+ },
+ "n_specific": {
+  "n = 4 form of (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) on 3D n = 6": {
+   "vanishes": false,
+   "relative_residual": 0.002960484348078347
+  },
+  "n = 4 form of (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd) on 3D n = 6": {
+   "vanishes": false,
+   "relative_residual": 1.1152653836974515
+  }
+ }
+}
