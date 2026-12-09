@@ -1,0 +1,25 @@
+{
+  "command": [
+    "C:\\Users\\goose\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-B",
+    "scripts/run_q2_rational_train.py"
+  ],
+  "cwd": "D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery",
+  "timeout_seconds": 10.0,
+  "task_id": "Q2_RATIONAL_TRAIN",
+  "task_limit_seconds": 11,
+  "project_limit_seconds": 1200.0,
+  "environment": {
+    "OMP_NUM_THREADS": "2",
+    "OMP_THREAD_LIMIT": "2",
+    "OPENBLAS_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "VECLIB_MAXIMUM_THREADS": "2",
+    "NUMEXPR_NUM_THREADS": "2",
+    "BLIS_NUM_THREADS": "2",
+    "PYTHONPATH": "D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\src",
+    "CUDA_VISIBLE_DEVICES": "",
+    "QGEOM_TASK_ID": "Q2_RATIONAL_TRAIN",
+    "QGEOM_ACCOUNTED_RUN": "b4a81694315b42aeb9ce263e83fff2c2"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "task_id": "GEOMETRIC_SIMPLIFY",
+  "authorization": "User requests two-band then multiband q2 then nonlinear simplification, with classical and learned comparisons.",
+  "ceiling_unchanged": 3000,
+  "starting_cumulative_seconds": 2662.2103898007026,
+  "gates": "Exact Q1 identity, then exact equality to reconstructed multiband source, then nonlinear source equivalence.",
+  "heldout": "Physical expressions excluded from synthetic policy training; historically exposed, not newly unseen physics.",
+  "models": "Small supervised MLP rewrite scorers, not reproductions of published transformer/RL systems.",
+  "no_slide_edits": true,
+  "followup_task": "GEOMETRIC_COMPLETE",
+  "followup_scope": "Exact linear algebra baseline; reverse Leibniz; quantum connection and manuscript convention verification. No new neural training."
+}

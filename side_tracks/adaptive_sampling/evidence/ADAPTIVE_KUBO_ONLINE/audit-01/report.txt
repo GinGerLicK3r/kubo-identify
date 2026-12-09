@@ -1,0 +1,46 @@
+ADAPTIVE KUBO SAMPLING: PROSPECTIVE COMPARISON
+
+Outcome: adaptive sampling saves labels relative to random or geometry-only selection when the candidate pool is spectrally redundant. It does not beat label-blind full-feature D-optimal selection. All methods tie when spectra are broadly varied. No slides were changed.
+
+Physical benchmark: canonical two-band Q1 reduced static interband Kubo response. H(k)=d0(k)I+(Delta/2)n(k). n uses smooth periodic angular textures; d0 uses small sinusoidal tilts; flat positive gaps vary independently between candidate Hamiltonians. Valence filled, conduction empty. Currents and matrix derivatives from the Hamiltonian; labels from q1_kernel.direct_derivative. No final geometric formula is used to generate labels. One counted observation is ONE scalar response at a chosen texture,spectrum,momentum, not a whole BZ calculation.
+
+Geometry: numerical projector eigensolutions and sixth-order local finite differences, h=.003, with h=.006 calibration. Analytic_geometry is NOT used as a design. Calibration relative difference 1.0258516709334657e-10. Held-out microscopic/geometric reference discrepancy 2.4183919310399284e-10. No added noise.
+
+Candidate formula class: Y=a*Sx*gxy/Delta^p+b*Sy*gxx/Delta^q+c*Dx_gxy+d*Dy_gxx; p,q independently in[-1,0,1,2,3]. Thus25 supplied families with4 fitted constants each. Sx and Sy are derivatives of Ev+Ec; candidate powers/gap inputs are supplied for this acquisition test. This is not raw-energy open-ended discovery or a trained neural policy.
+
+Recovered structure: p=q=1 and (a,b,c,d)=(1,-1,-1,0) within fixed tolerances, giving Y=(Sx/Delta)gxy-(Sy/Delta)gxx-Dx_gxy. Exact symbolic proof is not claimed. Worst adaptive coefficient relative error across the online audit 1.0451722629305202e-08.
+
+Fairness: identical four-point initialization within each paired trial, same pool, model bank, fitting/selection rule and24-label cap. Candidate geometric/spectral features are available without Kubo labels. Only requested labels are evaluated; per-arm model fits receive only its own acquired labels. Shared cache avoids duplicate physical execution across arms. Selection weights and stop decisions never use held-out labels or reference coefficients.
+
+Selectors: random; geometry-only regularized logdet design using four geometric channels; adaptive residual-weighted committee prediction variance; full-feature regularized logdet design using the entire candidate spectral/geometric design, no labels. The last control distinguishes spectral coverage from label-dependent adaptation.
+
+Pools:192 candidate points (12textures x16momenta),12 independently generated paired trials per regime. Broad gap distribution .8..2.5. Redundancy stress test deliberately places90% of candidates at gap1.6. At fixed gap, powers are indistinguishable because their scale can be absorbed into fitted coefficients. This intentionally favorable stress case must not be presented as typical of all response datasets.
+
+Initial learning-curve study ran all arms to24 labels and used retrospective stable-recovery thresholds. It motivated a separately frozen prospective stopping audit on fresh pools. Final numbers below come from the ONLINE audit only. Stop after at least5labels when exactly one candidate family fits within tolerance, its residual<1e-6, and its design rank is4; otherwise spend up to24. Five labels is the minimum permitted stopping point and four parameters explain why initial4 labels alone cannot resolve the structure.
+
+All stopped models frozen before192 new held-out texture/momentum/spectrum labels, gaps2.8..4.5. Verified recovery requires correct family, coefficient relative error<1e-4 and response relative error<1e-5. No false online stops occurred. A unique candidate is only evidence within this supplied bank, not a guarantee beyond it.
+
+RESULTS: totals are per-strategy label requests summed over12 trials, INCLUDING identical initial labels and capped failures. They are not separately executed evaluator-call counts because the experimental implementation caches shared labels.
+
+broad      random              total= 60; median spent= 5.0; verified=12/12; cap failures=0; median heldout response error=7.00419e-10; worst=2.46379e-09; requested counts=[5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]
+broad      geometry            total= 60; median spent= 5.0; verified=12/12; cap failures=0; median heldout response error=3.91337e-10; worst=4.07235e-09; requested counts=[5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]
+broad      adaptive            total= 60; median spent= 5.0; verified=12/12; cap failures=0; median heldout response error=4.2654e-10; worst=4.07235e-09; requested counts=[5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]
+broad      full_feature_dopt   total= 60; median spent= 5.0; verified=12/12; cap failures=0; median heldout response error=4.14906e-10; worst=4.07235e-09; requested counts=[5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]
+redundant  random              total=122; median spent= 6.5; verified=10/12; cap failures=2; median heldout response error=4.23319e-10; worst=0.111028; requested counts=[24, 11, 5, 9, 24, 16, 6, 5, 5, 5, 5, 7]
+redundant  geometry            total=126; median spent= 7.5; verified=11/12; cap failures=1; median heldout response error=3.01105e-10; worst=0.111028; requested counts=[24, 16, 5, 6, 11, 23, 5, 5, 12, 5, 5, 9]
+redundant  adaptive            total= 60; median spent= 5.0; verified=12/12; cap failures=0; median heldout response error=4.00246e-10; worst=3.87545e-09; requested counts=[5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]
+redundant  full_feature_dopt   total= 60; median spent= 5.0; verified=12/12; cap failures=0; median heldout response error=3.54148e-10; worst=1.87618e-09; requested counts=[5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]
+
+In the redundant pool adaptive requests60 labels vs122 random and126 geometry-only (about51% and52% less in aggregate), while recovering12/12 rather than10/12 or11/12. Full-feature D-optimal also requests60 and recovers12/12. In the broad pool all request60 and recover12/12.
+
+Interpretation: sampling independent spectra is essential when current labels do not distinguish energy functions. No unique adaptive-learning advantage is established. Geometry-only selection cannot resolve an energy ambiguity by improving geometry alone. The supplied candidate class is small enough that one informative new observation beyond initialization often suffices. Full multiband47-term recovery, broader symbolic grammar, expensive finite-q labeling and amortized end-to-end speed are NOT tested. Geometry preprocessing can dominate this toy calculation and is excluded from label counts; no runtime speedup is claimed.
+
+Actual online audit execution: 289 distinct cached training scalar labels plus 192 held-out labels. The earlier curve study has its own separately recorded cost. Total new accounted runtime including both studies and plot: 8.886971s. Project remaining: 732.119293s.
+
+Artifacts:
+- scripts/adaptive_kubo_sampling.py: initial learning curves.
+- scripts/audit_adaptive_online.py: prospective stopping audit.
+- workflow/work/ADAPTIVE_KUBO_SAMPLING/PLAN_FREEZE.json and ONLINE_STOP_FREEZE.json.
+- workflow/work/ADAPTIVE_KUBO_ONLINE/audit-01/frozen.json and results.json.
+- workflow/work/ADAPTIVE_KUBO_PLOT/plot-01/comparison.png and comparison.pdf.
+All new test seeds are exposed; earlier scientific results are preserved.

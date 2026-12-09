@@ -1,0 +1,35 @@
+\begin{frame}{Geometry-aware neural network}
+\footnotesize
+Supply $\G=(g_{xy},g_{xx},\partial_xg_{xy},\partial_yg_{xx})$; learn coefficients from $z=(\Delta,S_x,S_y)$.
+\par\smallskip
+{\centering
+\begin{tikzpicture}[x=1cm,y=.40cm,>=Stealth,n/.style={circle,draw=Teal,fill=Teal!10,minimum size=3mm,inner sep=0pt}]
+\foreach \a in {0,1,2,3} {\foreach \b in {1,2,3} {\node[n] (n\a\b) at (2*\a,\b) {};}}
+\foreach \a/\c in {0/1,1/2,2/3} {\foreach \b in {1,2,3} {\foreach \d in {1,2,3} {\draw[Teal!35] (n\a\b)--(n\c\d);}}}
+\foreach \x/\lab in {0/{3 inputs},2/{32 SiLU},4/{32 SiLU},6/{4 coefficients}} {\node[font=\scriptsize] at (\x,4) {\lab};}
+\node[draw=Muted,rounded corners,align=center,font=\small] (sum) at (9,2) {$\sum_j C_jG_j$\\fixed geometry};
+\draw[->] (6.3,2)--(sum); \draw[->] (sum)--(11,2) node[right] {$\widehat K_1$};
+\end{tikzpicture}
+\par}
+\smallskip
+$C_\theta=W_3s(W_2s(W_1\widetilde z+b_1)+b_2)+b_3$, with SiLU $s(t)=t/(1+e^{-t})$.
+\par\smallskip
+\textbf{Train:} tune $W_\ell,b_\ell$ against Kubo labels using Adam then L-BFGS. Select on validation data.
+\par\smallskip
+\textbf{Symbolic recovery:} freeze the network; fit simple polynomial ratios to its coefficient outputs, then prune.
+\[
+\widehat K_1=0.999943\frac{S_x}{\Delta}g_{xy}
+-1.000354\frac{S_y}{\Delta}g_{xx}-1.000567\,\partial_xg_{xy}.
+\]
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+\textbf{Same fresh in-domain tests}&\textbf{Response error}&\textbf{Energy-weight error}\\\midrule
+Frozen network&0.0905\%&0.2736\%\\
+Recovered expression&\textbf{0.0393\%}&\textbf{0.0253\%}\\\bottomrule
+\end{tabularx}
+\par\smallskip
+\textbf{Smaller / larger gaps:} response error falls from $3.082\%/1.157\%$ to $0.0361\%/0.0403\%$.
+\par\smallskip
+
+\note{Sources: docs/SLIDE5_SYMBOLIC_RECOVERY.txt; Q1_SLIDE5_DISTILL/distill-01. New matched tests use512 fresh rows times8 textures in each regime, new seeds and disjoint momenta. Symbolic fitting uses frozen neural outputs only; no Kubo refit. Grammar polynomial degree up to2 / individual inputs to power up to2, complexity chosen at0.5percent channel-scaled validation fidelity. Inputs already include Delta,Sx,Sy. Energy-weight error is joint C1/C2 relative Frobenius error; C3 error0.0567percent and C4 zero. Integer rounding within0.005 is a separate hypothesis; its ID response error0.0763percent with numerical geometry. Unrounded coefficients partly compensate finite differences. Earlier test results below refer to different exposed tests, not the fresh matched table. Sources: docs/GEOMETRY_NETWORK_TUNING.txt; Q1_GEOMETRY_NN_TUNE and REFINE. Selected model 3-32-32-4 SiLU, 1316 parameters, seed1202102. Two paired seeds and seven arms. The diagram shows a subset of nodes. Tilde z denotes training-set standardization. No inverse-gap feature or analytical coefficient teacher. Joint coefficient error covers C1,C2, not all four channels; this avoids hiding energy-dependent errors behind C3=-1. Known coefficients used only after freezing. Fresh final tests have eight textures and 512 momenta each. Geometry uses periodic projector finite differences. Continuing L-BFGS reduces selected model response error from0.8113 to0.1428 percent on the same final tests. Historical direct-network evidence is retained in project history and local reports; omitted from the talk.}
+\end{frame}

@@ -1,0 +1,5009 @@
+{
+  "summary": [
+    {
+      "regime": "broad",
+      "strategy": "random",
+      "successes": 12,
+      "false_stops": 0,
+      "capped": 0,
+      "labels": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "median_labels_spent": 5.0,
+      "total_labels_spent": 60,
+      "median_response_rel": 7.004189033756393e-10,
+      "worst_response_rel": 2.4637929214869953e-09
+    },
+    {
+      "regime": "broad",
+      "strategy": "geometry",
+      "successes": 12,
+      "false_stops": 0,
+      "capped": 0,
+      "labels": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "median_labels_spent": 5.0,
+      "total_labels_spent": 60,
+      "median_response_rel": 3.913374855539044e-10,
+      "worst_response_rel": 4.072345435135338e-09
+    },
+    {
+      "regime": "broad",
+      "strategy": "adaptive",
+      "successes": 12,
+      "false_stops": 0,
+      "capped": 0,
+      "labels": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "median_labels_spent": 5.0,
+      "total_labels_spent": 60,
+      "median_response_rel": 4.2654001429782336e-10,
+      "worst_response_rel": 4.072345435135338e-09
+    },
+    {
+      "regime": "broad",
+      "strategy": "full_feature_dopt",
+      "successes": 12,
+      "false_stops": 0,
+      "capped": 0,
+      "labels": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "median_labels_spent": 5.0,
+      "total_labels_spent": 60,
+      "median_response_rel": 4.1490618323620033e-10,
+      "worst_response_rel": 4.072345435135338e-09
+    },
+    {
+      "regime": "redundant",
+      "strategy": "random",
+      "successes": 10,
+      "false_stops": 0,
+      "capped": 2,
+      "labels": [
+        24,
+        11,
+        5,
+        9,
+        24,
+        16,
+        6,
+        5,
+        5,
+        5,
+        5,
+        7
+      ],
+      "median_labels_spent": 6.5,
+      "total_labels_spent": 122,
+      "median_response_rel": 4.2331939208785527e-10,
+      "worst_response_rel": 0.11102842177719491
+    },
+    {
+      "regime": "redundant",
+      "strategy": "geometry",
+      "successes": 11,
+      "false_stops": 0,
+      "capped": 1,
+      "labels": [
+        24,
+        16,
+        5,
+        6,
+        11,
+        23,
+        5,
+        5,
+        12,
+        5,
+        5,
+        9
+      ],
+      "median_labels_spent": 7.5,
+      "total_labels_spent": 126,
+      "median_response_rel": 3.011052993561665e-10,
+      "worst_response_rel": 0.11102842167370734
+    },
+    {
+      "regime": "redundant",
+      "strategy": "adaptive",
+      "successes": 12,
+      "false_stops": 0,
+      "capped": 0,
+      "labels": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "median_labels_spent": 5.0,
+      "total_labels_spent": 60,
+      "median_response_rel": 4.00245963022122e-10,
+      "worst_response_rel": 3.875449884652302e-09
+    },
+    {
+      "regime": "redundant",
+      "strategy": "full_feature_dopt",
+      "successes": 12,
+      "false_stops": 0,
+      "capped": 0,
+      "labels": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "median_labels_spent": 5.0,
+      "total_labels_spent": 60,
+      "median_response_rel": 3.5414837685653297e-10,
+      "worst_response_rel": 1.8761805620913844e-09
+    }
+  ],
+  "runs": [
+    {
+      "regime": "broad",
+      "replicate": 0,
+      "strategy": "random",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.9999999847664872,
+        -0.9999999988137077,
+        -0.9999999995163433,
+        -6.599847707489848e-10
+      ],
+      "candidate_indices": [
+        37,
+        168,
+        163,
+        15,
+        46
+      ],
+      "initial": [
+        37,
+        168,
+        163,
+        15
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 5.614924210003195e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 1.873476138215036e-10
+        }
+      ],
+      "response_rel": 1.1566234111309422e-09,
+      "coefficient_rel": 8.834340285091678e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 0,
+      "strategy": "geometry",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.9999999975620751,
+        -0.9999999995955331,
+        -1.0000000001255398,
+        -1.4825873536660827e-11
+      ],
+      "candidate_indices": [
+        37,
+        168,
+        163,
+        15,
+        122
+      ],
+      "initial": [
+        37,
+        168,
+        163,
+        15
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 5.614924210003195e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 2.1077089215900726e-10
+        }
+      ],
+      "response_rel": 3.382527160805613e-10,
+      "coefficient_rel": 1.4286416809407128e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 0,
+      "strategy": "adaptive",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.9999999994585209,
+        -0.999999998818489,
+        -1.0000000001066425,
+        -3.05820431525737e-10
+      ],
+      "candidate_indices": [
+        37,
+        168,
+        163,
+        15,
+        89
+      ],
+      "initial": [
+        37,
+        168,
+        163,
+        15
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 5.614924210003195e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 1.9422227428548346e-10
+        }
+      ],
+      "response_rel": 6.096979278581332e-10,
+      "coefficient_rel": 7.733189499301501e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 0,
+      "strategy": "full_feature_dopt",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.9999999994585209,
+        -0.999999998818489,
+        -1.0000000001066425,
+        -3.05820431525737e-10
+      ],
+      "candidate_indices": [
+        37,
+        168,
+        163,
+        15,
+        89
+      ],
+      "initial": [
+        37,
+        168,
+        163,
+        15
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 5.614924210003195e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 1.9422227428548346e-10
+        }
+      ],
+      "response_rel": 6.096979278581332e-10,
+      "coefficient_rel": 7.733189499301501e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 1,
+      "strategy": "random",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000000244182,
+        -0.9999999994049356,
+        -1.0000000000407245,
+        1.0392401314826273e-10
+      ],
+      "candidate_indices": [
+        188,
+        120,
+        129,
+        143,
+        27
+      ],
+      "initial": [
+        188,
+        120,
+        129,
+        143
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 9.33780698080025e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 3.122665629523607e-11
+        }
+      ],
+      "response_rel": 3.3169944656470204e-10,
+      "coefficient_rel": 3.498364519205755e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 1,
+      "strategy": "geometry",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.9999999996452875,
+        -0.9999999993394654,
+        -1.0000000000086686,
+        1.2417962401146271e-11
+      ],
+      "candidate_indices": [
+        188,
+        120,
+        129,
+        143,
+        35
+      ],
+      "initial": [
+        188,
+        120,
+        129,
+        143
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 9.33780698080025e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 2.4597612000382848e-11
+        }
+      ],
+      "response_rel": 2.817577775150476e-10,
+      "coefficient_rel": 4.3295738391352283e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 1,
+      "strategy": "adaptive",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000005514058,
+        -0.9999999996439247,
+        -1.0000000000541478,
+        1.2721396988381527e-10
+      ],
+      "candidate_indices": [
+        188,
+        120,
+        129,
+        143,
+        32
+      ],
+      "initial": [
+        188,
+        120,
+        129,
+        143
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 9.33780698080025e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 3.023591250681678e-11
+        }
+      ],
+      "response_rel": 3.502835335951772e-10,
+      "coefficient_rel": 3.87278259385034e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 1,
+      "strategy": "full_feature_dopt",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000005514058,
+        -0.9999999996439247,
+        -1.0000000000541478,
+        1.2721396988381527e-10
+      ],
+      "candidate_indices": [
+        188,
+        120,
+        129,
+        143,
+        32
+      ],
+      "initial": [
+        188,
+        120,
+        129,
+        143
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 9.33780698080025e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 3.023591250681678e-11
+        }
+      ],
+      "response_rel": 3.502835335951772e-10,
+      "coefficient_rel": 3.87278259385034e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 2,
+      "strategy": "random",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000018431972,
+        -1.0000000034120096,
+        -1.0000000002557194,
+        2.908945624314387e-10
+      ],
+      "candidate_indices": [
+        103,
+        31,
+        148,
+        106,
+        127
+      ],
+      "initial": [
+        103,
+        31,
+        148,
+        106
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 1.8257974039230982e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 1.9867542227209422e-11
+        }
+      ],
+      "response_rel": 5.531175767612054e-10,
+      "coefficient_rel": 2.2501257061245766e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 2,
+      "strategy": "geometry",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000011811114,
+        -1.0000000028097895,
+        -1.0000000003622027,
+        4.3887018963754447e-10
+      ],
+      "candidate_indices": [
+        103,
+        31,
+        148,
+        106,
+        162
+      ],
+      "initial": [
+        103,
+        31,
+        148,
+        106
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 1.8257974039230982e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 1.4498902907413094e-12
+        }
+      ],
+      "response_rel": 6.891578253075835e-10,
+      "coefficient_rel": 1.7901339952628677e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 2,
+      "strategy": "adaptive",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.9999999986957699,
+        -0.9999999999432295,
+        -1.0000000005778635,
+        4.855354429306382e-10
+      ],
+      "candidate_indices": [
+        103,
+        31,
+        148,
+        106,
+        178
+      ],
+      "initial": [
+        103,
+        31,
+        148,
+        106
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 1.8257974039230982e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 3.4669332768522764e-11
+        }
+      ],
+      "response_rel": 7.304073637543737e-10,
+      "coefficient_rel": 8.706146986671405e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 2,
+      "strategy": "full_feature_dopt",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.9999999986957699,
+        -0.9999999999432295,
+        -1.0000000005778635,
+        4.855354429306382e-10
+      ],
+      "candidate_indices": [
+        103,
+        31,
+        148,
+        106,
+        178
+      ],
+      "initial": [
+        103,
+        31,
+        148,
+        106
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 1.8257974039230982e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 3.4669332768522764e-11
+        }
+      ],
+      "response_rel": 7.304073637543737e-10,
+      "coefficient_rel": 8.706146986671405e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 3,
+      "strategy": "random",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000021943167,
+        -0.9999999958768118,
+        -0.9999999997874234,
+        -9.131932207924189e-10
+      ],
+      "candidate_indices": [
+        1,
+        89,
+        25,
+        66,
+        183
+      ],
+      "initial": [
+        1,
+        89,
+        25,
+        66
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 5.393235683735073e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 9.897125885220527e-11
+        }
+      ],
+      "response_rel": 1.360768509526994e-09,
+      "coefficient_rel": 2.750443467691659e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 3,
+      "strategy": "geometry",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.000000001661159,
+        -0.9999999822703041,
+        -0.9999999985621276,
+        -2.923435257687753e-09
+      ],
+      "candidate_indices": [
+        1,
+        89,
+        25,
+        66,
+        34
+      ],
+      "initial": [
+        1,
+        89,
+        25,
+        66
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 5.393235683735073e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 5.5564161639270275e-11
+        }
+      ],
+      "response_rel": 4.072345435135338e-09,
+      "coefficient_rel": 1.0451722629305202e-08,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 3,
+      "strategy": "adaptive",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.000000001661159,
+        -0.9999999822703041,
+        -0.9999999985621276,
+        -2.923435257687753e-09
+      ],
+      "candidate_indices": [
+        1,
+        89,
+        25,
+        66,
+        34
+      ],
+      "initial": [
+        1,
+        89,
+        25,
+        66
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 5.393235683735073e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 5.5564161639270275e-11
+        }
+      ],
+      "response_rel": 4.072345435135338e-09,
+      "coefficient_rel": 1.0451722629305202e-08,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 3,
+      "strategy": "full_feature_dopt",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.000000001661159,
+        -0.9999999822703041,
+        -0.9999999985621276,
+        -2.923435257687753e-09
+      ],
+      "candidate_indices": [
+        1,
+        89,
+        25,
+        66,
+        34
+      ],
+      "initial": [
+        1,
+        89,
+        25,
+        66
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 5.393235683735073e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 5.5564161639270275e-11
+        }
+      ],
+      "response_rel": 4.072345435135338e-09,
+      "coefficient_rel": 1.0451722629305202e-08,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 4,
+      "strategy": "random",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000017346387,
+        -0.9999999968929701,
+        -1.000000000593119,
+        5.417018895039287e-10
+      ],
+      "candidate_indices": [
+        96,
+        145,
+        37,
+        112,
+        102
+      ],
+      "initial": [
+        96,
+        145,
+        37,
+        112
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 6.219304195363746e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 4.159935488789188e-10
+        }
+      ],
+      "response_rel": 8.334507579287552e-10,
+      "coefficient_rel": 2.106168480276108e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 4,
+      "strategy": "geometry",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000008153693,
+        -0.9999999986661171,
+        -1.0000000002069542,
+        1.9699271647831977e-10
+      ],
+      "candidate_indices": [
+        96,
+        145,
+        37,
+        112,
+        134
+      ],
+      "initial": [
+        96,
+        145,
+        37,
+        112
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 6.219304195363746e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 7.63607994615861e-11
+        }
+      ],
+      "response_rel": 4.135568140591e-10,
+      "coefficient_rel": 9.175523412895264e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 4,
+      "strategy": "adaptive",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000000195188,
+        -1.000000000151655,
+        -0.9999999999524146,
+        1.4026120941353068e-10
+      ],
+      "candidate_indices": [
+        96,
+        145,
+        37,
+        112,
+        9
+      ],
+      "initial": [
+        96,
+        145,
+        37,
+        112
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 6.219304195363746e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 7.399722714155327e-11
+        }
+      ],
+      "response_rel": 3.969925816593275e-10,
+      "coefficient_rel": 1.229061593417513e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 4,
+      "strategy": "full_feature_dopt",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000000195188,
+        -1.000000000151655,
+        -0.9999999999524146,
+        1.4026120941353068e-10
+      ],
+      "candidate_indices": [
+        96,
+        145,
+        37,
+        112,
+        9
+      ],
+      "initial": [
+        96,
+        145,
+        37,
+        112
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 6.219304195363746e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 7.399722714155327e-11
+        }
+      ],
+      "response_rel": 3.969925816593275e-10,
+      "coefficient_rel": 1.229061593417513e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 5,
+      "strategy": "random",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.9999999989759555,
+        -1.0000000013490677,
+        -1.0000000001356102,
+        4.2798335093868817e-11
+      ],
+      "candidate_indices": [
+        160,
+        114,
+        186,
+        25,
+        156
+      ],
+      "initial": [
+        160,
+        114,
+        186,
+        25
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 3.3770310594610956e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 5.711074866302432e-11
+        }
+      ],
+      "response_rel": 3.366218169783162e-10,
+      "coefficient_rel": 9.813040262631827e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 5,
+      "strategy": "geometry",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.9999999987452168,
+        -1.0000000014917212,
+        -1.0000000000562062,
+        -5.839027148696254e-12
+      ],
+      "candidate_indices": [
+        160,
+        114,
+        186,
+        25,
+        17
+      ],
+      "initial": [
+        160,
+        114,
+        186,
+        25
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 3.3770310594610956e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 4.043930536945261e-11
+        }
+      ],
+      "response_rel": 3.250063706414321e-10,
+      "coefficient_rel": 1.1258931464525767e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 5,
+      "strategy": "adaptive",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.9999999981505202,
+        -1.0000000009458927,
+        -1.0000000002896383,
+        1.6873942843219645e-10
+      ],
+      "candidate_indices": [
+        160,
+        114,
+        186,
+        25,
+        183
+      ],
+      "initial": [
+        160,
+        114,
+        186,
+        25
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 3.3770310594610956e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 5.5022805208524237e-11
+        }
+      ],
+      "response_rel": 4.1843298724367275e-10,
+      "coefficient_rel": 1.21485964096713e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 5,
+      "strategy": "full_feature_dopt",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.9999999990311057,
+        -1.0000000014293342,
+        -1.0000000001972422,
+        8.414265633428324e-11
+      ],
+      "candidate_indices": [
+        160,
+        114,
+        186,
+        25,
+        135
+      ],
+      "initial": [
+        160,
+        114,
+        186,
+        25
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 3.3770310594610956e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 3.3557556936095286e-11
+        }
+      ],
+      "response_rel": 3.6159834451669956e-10,
+      "coefficient_rel": 1.0046121832036404e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 6,
+      "strategy": "random",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000006599687,
+        -0.9999999984991612,
+        -0.9999999997780515,
+        -3.9332677692545543e-10
+      ],
+      "candidate_indices": [
+        186,
+        129,
+        163,
+        132,
+        173
+      ],
+      "initial": [
+        186,
+        129,
+        163,
+        132
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 4.0726806200698004e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 4.64990547153755e-13
+        }
+      ],
+      "response_rel": 5.673870488225235e-10,
+      "coefficient_rel": 9.818422958231208e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 6,
+      "strategy": "geometry",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.9999999995807274,
+        -0.9999999988075814,
+        -0.9999999998616346,
+        -2.787585520253475e-10
+      ],
+      "candidate_indices": [
+        186,
+        129,
+        163,
+        132,
+        2
+      ],
+      "initial": [
+        186,
+        129,
+        163,
+        132
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 4.0726806200698004e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 2.458244752725388e-11
+        }
+      ],
+      "response_rel": 4.4477731973935884e-10,
+      "coefficient_rel": 7.515546081457427e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 6,
+      "strategy": "adaptive",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000006599687,
+        -0.9999999984991612,
+        -0.9999999997780515,
+        -3.9332677692545543e-10
+      ],
+      "candidate_indices": [
+        186,
+        129,
+        163,
+        132,
+        173
+      ],
+      "initial": [
+        186,
+        129,
+        163,
+        132
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 4.0726806200698004e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 4.64990547153755e-13
+        }
+      ],
+      "response_rel": 5.673870488225235e-10,
+      "coefficient_rel": 9.818422958231208e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 6,
+      "strategy": "full_feature_dopt",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.9999999987227299,
+        -0.9999999991003764,
+        -0.9999999997758047,
+        -2.8123375037608845e-10
+      ],
+      "candidate_indices": [
+        186,
+        129,
+        163,
+        132,
+        0
+      ],
+      "initial": [
+        186,
+        129,
+        163,
+        132
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 4.0726806200698004e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 2.3694096132419687e-11
+        }
+      ],
+      "response_rel": 4.328197848130731e-10,
+      "coefficient_rel": 9.255804324812003e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 7,
+      "strategy": "random",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000085998366,
+        -1.0000000015955026,
+        -1.0000000003912843,
+        -7.54575037581263e-10
+      ],
+      "candidate_indices": [
+        131,
+        29,
+        177,
+        85,
+        113
+      ],
+      "initial": [
+        131,
+        29,
+        177,
+        85
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 5.170960497308008e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 2.563823653412984e-11
+        }
+      ],
+      "response_rel": 1.55402714195077e-09,
+      "coefficient_rel": 5.0736346415809224e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 7,
+      "strategy": "geometry",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000002133713,
+        -0.999999994968594,
+        -1.0000000009615824,
+        -2.308461553218728e-10
+      ],
+      "candidate_indices": [
+        131,
+        29,
+        177,
+        85,
+        148
+      ],
+      "initial": [
+        131,
+        29,
+        177,
+        85
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 5.170960497308008e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 2.1595532446457264e-10
+        }
+      ],
+      "response_rel": 1.2631142862103426e-09,
+      "coefficient_rel": 2.9630223219077655e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 7,
+      "strategy": "adaptive",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000043835624,
+        -0.9999999979502142,
+        -1.0000000007424505,
+        -5.013640968160283e-10
+      ],
+      "candidate_indices": [
+        131,
+        29,
+        177,
+        85,
+        97
+      ],
+      "initial": [
+        131,
+        29,
+        177,
+        85
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 5.170960497308008e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 7.686297874068415e-11
+        }
+      ],
+      "response_rel": 1.4027198537100002e-09,
+      "coefficient_rel": 2.841351783251235e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 7,
+      "strategy": "full_feature_dopt",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000043835624,
+        -0.9999999979502142,
+        -1.0000000007424505,
+        -5.013640968160283e-10
+      ],
+      "candidate_indices": [
+        131,
+        29,
+        177,
+        85,
+        97
+      ],
+      "initial": [
+        131,
+        29,
+        177,
+        85
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 5.170960497308008e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 7.686297874068415e-11
+        }
+      ],
+      "response_rel": 1.4027198537100002e-09,
+      "coefficient_rel": 2.841351783251235e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 8,
+      "strategy": "random",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.9999999955778458,
+        -1.0000000153680797,
+        -1.0000000002694207,
+        -6.568579832915919e-11
+      ],
+      "candidate_indices": [
+        93,
+        180,
+        52,
+        129,
+        24
+      ],
+      "initial": [
+        93,
+        180,
+        52,
+        129
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 2.540349434503799e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 1.7355569721935768e-10
+        }
+      ],
+      "response_rel": 1.2556926236784798e-09,
+      "coefficient_rel": 9.23417968728777e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 8,
+      "strategy": "geometry",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000004406584,
+        -1.0000000000136124,
+        -1.00000000023709,
+        1.460472662725576e-10
+      ],
+      "candidate_indices": [
+        93,
+        180,
+        52,
+        129,
+        100
+      ],
+      "initial": [
+        93,
+        180,
+        52,
+        129
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 2.540349434503799e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 1.0113724758004857e-11
+        }
+      ],
+      "response_rel": 3.691181570487088e-10,
+      "coefficient_rel": 3.0105733073651587e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 8,
+      "strategy": "adaptive",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.000000000431203,
+        -1.0000000000602305,
+        -1.0000000002367917,
+        1.4571949284499682e-10
+      ],
+      "candidate_indices": [
+        93,
+        180,
+        52,
+        129,
+        133
+      ],
+      "initial": [
+        93,
+        180,
+        52,
+        129
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 2.540349434503799e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 6.817245401242837e-12
+        }
+      ],
+      "response_rel": 3.69014233074385e-10,
+      "coefficient_rel": 2.9825508126917745e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 8,
+      "strategy": "full_feature_dopt",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.000000000431203,
+        -1.0000000000602305,
+        -1.0000000002367917,
+        1.4571949284499682e-10
+      ],
+      "candidate_indices": [
+        93,
+        180,
+        52,
+        129,
+        133
+      ],
+      "initial": [
+        93,
+        180,
+        52,
+        129
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 2.540349434503799e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 6.817245401242837e-12
+        }
+      ],
+      "response_rel": 3.69014233074385e-10,
+      "coefficient_rel": 2.9825508126917745e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 9,
+      "strategy": "random",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.000000024005888,
+        -0.9999999985270158,
+        -1.000000001638762,
+        1.6290719277122483e-09
+      ],
+      "candidate_indices": [
+        148,
+        163,
+        111,
+        77,
+        35
+      ],
+      "initial": [
+        148,
+        163,
+        111,
+        77
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 8.564983682471229e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 2.741218868962567e-11
+        }
+      ],
+      "response_rel": 2.4637929214869953e-09,
+      "coefficient_rel": 1.3949811882442248e-08,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 9,
+      "strategy": "geometry",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.000000001025133,
+        -1.000000000639359,
+        -0.9999999998765031,
+        -1.2869776095257585e-10
+      ],
+      "candidate_indices": [
+        148,
+        163,
+        111,
+        77,
+        80
+      ],
+      "initial": [
+        148,
+        163,
+        111,
+        77
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 8.564983682471229e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 4.895741876281902e-11
+        }
+      ],
+      "response_rel": 3.18596127223385e-10,
+      "coefficient_rel": 7.050986663898899e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 9,
+      "strategy": "adaptive",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.000000001025133,
+        -1.000000000639359,
+        -0.9999999998765031,
+        -1.2869776095257585e-10
+      ],
+      "candidate_indices": [
+        148,
+        163,
+        111,
+        77,
+        80
+      ],
+      "initial": [
+        148,
+        163,
+        111,
+        77
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 8.564983682471229e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 4.895741876281902e-11
+        }
+      ],
+      "response_rel": 3.18596127223385e-10,
+      "coefficient_rel": 7.050986663898899e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 9,
+      "strategy": "full_feature_dopt",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.000000001025133,
+        -1.000000000639359,
+        -0.9999999998765031,
+        -1.2869776095257585e-10
+      ],
+      "candidate_indices": [
+        148,
+        163,
+        111,
+        77,
+        80
+      ],
+      "initial": [
+        148,
+        163,
+        111,
+        77
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 8.564983682471229e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 4.895741876281902e-11
+        }
+      ],
+      "response_rel": 3.18596127223385e-10,
+      "coefficient_rel": 7.050986663898899e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 10,
+      "strategy": "random",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000014669999,
+        -1.0000000002913685,
+        -0.9999999999939874,
+        2.0846900199331945e-12
+      ],
+      "candidate_indices": [
+        181,
+        97,
+        25,
+        1,
+        27
+      ],
+      "initial": [
+        181,
+        97,
+        25,
+        1
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 2.9451478648863146e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 9.27931033754917e-11
+        }
+      ],
+      "response_rel": 2.897670480328422e-10,
+      "coefficient_rel": 8.635246890998001e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 10,
+      "strategy": "geometry",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000035830099,
+        -1.0000000005570269,
+        -0.9999999999373199,
+        4.008045187471153e-11
+      ],
+      "candidate_indices": [
+        181,
+        97,
+        25,
+        1,
+        163
+      ],
+      "initial": [
+        181,
+        97,
+        25,
+        1
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 2.9451478648863146e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 3.5720884849667356e-11
+        }
+      ],
+      "response_rel": 3.577118476475669e-10,
+      "coefficient_rel": 2.0939415808054302e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 10,
+      "strategy": "adaptive",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000018274229,
+        -1.000000000327299,
+        -0.9999999999863091,
+        2.7930933508275648e-11
+      ],
+      "candidate_indices": [
+        181,
+        97,
+        25,
+        1,
+        168
+      ],
+      "initial": [
+        181,
+        97,
+        25,
+        1
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 2.9451478648863146e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 5.1473787056163663e-11
+        }
+      ],
+      "response_rel": 3.03606593766811e-10,
+      "coefficient_rel": 1.0720022769933013e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 10,
+      "strategy": "full_feature_dopt",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000018274229,
+        -1.000000000327299,
+        -0.9999999999863091,
+        2.7930933508275648e-11
+      ],
+      "candidate_indices": [
+        181,
+        97,
+        25,
+        1,
+        168
+      ],
+      "initial": [
+        181,
+        97,
+        25,
+        1
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 2.9451478648863146e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 5.1473787056163663e-11
+        }
+      ],
+      "response_rel": 3.03606593766811e-10,
+      "coefficient_rel": 1.0720022769933013e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 11,
+      "strategy": "random",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000028072338,
+        -0.9999999999582341,
+        -0.9999999997259934,
+        -2.647435415575643e-10
+      ],
+      "candidate_indices": [
+        124,
+        20,
+        135,
+        85,
+        25
+      ],
+      "initial": [
+        124,
+        20,
+        135,
+        85
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 9.194685857923297e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 2.0150131840224224e-11
+        }
+      ],
+      "response_rel": 4.3286622072098385e-10,
+      "coefficient_rel": 1.6357948769197746e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 11,
+      "strategy": "geometry",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000029193026,
+        -0.9999999993417195,
+        -0.9999999997123612,
+        -2.728416033739379e-10
+      ],
+      "candidate_indices": [
+        124,
+        20,
+        135,
+        85,
+        121
+      ],
+      "initial": [
+        124,
+        20,
+        135,
+        85
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 9.194685857923297e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 2.1800009077724094e-11
+        }
+      ],
+      "response_rel": 4.388816400196115e-10,
+      "coefficient_rel": 1.7428749649537237e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 11,
+      "strategy": "adaptive",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000026785567,
+        -1.0000000007984977,
+        -0.9999999997450132,
+        -2.561763565494886e-10
+      ],
+      "candidate_indices": [
+        124,
+        20,
+        135,
+        85,
+        173
+      ],
+      "initial": [
+        124,
+        20,
+        135,
+        85
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 9.194685857923297e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 2.5123725824262498e-11
+        }
+      ],
+      "response_rel": 4.3464704135197397e-10,
+      "coefficient_rel": 1.6271559280727997e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "broad",
+      "replicate": 11,
+      "strategy": "full_feature_dopt",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000026785567,
+        -1.0000000007984977,
+        -0.9999999997450132,
+        -2.561763565494886e-10
+      ],
+      "candidate_indices": [
+        124,
+        20,
+        135,
+        85,
+        173
+      ],
+      "initial": [
+        124,
+        20,
+        135,
+        85
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 9.194685857923297e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 2.5123725824262498e-11
+        }
+      ],
+      "response_rel": 4.3464704135197397e-10,
+      "coefficient_rel": 1.6271559280727997e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 0,
+      "strategy": "random",
+      "labels": 24,
+      "stopped": false,
+      "model": 6,
+      "coefficients": [
+        0.6249999997495573,
+        -0.6250000002629651,
+        -1.0000000000432896,
+        6.4947307503826774e-12
+      ],
+      "candidate_indices": [
+        36,
+        9,
+        175,
+        113,
+        35,
+        170,
+        164,
+        88,
+        134,
+        59,
+        91,
+        92,
+        67,
+        93,
+        81,
+        41,
+        77,
+        84,
+        3,
+        131,
+        111,
+        109,
+        110,
+        114
+      ],
+      "initial": [
+        36,
+        9,
+        175,
+        113
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 3.891122817111008e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 25,
+          "training_rel": 5.53517393950288e-11
+        },
+        {
+          "labels": 6,
+          "consistent_models": 25,
+          "training_rel": 1.474717368198374e-10
+        },
+        {
+          "labels": 7,
+          "consistent_models": 25,
+          "training_rel": 1.621561829428522e-10
+        },
+        {
+          "labels": 8,
+          "consistent_models": 25,
+          "training_rel": 1.7200632157095656e-10
+        },
+        {
+          "labels": 9,
+          "consistent_models": 25,
+          "training_rel": 1.87836304103909e-10
+        },
+        {
+          "labels": 10,
+          "consistent_models": 25,
+          "training_rel": 2.209082381989387e-10
+        },
+        {
+          "labels": 11,
+          "consistent_models": 25,
+          "training_rel": 2.349151163068808e-10
+        },
+        {
+          "labels": 12,
+          "consistent_models": 25,
+          "training_rel": 2.2542074813211357e-10
+        },
+        {
+          "labels": 13,
+          "consistent_models": 25,
+          "training_rel": 2.2455553846660175e-10
+        },
+        {
+          "labels": 14,
+          "consistent_models": 25,
+          "training_rel": 2.21511913204759e-10
+        },
+        {
+          "labels": 15,
+          "consistent_models": 25,
+          "training_rel": 2.1115171032256134e-10
+        },
+        {
+          "labels": 16,
+          "consistent_models": 25,
+          "training_rel": 1.9546474433542214e-10
+        },
+        {
+          "labels": 17,
+          "consistent_models": 25,
+          "training_rel": 1.9731101474423962e-10
+        },
+        {
+          "labels": 18,
+          "consistent_models": 25,
+          "training_rel": 2.2000907558905358e-10
+        },
+        {
+          "labels": 19,
+          "consistent_models": 25,
+          "training_rel": 2.26265802384456e-10
+        },
+        {
+          "labels": 20,
+          "consistent_models": 25,
+          "training_rel": 2.2526614801474937e-10
+        },
+        {
+          "labels": 21,
+          "consistent_models": 25,
+          "training_rel": 2.414108299605105e-10
+        },
+        {
+          "labels": 22,
+          "consistent_models": 25,
+          "training_rel": 2.2062816739369524e-10
+        },
+        {
+          "labels": 23,
+          "consistent_models": 25,
+          "training_rel": 2.4193052811754485e-10
+        },
+        {
+          "labels": 24,
+          "consistent_models": 25,
+          "training_rel": 2.4873949450918596e-10
+        }
+      ],
+      "response_rel": 0.11102842177719491,
+      "coefficient_rel": null,
+      "verified_success": false
+    },
+    {
+      "regime": "redundant",
+      "replicate": 0,
+      "strategy": "geometry",
+      "labels": 24,
+      "stopped": false,
+      "model": 6,
+      "coefficients": [
+        0.6249999996009594,
+        -0.6249999998495008,
+        -1.0000000000031681,
+        2.9116515372934835e-11
+      ],
+      "candidate_indices": [
+        36,
+        9,
+        175,
+        113,
+        88,
+        93,
+        95,
+        23,
+        116,
+        91,
+        20,
+        87,
+        22,
+        85,
+        84,
+        21,
+        59,
+        35,
+        30,
+        46,
+        19,
+        29,
+        60,
+        89
+      ],
+      "initial": [
+        36,
+        9,
+        175,
+        113
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 3.891122817111008e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 25,
+          "training_rel": 1.1684961016917036e-10
+        },
+        {
+          "labels": 6,
+          "consistent_models": 25,
+          "training_rel": 1.1801018899527226e-10
+        },
+        {
+          "labels": 7,
+          "consistent_models": 25,
+          "training_rel": 1.0820997490616223e-10
+        },
+        {
+          "labels": 8,
+          "consistent_models": 25,
+          "training_rel": 1.2268208795493073e-10
+        },
+        {
+          "labels": 9,
+          "consistent_models": 25,
+          "training_rel": 1.1915653187234798e-10
+        },
+        {
+          "labels": 10,
+          "consistent_models": 25,
+          "training_rel": 1.2333844585796299e-10
+        },
+        {
+          "labels": 11,
+          "consistent_models": 25,
+          "training_rel": 1.596907015930615e-10
+        },
+        {
+          "labels": 12,
+          "consistent_models": 25,
+          "training_rel": 1.5506678379200667e-10
+        },
+        {
+          "labels": 13,
+          "consistent_models": 25,
+          "training_rel": 1.4939173198881769e-10
+        },
+        {
+          "labels": 14,
+          "consistent_models": 25,
+          "training_rel": 1.5006153277290102e-10
+        },
+        {
+          "labels": 15,
+          "consistent_models": 25,
+          "training_rel": 1.564096462871623e-10
+        },
+        {
+          "labels": 16,
+          "consistent_models": 25,
+          "training_rel": 2.1582721728535997e-10
+        },
+        {
+          "labels": 17,
+          "consistent_models": 25,
+          "training_rel": 2.2419116130054943e-10
+        },
+        {
+          "labels": 18,
+          "consistent_models": 25,
+          "training_rel": 2.433154908830767e-10
+        },
+        {
+          "labels": 19,
+          "consistent_models": 25,
+          "training_rel": 2.5313662891450794e-10
+        },
+        {
+          "labels": 20,
+          "consistent_models": 25,
+          "training_rel": 2.6341122676226926e-10
+        },
+        {
+          "labels": 21,
+          "consistent_models": 25,
+          "training_rel": 2.4731646517001844e-10
+        },
+        {
+          "labels": 22,
+          "consistent_models": 25,
+          "training_rel": 2.7155537759735805e-10
+        },
+        {
+          "labels": 23,
+          "consistent_models": 25,
+          "training_rel": 2.72306918373824e-10
+        },
+        {
+          "labels": 24,
+          "consistent_models": 25,
+          "training_rel": 2.863131676714535e-10
+        }
+      ],
+      "response_rel": 0.11102842167370734,
+      "coefficient_rel": null,
+      "verified_success": false
+    },
+    {
+      "regime": "redundant",
+      "replicate": 0,
+      "strategy": "adaptive",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.000000002426073,
+        -1.0000000014975396,
+        -0.9999999996992708,
+        -5.58427940200133e-10
+      ],
+      "candidate_indices": [
+        36,
+        9,
+        175,
+        113,
+        68
+      ],
+      "initial": [
+        36,
+        9,
+        175,
+        113
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 3.891122817111008e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 6.555695746362323e-11
+        }
+      ],
+      "response_rel": 8.112037213121559e-10,
+      "coefficient_rel": 1.6862912492263652e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 0,
+      "strategy": "full_feature_dopt",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.000000002426073,
+        -1.0000000014975396,
+        -0.9999999996992708,
+        -5.58427940200133e-10
+      ],
+      "candidate_indices": [
+        36,
+        9,
+        175,
+        113,
+        68
+      ],
+      "initial": [
+        36,
+        9,
+        175,
+        113
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 3.891122817111008e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 6.555695746362323e-11
+        }
+      ],
+      "response_rel": 8.112037213121559e-10,
+      "coefficient_rel": 1.6862912492263652e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 1,
+      "strategy": "random",
+      "labels": 11,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000008432444,
+        -0.9999999997066947,
+        -1.000000000005636,
+        1.007405316186575e-10
+      ],
+      "candidate_indices": [
+        29,
+        179,
+        69,
+        151,
+        41,
+        143,
+        14,
+        83,
+        31,
+        189,
+        132
+      ],
+      "initial": [
+        29,
+        179,
+        69,
+        151
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 3.099063090908886e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 25,
+          "training_rel": 1.230447374148084e-10
+        },
+        {
+          "labels": 6,
+          "consistent_models": 25,
+          "training_rel": 1.0431400337700452e-10
+        },
+        {
+          "labels": 7,
+          "consistent_models": 25,
+          "training_rel": 1.1740229588477646e-10
+        },
+        {
+          "labels": 8,
+          "consistent_models": 25,
+          "training_rel": 1.0173848058713222e-10
+        },
+        {
+          "labels": 9,
+          "consistent_models": 25,
+          "training_rel": 1.35200900858731e-10
+        },
+        {
+          "labels": 10,
+          "consistent_models": 25,
+          "training_rel": 1.3913029256561887e-10
+        },
+        {
+          "labels": 11,
+          "consistent_models": 1,
+          "training_rel": 1.1709403327105548e-10
+        }
+      ],
+      "response_rel": 3.3841833159161835e-10,
+      "coefficient_rel": 5.187386803255084e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 1,
+      "strategy": "geometry",
+      "labels": 16,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.9999999994916717,
+        -0.9999999993341293,
+        -1.0000000000104006,
+        6.517078791272355e-12
+      ],
+      "candidate_indices": [
+        29,
+        179,
+        69,
+        151,
+        170,
+        76,
+        72,
+        100,
+        80,
+        94,
+        111,
+        67,
+        173,
+        108,
+        10,
+        166
+      ],
+      "initial": [
+        29,
+        179,
+        69,
+        151
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 3.099063090908886e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 25,
+          "training_rel": 1.1468369743017566e-10
+        },
+        {
+          "labels": 6,
+          "consistent_models": 25,
+          "training_rel": 4.4947097250270954e-11
+        },
+        {
+          "labels": 7,
+          "consistent_models": 25,
+          "training_rel": 9.58369538430469e-11
+        },
+        {
+          "labels": 8,
+          "consistent_models": 25,
+          "training_rel": 9.353248232386248e-11
+        },
+        {
+          "labels": 9,
+          "consistent_models": 25,
+          "training_rel": 1.0981054221000546e-10
+        },
+        {
+          "labels": 10,
+          "consistent_models": 25,
+          "training_rel": 1.0512461806927516e-10
+        },
+        {
+          "labels": 11,
+          "consistent_models": 25,
+          "training_rel": 1.4211571989996567e-10
+        },
+        {
+          "labels": 12,
+          "consistent_models": 25,
+          "training_rel": 1.1569011887296865e-10
+        },
+        {
+          "labels": 13,
+          "consistent_models": 25,
+          "training_rel": 1.3138726365203052e-10
+        },
+        {
+          "labels": 14,
+          "consistent_models": 25,
+          "training_rel": 1.86519752312173e-10
+        },
+        {
+          "labels": 15,
+          "consistent_models": 25,
+          "training_rel": 1.8348373485913819e-10
+        },
+        {
+          "labels": 16,
+          "consistent_models": 1,
+          "training_rel": 1.8377151771549096e-10
+        }
+      ],
+      "response_rel": 2.8108829687880114e-10,
+      "coefficient_rel": 4.837120530971665e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 1,
+      "strategy": "adaptive",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000006596708,
+        -0.999999999459138,
+        -1.0000000000338236,
+        8.577186593756488e-11
+      ],
+      "candidate_indices": [
+        29,
+        179,
+        69,
+        151,
+        107
+      ],
+      "initial": [
+        29,
+        179,
+        69,
+        151
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 3.099063090908886e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 1.1119312198113198e-10
+        }
+      ],
+      "response_rel": 3.1926061184816077e-10,
+      "coefficient_rel": 4.95378000832906e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 1,
+      "strategy": "full_feature_dopt",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000006596708,
+        -0.999999999459138,
+        -1.0000000000338236,
+        8.577186593756488e-11
+      ],
+      "candidate_indices": [
+        29,
+        179,
+        69,
+        151,
+        107
+      ],
+      "initial": [
+        29,
+        179,
+        69,
+        151
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 3.099063090908886e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 1.1119312198113198e-10
+        }
+      ],
+      "response_rel": 3.1926061184816077e-10,
+      "coefficient_rel": 4.95378000832906e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 2,
+      "strategy": "random",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.000000015589477,
+        -1.0000000022982791,
+        -1.0000000000906546,
+        4.175385799126197e-10
+      ],
+      "candidate_indices": [
+        162,
+        135,
+        93,
+        120,
+        10
+      ],
+      "initial": [
+        162,
+        135,
+        93,
+        120
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 1.3472662465047626e-14
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 5.955068309330699e-11
+        }
+      ],
+      "response_rel": 1.060467225843954e-09,
+      "coefficient_rel": 9.101216733833086e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 2,
+      "strategy": "geometry",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.9999999985873077,
+        -1.0000000000543725,
+        -1.000000000046034,
+        -2.3239567125167717e-11
+      ],
+      "candidate_indices": [
+        162,
+        135,
+        93,
+        120,
+        15
+      ],
+      "initial": [
+        162,
+        135,
+        93,
+        120
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 1.3472662465047626e-14
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 5.394781046805114e-11
+        }
+      ],
+      "response_rel": 2.9783346724720754e-10,
+      "coefficient_rel": 8.167649818334631e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 2,
+      "strategy": "adaptive",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000018171686,
+        -1.0000000011060795,
+        -1.0000000002342089,
+        8.742738316721086e-11
+      ],
+      "candidate_indices": [
+        162,
+        135,
+        93,
+        120,
+        158
+      ],
+      "initial": [
+        162,
+        135,
+        93,
+        120
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 1.3472662465047626e-14
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 2.7915459680888633e-11
+        }
+      ],
+      "response_rel": 3.6849271521080613e-10,
+      "coefficient_rel": 1.2366636503986749e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 2,
+      "strategy": "full_feature_dopt",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000018171686,
+        -1.0000000011060795,
+        -1.0000000002342089,
+        8.742738316721086e-11
+      ],
+      "candidate_indices": [
+        162,
+        135,
+        93,
+        120,
+        158
+      ],
+      "initial": [
+        162,
+        135,
+        93,
+        120
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 1.3472662465047626e-14
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 2.7915459680888633e-11
+        }
+      ],
+      "response_rel": 3.6849271521080613e-10,
+      "coefficient_rel": 1.2366636503986749e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 3,
+      "strategy": "random",
+      "labels": 9,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000009012828,
+        -0.9999999999936134,
+        -0.9999999999919282,
+        8.072698857220603e-12
+      ],
+      "candidate_indices": [
+        87,
+        115,
+        141,
+        169,
+        18,
+        22,
+        171,
+        151,
+        33
+      ],
+      "initial": [
+        87,
+        115,
+        141,
+        169
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 3.2718405973596493e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 25,
+          "training_rel": 5.288379393824749e-11
+        },
+        {
+          "labels": 6,
+          "consistent_models": 25,
+          "training_rel": 5.683772363121425e-11
+        },
+        {
+          "labels": 7,
+          "consistent_models": 25,
+          "training_rel": 8.311225385575968e-11
+        },
+        {
+          "labels": 8,
+          "consistent_models": 25,
+          "training_rel": 8.676732175663781e-11
+        },
+        {
+          "labels": 9,
+          "consistent_models": 1,
+          "training_rel": 8.997586061554523e-11
+        }
+      ],
+      "response_rel": 2.8358512293154683e-10,
+      "coefficient_rel": 5.204106848436517e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 3,
+      "strategy": "geometry",
+      "labels": 6,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000003544707,
+        -0.9999999988880253,
+        -0.9999999999710065,
+        -1.8224650159364444e-11
+      ],
+      "candidate_indices": [
+        87,
+        115,
+        141,
+        169,
+        128,
+        131
+      ],
+      "initial": [
+        87,
+        115,
+        141,
+        169
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 3.2718405973596493e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 25,
+          "training_rel": 4.1420095873282614e-11
+        },
+        {
+          "labels": 6,
+          "consistent_models": 1,
+          "training_rel": 4.4013977786260123e-11
+        }
+      ],
+      "response_rel": 2.7983718049217845e-10,
+      "coefficient_rel": 6.741191855748862e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 3,
+      "strategy": "adaptive",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.999999998816958,
+        -1.0000000021451927,
+        -0.9999999997922576,
+        -6.64648190888751e-10
+      ],
+      "candidate_indices": [
+        87,
+        115,
+        141,
+        169,
+        74
+      ],
+      "initial": [
+        87,
+        115,
+        141,
+        169
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 3.2718405973596493e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 5.6154017114079445e-11
+        }
+      ],
+      "response_rel": 1.020635844944069e-09,
+      "coefficient_rel": 1.4704142454671962e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 3,
+      "strategy": "full_feature_dopt",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.9999999987838155,
+        -1.0000000022274604,
+        -0.9999999997897385,
+        -6.741852236480282e-10
+      ],
+      "candidate_indices": [
+        87,
+        115,
+        141,
+        169,
+        164
+      ],
+      "initial": [
+        87,
+        115,
+        141,
+        169
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 3.2718405973596493e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 5.49690439277302e-11
+        }
+      ],
+      "response_rel": 1.0359088556705459e-09,
+      "coefficient_rel": 1.520901083018314e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 4,
+      "strategy": "random",
+      "labels": 24,
+      "stopped": false,
+      "model": 6,
+      "coefficients": [
+        0.624999999145863,
+        -0.6250000000591234,
+        -0.9999999999507628,
+        1.8816717182786983e-11
+      ],
+      "candidate_indices": [
+        107,
+        83,
+        182,
+        36,
+        15,
+        163,
+        9,
+        103,
+        63,
+        61,
+        176,
+        42,
+        148,
+        187,
+        160,
+        102,
+        143,
+        89,
+        126,
+        159,
+        128,
+        20,
+        136,
+        74
+      ],
+      "initial": [
+        107,
+        83,
+        182,
+        36
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 4.980468996972237e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 25,
+          "training_rel": 4.823579092454154e-11
+        },
+        {
+          "labels": 6,
+          "consistent_models": 25,
+          "training_rel": 9.327566519387305e-11
+        },
+        {
+          "labels": 7,
+          "consistent_models": 25,
+          "training_rel": 1.0696218355632921e-10
+        },
+        {
+          "labels": 8,
+          "consistent_models": 25,
+          "training_rel": 7.921620708392334e-11
+        },
+        {
+          "labels": 9,
+          "consistent_models": 25,
+          "training_rel": 1.1605962583387481e-10
+        },
+        {
+          "labels": 10,
+          "consistent_models": 25,
+          "training_rel": 1.3889344122945206e-10
+        },
+        {
+          "labels": 11,
+          "consistent_models": 25,
+          "training_rel": 1.7626692081316808e-10
+        },
+        {
+          "labels": 12,
+          "consistent_models": 25,
+          "training_rel": 1.701846621911578e-10
+        },
+        {
+          "labels": 13,
+          "consistent_models": 25,
+          "training_rel": 1.686584502488882e-10
+        },
+        {
+          "labels": 14,
+          "consistent_models": 25,
+          "training_rel": 1.5018181182947235e-10
+        },
+        {
+          "labels": 15,
+          "consistent_models": 25,
+          "training_rel": 1.3723203357699568e-10
+        },
+        {
+          "labels": 16,
+          "consistent_models": 25,
+          "training_rel": 1.6275242217659988e-10
+        },
+        {
+          "labels": 17,
+          "consistent_models": 25,
+          "training_rel": 1.644181697363209e-10
+        },
+        {
+          "labels": 18,
+          "consistent_models": 25,
+          "training_rel": 1.679247385940175e-10
+        },
+        {
+          "labels": 19,
+          "consistent_models": 25,
+          "training_rel": 1.701777881792357e-10
+        },
+        {
+          "labels": 20,
+          "consistent_models": 25,
+          "training_rel": 1.6545256891136373e-10
+        },
+        {
+          "labels": 21,
+          "consistent_models": 25,
+          "training_rel": 1.6512155435452144e-10
+        },
+        {
+          "labels": 22,
+          "consistent_models": 25,
+          "training_rel": 1.6139091285509202e-10
+        },
+        {
+          "labels": 23,
+          "consistent_models": 25,
+          "training_rel": 1.6068836683219608e-10
+        },
+        {
+          "labels": 24,
+          "consistent_models": 25,
+          "training_rel": 1.629565457284778e-10
+        }
+      ],
+      "response_rel": 0.11102842166970678,
+      "coefficient_rel": null,
+      "verified_success": false
+    },
+    {
+      "regime": "redundant",
+      "replicate": 4,
+      "strategy": "geometry",
+      "labels": 11,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.9999999993068969,
+        -1.0000000003535365,
+        -0.9999999999550208,
+        5.803974447576121e-11
+      ],
+      "candidate_indices": [
+        107,
+        83,
+        182,
+        36,
+        21,
+        31,
+        167,
+        187,
+        166,
+        80,
+        84
+      ],
+      "initial": [
+        107,
+        83,
+        182,
+        36
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 4.980468996972237e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 25,
+          "training_rel": 6.856135145712494e-11
+        },
+        {
+          "labels": 6,
+          "consistent_models": 25,
+          "training_rel": 6.343923380513685e-11
+        },
+        {
+          "labels": 7,
+          "consistent_models": 25,
+          "training_rel": 8.132807546498759e-11
+        },
+        {
+          "labels": 8,
+          "consistent_models": 25,
+          "training_rel": 7.500478423010061e-11
+        },
+        {
+          "labels": 9,
+          "consistent_models": 25,
+          "training_rel": 1.0146062840070803e-10
+        },
+        {
+          "labels": 10,
+          "consistent_models": 25,
+          "training_rel": 1.3128096657949912e-10
+        },
+        {
+          "labels": 11,
+          "consistent_models": 1,
+          "training_rel": 1.317426671505828e-10
+        }
+      ],
+      "response_rel": 3.1789281256333587e-10,
+      "coefficient_rel": 4.5121014101607944e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 4,
+      "strategy": "adaptive",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.9999999985560409,
+        -0.9999999993171523,
+        -1.0000000000745026,
+        1.0946409182149433e-10
+      ],
+      "candidate_indices": [
+        107,
+        83,
+        182,
+        36,
+        168
+      ],
+      "initial": [
+        107,
+        83,
+        182,
+        36
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 4.980468996972237e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 3.5674797436125468e-12
+        }
+      ],
+      "response_rel": 3.398040385022598e-10,
+      "coefficient_rel": 9.253524990184764e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 4,
+      "strategy": "full_feature_dopt",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.9999999985560409,
+        -0.9999999993171523,
+        -1.0000000000745026,
+        1.0946409182149433e-10
+      ],
+      "candidate_indices": [
+        107,
+        83,
+        182,
+        36,
+        168
+      ],
+      "initial": [
+        107,
+        83,
+        182,
+        36
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 4.980468996972237e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 3.5674797436125468e-12
+        }
+      ],
+      "response_rel": 3.398040385022598e-10,
+      "coefficient_rel": 9.253524990184764e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 5,
+      "strategy": "random",
+      "labels": 16,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.9999999998789084,
+        -0.9999999999530212,
+        -0.9999999999871322,
+        -4.180902752158671e-11
+      ],
+      "candidate_indices": [
+        135,
+        163,
+        88,
+        79,
+        82,
+        26,
+        66,
+        69,
+        179,
+        175,
+        81,
+        11,
+        93,
+        0,
+        110,
+        155
+      ],
+      "initial": [
+        135,
+        163,
+        88,
+        79
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 1.0031744967666414e-15
+        },
+        {
+          "labels": 5,
+          "consistent_models": 25,
+          "training_rel": 1.0877211338600707e-10
+        },
+        {
+          "labels": 6,
+          "consistent_models": 25,
+          "training_rel": 1.102551231107083e-10
+        },
+        {
+          "labels": 7,
+          "consistent_models": 25,
+          "training_rel": 9.461534556331288e-11
+        },
+        {
+          "labels": 8,
+          "consistent_models": 25,
+          "training_rel": 9.576240856291951e-11
+        },
+        {
+          "labels": 9,
+          "consistent_models": 25,
+          "training_rel": 8.779205408224287e-11
+        },
+        {
+          "labels": 10,
+          "consistent_models": 25,
+          "training_rel": 1.9785538241223116e-10
+        },
+        {
+          "labels": 11,
+          "consistent_models": 25,
+          "training_rel": 1.9006625969903484e-10
+        },
+        {
+          "labels": 12,
+          "consistent_models": 25,
+          "training_rel": 1.9374073233317623e-10
+        },
+        {
+          "labels": 13,
+          "consistent_models": 25,
+          "training_rel": 2.0514483879244426e-10
+        },
+        {
+          "labels": 14,
+          "consistent_models": 25,
+          "training_rel": 2.0348829763433618e-10
+        },
+        {
+          "labels": 15,
+          "consistent_models": 25,
+          "training_rel": 3.445551562459022e-10
+        },
+        {
+          "labels": 16,
+          "consistent_models": 1,
+          "training_rel": 3.3727633017154194e-10
+        }
+      ],
+      "response_rel": 2.7906593705317254e-10,
+      "coefficient_rel": 7.912806056763068e-11,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 5,
+      "strategy": "geometry",
+      "labels": 23,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.999999999444875,
+        -0.9999999997927935,
+        -0.999999999988168,
+        1.4090562124612161e-11
+      ],
+      "candidate_indices": [
+        135,
+        163,
+        88,
+        79,
+        81,
+        87,
+        158,
+        134,
+        191,
+        152,
+        133,
+        131,
+        21,
+        149,
+        82,
+        139,
+        105,
+        184,
+        8,
+        129,
+        73,
+        94,
+        86
+      ],
+      "initial": [
+        135,
+        163,
+        88,
+        79
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 1.0031744967666414e-15
+        },
+        {
+          "labels": 5,
+          "consistent_models": 25,
+          "training_rel": 9.117526166828044e-11
+        },
+        {
+          "labels": 6,
+          "consistent_models": 25,
+          "training_rel": 1.6147317674247247e-10
+        },
+        {
+          "labels": 7,
+          "consistent_models": 25,
+          "training_rel": 1.5043662712854795e-10
+        },
+        {
+          "labels": 8,
+          "consistent_models": 25,
+          "training_rel": 1.544895309785153e-10
+        },
+        {
+          "labels": 9,
+          "consistent_models": 25,
+          "training_rel": 1.4817108454747876e-10
+        },
+        {
+          "labels": 10,
+          "consistent_models": 25,
+          "training_rel": 1.5370248979558925e-10
+        },
+        {
+          "labels": 11,
+          "consistent_models": 25,
+          "training_rel": 1.5814916352378098e-10
+        },
+        {
+          "labels": 12,
+          "consistent_models": 25,
+          "training_rel": 2.494883694442862e-10
+        },
+        {
+          "labels": 13,
+          "consistent_models": 25,
+          "training_rel": 2.5310903868511875e-10
+        },
+        {
+          "labels": 14,
+          "consistent_models": 25,
+          "training_rel": 2.6409737451376384e-10
+        },
+        {
+          "labels": 15,
+          "consistent_models": 25,
+          "training_rel": 2.573211996673053e-10
+        },
+        {
+          "labels": 16,
+          "consistent_models": 25,
+          "training_rel": 2.6078368017550333e-10
+        },
+        {
+          "labels": 17,
+          "consistent_models": 25,
+          "training_rel": 2.533875734579057e-10
+        },
+        {
+          "labels": 18,
+          "consistent_models": 25,
+          "training_rel": 2.4963594912402026e-10
+        },
+        {
+          "labels": 19,
+          "consistent_models": 25,
+          "training_rel": 2.50791042765959e-10
+        },
+        {
+          "labels": 20,
+          "consistent_models": 25,
+          "training_rel": 2.4612168793848885e-10
+        },
+        {
+          "labels": 21,
+          "consistent_models": 25,
+          "training_rel": 2.462705217278671e-10
+        },
+        {
+          "labels": 22,
+          "consistent_models": 25,
+          "training_rel": 2.518198128656656e-10
+        },
+        {
+          "labels": 23,
+          "consistent_models": 1,
+          "training_rel": 2.3834386678420447e-10
+        }
+      ],
+      "response_rel": 2.835265702525018e-10,
+      "coefficient_rel": 3.422653786769442e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 5,
+      "strategy": "adaptive",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.9999999993509463,
+        -0.9999999995705364,
+        -0.9999999995709221,
+        -2.486547462105697e-10
+      ],
+      "candidate_indices": [
+        135,
+        163,
+        88,
+        79,
+        180
+      ],
+      "initial": [
+        135,
+        163,
+        88,
+        79
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 1.0031744967666414e-15
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 7.70982754922534e-11
+        }
+      ],
+      "response_rel": 4.3199921083343777e-10,
+      "coefficient_rel": 5.328059939757669e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 5,
+      "strategy": "full_feature_dopt",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.9999999993509463,
+        -0.9999999995705364,
+        -0.9999999995709221,
+        -2.486547462105697e-10
+      ],
+      "candidate_indices": [
+        135,
+        163,
+        88,
+        79,
+        180
+      ],
+      "initial": [
+        135,
+        163,
+        88,
+        79
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 1.0031744967666414e-15
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 7.70982754922534e-11
+        }
+      ],
+      "response_rel": 4.3199921083343777e-10,
+      "coefficient_rel": 5.328059939757669e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 6,
+      "strategy": "random",
+      "labels": 6,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.9999999979503985,
+        -0.9999999948544908,
+        -0.9999999997151297,
+        -5.932960366406369e-11
+      ],
+      "candidate_indices": [
+        24,
+        176,
+        50,
+        48,
+        171,
+        23
+      ],
+      "initial": [
+        24,
+        176,
+        50,
+        48
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 8.520404236895486e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 25,
+          "training_rel": 2.031688026807404e-10
+        },
+        {
+          "labels": 6,
+          "consistent_models": 1,
+          "training_rel": 1.681607774766732e-10
+        }
+      ],
+      "response_rel": 4.962512517414125e-10,
+      "coefficient_rel": 3.2021764852466956e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 6,
+      "strategy": "geometry",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.9999999977913504,
+        -0.9999999995997564,
+        -0.9999999999915352,
+        -5.3803265970124455e-11
+      ],
+      "candidate_indices": [
+        24,
+        176,
+        50,
+        48,
+        88
+      ],
+      "initial": [
+        24,
+        176,
+        50,
+        48
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 8.520404236895486e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 3.0615404502793195e-11
+        }
+      ],
+      "response_rel": 3.035833661524467e-10,
+      "coefficient_rel": 1.2963145755694785e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 6,
+      "strategy": "adaptive",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.9999999978169765,
+        -0.9999999987317302,
+        -0.9999999999469625,
+        -5.031189008280276e-11
+      ],
+      "candidate_indices": [
+        24,
+        176,
+        50,
+        48,
+        119
+      ],
+      "initial": [
+        24,
+        176,
+        50,
+        48
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 8.520404236895486e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 2.4598775310766698e-11
+        }
+      ],
+      "response_rel": 3.0127659268884765e-10,
+      "coefficient_rel": 1.4582460213559604e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 6,
+      "strategy": "full_feature_dopt",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.9999999978169765,
+        -0.9999999987317302,
+        -0.9999999999469625,
+        -5.031189008280276e-11
+      ],
+      "candidate_indices": [
+        24,
+        176,
+        50,
+        48,
+        119
+      ],
+      "initial": [
+        24,
+        176,
+        50,
+        48
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 8.520404236895486e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 2.4598775310766698e-11
+        }
+      ],
+      "response_rel": 3.0127659268884765e-10,
+      "coefficient_rel": 1.4582460213559604e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 7,
+      "strategy": "random",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.9999999973495111,
+        -1.0000000008404382,
+        -0.9999999999362744,
+        -1.1822189906225141e-10
+      ],
+      "candidate_indices": [
+        9,
+        57,
+        22,
+        2,
+        24
+      ],
+      "initial": [
+        9,
+        57,
+        22,
+        2
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 3.845382899881263e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 1.540313096733305e-10
+        }
+      ],
+      "response_rel": 3.50387532434298e-10,
+      "coefficient_rel": 1.6072196792153211e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 7,
+      "strategy": "geometry",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.9999999985597832,
+        -1.0000000004947747,
+        -0.9999999999976809,
+        -4.274180670312735e-11
+      ],
+      "candidate_indices": [
+        9,
+        57,
+        22,
+        2,
+        112
+      ],
+      "initial": [
+        9,
+        57,
+        22,
+        2
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 3.845382899881263e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 1.2105877315633334e-10
+        }
+      ],
+      "response_rel": 2.986272325598864e-10,
+      "coefficient_rel": 8.795564679942681e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 7,
+      "strategy": "adaptive",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000000737355,
+        -0.9999999998616877,
+        -1.0000000000523421,
+        3.978485079202292e-11
+      ],
+      "candidate_indices": [
+        9,
+        57,
+        22,
+        2,
+        46
+      ],
+      "initial": [
+        9,
+        57,
+        22,
+        2
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 3.845382899881263e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 1.5048708012902664e-10
+        }
+      ],
+      "response_rel": 2.9010978493404467e-10,
+      "coefficient_rel": 9.813210487953324e-11,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 7,
+      "strategy": "full_feature_dopt",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000000737355,
+        -0.9999999998616877,
+        -1.0000000000523421,
+        3.978485079202292e-11
+      ],
+      "candidate_indices": [
+        9,
+        57,
+        22,
+        2,
+        46
+      ],
+      "initial": [
+        9,
+        57,
+        22,
+        2
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 3.845382899881263e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 1.5048708012902664e-10
+        }
+      ],
+      "response_rel": 2.9010978493404467e-10,
+      "coefficient_rel": 9.813210487953324e-11,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 8,
+      "strategy": "random",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000049903461,
+        -0.9999999992444167,
+        -1.0000000004807372,
+        4.3244832065359976e-10
+      ],
+      "candidate_indices": [
+        59,
+        68,
+        173,
+        45,
+        56
+      ],
+      "initial": [
+        59,
+        68,
+        173,
+        45
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 7.179586649253356e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 1.464552155309114e-10
+        }
+      ],
+      "response_rel": 7.030315363497069e-10,
+      "coefficient_rel": 2.9378325604270942e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 8,
+      "strategy": "geometry",
+      "labels": 12,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000015185855,
+        -0.9999999993648064,
+        -0.9999999999068797,
+        -5.973368898092829e-11
+      ],
+      "candidate_indices": [
+        59,
+        68,
+        173,
+        45,
+        7,
+        138,
+        54,
+        120,
+        8,
+        185,
+        66,
+        75
+      ],
+      "initial": [
+        59,
+        68,
+        173,
+        45
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 7.179586649253356e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 25,
+          "training_rel": 1.0248037829008234e-10
+        },
+        {
+          "labels": 6,
+          "consistent_models": 25,
+          "training_rel": 1.372764699507484e-10
+        },
+        {
+          "labels": 7,
+          "consistent_models": 25,
+          "training_rel": 1.3526362630994263e-10
+        },
+        {
+          "labels": 8,
+          "consistent_models": 25,
+          "training_rel": 1.277866192093947e-10
+        },
+        {
+          "labels": 9,
+          "consistent_models": 25,
+          "training_rel": 1.6820294109400973e-10
+        },
+        {
+          "labels": 10,
+          "consistent_models": 25,
+          "training_rel": 1.5569767939682586e-10
+        },
+        {
+          "labels": 11,
+          "consistent_models": 25,
+          "training_rel": 1.7838441147563707e-10
+        },
+        {
+          "labels": 12,
+          "consistent_models": 1,
+          "training_rel": 1.6967228408521922e-10
+        }
+      ],
+      "response_rel": 2.885485698501021e-10,
+      "coefficient_rel": 9.525076071360974e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 8,
+      "strategy": "adaptive",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.9999999982568966,
+        -0.9999999985629036,
+        -0.9999999983050817,
+        -2.879857864194925e-09
+      ],
+      "candidate_indices": [
+        59,
+        68,
+        173,
+        45,
+        141
+      ],
+      "initial": [
+        59,
+        68,
+        173,
+        45
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 7.179586649253356e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 1.1706444853671427e-11
+        }
+      ],
+      "response_rel": 3.875449884652302e-09,
+      "coefficient_rel": 2.328804070914185e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 8,
+      "strategy": "full_feature_dopt",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.9999999992759137,
+        -1.0000000001258624,
+        -1.0000000000855231,
+        -1.364524600586224e-10
+      ],
+      "candidate_indices": [
+        59,
+        68,
+        173,
+        45,
+        178
+      ],
+      "initial": [
+        59,
+        68,
+        173,
+        45
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 7.179586649253356e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 2.372020591132051e-10
+        }
+      ],
+      "response_rel": 3.8891224420537497e-10,
+      "coefficient_rel": 4.3438687473229026e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 9,
+      "strategy": "random",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.9999999973841007,
+        -0.9999999997726972,
+        -1.0000000000871583,
+        1.0163832964314984e-10
+      ],
+      "candidate_indices": [
+        24,
+        127,
+        153,
+        59,
+        97
+      ],
+      "initial": [
+        24,
+        127,
+        153,
+        59
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 8.466592303391897e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 8.404248940159977e-12
+        }
+      ],
+      "response_rel": 3.4933076591766075e-10,
+      "coefficient_rel": 1.5179506486551517e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 9,
+      "strategy": "geometry",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.9999999972609521,
+        -0.9999999998551665,
+        -1.000000000052784,
+        4.5207235741494645e-11
+      ],
+      "candidate_indices": [
+        24,
+        127,
+        153,
+        59,
+        27
+      ],
+      "initial": [
+        24,
+        127,
+        153,
+        59
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 8.466592303391897e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 1.093176653978139e-11
+        }
+      ],
+      "response_rel": 3.23844154670961e-10,
+      "coefficient_rel": 1.5841075148635402e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 9,
+      "strategy": "adaptive",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000004503484,
+        -0.9999999979221927,
+        -1.000000000830936,
+        1.3368900613084854e-09
+      ],
+      "candidate_indices": [
+        24,
+        127,
+        153,
+        59,
+        180
+      ],
+      "initial": [
+        24,
+        127,
+        153,
+        59
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 8.466592303391897e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 4.8964834531635e-11
+        }
+      ],
+      "response_rel": 1.8761805620913844e-09,
+      "coefficient_rel": 1.5272880498953592e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 9,
+      "strategy": "full_feature_dopt",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000004503484,
+        -0.9999999979221927,
+        -1.000000000830936,
+        1.3368900613084854e-09
+      ],
+      "candidate_indices": [
+        24,
+        127,
+        153,
+        59,
+        180
+      ],
+      "initial": [
+        24,
+        127,
+        153,
+        59
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 8.466592303391897e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 4.8964834531635e-11
+        }
+      ],
+      "response_rel": 1.8761805620913844e-09,
+      "coefficient_rel": 1.5272880498953592e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 10,
+      "strategy": "random",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000065385544,
+        -1.0000000039791597,
+        -0.9999999995628767,
+        2.886933642593866e-10
+      ],
+      "candidate_indices": [
+        126,
+        2,
+        60,
+        64,
+        148
+      ],
+      "initial": [
+        126,
+        2,
+        60,
+        64
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 8.349988990711027e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 3.7480980920699756e-10
+        }
+      ],
+      "response_rel": 9.699886315632638e-10,
+      "coefficient_rel": 4.429477979650257e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 10,
+      "strategy": "geometry",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000072053634,
+        -1.000000004300001,
+        -0.999999999524294,
+        2.563953947217542e-10
+      ],
+      "candidate_indices": [
+        126,
+        2,
+        60,
+        64,
+        135
+      ],
+      "initial": [
+        126,
+        2,
+        60,
+        64
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 8.349988990711027e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 3.091158462527417e-10
+        }
+      ],
+      "response_rel": 9.77328494756888e-10,
+      "coefficient_rel": 4.854527288537919e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 10,
+      "strategy": "adaptive",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000024344344,
+        -1.000000000838167,
+        -0.9999999999392597,
+        -6.614170007736163e-11
+      ],
+      "candidate_indices": [
+        126,
+        2,
+        60,
+        64,
+        96
+      ],
+      "initial": [
+        126,
+        2,
+        60,
+        64
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 8.349988990711027e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 2.081428810689822e-10
+        }
+      ],
+      "response_rel": 3.1490992667728326e-10,
+      "coefficient_rel": 1.487398084405975e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 10,
+      "strategy": "full_feature_dopt",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000024344344,
+        -1.000000000838167,
+        -0.9999999999392597,
+        -6.614170007736163e-11
+      ],
+      "candidate_indices": [
+        126,
+        2,
+        60,
+        64,
+        96
+      ],
+      "initial": [
+        126,
+        2,
+        60,
+        64
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 8.349988990711027e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 2.081428810689822e-10
+        }
+      ],
+      "response_rel": 3.1490992667728326e-10,
+      "coefficient_rel": 1.487398084405975e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 11,
+      "strategy": "random",
+      "labels": 7,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.999999996636131,
+        -1.0000000001280118,
+        -1.0000000000056999,
+        3.6384273799111e-11
+      ],
+      "candidate_indices": [
+        40,
+        65,
+        31,
+        167,
+        41,
+        110,
+        175
+      ],
+      "initial": [
+        40,
+        65,
+        31,
+        167
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 4.868236461774556e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 25,
+          "training_rel": 2.8367100290822836e-11
+        },
+        {
+          "labels": 6,
+          "consistent_models": 25,
+          "training_rel": 2.8122344999550956e-11
+        },
+        {
+          "labels": 7,
+          "consistent_models": 1,
+          "training_rel": 2.8487078932334148e-11
+        }
+      ],
+      "response_rel": 3.3589110920629135e-10,
+      "coefficient_rel": 1.943652722653969e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 11,
+      "strategy": "geometry",
+      "labels": 9,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000010266124,
+        -0.9999999996757268,
+        -0.9999999998295316,
+        4.4311670941679426e-11
+      ],
+      "candidate_indices": [
+        40,
+        65,
+        31,
+        167,
+        120,
+        33,
+        57,
+        42,
+        138
+      ],
+      "initial": [
+        40,
+        65,
+        31,
+        167
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 4.868236461774556e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 25,
+          "training_rel": 1.4858923196579453e-11
+        },
+        {
+          "labels": 6,
+          "consistent_models": 25,
+          "training_rel": 5.215630738525046e-11
+        },
+        {
+          "labels": 7,
+          "consistent_models": 25,
+          "training_rel": 5.4100664128390737e-11
+        },
+        {
+          "labels": 8,
+          "consistent_models": 25,
+          "training_rel": 5.3767255261027005e-11
+        },
+        {
+          "labels": 9,
+          "consistent_models": 1,
+          "training_rel": 8.855430172031896e-11
+        }
+      ],
+      "response_rel": 3.651100354701639e-10,
+      "coefficient_rel": 6.298436337220398e-10,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 11,
+      "strategy": "adaptive",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        0.9999999956839252,
+        -0.9999999991925713,
+        -0.9999999998574784,
+        -2.812560485174581e-10
+      ],
+      "candidate_indices": [
+        40,
+        65,
+        31,
+        167,
+        112
+      ],
+      "initial": [
+        40,
+        65,
+        31,
+        167
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 4.868236461774556e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 3.2912463854515054e-11
+        }
+      ],
+      "response_rel": 4.993151501456349e-10,
+      "coefficient_rel": 2.541643849634957e-09,
+      "verified_success": true
+    },
+    {
+      "regime": "redundant",
+      "replicate": 11,
+      "strategy": "full_feature_dopt",
+      "labels": 5,
+      "stopped": true,
+      "model": 12,
+      "coefficients": [
+        1.0000000000026987,
+        -0.9999999994540317,
+        -0.9999999998172591,
+        -1.455767738405752e-10
+      ],
+      "candidate_indices": [
+        40,
+        65,
+        31,
+        167,
+        127
+      ],
+      "initial": [
+        40,
+        65,
+        31,
+        167
+      ],
+      "history": [
+        {
+          "labels": 4,
+          "consistent_models": 25,
+          "training_rel": 4.868236461774556e-16
+        },
+        {
+          "labels": 5,
+          "consistent_models": 1,
+          "training_rel": 7.297598360868356e-11
+        }
+      ],
+      "response_rel": 3.1398514504952677e-10,
+      "coefficient_rel": 3.428680414269742e-10,
+      "verified_success": true
+    }
+  ],
+  "actual_unique_train_labels": 289,
+  "test_labels": 192,
+  "scope": "fresh-pool prospective stopping audit of fixed25model comparison"
+}

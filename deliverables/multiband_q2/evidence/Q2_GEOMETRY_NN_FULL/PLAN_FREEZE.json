@@ -1,0 +1,45 @@
+{
+  "scope": "Complete five-band polarized static interband Hall q2 ordered pair nu0,gamma1: simultaneous all20 slopes and all30 mixed Hessians; fixed5 bands, not occupation-weighted conductivity or all ordered pairs",
+  "budget": 200,
+  "project_ceiling": 3000,
+  "entry_used": 2790.4413646007724,
+  "geometry_train_seed": 1202501,
+  "geometry_validation_seed": 1202502,
+  "geometry_test_seed": 1202503,
+  "geometry_contexts": [
+    1700,
+    48,
+    64
+  ],
+  "spectral_seeds": {
+    "train": 1202511,
+    "validation": 1202512,
+    "id": 1202513,
+    "gap0_low": 1202514,
+    "gap0_high": 1202515,
+    "spectator_high": 1202516,
+    "mixed": 1202517
+  },
+  "spectra_counts": [
+    1280,
+    256,
+    160
+  ],
+  "adjacent_gap_train": [
+    0.6,
+    2.2
+  ],
+  "derivatives_train": [
+    -1,
+    1
+  ],
+  "heldout": "gap0_low [.2,.4], gap0_high [2.8,4], spectator_high gaps1: [2.8,4], mixed alternate low/high independently; derivative range unchanged",
+  "inputs": "five centered raw energies plus50 RAW derivatives, never derivative centered. Bit masks1,2,4,8,3,5,9,6,10,12 for each of5 bands.",
+  "geometry": "base0 and resolved spectator1 plus blocks2..11 under four ij/hk permutations and resolved spectator bands2/3/4 for mu blocks; numerical scaled pivoted QR1e-10. At most1700 contexts; stop if rank reaches row count or closure fails.",
+  "coefficients": "least-squares tomography of independent polarized microscopic matrix labels; train-only SVD compression tolerance 1e-10; no source coefficient teacher",
+  "networks": "55-64-64-r tanh Adam baseline and SiLU Adam+LBFGS; seeds1202521/1202522;20s each;1000Adam steps;1600LBFGS iterations max; best normalized coefficient validation;8 stale LBFGS blocks",
+  "symbolic": "Same generic rational variable projection as pilot, affine numerator in4 independent centered energies and50 raw derivatives; affine denominator only raw centered energies. Neural distillation and direct tomography comparator. Rounded max denominator4000. No use of pilot learned coefficients.",
+  "gates": "geometry reconstruction <1e-8 validation; compression <1e-8; report failures without changing tolerances; model and symbolic freezes before test labels",
+  "limitations": "Complete polarized ordered-pair target within local5band jets. Fixed band count and pair roles, no periodic integral or occupation sum. Four-direction polarization, not a finite-q check. No claim that low-rank latent outputs are individual named geometric tensors.",
+  "tests": "Fresh fixed seeds. Common derivative shift control is separately measured; no full/all47 recovery without evidence."
+}

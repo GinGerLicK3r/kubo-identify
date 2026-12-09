@@ -1,0 +1,17 @@
+\begin{frame}{Regression on a physics-inspired library}
+\formula{\widehat Y=\sum_j\beta_j\phi_j(\zz,\G),\qquad
+L=L_{\rm resp}+\lambda\lVert\bm\beta\rVert_2^2}
+Use the same two-band data. Scale the feature columns and solve ridge regression. Fix $\lambda=10^{-6}$ in advance. Change the basis to test which ingredients transfer.
+\par\medskip
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrr@{}}
+\toprule
+\textbf{Basis supplied to the fit}&\textbf{Weights}&\textbf{Test error}\\\midrule
+Four geometric objects with constant weights&4&7.37\%\\
+Direct random features of all seven inputs&128&14.40\%\\
+Linear and quadratic terms in the seven inputs&36&3.53\%\\
+Geometry multiplied by random spectral features&128&1.38\%\\
+Four prescribed blocks multiplied by $1/\Delta,1,\Delta$&12&\textbf{0.036\%}\\\bottomrule
+\end{tabularx}
+\aside{Reference gap. At 128 weights, separating energy from geometry helped. The 12-column model additionally received the physical inverse-gap law.}
+\talknote{08}
+\end{frame}

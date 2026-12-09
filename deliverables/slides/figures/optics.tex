@@ -1,0 +1,16 @@
+\begin{tikzpicture}
+\pgfplotsset{optical/.style={width=2.72cm,height=2.72cm,scale only axis,
+xmin=-1,xmax=1,ymin=-1,ymax=1,enlargelimits=false,
+xtick={-1,0,1},ytick={-1,0,1},tick label style={font=\scriptsize},label style={font=\scriptsize},
+xlabel={$k_x/\pi$},ylabel={$k_y/\pi$},title style={font=\small},axis line style={draw=Muted},
+point meta min=-5,point meta max=5,
+colormap={photons}{color(0cm)=(Teal!25!black);color(.35cm)=(Teal);color(.5cm)=(Paper);color(.70cm)=(Rust!60);color(1cm)=(Rust!65!black)}}}
+\begin{axis}[optical,name=left,title={Microscopic current}]
+\addplot[matrix plot*,mesh/cols=33,point meta=explicit] table[x=x,y=y,meta=direct]{data/optical.dat};
+\end{axis}
+\begin{axis}[optical,at={(left.east)},anchor=west,xshift=.43cm,ylabel={},yticklabels={},title={Sparse prediction},
+colorbar horizontal,colorbar style={at={(.5,-.48)},anchor=north,width=2.72cm,height=.13cm,
+xtick={-5,0,5},tick label style={font=\scriptsize},xlabel={}}]
+\addplot[matrix plot*,mesh/cols=33,point meta=explicit] table[x=x,y=y,meta=prediction]{data/optical.dat};
+\end{axis}
+\end{tikzpicture}

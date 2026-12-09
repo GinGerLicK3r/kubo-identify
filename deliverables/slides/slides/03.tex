@@ -1,0 +1,42 @@
+\begin{frame}{From the Kubo response to a geometric integrand}
+
+An electric field along \(y\) can drive a transverse current
+\(j_x=\sigma_{xy}E_y\). The Kubo formula gives this linear response
+as an integral over the Brillouin zone.
+
+\medskip
+\head{Example: intrinsic Hall conductivity in a clean 2D crystal}
+
+\formula{
+    \sigma_{xy}
+    = \int_{\mathrm{BZ}} \frac{d^2 k}{(2\pi)^2}\,
+      \underbrace{
+        -\frac{e^2}{\hbar}
+        \sum_n f\!\left(\varepsilon_n(\mathbf{k})\right)
+               \Omega^{(n)}_{xy}(\mathbf{k})
+      }_{\displaystyle \mathcal{I}_{xy}(\mathbf{k})}
+}
+
+\smallskip
+At each momentum, the band energy sets the occupation \(f\),
+and the Bloch eigenstate supplies the Berry curvature \(\Omega^{(n)}_{xy}\).
+
+\ruleline
+\head{What should the model learn for a more complicated response?}
+
+\formula{
+    \widehat{\mathcal{I}}(\mathbf{k})
+    = \sum_{r\in\mathcal A}
+      \underbrace{c_r\!\left(\mathbf z(\mathbf{k})\right)}
+                 _{\text{energy weight}}\,
+      \underbrace{G_r(\mathbf{k})}
+                 _{\text{geometric term}}
+}
+
+\smallskip
+We supply the symmetry-allowed terms \(G_r\) built from eigenstates:
+metric, curvature, their derivatives and products. From momentum-resolved
+Kubo labels, we learn which terms enter and how the energies weight them.
+
+\talknote{03}
+\end{frame}

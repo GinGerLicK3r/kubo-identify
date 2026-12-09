@@ -1,0 +1,16 @@
+{
+  "reason": "AllOMPselectorsfailed. Diagnosefitter without changing acquisition",
+  "frozen_selections": "ADAPTIVE_Q2_SAMPLING/compare-01/frozen.json",
+  "solver": "minimumL1 viaLP ofunitcolumnnormdesign, nonnegative split;2sectimeoutperfit; threshold1e-7 andOLSrefit",
+  "budgets": [
+    64,
+    96,
+    128,
+    192,
+    256
+  ],
+  "newtestseed": 1029901,
+  "samegates": true,
+  "labelaccounting": "recomputesexisting selectedlabels dueabsence ofcachedlabel export; no new acquisitioninformation; physicalrecomputations counted separately",
+  "cap": 450
+}

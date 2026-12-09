@@ -1,0 +1,16 @@
+\begin{frame}{How do we know a learned formula is right?}
+\head{Choose the right family of energy weights (a thermal response of flat-band systems)}
+\small
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}\toprule
+\textbf{Method (same geometric inputs)}&\textbf{Training systems}&\textbf{Test error}\\\midrule
+Polynomial weights, least squares&16&$0.560$\\
+Fermi occupation weights, least squares&16&$1.94\times10^{-8}$\\
+Symbolic expansion of the exact formula&0&$8.23\times10^{-9}$\\\bottomrule
+\end{tabularx}
+\normalsize
+\onslide<2->
+\ruleline
+\head{Check the formula against independent calculations}
+A symbolic expansion of the exact response reproduces the learned many-band formula with zero residual (76 grouped terms). Separately written code on nine new models agrees with every learned formula to $\sim10^{-15}$.
+\note{How do we know a learned formula is right? Two kinds of evidence. First, the family of energy weights matters: with the same geometric inputs, polynomial weights give large errors, while the physically correct Fermi weights reach the precision of the labels, matching a symbolic calculation that uses no training data at all. Second, independent checks: a symbolic expansion reproduces the learned many-band formula exactly, and separately written code on nine new models agrees with every learned formula to machine precision.}
+\end{frame}

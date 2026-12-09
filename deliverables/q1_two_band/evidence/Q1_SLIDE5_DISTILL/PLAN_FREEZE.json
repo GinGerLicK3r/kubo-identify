@@ -1,0 +1,18 @@
+{
+  "task": "Q1_SLIDE5_DISTILL",
+  "cap_seconds": 60,
+  "project_ceiling_unchanged": 3000,
+  "source": "Q1_GEOMETRY_NN_REFINE/refine-01 selected checkpoint",
+  "grammar": "Degree 0..2 numerators / 1 or each input to power 1..2; reject denominator zeros in train/validation range",
+  "selection": "Each coefficient: simplest candidate with <=0.5% network-validation fidelity, otherwise best fidelity; channel scale max(RMS,0.1)",
+  "pruning": [
+    0,
+    0.0001,
+    0.001,
+    0.01,
+    0.05
+  ],
+  "rounding": "Separate hypothesis: integer within .005",
+  "tests": "Fresh texture1203303; profile1203313..15; disjoint momentum1792:2304; freeze formula before Kubo labels",
+  "limitations": "Known benchmark answer exposed to researcher. Bounded grammar includes gap input already supplied to network; not unrestricted raw-energy discovery."
+}

@@ -1,0 +1,25 @@
+{
+  "command": [
+    "C:\\Users\\goose\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-B",
+    "scripts/run_q1_symbolic_compare.py"
+  ],
+  "cwd": "D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery",
+  "timeout_seconds": 30.0,
+  "task_id": "Q1_SYMBOLIC_COMPARE",
+  "task_limit_seconds": 35,
+  "project_limit_seconds": 1200.0,
+  "environment": {
+    "OMP_NUM_THREADS": "2",
+    "OMP_THREAD_LIMIT": "2",
+    "OPENBLAS_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "VECLIB_MAXIMUM_THREADS": "2",
+    "NUMEXPR_NUM_THREADS": "2",
+    "BLIS_NUM_THREADS": "2",
+    "PYTHONPATH": "D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\src",
+    "CUDA_VISIBLE_DEVICES": "",
+    "QGEOM_TASK_ID": "Q1_SYMBOLIC_COMPARE",
+    "QGEOM_ACCOUNTED_RUN": "cda1c28ebb14499eba7d8d032f3fec99"
+  }
+}

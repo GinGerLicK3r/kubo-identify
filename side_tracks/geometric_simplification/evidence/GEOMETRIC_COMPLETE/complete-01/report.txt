@@ -1,0 +1,85 @@
+{
+  "exact_linear_baseline": {
+    "method": "Exact linear change of supplied geometric basis, free parameters set to zero",
+    "complete": 48,
+    "cases": 48,
+    "total_seconds": 0.08327169972471893,
+    "mean_named_terms": 3.2291666666666665,
+    "limitation": "Completeness in the supplied linear span, not minimum expression size."
+  },
+  "multiband_scope": {
+    "groups": 39,
+    "groups_still_containing_explicit_traces": 22,
+    "interpretation": "39 is collection of energy coefficients, not a complete reduction into g/Omega/T."
+  },
+  "derivative_reduction": {
+    "status": "EXACT_REVERSE_LEIBNIZ_PARTIAL_REDUCTION",
+    "source": "workflow\\work\\GEOMETRIC_SIMPLIFY\\compare-01\\nonlinear\\optimal_contraction_search\\all_expressions.json",
+    "source_sha256": "6db7d8904f8d1651d84f3e3736c5a428a36f42c032dd3b707e521c13464b70b3",
+    "source_geometry_groups": 439,
+    "source_scalar_geometry_terms": 6065,
+    "output_geometry_groups": 443,
+    "output_scalar_geometry_terms": 5761,
+    "scalar_geometry_term_reduction": 304,
+    "exact_extractions": 260,
+    "Q_derivative_extractions": 160,
+    "J_derivative_extractions": 100,
+    "fully_named_geometry_groups": 185,
+    "groups_with_residual_covariant_edges": 258,
+    "groups_with_named_Q_or_J_derivatives": 41,
+    "exact_complete_expansion_identity": true,
+    "exact_compared_nonzero_formal_monomial_scalar_terms": 6065,
+    "assumptions": [
+      "Nondegenerate scalar band dipoles have opposite U(1) connection charges on reverse links.",
+      "The total connection charge of each complete pair/triangle cycle is zero; its covariant derivative is an ordinary derivative.",
+      "Leibniz rule is exact. Individual ordered covariant derivative words are never commuted."
+    ],
+    "limitations": [
+      "Same saved three-band regulated mixed-q response; equality is certified relative to that source.",
+      "Only exact reverse-Leibniz pair/triangle patterns with strict term-count reduction are extracted.",
+      "Q derivatives equal the corresponding derivatives of g-i Omega/2; J derivatives remain ordered dipole triangles, not T.",
+      "No integration by parts, new Kubo labels, T/torsion identity inference, or energy-kernel expansion is performed.",
+      "W and distinct energy jets are held as independent scalar atoms; further scalar identities can enable additional reductions.",
+      "This is deterministic exact collection, not a newly trained model or a proof of global minimality."
+    ],
+    "elapsed_seconds": 0.18634719995316118
+  },
+  "connection_reduction": {
+    "status": "EXACT_DERIVATIVE_AND_CONNECTION_PARTIAL_REDUCTION",
+    "source": "D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\workflow\\work\\GEOMETRIC_COMPLETE\\complete-01\\derivative_reduction\\all_expressions.json",
+    "source_sha256": "b5edf4adc908658bf354f0fed1b26e4bf91e9f0cd297c0834b5e4174b98521b9",
+    "definition_source": "tmp\\colleague-phu-phase5-3efde62\\src\\qgeom\\geometry\\multistate_invariants.py",
+    "definition_source_sha256": "0a064380212ebe1d3fc09a6efac8a4e9edc7734b577d6fca46b217af44f6d15e",
+    "source_geometry_groups": 443,
+    "output_geometry_groups": 443,
+    "source_fully_named_geometry_groups": 185,
+    "fully_named_geometry_groups": 321,
+    "groups_with_residual_covariant_edges": 122,
+    "newly_named_source_groups": 136,
+    "groups_containing_connection": 136,
+    "groups_containing_ordered_triangles": 87,
+    "groups_with_named_Q_or_J_derivatives": 41,
+    "exact_geometry_certificates": 443,
+    "exact_complete_regrouping": true,
+    "exact_compared_nonzero_formal_monomial_scalar_terms": 6065,
+    "proof_residuals": {
+      "Q_residual": "0",
+      "C_residual": "0",
+      "decomposition_residual": "0"
+    },
+    "dp_cache_states": 1870,
+    "input_factor_count": 1043,
+    "output_factor_count": 907,
+    "method": "classical exact Q/J/C dynamic programming; previously collected dQ/dJ remain atomic",
+    "optimality": "minimum factor count then residual-edge count for the remaining edges within supplied Q/J/C rules",
+    "limitations": [
+      "Equality is to the saved regulated three-band chart, not independent Kubo validation.",
+      "J and dJ are ordered triangles and their derivatives, not the symmetric T tensor.",
+      "Residual higher covariant derivative edges remain; no derivative commutation or IBP.",
+      "W energy factors remain opaque and all source scalar atoms are retained.",
+      "Qdip, dQdip and Cdip have minus signs and swapped bands relative to manuscript Q/C.",
+      "This pass adds supplied exact identities; it makes no ML advantage claim."
+    ],
+    "elapsed_seconds": 0.15577910002321005
+  }
+}

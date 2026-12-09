@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-12-09T00:19:12.402518+00:00",
+  "status": "PASS",
+  "scientific_execution_performed": false,
+  "checks": [
+    {
+      "name": "third_party_snapshot",
+      "passed": true,
+      "details": {
+        "method": "Standalone standard-library static verifier",
+        "result": "PASS: 16 exact snapshot files; 12 import-only runtime modules; closed static dependencies; canonical helpers unchanged."
+      }
+    },
+    {
+      "name": "side_tracks",
+      "passed": true,
+      "details": {
+        "implementation_hashes": 99,
+        "wrapper_mappings": 99,
+        "evidence_hashes": 71,
+        "evidence_bytes": 1302165
+      }
+    },
+    {
+      "name": "q1_two_band_manifest",
+      "passed": true,
+      "details": {
+        "manifest": "deliverables/q1_two_band/MANIFEST_SHA256.json",
+        "files": 181,
+        "bytes": 7066038
+      }
+    },
+    {
+      "name": "multiband_q2_manifest",
+      "passed": true,
+      "details": {
+        "manifest": "deliverables/multiband_q2/MANIFEST_SHA256.json",
+        "files": 98,
+        "bytes": 126758636
+      }
+    },
+    {
+      "name": "report_manifest",
+      "passed": true,
+      "details": {
+        "manifest": "deliverables/report/manifest.json",
+        "files": 3,
+        "bytes": 243717
+      }
+    },
+    {
+      "name": "slides_manifest",
+      "passed": true,
+      "details": {
+        "manifest": "deliverables/slides/manifest.json",
+        "files": 98,
+        "bytes": 298429
+      }
+    },
+    {
+      "name": "python_syntax",
+      "passed": true,
+      "details": {
+        "parsed_files": 485,
+        "roots": [
+          "scripts",
+          "src",
+          "third_party/phu_phase5/runtime",
+          "side_tracks"
+        ],
+        "execution": "None"
+      }
+    },
+    {
+      "name": "markdown_links",
+      "passed": true,
+      "details": {
+        "markdown_files": 22,
+        "local_link_paths_checked": 243,
+        "scope": "Current README and new deliverable navigation; archived evidence Markdown excluded; URL destinations and section anchors not fetched"
+      }
+    },
+    {
+      "name": "active_script_dependencies",
+      "passed": true,
+      "details": {
+        "active_scripts_checked": 58,
+        "documented_local_dependencies": [],
+        "historical_wrappers_excluded": 99
+      }
+    },
+    {
+      "name": "environment_snapshot",
+      "passed": true,
+      "details": {
+        "python": {
+          "version": "3.13.1",
+          "implementation": "CPython",
+          "platform": "win32",
+          "machine": "AMD64"
+        },
+        "packages": {
+          "numpy": {
+            "version": "2.2.2",
+            "requires_python": ">=3.10"
+          },
+          "scipy": {
+            "version": "1.15.3",
+            "requires_python": ">=3.10"
+          },
+          "torch": {
+            "version": "2.7.0",
+            "requires_python": ">=3.9.0"
+          },
+          "matplotlib": {
+            "version": "3.10.1",
+            "requires_python": ">=3.10"
+          },
+          "sympy": {
+            "version": "1.14.0",
+            "requires_python": ">=3.9"
+          }
+        },
+        "scope": "Installed direct-dependency snapshot for the local Python313 interpreter; not a transitive or cross-platform lock and not proof of every historical run environment",
+        "current_environment_required_to_match": false
+      }
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,122 @@
+{
+  "models": [
+    {
+      "powers": [
+        [
+          -1,
+          1,
+          0
+        ]
+      ],
+      "weights": [
+        0.9999430516131735
+      ],
+      "complexity": 3,
+      "validation_fidelity": 0.0027436638302924016
+    },
+    {
+      "powers": [
+        [
+          -1,
+          0,
+          1
+        ]
+      ],
+      "weights": [
+        -1.0003544623564626
+      ],
+      "complexity": 3,
+      "validation_fidelity": 0.0014185670395479423
+    },
+    {
+      "powers": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "weights": [
+        -1.0005672583090317
+      ],
+      "complexity": 1,
+      "validation_fidelity": 0.0003281379619251565
+    },
+    {
+      "powers": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "weights": [
+        0.0
+      ],
+      "complexity": 0,
+      "validation_fidelity": 0.0010158539379157764
+    }
+  ],
+  "rounded_hypothesis": [
+    {
+      "powers": [
+        [
+          -1,
+          1,
+          0
+        ]
+      ],
+      "weights": [
+        1.0
+      ],
+      "complexity": 3,
+      "validation_fidelity": 0.0027436638302924016
+    },
+    {
+      "powers": [
+        [
+          -1,
+          0,
+          1
+        ]
+      ],
+      "weights": [
+        -1.0
+      ],
+      "complexity": 3,
+      "validation_fidelity": 0.0014185670395479423
+    },
+    {
+      "powers": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "weights": [
+        -1.0
+      ],
+      "complexity": 1,
+      "validation_fidelity": 0.0003281379619251565
+    },
+    {
+      "powers": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "weights": [
+        0.0
+      ],
+      "complexity": 0,
+      "validation_fidelity": 0.0010158539379157764
+    }
+  ],
+  "checkpoint_sha256": "14df9512ebdb9f933247729fbe52df651b066315ee342dcd6c2b2ea210c3ca7d",
+  "criterion": "Per channel simplest expression with <=0.5% validation network fidelity; scale=max(training channel RMS,0.1). Otherwise lowest fidelity error.",
+  "labels_used_for_fit": "Frozen network outputs only. No Kubo or analytical coefficients.",
+  "rounding": "Within 0.005 of an integer; hypothesis, not an exactness certificate."
+}

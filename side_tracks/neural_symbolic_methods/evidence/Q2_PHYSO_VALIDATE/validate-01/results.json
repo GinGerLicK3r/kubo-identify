@@ -1,0 +1,169 @@
+{
+  "frozen_sha256": "a4efc9121740ab5e5f5b071ee191e3e425b8350be322b02530a251014d8d4b5b",
+  "results": [
+    {
+      "kind": "hessian",
+      "representative": 4,
+      "members": [
+        [
+          4,
+          1.0
+        ]
+      ],
+      "group": 0,
+      "expression_normalized": "-0.943188869359418/(-zgamma + znu)",
+      "scale": 0.0441763765670446,
+      "validation_rel": 8.886555433605973e-16,
+      "train_rel": 6.184450497139984e-16,
+      "seconds": 9.02696659998037,
+      "epochs": 14,
+      "pareto_size": 3,
+      "gap_only_rel": 1.2271250693469651e-15,
+      "shift_only_rel": 1.2744480851180457e-15,
+      "combined_rel": 1.2054691324975044e-15,
+      "shift_prediction_change_rel": 8.801274954127281e-16,
+      "independent_label_shift_rel": 1.826709231617765e-15,
+      "selected_contribution_new_geometry_rel": 1.2038117657987333e-15,
+      "coefficient_group_closure_rel": 0.0,
+      "rounded_physical_formula": "1/(24*(zgamma - znu))",
+      "rounded_combined_rel": 1.0129807407473234e-15,
+      "geometric_object": "\u03a9^{\u03bd\u03b3}_{jk}",
+      "member_objects": [
+        {
+          "object": "\u03a9^{\u03bd\u03b3}_{jk}",
+          "relative_factor": 1.0
+        }
+      ]
+    },
+    {
+      "kind": "slope",
+      "representative": 3,
+      "members": [
+        [
+          3,
+          1.0
+        ],
+        [
+          11,
+          -0.25000000000000006
+        ]
+      ],
+      "group": 1,
+      "expression_normalized": "0.943188869359418/(zgamma - 1.0*znu)",
+      "scale": 0.1767055062681784,
+      "validation_rel": 8.006970418261024e-16,
+      "train_rel": 7.574984250220956e-16,
+      "seconds": 18.131073600030504,
+      "epochs": 27,
+      "pareto_size": 4,
+      "gap_only_rel": 1.4785631347060412e-15,
+      "shift_only_rel": 1.2690981940381494e-15,
+      "combined_rel": 1.4717585207654388e-15,
+      "shift_prediction_change_rel": 8.801274954127281e-16,
+      "independent_label_shift_rel": 2.699821304188118e-15,
+      "selected_contribution_new_geometry_rel": 1.4158472620746506e-15,
+      "coefficient_group_closure_rel": 4.69825635394608e-16,
+      "rounded_physical_formula": "1/(6*(zgamma - znu))",
+      "rounded_combined_rel": 1.43914147852351e-15,
+      "geometric_object": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]",
+      "member_objects": [
+        {
+          "object": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]",
+          "relative_factor": 1.0
+        },
+        {
+          "object": "\u2202_k\u03a9^{\u03bd\u03b3}_{ij}",
+          "relative_factor": -0.25000000000000006
+        }
+      ]
+    },
+    {
+      "kind": "base",
+      "representative": 523,
+      "members": [
+        [
+          523,
+          1.0
+        ]
+      ],
+      "group": 2,
+      "expression_normalized": "0.450409207838501*z4/(znu*(-zgamma/znu + 1.05649071191052)) + 0.187219804319736",
+      "scale": 1.1168302217660233,
+      "validation_rel": 0.11867158281773996,
+      "train_rel": 0.09813885336027321,
+      "seconds": 270.08719270001166,
+      "epochs": 239,
+      "pareto_size": 8,
+      "gap_only_rel": 0.04121336536947527,
+      "shift_only_rel": 0.11867158281773985,
+      "combined_rel": 0.04121336536947526,
+      "shift_prediction_change_rel": 7.6977131153193755e-16,
+      "independent_label_shift_rel": 8.756713522439561e-16,
+      "selected_contribution_new_geometry_rel": 0.04121336536947525,
+      "coefficient_group_closure_rel": 0.0,
+      "geometric_object": "spectator=4: Re[Tr[e^{\u03bd\u03bc}_h e^{\u03bc\u03b3}_i \u2202_k e^{\u03b3\u03bd}_j]]",
+      "member_objects": [
+        {
+          "object": "spectator=4: Re[Tr[e^{\u03bd\u03bc}_h e^{\u03bc\u03b3}_i \u2202_k e^{\u03b3\u03bd}_j]]",
+          "relative_factor": 1.0
+        }
+      ]
+    },
+    {
+      "kind": "base",
+      "representative": 261,
+      "members": [
+        [
+          261,
+          1.0
+        ]
+      ],
+      "group": 3,
+      "expression_normalized": "zgamma*(-0.40445191417819/(zgamma - znu) - 0.640181983603634/z4)",
+      "scale": 1.0742348158889579,
+      "validation_rel": 0.05801505764809877,
+      "train_rel": 0.07187306306178967,
+      "seconds": 270.6923151999945,
+      "epochs": 211,
+      "pareto_size": 5,
+      "gap_only_rel": 0.02758833272229879,
+      "shift_only_rel": 0.05801505764809884,
+      "combined_rel": 0.0275883327222988,
+      "shift_prediction_change_rel": 8.511355935422035e-16,
+      "independent_label_shift_rel": 1.012195120132669e-15,
+      "selected_contribution_new_geometry_rel": 0.027588332722298808,
+      "coefficient_group_closure_rel": 0.0,
+      "geometric_object": "spectator=3: Re[\u2202_iTr[e^{\u03bd\u03b3}_j e^{\u03b3\u03bc}_h e^{\u03bc\u03bd}_k]]",
+      "member_objects": [
+        {
+          "object": "spectator=3: Re[\u2202_iTr[e^{\u03bd\u03b3}_j e^{\u03b3\u03bc}_h e^{\u03bc\u03bd}_k]]",
+          "relative_factor": 1.0
+        }
+      ]
+    }
+  ],
+  "scope": "four selected coefficient groups, not full response or all47; no held-out refitting",
+  "geometry_tomography": [
+    {
+      "kind": "hessian",
+      "rank": 6,
+      "active": 1,
+      "groups": 1,
+      "heldout_reconstruction_rel": 5.8432535321673865e-15
+    },
+    {
+      "kind": "slope",
+      "rank": 18,
+      "active": 2,
+      "groups": 1,
+      "heldout_reconstruction_rel": 4.724122249037058e-15
+    },
+    {
+      "kind": "base",
+      "rank": 577,
+      "active": 248,
+      "groups": 71,
+      "heldout_reconstruction_rel": 1.5968568931092738e-15
+    }
+  ]
+}

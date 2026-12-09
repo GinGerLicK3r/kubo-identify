@@ -1,0 +1,468 @@
+{
+  "two_band": {
+    "status": "THREE_ML_PILOTS_EVALUATED",
+    "training": {
+      "transformer": {
+        "training_seconds": 1.4101766999810934,
+        "optimizer_steps": 120,
+        "initial_loss": 0.5692460536956787,
+        "final_loss": 0.4444613456726074,
+        "loss": "binary inverse-expansion imitation",
+        "maximum_optimizer_steps": 120,
+        "wall_cap_seconds": 8.0,
+        "seed": 31011,
+        "architecture": "28 semantic scalar tokens; width16; 2 heads; 1 self-attention layer",
+        "parameters": 2721,
+        "checkpoint_sha256": "2eaa04ba063b32b98723f272e22164c7d7c41a946ce1ff85134c11ab6d442c0a"
+      },
+      "contrastive": {
+        "training_seconds": 0.26125039998441935,
+        "optimizer_steps": 160,
+        "initial_loss": 1.5926663875579834,
+        "final_loss": 0.1438574492931366,
+        "temperature": 0.2,
+        "loss": "multi-positive within-state InfoNCE over normalized state/action embeddings",
+        "maximum_optimizer_steps": 160,
+        "wall_cap_seconds": 8.0,
+        "seed": 31012,
+        "architecture": "separate 9-32-16 state and 19-32-16 action encoders; normalized similarity",
+        "parameters": 2016,
+        "checkpoint_sha256": "32205ae3d102a76f91371fe82af4f3fea6ecd37fe23f6687bfe625c4c8605867"
+      },
+      "reinforce": {
+        "training_seconds": 0.5248562999768183,
+        "optimizer_steps": 24,
+        "sampled_episodes": 192,
+        "transitions": 904,
+        "skipped_for_split": 0,
+        "distinct_trained_raw_states": 472,
+        "loss": "REINFORCE with sampled categorical legal actions",
+        "reward": "3*raw_terms+named_terms decrease minus 0.05 per move",
+        "discount": 0.95,
+        "entropy_coefficient": 0.01,
+        "baseline": "exponential moving return mean",
+        "mean_episode_return": 3.686458333333333,
+        "initial_loss": 1.1783316135406494,
+        "final_loss": 3.352693796157837,
+        "maximum_episodes": 192,
+        "maximum_moves_per_episode": 6,
+        "wall_cap_seconds": 8.0,
+        "seed": 31013,
+        "architecture": "28-32-16-1 tanh policy; sampled REINFORCE training",
+        "parameters": 1473,
+        "checkpoint_sha256": "01c5d83806ec6743a4eca39c9f1f500a25d4cf252f006ccefa1159cba505c69a"
+      }
+    },
+    "physical_Q1": {
+      "greedy": {
+        "finished": true,
+        "seconds": 0.00028309994377195835,
+        "candidates": 18,
+        "named_terms": 3,
+        "raw_terms": 0,
+        "formula": "-dx_gxy + gxx*(Delta_y - 2*Ec_y)/Delta - gxy*(Delta_x - 2*Ec_x)/Delta",
+        "exact_equality": true,
+        "exact_residual": "0",
+        "fully_named_symbolically": true,
+        "symbolic_named_terms": 3,
+        "target_formula": "-dx_gxy - gxx*(-Delta_y + 2*Ec_y)/Delta + gxy*(-Delta_x + 2*Ec_x)/Delta",
+        "path": [
+          [
+            "dx_gxy",
+            -1.0
+          ],
+          [
+            "gxy",
+            1.0
+          ],
+          [
+            "gxx",
+            -2.0
+          ]
+        ]
+      },
+      "beam": {
+        "finished": true,
+        "seconds": 0.003249600064009428,
+        "candidates": 325,
+        "named_terms": 3,
+        "raw_terms": 0,
+        "formula": "-dx_gxy + gxx*(Delta_y - 2*Ec_y)/Delta - gxy*(Delta_x - 2*Ec_x)/Delta",
+        "exact_equality": true,
+        "exact_residual": "0",
+        "fully_named_symbolically": true,
+        "symbolic_named_terms": 3,
+        "target_formula": "-dx_gxy - gxx*(-Delta_y + 2*Ec_y)/Delta + gxy*(-Delta_x + 2*Ec_x)/Delta",
+        "path": [
+          [
+            "dx_gxy",
+            -1.0
+          ],
+          [
+            "gxy",
+            1.0
+          ],
+          [
+            "gxx",
+            -2.0
+          ]
+        ]
+      },
+      "transformer": {
+        "finished": true,
+        "seconds": 0.03829649998806417,
+        "candidates": 303,
+        "named_terms": 3,
+        "raw_terms": 0,
+        "formula": "-dx_gxy + gxx*(Delta_y - 2*Ec_y)/Delta - gxy*(Delta_x - 2*Ec_x)/Delta",
+        "exact_equality": true,
+        "exact_residual": "0",
+        "fully_named_symbolically": true,
+        "symbolic_named_terms": 3,
+        "target_formula": "-dx_gxy - gxx*(-Delta_y + 2*Ec_y)/Delta + gxy*(-Delta_x + 2*Ec_x)/Delta",
+        "path": [
+          [
+            "gxy",
+            1.0
+          ],
+          [
+            "gxx",
+            -2.0
+          ],
+          [
+            "dx_gxy",
+            -1.0
+          ]
+        ]
+      },
+      "contrastive": {
+        "finished": true,
+        "seconds": 0.021981800091452897,
+        "candidates": 331,
+        "named_terms": 3,
+        "raw_terms": 0,
+        "formula": "-dx_gxy + gxx*(Delta_y - 2*Ec_y)/Delta - gxy*(Delta_x - 2*Ec_x)/Delta",
+        "exact_equality": true,
+        "exact_residual": "0",
+        "fully_named_symbolically": true,
+        "symbolic_named_terms": 3,
+        "target_formula": "-dx_gxy - gxx*(-Delta_y + 2*Ec_y)/Delta + gxy*(-Delta_x + 2*Ec_x)/Delta",
+        "path": [
+          [
+            "dx_gxy",
+            -1.0
+          ],
+          [
+            "gxy",
+            1.0
+          ],
+          [
+            "gxx",
+            -2.0
+          ]
+        ]
+      },
+      "reinforce": {
+        "finished": true,
+        "seconds": 0.0169406000059098,
+        "candidates": 454,
+        "named_terms": 3,
+        "raw_terms": 0,
+        "formula": "-dx_gxy + gxx*(Delta_y - 2*Ec_y)/Delta - gxy*(Delta_x - 2*Ec_x)/Delta",
+        "exact_equality": true,
+        "exact_residual": "0",
+        "fully_named_symbolically": true,
+        "symbolic_named_terms": 3,
+        "target_formula": "-dx_gxy - gxx*(-Delta_y + 2*Ec_y)/Delta + gxy*(-Delta_x + 2*Ec_x)/Delta",
+        "path": [
+          [
+            "dx_gxy",
+            -1.0
+          ],
+          [
+            "gxx",
+            -2.0
+          ],
+          [
+            "gxy",
+            1.0
+          ]
+        ]
+      }
+    },
+    "synthetic_test": {
+      "greedy": {
+        "cases": 48,
+        "complete": 31,
+        "mean_named_terms_completed": 2.935483870967742,
+        "mean_final_cost": 4.479166666666667,
+        "total_inference_seconds": 0.011847000569105148,
+        "mean_candidates": 26.0,
+        "exact_certificates": 48
+      },
+      "beam": {
+        "cases": 48,
+        "complete": 36,
+        "mean_named_terms_completed": 2.9444444444444446,
+        "mean_final_cost": 4.3125,
+        "total_inference_seconds": 0.06958800018765032,
+        "mean_candidates": 161.5,
+        "exact_certificates": 48
+      },
+      "transformer": {
+        "cases": 48,
+        "complete": 35,
+        "mean_named_terms_completed": 3.0,
+        "mean_final_cost": 4.770833333333333,
+        "total_inference_seconds": 1.3569366002921015,
+        "mean_candidates": 277.2916666666667,
+        "exact_certificates": 48,
+        "training_plus_test_seconds": 2.767113300273195
+      },
+      "contrastive": {
+        "cases": 48,
+        "complete": 37,
+        "mean_named_terms_completed": 2.945945945945946,
+        "mean_final_cost": 4.5,
+        "total_inference_seconds": 0.7136340998113155,
+        "mean_candidates": 224.72916666666666,
+        "exact_certificates": 48,
+        "training_plus_test_seconds": 0.9748844997957349
+      },
+      "reinforce": {
+        "cases": 48,
+        "complete": 12,
+        "mean_named_terms_completed": 3.0,
+        "mean_final_cost": 8.958333333333334,
+        "total_inference_seconds": 0.5974207998951897,
+        "mean_candidates": 329.9583333333333,
+        "exact_certificates": 48,
+        "training_plus_test_seconds": 1.122277099872008
+      }
+    },
+    "split": "same saved 48 raw vectors, disjoint from regenerated training; Q1 excluded",
+    "model_freeze_before_tests": true,
+    "definitions": {
+      "gxx": "a*b",
+      "gxy": "a*d/2 + b*c/2",
+      "Omega_over_i": "a*d - b*c",
+      "dx_gxy": "A*d/2 + B*c/2 + C*b/2 + D*a/2",
+      "dx_Omega_over_i": "A*d - B*c - C*b + D*a",
+      "ReQ3_y_xx": "A*d/2 + B*c/2",
+      "ReQ3_x_xy": "C*b/2 + D*a/2",
+      "antiQ3_y_xx": "A*d - B*c",
+      "antiQ3_x_xy": "-C*b + D*a"
+    },
+    "limitations": [
+      "Tiny pilots, not reproductions of published transformer, contrastive or RL systems.",
+      "All methods rank the same supplied monotone identities; no new physics identities are learned.",
+      "Transformer/contrastive use inverse-expansion supervision; REINFORCE uses sampled actions and cost rewards.",
+      "All learned rankers use the same width8 beam at evaluation; REINFORCE training uses sampled trajectories.",
+      "48 saved test vectors were historically exposed; no new prospective test or hyperparameter selection.",
+      "Three-object generators can simplify to fewer objects; no complexity-extrapolation claim.",
+      "Q1 was known beforehand but excluded from training. Exact replay proves representation equality, not discovery novelty.",
+      "Training caps are checked between updates/episodes; one in-flight operation can slightly exceed the cap.",
+      "No multiband or nonlinear transfer is established by this two-band benchmark."
+    ],
+    "elapsed_seconds": 5.4570888000307605
+  },
+  "nonlinear_graph": {
+    "status": "THREE_SMALL_ML_POLICIES_EVALUATED_WITH_EXACT_REWRITE_CHECKS",
+    "training_states": 500,
+    "training_max_edges": 8,
+    "training_source_sha256": "b9c5b8b16ca3349e1fff15a8e7730d3e22b2c515cb7c8576cc44f0e0e1a13c0c",
+    "heldout_source_sha256": "e13fe2aa65ef5f73b85151e0ed7d163956f8398738f00e5b82f92d6b3f90f54d",
+    "all_models_frozen_before_physical_chart_evaluation": true,
+    "physical_expressions_used_for_training": false,
+    "methods": {
+      "transformer": {
+        "architecture": "11 scalar tokens (6 edge counts + 5 action indicators), width16, 1 layer, 2 heads",
+        "objective": "Supervised regression to exact-DP negative remaining factor cost",
+        "updates": 150,
+        "batch_size": 96,
+        "seed": 6121,
+        "last_training_loss": 0.013084503822028637,
+        "training_seconds": 0.45406400004867464,
+        "checkpoint": "D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\workflow\\work\\GEOMETRIC_ML_VARIANTS\\variants-01\\nonlinear_graph\\transformer\\checkpoint.pt",
+        "synthetic_heldout": {
+          "cases": 32,
+          "optimal_count": 32,
+          "total_factor_cost": 207,
+          "exact_DP_total_factor_cost": 207,
+          "maximum_factor_regret": 0
+        },
+        "actual_nonlinear": {
+          "status": "EXACT_PARTIAL_GEOMETRIC_REDUCTION",
+          "source": "docs\\dc_qpair_chart\\q1_q2_reduced.csv",
+          "source_sha256": "6eae3948f4bf50647b3f4e2dc8ea6ad42ae82eb6d9e7192d0ddc30be149f1762",
+          "source_rows": 6065,
+          "source_displayed_geometry_groups": 439,
+          "output_geometry_groups": 439,
+          "fully_named_geometry_groups": 144,
+          "metric_curvature_only_groups": 68,
+          "groups_containing_ordered_triangles": 76,
+          "groups_with_residual_covariant_edges": 295,
+          "input_anchor_ratio_occurrences_across_rows": 14353,
+          "output_anchor_denominators": 0,
+          "source_factor_occurrences_across_rows": 23618,
+          "output_factors_across_distinct_source_geometries": 1081,
+          "output_factors_across_collected_geometry_groups": 1081,
+          "exact_unique_geometry_certificates": 439,
+          "exact_row_expansion_checks": 6065,
+          "exact_complete_regrouping": true,
+          "energy_blocks_collected_as_gap_derivatives": 2670,
+          "limitations": [
+            "This is the saved three-band regulated mixed q1 q2 chart, not arbitrary-band nonlinear conductivity.",
+            "Q_ij^{ab}=e_i^{ab}e_j^{ba}=g_ij^{ab}-i Omega_ij^{ab}/2 follows the saved chart convention.",
+            "J is the ordered dipole triangle and is not relabelled as the symmetric T tensor.",
+            "Residual covariant derivative edges remain explicit; no derivative commutation or integration by parts is used.",
+            "W Taylor coefficients are opaque scalar atoms; their rational/occupation expansion is not simplified here.",
+            "Exact certificates prove equivalence to the saved chart; they are not an independent derivation of the response.",
+            "The source anchor chart assumes nonzero anchor dipoles. The polynomial rewrite introduces no anchor denominators."
+          ],
+          "elapsed_seconds": 0.1846299999160692
+        }
+      },
+      "contrastive": {
+        "architecture": "State tower6\u219232\u219216; five learned action embeddings16; cosine similarity",
+        "objective": "Multi-positive state/action InfoNCE with exact-DP optimal actions as positives",
+        "updates": 150,
+        "temperature": 0.2,
+        "seed": 7213,
+        "last_training_loss": 0.00039389802259393036,
+        "training_seconds": 0.17684149998240173,
+        "scope": "Contrastive action selection, not a reproduction of published term-grouping encoders",
+        "checkpoint": "D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\workflow\\work\\GEOMETRIC_ML_VARIANTS\\variants-01\\nonlinear_graph\\contrastive\\checkpoint.pt",
+        "synthetic_heldout": {
+          "cases": 32,
+          "optimal_count": 32,
+          "total_factor_cost": 207,
+          "exact_DP_total_factor_cost": 207,
+          "maximum_factor_regret": 0
+        },
+        "actual_nonlinear": {
+          "status": "EXACT_PARTIAL_GEOMETRIC_REDUCTION",
+          "source": "docs\\dc_qpair_chart\\q1_q2_reduced.csv",
+          "source_sha256": "6eae3948f4bf50647b3f4e2dc8ea6ad42ae82eb6d9e7192d0ddc30be149f1762",
+          "source_rows": 6065,
+          "source_displayed_geometry_groups": 439,
+          "output_geometry_groups": 439,
+          "fully_named_geometry_groups": 144,
+          "metric_curvature_only_groups": 68,
+          "groups_containing_ordered_triangles": 76,
+          "groups_with_residual_covariant_edges": 295,
+          "input_anchor_ratio_occurrences_across_rows": 14353,
+          "output_anchor_denominators": 0,
+          "source_factor_occurrences_across_rows": 23618,
+          "output_factors_across_distinct_source_geometries": 1081,
+          "output_factors_across_collected_geometry_groups": 1081,
+          "exact_unique_geometry_certificates": 439,
+          "exact_row_expansion_checks": 6065,
+          "exact_complete_regrouping": true,
+          "energy_blocks_collected_as_gap_derivatives": 2670,
+          "limitations": [
+            "This is the saved three-band regulated mixed q1 q2 chart, not arbitrary-band nonlinear conductivity.",
+            "Q_ij^{ab}=e_i^{ab}e_j^{ba}=g_ij^{ab}-i Omega_ij^{ab}/2 follows the saved chart convention.",
+            "J is the ordered dipole triangle and is not relabelled as the symmetric T tensor.",
+            "Residual covariant derivative edges remain explicit; no derivative commutation or integration by parts is used.",
+            "W Taylor coefficients are opaque scalar atoms; their rational/occupation expansion is not simplified here.",
+            "Exact certificates prove equivalence to the saved chart; they are not an independent derivation of the response.",
+            "The source anchor chart assumes nonzero anchor dipoles. The polynomial rewrite introduces no anchor denominators."
+          ],
+          "elapsed_seconds": 0.1217347999336198
+        }
+      },
+      "reinforcement_learning": {
+        "architecture": "State6\u219232 shared trunk, five-action actor and scalar value critic",
+        "objective": "Monte Carlo policy gradient with learned critic; reward=negative final factor count",
+        "episodes": 400,
+        "seed": 8317,
+        "exact_DP_labels_used_for_training": false,
+        "mean_last50_episode_reward": -4.38,
+        "last_training_loss": 0.014150558970868587,
+        "training_seconds": 0.46143379993736744,
+        "checkpoint": "D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\workflow\\work\\GEOMETRIC_ML_VARIANTS\\variants-01\\nonlinear_graph\\reinforcement_learning\\checkpoint.pt",
+        "synthetic_heldout": {
+          "cases": 32,
+          "optimal_count": 32,
+          "total_factor_cost": 207,
+          "exact_DP_total_factor_cost": 207,
+          "maximum_factor_regret": 0
+        },
+        "actual_nonlinear": {
+          "status": "EXACT_PARTIAL_GEOMETRIC_REDUCTION",
+          "source": "docs\\dc_qpair_chart\\q1_q2_reduced.csv",
+          "source_sha256": "6eae3948f4bf50647b3f4e2dc8ea6ad42ae82eb6d9e7192d0ddc30be149f1762",
+          "source_rows": 6065,
+          "source_displayed_geometry_groups": 439,
+          "output_geometry_groups": 439,
+          "fully_named_geometry_groups": 144,
+          "metric_curvature_only_groups": 68,
+          "groups_containing_ordered_triangles": 76,
+          "groups_with_residual_covariant_edges": 295,
+          "input_anchor_ratio_occurrences_across_rows": 14353,
+          "output_anchor_denominators": 0,
+          "source_factor_occurrences_across_rows": 23618,
+          "output_factors_across_distinct_source_geometries": 1081,
+          "output_factors_across_collected_geometry_groups": 1081,
+          "exact_unique_geometry_certificates": 439,
+          "exact_row_expansion_checks": 6065,
+          "exact_complete_regrouping": true,
+          "energy_blocks_collected_as_gap_derivatives": 2670,
+          "limitations": [
+            "This is the saved three-band regulated mixed q1 q2 chart, not arbitrary-band nonlinear conductivity.",
+            "Q_ij^{ab}=e_i^{ab}e_j^{ba}=g_ij^{ab}-i Omega_ij^{ab}/2 follows the saved chart convention.",
+            "J is the ordered dipole triangle and is not relabelled as the symmetric T tensor.",
+            "Residual covariant derivative edges remain explicit; no derivative commutation or integration by parts is used.",
+            "W Taylor coefficients are opaque scalar atoms; their rational/occupation expansion is not simplified here.",
+            "Exact certificates prove equivalence to the saved chart; they are not an independent derivation of the response.",
+            "The source anchor chart assumes nonzero anchor dipoles. The polynomial rewrite introduces no anchor denominators."
+          ],
+          "elapsed_seconds": 0.12279139994643629
+        }
+      }
+    },
+    "existing_exact_DP_baseline": {
+      "status": "EXACT_PARTIAL_GEOMETRIC_REDUCTION",
+      "source": "docs\\dc_qpair_chart\\q1_q2_reduced.csv",
+      "source_sha256": "6eae3948f4bf50647b3f4e2dc8ea6ad42ae82eb6d9e7192d0ddc30be149f1762",
+      "source_rows": 6065,
+      "source_displayed_geometry_groups": 439,
+      "output_geometry_groups": 439,
+      "fully_named_geometry_groups": 144,
+      "metric_curvature_only_groups": 68,
+      "groups_containing_ordered_triangles": 76,
+      "groups_with_residual_covariant_edges": 295,
+      "input_anchor_ratio_occurrences_across_rows": 14353,
+      "output_anchor_denominators": 0,
+      "source_factor_occurrences_across_rows": 23618,
+      "output_factors_across_distinct_source_geometries": 1081,
+      "output_factors_across_collected_geometry_groups": 1081,
+      "exact_unique_geometry_certificates": 439,
+      "exact_row_expansion_checks": 6065,
+      "exact_complete_regrouping": true,
+      "energy_blocks_collected_as_gap_derivatives": 2670,
+      "limitations": [
+        "This is the saved three-band regulated mixed q1 q2 chart, not arbitrary-band nonlinear conductivity.",
+        "Q_ij^{ab}=e_i^{ab}e_j^{ba}=g_ij^{ab}-i Omega_ij^{ab}/2 follows the saved chart convention.",
+        "J is the ordered dipole triangle and is not relabelled as the symmetric T tensor.",
+        "Residual covariant derivative edges remain explicit; no derivative commutation or integration by parts is used.",
+        "W Taylor coefficients are opaque scalar atoms; their rational/occupation expansion is not simplified here.",
+        "Exact certificates prove equivalence to the saved chart; they are not an independent derivation of the response.",
+        "The source anchor chart assumes nonzero anchor dipoles. The polynomial rewrite introduces no anchor denominators."
+      ],
+      "elapsed_seconds": 0.12604739994276315
+    },
+    "limitations": [
+      "All three models choose among the same small supplied Q/J contraction rules.",
+      "This does not discover geometric identities, T/torsion definitions, energy weights, or a complete invariant basis.",
+      "Contrastive learning matches graph states with useful actions; arbitrary term-grouping embeddings are not evaluated.",
+      "The RL agent learns only contraction order and uses no exact-DP action labels during its updates.",
+      "Tensor placements are handled by the exact engine; learned features retain only directed band-edge counts.",
+      "A tiny exact-DP or triangle-first baseline can already solve this restricted cost objective.",
+      "Results cannot establish superiority over published large models or training-inclusive speedup."
+    ],
+    "elapsed_seconds": 1.6034918999066576
+  },
+  "scope": "Small transformer, contrastive, and policy-gradient experiments on supplied legal rewrite grammars; not reproductions at published scale. Geometric connection and derivative reductions remain separately certified classical passes."
+}

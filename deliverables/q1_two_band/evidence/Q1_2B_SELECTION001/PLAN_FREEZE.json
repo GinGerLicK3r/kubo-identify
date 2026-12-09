@@ -1,0 +1,81 @@
+{
+  "task_id": "Q1_2B_SELECTION001",
+  "frozen_utc": "2026-11-29T18:55:09.650227+00:00",
+  "config": {
+    "task_id": "Q1_2B_SELECTION001",
+    "grid_size": 128,
+    "train_momenta": 512,
+    "test_momenta": 1024,
+    "candidate_count": 24,
+    "test_count": 6,
+    "budgets": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "seeds": [
+      7111,
+      7177,
+      7253,
+      7331,
+      7411
+    ],
+    "pool_seed": 20261129,
+    "test_seed": 20261130,
+    "momentum_seed": 20261201,
+    "dopt_ridge": 0.01,
+    "spectrum": {
+      "id": "S3",
+      "scale": 1,
+      "tilt": [
+        0.16,
+        -0.14,
+        0.08
+      ]
+    },
+    "r_coefficients": [
+      1.8,
+      0.18,
+      0.14,
+      0.08
+    ],
+    "training": {
+      "steps": 600,
+      "batch_size": 64,
+      "learning_rate": 0.003
+    },
+    "architecture": "3 spectral inputs, 30 tanh units, four coefficient outputs and a fixed dot product with numerical projector geometry; 244 trainable parameters",
+    "selection": "Nested uniform random permutations per replicate versus one deterministic nested greedy design maximizing the mean pointwise log determinant across the training momenta. Only pooled candidate geometry and already known spectral inputs may be used at acquisition.",
+    "test_scope": "One common spectral profile, disjoint textures and disjoint crystal momenta; no previously exposed geometry or unseen-spectrum test.",
+    "outcomes": {
+      "response_error_pct": "Average per-test-Hamiltonian relative L2 response error, percent.",
+      "coefficient_error_pct": "Joint relative Frobenius error of four physical coefficient functions, percent, over held-out momenta.",
+      "secondary": "Per-coefficient errors, joint tilt weight error, per-test-texture response error, and per-seed paired differences.",
+      "aggregation": "Unweighted mean across five paired runs. Endpoint contrast is D-optimal minus random at eight Hamiltonians. Display variability, avoid a population-general significance claim."
+    },
+    "budget": {
+      "task_seconds": 48,
+      "project_seconds": 1200,
+      "workers": 1,
+      "threads": 2
+    }
+  },
+  "sha256": {
+    "configs/Q1_2B_SELECTION001.json": "68cf0c44bc1a58c1e01fd5edb3ec75ff0c71153eb4e5d6c2e1998ace46e21f4e",
+    "scripts/run_q1_selection.py": "f3cb93a8ed279bd269c6e45b7873f1db3a251718b3ca3939cfac598524213e49",
+    "scripts/run_framework_checks.py": "366ff09fdb126d9cbde468d3e55243371a50811b8d6962cbec6b8fa6aabc695f",
+    "scripts/run_support.py": "6b0cdb55c6ade50e50fed29e04165c0dd4c46e01e50e7e1c2c1befac0a0528ff",
+    "src/qgeom/benchmarks/q1_two_band/q1_selection_data.py": "f648e5ada5c43f7fad85ef3701bc7b6370818c82cf0e57af5e085ef5ae683f54",
+    "src/qgeom/benchmarks/q1_two_band/q1_selection_nn.py": "b60cea7e88947bcfdc928e2ae60ce79d98e4ebe4d43ec94b5b0e7ea9ba33f861",
+    "src/qgeom/benchmarks/q1_two_band/q1_geometry.py": "2c829a91879229f72381ee28aae485b0a6371c62b25ae33bb35983fe61ddbf61",
+    "src/qgeom/benchmarks/q1_two_band/q1_kernel.py": "32e22a850e563d36ee5daa16c49017099f89adb374120cddbebdee8501273539",
+    "src/qgeom/benchmarks/q1_two_band/q1_isospectral_model.py": "2d09cb6a02ae266fd43c9865a66ccf97e5540ee1a00712fa6f584aedf32ffc18",
+    "src/qgeom/core/domain.py": "ae08a35a53da3359614845234b4763232a105aae65a8d6141579ed4cd4308acd",
+    "src/qgeom/core/two_band.py": "9c3b419ab947d9ddfd8dea7c049c29c989b29302f1205bd796ee345fed01068e",
+    "src/qgeom/core/derivatives.py": "f6a87be951edae96a6c9dafb36d1387fa3c77a2f5869b8dd95855560f1eb60b2",
+    "src/qgeom/geometry/projectors.py": "2d711a35abeafc96153836a94b180887a71574bff2ce9568043176e1777efc6a"
+  },
+  "base_commit": "2f7377864251b9d910b95b0f843279eeb287816e",
+  "starting_project_seconds": 1150.6347791004064
+}

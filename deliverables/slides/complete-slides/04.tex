@@ -1,0 +1,35 @@
+\begin{frame}{Part I: Two-band benchmark}
+\small
+
+\head{Hamiltonian and Brillouin zone}
+\[
+H(\mathbf k)=d_0(\mathbf k)I
++a\,r(\mathbf k)\mathbf n(\mathbf k)\cdot\boldsymbol{\sigma},
+\qquad E_\pm=d_0\pm ar,\quad |\mathbf n|=1.
+\]
+$\mathbf n$ sets the eigenstates; $d_0$ and $ar$ set the energies.
+
+\medskip
+\head{Inputs at each momentum}
+\[
+\underbrace{\Delta=E_+-E_-,\qquad
+S_i=\partial_{k_i}(E_++E_-)}_{\text{energy features}}
+\qquad
+\underbrace{g_{xy},\ g_{xx},\
+\partial_xg_{xy},\ \partial_yg_{xx}}_{\text{quantum metric and its derivatives}}
+\]
+
+\medskip
+\head{Training label}
+$K_S\equiv(K_{xy}+K_{yx})/2=iq_xK_1+O(q_x^3)$. Thus $K_1=K^{(1)}_{S,x}/i$ is the real coefficient we fit directly from Kubo labels.
+
+\medskip
+\head{Known analytical expression to recover}\[
+\boxed{
+K_1=\frac{S_x}{\Delta}g_{xy}
+-\frac{S_y}{\Delta}g_{xx}
+-\partial_xg_{xy}
+}
+\]
+
+\end{frame}

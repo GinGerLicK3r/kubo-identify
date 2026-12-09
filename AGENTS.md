@@ -1,3 +1,17 @@
+## Final-deliverable organization and publication - 2026-12-08
+
+The user explicitly requested aligning this GitHub repository with the live
+Overleaf slides and final report, separating side tracks, and pushing necessary
+local work. See docs/DELIVERABLES_ORGANIZATION.md and deliverables/.
+This authorizes maintenance, scoped commits and an ordinary push of
+deliverables/final-report-2026-12-08, superseding older task-specific no-push
+instructions for this publication. Preserve main, colleague branches, all
+scientific review/exposure states, ledger values and immutable archived bytes.
+No new science or historical experiment replay is part of this task.
+Side-track implementations live under side_tracks/ with scripts/ compatibility
+loaders. Main Q1 and q2 dependencies/evidence are packaged explicitly. Read the
+current deliverable manifests and README before future organization changes.
+
 ## Authorized geometric/algebraic derivation - 2026-10-24
 
 Completed EXACT_DECOMPOSITION_PROVED_READY_FOR_REVIEW: 20 exact checks passed
@@ -887,3 +901,62 @@ and its immutable return. U1/U2/UI are exposed calibration models, never fresh
 final tests. No numerical rerun, next task, fitting, final-answer comparison,
 push or merge is authorized by unused budget. The separate QCNM gates remain
 closed and unchanged.
+
+
+## Authorized neural symbolic comparison ¡ª 2026-12-01
+
+User explicitly authorized 1,800 additional scientific seconds total, superseding
+the immediately preceding 200-second offer. Project ceiling is now 3,000 seconds;
+prior consumption and ledger are preserved. Compare official PhySO, Sym-Q and
+MOSAIC-SR availability and bounded recovery. PhySO pilot uses a 600-second task
+allocation; no budget transfer to another experiment is implied. See
+workflow/work/Q2_PHYSO_PILOT/PLAN_FREEZE.json and availability.json.
+This is a separate multiband q2 spectral pilot, not a redefinition of the
+canonical two-band program. Preserve all earlier results.
+
+
+## Geometric simplification pilot completed â€” 2026-12-01
+
+The user authorized staged two-band, multiband q2 and nonlinear geometric
+simplification, with three ML approaches. Read docs/GEOMETRIC_SIMPLIFICATION_RESULTS.txt
+and current_geometric_simplification. Four accounted tasks completed with exact
+representation checks. Small transformer, contrastive and policy-gradient
+models were actually trained; no advantage over strong classical methods was
+demonstrated on the physical cases. Preserve all incomplete synthetic results.
+Final nonlinear exports use manuscript Q/C signs and swapped band labels;
+prefer workflow/work/GEOMETRIC_EXPORT/export-01 over intermediate chart labels.
+The mixed sector still has 122 groups with individual derivative edges, and
+ordered triangles are not the symmetric T tensor. Do not claim a complete
+g/Omega/T reduction, new Kubo validation, or an ML-generated physics identity.
+The earlier sparse/coefficient studies and their pending review remain intact.
+
+
+## Geometry-aware network tuning completed -- 2026-12-02
+
+The user explicitly requested neural fine-tuning, deeper networks and improved
+training. Q1_GEOMETRY_NN_TUNE and Q1_GEOMETRY_NN_REFINE completed; read
+docs/GEOMETRY_NETWORK_TUNING.txt and current_geometry_network_tuning in state.
+Seven arms with two paired seeds were trained and continued based on validation
+progress. The validation-selected 2x32 SiLU model achieves 0.1428% response
+and 0.3181% energy-dependent coefficient error on fresh pointwise ID tests.
+Larger/deeper models did not consistently improve; lower/higher gap-scale
+response errors remain 4.0840%/1.2653%. This is numerical coefficient learning,
+not exact symbolic recovery or demonstrated sparse-regression superiority.
+All final test sets are now exposed. Preserve all checkpoints, sparse baseline,
+old failures and prior review states. No slides were changed.
+
+
+## Multiband q2 geometry-aware networks completed -- 2026-12-02
+
+User authorized a separate-chat goal under the unchanged3000-second ceiling.
+Q2_GEOMETRY_NN, Q2_GEOMETRY_NN_FULL and Q2_GEOMETRY_NN_VERIFY completed for review.
+Read docs/MULTIBAND_Q2_GEOMETRY_NETWORK.txt and current_q2_geometry_network.
+Full local conserved-minus-midpoint Hall q2 ordered-pair target includes all
+20 slopes and30 mixed Hessians for fixed5 bands:930 independent energy-free
+geometries,25 data-derived latent coefficient functions. Selected neural ID
+response/coefficient errors0.6822%/0.6473%; high pair-gap errors61.325%/90.787%.
+Rational distillation helps but exact neural symbolic recovery fails. Direct
+rational regression remains strongest. Fresh finite-q rediagonalization passes.
+Do not claim arbitrary conductivity, bandcount transfer or47-term recovery.
+All seeds are exposed. Preserve all checkpoints, failures and prior review
+states; no more tuning or next task is authorized. No slides or publication.

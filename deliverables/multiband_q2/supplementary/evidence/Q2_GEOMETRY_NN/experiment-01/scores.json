@@ -1,0 +1,342 @@
+{
+  "id": {
+    "tomography_new_geometry_rel": 3.739557441876598e-15,
+    "models": {
+      "baseline_tanh_1202421": {
+        "response_rel": 0.023956535837975086,
+        "coefficient_rel": 0.024749732535639994,
+        "geometry_scaled_coefficient_rel": 0.02467318916684017,
+        "worst_geometry_rel": 0.0411535975236581,
+        "worst_active_coefficient_rel": 0.037285013117764026,
+        "active_coefficients": 87,
+        "zero_coefficient_rms": 3.658336916698862e-16
+      },
+      "baseline_tanh_1202422": {
+        "response_rel": 0.030105653091241174,
+        "coefficient_rel": 0.030813165163504585,
+        "geometry_scaled_coefficient_rel": 0.030721325268872876,
+        "worst_geometry_rel": 0.04142767436019191,
+        "worst_active_coefficient_rel": 0.04137523324241001,
+        "active_coefficients": 87,
+        "zero_coefficient_rms": 3.663151347342897e-16
+      },
+      "improved_silu_1202421": {
+        "response_rel": 0.0009567154924653359,
+        "coefficient_rel": 0.001196081183552202,
+        "geometry_scaled_coefficient_rel": 0.001175188192209675,
+        "worst_geometry_rel": 0.0033546698191719514,
+        "worst_active_coefficient_rel": 0.0034106318305413513,
+        "active_coefficients": 87,
+        "zero_coefficient_rms": 3.651349773793057e-16
+      },
+      "improved_silu_1202422": {
+        "response_rel": 0.0009409468108463055,
+        "coefficient_rel": 0.0010958802874900015,
+        "geometry_scaled_coefficient_rel": 0.0010836996828515564,
+        "worst_geometry_rel": 0.00324716298666693,
+        "worst_active_coefficient_rel": 0.002698106013405337,
+        "active_coefficients": 87,
+        "zero_coefficient_rms": 3.6513819339881444e-16
+      },
+      "neural_distillation": {
+        "response_rel": 5.768109921416681e-05,
+        "coefficient_rel": 5.8506852305067904e-05,
+        "geometry_scaled_coefficient_rel": 5.849951648633027e-05,
+        "worst_geometry_rel": 8.47334675516077e-05,
+        "worst_active_coefficient_rel": 7.947311170539232e-05,
+        "active_coefficients": 87,
+        "zero_coefficient_rms": 3.6514711052950893e-16
+      },
+      "rounded_distillation": {
+        "response_rel": 0.00014540857099530673,
+        "coefficient_rel": 0.0001525943879878552,
+        "geometry_scaled_coefficient_rel": 0.00015712965438456993,
+        "worst_geometry_rel": 0.001057210932310526,
+        "worst_active_coefficient_rel": 0.00023689640719257052,
+        "active_coefficients": 87,
+        "zero_coefficient_rms": 8.246780193905347e-16
+      },
+      "direct_rational": {
+        "response_rel": 3.0982782168129217e-15,
+        "coefficient_rel": 3.2459356664063272e-15,
+        "geometry_scaled_coefficient_rel": 3.191112033185384e-15,
+        "worst_geometry_rel": 8.103256096495433e-14,
+        "worst_active_coefficient_rel": 2.0673777219063717e-14,
+        "active_coefficients": 87,
+        "zero_coefficient_rms": 3.651466009936411e-16
+      }
+    }
+  },
+  "gap0_low": {
+    "tomography_new_geometry_rel": 3.87878102727391e-15,
+    "models": {
+      "baseline_tanh_1202421": {
+        "response_rel": 0.4453032425894597,
+        "coefficient_rel": 0.45245915761197103,
+        "geometry_scaled_coefficient_rel": 0.45179384107667786,
+        "worst_geometry_rel": 0.5498674609119688,
+        "worst_active_coefficient_rel": 0.5580377294352011,
+        "active_coefficients": 87,
+        "zero_coefficient_rms": 2.385419151587938e-15
+      },
+      "baseline_tanh_1202422": {
+        "response_rel": 0.39323215280317986,
+        "coefficient_rel": 0.40047263518714443,
+        "geometry_scaled_coefficient_rel": 0.4007589311352047,
+        "worst_geometry_rel": 0.523752623616915,
+        "worst_active_coefficient_rel": 0.5453405004500548,
+        "active_coefficients": 87,
+        "zero_coefficient_rms": 2.3103893207586308e-15
+      },
+      "improved_silu_1202421": {
+        "response_rel": 0.19919869425679781,
+        "coefficient_rel": 0.20598714823480047,
+        "geometry_scaled_coefficient_rel": 0.20612280107190048,
+        "worst_geometry_rel": 0.3161914416005208,
+        "worst_active_coefficient_rel": 0.3352392170461174,
+        "active_coefficients": 87,
+        "zero_coefficient_rms": 2.094069559001878e-15
+      },
+      "improved_silu_1202422": {
+        "response_rel": 0.18453272298612067,
+        "coefficient_rel": 0.1914404403083734,
+        "geometry_scaled_coefficient_rel": 0.19155096048230708,
+        "worst_geometry_rel": 0.30073879737284215,
+        "worst_active_coefficient_rel": 0.32505271500246546,
+        "active_coefficients": 87,
+        "zero_coefficient_rms": 2.0831377081454584e-15
+      },
+      "neural_distillation": {
+        "response_rel": 0.00029396922012872584,
+        "coefficient_rel": 0.0002949258143445624,
+        "geometry_scaled_coefficient_rel": 0.0002948218525147573,
+        "worst_geometry_rel": 0.0003290745112882788,
+        "worst_active_coefficient_rel": 0.00030953742373578135,
+        "active_coefficients": 87,
+        "zero_coefficient_rms": 2.003692717811539e-15
+      },
+      "rounded_distillation": {
+        "response_rel": 0.0006860017502539804,
+        "coefficient_rel": 0.0006686228700434804,
+        "geometry_scaled_coefficient_rel": 0.0006759979672308455,
+        "worst_geometry_rel": 0.001205201933493667,
+        "worst_active_coefficient_rel": 0.0008118345334751412,
+        "active_coefficients": 87,
+        "zero_coefficient_rms": 3.474996244507829e-15
+      },
+      "direct_rational": {
+        "response_rel": 3.780441964206762e-15,
+        "coefficient_rel": 5.206222630208351e-15,
+        "geometry_scaled_coefficient_rel": 5.094492257040525e-15,
+        "worst_geometry_rel": 6.132341496373428e-14,
+        "worst_active_coefficient_rel": 1.1256661994617956e-13,
+        "active_coefficients": 87,
+        "zero_coefficient_rms": 2.003701487892458e-15
+      }
+    }
+  },
+  "gap0_high": {
+    "tomography_new_geometry_rel": 3.623954863445781e-15,
+    "models": {
+      "baseline_tanh_1202421": {
+        "response_rel": 0.07976117006684336,
+        "coefficient_rel": 0.0851021613498608,
+        "geometry_scaled_coefficient_rel": 0.08325498186337535,
+        "worst_geometry_rel": 0.3056447738480493,
+        "worst_active_coefficient_rel": 0.40211659390250676,
+        "active_coefficients": 87,
+        "zero_coefficient_rms": 1.7892756219585623e-16
+      },
+      "baseline_tanh_1202422": {
+        "response_rel": 0.17540793617146247,
+        "coefficient_rel": 0.1851384821538225,
+        "geometry_scaled_coefficient_rel": 0.1800997176720796,
+        "worst_geometry_rel": 0.6822190850532748,
+        "worst_active_coefficient_rel": 0.8682798852978593,
+        "active_coefficients": 87,
+        "zero_coefficient_rms": 1.9045282619476968e-16
+      },
+      "improved_silu_1202421": {
+        "response_rel": 0.10025928130118955,
+        "coefficient_rel": 0.14586836895283906,
+        "geometry_scaled_coefficient_rel": 0.13774609367360532,
+        "worst_geometry_rel": 0.8417588659557704,
+        "worst_active_coefficient_rel": 0.9662008557074959,
+        "active_coefficients": 87,
+        "zero_coefficient_rms": 1.8204909778782557e-16
+      },
+      "improved_silu_1202422": {
+        "response_rel": 0.032783012106359005,
+        "coefficient_rel": 0.02970371549272157,
+        "geometry_scaled_coefficient_rel": 0.03673669102266117,
+        "worst_geometry_rel": 0.4444248347403551,
+        "worst_active_coefficient_rel": 0.48473031331957767,
+        "active_coefficients": 87,
+        "zero_coefficient_rms": 1.7663616986712695e-16
+      },
+      "neural_distillation": {
+        "response_rel": 5.43966189213544e-05,
+        "coefficient_rel": 5.5464428663981986e-05,
+        "geometry_scaled_coefficient_rel": 5.4726143105545315e-05,
+        "worst_geometry_rel": 0.00014839311655360759,
+        "worst_active_coefficient_rel": 0.0001862833489867251,
+        "active_coefficients": 87,
+        "zero_coefficient_rms": 1.7583975116534015e-16
+      },
+      "rounded_distillation": {
+        "response_rel": 6.104854980775488e-05,
+        "coefficient_rel": 8.532402625371922e-05,
+        "geometry_scaled_coefficient_rel": 8.331307052780604e-05,
+        "worst_geometry_rel": 0.0008101394364227744,
+        "worst_active_coefficient_rel": 0.00037795906774233646,
+        "active_coefficients": 87,
+        "zero_coefficient_rms": 4.023739286158565e-16
+      },
+      "direct_rational": {
+        "response_rel": 2.8416959296743104e-15,
+        "coefficient_rel": 3.082635286638361e-15,
+        "geometry_scaled_coefficient_rel": 2.9523028987680065e-15,
+        "worst_geometry_rel": 1.352455657442152e-13,
+        "worst_active_coefficient_rel": 2.585986967879866e-14,
+        "active_coefficients": 87,
+        "zero_coefficient_rms": 1.7584008081826883e-16
+      }
+    }
+  },
+  "spectator_high": {
+    "tomography_new_geometry_rel": 3.817430139255436e-15,
+    "models": {
+      "baseline_tanh_1202421": {
+        "response_rel": 0.1598255761439179,
+        "coefficient_rel": 0.17112660767143004,
+        "geometry_scaled_coefficient_rel": 0.16955278159658754,
+        "worst_geometry_rel": 0.3072333454245931,
+        "worst_active_coefficient_rel": 0.39439322681464944,
+        "active_coefficients": 87,
+        "zero_coefficient_rms": 7.878593548156293e-16
+      },
+      "baseline_tanh_1202422": {
+        "response_rel": 0.14600395788483603,
+        "coefficient_rel": 0.1521098067107516,
+        "geometry_scaled_coefficient_rel": 0.15141993181597757,
+        "worst_geometry_rel": 0.31347250159659656,
+        "worst_active_coefficient_rel": 0.37334899671859095,
+        "active_coefficients": 87,
+        "zero_coefficient_rms": 7.801445268420322e-16
+      },
+      "improved_silu_1202421": {
+        "response_rel": 0.012633016109478945,
+        "coefficient_rel": 0.012870932365565106,
+        "geometry_scaled_coefficient_rel": 0.012915857632360157,
+        "worst_geometry_rel": 0.04576348885349376,
+        "worst_active_coefficient_rel": 0.0474345512904701,
+        "active_coefficients": 87,
+        "zero_coefficient_rms": 7.482596437065706e-16
+      },
+      "improved_silu_1202422": {
+        "response_rel": 0.009506444811616853,
+        "coefficient_rel": 0.011388060977360798,
+        "geometry_scaled_coefficient_rel": 0.011237331635646516,
+        "worst_geometry_rel": 0.04128251571693232,
+        "worst_active_coefficient_rel": 0.047434752662338577,
+        "active_coefficients": 87,
+        "zero_coefficient_rms": 7.482013943875511e-16
+      },
+      "neural_distillation": {
+        "response_rel": 0.00034974311461015125,
+        "coefficient_rel": 0.00035591159852213657,
+        "geometry_scaled_coefficient_rel": 0.0003552978271320569,
+        "worst_geometry_rel": 0.0005065632891348623,
+        "worst_active_coefficient_rel": 0.0004665023877749754,
+        "active_coefficients": 87,
+        "zero_coefficient_rms": 7.486338585647093e-16
+      },
+      "rounded_distillation": {
+        "response_rel": 0.0006282370583844606,
+        "coefficient_rel": 0.000616668834527357,
+        "geometry_scaled_coefficient_rel": 0.000621369616026202,
+        "worst_geometry_rel": 0.0016200335150698126,
+        "worst_active_coefficient_rel": 0.0008467793782509427,
+        "active_coefficients": 87,
+        "zero_coefficient_rms": 1.7763391537037303e-15
+      },
+      "direct_rational": {
+        "response_rel": 3.106187651332029e-15,
+        "coefficient_rel": 3.07943744942325e-15,
+        "geometry_scaled_coefficient_rel": 3.0598680967538166e-15,
+        "worst_geometry_rel": 8.263455315960528e-14,
+        "worst_active_coefficient_rel": 3.45080451796431e-14,
+        "active_coefficients": 87,
+        "zero_coefficient_rms": 7.486122594255292e-16
+      }
+    }
+  },
+  "mixed": {
+    "tomography_new_geometry_rel": 3.689587188265579e-15,
+    "models": {
+      "baseline_tanh_1202421": {
+        "response_rel": 0.6889639608824472,
+        "coefficient_rel": 0.694233795015496,
+        "geometry_scaled_coefficient_rel": 0.6933871441110078,
+        "worst_geometry_rel": 0.8329881908712429,
+        "worst_active_coefficient_rel": 0.8410374224630344,
+        "active_coefficients": 87,
+        "zero_coefficient_rms": 4.084852517444829e-15
+      },
+      "baseline_tanh_1202422": {
+        "response_rel": 0.6244297258613924,
+        "coefficient_rel": 0.6424866812516752,
+        "geometry_scaled_coefficient_rel": 0.6398176399433555,
+        "worst_geometry_rel": 1.2586385202012085,
+        "worst_active_coefficient_rel": 0.8286010517281472,
+        "active_coefficients": 87,
+        "zero_coefficient_rms": 3.88893888936609e-15
+      },
+      "improved_silu_1202421": {
+        "response_rel": 0.29934467968312267,
+        "coefficient_rel": 0.3126406453456363,
+        "geometry_scaled_coefficient_rel": 0.31055082020949387,
+        "worst_geometry_rel": 0.7616996341721209,
+        "worst_active_coefficient_rel": 0.4414217015847855,
+        "active_coefficients": 87,
+        "zero_coefficient_rms": 3.146500388464291e-15
+      },
+      "improved_silu_1202422": {
+        "response_rel": 0.27127619210334103,
+        "coefficient_rel": 0.28863935951460484,
+        "geometry_scaled_coefficient_rel": 0.2861002645941478,
+        "worst_geometry_rel": 0.8803302013915864,
+        "worst_active_coefficient_rel": 0.6140477807783461,
+        "active_coefficients": 87,
+        "zero_coefficient_rms": 3.103909926679378e-15
+      },
+      "neural_distillation": {
+        "response_rel": 0.0007189702283611844,
+        "coefficient_rel": 0.0007217575378302033,
+        "geometry_scaled_coefficient_rel": 0.0007213074805120818,
+        "worst_geometry_rel": 0.0008021627852229457,
+        "worst_active_coefficient_rel": 0.000763852267738587,
+        "active_coefficients": 87,
+        "zero_coefficient_rms": 2.903700986227778e-15
+      },
+      "rounded_distillation": {
+        "response_rel": 0.0017135568587221296,
+        "coefficient_rel": 0.001702398622761359,
+        "geometry_scaled_coefficient_rel": 0.0017096058345206543,
+        "worst_geometry_rel": 0.0026783088585075653,
+        "worst_active_coefficient_rel": 0.0018850354353301916,
+        "active_coefficients": 87,
+        "zero_coefficient_rms": 5.092147531097724e-15
+      },
+      "direct_rational": {
+        "response_rel": 1.3227259768610135e-14,
+        "coefficient_rel": 1.3090074838320048e-14,
+        "geometry_scaled_coefficient_rel": 1.3097531101614204e-14,
+        "worst_geometry_rel": 5.234099049939959e-14,
+        "worst_active_coefficient_rel": 1.71235906208186e-13,
+        "active_coefficients": 87,
+        "zero_coefficient_rms": 2.9036781427417936e-15
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+\begin{frame}{Sparse selection of one term out of 135}
+\begin{columns}[c,onlytextwidth]
+\column{.535\linewidth}\centering\input{figures/optics}\par
+{\scriptsize Local current map: exact calculation against the sparse formula.}
+\column{.45\linewidth}
+\head{A second test: crystals driven by circular light}
+Fit 135 candidate products to the local current by least squares.
+\smallskip\par
+\onslide<2->\textbf{Selection.} Drop small weights and refit. On two validation crystals, keep the sparsest support within tolerance of the best error.
+\par\smallskip
+\onslide<3->\head{Selected term}
+\formula{J_4=vS^2(g_{xx}+g_{yy})\,\Omega_{xy}}
+\end{columns}
+\aside{$S$: supplied resonance factor, $v=\partial_x\Delta$. 6 training, 4 unseen test crystals: error $<4\times10^{-13}\%$. Without geometric products: $109\%$.}
+\note{Next: can a learner select the right term from many? In a separate test, crystals are driven by circular light. We fit 135 candidate products by least squares, drop small weights, refit, and choose the sparsest support that keeps the best validation error. The fit selects one product of the metric and the Berry curvature, and predicts unseen crystals to roundoff. Removing the geometric products makes the error larger than the signal. This sets up our second part, where the library becomes much larger and the answer is unknown.}
+\end{frame}

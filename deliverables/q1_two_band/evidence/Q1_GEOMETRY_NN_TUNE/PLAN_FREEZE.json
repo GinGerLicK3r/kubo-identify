@@ -1,0 +1,30 @@
+{
+  "task_id": "Q1_GEOMETRY_NN_TUNE",
+  "user_authorization": "Fine-tune geometry-aware network; more layers and better ML techniques.",
+  "scope": "Canonical reduced two-band Q1 coefficient network; preserve sparse baseline and all old models.",
+  "project_ceiling_unchanged": 3000,
+  "starting_cumulative_seconds": 2701.6192081008176,
+  "seeds": [
+    1202101,
+    1202102
+  ],
+  "arms": [
+    "2x32tanh",
+    "4x19tanh",
+    "2x32SiLU",
+    "2x64tanh",
+    "residual32",
+    "2x32tomography",
+    "warm originalMLP"
+  ],
+  "training": "1000 Adam steps with cosine decay, gradient clipping, then at most80LBFGS iterations;10sec perfit; equaldata/optimizerbudget",
+  "selection": "Validation Kubo response only; all models frozen before fresh test labels or source coefficient scores.",
+  "test": "Eight fresh textures; disjoint momenta; in-domain and lower/higher gap-scale profiles; independent scalar tilts.",
+  "no_analytic_coefficient_teacher": true,
+  "no_inverse_gap_feature": true,
+  "source_hashes": {
+    "scripts\\tune_geometry_network.py": "06a5bb5474a1ea920788ef362e0b26fd1d2df56eb697a109c7ad550e71f04b77",
+    "scripts\\geometry_nn_tuning_data.py": "609a044545b258dc891589b5ff9c0e7acba6da6df4e045e8da652ac91d591a1a",
+    "scripts\\geometry_nn_tuning_models.py": "5e97f13ebdbf1ac6616a86250e51e2fd6db58624db143fdf0bff203a3104c4fe"
+  }
+}

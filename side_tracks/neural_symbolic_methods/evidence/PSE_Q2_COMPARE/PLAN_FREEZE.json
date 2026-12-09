@@ -1,0 +1,35 @@
+{
+  "methods": [
+    "official PSE GP + PSRN",
+    "generic affine numerator/affine denominator SVD baseline"
+  ],
+  "source_commit": "7105caba63e754150dd3b160443984456ec99cd7",
+  "source_modified": false,
+  "data": "existing four separated microscopic Q2 coefficient groups",
+  "inputs": "all five raw band energies, no gap features or true expressions",
+  "seeds": [
+    1050101,
+    1050201,
+    1050301
+  ],
+  "PSE_seconds_per_case": 15,
+  "layers": 2,
+  "slots": 6,
+  "threads": 2,
+  "operators": [
+    "Add",
+    "Mul",
+    "Sub",
+    "Div",
+    "Identity"
+  ],
+  "constants": true,
+  "drmask": false,
+  "validation": "existing80spectra selects candidate; training100spectra fits constants",
+  "fresh_test": "120 independent spectra, adjacent gaps2.8..4.5, shifts[-5,5] and+11; microscopic labels afterfreeze",
+  "rounding": "fractions denominator<=4096 retained only ifvalidation<1e-6 and no worse by>1e-9",
+  "scope": "4coefficientgroups, not full47",
+  "SymQ": "not evaluated withouttrainedpolicycheckpoint; no algorithm substitution",
+  "success": "fresh coefficient relativeL2 andshiftedrelativeL2 both<1e-6; reportprecision/structureseparately",
+  "budget_remaining_at_freeze": 548.4824972993392
+}

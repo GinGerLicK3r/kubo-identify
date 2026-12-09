@@ -1,0 +1,1201 @@
+{
+  "format_version": 1,
+  "organization_date": "2026-12-08",
+  "purpose": "Separate supplementary studies from final-report deliverables",
+  "scientific_execution_performed": false,
+  "preservation": "Implementation bytes and copied evidence are unchanged; scripts/ entry points are compatibility loaders. Workflow archives and scientific state are not relocated or modified.",
+  "scripts": [
+    {
+      "legacy_entry_point": "scripts/adaptive_kubo_sampling.py",
+      "implementation": "side_tracks/adaptive_sampling/scripts/adaptive_kubo_sampling.py",
+      "sha256": "70637cdaf58446fdc4d7768771381dedb21534c0c840891dc5639cdc1528229f",
+      "bytes": 8396,
+      "category": "adaptive_sampling"
+    },
+    {
+      "legacy_entry_point": "scripts/adaptive_q2_l1.py",
+      "implementation": "side_tracks/adaptive_sampling/scripts/adaptive_q2_l1.py",
+      "sha256": "a7895a6fc1affb091c3307dd10c6be3218bc535b35e170796c6851e188ab5b40",
+      "bytes": 618,
+      "category": "adaptive_sampling"
+    },
+    {
+      "legacy_entry_point": "scripts/adaptive_q2_sampling.py",
+      "implementation": "side_tracks/adaptive_sampling/scripts/adaptive_q2_sampling.py",
+      "sha256": "73e5a29e9206dca9a340bb605431d0d27cf5ad5d8be115dabf2bea52960fe713",
+      "bytes": 7113,
+      "category": "adaptive_sampling"
+    },
+    {
+      "legacy_entry_point": "scripts/audit_adaptive_online.py",
+      "implementation": "side_tracks/adaptive_sampling/scripts/audit_adaptive_online.py",
+      "sha256": "b26bc4a635d43071c042d55693e03c6e377f57530819bf86c8e0e8052652670f",
+      "bytes": 4395,
+      "category": "adaptive_sampling"
+    },
+    {
+      "legacy_entry_point": "scripts/plot_adaptive_sampling.py",
+      "implementation": "side_tracks/adaptive_sampling/scripts/plot_adaptive_sampling.py",
+      "sha256": "38ebda5274ff0cb43a4a6f48d27a5efd1cab7d80b18e8d02bfefdbee7e3b67c7",
+      "bytes": 1890,
+      "category": "adaptive_sampling"
+    },
+    {
+      "legacy_entry_point": "scripts/refit_q2_sampling_l1.py",
+      "implementation": "side_tracks/adaptive_sampling/scripts/refit_q2_sampling_l1.py",
+      "sha256": "e6af873a85bfbd73c0da37c072c55723191726414689cfc702b4c8d5319860d7",
+      "bytes": 4389,
+      "category": "adaptive_sampling"
+    },
+    {
+      "legacy_entry_point": "scripts/report_q2_sampling.py",
+      "implementation": "side_tracks/adaptive_sampling/scripts/report_q2_sampling.py",
+      "sha256": "dc1c3744d2e2017be8ac830fdac0079c373ffc4fbe97d858f55768e466d23e2d",
+      "bytes": 8792,
+      "category": "adaptive_sampling"
+    },
+    {
+      "legacy_entry_point": "scripts/audit_general_energy.py",
+      "implementation": "side_tracks/neural_symbolic_methods/scripts/audit_general_energy.py",
+      "sha256": "d6ee9f7c88eeefe44152d3e8d74bde40b54569ac4a099099bc6082ca34f36bc9",
+      "bytes": 2304,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "legacy_entry_point": "scripts/benchmark_general_energy.py",
+      "implementation": "side_tracks/neural_symbolic_methods/scripts/benchmark_general_energy.py",
+      "sha256": "808a2d832c4675287613b4773be85ce989ba5c21070a8e5304f00dc28ac09c44",
+      "bytes": 6800,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "legacy_entry_point": "scripts/challenge_general_energy.py",
+      "implementation": "side_tracks/neural_symbolic_methods/scripts/challenge_general_energy.py",
+      "sha256": "3df11e6c9387307f9aa76203c7269b05b9f5289703be45c3060fa0cedf45f024",
+      "bytes": 285,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "legacy_entry_point": "scripts/hybrid_physo_coefficients.py",
+      "implementation": "side_tracks/neural_symbolic_methods/scripts/hybrid_physo_coefficients.py",
+      "sha256": "349bcbb7988afffc9ec2dd121d310a6012becc6835cdc168ab3c573622317dc5",
+      "bytes": 4106,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "legacy_entry_point": "scripts/pilot_physo_time_response.py",
+      "implementation": "side_tracks/neural_symbolic_methods/scripts/pilot_physo_time_response.py",
+      "sha256": "efc06178314e38addc8e74244b2aba1519181df209da90ab70319f168650b0d3",
+      "bytes": 5788,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "legacy_entry_point": "scripts/prepare_physo_separated.py",
+      "implementation": "side_tracks/neural_symbolic_methods/scripts/prepare_physo_separated.py",
+      "sha256": "47a3b6ef527494406056b4c0925b1e0ab20e6305caab1aa29d6c66ba5f732341",
+      "bytes": 3286,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "legacy_entry_point": "scripts/pse_environment_check.py",
+      "implementation": "side_tracks/neural_symbolic_methods/scripts/pse_environment_check.py",
+      "sha256": "04c7317471e46d0c0332359bdcd51e7a1830aa9526428d35cbf5af0c07cf7937",
+      "bytes": 602,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "legacy_entry_point": "scripts/pse_official_adapter.py",
+      "implementation": "side_tracks/neural_symbolic_methods/scripts/pse_official_adapter.py",
+      "sha256": "0745b60cf8697e63a9aa89dd4a1832492e6e9a8b2e22e43cad8ebf97361fc211",
+      "bytes": 4542,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "legacy_entry_point": "scripts/pse_q2_compare.py",
+      "implementation": "side_tracks/neural_symbolic_methods/scripts/pse_q2_compare.py",
+      "sha256": "db618a4b5f2e939fd4fe496b843826e3e4e7a44637305fbddb694464609cacb9",
+      "bytes": 6898,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "legacy_entry_point": "scripts/report_pse_symq.py",
+      "implementation": "side_tracks/neural_symbolic_methods/scripts/report_pse_symq.py",
+      "sha256": "e5214463faae94ec096edb106f141a0b602ad6636a34a4eab597eda50f332e10",
+      "bytes": 8933,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "legacy_entry_point": "scripts/run_physo_pilot.py",
+      "implementation": "side_tracks/neural_symbolic_methods/scripts/run_physo_pilot.py",
+      "sha256": "a473dcf1fdf03b0fedcd430729d51529d349a12017bf5129ff67e7c72199ba5d",
+      "bytes": 3775,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "legacy_entry_point": "scripts/train_physo_invariant.py",
+      "implementation": "side_tracks/neural_symbolic_methods/scripts/train_physo_invariant.py",
+      "sha256": "3ffc6a20f6f6c4611ac03dbeda8bdcabc9077d1fc858e81b2ca9cf616f758840",
+      "bytes": 3526,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "legacy_entry_point": "scripts/validate_physo_invariant.py",
+      "implementation": "side_tracks/neural_symbolic_methods/scripts/validate_physo_invariant.py",
+      "sha256": "0a1d9540dcb3da747c86f9297c5b87db5bc42033f2167131b51ab12ca91caf68",
+      "bytes": 3766,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "legacy_entry_point": "scripts/compare_geometric_ml_variants.py",
+      "implementation": "side_tracks/geometric_simplification/scripts/compare_geometric_ml_variants.py",
+      "sha256": "c6b44fdbfd6f7e6006636d1fc5c09978ef60500bbb90841245e9cf3570be5b67",
+      "bytes": 1427,
+      "category": "geometric_simplification"
+    },
+    {
+      "legacy_entry_point": "scripts/complete_geometric_simplification.py",
+      "implementation": "side_tracks/geometric_simplification/scripts/complete_geometric_simplification.py",
+      "sha256": "3cfcf31db7a52237d671803131a97bf94f3e3547b3bdd48bef80fd4baff67379",
+      "bytes": 3044,
+      "category": "geometric_simplification"
+    },
+    {
+      "legacy_entry_point": "scripts/export_geometric_simplification.py",
+      "implementation": "side_tracks/geometric_simplification/scripts/export_geometric_simplification.py",
+      "sha256": "d75db644a6adb57e440f85d788dfb2bfcf79ce23ff65fbbee660964905cb4b0f",
+      "bytes": 6617,
+      "category": "geometric_simplification"
+    },
+    {
+      "legacy_entry_point": "scripts/finalize_geometric_simplification.py",
+      "implementation": "side_tracks/geometric_simplification/scripts/finalize_geometric_simplification.py",
+      "sha256": "9c887558b7b17dcf03243387bc03d9bec583c9d19ef2535d630cd1e5b2821190",
+      "bytes": 2927,
+      "category": "geometric_simplification"
+    },
+    {
+      "legacy_entry_point": "scripts/geometric_simplify_connection.py",
+      "implementation": "side_tracks/geometric_simplification/scripts/geometric_simplify_connection.py",
+      "sha256": "c755651b7f2c98db977fd795452eaac574751e7120b34ebe43d58b7997372e3a",
+      "bytes": 21016,
+      "category": "geometric_simplification"
+    },
+    {
+      "legacy_entry_point": "scripts/geometric_simplify_derivatives.py",
+      "implementation": "side_tracks/geometric_simplification/scripts/geometric_simplify_derivatives.py",
+      "sha256": "b2d8f7b7ff060a735d35e1a3a25e14c39feb72d6743eb93138355ef73bc09fba",
+      "bytes": 13662,
+      "category": "geometric_simplification"
+    },
+    {
+      "legacy_entry_point": "scripts/geometric_simplify_graph_variants.py",
+      "implementation": "side_tracks/geometric_simplification/scripts/geometric_simplify_graph_variants.py",
+      "sha256": "2d714c4a6acf5c891e7604f4cfa94c5839e3238b95112fb3b0dbd1d8fa27aae3",
+      "bytes": 13041,
+      "category": "geometric_simplification"
+    },
+    {
+      "legacy_entry_point": "scripts/geometric_simplify_ml_variants.py",
+      "implementation": "side_tracks/geometric_simplification/scripts/geometric_simplify_ml_variants.py",
+      "sha256": "15ac27a91c3670b2fbfc693bafdf93777389e1c877c1e655401b1f02435371ca",
+      "bytes": 18920,
+      "category": "geometric_simplification"
+    },
+    {
+      "legacy_entry_point": "scripts/geometric_simplify_multiband.py",
+      "implementation": "side_tracks/geometric_simplification/scripts/geometric_simplify_multiband.py",
+      "sha256": "9fc79fe414f70ff41fb157a4f70c5096495025ae39718a75de10c3c9a97623b3",
+      "bytes": 12256,
+      "category": "geometric_simplification"
+    },
+    {
+      "legacy_entry_point": "scripts/geometric_simplify_nonlinear.py",
+      "implementation": "side_tracks/geometric_simplification/scripts/geometric_simplify_nonlinear.py",
+      "sha256": "497917202e24798e10fec0accf4870724112ad00639b76ca96101685638c59e4",
+      "bytes": 12303,
+      "category": "geometric_simplification"
+    },
+    {
+      "legacy_entry_point": "scripts/geometric_simplify_policy.py",
+      "implementation": "side_tracks/geometric_simplification/scripts/geometric_simplify_policy.py",
+      "sha256": "68a48f691a2e85a4855da6cf128879f2451fcce62e11fb35e78e35220bbd275f",
+      "bytes": 10299,
+      "category": "geometric_simplification"
+    },
+    {
+      "legacy_entry_point": "scripts/geometric_simplify_two_band.py",
+      "implementation": "side_tracks/geometric_simplification/scripts/geometric_simplify_two_band.py",
+      "sha256": "97d50d752eb6bb84898312685f32535a8d9831886fe2e4c8922ae2a4ad948769",
+      "bytes": 10465,
+      "category": "geometric_simplification"
+    },
+    {
+      "legacy_entry_point": "scripts/register_geometric_completion.py",
+      "implementation": "side_tracks/geometric_simplification/scripts/register_geometric_completion.py",
+      "sha256": "b0745732526229c9851edd24593974f3cf1629d7668cc2afc726887d81b52097",
+      "bytes": 1329,
+      "category": "geometric_simplification"
+    },
+    {
+      "legacy_entry_point": "scripts/register_geometric_export.py",
+      "implementation": "side_tracks/geometric_simplification/scripts/register_geometric_export.py",
+      "sha256": "c568b500995b7cbb20b7f0b879eb1cc598224e55c158a95082eb2ece19f00b9b",
+      "bytes": 1366,
+      "category": "geometric_simplification"
+    },
+    {
+      "legacy_entry_point": "scripts/register_geometric_ml_variants.py",
+      "implementation": "side_tracks/geometric_simplification/scripts/register_geometric_ml_variants.py",
+      "sha256": "904744534681f23761aec32fbf6d707f71e48d31b01b57f814c9d2c0e5eba67a",
+      "bytes": 1377,
+      "category": "geometric_simplification"
+    },
+    {
+      "legacy_entry_point": "scripts/register_geometric_simplification.py",
+      "implementation": "side_tracks/geometric_simplification/scripts/register_geometric_simplification.py",
+      "sha256": "506a6fd20cece37b734c674d6ad0ea745de40f85c28dcf793bf014df8e17df59",
+      "bytes": 2051,
+      "category": "geometric_simplification"
+    },
+    {
+      "legacy_entry_point": "scripts/run_geometric_simplification.py",
+      "implementation": "side_tracks/geometric_simplification/scripts/run_geometric_simplification.py",
+      "sha256": "6c65f7887ce2e9cc3cacbfee3308e8d52d1bafc88a5bb4977e4a2f2a31fc37ea",
+      "bytes": 3782,
+      "category": "geometric_simplification"
+    },
+    {
+      "legacy_entry_point": "scripts/check_dc_chart_reduction.py",
+      "implementation": "side_tracks/dc_qpair/scripts/check_dc_chart_reduction.py",
+      "sha256": "577ea50a5366c2a91b9f87dd005504a0ca9797db695efcbc7d61d1ed06316269",
+      "bytes": 6065,
+      "category": "dc_qpair"
+    },
+    {
+      "legacy_entry_point": "scripts/check_dc_qpair_bz.py",
+      "implementation": "side_tracks/dc_qpair/scripts/check_dc_qpair_bz.py",
+      "sha256": "bddebda7170d8b458515b17387de294d4ef674c3bf8d4e7f733262857b7fc757",
+      "bytes": 1048,
+      "category": "dc_qpair"
+    },
+    {
+      "legacy_entry_point": "scripts/export_dc_chart.py",
+      "implementation": "side_tracks/dc_qpair/scripts/export_dc_chart.py",
+      "sha256": "35841b965a0e28c171db051a7f8883d47f27f33b55fad70d9c2a484dc90fda49",
+      "bytes": 2941,
+      "category": "dc_qpair"
+    },
+    {
+      "legacy_entry_point": "scripts/qpair_stencil.py",
+      "implementation": "side_tracks/dc_qpair/scripts/qpair_stencil.py",
+      "sha256": "e423e34b41a511ec2fd3e739253ebd94aee31941147f42852b0b33b2febf7377",
+      "bytes": 622,
+      "category": "dc_qpair"
+    },
+    {
+      "legacy_entry_point": "scripts/reduce_dc_chart.py",
+      "implementation": "side_tracks/dc_qpair/scripts/reduce_dc_chart.py",
+      "sha256": "27485a95f6e2807f883aec5cb2f6145aa4af64c0d4adec7ddd0e3ebefbab1b3b",
+      "bytes": 2948,
+      "category": "dc_qpair"
+    },
+    {
+      "legacy_entry_point": "scripts/render_dc_chart.py",
+      "implementation": "side_tracks/dc_qpair/scripts/render_dc_chart.py",
+      "sha256": "9183550e0456d7e72b6bd22ea21016875fb4bee25e9f344d49365ca4ae9fe4bb",
+      "bytes": 2870,
+      "category": "dc_qpair"
+    },
+    {
+      "legacy_entry_point": "scripts/render_dc_mixed.py",
+      "implementation": "side_tracks/dc_qpair/scripts/render_dc_mixed.py",
+      "sha256": "df6e4ae405137d52adb835fb6af5027d5f4112f59ebeb9eabc0f92e74277d5cc",
+      "bytes": 3140,
+      "category": "dc_qpair"
+    },
+    {
+      "legacy_entry_point": "scripts/run_dc_kubo_qpair.py",
+      "implementation": "side_tracks/dc_qpair/scripts/run_dc_kubo_qpair.py",
+      "sha256": "240fcf1d9dffc88db0de8cf20b009b6634cc3faeec8b0b0b57bd374297b70682",
+      "bytes": 5138,
+      "category": "dc_qpair"
+    },
+    {
+      "legacy_entry_point": "scripts/run_dc_qpair_av.py",
+      "implementation": "side_tracks/dc_qpair/scripts/run_dc_qpair_av.py",
+      "sha256": "6adb27d550a43ea80be3b6fdb22cfed8f0a26a4189c3898a8faf9ce8d120458c",
+      "bytes": 1686,
+      "category": "dc_qpair"
+    },
+    {
+      "legacy_entry_point": "scripts/package_mits_dc.py",
+      "implementation": "side_tracks/dc_response/scripts/package_mits_dc.py",
+      "sha256": "65f609d007493c4a09e889964aa0fbdd7860863699d2a2a9941eb238d3365047",
+      "bytes": 24676,
+      "category": "dc_response"
+    },
+    {
+      "legacy_entry_point": "scripts/package_mits_dc_bias.py",
+      "implementation": "side_tracks/dc_response/scripts/package_mits_dc_bias.py",
+      "sha256": "6ab95da5e5abf3bd735aead8f83895c652c495ac8c5c813a61570d2cf5ef2cea",
+      "bytes": 29157,
+      "category": "dc_response"
+    },
+    {
+      "legacy_entry_point": "scripts/package_mits_dc_continuous.py",
+      "implementation": "side_tracks/dc_response/scripts/package_mits_dc_continuous.py",
+      "sha256": "2a52103dafa43369ffca75bcfa6551973301e12b8c6af540c62dc485133a06b9",
+      "bytes": 30152,
+      "category": "dc_response"
+    },
+    {
+      "legacy_entry_point": "scripts/package_mits_dc_dependencies.py",
+      "implementation": "side_tracks/dc_response/scripts/package_mits_dc_dependencies.py",
+      "sha256": "878fb2612702812ec93c73ac1dda8af620602f53b8bdc88cc76ff3a68556eb2c",
+      "bytes": 28176,
+      "category": "dc_response"
+    },
+    {
+      "legacy_entry_point": "scripts/package_mits_dc_smooth.py",
+      "implementation": "side_tracks/dc_response/scripts/package_mits_dc_smooth.py",
+      "sha256": "a18e5bfb22711fb41fce38c4e0f4fc955b739884bf8c2d8c663da542d8e48800",
+      "bytes": 29056,
+      "category": "dc_response"
+    },
+    {
+      "legacy_entry_point": "scripts/package_mits_dc_tomography.py",
+      "implementation": "side_tracks/dc_response/scripts/package_mits_dc_tomography.py",
+      "sha256": "8822ae31c96b21f96bee22c5bd11f24a5a2939bc0d1d95162569f071b9942b04",
+      "bytes": 25617,
+      "category": "dc_response"
+    },
+    {
+      "legacy_entry_point": "scripts/prepare_mits_dc.py",
+      "implementation": "side_tracks/dc_response/scripts/prepare_mits_dc.py",
+      "sha256": "43fca9d57d09315e9659d06286311a809d7a9c691cafd6275c4327afd8e409f4",
+      "bytes": 8358,
+      "category": "dc_response"
+    },
+    {
+      "legacy_entry_point": "scripts/prepare_mits_dc_bias.py",
+      "implementation": "side_tracks/dc_response/scripts/prepare_mits_dc_bias.py",
+      "sha256": "7d75fbc4403b9c61b7e4a9e1812d75e098876a09a1679dc80e6a45c2f42c9772",
+      "bytes": 8038,
+      "category": "dc_response"
+    },
+    {
+      "legacy_entry_point": "scripts/prepare_mits_dc_continuous.py",
+      "implementation": "side_tracks/dc_response/scripts/prepare_mits_dc_continuous.py",
+      "sha256": "eeca195d6f11e9c89afd9c16792c84156d8dd199ac87636862c6dc23b6a9ec93",
+      "bytes": 8604,
+      "category": "dc_response"
+    },
+    {
+      "legacy_entry_point": "scripts/prepare_mits_dc_dependencies.py",
+      "implementation": "side_tracks/dc_response/scripts/prepare_mits_dc_dependencies.py",
+      "sha256": "d46878f81e3a00f33d170c0c3a0d676954e6f5dc3b8e1ad3efb51d6da2b13004",
+      "bytes": 8643,
+      "category": "dc_response"
+    },
+    {
+      "legacy_entry_point": "scripts/prepare_mits_dc_smooth.py",
+      "implementation": "side_tracks/dc_response/scripts/prepare_mits_dc_smooth.py",
+      "sha256": "75dc5dc91b40e82b118cf2767d7460c33a7a0fd25d45c9d3030020dda063aa78",
+      "bytes": 8213,
+      "category": "dc_response"
+    },
+    {
+      "legacy_entry_point": "scripts/prepare_mits_dc_tomography.py",
+      "implementation": "side_tracks/dc_response/scripts/prepare_mits_dc_tomography.py",
+      "sha256": "82094d7e9f82414fd51a7d93e1a70808eb8517e29f8270adbad861947b529afa",
+      "bytes": 10403,
+      "category": "dc_response"
+    },
+    {
+      "legacy_entry_point": "scripts/verify_symbolic_smokes.py",
+      "implementation": "side_tracks/optical_response/scripts/verify_symbolic_smokes.py",
+      "sha256": "9ada5c32cc0eb061aa3cc3c8ea17f95c7dac840ef1a2e806c3e06339c7f3aa76",
+      "bytes": 3208,
+      "category": "optical_response"
+    },
+    {
+      "legacy_entry_point": "scripts/package_ulrich_cache_repair.py",
+      "implementation": "side_tracks/nonlinear_hall/scripts/package_ulrich_cache_repair.py",
+      "sha256": "6d192b0ab7a5b6ff7a0341f2efc524f36f2cc4c33c27e430eabe32a5270d2b2e",
+      "bytes": 17419,
+      "category": "nonlinear_hall"
+    },
+    {
+      "legacy_entry_point": "scripts/package_ulrich_t002.py",
+      "implementation": "side_tracks/nonlinear_hall/scripts/package_ulrich_t002.py",
+      "sha256": "5d55ca3995d0858aa53fc8347a6161fb46b4157e8e1407a04ba3fbb9a53ec23f",
+      "bytes": 24534,
+      "category": "nonlinear_hall"
+    },
+    {
+      "legacy_entry_point": "scripts/package_ulrich_t003.py",
+      "implementation": "side_tracks/nonlinear_hall/scripts/package_ulrich_t003.py",
+      "sha256": "a8420c2d9791c549fd42ba14fcaed662cad4adc9dfda042e56b13d753cca592c",
+      "bytes": 27988,
+      "category": "nonlinear_hall"
+    },
+    {
+      "legacy_entry_point": "scripts/package_ulrich_t004.py",
+      "implementation": "side_tracks/nonlinear_hall/scripts/package_ulrich_t004.py",
+      "sha256": "b26cd069d06b03b76968d976d9f607de26d93ccc187a44117ab7541d4ebee518",
+      "bytes": 36621,
+      "category": "nonlinear_hall"
+    },
+    {
+      "legacy_entry_point": "scripts/package_ulrich_t005.py",
+      "implementation": "side_tracks/nonlinear_hall/scripts/package_ulrich_t005.py",
+      "sha256": "e812cab6cfaa1a692343a4f37ff67ca2c687a55783e26ef06ead4ee2712cd0f8",
+      "bytes": 35389,
+      "category": "nonlinear_hall"
+    },
+    {
+      "legacy_entry_point": "scripts/package_ulrich_t006.py",
+      "implementation": "side_tracks/nonlinear_hall/scripts/package_ulrich_t006.py",
+      "sha256": "01cec7f228a5201a9a7b1fd56b1dc9c7576411570967b4cc14ad7d6a212f376d",
+      "bytes": 49384,
+      "category": "nonlinear_hall"
+    },
+    {
+      "legacy_entry_point": "scripts/package_ulrich_t007.py",
+      "implementation": "side_tracks/nonlinear_hall/scripts/package_ulrich_t007.py",
+      "sha256": "81fabe62921aca138612a984743f71b5ba7be6cd9a00a00ae646e694b1555ebb",
+      "bytes": 38358,
+      "category": "nonlinear_hall"
+    },
+    {
+      "legacy_entry_point": "scripts/package_ulrich_t007r.py",
+      "implementation": "side_tracks/nonlinear_hall/scripts/package_ulrich_t007r.py",
+      "sha256": "9f5d6823a2f442b02e1f78d22a54ccf7c43825967a5b1099699b9bb826af3b24",
+      "bytes": 20813,
+      "category": "nonlinear_hall"
+    },
+    {
+      "legacy_entry_point": "scripts/package_ulrich_t007s.py",
+      "implementation": "side_tracks/nonlinear_hall/scripts/package_ulrich_t007s.py",
+      "sha256": "fa7da65f014ebd76616a3a850a0d599430dafa1bd31e4cf30604767c4b9bb979",
+      "bytes": 23084,
+      "category": "nonlinear_hall"
+    },
+    {
+      "legacy_entry_point": "scripts/package_ulrich_t008.py",
+      "implementation": "side_tracks/nonlinear_hall/scripts/package_ulrich_t008.py",
+      "sha256": "b59d1a583f73fb815e34d77654d54f1f4683b21934f4c2cc33945d2ceef2783d",
+      "bytes": 18751,
+      "category": "nonlinear_hall"
+    },
+    {
+      "legacy_entry_point": "scripts/package_ulrich_t009.py",
+      "implementation": "side_tracks/nonlinear_hall/scripts/package_ulrich_t009.py",
+      "sha256": "8f0e21a25ce0ebc76f2694e7f377e50549c2a86341bdc27ebe84c427006beb1e",
+      "bytes": 22998,
+      "category": "nonlinear_hall"
+    },
+    {
+      "legacy_entry_point": "scripts/prepare_ulrich_cache_repair.py",
+      "implementation": "side_tracks/nonlinear_hall/scripts/prepare_ulrich_cache_repair.py",
+      "sha256": "a1b158bef4d069f0768419b5fbffc7bb737c486e60661fc9051da238367803ea",
+      "bytes": 6889,
+      "category": "nonlinear_hall"
+    },
+    {
+      "legacy_entry_point": "scripts/prepare_ulrich_t007s.py",
+      "implementation": "side_tracks/nonlinear_hall/scripts/prepare_ulrich_t007s.py",
+      "sha256": "8993e41a094424d10246e14bed61210c66631f039fa14a552baa0a9f399e98f1",
+      "bytes": 6550,
+      "category": "nonlinear_hall"
+    },
+    {
+      "legacy_entry_point": "scripts/prepare_ulrich_t008.py",
+      "implementation": "side_tracks/nonlinear_hall/scripts/prepare_ulrich_t008.py",
+      "sha256": "46c7c1343374266e00dd74872459192ac85ca49b97b063e79b99baed221224d9",
+      "bytes": 9760,
+      "category": "nonlinear_hall"
+    },
+    {
+      "legacy_entry_point": "scripts/prepare_ulrich_t009.py",
+      "implementation": "side_tracks/nonlinear_hall/scripts/prepare_ulrich_t009.py",
+      "sha256": "fba9ebaefa704d53cf0c4b7a7e0668a5f77e62bfaec9f5a94f23416b7fb86709",
+      "bytes": 8761,
+      "category": "nonlinear_hall"
+    },
+    {
+      "legacy_entry_point": "scripts/repair_ulrich_t009_shape.py",
+      "implementation": "side_tracks/nonlinear_hall/scripts/repair_ulrich_t009_shape.py",
+      "sha256": "d4327f9a2939fcba3d25a01d6fd13f7620d2c9dc72462a4235be88a789d689d5",
+      "bytes": 2716,
+      "category": "nonlinear_hall"
+    },
+    {
+      "legacy_entry_point": "scripts/run_ulrich_t004_batch.py",
+      "implementation": "side_tracks/nonlinear_hall/scripts/run_ulrich_t004_batch.py",
+      "sha256": "f7f94ddf9445f562266aa7be9465ed8e5ea0f67bc84554c4b46d5ab017dee6a5",
+      "bytes": 1738,
+      "category": "nonlinear_hall"
+    },
+    {
+      "legacy_entry_point": "scripts/run_ulrich_t004.py",
+      "implementation": "side_tracks/nonlinear_hall/scripts/run_ulrich_t004.py",
+      "sha256": "5ac987a2dd95d9c2750feef342fb5ab079fc773952bbf7c60b9fc64f07d46f36",
+      "bytes": 1150,
+      "category": "nonlinear_hall"
+    },
+    {
+      "legacy_entry_point": "scripts/run_ulrich_t006_tail.py",
+      "implementation": "side_tracks/nonlinear_hall/scripts/run_ulrich_t006_tail.py",
+      "sha256": "c261d4b943d1106780938c5daccc2ef7ce538fc6c2c6f878b45f026a2a2c2bd0",
+      "bytes": 2557,
+      "category": "nonlinear_hall"
+    },
+    {
+      "legacy_entry_point": "scripts/verify_ulrich_t002_repair.py",
+      "implementation": "side_tracks/nonlinear_hall/scripts/verify_ulrich_t002_repair.py",
+      "sha256": "b68d9aa35e19b64b3d63b5495c821ea6633612e920ecef0abebd213a6624503b",
+      "bytes": 1965,
+      "category": "nonlinear_hall"
+    },
+    {
+      "legacy_entry_point": "scripts/verify_ulrich_t007_repair.py",
+      "implementation": "side_tracks/nonlinear_hall/scripts/verify_ulrich_t007_repair.py",
+      "sha256": "dae93ce6f38af4949e58e2ee0f201141cf531e91ad12126259b9f8e06ad14f2e",
+      "bytes": 1545,
+      "category": "nonlinear_hall"
+    },
+    {
+      "legacy_entry_point": "scripts/nlom_admin.py",
+      "implementation": "side_tracks/orbital_magnetization/scripts/nlom_admin.py",
+      "sha256": "94377f400cc6f0ae288864a577cbaa1855051b5951907788df7e599126e3d72d",
+      "bytes": 10311,
+      "category": "orbital_magnetization"
+    },
+    {
+      "legacy_entry_point": "scripts/nlom_revision_admin.py",
+      "implementation": "side_tracks/orbital_magnetization/scripts/nlom_revision_admin.py",
+      "sha256": "db26a055d526eb327ab811f87790b5263640509e875c2d34e1cd678c5d6dbc2b",
+      "bytes": 8593,
+      "category": "orbital_magnetization"
+    },
+    {
+      "legacy_entry_point": "scripts/package_nlom.py",
+      "implementation": "side_tracks/orbital_magnetization/scripts/package_nlom.py",
+      "sha256": "b746ccc66a2eec1da73f7ca702442150ac6e881073b92cf16e6a435a3db41f5f",
+      "bytes": 19451,
+      "category": "orbital_magnetization"
+    },
+    {
+      "legacy_entry_point": "scripts/package_nlom_revision.py",
+      "implementation": "side_tracks/orbital_magnetization/scripts/package_nlom_revision.py",
+      "sha256": "a0099d52d89e8141b23c1b7389e7fc230868625972e408e43fbfe245f2ace127",
+      "bytes": 19856,
+      "category": "orbital_magnetization"
+    },
+    {
+      "legacy_entry_point": "scripts/prepare_nlom.py",
+      "implementation": "side_tracks/orbital_magnetization/scripts/prepare_nlom.py",
+      "sha256": "bc63f3a90e231903096de1c70c7733f959ed4f2f130081cb729183a057156181",
+      "bytes": 4196,
+      "category": "orbital_magnetization"
+    },
+    {
+      "legacy_entry_point": "scripts/check_flat_optical.py",
+      "implementation": "side_tracks/higher_harmonics/scripts/check_flat_optical.py",
+      "sha256": "cc7d331951b58935fcebdbfaab40e63d9f787dcfadc087dd4f67c73ac421141f",
+      "bytes": 718,
+      "category": "higher_harmonics"
+    },
+    {
+      "legacy_entry_point": "scripts/check_harmonic_current.py",
+      "implementation": "side_tracks/higher_harmonics/scripts/check_harmonic_current.py",
+      "sha256": "540d9a4b129c4ed2b83bbe581807e1583c79984d062296d784ac2b80ab997cd4",
+      "bytes": 731,
+      "category": "higher_harmonics"
+    },
+    {
+      "legacy_entry_point": "scripts/flat_algebra_admin.py",
+      "implementation": "side_tracks/higher_harmonics/scripts/flat_algebra_admin.py",
+      "sha256": "50de660c508e2d23bd410e2b9613b15823176dfeea7381493e79308a2cc4b5ef",
+      "bytes": 9100,
+      "category": "higher_harmonics"
+    },
+    {
+      "legacy_entry_point": "scripts/flat_optical_admin.py",
+      "implementation": "side_tracks/higher_harmonics/scripts/flat_optical_admin.py",
+      "sha256": "542c84aaf36aeb0b9f4acac461fe262b08a84e83f9b7e5cf758189985eb9c0fd",
+      "bytes": 13432,
+      "category": "higher_harmonics"
+    },
+    {
+      "legacy_entry_point": "scripts/harmonic_pilot_admin.py",
+      "implementation": "side_tracks/higher_harmonics/scripts/harmonic_pilot_admin.py",
+      "sha256": "04d4b4326030c1a83ebcdffe5ab49b035aecda54649993737b11fee4c07bd1ca",
+      "bytes": 14788,
+      "category": "higher_harmonics"
+    },
+    {
+      "legacy_entry_point": "scripts/prove_flat_optical.py",
+      "implementation": "side_tracks/higher_harmonics/scripts/prove_flat_optical.py",
+      "sha256": "5ae292598cae91cb0bb2f56099016a6f0a43d68891b004790f6b18283d1e1f7b",
+      "bytes": 4695,
+      "category": "higher_harmonics"
+    },
+    {
+      "legacy_entry_point": "scripts/run_flat_optical.py",
+      "implementation": "side_tracks/higher_harmonics/scripts/run_flat_optical.py",
+      "sha256": "4f68a62db9659faa8aa21bc042236222cddf8e96cdfc2a86fef2334ad37aeb92",
+      "bytes": 14076,
+      "category": "higher_harmonics"
+    },
+    {
+      "legacy_entry_point": "scripts/run_harmonic_pilot.py",
+      "implementation": "side_tracks/higher_harmonics/scripts/run_harmonic_pilot.py",
+      "sha256": "d17048bde596bfa144a0283e81e555d88cdfe57a130d54cb819d6e4b3c7dae8a",
+      "bytes": 11552,
+      "category": "higher_harmonics"
+    },
+    {
+      "legacy_entry_point": "scripts/check_hybrid_methods.py",
+      "implementation": "side_tracks/hybrid_comparison/scripts/check_hybrid_methods.py",
+      "sha256": "dcbc267f88fe5dafb740e804a8a263ccf73ed73e3ac5f5317c7f248e804aaadb",
+      "bytes": 823,
+      "category": "hybrid_comparison"
+    },
+    {
+      "legacy_entry_point": "scripts/package_hybrid_comparison.py",
+      "implementation": "side_tracks/hybrid_comparison/scripts/package_hybrid_comparison.py",
+      "sha256": "ec300b7880a23a24ebb3e5a71a0e0fde8458496901532500f3dedfd370d901c9",
+      "bytes": 12355,
+      "category": "hybrid_comparison"
+    },
+    {
+      "legacy_entry_point": "scripts/prepare_hybrid_comparison.py",
+      "implementation": "side_tracks/hybrid_comparison/scripts/prepare_hybrid_comparison.py",
+      "sha256": "137ed37b2e7f505c2653a06f9d152ac72604bfd138be3ee870d54330a79c3d97",
+      "bytes": 5877,
+      "category": "hybrid_comparison"
+    },
+    {
+      "legacy_entry_point": "scripts/run_hybrid_comparison.py",
+      "implementation": "side_tracks/hybrid_comparison/scripts/run_hybrid_comparison.py",
+      "sha256": "0e54c7ddf2184ddb1639590cc4731c90988899809a1a3273140c187442cdd911",
+      "bytes": 13018,
+      "category": "hybrid_comparison"
+    },
+    {
+      "legacy_entry_point": "scripts/check_phu_branch.py",
+      "implementation": "side_tracks/colleague_reproduction/scripts/check_phu_branch.py",
+      "sha256": "4738fbf5db7f045e582eabca6f01e936b6f9df5db4143308b3c951d1afe0a7d0",
+      "bytes": 13216,
+      "category": "colleague_reproduction"
+    },
+    {
+      "legacy_entry_point": "scripts/package_phu_reproduction.py",
+      "implementation": "side_tracks/colleague_reproduction/scripts/package_phu_reproduction.py",
+      "sha256": "456e4744b8361e4cd0595323c51520653b2cd72c5205ed830dc8a02a1a9c698c",
+      "bytes": 15956,
+      "category": "colleague_reproduction"
+    }
+  ],
+  "evidence": [
+    {
+      "original_path": "workflow/work/ADAPTIVE_KUBO_SAMPLING/compare-01/result.json",
+      "path": "side_tracks/adaptive_sampling/evidence/ADAPTIVE_KUBO_SAMPLING/compare-01/result.json",
+      "sha256": "b9afaa6a20a4bdb014505d33a925e25d6131d7804aa9675916abd9e15e68590d",
+      "bytes": 776,
+      "category": "adaptive_sampling"
+    },
+    {
+      "original_path": "workflow/work/ADAPTIVE_KUBO_SAMPLING/PLAN_FREEZE.json",
+      "path": "side_tracks/adaptive_sampling/evidence/ADAPTIVE_KUBO_SAMPLING/PLAN_FREEZE.json",
+      "sha256": "fc0e9a28de3c11caa222b0c76d7a778bdd1bd494990ad671421f2b23b567e294",
+      "bytes": 1410,
+      "category": "adaptive_sampling"
+    },
+    {
+      "original_path": "workflow/work/ADAPTIVE_KUBO_ONLINE/audit-01/report.txt",
+      "path": "side_tracks/adaptive_sampling/evidence/ADAPTIVE_KUBO_ONLINE/audit-01/report.txt",
+      "sha256": "db4994b17cf2429a88d2d5b8bc83fa3c9d637740247968945a522f9e375201ff",
+      "bytes": 7429,
+      "category": "adaptive_sampling"
+    },
+    {
+      "original_path": "workflow/work/ADAPTIVE_KUBO_ONLINE/audit-01/result.json",
+      "path": "side_tracks/adaptive_sampling/evidence/ADAPTIVE_KUBO_ONLINE/audit-01/result.json",
+      "sha256": "2f912d531bd92da62a661938e382970d19151002765069dc89f317332f56c07d",
+      "bytes": 772,
+      "category": "adaptive_sampling"
+    },
+    {
+      "original_path": "workflow/work/ADAPTIVE_KUBO_ONLINE/audit-01/results.json",
+      "path": "side_tracks/adaptive_sampling/evidence/ADAPTIVE_KUBO_ONLINE/audit-01/results.json",
+      "sha256": "5a563b7e9462000e3c0921f98149b29f38ad4166c7d86c89d4449a9b476d0728",
+      "bytes": 111860,
+      "category": "adaptive_sampling"
+    },
+    {
+      "original_path": "workflow/work/ADAPTIVE_KUBO_PLOT/plot-01/result.json",
+      "path": "side_tracks/adaptive_sampling/evidence/ADAPTIVE_KUBO_PLOT/plot-01/result.json",
+      "sha256": "2a5d4c17342c66bccc48254c09d551d3a9df21cba8f86dbf4eea1e70c2124403",
+      "bytes": 767,
+      "category": "adaptive_sampling"
+    },
+    {
+      "original_path": "workflow/work/ADAPTIVE_Q2_SAMPLING/compare-01/result.json",
+      "path": "side_tracks/adaptive_sampling/evidence/ADAPTIVE_Q2_SAMPLING/compare-01/result.json",
+      "sha256": "a57d25941d45fa683cfaee92612b9e4286d8840e267948847cbc43def8750e8a",
+      "bytes": 773,
+      "category": "adaptive_sampling"
+    },
+    {
+      "original_path": "workflow/work/ADAPTIVE_Q2_SAMPLING/PLAN_FREEZE.json",
+      "path": "side_tracks/adaptive_sampling/evidence/ADAPTIVE_Q2_SAMPLING/PLAN_FREEZE.json",
+      "sha256": "36b01317387daeb731fa5ca28a3613e98ea7290e90d468cdf6b2e77c89800c72",
+      "bytes": 956,
+      "category": "adaptive_sampling"
+    },
+    {
+      "original_path": "workflow/work/ADAPTIVE_Q2_L1/compare-01/result.json",
+      "path": "side_tracks/adaptive_sampling/evidence/ADAPTIVE_Q2_L1/compare-01/result.json",
+      "sha256": "3190013c61ab0c699e9b009b7c8d03b9bf83faf42eab5281269e85d8dc99e135",
+      "bytes": 761,
+      "category": "adaptive_sampling"
+    },
+    {
+      "original_path": "workflow/work/ADAPTIVE_Q2_L1/PLAN_FREEZE.json",
+      "path": "side_tracks/adaptive_sampling/evidence/ADAPTIVE_Q2_L1/PLAN_FREEZE.json",
+      "sha256": "97e2cc982517f6d2bbd4512aa92f17780b98bb589c300e47bc35047d9756cc76",
+      "bytes": 494,
+      "category": "adaptive_sampling"
+    },
+    {
+      "original_path": "workflow/work/Q2_SAMPLING_L1_DIAGNOSTIC/PLAN_FREEZE.json",
+      "path": "side_tracks/adaptive_sampling/evidence/Q2_SAMPLING_L1_DIAGNOSTIC/PLAN_FREEZE.json",
+      "sha256": "166a4ead022d2500db9afc67ff95bab5d3568766b508df85905b8cca46201374",
+      "bytes": 574,
+      "category": "adaptive_sampling"
+    },
+    {
+      "original_path": "workflow/work/Q2_SAMPLING_L1_DIAGNOSTIC/refit-01/result.json",
+      "path": "side_tracks/adaptive_sampling/evidence/Q2_SAMPLING_L1_DIAGNOSTIC/refit-01/result.json",
+      "sha256": "18c6c02c8fc6dda84c0ac5be89769a7c8aa18c8ef424d3ea0089574c556201c2",
+      "bytes": 777,
+      "category": "adaptive_sampling"
+    },
+    {
+      "original_path": "workflow/work/Q2_SAMPLING_L1_DIAGNOSTIC/refit-01/results.json",
+      "path": "side_tracks/adaptive_sampling/evidence/Q2_SAMPLING_L1_DIAGNOSTIC/refit-01/results.json",
+      "sha256": "abc04d3d4bc69781519fca8b4da55ec667bccbadab152de00e7f3a4cbfb492d3",
+      "bytes": 681239,
+      "category": "adaptive_sampling"
+    },
+    {
+      "original_path": "workflow/work/Q2_SAMPLING_REPORT/report-01/report.txt",
+      "path": "side_tracks/adaptive_sampling/evidence/Q2_SAMPLING_REPORT/report-01/report.txt",
+      "sha256": "1e341c084021dba15897fe57661a194e2410918635e710231515b891b1ab381e",
+      "bytes": 5661,
+      "category": "adaptive_sampling"
+    },
+    {
+      "original_path": "workflow/work/Q2_SAMPLING_REPORT/report-01/result.json",
+      "path": "side_tracks/adaptive_sampling/evidence/Q2_SAMPLING_REPORT/report-01/result.json",
+      "sha256": "706d3c3d04f0452cadc503075ed0fac695cc9bc7b82676f4e8ace0ec90c3f198",
+      "bytes": 768,
+      "category": "adaptive_sampling"
+    },
+    {
+      "original_path": "workflow/work/Q2_SAMPLING_REPORT/report-01/summary.json",
+      "path": "side_tracks/adaptive_sampling/evidence/Q2_SAMPLING_REPORT/report-01/summary.json",
+      "sha256": "f4c083acfb3a7f9fa4d6869301bd38910cee06518ac3ce61d38a896213dd45a1",
+      "bytes": 2636,
+      "category": "adaptive_sampling"
+    },
+    {
+      "original_path": "workflow/work/GENERAL_ENERGY_BENCH/bench-01/result.json",
+      "path": "side_tracks/neural_symbolic_methods/evidence/GENERAL_ENERGY_BENCH/bench-01/result.json",
+      "sha256": "6e085af71539464b81a5fc7c9ac0e8d621d6f4a8009bf42c7676ffdf49b2ff73",
+      "bytes": 777,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "original_path": "workflow/work/GENERAL_ENERGY_BENCH/bench-01/results.json",
+      "path": "side_tracks/neural_symbolic_methods/evidence/GENERAL_ENERGY_BENCH/bench-01/results.json",
+      "sha256": "dede13b6f257eef77dc78edb956c03cddcc5de64332172f5e14454b44e51f215",
+      "bytes": 73465,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "original_path": "workflow/work/GENERAL_ENERGY_BENCH/bench-01/summary.json",
+      "path": "side_tracks/neural_symbolic_methods/evidence/GENERAL_ENERGY_BENCH/bench-01/summary.json",
+      "sha256": "8bcb526872f93de062b7ae669fa5612eb68f3b313825d279e2a0340c71100b13",
+      "bytes": 16027,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "original_path": "workflow/work/GENERAL_ENERGY_BENCH/PLAN_FREEZE.json",
+      "path": "side_tracks/neural_symbolic_methods/evidence/GENERAL_ENERGY_BENCH/PLAN_FREEZE.json",
+      "sha256": "f0063cd55ffa1cd0e80ce18c55fe1477bf983330af6e934af2da3c4265cdf032",
+      "bytes": 1173,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "original_path": "workflow/work/GENERAL_ENERGY_BENCH_V2/bench-02/result.json",
+      "path": "side_tracks/neural_symbolic_methods/evidence/GENERAL_ENERGY_BENCH_V2/bench-02/result.json",
+      "sha256": "73460e56e44b6f016d04e22f4693906298bd38c4422e35e64a8ebd4d2a10ab6e",
+      "bytes": 779,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "original_path": "workflow/work/GENERAL_ENERGY_BENCH_V2/bench-02/results.json",
+      "path": "side_tracks/neural_symbolic_methods/evidence/GENERAL_ENERGY_BENCH_V2/bench-02/results.json",
+      "sha256": "5b78ea6b9d33831f0e1f3fffbb76cca2cd253795f391a147745b9e29d2ce47ea",
+      "bytes": 73467,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "original_path": "workflow/work/GENERAL_ENERGY_BENCH_V2/bench-02/summary.json",
+      "path": "side_tracks/neural_symbolic_methods/evidence/GENERAL_ENERGY_BENCH_V2/bench-02/summary.json",
+      "sha256": "9f18f30b78323680148f5c8654e05f8995e6f2bca7372b36024ba66c763a755a",
+      "bytes": 16011,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "original_path": "workflow/work/GENERAL_ENERGY_AUDIT/audit-01/result.json",
+      "path": "side_tracks/neural_symbolic_methods/evidence/GENERAL_ENERGY_AUDIT/audit-01/result.json",
+      "sha256": "c09f8bdf1902356f29f6866e5e7147d89b8fec9ba27db6e5f35c404cb2e3cc03",
+      "bytes": 771,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "original_path": "workflow/work/GENERAL_ENERGY_AUDIT/audit-01/results.json",
+      "path": "side_tracks/neural_symbolic_methods/evidence/GENERAL_ENERGY_AUDIT/audit-01/results.json",
+      "sha256": "e9bd5193e379c42c93183d177e380946734032ba3874cda538cd082219859119",
+      "bytes": 82126,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "original_path": "workflow/work/GENERAL_ENERGY_AUDIT/audit-01/summary.json",
+      "path": "side_tracks/neural_symbolic_methods/evidence/GENERAL_ENERGY_AUDIT/audit-01/summary.json",
+      "sha256": "0fac6d40bb49188f115ad13acdb16cc47884ce5c6bb8c9b8507f16224d3cd8c5",
+      "bytes": 18956,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "original_path": "workflow/work/GENERAL_ENERGY_CHALLENGE/challenge-01/result.json",
+      "path": "side_tracks/neural_symbolic_methods/evidence/GENERAL_ENERGY_CHALLENGE/challenge-01/result.json",
+      "sha256": "208d404f642ea034bfa0b94e25c7353c601d856f4fd33f82c63a9ea1e74ff0af",
+      "bytes": 782,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "original_path": "workflow/work/GENERAL_ENERGY_CHALLENGE/challenge-01/results.json",
+      "path": "side_tracks/neural_symbolic_methods/evidence/GENERAL_ENERGY_CHALLENGE/challenge-01/results.json",
+      "sha256": "c249284a9f97fbd46dbbd310e00867e26766d2d8376b95a44530e92743790b95",
+      "bytes": 10194,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "original_path": "workflow/work/GENERAL_ENERGY_CHALLENGE/challenge-01/summary.json",
+      "path": "side_tracks/neural_symbolic_methods/evidence/GENERAL_ENERGY_CHALLENGE/challenge-01/summary.json",
+      "sha256": "5ace6c560264fb65067bf368480459eec1054026654e692ecc249fdce8712d63",
+      "bytes": 2295,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "original_path": "workflow/work/PHYSO_TIME_PILOT/pilot-01/result.json",
+      "path": "side_tracks/neural_symbolic_methods/evidence/PHYSO_TIME_PILOT/pilot-01/result.json",
+      "sha256": "bbb1c779fdd5f6dcf010cda3a07195a2f6ef447e48607db4766bb3c4e9b5e3fc",
+      "bytes": 774,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "original_path": "workflow/work/PHYSO_TIME_PILOT/pilot-01/results.json",
+      "path": "side_tracks/neural_symbolic_methods/evidence/PHYSO_TIME_PILOT/pilot-01/results.json",
+      "sha256": "e5caa3e6771b600980e1c258545dfdf3449adcd9dd4ac371749d5bd0d9a7310c",
+      "bytes": 4093,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "original_path": "workflow/work/PHYSO_TIME_PILOT/PLAN_FREEZE.json",
+      "path": "side_tracks/neural_symbolic_methods/evidence/PHYSO_TIME_PILOT/PLAN_FREEZE.json",
+      "sha256": "d36d806371d48d483d44972d3057d0d5dc3a55026d44173227d996fd469f3843",
+      "bytes": 1192,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "original_path": "workflow/work/PSE_ENV_CHECK/import-01/result.json",
+      "path": "side_tracks/neural_symbolic_methods/evidence/PSE_ENV_CHECK/import-01/result.json",
+      "sha256": "8d45a6016901d0b03a25f189a32b6f23da73735ec2eedc7049016f03993a60e7",
+      "bytes": 763,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "original_path": "workflow/work/PSE_ENV_CHECK/import-02/result.json",
+      "path": "side_tracks/neural_symbolic_methods/evidence/PSE_ENV_CHECK/import-02/result.json",
+      "sha256": "d0f7484c65b5c2a16eb730b1c30438621b4691bd01c1ab2b23bd28d298031e44",
+      "bytes": 766,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "original_path": "workflow/work/PSE_Q2_COMPARE/compare-01/result.json",
+      "path": "side_tracks/neural_symbolic_methods/evidence/PSE_Q2_COMPARE/compare-01/result.json",
+      "sha256": "ac71b5ad28026ae1f8a10af3e8c62aba8f5496f9cae3b14e81538b46357dd21f",
+      "bytes": 762,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "original_path": "workflow/work/PSE_Q2_COMPARE/compare-01/results.json",
+      "path": "side_tracks/neural_symbolic_methods/evidence/PSE_Q2_COMPARE/compare-01/results.json",
+      "sha256": "a2ec8d7ccc66c7fb5c2a32f31330e4e3d5c4b62b4c33964b0574b9e52fdc45e8",
+      "bytes": 13744,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "original_path": "workflow/work/PSE_Q2_COMPARE/PLAN_FREEZE.json",
+      "path": "side_tracks/neural_symbolic_methods/evidence/PSE_Q2_COMPARE/PLAN_FREEZE.json",
+      "sha256": "ac47f7899629c92f93c3f983b4a10050efc00d77d066469d7bd76dc59a36502e",
+      "bytes": 1245,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "original_path": "workflow/work/PSE_SYMQ_REPORT/report-01/report.txt",
+      "path": "side_tracks/neural_symbolic_methods/evidence/PSE_SYMQ_REPORT/report-01/report.txt",
+      "sha256": "cbb6272f513e3c61bf5ce485ab531409a08095417c084f4d50578daa0a73f646",
+      "bytes": 4336,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "original_path": "workflow/work/PSE_SYMQ_REPORT/report-01/result.json",
+      "path": "side_tracks/neural_symbolic_methods/evidence/PSE_SYMQ_REPORT/report-01/result.json",
+      "sha256": "4294a1e35b491550c86918eae019e4fd400e9c1f35496cb43fbb2f75710153f9",
+      "bytes": 763,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "original_path": "workflow/work/PSE_SYMQ_REPORT/report-01/results.json",
+      "path": "side_tracks/neural_symbolic_methods/evidence/PSE_SYMQ_REPORT/report-01/results.json",
+      "sha256": "872ffc9444cdd341120362ac7ef6a8dfe82a91c9e92cb6a499b882b12427d88b",
+      "bytes": 22817,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "original_path": "workflow/work/Q2_PHYSO_PILOT/availability.json",
+      "path": "side_tracks/neural_symbolic_methods/evidence/Q2_PHYSO_PILOT/availability.json",
+      "sha256": "555d9ca1771ecb9ade705a53f30d667876a1d5d3a2e50c6070eb059497ecf1c8",
+      "bytes": 985,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "original_path": "workflow/work/Q2_PHYSO_PILOT/pilot-01/result.json",
+      "path": "side_tracks/neural_symbolic_methods/evidence/Q2_PHYSO_PILOT/pilot-01/result.json",
+      "sha256": "b40d8535eb70eb88c31af48eb35f5832f001a9ac0ce15f43387fbe35b5dfb410",
+      "bytes": 759,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "original_path": "workflow/work/Q2_PHYSO_PILOT/pilot-02/result.json",
+      "path": "side_tracks/neural_symbolic_methods/evidence/Q2_PHYSO_PILOT/pilot-02/result.json",
+      "sha256": "7802188cfc2fc74c76a46666fe701417a2b8656d1b7e6c28b531c8f0ee19fb71",
+      "bytes": 761,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "original_path": "workflow/work/Q2_PHYSO_PILOT/pilot-03/result.json",
+      "path": "side_tracks/neural_symbolic_methods/evidence/Q2_PHYSO_PILOT/pilot-03/result.json",
+      "sha256": "ce2eb02416bb51423b82ced5ddb7c84857c1e382f7ddefd968eabb331802e2bf",
+      "bytes": 760,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "original_path": "workflow/work/Q2_PHYSO_PILOT/pilot-03/results.json",
+      "path": "side_tracks/neural_symbolic_methods/evidence/Q2_PHYSO_PILOT/pilot-03/results.json",
+      "sha256": "7b8f8e8133eee037a1a1738f143d134f13f0c2d546b34442fd14f71af468aff4",
+      "bytes": 1016,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "original_path": "workflow/work/Q2_PHYSO_PILOT/PLAN_FREEZE.json",
+      "path": "side_tracks/neural_symbolic_methods/evidence/Q2_PHYSO_PILOT/PLAN_FREEZE.json",
+      "sha256": "98ff5a76cc9b18584d66f3511f0c74746b9724dfacf06c8558287aab1c8de303",
+      "bytes": 715,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "original_path": "workflow/work/Q2_PHYSO_SEPARATE/separate-01/result.json",
+      "path": "side_tracks/neural_symbolic_methods/evidence/Q2_PHYSO_SEPARATE/separate-01/result.json",
+      "sha256": "a005f909c35627bbf03e536150f2cc5735bd0bba531bd11594c04bb4557e9b8f",
+      "bytes": 773,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "original_path": "workflow/work/Q2_PHYSO_INVARIANT/PLAN_FREEZE.json",
+      "path": "side_tracks/neural_symbolic_methods/evidence/Q2_PHYSO_INVARIANT/PLAN_FREEZE.json",
+      "sha256": "84f5e1299a86d2fe4142cce322bc631cc0b2a97a641a2e653e9b7303367fad8b",
+      "bytes": 820,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "original_path": "workflow/work/Q2_PHYSO_INVARIANT/train-01/result.json",
+      "path": "side_tracks/neural_symbolic_methods/evidence/Q2_PHYSO_INVARIANT/train-01/result.json",
+      "sha256": "d52b05695fe47dfcb62bd8304a58d3d391bdb76c00a6b1c540516c13a1fbdfd6",
+      "bytes": 774,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "original_path": "workflow/work/Q2_PHYSO_INVARIANT/train-02/result.json",
+      "path": "side_tracks/neural_symbolic_methods/evidence/Q2_PHYSO_INVARIANT/train-02/result.json",
+      "sha256": "c74071c99d64b1360a6b75be6f3a80bb4ee9988a3ba82fd069d475b30946ec73",
+      "bytes": 769,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "original_path": "workflow/work/Q2_PHYSO_VALIDATE/validate-01/result.json",
+      "path": "side_tracks/neural_symbolic_methods/evidence/Q2_PHYSO_VALIDATE/validate-01/result.json",
+      "sha256": "66130611c746518943342573294c52012df37eff6c647739c3edcae7f03c7dc1",
+      "bytes": 773,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "original_path": "workflow/work/Q2_PHYSO_VALIDATE/validate-01/results.json",
+      "path": "side_tracks/neural_symbolic_methods/evidence/Q2_PHYSO_VALIDATE/validate-01/results.json",
+      "sha256": "1a36f278e9166ccd5e8815922865954685852e353d59162793f25fcd4e637601",
+      "bytes": 5733,
+      "category": "neural_symbolic_methods"
+    },
+    {
+      "original_path": "workflow/work/GEOMETRIC_SIMPLIFY/compare-01/report.txt",
+      "path": "side_tracks/geometric_simplification/evidence/GEOMETRIC_SIMPLIFY/compare-01/report.txt",
+      "sha256": "892f626e64c4458a1f930684a7efd154ad908b3187d8b82de6d3e64c8e6383d0",
+      "bytes": 10299,
+      "category": "geometric_simplification"
+    },
+    {
+      "original_path": "workflow/work/GEOMETRIC_SIMPLIFY/compare-01/result.json",
+      "path": "side_tracks/geometric_simplification/evidence/GEOMETRIC_SIMPLIFY/compare-01/result.json",
+      "sha256": "ce7cbd594cc6211c9a7cb7cf3ded572ceac26907ecdaadfbd53da8a1d43fb128",
+      "bytes": 779,
+      "category": "geometric_simplification"
+    },
+    {
+      "original_path": "workflow/work/GEOMETRIC_SIMPLIFY/compare-01/results.json",
+      "path": "side_tracks/geometric_simplification/evidence/GEOMETRIC_SIMPLIFY/compare-01/results.json",
+      "sha256": "cac7455e03ed2ccf22b8ddd08afd9221ea319095060031b6e2fda0e300b6ec20",
+      "bytes": 55469,
+      "category": "geometric_simplification"
+    },
+    {
+      "original_path": "workflow/work/GEOMETRIC_SIMPLIFY/PLAN_FREEZE.json",
+      "path": "side_tracks/geometric_simplification/evidence/GEOMETRIC_SIMPLIFY/PLAN_FREEZE.json",
+      "sha256": "61047c63789b92fd6dc8ed296b99b6faec286a91fddf46d133d7f61853896846",
+      "bytes": 645,
+      "category": "geometric_simplification"
+    },
+    {
+      "original_path": "workflow/work/GEOMETRIC_ML_VARIANTS/PLAN_FREEZE.json",
+      "path": "side_tracks/geometric_simplification/evidence/GEOMETRIC_ML_VARIANTS/PLAN_FREEZE.json",
+      "sha256": "d278d0ee57c7925c972ced5678eb29a6c71a51e15959f91260d20ad31f50659a",
+      "bytes": 1313,
+      "category": "geometric_simplification"
+    },
+    {
+      "original_path": "workflow/work/GEOMETRIC_ML_VARIANTS/variants-01/result.json",
+      "path": "side_tracks/geometric_simplification/evidence/GEOMETRIC_ML_VARIANTS/variants-01/result.json",
+      "sha256": "8148f1797e61cef9b6e9f9d1718a9f29775c4d3da86fb68b324d82f4153ea00c",
+      "bytes": 786,
+      "category": "geometric_simplification"
+    },
+    {
+      "original_path": "workflow/work/GEOMETRIC_ML_VARIANTS/variants-01/results.json",
+      "path": "side_tracks/geometric_simplification/evidence/GEOMETRIC_ML_VARIANTS/variants-01/results.json",
+      "sha256": "5c8e2d0a8d1a79078d0419d76bc802096019b4c1f30b233a087bad6bf0fe01c5",
+      "bytes": 21658,
+      "category": "geometric_simplification"
+    },
+    {
+      "original_path": "workflow/work/GEOMETRIC_COMPLETE/complete-01/report.txt",
+      "path": "side_tracks/geometric_simplification/evidence/GEOMETRIC_COMPLETE/complete-01/report.txt",
+      "sha256": "9e3135717ba11caa7b88cc35a741983ca224b5534d041c1c1778d1a1ce381662",
+      "bytes": 4762,
+      "category": "geometric_simplification"
+    },
+    {
+      "original_path": "workflow/work/GEOMETRIC_COMPLETE/complete-01/result.json",
+      "path": "side_tracks/geometric_simplification/evidence/GEOMETRIC_COMPLETE/complete-01/result.json",
+      "sha256": "ae229fc3a6bec478e5cf24f42b378f358857d4f7fcdf04669d5d0d23dbe4f630",
+      "bytes": 787,
+      "category": "geometric_simplification"
+    },
+    {
+      "original_path": "workflow/work/GEOMETRIC_COMPLETE/complete-01/results.json",
+      "path": "side_tracks/geometric_simplification/evidence/GEOMETRIC_COMPLETE/complete-01/results.json",
+      "sha256": "9e3135717ba11caa7b88cc35a741983ca224b5534d041c1c1778d1a1ce381662",
+      "bytes": 4762,
+      "category": "geometric_simplification"
+    },
+    {
+      "original_path": "workflow/work/GEOMETRIC_COMPLETE/PLAN_FREEZE.json",
+      "path": "side_tracks/geometric_simplification/evidence/GEOMETRIC_COMPLETE/PLAN_FREEZE.json",
+      "sha256": "a867726e4f279eb84ebafc0b36513442a431557c62627a351a32006426f658ef",
+      "bytes": 842,
+      "category": "geometric_simplification"
+    },
+    {
+      "original_path": "workflow/work/GEOMETRIC_EXPORT/export-01/result.json",
+      "path": "side_tracks/geometric_simplification/evidence/GEOMETRIC_EXPORT/export-01/result.json",
+      "sha256": "ee01d73c3e477dc8a1390136b5d736124a627fb7d8a39b198478e66c04f76b4b",
+      "bytes": 780,
+      "category": "geometric_simplification"
+    },
+    {
+      "original_path": "workflow/work/GEOMETRIC_EXPORT/export-01/results.json",
+      "path": "side_tracks/geometric_simplification/evidence/GEOMETRIC_EXPORT/export-01/results.json",
+      "sha256": "b05bc5f1a9f7197790f1f2249ce7ef9b78b22f7339993775461522202a5f6480",
+      "bytes": 14038,
+      "category": "geometric_simplification"
+    },
+    {
+      "original_path": "workflow/work/GEOMETRIC_EXPORT/PLAN_FREEZE.json",
+      "path": "side_tracks/geometric_simplification/evidence/GEOMETRIC_EXPORT/PLAN_FREEZE.json",
+      "sha256": "f0e1e3d11af8051a3a19763c8901dfa5be8339e6ded519dad068bc5816e1c916",
+      "bytes": 1063,
+      "category": "geometric_simplification"
+    },
+    {
+      "original_path": "workflow/work/DC_CHART_CHECK/validate-01/result.json",
+      "path": "side_tracks/dc_qpair/evidence/DC_CHART_CHECK/validate-01/result.json",
+      "sha256": "16e603c5608a6b492f4937dd14df9b52c328b79f7e0ac75592da535aa6c1ba76",
+      "bytes": 772,
+      "category": "dc_qpair"
+    },
+    {
+      "original_path": "workflow/work/DC_CHART_CURVED/validate-01/result.json",
+      "path": "side_tracks/dc_qpair/evidence/DC_CHART_CURVED/validate-01/result.json",
+      "sha256": "dadf81391cfd3f4c0efb5eb27de93d6217b3ac57ff29203310cbb219d10bbb13",
+      "bytes": 773,
+      "category": "dc_qpair"
+    },
+    {
+      "original_path": "workflow/work/DC_KUBO_QPAIR/fit-01/result.json",
+      "path": "side_tracks/dc_qpair/evidence/DC_KUBO_QPAIR/fit-01/result.json",
+      "sha256": "354a1c98f6db332761ce0bc66384fd7ef8ad055f500579b3db8e646bf4cb49ea",
+      "bytes": 760,
+      "category": "dc_qpair"
+    },
+    {
+      "original_path": "workflow/work/DC_QPAIR_AV/fit-01/result.json",
+      "path": "side_tracks/dc_qpair/evidence/DC_QPAIR_AV/fit-01/result.json",
+      "sha256": "14cb46a80eb0558ee30e3be6ef7a3cf8ff0ec8134130fe5beff9816f834decf8",
+      "bytes": 754,
+      "category": "dc_qpair"
+    },
+    {
+      "original_path": "workflow/work/DC_QPAIR_BZ/test-01/result.json",
+      "path": "side_tracks/dc_qpair/evidence/DC_QPAIR_BZ/test-01/result.json",
+      "sha256": "59bdee215155ff7889364422110e5671e86ed8001a3a59bfc2d4a01c1619b49a",
+      "bytes": 754,
+      "category": "dc_qpair"
+    }
+  ]
+}

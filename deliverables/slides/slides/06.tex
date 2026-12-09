@@ -1,0 +1,13 @@
+\begin{frame}{Direct prediction with a neural network}
+\formula{\widehat Y=f_\theta(\zz,\G),\qquad 7\ \longrightarrow\ 27\ \longrightarrow\ 1}
+One $\tanh$ hidden layer maps all seven features to one response. Both layers are trained.
+\ruleline
+\head{Loss and model selection}
+\formula{L_{\rm resp}=\frac{1}{C}\sum_c
+\frac{\sum_{\kk}(\widehat Y_c(\kk)-Y_c(\kk))^2}{\sum_{\kk}Y_c(\kk)^2}}
+Each Hamiltonian gets equal weight. Use Adam at $0.003$ for up to 1,000 updates. For each of five seeds, select the checkpoint with lowest validation response error.
+\par\medskip
+\head{Held-out result}
+\textbf{53.77\%} relative RMS error at the reference gap. The network must infer the energy--geometry products from examples. Longer training improved validation accuracy.
+\talknote{06}
+\end{frame}

@@ -1,0 +1,44 @@
+{
+  "scope": "Five-band polarized pair (nu=0,gamma=1); complete base plus gamma h and hi derivative sectors; not complete all-derivative q2",
+  "budget": 225,
+  "project_ceiling": 3000,
+  "entry_used": 2766.151571900684,
+  "geometry_train_seed": 1202401,
+  "geometry_validation_seed": 1202402,
+  "geometry_test_seed": 1202403,
+  "geometry_contexts": [
+    1250,
+    48,
+    64
+  ],
+  "spectral_seeds": {
+    "train": 1202411,
+    "validation": 1202412,
+    "id": 1202413,
+    "gap0_low": 1202414,
+    "gap0_high": 1202415,
+    "spectator_high": 1202416,
+    "mixed": 1202417
+  },
+  "spectra_counts": [
+    640,
+    160,
+    160
+  ],
+  "adjacent_gap_train": [
+    0.6,
+    2.2
+  ],
+  "derivatives_train": [
+    -1,
+    1
+  ],
+  "heldout": "gap0_low [.2,.4], gap0_high [2.8,4], spectator_high gaps1: [2.8,4], mixed alternate low/high independently; derivative range unchanged",
+  "inputs": "five centered raw energies plus raw E_gamma,h and E_gamma,hi; other energy derivatives zero; common derivative shifts not removed",
+  "geometry": "concatenate energy-free base blocks 0 and spectator-resolved 1, slope block2, Hessian block8; scaled pivoted QR tolerance 1e-10; full-rank quotient before training",
+  "coefficients": "least-squares tomography of independent polarized microscopic matrix labels; train-only SVD compression tolerance 1e-10; no source coefficient teacher",
+  "networks": "7-32-32-r tanh Adam baseline and 7-32-32-r SiLU Adam+LBFGS; seeds1202421/1202422; 12 seconds maximum each; Adam 1000 steps max; improved LBFGS up to 1600 iterations; validation every50 Adam /20 LBFGS; best validation coefficient checkpoint; eight stale LBFGS blocks",
+  "symbolic": "Shared affine denominator and affine numerators fitted from train-only neural predictions; normalized free centered energy coordinates plus raw derivatives; linearized initializer then variable projection max80 nfev; same rational family fitted directly to tomography comparator. Rational class supplied, not unrestricted symbolic discovery. Optional rationalization max denominator4000 before test.",
+  "gates": "geometry reconstruction <1e-8 validation; compression <1e-8; report failures without changing tolerances; model and symbolic freezes before test labels",
+  "limitations": "fixed five-band pair and polarized slots; no arbitrary bandcount, periodic integrated or full47 recovery claim"
+}

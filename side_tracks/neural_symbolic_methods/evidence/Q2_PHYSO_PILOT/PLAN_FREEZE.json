@@ -1,0 +1,28 @@
+{
+  "scope": "Three fixed-geometry five-band microscopic energy sensitivity channels, not all-47 recovery",
+  "method": "Official PhySO 1.1.11",
+  "seconds_per_channel": 175,
+  "operators": [
+    "add",
+    "sub",
+    "mul",
+    "div"
+  ],
+  "raw_inputs": [
+    "Enu",
+    "Egamma",
+    "Emu",
+    "E3",
+    "E4"
+  ],
+  "seeds": [
+    871230,
+    871231,
+    871232,
+    871233,
+    871234
+  ],
+  "selection": "validation relative L2; test evaluated only after expression frozen",
+  "physics": "Supplied dimensional units and derivative probes; no prescribed gaps or rational structure",
+  "other_methods": "Sym-Q blocked pending trained weights; MOSAIC-SR code/checkpoints not located"
+}

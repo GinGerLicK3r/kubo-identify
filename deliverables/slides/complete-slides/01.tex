@@ -1,0 +1,18 @@
+\begingroup
+\setbeamercolor{background canvas}{bg=CMURed}
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[Ink] (current page.north west) rectangle ([xshift=1.35cm]current page.south west);
+\foreach \y in {0,0.35,...,9}{\draw[white,opacity=.15,line width=.4pt] ([xshift=.15cm,yshift=-\y cm]current page.north west)--([xshift=1.2cm,yshift=-\y cm]current page.north west);}
+\draw[white,opacity=.35,line width=2pt] ([xshift=.55cm]current page.north west)--([xshift=.55cm]current page.south west);
+\draw[CMURed,line width=5pt] ([xshift=.85cm]current page.north west)--([xshift=.85cm]current page.south west);
+\node[anchor=north west,text=white,font=\sffamily\bfseries\fontsize{13}{16}\selectfont] at ([xshift=1.95cm,yshift=-.7cm]current page.north west){Carnegie Mellon University};
+\node[anchor=north west,text=white,font=\sffamily\fontsize{10}{13}\selectfont] at ([xshift=1.95cm,yshift=-1.3cm]current page.north west){Department of Physics};
+\node[anchor=north west,text=white,align=left,text width=12.5cm,font=\sffamily\bfseries\fontsize{23}{28}\selectfont] at ([xshift=1.95cm,yshift=-2.15cm]current page.north west){Machine Learning Facilitates\\the Study of Quantum Geometry};
+\draw[white,opacity=.65] ([xshift=2.05cm,yshift=-4.25cm]current page.north west)--([xshift=-.8cm,yshift=-4.25cm]current page.north east);
+\node[anchor=north west,text=white,align=left,text width=12cm,font=\sffamily\fontsize{11}{15}\selectfont] at ([xshift=1.95cm,yshift=-4.55cm]current page.north west){Quantum geometry offers a natural way to understand how\\condensed matter responds to external fields.};
+\node[anchor=south west,text=white,align=left,font=\sffamily\fontsize{10}{14}\selectfont] at ([xshift=1.95cm,yshift=.7cm]current page.south west){\textbf{Wen Li\quad $\cdot$\quad Phu Nguyen}\\CMU 10-749\quad /\quad Fall 2026};
+\end{tikzpicture}
+\talknote{01}
+\end{frame}
+\endgroup

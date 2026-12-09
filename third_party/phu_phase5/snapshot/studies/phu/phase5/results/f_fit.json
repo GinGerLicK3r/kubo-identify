@@ -1,0 +1,604 @@
+{
+ "library_sha256": "ce56c6c4b0907fcfd4431ff23e6ea162310adaa857965c8ad15ec5554ff0b8c8",
+ "columns": 655,
+ "models": [
+  "PHU_F3",
+  "PHU_F4",
+  "PHU_D6"
+ ],
+ "least_squares": {
+  "residual": 9.263466535384579e-15,
+  "n_terms": 47,
+  "terms": [
+   {
+    "index": 10,
+    "column": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) | \u2202_h\u2202_k\u03a9^{\u03bd\u03b3}_{ij}",
+    "value": -0.04166666666666672,
+    "fraction": "-1/24",
+    "deviation": 1.332267629550186e-15
+   },
+   {
+    "index": 16,
+    "column": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) | g^\u03bd_{hi} \u03a9^{\u03bd\u03b3}_{jk}",
+    "value": -0.08333333333333491,
+    "fraction": "-1/12",
+    "deviation": 1.8984813721089817e-14
+   },
+   {
+    "index": 17,
+    "column": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) | g^\u03bd_{hk} \u03a9^{\u03bd\u03b3}_{ij}",
+    "value": -0.08333333333333812,
+    "fraction": "-1/12",
+    "deviation": 5.745404152434856e-14
+   },
+   {
+    "index": 21,
+    "column": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) | \u03a9^\u03bd_{hi} g^{\u03bd\u03b3}_{jk}",
+    "value": -0.08333333333333394,
+    "fraction": "-1/12",
+    "deviation": 7.32747196252598e-15
+   },
+   {
+    "index": 26,
+    "column": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) | g^\u03b3_{hi} \u03a9^{\u03bd\u03b3}_{jk}",
+    "value": -0.25000000000000355,
+    "fraction": "-1/4",
+    "deviation": 1.4210854715201802e-14
+   },
+   {
+    "index": 28,
+    "column": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) | \u03a9^\u03b3_{hi} g^{\u03bd\u03b3}_{jk}",
+    "value": 0.0833333333333305,
+    "fraction": "1/12",
+    "deviation": 3.3972824553530945e-14
+   },
+   {
+    "index": 40,
+    "column": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) | Im[Tr[\u2202_h e^{\u03b3\u03bd}_i \u2202_k e^{\u03bd\u03b3}_j]]",
+    "value": 0.1666666666666673,
+    "fraction": "1/6",
+    "deviation": 3.830269434956776e-15
+   },
+   {
+    "index": 53,
+    "column": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) | \u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\u2202_hTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]",
+    "value": 0.16666666666666613,
+    "fraction": "1/6",
+    "deviation": 3.1641356201817064e-15
+   },
+   {
+    "index": 57,
+    "column": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) | \u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\u2202_iTr[e^{\u03bd\u03b3}_j e^{\u03b3\u03c3}_h e^{\u03c3\u03bd}_k]]",
+    "value": -0.16666666666666655,
+    "fraction": "-1/6",
+    "deviation": 6.661338147750944e-16
+   },
+   {
+    "index": 71,
+    "column": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) | \u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_h \u2202_j e^{\u03c3\u03bd}_k]]",
+    "value": -0.16666666666666774,
+    "fraction": "-1/6",
+    "deviation": 6.494804694057124e-15
+   },
+   {
+    "index": 79,
+    "column": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) | \u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03b3}_i \u2202_k e^{\u03b3\u03bd}_j]]",
+    "value": 0.16666666666666627,
+    "fraction": "1/6",
+    "deviation": 2.3314683517128343e-15
+   },
+   {
+    "index": 81,
+    "column": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) | \u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03b3}_k \u2202_i e^{\u03b3\u03bd}_j]]",
+    "value": 0.1666666666666586,
+    "fraction": "1/6",
+    "deviation": 4.8294701571196645e-14
+   },
+   {
+    "index": 116,
+    "column": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) | \u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_h e^{\u03c3\u03c4}_j e^{\u03c4\u03bd}_k]]",
+    "value": -0.16666666666667612,
+    "fraction": "-1/6",
+    "deviation": 5.678790770957353e-14
+   },
+   {
+    "index": 216,
+    "column": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd) | g^{\u03bd\u03b3}_{hi} \u03a9^{\u03bd\u03bc}_{jk}",
+    "value": -0.08333333333332964,
+    "fraction": "-1/12",
+    "deviation": 4.429789868254571e-14
+   },
+   {
+    "index": 219,
+    "column": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd) | g^{\u03bd\u03b3}_{hi} \u03a9^{\u03b3\u03bc}_{jk}",
+    "value": -0.08333333333333419,
+    "fraction": "-1/12",
+    "deviation": 1.032507412901385e-14
+   },
+   {
+    "index": 221,
+    "column": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd) | \u03a9^{\u03bd\u03b3}_{hi} g^{\u03bd\u03bc}_{jk}",
+    "value": 0.24999999999999523,
+    "fraction": "1/4",
+    "deviation": 1.909583602355306e-14
+   },
+   {
+    "index": 224,
+    "column": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd) | \u03a9^{\u03bd\u03b3}_{hi} g^{\u03b3\u03bc}_{jk}",
+    "value": -0.2500000000000008,
+    "fraction": "-1/4",
+    "deviation": 3.108624468950429e-15
+   },
+   {
+    "index": 253,
+    "column": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd) | Re[\u2202_hTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_j e^{\u03bc\u03bd}_k]]",
+    "value": -0.33333333333333287,
+    "fraction": "-1/3",
+    "deviation": 1.3322676295501896e-15
+   },
+   {
+    "index": 255,
+    "column": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd) | Re[\u2202_hTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_k e^{\u03bc\u03bd}_j]]",
+    "value": -0.16666666666666782,
+    "fraction": "-1/6",
+    "deviation": 6.994405055138437e-15
+   },
+   {
+    "index": 282,
+    "column": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd) | Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_h \u2202_k e^{\u03bc\u03bd}_j]]",
+    "value": -0.16666666666666588,
+    "fraction": "-1/6",
+    "deviation": 4.6629367034256796e-15
+   },
+   {
+    "index": 284,
+    "column": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd) | Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_j \u2202_h e^{\u03bc\u03bd}_k]]",
+    "value": 0.16666666666666569,
+    "fraction": "1/6",
+    "deviation": 5.828670879282106e-15
+   },
+   {
+    "index": 288,
+    "column": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd) | Re[Tr[e^{\u03bd\u03bc}_h e^{\u03bc\u03b3}_i \u2202_k e^{\u03b3\u03bd}_j]]",
+    "value": -0.3333333333333337,
+    "fraction": "-1/3",
+    "deviation": 1.165734175856413e-15
+   },
+   {
+    "index": 294,
+    "column": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd) | Re[Tr[e^{\u03bd\u03bc}_i e^{\u03bc\u03b3}_h \u2202_k e^{\u03b3\u03bd}_j]]",
+    "value": -0.16666666666666693,
+    "fraction": "-1/6",
+    "deviation": 1.665334536937732e-15
+   },
+   {
+    "index": 400,
+    "column": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd) | \u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_h e^{\u03bc\u03c3}_j e^{\u03c3\u03bd}_k]]",
+    "value": 0.3333333333333322,
+    "fraction": "1/3",
+    "deviation": 3.330669073875481e-15
+   },
+   {
+    "index": 402,
+    "column": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd) | \u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_j e^{\u03bc\u03c3}_h e^{\u03c3\u03bd}_k]]",
+    "value": 0.1666666666666669,
+    "fraction": "1/6",
+    "deviation": 1.4988010832439592e-15
+   },
+   {
+    "index": 406,
+    "column": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd) | \u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_h e^{\u03c3\u03bc}_j e^{\u03bc\u03bd}_k]]",
+    "value": -0.3333333333333341,
+    "fraction": "-1/3",
+    "deviation": 2.3314683517128236e-15
+   },
+   {
+    "index": 408,
+    "column": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd) | \u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_h e^{\u03c3\u03bc}_k e^{\u03bc\u03bd}_j]]",
+    "value": -0.16666666666666477,
+    "fraction": "-1/6",
+    "deviation": 1.1324274851176726e-14
+   },
+   {
+    "index": 457,
+    "column": "v^\u03b3_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) | \u2202_k\u03a9^{\u03bd\u03b3}_{ij}",
+    "value": -0.04166666666666678,
+    "fraction": "-1/24",
+    "deviation": 2.8310687127941413e-15
+   },
+   {
+    "index": 467,
+    "column": "v^\u03b3_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) | \u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]",
+    "value": 0.16666666666666566,
+    "fraction": "1/6",
+    "deviation": 5.995204332975882e-15
+   },
+   {
+    "index": 479,
+    "column": "v^\u03b3_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) | \u2202_h\u03a9^{\u03bd\u03b3}_{jk}",
+    "value": 0.027777777777777717,
+    "fraction": "1/36",
+    "deviation": 2.1233015345956166e-15
+   },
+   {
+    "index": 480,
+    "column": "v^\u03b3_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) | T^{\u03bd\u03b3}_{hjk}",
+    "value": -0.08333333333333384,
+    "fraction": "-1/12",
+    "deviation": 6.161737786669581e-15
+   },
+   {
+    "index": 482,
+    "column": "v^\u03b3_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) | Im[\ud835\udcaf^{\u03bd\u03b3}_{h,jk}]",
+    "value": 0.02777777777778224,
+    "fraction": "1/36",
+    "deviation": 1.6074641617788903e-13
+   },
+   {
+    "index": 491,
+    "column": "v^\u03b3_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) | \u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_j e^{\u03b3\u03c3}_h e^{\u03c3\u03bd}_k]]",
+    "value": -0.08333333333333443,
+    "fraction": "-1/12",
+    "deviation": 1.3156142841807933e-14
+   },
+   {
+    "index": 517,
+    "column": "v^\u03bc_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) | Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_j e^{\u03bc\u03bd}_k]]",
+    "value": -0.16666666666666738,
+    "fraction": "-1/6",
+    "deviation": 4.329869796038092e-15
+   },
+   {
+    "index": 519,
+    "column": "v^\u03bc_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) | Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_k e^{\u03bc\u03bd}_j]]",
+    "value": -0.16666666666666677,
+    "fraction": "-1/6",
+    "deviation": 6.661338147750935e-16
+   },
+   {
+    "index": 572,
+    "column": "v^\u03bc_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) | Re[Tr[e^{\u03bd\u03b3}_j e^{\u03b3\u03bc}_h e^{\u03bc\u03bd}_k]]",
+    "value": 0.16666666666666835,
+    "fraction": "1/6",
+    "deviation": 1.015854067532008e-14
+   },
+   {
+    "index": 601,
+    "column": "v^\u03bd_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) | \u2202_k\u03a9^{\u03bd\u03b3}_{ij}",
+    "value": 0.04166666666666664,
+    "fraction": "1/24",
+    "deviation": 6.661338147750944e-16
+   },
+   {
+    "index": 603,
+    "column": "v^\u03bd_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) | Im[\ud835\udcaf^{\u03bd\u03b3}_{i,jk}]",
+    "value": -0.16666666666667077,
+    "fraction": "-1/6",
+    "deviation": 2.464695114667787e-14
+   },
+   {
+    "index": 611,
+    "column": "v^\u03bd_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) | \u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]",
+    "value": 0.16666666666666902,
+    "fraction": "1/6",
+    "deviation": 1.4155343563970546e-14
+   },
+   {
+    "index": 623,
+    "column": "v^\u03bd_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) | \u2202_h\u03a9^{\u03bd\u03b3}_{jk}",
+    "value": -0.027777777777777936,
+    "fraction": "-1/36",
+    "deviation": 5.745404152435153e-15
+   },
+   {
+    "index": 624,
+    "column": "v^\u03bd_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) | T^{\u03bd\u03b3}_{hjk}",
+    "value": 0.08333333333333376,
+    "fraction": "1/12",
+    "deviation": 5.162537064506952e-15
+   },
+   {
+    "index": 626,
+    "column": "v^\u03bd_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) | Im[\ud835\udcaf^{\u03bd\u03b3}_{h,jk}]",
+    "value": -0.027777777777777637,
+    "fraction": "-1/36",
+    "deviation": 4.99600361081323e-15
+   },
+   {
+    "index": 635,
+    "column": "v^\u03bd_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) | \u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_j e^{\u03b3\u03c3}_h e^{\u03c3\u03bd}_k]]",
+    "value": -0.0833333333333312,
+    "fraction": "-1/12",
+    "deviation": 2.5479618415147993e-14
+   },
+   {
+    "index": 642,
+    "column": "\u2202_h\u2202_i\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) | \u03a9^{\u03bd\u03b3}_{jk}",
+    "value": 0.04166666666666657,
+    "fraction": "1/24",
+    "deviation": 2.3314683517128343e-15
+   },
+   {
+    "index": 645,
+    "column": "\u2202_h\u2202_k\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) | \u03a9^{\u03bd\u03b3}_{ij}",
+    "value": -0.08333333333333333,
+    "fraction": "-1/12",
+    "deviation": 0.0
+   },
+   {
+    "index": 651,
+    "column": "\u2202_h\u2202_i\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) | \u03a9^{\u03bd\u03b3}_{jk}",
+    "value": -0.04166666666666655,
+    "fraction": "-1/24",
+    "deviation": 2.6645352591003828e-15
+   },
+   {
+    "index": 654,
+    "column": "\u2202_h\u2202_k\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd) | \u03a9^{\u03bd\u03b3}_{ij}",
+    "value": 0.0833333333333336,
+    "fraction": "1/12",
+    "deviation": 3.3306690738754586e-15
+   }
+  ],
+  "rational_residual": 3.796148945181426e-15,
+  "validation_residual": 2.452667926257143e-15
+ },
+ "lasso": {
+  "lam": 6.005904513218363e-10,
+  "converged": false,
+  "sweeps": 20000,
+  "kkt_normalized": 0.00013225839254968054,
+  "selected": 651,
+  "residual": 0.019990230345668422,
+  "validation_residual": 0.06810645871598577,
+  "seconds": 14.382310152053833
+ },
+ "comparison_with_E": {
+  "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+   "3D n = 6 rows": {
+    "fitted_terms": 13,
+    "lasso_terms": 117,
+    "canonical_terms_n6": 13,
+    "canonical_terms_n5": 13,
+    "fit_vs_canonical_n6": 1.5419094772034005e-15,
+    "fit_vs_canonical_n5": 1.5419094772034005e-15
+   },
+   "3D n = 5 rows": {
+    "fitted_terms": 13,
+    "lasso_terms": 117,
+    "canonical_terms_n6": 13,
+    "canonical_terms_n5": 13,
+    "fit_vs_canonical_n6": 2.3946601471170634e-15,
+    "fit_vs_canonical_n5": 2.3946601471170634e-15
+   },
+   "term_by_term_equal_to_canonical_n5": true,
+   "term_by_term_equal_to_canonical_n6": true
+  },
+  "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)": {
+   "3D n = 6 rows": {
+    "fitted_terms": 14,
+    "lasso_terms": 330,
+    "canonical_terms_n6": 14,
+    "canonical_terms_n5": 14,
+    "fit_vs_canonical_n6": 6.4788082008433984e-15,
+    "fit_vs_canonical_n5": 6.4788082008433984e-15
+   },
+   "3D n = 5 rows": {
+    "fitted_terms": 14,
+    "lasso_terms": 330,
+    "canonical_terms_n6": 14,
+    "canonical_terms_n5": 14,
+    "fit_vs_canonical_n6": 4.0004805509293055e-15,
+    "fit_vs_canonical_n5": 4.0004805509293055e-15
+   },
+   "term_by_term_equal_to_canonical_n5": true,
+   "term_by_term_equal_to_canonical_n6": true
+  },
+  "v^\u03b3_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+   "3D n = 6 rows": {
+    "fitted_terms": 2,
+    "lasso_terms": 18,
+    "canonical_terms_n6": 2,
+    "canonical_terms_n5": 2,
+    "fit_vs_canonical_n6": 2.851862307878867e-15,
+    "fit_vs_canonical_n5": 2.851862307878867e-15
+   },
+   "3D n = 5 rows": {
+    "fitted_terms": 2,
+    "lasso_terms": 18,
+    "canonical_terms_n6": 2,
+    "canonical_terms_n5": 2,
+    "fit_vs_canonical_n6": 2.8417272401711807e-15,
+    "fit_vs_canonical_n5": 2.8417272401711807e-15
+   },
+   "term_by_term_equal_to_canonical_n5": true,
+   "term_by_term_equal_to_canonical_n6": true
+  },
+  "v^\u03b3_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+   "3D n = 6 rows": {
+    "fitted_terms": 4,
+    "lasso_terms": 24,
+    "canonical_terms_n6": 4,
+    "canonical_terms_n5": 4,
+    "fit_vs_canonical_n6": 6.422918945989373e-15,
+    "fit_vs_canonical_n5": 6.422918945989373e-15
+   },
+   "3D n = 5 rows": {
+    "fitted_terms": 4,
+    "lasso_terms": 24,
+    "canonical_terms_n6": 4,
+    "canonical_terms_n5": 4,
+    "fit_vs_canonical_n6": 7.698199037074136e-15,
+    "fit_vs_canonical_n5": 7.698199037074136e-15
+   },
+   "term_by_term_equal_to_canonical_n5": true,
+   "term_by_term_equal_to_canonical_n6": true
+  },
+  "v^\u03bc_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+   "3D n = 6 rows": {
+    "fitted_terms": 2,
+    "lasso_terms": 45,
+    "canonical_terms_n6": 2,
+    "canonical_terms_n5": 2,
+    "fit_vs_canonical_n6": 3.0036984636203522e-15,
+    "fit_vs_canonical_n5": 3.0036984636203522e-15
+   },
+   "3D n = 5 rows": {
+    "fitted_terms": 2,
+    "lasso_terms": 45,
+    "canonical_terms_n6": 2,
+    "canonical_terms_n5": 2,
+    "fit_vs_canonical_n6": 2.9869135471889514e-15,
+    "fit_vs_canonical_n5": 2.9869135471889514e-15
+   },
+   "term_by_term_equal_to_canonical_n5": true,
+   "term_by_term_equal_to_canonical_n6": true
+  },
+  "v^\u03bc_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+   "3D n = 6 rows": {
+    "fitted_terms": 1,
+    "lasso_terms": 57,
+    "canonical_terms_n6": 1,
+    "canonical_terms_n5": 1,
+    "fit_vs_canonical_n6": 1.0154174761838064e-14,
+    "fit_vs_canonical_n5": 1.0154174761838064e-14
+   },
+   "3D n = 5 rows": {
+    "fitted_terms": 1,
+    "lasso_terms": 57,
+    "canonical_terms_n6": 1,
+    "canonical_terms_n5": 1,
+    "fit_vs_canonical_n6": 1.0151651721276945e-14,
+    "fit_vs_canonical_n5": 1.0151651721276945e-14
+   },
+   "term_by_term_equal_to_canonical_n5": true,
+   "term_by_term_equal_to_canonical_n6": true
+  },
+  "v^\u03bd_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+   "3D n = 6 rows": {
+    "fitted_terms": 3,
+    "lasso_terms": 18,
+    "canonical_terms_n6": 3,
+    "canonical_terms_n5": 3,
+    "fit_vs_canonical_n6": 1.362458130979084e-15,
+    "fit_vs_canonical_n5": 1.362458130979084e-15
+   },
+   "3D n = 5 rows": {
+    "fitted_terms": 3,
+    "lasso_terms": 18,
+    "canonical_terms_n6": 3,
+    "canonical_terms_n5": 3,
+    "fit_vs_canonical_n6": 2.2833320155412458e-15,
+    "fit_vs_canonical_n5": 2.2833320155412458e-15
+   },
+   "term_by_term_equal_to_canonical_n5": true,
+   "term_by_term_equal_to_canonical_n6": true
+  },
+  "v^\u03bd_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+   "3D n = 6 rows": {
+    "fitted_terms": 4,
+    "lasso_terms": 24,
+    "canonical_terms_n6": 4,
+    "canonical_terms_n5": 4,
+    "fit_vs_canonical_n6": 5.6885453259014224e-15,
+    "fit_vs_canonical_n5": 5.6885453259014224e-15
+   },
+   "3D n = 5 rows": {
+    "fitted_terms": 4,
+    "lasso_terms": 24,
+    "canonical_terms_n6": 4,
+    "canonical_terms_n5": 4,
+    "fit_vs_canonical_n6": 6.1986956707860505e-15,
+    "fit_vs_canonical_n5": 6.1986956707860505e-15
+   },
+   "term_by_term_equal_to_canonical_n5": true,
+   "term_by_term_equal_to_canonical_n6": true
+  },
+  "\u2202_h\u2202_i\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+   "3D n = 6 rows": {
+    "fitted_terms": 1,
+    "lasso_terms": 6,
+    "canonical_terms_n6": 1,
+    "canonical_terms_n5": 1,
+    "fit_vs_canonical_n6": 2.3222878543018286e-15,
+    "fit_vs_canonical_n5": 2.3222878543018286e-15
+   },
+   "3D n = 5 rows": {
+    "fitted_terms": 1,
+    "lasso_terms": 6,
+    "canonical_terms_n6": 1,
+    "canonical_terms_n5": 1,
+    "fit_vs_canonical_n6": 2.3447609413553436e-15,
+    "fit_vs_canonical_n5": 2.3447609413553436e-15
+   },
+   "term_by_term_equal_to_canonical_n5": true,
+   "term_by_term_equal_to_canonical_n6": true
+  },
+  "\u2202_h\u2202_k\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+   "3D n = 6 rows": {
+    "fitted_terms": 1,
+    "lasso_terms": 3,
+    "canonical_terms_n6": 1,
+    "canonical_terms_n5": 1,
+    "fit_vs_canonical_n6": 0.0,
+    "fit_vs_canonical_n5": 0.0
+   },
+   "3D n = 5 rows": {
+    "fitted_terms": 1,
+    "lasso_terms": 3,
+    "canonical_terms_n6": 1,
+    "canonical_terms_n5": 1,
+    "fit_vs_canonical_n6": 0.0,
+    "fit_vs_canonical_n5": 0.0
+   },
+   "term_by_term_equal_to_canonical_n5": true,
+   "term_by_term_equal_to_canonical_n6": true
+  },
+  "\u2202_h\u2202_i\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+   "3D n = 6 rows": {
+    "fitted_terms": 1,
+    "lasso_terms": 6,
+    "canonical_terms_n6": 1,
+    "canonical_terms_n5": 1,
+    "fit_vs_canonical_n6": 2.6778227722888828e-15,
+    "fit_vs_canonical_n5": 2.6778227722888828e-15
+   },
+   "3D n = 5 rows": {
+    "fitted_terms": 1,
+    "lasso_terms": 6,
+    "canonical_terms_n6": 1,
+    "canonical_terms_n5": 1,
+    "fit_vs_canonical_n6": 2.6781545860343405e-15,
+    "fit_vs_canonical_n5": 2.6781545860343405e-15
+   },
+   "term_by_term_equal_to_canonical_n5": true,
+   "term_by_term_equal_to_canonical_n6": true
+  },
+  "\u2202_h\u2202_k\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)": {
+   "3D n = 6 rows": {
+    "fitted_terms": 1,
+    "lasso_terms": 3,
+    "canonical_terms_n6": 1,
+    "canonical_terms_n5": 1,
+    "fit_vs_canonical_n6": 3.3188915852659785e-15,
+    "fit_vs_canonical_n5": 3.3188915852659785e-15
+   },
+   "3D n = 5 rows": {
+    "fitted_terms": 1,
+    "lasso_terms": 3,
+    "canonical_terms_n6": 1,
+    "canonical_terms_n5": 1,
+    "fit_vs_canonical_n6": 3.3333108856855402e-15,
+    "fit_vs_canonical_n5": 3.3333108856855402e-15
+   },
+   "term_by_term_equal_to_canonical_n5": true,
+   "term_by_term_equal_to_canonical_n6": true
+  }
+ },
+ "lasso_selected_vs_E_terms": {
+  "lasso": 651,
+  "least_squares": 47,
+  "canonical_n6": 47,
+  "canonical_n5": 47
+ }
+}

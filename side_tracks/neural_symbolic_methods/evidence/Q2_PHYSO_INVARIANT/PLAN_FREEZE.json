@@ -1,0 +1,20 @@
+{
+  "inputs": "five raw band energies centered by sample mean; no pairwise gap supplied",
+  "geometry": "pivoted QR selects independent named columns; per-spectrum LS coefficient tomography",
+  "selected": "one dominant proportional group in each derivative channel, first two dominant base groups; training magnitude only",
+  "seeds": [
+    991802,
+    991803,
+    991804,
+    991810,
+    991811,
+    991812,
+    991850,
+    991851,
+    991852
+  ],
+  "symbolic": "official PhySO, four arithmetic operations, max31 tokens, six constants, independent per-group search",
+  "validation": "freeze by validation; gap-only, shift-only and combined tests; new geometry reconstruction of selected contribution",
+  "scope": "selected coefficient groups, not claimed full47 recovery",
+  "budget_seconds": 1400
+}

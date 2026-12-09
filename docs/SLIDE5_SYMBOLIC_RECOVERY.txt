@@ -1,0 +1,74 @@
+SLIDE 5 FROZEN-NETWORK SYMBOLIC RECOVERY -- 2026-12-03
+
+Result
+The frozen validation-selected 3-32-32-4 SiLU network from
+Q1_GEOMETRY_NN_REFINE/refine-01 (seed1202102) yields:
+ C1 = 0.9999430516131735 Sx/Delta
+ C2 = -1.0003544623564626 Sy/Delta
+ C3 = -1.0005672583090317
+ C4 = 0.
+Thus K1_hat = C1 gxy + C2 gxx + C3 Dx_gxy + C4 Dy_gxx.
+This is approximate symbolic recovery from frozen neural outputs.
+No network retraining or Kubo-label coefficient refit was performed.
+
+Procedure and supplied assumptions
+For each coefficient independently, enumerate polynomial numerators of degree
+0,1,2 divided by 1 or one input (Delta,Sx,Sy) to power1 or2. Reject denominators
+that cross zero on the train/validation input range. Fit scalar coefficients
+to the frozen network outputs on the original training inputs, prune at
+relative contribution cutoffs0,1e-4,1e-3,1e-2,.05, and refit to those outputs.
+Select the simplest expression reaching0.5% validation-network fidelity,
+using scale=max(training channel RMS,0.1). Fall back to best fidelity if none
+passes. Zero is an explicit candidate. Selected scaled validation fidelities:
+C1 0.274366%, C2 0.141857%, C3 0.032814%, C4 0.101585%.
+These are fidelity-to-network metrics, distinct from analytical coefficient
+errors. The0.1 floor prevents fitting tiny spurious zero-channel variations.
+
+The network already takes Delta,Sx,Sy as inputs. The arithmetic grammar can
+construct inverse gaps. This is bounded symbolic distillation with complexity
+selection, not discovery from raw band energies or unrestricted symbolic
+regression. The known benchmark is exposed to the researcher; no historical
+answer-blind claim is made. Analytical coefficients and Kubo test labels enter
+evaluation only after the symbolic choices are frozen.
+
+Fresh tests (all errors percent)
+Regime        Network response  Symbolic response  Network C1/C2  Symbolic C1/C2
+In domain        0.090480          0.039320            0.273575       0.025330
+Lower gaps       3.081735          0.036130            5.814102       0.024404
+Higher gaps      1.157114          0.040328            4.366567       0.025703
+Symbolic C3 relative error is0.056726% in all regimes; C4 is exactly zero.
+C1/C2 joint relative Frobenius error is reported separately to avoid hiding
+energy-dependent errors behind C3=-1. Response error is the RMS of per-texture
+relative L2 errors, matching the original network report.
+
+Each regime has512 new momentum/spectrum rows and8 fresh geometry textures,
+4096 scalar Kubo labels. Texture seed1203303; spectral seeds1203313..15;
+momentum permutation entries1792:2304 are disjoint from earlier train,
+validation and test positions. Gap-scale intervals are0.65..1.35,0.40..0.55,
+and1.60..1.90. They are scale intervals, not literal Delta intervals.
+All symbolic models were frozen before generating test Kubo labels.
+These new tests are now exposed. They test smooth controlled pointwise
+Hamiltonian families, not arbitrary Hamiltonians or converged BZ integrals.
+Earlier slide5 errors0.1428%/0.3181% used a different test set; compare methods
+within this new matched table, not across those datasets.
+
+Exact-form rounding hypothesis
+A predeclared rule rounds fitted constants within0.005 of an integer.
+It yields (Sx/Delta,-Sy/Delta,-1,0), algebraically the known benchmark form.
+That is a successful simple-form candidate, not a numerical proof of identity.
+Rounded-form response errors with numerical geometry are0.076289%,0.068658%,
+0.078743%. Coefficient error is machine precision. The reference formula with
+analytic geometry matches Kubo labels at about8e-14 percent on these samples.
+The unrounded fit has lower numerical-geometry response error because it can
+partly compensate finite-difference geometry errors inherited from the network.
+Lower response error alone therefore does not identify the most exact formula.
+
+Artifacts and accounting
+Driver: scripts/distill_slide5_network.py
+Plan: workflow/work/Q1_SLIDE5_DISTILL/PLAN_FREEZE.json
+Output: workflow/work/Q1_SLIDE5_DISTILL/distill-01/
+Includes all candidates, model_freeze.json, fresh test configuration, independent
+test arrays, coefficient predictions and results.json. The checkpoint SHA256
+is recorded and verified unchanged after the run. Existing evidence preserved.
+Accounted execution8.2809122001seconds; project2852.4804907008/3000seconds.
+No slide edit or publication performed.

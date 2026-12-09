@@ -1,6 +1,6 @@
 {
   "project": "CMU10749_quantum_geometric_formula_discovery",
-  "state_version": 96,
+  "state_version": 98,
   "created_date": "2026-10-14",
   "scientific_status": "NONZERO_FINITE_SAMPLE_CALIBRATION_PASS",
   "active_task_id": "QGEOM_NLOM_T001R",
@@ -51,7 +51,8 @@
     "QGEOM_HYBRID_Q1_PILOT_20261022",
     "QGEOM_EFIELD35_PILOT_20261022",
     "QGEOM_FLAT_E5_DISCOVERY_20261023",
-    "QGEOM_FLAT_E5_ALGEBRA_20261024"
+    "QGEOM_FLAT_E5_ALGEBRA_20261024",
+    "Q1_2B_SELECTION001"
   ],
   "accepted_checkpoints": [
     1,
@@ -62,7 +63,7 @@
   "latest_return_path": "workflow/outbox/QGEOM_NLOM_T001R/report.md",
   "repository_version_or_hash": "sha256:4357e9470a9babf9c203e012f46ec24fb7a2967cf554a2ce19219b3ce94926d0",
   "source_brief_sha256": "7f8194975b9cc940d9ae9512bc39a0ada2d2e04f939a33a8941ce7007efda671",
-  "cumulative_numerical_subprocess_seconds": 1150.6347791004064,
+  "cumulative_numerical_subprocess_seconds": 2852.480490700791,
   "per_task_consumption": {
     "CP1_T001": {
       "numerical_subprocess_seconds": 15.985624800047436,
@@ -814,6 +815,307 @@
       "test_commands": 1,
       "closed_for_review": true,
       "no_further_execution_authorized": true
+    },
+    "Q1_2B_SELECTION001": {
+      "status": "COMPARISON_COMPLETE_READY_FOR_REVIEW",
+      "task_limit_seconds": 48,
+      "numerical_subprocess_seconds": 2.916122099966742,
+      "test_commands": 1
+    },
+    "Q1_RATIONAL": {
+      "status": "COMPLETE_READY_FOR_REVIEW",
+      "task_limit_seconds": 42,
+      "numerical_subprocess_seconds": 2.1505951000144705,
+      "test_commands": 2
+    },
+    "Q1_SYMBOLIC_COMPARE": {
+      "status": "COMPLETE_READY_FOR_REVIEW",
+      "task_limit_seconds": 35,
+      "numerical_subprocess_seconds": 1.6131726000458002,
+      "test_commands": 1
+    },
+    "DC_QPAIR_AV": {
+      "status": "IMPLEMENTING",
+      "task_limit_seconds": 12,
+      "numerical_subprocess_seconds": 0.7412139000371099,
+      "test_commands": 1
+    },
+    "DC_KUBO_QPAIR": {
+      "status": "IMPLEMENTING",
+      "task_limit_seconds": 37,
+      "numerical_subprocess_seconds": 0.33269820001441985,
+      "test_commands": 1
+    },
+    "DC_QPAIR_BZ": {
+      "status": "IMPLEMENTING",
+      "task_limit_seconds": 36,
+      "numerical_subprocess_seconds": 10.9989338000305,
+      "test_commands": 1
+    },
+    "DC_CHART_CHECK": {
+      "status": "IMPLEMENTING",
+      "task_limit_seconds": 27,
+      "numerical_subprocess_seconds": 0.8518951000878587,
+      "test_commands": 1
+    },
+    "DC_CHART_CURVED": {
+      "status": "IMPLEMENTING",
+      "task_limit_seconds": 18,
+      "numerical_subprocess_seconds": 0.9308243000414222,
+      "test_commands": 1
+    },
+    "Q1_RAW_ENERGY": {
+      "status": "IMPLEMENTING",
+      "task_limit_seconds": 25,
+      "numerical_subprocess_seconds": 1.1824671999784186,
+      "test_commands": 1
+    },
+    "Q1_STAGED_ENERGY": {
+      "status": "IMPLEMENTING",
+      "task_limit_seconds": 25,
+      "numerical_subprocess_seconds": 1.2737180000403896,
+      "test_commands": 1
+    },
+    "Q1_STAGED_AUDIT": {
+      "status": "IMPLEMENTING",
+      "task_limit_seconds": 10,
+      "numerical_subprocess_seconds": 0.8686549999983981,
+      "test_commands": 1
+    },
+    "Q1_GAP_PRUNE": {
+      "status": "IMPLEMENTING",
+      "task_limit_seconds": 21,
+      "numerical_subprocess_seconds": 2.6379307999741286,
+      "test_commands": 1
+    },
+    "Q2_RAW_COMPONENT": {
+      "status": "READY_FOR_REVIEW",
+      "task_limit_seconds": 22.5,
+      "numerical_subprocess_seconds": 0.7291023000143468,
+      "test_commands": 1
+    },
+    "Q2_RAW_AUDIT": {
+      "status": "READY_FOR_REVIEW",
+      "task_limit_seconds": 19,
+      "numerical_subprocess_seconds": 0.808422000030987,
+      "test_commands": 1
+    },
+    "Q2_FULL_DISCOVERY": {
+      "status": "READY_FOR_REVIEW",
+      "task_limit_seconds": 20,
+      "numerical_subprocess_seconds": 0.5484705999260768,
+      "test_commands": 1
+    },
+    "Q2_REFERENCE_COMPARE": {
+      "status": "READY_FOR_REVIEW",
+      "task_limit_seconds": 20,
+      "numerical_subprocess_seconds": 0.3574028000002727,
+      "test_commands": 1
+    },
+    "Q2_PERIODIC_47": {
+      "status": "READY_FOR_REVIEW",
+      "task_limit_seconds": 14,
+      "numerical_subprocess_seconds": 2.5607777999248356,
+      "test_commands": 1
+    },
+    "Q2_NAMED_SEARCH": {
+      "status": "READY_FOR_REVIEW",
+      "task_limit_seconds": 18,
+      "numerical_subprocess_seconds": 1.217174999997951,
+      "test_commands": 1
+    },
+    "Q2_NAMED_HELDOUT": {
+      "status": "READY_FOR_REVIEW",
+      "task_limit_seconds": 18,
+      "numerical_subprocess_seconds": 2.437052100081928,
+      "test_commands": 1
+    },
+    "Q2_NAMED_FULL": {
+      "status": "READY_FOR_REVIEW",
+      "task_limit_seconds": 20,
+      "numerical_subprocess_seconds": 2.360940400045365,
+      "test_commands": 1
+    },
+    "Q2_RATIONAL_TRAIN": {
+      "numerical_subprocess_seconds": 3.701608399976976,
+      "status": "READY_FOR_REVIEW",
+      "test_commands": 1,
+      "task_limit_seconds": 11
+    },
+    "Q2_PHYSO_PILOT": {
+      "status": "IMPLEMENTING",
+      "task_limit_seconds": 600,
+      "numerical_subprocess_seconds": 372.98950359993614,
+      "test_commands": 3
+    },
+    "Q2_PHYSO_SEPARATE": {
+      "status": "IMPLEMENTING",
+      "task_limit_seconds": 100,
+      "numerical_subprocess_seconds": 8.766058000037447,
+      "test_commands": 1
+    },
+    "Q2_PHYSO_INVARIANT": {
+      "status": "IMPLEMENTING",
+      "task_limit_seconds": 1200,
+      "numerical_subprocess_seconds": 573.6251734000398,
+      "test_commands": 2
+    },
+    "Q2_PHYSO_VALIDATE": {
+      "status": "IMPLEMENTING",
+      "task_limit_seconds": 100,
+      "numerical_subprocess_seconds": 2.460473299957812,
+      "test_commands": 1
+    },
+    "GENERAL_ENERGY_BENCH": {
+      "status": "IMPLEMENTING",
+      "task_limit_seconds": 750,
+      "numerical_subprocess_seconds": 2.1581388999475166,
+      "test_commands": 1
+    },
+    "GENERAL_ENERGY_BENCH_V2": {
+      "status": "IMPLEMENTING",
+      "task_limit_seconds": 100,
+      "numerical_subprocess_seconds": 2.1584568000398576,
+      "test_commands": 1
+    },
+    "GENERAL_ENERGY_AUDIT": {
+      "status": "IMPLEMENTING",
+      "task_limit_seconds": 30,
+      "numerical_subprocess_seconds": 1.4834541999734938,
+      "test_commands": 1
+    },
+    "GENERAL_ENERGY_CHALLENGE": {
+      "status": "IMPLEMENTING",
+      "task_limit_seconds": 30,
+      "numerical_subprocess_seconds": 1.397235200041905,
+      "test_commands": 1
+    },
+    "PHYSO_TIME_PILOT": {
+      "status": "IMPLEMENTING",
+      "task_limit_seconds": 330,
+      "numerical_subprocess_seconds": 102.10128579998855,
+      "test_commands": 1
+    },
+    "ADAPTIVE_KUBO_SAMPLING": {
+      "status": "IMPLEMENTING",
+      "task_limit_seconds": 600,
+      "numerical_subprocess_seconds": 4.512798500014469,
+      "test_commands": 1
+    },
+    "ADAPTIVE_KUBO_ONLINE": {
+      "status": "IMPLEMENTING",
+      "task_limit_seconds": 100,
+      "numerical_subprocess_seconds": 3.1934512000298128,
+      "test_commands": 1
+    },
+    "ADAPTIVE_KUBO_PLOT": {
+      "status": "IMPLEMENTING",
+      "task_limit_seconds": 20,
+      "numerical_subprocess_seconds": 1.180721600074321,
+      "test_commands": 1
+    },
+    "ADAPTIVE_Q2_SAMPLING": {
+      "status": "COMPLETE_READY_FOR_REVIEW",
+      "task_limit_seconds": 600,
+      "numerical_subprocess_seconds": 43.68017209996469,
+      "test_commands": 1
+    },
+    "Q2_SAMPLING_L1_DIAGNOSTIC": {
+      "status": "COMPLETE_READY_FOR_REVIEW",
+      "task_limit_seconds": 450,
+      "numerical_subprocess_seconds": 50.783714999910444,
+      "test_commands": 1
+    },
+    "ADAPTIVE_Q2_L1": {
+      "status": "COMPLETE_READY_FOR_REVIEW",
+      "task_limit_seconds": 500,
+      "numerical_subprocess_seconds": 87.64967100007925,
+      "test_commands": 1
+    },
+    "Q2_SAMPLING_REPORT": {
+      "status": "COMPLETE_READY_FOR_REVIEW",
+      "task_limit_seconds": 15,
+      "numerical_subprocess_seconds": 1.5232374999905005,
+      "test_commands": 1
+    },
+    "PSE_ENV_CHECK": {
+      "status": "COMPLETE_READY_FOR_REVIEW",
+      "task_limit_seconds": 20,
+      "numerical_subprocess_seconds": 12.094284399994649,
+      "test_commands": 2
+    },
+    "PSE_Q2_COMPARE": {
+      "status": "COMPLETE_READY_FOR_REVIEW",
+      "task_limit_seconds": 390,
+      "numerical_subprocess_seconds": 196.64760609995574,
+      "test_commands": 1
+    },
+    "PSE_SYMQ_REPORT": {
+      "status": "COMPLETE_READY_FOR_REVIEW",
+      "task_limit_seconds": 20,
+      "numerical_subprocess_seconds": 1.9509966000914574,
+      "test_commands": 1
+    },
+    "GEOMETRIC_SIMPLIFY": {
+      "status": "COMPLETE_READY_FOR_REVIEW",
+      "task_limit_seconds": 300,
+      "numerical_subprocess_seconds": 6.433302600053139,
+      "test_commands": 1
+    },
+    "GEOMETRIC_COMPLETE": {
+      "status": "COMPLETE_READY_FOR_REVIEW",
+      "task_limit_seconds": 120,
+      "numerical_subprocess_seconds": 3.3836598000489175,
+      "test_commands": 1
+    },
+    "GEOMETRIC_EXPORT": {
+      "status": "COMPLETE_READY_FOR_REVIEW",
+      "task_limit_seconds": 150,
+      "numerical_subprocess_seconds": 19.587340599973686,
+      "test_commands": 1
+    },
+    "GEOMETRIC_ML_VARIANTS": {
+      "status": "COMPLETE_READY_FOR_REVIEW",
+      "task_limit_seconds": 260,
+      "numerical_subprocess_seconds": 10.004515300039202,
+      "test_commands": 1
+    },
+    "Q1_GEOMETRY_NN_TUNE": {
+      "status": "COMPLETE_READY_FOR_REVIEW",
+      "task_limit_seconds": 240,
+      "numerical_subprocess_seconds": 28.742897999938577,
+      "test_commands": 1
+    },
+    "Q1_GEOMETRY_NN_REFINE": {
+      "status": "COMPLETE_READY_FOR_REVIEW",
+      "task_limit_seconds": 150,
+      "numerical_subprocess_seconds": 35.78946579992771,
+      "test_commands": 1
+    },
+    "Q2_GEOMETRY_NN": {
+      "status": "COMPLETE_READY_FOR_REVIEW",
+      "task_limit_seconds": 225,
+      "numerical_subprocess_seconds": 24.289792700088583,
+      "test_commands": 1
+    },
+    "Q2_GEOMETRY_NN_FULL": {
+      "status": "COMPLETE_READY_FOR_REVIEW",
+      "task_limit_seconds": 200,
+      "numerical_subprocess_seconds": 50.12983439990785,
+      "test_commands": 1
+    },
+    "Q2_GEOMETRY_NN_VERIFY": {
+      "status": "COMPLETE_READY_FOR_REVIEW",
+      "task_limit_seconds": 35,
+      "numerical_subprocess_seconds": 3.628379500005394,
+      "test_commands": 1
+    },
+    "Q1_SLIDE5_DISTILL": {
+      "status": "COMPLETED_READY_FOR_REVIEW",
+      "task_limit_seconds": 60,
+      "numerical_subprocess_seconds": 8.280912200105377,
+      "repair_cycles_consumed": 0,
+      "test_commands": 1
     }
   },
   "unreconciled_runs": [],
@@ -1829,8 +2131,8 @@
     "attempt_id": "test_m10-01",
     "command_id": "f10aea966bee4e1c9e6286f95b10e1c7",
     "command": "C:\\Users\\goose\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -B -m unittest discover -s tests -p test_mits_dc_continuous.py -v",
-    "start_utc": "2026-10-17T20:36:47.342454+00:00",
-    "end_utc": "2026-10-17T20:36:56.537579+00:00",
+    "start_utc": "2026-10-17T16:36:47.342454-04:00",
+    "end_utc": "2026-10-17T16:36:56.537579-04:00",
     "elapsed_seconds": "9.185619800",
     "status": "PASSED",
     "repair_cycle": 0,
@@ -1873,7 +2175,7 @@
   "historical_metadata": {
     "setup_note": "Only workspace reading and project-folder preparation were requested on 2026-10-14. CP1_T001 remains proposed; no scientific implementation, numerical tests, or experiments have run."
   },
-  "project_numerical_ceiling_seconds": 1200,
+  "project_numerical_ceiling_seconds": 3000,
   "current_summary": "MITS_DC_T003R3 continuous-domain/log-positive coefficient learning passed all fixed gates and ten fresh M9/M10 blocks: 0.205864% equal-block RMS, 0.384592% worst. READY_FOR_REVIEW, not scientific acceptance. M9/M10 and new spectral-final points exposed. Stop.",
   "measured_evidence_by_task": {
     "CP1_T001": {
@@ -5454,11 +5756,11 @@
       "events": [
         {
           "stage": "spectral_final",
-          "utc": "2026-10-18T22:09:04.732378+00:00"
+          "utc": "2026-10-18T18:09:04.732378-04:00"
         },
         {
           "stage": "spectral_final",
-          "utc": "2026-10-18T22:09:04.764018+00:00",
+          "utc": "2026-10-18T18:09:04.764018-04:00",
           "point_ids": [
             "T002R_spectral_final_uniform_000",
             "T002R_spectral_final_uniform_001",
@@ -5560,11 +5862,11 @@
         },
         {
           "stage": "fresh_jet",
-          "utc": "2026-10-18T22:09:16.044857+00:00"
+          "utc": "2026-10-18T18:09:16.044857-04:00"
         },
         {
           "stage": "fresh_jet",
-          "utc": "2026-10-18T22:09:16.072070+00:00",
+          "utc": "2026-10-18T18:09:16.07207-04:00",
           "point_ids": [
             "T002R_spectral_final_uniform_000",
             "T002R_spectral_final_uniform_001",
@@ -5594,7 +5896,7 @@
         },
         {
           "stage": "periodic_final",
-          "utc": "2026-10-18T22:09:28.367381+00:00",
+          "utc": "2026-10-18T18:09:28.367381-04:00",
           "models": [
             "OPT_F1",
             "OPT_F2"
@@ -5602,12 +5904,12 @@
         },
         {
           "stage": "periodic_final",
-          "utc": "2026-10-18T22:09:28.380514+00:00",
+          "utc": "2026-10-18T18:09:28.380514-04:00",
           "model": "OPT_F1"
         },
         {
           "stage": "periodic_final",
-          "utc": "2026-10-18T22:09:28.505255+00:00",
+          "utc": "2026-10-18T18:09:28.505255-04:00",
           "model": "OPT_F2"
         }
       ],
@@ -5753,8 +6055,8 @@
     "github_branch": "feature/two-band-workflow",
     "scientific_acceptance_changed": false
   },
-  "remaining_project_seconds": 49.36522089959362,
-  "remaining_numerical_subprocess_seconds": 49.36522089959362,
+  "remaining_project_seconds": 147.51950929920895,
+  "remaining_numerical_subprocess_seconds": 147.51950929920895,
   "maintenance_return_path": "workflow/outbox/QGEOM_FRAMEWORK_REORG_return.zip",
   "current_calibration_task": {
     "task_id": "XIANG_FF_T001",
@@ -5762,7 +6064,7 @@
     "scope": "q=0 finite-frequency Liouville response and coefficient tomography",
     "prior_scientific_task_preserved": "MITS_DC_T003R3",
     "version": "2.0",
-    "completed_utc": "2026-10-18T02:41:40.394738+00:00",
+    "completed_utc": "2026-10-17T22:41:40.394738-04:00",
     "return_path": "workflow/outbox/XIANG_FF_T001/report.md",
     "packet_path": "workflow/outbox/XIANG_FF_T001_return.zip",
     "source_manifest_sha256": "084f649e0166f9aa4ca841de88d46d00e2fb363feb505dcc87c6f4f3e2bb3644",
@@ -5802,7 +6104,7 @@
     "scope": "source-restricted microscopic optical tensor and fixed calibration",
     "prior_scientific_branches_preserved": true,
     "version": "1.0",
-    "completed_utc": "2026-10-18T04:47:55.259966+00:00",
+    "completed_utc": "2026-10-18T00:47:55.259966-04:00",
     "return_path": "workflow/outbox/OPTICAL_T001/report.md",
     "packet_path": "workflow/outbox/OPTICAL_T001_return.zip",
     "source_manifest_sha256": "e1db436a79b525d9f118fce561f491aa879ee7b665608da19a163300697a54f7",
@@ -5866,7 +6168,7 @@
       "previous_consumed_seconds": 588.0948704001331
     },
     "version": "1.0",
-    "completed_utc": "2026-10-18T16:05:51.844327+00:00",
+    "completed_utc": "2026-10-18T12:05:51.844327-04:00",
     "return_path": "workflow/outbox/OPTICAL_T002/report.md",
     "packet_path": "workflow/outbox/OPTICAL_T002_return.zip",
     "source_manifest_sha256": "a4472e7d18910f207c9190c7477d938b60ea2b21fdee395fb029a045339bca08",
@@ -6061,7 +6363,7 @@
     "prior_T002_status_preserved": "FAILED",
     "task_cap_seconds": 120,
     "project_ceiling_seconds": 900,
-    "completed_utc": "2026-10-18T17:06:46.323912+00:00",
+    "completed_utc": "2026-10-18T13:06:46.323912-04:00",
     "return_path": "workflow/outbox/OPTICAL_T002R/report.md",
     "packet_path": "workflow/outbox/OPTICAL_T002R_return.zip",
     "source_manifest_sha256": "eb3d9306c08928d26b2407510ede9f1b5d2f33336fba77e9d6649d81966731bc",
@@ -6275,7 +6577,7 @@
     "new_kubo_evaluations_authorized": 0,
     "task_cap_seconds": 75,
     "project_ceiling_seconds": 900,
-    "completed_utc": "2026-10-18T18:29:14.917957+00:00",
+    "completed_utc": "2026-10-18T14:29:14.917957-04:00",
     "return_path": "workflow/outbox/OPTICAL_T003_METHOD_DEV/report.md",
     "packet_path": "workflow/outbox/OPTICAL_T003_METHOD_DEV_return.zip",
     "source_manifest_sha256": "64172a304333cac02f6d3b26f558043a9424743683b98afa8faaf7f1ad382c83",
@@ -6477,11 +6779,11 @@
       "events": [
         {
           "stage": "spectral_final",
-          "utc": "2026-10-18T22:09:04.732378+00:00"
+          "utc": "2026-10-18T18:09:04.732378-04:00"
         },
         {
           "stage": "spectral_final",
-          "utc": "2026-10-18T22:09:04.764018+00:00",
+          "utc": "2026-10-18T18:09:04.764018-04:00",
           "point_ids": [
             "T002R_spectral_final_uniform_000",
             "T002R_spectral_final_uniform_001",
@@ -6583,11 +6885,11 @@
         },
         {
           "stage": "fresh_jet",
-          "utc": "2026-10-18T22:09:16.044857+00:00"
+          "utc": "2026-10-18T18:09:16.044857-04:00"
         },
         {
           "stage": "fresh_jet",
-          "utc": "2026-10-18T22:09:16.072070+00:00",
+          "utc": "2026-10-18T18:09:16.07207-04:00",
           "point_ids": [
             "T002R_spectral_final_uniform_000",
             "T002R_spectral_final_uniform_001",
@@ -6617,7 +6919,7 @@
         },
         {
           "stage": "periodic_final",
-          "utc": "2026-10-18T22:09:28.367381+00:00",
+          "utc": "2026-10-18T18:09:28.367381-04:00",
           "models": [
             "OPT_F1",
             "OPT_F2"
@@ -6625,12 +6927,12 @@
         },
         {
           "stage": "periodic_final",
-          "utc": "2026-10-18T22:09:28.380514+00:00",
+          "utc": "2026-10-18T18:09:28.380514-04:00",
           "model": "OPT_F1"
         },
         {
           "stage": "periodic_final",
-          "utc": "2026-10-18T22:09:28.505255+00:00",
+          "utc": "2026-10-18T18:09:28.505255-04:00",
           "model": "OPT_F2"
         }
       ],
@@ -6769,7 +7071,7 @@
     "source_answer_compared": false,
     "next_task_authorized": false,
     "github_push_authorized": false,
-    "completed_utc": "2026-10-18T22:15:23.713045+00:00",
+    "completed_utc": "2026-10-18T18:15:23.713045-04:00",
     "return_path": "workflow/outbox/OPTICAL_SYMBOLIC_T001/report.md",
     "packet_path": "workflow/outbox/OPTICAL_SYMBOLIC_T001_return.zip",
     "summary": {
@@ -7041,7 +7343,7 @@
     "new_exposure": false,
     "next_task_authorized": false,
     "github_push_authorized": false,
-    "completed_utc": "2026-10-19T00:01:41.442073+00:00"
+    "completed_utc": "2026-10-18T20:01:41.442073-04:00"
   },
   "current_qcnm_paper_route_task": {
     "task_id": "QCNM_SEMI_T001R",
@@ -7066,7 +7368,7 @@
     "packet_path": "workflow/outbox/QCNM_SEMI_T001R_return.zip",
     "next_task_authorized": false,
     "github_push_authorized": false,
-    "audit_completed_utc": "2026-10-19T00:53:45.022102+00:00",
+    "audit_completed_utc": "2026-10-18T20:53:45.022102-04:00",
     "client_local_date": "2026-10-18"
   },
   "current_ulrich_nlhe_task": {
@@ -7100,7 +7402,7 @@
     "return_path": "workflow/outbox/ULRICH_NLHE_KUBO_T001/report.md",
     "packet_path": "workflow/outbox/ULRICH_NLHE_KUBO_T001_return.zip",
     "next_task_authorized": false,
-    "completed_utc": "2026-10-19T01:36:30.377155+00:00"
+    "completed_utc": "2026-10-18T21:36:30.377155-04:00"
   },
   "ulrich_nlhe_exposure_register": {
     "U1": "calibration_exposed",
@@ -7123,7 +7425,7 @@
     "next_task_authorized": false,
     "push_authorized": false,
     "repair_cycles_consumed": 1,
-    "completed_utc": "2026-10-19T02:41:36.835698+00:00",
+    "completed_utc": "2026-10-18T22:41:36.835698-04:00",
     "scientific_seconds": 4.430609200033359,
     "scientific_commands": 5,
     "report_path": "workflow/outbox/ULRICH_NLHE_T002/report.md",
@@ -7201,7 +7503,7 @@
   "latest_ulrich_hall_return_path": "workflow/outbox/ULRICH_NLHE_T002/report.md",
   "workflow_pointer_history": [
     {
-      "utc": "2026-10-19T17:48:03.334406+00:00",
+      "utc": "2026-10-19T13:48:03.334406-04:00",
       "reason": "T003 handoff explicitly requires stale top-level pointers to be reconciled prospectively. latest_return_path denotes latest completed packet until T003 is returned.",
       "changes": {
         "active_task_id": {
@@ -7216,7 +7518,7 @@
       "old_snapshot": "before/workflow/state.json"
     },
     {
-      "utc": "2026-10-19T17:56:50.858700+00:00",
+      "utc": "2026-10-19T13:56:50.8587-04:00",
       "reason": "Complete T003 and point to its actual return; keep all previous task records.",
       "changes": {
         "latest_return_path": {
@@ -7230,7 +7532,7 @@
       }
     },
     {
-      "utc": "2026-10-19T20:10:17.875843+00:00",
+      "utc": "2026-10-19T16:10:17.875843-04:00",
       "reason": "Explicit Implement T004 reply; previous T003 decision retained in its per-task state and snapshots.",
       "changes": {
         "active_task_id": {
@@ -7244,7 +7546,7 @@
       }
     },
     {
-      "utc": "2026-10-19T20:28:41.702737+00:00",
+      "utc": "2026-10-19T16:28:41.702737-04:00",
       "reason": "Complete bounded T004 necessary-condition audit; preserve T003 and stop for review.",
       "changes": {
         "latest_return_path": {
@@ -7258,7 +7560,7 @@
       }
     },
     {
-      "utc": "2026-10-19T21:04:33.932114+00:00",
+      "utc": "2026-10-19T17:04:33.932114-04:00",
       "reason": "User forwards T005 and requests implementation; additive T004 audit acceptance, prior outcomes unchanged.",
       "changes": {
         "active_task_id": {
@@ -7272,7 +7574,7 @@
       }
     },
     {
-      "utc": "2026-10-19T21:15:18.414559+00:00",
+      "utc": "2026-10-19T17:15:18.414559-04:00",
       "reason": "Complete bounded T005; preserve T003/T004 and stop for online review.",
       "changes": {
         "scientific_status": {
@@ -7286,7 +7588,7 @@
       }
     },
     {
-      "utc": "2026-10-19T21:54:54.274517+00:00",
+      "utc": "2026-10-19T17:54:54.274517-04:00",
       "reason": "User forwards T006 and requests implementation; additive T005 scoped acceptance, prior outcomes unchanged.",
       "changes": {
         "active_task_id": {
@@ -7300,7 +7602,7 @@
       }
     },
     {
-      "utc": "2026-10-19T22:09:15.134319+00:00",
+      "utc": "2026-10-19T18:09:15.134319-04:00",
       "reason": "Complete T006 spectral coefficient table; preserve prior outcomes and stop for online review.",
       "changes": {
         "scientific_status": {
@@ -7314,7 +7616,7 @@
       }
     },
     {
-      "utc": "2026-10-19T22:53:12.909521+00:00",
+      "utc": "2026-10-19T18:53:12.909521-04:00",
       "reason": "User forwarded T007 and requested implementation; scoped T006 acceptance recorded additively.",
       "before": {
         "active_task_id": "ULRICH_NLHE_T006",
@@ -7328,7 +7630,7 @@
       }
     },
     {
-      "utc": "2026-10-19T23:00:21.469670+00:00",
+      "utc": "2026-10-19T19:00:21.46967-04:00",
       "reason": "T007 bounded search complete with partial zero candidates; retain protocol deviation and verification timeout, stop for review.",
       "changes": {
         "scientific_status": {
@@ -7357,7 +7659,7 @@
     "push_authorized": false,
     "source_normalization": "provisional_S8_unit_integral",
     "upstream_pointwise_acceptance": "T003 supplied handoff accepts T001/T002 pointwise regime only; historical snapshots unchanged",
-    "completed_utc": "2026-10-19T17:56:50.858700+00:00",
+    "completed_utc": "2026-10-19T13:56:50.8587-04:00",
     "scientific_seconds": 6.42045400000643,
     "scientific_commands": 8,
     "repair_cycles_used": 0,
@@ -7690,7 +7992,7 @@
     "next_task_authorized": false,
     "push_authorized": false,
     "execution_adjustments": 1,
-    "completed_utc": "2026-10-19T20:28:41.702737+00:00",
+    "completed_utc": "2026-10-19T16:28:41.702737-04:00",
     "scientific_seconds": 56.97627079999074,
     "scientific_commands": 4,
     "repair_cycles_used": 0,
@@ -7847,7 +8149,7 @@
         "raw_kubo_or_fit_executed_online": false
       },
       "source": "workflow\\inbox\\ULRICH_NLHE_T007_SYMBOLIC_HANDOFF\\T006_ACCEPTANCE_RECORD.json",
-      "recorded_utc": "2026-10-19T22:53:12.909510+00:00",
+      "recorded_utc": "2026-10-19T18:53:12.90951-04:00",
       "original_local_fields_preserved": true
     }
   ],
@@ -7870,7 +8172,7 @@
     "max_coefficient_solves": 27,
     "new_geometry_grids": 0,
     "repair_record": "workflow/work/ULRICH_NLHE_T005/REPAIR_01_FREEZE.json",
-    "completed_utc": "2026-10-19T21:15:18.414559+00:00",
+    "completed_utc": "2026-10-19T17:15:18.414559-04:00",
     "scientific_seconds": 3.5144593999139033,
     "scientific_commands": 3,
     "repair_cycles_used": 1,
@@ -8079,7 +8381,7 @@
     "max_coefficient_solves": 408,
     "transformed_geometry_probes": 12,
     "geometry_locations_per_probe": 9,
-    "completed_utc": "2026-10-19T22:09:15.134319+00:00",
+    "completed_utc": "2026-10-19T18:09:15.134319-04:00",
     "scientific_seconds": 58.08130339998752,
     "scientific_commands": 3,
     "repair_cycles_used": 0,
@@ -8589,7 +8891,7 @@
     "reserved_evaluations_allowed": false,
     "next_task_authorized": false,
     "push_authorized": false,
-    "completed_utc": "2026-10-19T23:00:21.469670+00:00",
+    "completed_utc": "2026-10-19T19:00:21.46967-04:00",
     "scientific_seconds": 16.54261730000144,
     "return_path": "workflow/outbox/ULRICH_NLHE_T007/report.md",
     "packet_path": "workflow/outbox/ULRICH_NLHE_T007_return.zip",
@@ -8845,7 +9147,7 @@
     "reserved_access_allowed": false,
     "next_task_authorized": false,
     "push_authorized": false,
-    "completed_utc": "2026-10-19T23:51:01.231514+00:00",
+    "completed_utc": "2026-10-19T19:51:01.231514-04:00",
     "scientific_seconds": 6.681132300000172,
     "summary": {
       "task_id": "ULRICH_NLHE_T007R_SOLVER_AUDIT",
@@ -8936,7 +9238,7 @@
     "reserved_access_allowed": false,
     "next_task_authorized": false,
     "push_authorized": false,
-    "completed_utc": "2026-10-20T02:29:40.175098+00:00",
+    "completed_utc": "2026-10-19T22:29:40.175098-04:00",
     "scientific_seconds": 3.8175431999843568,
     "summary": {
       "task_id": "ULRICH_NLHE_T007S_STRUCTURED_SPECTRAL",
@@ -9435,7 +9737,7 @@
       "git_push_performed": false,
       "ai_usage": "unavailable; subprocess timing is not AI usage"
     },
-    "completed_utc": "2026-10-20T03:10:53.031720+00:00",
+    "completed_utc": "2026-10-19T23:10:53.03172-04:00",
     "return_path": "workflow/outbox/ULRICH_NLHE_T007S_CACHE_REPAIR/report.md",
     "packet_path": "workflow/outbox/ULRICH_NLHE_T007S_CACHE_REPAIR_return.zip",
     "stop_for_review": true
@@ -9557,7 +9859,7 @@
       "maximum_tensor_normalized": 1.511322981318259e-16,
       "maximum_geometry_sensitivity_rms": 1.2331873182704186e-08
     },
-    "completed_utc": "2026-10-20T03:37:52.201333+00:00",
+    "completed_utc": "2026-10-19T23:37:52.201333-04:00",
     "return_path": "workflow/outbox/ULRICH_NLHE_T008/report.md",
     "packet_path": "workflow/outbox/ULRICH_NLHE_T008_return.zip",
     "exposed_ids": [
@@ -9656,7 +9958,7 @@
       "maximum_geometry_sensitivity_rms": 7.819894467520183e-07
     },
     "stop_for_review": true,
-    "completed_utc": "2026-10-20T15:32:05.881045+00:00",
+    "completed_utc": "2026-10-20T11:32:05.881045-04:00",
     "return_path": "workflow/outbox/ULRICH_NLHE_T009/report.md",
     "packet_path": "workflow/outbox/ULRICH_NLHE_T009_return.zip",
     "exposed_batches": [
@@ -9864,5 +10166,390 @@
     "report_path": "workflow/outbox/QGEOM_FLAT_E5_ALGEBRA_20261024/report.md",
     "return_path": "workflow/outbox/QGEOM_FLAT_E5_ALGEBRA_20261024_return.zip",
     "novelty_established": false
+  },
+  "current_q1_selection_task": {
+    "task_id": "Q1_2B_SELECTION001",
+    "status": "COMPARISON_COMPLETE_READY_FOR_REVIEW",
+    "user_request": "Run random vs geometry-based selection, plot both errors, replace photocurrent slide while keeping first five slides.",
+    "starting_cumulative_seconds": 1150.6347791004064,
+    "plan": "workflow/work/Q1_2B_SELECTION001/PLAN_FREEZE.json",
+    "scientific_seconds": 2.916122099966742,
+    "report_path": "workflow/outbox/Q1_2B_SELECTION001/report.md",
+    "fresh_test_exposure": "T01 to T06, six new textures at S3",
+    "num_fits": 40
+  },
+  "multiband_q2_full_named_result": {
+    "status": "READY_FOR_REVIEW",
+    "target": "Phase 5 pair-resolved static interband Hall q^2 correction, three Cartesian directions",
+    "catalog": "3efde62a59568d58a85e7b9e951794baebe551d2, 4171 candidate placements and 655 independent named columns with tensor and band roles supplied",
+    "formula": "workflow/work/Q2_NAMED_SEARCH/search-01/all-47.md",
+    "energy_laws": "workflow/work/Q2_NAMED_SEARCH/search-01/spectral_freeze.json",
+    "frozen_fit": "workflow/work/Q2_NAMED_SEARCH/search-01/frozen.json",
+    "reference_comparison": "workflow/work/Q2_NAMED_SEARCH/search-01/comparison.json",
+    "finite_q_five_band": "workflow/work/Q2_NAMED_HELDOUT/heldout-01/finite_q_heldout.json",
+    "periodic_five_band": "workflow/work/Q2_PERIODIC_47/periodic-01/periodic.json",
+    "shared_three_band_component_comparison": "workflow/work/Q2_REFERENCE_COMPARE/compare-01/comparison.json",
+    "separate_general_index_fit": "workflow/work/Q2_FULL_DISCOVERY/full-01/scores.json",
+    "outcome": "All 47 rational coefficients and the spectral laws match the reference. Both end-to-end tests used all 20 ordered band pairs and 18 independent tensor components for each five-band sample.",
+    "scope": "Pointwise tests on local and periodic Hamiltonians, with design informed by prior knowledge of the physical system. Test seeds recorded by these studies are exposed."
+  },
+  "three_band_xy_xx_raw_energy_result": {
+    "scope": "Phase 5 ordered-pair correction xy,xx, 2D local three-band jets",
+    "geometry_source_commit": "3efde62a59568d58a85e7b9e951794baebe551d2",
+    "formula": "workflow/work/Q2_RAW_COMPONENT/train-01/recovered-formula.pdf",
+    "final_support": "workflow/work/Q2_RAW_AUDIT/test-01/joint_frozen.json",
+    "final_errors": "workflow/work/Q2_RAW_AUDIT/test-01/audit.json",
+    "test_exposure": "All random seeds in the two scripts are now exposed; no general multiband or integrated response claim."
+  },
+  "neural_symbolic_comparison_authorization": {
+    "additional_seconds": 1800,
+    "supersedes": "200 second offer",
+    "user_text": "give 1,800 additional seconds total to you",
+    "methods": [
+      "PhySO",
+      "Sym-Q",
+      "MOSAIC-SR"
+    ],
+    "starting_consumption": 1191.8539566006348
+  },
+  "neural_symbolic_comparison_result": {
+    "status": "PARTIAL_COMPLETION_TWO_METHODS_BLOCKED",
+    "report": "docs/NEURAL_SYMBOLIC_PILOT.md",
+    "all_47_recovered": false,
+    "seconds": 372.98950359993614,
+    "heldout_seeds_exposed": [
+      871234
+    ],
+    "slides_updated": false
+  },
+  "invariant_physo_authorization": {
+    "user_request": "separate geometric coefficients, enforce common energy shift invariance, use remaining budget",
+    "starting_seconds": 1564.843460200571,
+    "total_cap": 1400,
+    "project_cap_unchanged": 3000
+  },
+  "invariant_physo_result": {
+    "status": "COMPLETED_PARTIAL_NEURAL_RECOVERY_HYBRID_PASS",
+    "report": "docs/INVARIANT_PHYSO_RESULTS.md",
+    "seconds": 584.851704700035,
+    "pure_base_errors": [
+      0.04121336536947526,
+      0.0275883327222988
+    ],
+    "full47_recovered": false,
+    "tested_channels": [
+      "base",
+      "gamma-h",
+      "gamma-hi"
+    ],
+    "hybrid_response_errors": [
+      5.356289011598823e-15,
+      4.27204161407136e-15,
+      1.4622015240441275e-15
+    ],
+    "slides_updated": false,
+    "heldout_exposed": true
+  },
+  "general_energy_benchmark_authorization": {
+    "request": "test whether hybrid is better and more general",
+    "starting_consumption": 2149.695164900606,
+    "project_ceiling_unchanged": 3000
+  },
+  "general_energy_benchmark_result": {
+    "status": "COMPLETE_WITH_LIMITATIONS",
+    "report": "docs/GENERAL_ENERGY_BENCHMARK.md",
+    "synthetic_only": true,
+    "new_neural_training": false,
+    "main_rational_exact_hybrid": 18,
+    "main_rational_exact_general": 18,
+    "unseen_quartic_hybrid_exact": 0,
+    "unseen_quartic_general_exact": 3,
+    "new_seconds": 7.197285100002773,
+    "slides_updated": false
+  },
+  "physo_time_pilot_authorization": {
+    "request": "explore whether PhySO beneficial for other responses",
+    "scope": "bounded noiseless two-level matrix impulse-kernel pilot and literature assessment",
+    "starting_seconds": 2156.8924500006087
+  },
+  "physo_time_pilot_result": {
+    "status": "COMPLETE_GRAMMAR_BENEFIT_NO_NEURAL_ADVANTAGE_ESTABLISHED",
+    "assessment": "workflow\\work\\PHYSO_TIME_PILOT\\pilot-01\\assessment.txt",
+    "results": "workflow\\work\\PHYSO_TIME_PILOT\\pilot-01\\results.json",
+    "seconds": 102.10128579998855,
+    "new_response": "known noiseless normalized two-level impulse kernel",
+    "photocurrent_validated": false,
+    "class_sr_tested": false,
+    "slides_updated": false
+  },
+  "adaptive_sampling_authorization": {
+    "request": "compare adaptive, random and geometry-based selection, fewer Kubo calculations before slides",
+    "starting_consumption": 2258.9937358005973,
+    "project_ceiling_unchanged": 3000
+  },
+  "adaptive_kubo_sampling_result": {
+    "status": "COMPLETE_CONDITIONAL_LABEL_SAVINGS_NO_UNIQUE_ADAPTIVE_ADVANTAGE",
+    "report": "workflow\\work\\ADAPTIVE_KUBO_ONLINE\\audit-01\\report.txt",
+    "scope": "two-band Q1 fixed25formula class, online stopping audit",
+    "adaptive_redundant_total_labels": 60,
+    "random_redundant_total_labels": 122,
+    "geometry_redundant_total_labels": 126,
+    "full_feature_redundant_total_labels": 60,
+    "broad_all_total_labels": 60,
+    "paired_trials": 12,
+    "seconds": 8.886971300118603,
+    "slides_updated": false
+  },
+  "adaptive_q2_sampling_authorization": {
+    "request": "what about for q2, more complicated one",
+    "scope": "bounded five-band Q2 sampling comparison using remaining authorized budget",
+    "starting_consumption": 2267.880707100716,
+    "project_ceiling_unchanged": 3000
+  },
+  "adaptive_q2_sampling_result": {
+    "status": "COMPLETE_MODEST_POOL_DEPENDENT_GAIN_NO_CONSISTENT_ADAPTIVE_ADVANTAGE",
+    "report": "workflow/work/Q2_SAMPLING_REPORT/report-01/report.txt",
+    "plot": "workflow/work/Q2_SAMPLING_REPORT/report-01/comparison.png",
+    "terms": "workflow/work/Q2_SAMPLING_REPORT/report-01/recovered_terms.tsv",
+    "results": "workflow/work/ADAPTIVE_Q2_L1/compare-01/results.json",
+    "scope": "five-band local polarized Q2 zero-energy-derivative sector, 451 columns, 27 nonzero terms",
+    "full47_tested": false,
+    "online_stopping_validated": false,
+    "broad_mean_labels": {
+      "random": 232,
+      "geometry": 232,
+      "adaptive": 216,
+      "full_feature_dopt": 224
+    },
+    "redundant_mean_labels": {
+      "random": 240,
+      "geometry": 256,
+      "adaptive": 240,
+      "full_feature_dopt": 232
+    },
+    "paired_trials_per_regime": 4,
+    "worst_final_response_rel": 1.3226946691750404e-15,
+    "worst_final_coefficient_rel": 2.8403000512835797e-15,
+    "new_scientific_seconds": 183.6367955999449,
+    "slides_updated": false,
+    "heldout_exposed": true
+  },
+  "pse_symq_authorization": {
+    "request": "Test these two things then",
+    "starting_seconds": 2451.5175027006608,
+    "project_ceiling_unchanged": 3000,
+    "slides_updated": false,
+    "SymQ_checkpoint_status": "official distribution inspected; trained policy unavailable"
+  },
+  "pse_symq_result": {
+    "status": "PSE_COMPLETE_SYMQ_BLOCKED_CHECKPOINT_UNAVAILABLE",
+    "report": "workflow/work/PSE_SYMQ_REPORT/report-01/report.txt",
+    "plot": "workflow/work/PSE_SYMQ_REPORT/report-01/comparison.png",
+    "results": "workflow/work/PSE_SYMQ_REPORT/report-01/results.json",
+    "PSE_source_commit": "7105caba63e754150dd3b160443984456ec99cd7",
+    "scope": "4separated microscopicQ2 coefficientgroups fromraw5bandenergies; notfull47",
+    "PSE_symbolic_matches": [
+      3,
+      2,
+      0,
+      0
+    ],
+    "PSE_trials_per_case": 3,
+    "PSE_median_heldout": [
+      1.151326334850724e-15,
+      1.5762044896936717e-15,
+      0.1780659276843963,
+      0.13025547407843602
+    ],
+    "baseline_heldout": [
+      1.0458043195372597e-15,
+      1.5762044896936717e-15,
+      1.8625107361381104e-15,
+      3.972356344478595e-16
+    ],
+    "SymQ_evaluated": false,
+    "SymQ_blocker": "No trained policy checkpoint inofficial repositories/releases/Zenodo15105239; NeSymReS encoderis notthepolicy",
+    "new_scientific_seconds": 210.69288710004184,
+    "slides_updated": false,
+    "fresh_test_exposed": true
+  },
+  "current_geometric_simplification": {
+    "task_id": "GEOMETRIC_SIMPLIFY",
+    "authorization": "User requests two-band then multiband q2 then nonlinear simplification, with classical and learned comparisons.",
+    "ceiling_unchanged": 3000,
+    "starting_cumulative_seconds": 2662.2103898007026,
+    "gates": "Exact Q1 identity, then exact equality to reconstructed multiband source, then nonlinear source equivalence.",
+    "heldout": "Physical expressions excluded from synthetic policy training; historically exposed, not newly unseen physics.",
+    "models": "Initial MLP pilots followed by actual small transformer, contrastive, and policy-gradient variants; checkpoints frozen before evaluations.",
+    "no_slide_edits": true,
+    "followup_task": "GEOMETRIC_COMPLETE",
+    "followup_scope": "Exact linear algebra baseline; reverse Leibniz; quantum connection and manuscript convention verification. No new neural training.",
+    "export_task": "GEOMETRIC_EXPORT",
+    "export_scope": "Extend verified rules to both remaining saved nonlinear q sectors; exact reversible energy-gap collection and manuscript sign export. No training or Kubo calls.",
+    "ml_variant_task": "GEOMETRIC_ML_VARIANTS",
+    "ml_variant_scope": "Explicit small transformer, contrastive candidate-group ranking, and REINFORCE pilots with fixed rules, synthetic training, frozen physical expressions, and exact verification.",
+    "status": "STAGED_PILOT_COMPLETE_PARTIAL_REDUCTION_NO_ML_ADVANTAGE",
+    "report": "docs/GEOMETRIC_SIMPLIFICATION_RESULTS.txt",
+    "final_formula_directory": "workflow/work/GEOMETRIC_EXPORT/export-01",
+    "ml_evidence": "All three recover actual Q1 and match DP on simple graph contraction; no improvement on physical nonlinear expression. Synthetic Q1 completions35/48,37/48,12/48 vs exact linear48/48.",
+    "geometric_evidence": "Q1 exact 3 terms; multiband47->39 with22 trace groups remaining; nonlinear all three sectors transformed with exact source-equivalence checks.",
+    "remaining": "Mixed-sector122 individual-derivative groups and ordered triangles; no complete g/Omega/T basis reduction or new independent Kubo validation.",
+    "scientific_review": "Await user review of partial reduction and negative ML advantage finding."
+  },
+  "current_geometry_network_tuning": {
+    "task_id": "Q1_GEOMETRY_NN_TUNE",
+    "user_authorization": "Fine-tune geometry-aware network; more layers and better ML techniques.",
+    "scope": "Canonical reduced two-band Q1 coefficient network; preserve sparse baseline and all old models.",
+    "project_ceiling_unchanged": 3000,
+    "starting_cumulative_seconds": 2701.6192081008176,
+    "seeds": [
+      1202101,
+      1202102
+    ],
+    "arms": [
+      "2x32tanh",
+      "4x19tanh",
+      "2x32SiLU",
+      "2x64tanh",
+      "residual32",
+      "2x32tomography",
+      "warm originalMLP"
+    ],
+    "training": "1000 Adam steps with cosine decay, gradient clipping, then at most80LBFGS iterations;10sec perfit; equaldata/optimizerbudget",
+    "selection": "Validation Kubo response only; all models frozen before fresh test labels or source coefficient scores.",
+    "test": "Eight fresh textures; disjoint momenta; in-domain and lower/higher gap-scale profiles; independent scalar tilts.",
+    "no_analytic_coefficient_teacher": true,
+    "no_inverse_gap_feature": true,
+    "source_hashes": {
+      "scripts\\tune_geometry_network.py": "06a5bb5474a1ea920788ef362e0b26fd1d2df56eb697a109c7ad550e71f04b77",
+      "scripts\\geometry_nn_tuning_data.py": "609a044545b258dc891589b5ff9c0e7acba6da6df4e045e8da652ac91d591a1a",
+      "scripts\\geometry_nn_tuning_models.py": "5e97f13ebdbf1ac6616a86250e51e2fd6db58624db143fdf0bff203a3104c4fe"
+    },
+    "refinement": {
+      "task_id": "Q1_GEOMETRY_NN_REFINE",
+      "reason": "First tuning validation histories still decrease strongly during final L-BFGS steps; continue all arms equally.",
+      "max_lbfgs_iterations": 1000,
+      "per_model_seconds": 8,
+      "patience_blocks": 8,
+      "selection": "validation Kubo response only",
+      "fresh_test_texture_seed": 1202203,
+      "fresh_test_momentum_range": [
+        1280,
+        1792
+      ],
+      "previous_tests_preserved_and_not_reused_for_selection": true,
+      "starting_cumulative_seconds": 2730.362106100756,
+      "status": "COMPLETE_READY_FOR_REVIEW"
+    },
+    "status": "COMPLETE_READY_FOR_REVIEW",
+    "report": "docs\\GEOMETRY_NETWORK_TUNING.txt",
+    "selected_architecture": "mlp_2x32_silu",
+    "selected_seed": 1202102,
+    "selected_checkpoint": "workflow\\work\\Q1_GEOMETRY_NN_REFINE\\refine-01\\models\\mlp_2x32_silu_1202102\\checkpoint.pt",
+    "selected_fresh_test_scores": {
+      "id": {
+        "model": "mlp_2x32_silu",
+        "seed": 1202102,
+        "split": "id",
+        "response_pct": 0.14277614208192013,
+        "worst_texture_pct": 0.24621849469753826,
+        "coefficient_pct": 0.07563445165865154,
+        "tilt_coefficient_pct": 0.3180601163056457,
+        "c1_pct": 0.41557224550137467,
+        "c2_pct": 0.18866288390509395,
+        "c3_pct": 0.06419243017845794,
+        "c4_rms": 0.0001111645168224923,
+        "per_texture_pct": [
+          0.061732244399957455,
+          0.10541075662288263,
+          0.21003633367246868,
+          0.13636278331761642,
+          0.24621849469753826,
+          0.07489491201054678,
+          0.09311876112436479,
+          0.10268372600214189
+        ],
+        "reference_with_analytic_geometry_pct": 8.532843114875279e-14,
+        "reference_with_numerical_geometry_pct": 0.07885569389586654
+      },
+      "lower_scale": {
+        "model": "mlp_2x32_silu",
+        "seed": 1202102,
+        "split": "lower_scale",
+        "response_pct": 4.0839763308595005,
+        "worst_texture_pct": 5.039678334221074,
+        "coefficient_pct": 1.5911543290488253,
+        "tilt_coefficient_pct": 6.4015704385770595,
+        "c1_pct": 7.485038437247278,
+        "c2_pct": 5.0467151545356215,
+        "c3_pct": 0.2990730825507305,
+        "c4_rms": 0.0006748601656415608,
+        "per_texture_pct": [
+          1.2543353827031123,
+          4.81259680924647,
+          4.3176769944713635,
+          3.9472206946476125,
+          5.039678334221074,
+          3.690546662367668,
+          4.384580632754076,
+          4.028713258845878
+        ],
+        "reference_with_analytic_geometry_pct": 8.017217556972539e-14,
+        "reference_with_numerical_geometry_pct": 0.06763061738066684
+      },
+      "higher_scale": {
+        "model": "mlp_2x32_silu",
+        "seed": 1202102,
+        "split": "higher_scale",
+        "response_pct": 1.265294107518968,
+        "worst_texture_pct": 2.1858462195769324,
+        "coefficient_pct": 0.7185633337557982,
+        "tilt_coefficient_pct": 4.006681892744567,
+        "c1_pct": 2.366281731489211,
+        "c2_pct": 5.082207815820245,
+        "c3_pct": 0.6705685172585524,
+        "c4_rms": 0.00030215398419301565,
+        "per_texture_pct": [
+          0.5876109343228448,
+          1.3108298673920495,
+          0.8964751204593482,
+          0.8269588600039289,
+          1.144540147591875,
+          1.1810959809346853,
+          2.1858462195769324,
+          1.3318332169550684
+        ],
+        "reference_with_analytic_geometry_pct": 8.784216074261635e-14,
+        "reference_with_numerical_geometry_pct": 0.08393728843649617
+      }
+    },
+    "all_final_tests_exposed": true,
+    "scientific_conclusion": "Optimization and SiLU improve this pointwise benchmark; depth alone does not consistently help. Numerical coefficients, not a certified symbolic recovery; extrapolation remains weaker."
+  },
+  "current_q2_geometry_network": {
+    "task_id": "Q2_GEOMETRY_NN",
+    "status": "COMPLETE_READY_FOR_REVIEW",
+    "scope": "Complete local conserved-minus-midpoint static interband Hall q2 polarized ordered-pair target; fixed five bands; all slopes/mixed Hessians",
+    "authorization": "User requested separate-chat goal; unchanged 3000 second ceiling",
+    "full_task_id": "Q2_GEOMETRY_NN_FULL",
+    "report": "docs/MULTIBAND_Q2_GEOMETRY_NETWORK.txt",
+    "result": "Neural in-domain improvement; severe gap extrapolation failures; approximate rational distillation; exact neural symbolic recovery failed; direct rational regression strongest",
+    "selected_model": "improved_silu_1202522",
+    "coefficient_basis_rank": 930,
+    "latent_rank": 25,
+    "all47_recovery": false,
+    "fresh_finite_q_verified": true,
+    "scientific_seconds": 78.04800660000183,
+    "exposure": "All seeds in the three task plans exposed; no further task authorized"
+  },
+  "current_slide5_symbolic_recovery": {
+    "task_id": "Q1_SLIDE5_DISTILL",
+    "status": "APPROXIMATE_SYMBOLIC_RECOVERY_READY_FOR_REVIEW",
+    "authorization": "2026-12-03 user: can you do this, and see how good the results it can recover?",
+    "scope": "Frozen selected slide5 checkpoint, symbolic distillation, fresh tests; no neural retraining or slide edit.",
+    "report": "docs/SLIDE5_SYMBOLIC_RECOVERY.txt",
+    "results": "workflow/work/Q1_SLIDE5_DISTILL/distill-01/results.json",
+    "fresh_tests_now_exposed": true,
+    "exact_rounding_is_hypothesis": true
   }
 }

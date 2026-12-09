@@ -1,0 +1,34 @@
+{
+  "model": "H=U diag(Ev,Ec) Udagger; A=sigmaz; initial valence projector; perturbation -f(t)A; hbar=1; Kubo impulse response +i Tr rho[A(t),A]",
+  "labels": "direct matrix exponential commutator, divided by independent transition amplitude2|Avc|^2; not sine-generated",
+  "inputs": "centered rawEvEc,t",
+  "arms": [
+    "official PhySO neural",
+    "same official engine/prior/operators with neural scores replaced by random, is_lobotomized",
+    "polynomial-rational degrees<=5"
+  ],
+  "grammar": [
+    "+",
+    "-",
+    "*",
+    "/",
+    "sin",
+    "cos",
+    "exp"
+  ],
+  "budget": "45sec per search,3seeds2arms;330sec total",
+  "data_seeds": [
+    994001,
+    994002,
+    994101,
+    994102
+  ],
+  "search_seeds": [
+    994011,
+    994021,
+    994031
+  ],
+  "heldout": "new matrix rotations, gaps2.5..3.5,t2..4 versus traininggaps.5..2,t.1..1.4; independent inrange; models frozen before test",
+  "comparison": "same search wall limits; repeated optimizer seeds on one train/validation dataset; not a statistical proof of superiority",
+  "context": "known controlled response, no novel physics; tests richer grammar and neural contribution separately"
+}

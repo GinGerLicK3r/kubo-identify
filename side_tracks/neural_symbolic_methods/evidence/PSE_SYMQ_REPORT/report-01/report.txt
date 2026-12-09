@@ -1,0 +1,34 @@
+PSE / Sym-Q pilot - 2026-12-01 (America/New_York)
+
+PSE was executed using the official unmodified source, commit7105caba63e754150dd3b160443984456ec99cd7.
+Sym-Q was NOT evaluated: no trained policy checkpoint was found in the official repositories, release, or latest Zenodo15105239 archive. This is a distribution blocker, not a negative accuracy result.
+
+PSE findings (three seeds each):
+Case0 hessian: numerical passes3/3; post-fit rationalized symbolic matches3/3; heldout range[1.0458e-15,1.15133e-15], median1.15133e-15; baseline1.0458e-15.
+Previous coefficient formula: 1/(24*(Egamma - Enu))
+Case1 slope: numerical passes2/3; post-fit rationalized symbolic matches2/3; heldout range[1.5762e-15,0.481361], median1.5762e-15; baseline1.5762e-15.
+Previous coefficient formula: 1/(6*(Egamma - Enu))
+Case2 base: numerical passes0/3; post-fit rationalized symbolic matches0/3; heldout range[0.00352012,0.4208], median0.178066; baseline1.86251e-15.
+Previous coefficient formula: -(E3 + 18*E4 - 19*Emu)/(54*(Egamma - Enu))
+Case3 base: numerical passes0/3; post-fit rationalized symbolic matches0/3; heldout range[0.00424823,0.265928], median0.130255; baseline3.97236e-16.
+Previous coefficient formula: (14*E3 - 9*Egamma + 4*Emu - 9*Enu)/(54*(Egamma - Enu))
+
+Interpretation and scope
+Four separated energy-coefficient groups extracted from independent local five-band Q2 current-pair labels. These are not the full47 terms, a complete conductivity, or a finite-q/BZ validation. Geometry and tensor roles are supplied; no final energy formula or gap feature is supplied to PSE.
+100 stored training spectra,80 stored validation spectra;120 newly generated test spectra after every model freezes. Training gap range .35..2.7; test2.8..4.5 with shifts[-5,5] and additional common+11. The selected groups and older test sets were already exposed; new tests are disjoint.
+PSE: GP token generator + two PSRN layers, arithmetic only, all5raw energies and one additional input slot, constants enabled, no duplicate-removal mask, 32points/forward, top5, CPU2threads. Stage timer15seconds checked between iterations. CPU pilot is not a reproduction of published GPU speed claims.
+The upstream search uses float32. We separately refit proposed numerical constants in float64 on training data, choose on validation, and accept simple rationalization only under the frozen validation rule. All reported heldout errors use these frozen predictions.
+Reference formulas were excluded from fitting and selection. Postfreeze symbolic comparison canonicalizes rational coefficients and compares with previous frozen hybrid formulas; this is symbolic equality to a previous expression, not an analytic proof of the microscopic response.
+The baseline SVD fits an affine numerator divided by an affine denominator directly from raw energies. This supplies a narrower functional family than PSE and happens to contain these targets; it is a strong structured baseline, not open-ended symbolic discovery.
+A numerical pass requires both fresh-gap and common-shift coefficient errors<1e-6. Full coefficient-table reconstruction on fresh geometries checks the labels, not a whole response constructed from the four selected predictions.
+The source distribution for Sym-Q provides code for training and a link to NeSymReS encoder initialization. That encoder is not a trained Sym-Q policy. No random-policy or substitute-model result is presented as a Sym-Q test.
+
+Runtime (per case):
+Case0: PSEmean16.1393s plus constant-refit0.0233s; rationalbaseline0.0530s.
+Case1: PSEmean15.4158s plus constant-refit0.0471s; rationalbaseline0.0156s.
+Case2: PSEmean15.0522s plus constant-refit0.0786s; rationalbaseline0.0183s.
+Case3: PSEmean15.4284s plus constant-refit0.0804s; rationalbaseline0.0188s.
+
+Scientific timing including failed imports is preserved in workflow/budget_ledger.csv. Dependency downloads/setup are not a measured end-to-end benchmark. No claim of faster PSE on this hardware. Slides unchanged.
+Sources: https://github.com/intell-sci-comput/PSE ; https://www.nature.com/articles/s43588-025-00904-8 ; https://github.com/EPFL-IMOS/Sym-Q ; https://zenodo.org/records/15105239
+Evidence: workflow/work/PSE_Q2_COMPARE/PLAN_FREEZE.json and compare-01/{frozen.json,results.json,case*.json,case*.log}; accompanying SymQ_* audit files.

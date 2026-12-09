@@ -1,0 +1,10 @@
+\begin{tikzpicture}[font=\small,
+ box/.style={draw=Teal,line width=.7pt,rounded corners=2pt,fill=white,align=center,inner sep=4pt,text width=2.15cm,minimum height=1.2cm},
+ arr/.style={-{Stealth[length=2.2mm]},line width=.8pt,Muted}]
+\node[box] (lab) {\textbf{Exact labels}\\[1pt]{\scriptsize $q$-series of the Kubo summand, noise-free}};
+\node[box,right=0.32cm of lab] (lib) {\textbf{Library by rule}\\[1pt]{\scriptsize energy factor $\times$ geometric quantity}};
+\node[box,right=0.32cm of lib] (fit) {\textbf{Sparse fit}\\[1pt]{\scriptsize least squares, one pruning pass}};
+\node[box,right=0.32cm of fit] (rat) {\textbf{Exact form}\\[1pt]{\scriptsize rational coefficients, canonical terms}};
+\node[box,right=0.32cm of rat,draw=Rust] (val) {\textbf{Validation}\\[1pt]{\scriptsize frozen; held-out once; independent code}};
+\draw[arr](lab)--(lib); \draw[arr](lib)--(fit); \draw[arr](fit)--(rat); \draw[arr](rat)--(val);
+\end{tikzpicture}

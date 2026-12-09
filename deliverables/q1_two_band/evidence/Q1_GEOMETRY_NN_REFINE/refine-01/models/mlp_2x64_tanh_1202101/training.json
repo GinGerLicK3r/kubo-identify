@@ -1,0 +1,30 @@
+{
+  "name": "mlp_2x64_tanh",
+  "seed": 1202101,
+  "parameters": 4676,
+  "input_mean": [
+    3.615695213371962,
+    -0.00032732492460163575,
+    0.005457799087970365
+  ],
+  "input_std": [
+    0.8129550793391241,
+    0.2839187581883682,
+    0.28783295196417313
+  ],
+  "output_scale": [
+    0.0860935775362397,
+    0.0864206637027153,
+    1.000515750537066,
+    0.050025787526853306
+  ],
+  "output_semantics": "network output times output_scale equals native C",
+  "source_provenance": null,
+  "initial_validation_response_pct": 0.6179179513186217,
+  "validation_response_pct": 0.1306551850696039,
+  "lbfgs_evaluations": 643,
+  "training_seconds": 2.108625900000334,
+  "checkpoint_sha256": "d45bc1261d3b4cbabc1940ca802f3d80407d2c171ff2974106804c3b37dc5001",
+  "selection": "validation Kubo response only; 8 stale20-iteration blocks or1000 iterations or8sec cap",
+  "source_checkpoint": "42b7939f3c3e030436367d343ac0645d2d7a50d2b2ec6da9c8c51fd488580f37"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "mlp_2x32_silu",
+  "seed": 1202101,
+  "parameters": 1316,
+  "input_mean": [
+    3.615695213371962,
+    -0.00032732492460163575,
+    0.005457799087970365
+  ],
+  "input_std": [
+    0.8129550793391241,
+    0.2839187581883682,
+    0.28783295196417313
+  ],
+  "output_scale": [
+    0.0860935775362397,
+    0.0864206637027153,
+    1.000515750537066,
+    0.050025787526853306
+  ],
+  "output_semantics": "network output times output_scale equals native C",
+  "source_provenance": null,
+  "initial_validation_response_pct": 0.7275551132750737,
+  "validation_response_pct": 0.07130242745815142,
+  "lbfgs_evaluations": 1115,
+  "training_seconds": 1.634867800050415,
+  "checkpoint_sha256": "7c46c12e1037f6df3f69b8f80bfe781c8e9784fdb5aee0f6c677003d291340fc",
+  "selection": "validation Kubo response only; 8 stale20-iteration blocks or1000 iterations or8sec cap",
+  "source_checkpoint": "92ebbaec27219a0c824b03542a552cea3951fbadc4e41607c255d11a3ea230af"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "residual_32_2blocks",
+  "seed": 1202101,
+  "parameters": 4484,
+  "input_mean": [
+    3.615695213371962,
+    -0.00032732492460163575,
+    0.005457799087970365
+  ],
+  "input_std": [
+    0.8129550793391241,
+    0.2839187581883682,
+    0.28783295196417313
+  ],
+  "output_scale": [
+    0.0860935775362397,
+    0.0864206637027153,
+    1.000515750537066,
+    0.050025787526853306
+  ],
+  "output_semantics": "network output times output_scale equals native C",
+  "source_provenance": null,
+  "initial_validation_response_pct": 0.44696924377476654,
+  "validation_response_pct": 0.08333320327443774,
+  "lbfgs_evaluations": 1129,
+  "training_seconds": 3.9263989999890327,
+  "checkpoint_sha256": "375187edf7bc5a8f11cd3433b86c00a567dda632b49c040343363413bb71bacf",
+  "selection": "validation Kubo response only; 8 stale20-iteration blocks or1000 iterations or8sec cap",
+  "source_checkpoint": "4dccd752ceb218a05ed79459c6b7a83baefbb2b581da3b202fae610fb5f84ba3"
+}

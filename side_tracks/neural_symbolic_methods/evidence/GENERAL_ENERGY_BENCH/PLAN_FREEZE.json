@@ -1,0 +1,32 @@
+{
+  "scope": "Synthetic rational energy-function recovery, not photocurrent labels",
+  "cases": [
+    "linear/simple gap",
+    "squared gap",
+    "squared numerator/quartic gap",
+    "two distinct factors",
+    "two squared factors",
+    "broadened resonance",
+    "exponential negative control"
+  ],
+  "methods": [
+    "affine ratio nonlinear-refined",
+    "transferred PhySO D with linear numerator",
+    "expanded hybrid Pdegree<=3, Dpower<=4, residualQdegree<=2,totaldenomdegree<=4",
+    "general rational Pdegree<=3,Qdegree<=4 without learned D"
+  ],
+  "data": "three seeds,160train100validation,240new gap and240new inrange test",
+  "noise_rms": [
+    0,
+    0.001
+  ],
+  "selection": "validation within10percent best or1e-9, then lowest parameter count plus power; no test choices",
+  "symbolic_verification": "rationalize successful no-noise formulas maxdenom10000 and compare afterfreeze",
+  "seeds": [
+    992501,
+    992601,
+    992701
+  ],
+  "budget_seconds": 750,
+  "caveat": "No new neural training; tests transfer of previously PhySO-discovered D plus broader algebraic search. Unequal candidate counts and runtime reported."
+}

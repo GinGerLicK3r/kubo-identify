@@ -1,0 +1,15 @@
+{
+  "task_id": "Q1_GEOMETRY_NN_REFINE",
+  "reason": "First tuning validation histories still decrease strongly during final L-BFGS steps; continue all arms equally.",
+  "max_lbfgs_iterations": 1000,
+  "per_model_seconds": 8,
+  "patience_blocks": 8,
+  "selection": "validation Kubo response only",
+  "fresh_test_texture_seed": 1202203,
+  "fresh_test_momentum_range": [
+    1280,
+    1792
+  ],
+  "previous_tests_preserved_and_not_reused_for_selection": true,
+  "starting_cumulative_seconds": 2730.362106100756
+}

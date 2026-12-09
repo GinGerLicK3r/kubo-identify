@@ -1,0 +1,16 @@
+\begin{frame}{How do we check a geometric formula?}
+\head{A thermal test on flat four-band systems}
+Fit the $p^2$, $pt$ and $t^2$ spatial coefficients of a local equilibrium magnetization current. Keep the geometric inputs fixed and change the energy weights.
+\par\smallskip
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}\toprule
+\textbf{Method}&\textbf{Training systems}&\textbf{Test error}\\\midrule
+Polynomial weights, ordinary least squares&16&$0.560$\\
+Fermi occupation weights, ordinary least squares&16&$1.94\times10^{-8}$\\
+Symbolic Kubo expansion&0&$8.23\times10^{-9}$\\\bottomrule
+\end{tabularx}
+\aside{Both fits minimized the same unweighted squared residual. Eight unseen plaquettes were compared with independent finite-wave-vector labels.}
+\ruleline
+\head{An exact check on the multiband Hall response}
+For the conserved-current $q^2$ coefficient, the symbolic calculator expanded the microscopic kernel and the proposed geometric formula independently: 76 grouped terms, 1,396 four-band monomials, zero residual coefficients.
+\talknote{11}
+\end{frame}

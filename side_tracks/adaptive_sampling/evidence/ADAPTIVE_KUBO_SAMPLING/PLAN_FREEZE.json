@@ -1,0 +1,22 @@
+{
+  "scope": "Q1 scalar response at one texture,spectrum,momentum per counted Kubo observation",
+  "pool": "12textures16points, independent gap/tilt; broad gaps.8..2.5 vs90%gap1.6 spectral redundancy stress test",
+  "replicates": 12,
+  "initial_labels": 4,
+  "maximum_labels": 24,
+  "selectors": [
+    "random",
+    "geometry-onlyDopt",
+    "residual-weighted competing-formula disagreement",
+    "full-featureDopt control"
+  ],
+  "models": "25 p,q pairs from[-1,0,1,2,3], each4coeffs: Sx*gxy/gap^p,Sy*gxx/gap^q,Dx_gxy,Dy_gxx; sameperarm",
+  "geometry": "sixth-order local projector finite differencesh.003; h.006 calibration<1e-6; no analyticgeometry used",
+  "recovery_gate": "postfreeze correct exponents p=q1, coefficients within relative1e-4 of[1,-1,-1,0], heldout response<1e-5; earliest budget passing and remaining stable through24",
+  "training_fit_tolerance": 1e-06,
+  "test": "192newtexture/momentum/spectrum points,gaps2.8..4.5 afterallmodelsfrozen",
+  "budget_seconds": 600,
+  "driver_sha256": "70637cdaf58446fdc4d7768771381dedb21534c0c840891dc5639cdc1528229f",
+  "label_counting": "scalarresponses; sharedcache savesactual duplicateevaluation but per-arm budgetcountsitsobservations; geometrycostnotcountedasKubo",
+  "caveats": "fixed hypothesisbank containsanswer; notfullmultiband/openendedsymbolicdiscovery; geometric/spectralfeatureslabel-freebutnotcomputationallyfree"
+}

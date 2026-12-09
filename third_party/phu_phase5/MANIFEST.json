@@ -1,0 +1,227 @@
+{
+  "upstream_repository": "https://github.com/GinGerLicK3r/kubo-identify",
+  "upstream_commit": "3efde62a59568d58a85e7b9e951794baebe551d2",
+  "attribution": "Phu Nguyen's Phase-5 study and supporting geometry code; original file headers retained.",
+  "source_kind": "Existing extracted local directory, independently verified against pinned Git object blobs",
+  "license": "No LICENSE or COPYING file found in the supplied extracted tree; no new license is inferred.",
+  "policy": "Exact source bytes under snapshot; runtime changes imports only; canonical qgeom is not shadowed.",
+  "files": [
+    {
+      "path": "snapshot/studies/phu/q2_named/named_columns.py",
+      "sha256": "a3a456554c7455dd584f49e8ac1a82593bedc5dda689eaa6b38194ad8f604152",
+      "bytes": 15270,
+      "upstream_path": "studies/phu/q2_named/named_columns.py",
+      "matches_pinned_git_blob": true,
+      "runtime_path": "runtime/named_columns.py",
+      "runtime_sha256": "59d56ae7545203b37a7bc0bc203466ca06670405f6f3fe69c63cc4f5fedbfc7a",
+      "import_adaptations": [
+        {
+          "before": "import census_tools as ct",
+          "after": "from . import census_tools as ct"
+        },
+        {
+          "before": "from qgeom.geometry import multistate_invariants as mi, dipole_loops as dl",
+          "after": "from .geometry import multistate_invariants as mi, dipole_loops as dl"
+        }
+      ],
+      "non_import_ast_equal": true
+    },
+    {
+      "path": "snapshot/studies/phu/fourth_order/census_tools.py",
+      "sha256": "39587b67ee7674d09e7c247a84115a02bf031883b5c82033f60ec5d4244710bc",
+      "bytes": 20475,
+      "upstream_path": "studies/phu/fourth_order/census_tools.py",
+      "matches_pinned_git_blob": true,
+      "runtime_path": "runtime/census_tools.py",
+      "runtime_sha256": "a49be917251362662551b6d7398df0ecfb09b16dbc3719121439e8b4bad1ffa6",
+      "import_adaptations": [
+        {
+          "before": "from common import build, grid",
+          "after": "from .multiband_model import build, grid"
+        },
+        {
+          "before": "from qgeom.geometry.multiband_jets import model_band_jets",
+          "after": "from .geometry.multiband_jets import model_band_jets"
+        },
+        {
+          "before": "from qgeom.geometry.projector_jets import multi_indices",
+          "after": "from .geometry.projector_jets import multi_indices"
+        },
+        {
+          "before": "from qgeom.geometry import multistate_invariants as mi",
+          "after": "from .geometry import multistate_invariants as mi"
+        }
+      ],
+      "non_import_ast_equal": true
+    },
+    {
+      "path": "snapshot/studies/phu/phase5/correction.py",
+      "sha256": "f9893b07c6df6daa64733c48d6b708a1c30742a37e5c52abe458e4a91de891ea",
+      "bytes": 7991,
+      "upstream_path": "studies/phu/phase5/correction.py",
+      "matches_pinned_git_blob": true,
+      "runtime_path": "runtime/correction.py",
+      "runtime_sha256": "e9f36962f37cb3afb61c038dd30814c51326f5e3d8dc7bd1cd447395557fa388",
+      "import_adaptations": [
+        {
+          "before": "import labels as lb",
+          "after": "from . import labels as lb"
+        },
+        {
+          "before": "from labels import ",
+          "after": "from .labels import "
+        }
+      ],
+      "non_import_ast_equal": true
+    },
+    {
+      "path": "snapshot/studies/phu/interband/labels.py",
+      "sha256": "49880fc32c0cc858e6e3b9f0b52f36d4ef41bf5367f1ba281d0815b16168252b",
+      "bytes": 5422,
+      "upstream_path": "studies/phu/interband/labels.py",
+      "matches_pinned_git_blob": true,
+      "runtime_path": "runtime/labels.py",
+      "runtime_sha256": "6f2a13eececb0a1cd6d84379a904c199435271a8e30088bc626da45ab7a2bd22",
+      "import_adaptations": [
+        {
+          "before": "from qgeom.geometry.multiband_jets import model_band_jets",
+          "after": "from .geometry.multiband_jets import model_band_jets"
+        }
+      ],
+      "non_import_ast_equal": true
+    },
+    {
+      "path": "snapshot/studies/phu/common/multiband_model.py",
+      "sha256": "b85bfa4963f486dabdd0b4fc90c99263e81bff9629caeab59acc7cc5719ae563",
+      "bytes": 3248,
+      "upstream_path": "studies/phu/common/multiband_model.py",
+      "matches_pinned_git_blob": true,
+      "runtime_path": "runtime/multiband_model.py",
+      "runtime_sha256": "5e729a23e730287f10db72d0b46803d2e67a483fc8579b08ab4714ae923f954d",
+      "import_adaptations": [
+        {
+          "before": "from fourier_model import FourierModel, grid",
+          "after": "from .fourier_model import FourierModel, grid"
+        }
+      ],
+      "non_import_ast_equal": true
+    },
+    {
+      "path": "snapshot/studies/phu/common/fourier_model.py",
+      "sha256": "3635a144fdc7634a93243cbad0f8359b9ce3ebfedac071da9b4438b60ad2cee9",
+      "bytes": 2628,
+      "upstream_path": "studies/phu/common/fourier_model.py",
+      "matches_pinned_git_blob": true,
+      "runtime_path": "runtime/fourier_model.py",
+      "runtime_sha256": "3635a144fdc7634a93243cbad0f8359b9ce3ebfedac071da9b4438b60ad2cee9",
+      "import_adaptations": [],
+      "non_import_ast_equal": true
+    },
+    {
+      "path": "snapshot/src/qgeom/geometry/structures.py",
+      "sha256": "afc7ddc06648e33d500f5126caf32dc9792e39ffcc08837519a3ba244144e7b7",
+      "bytes": 707,
+      "upstream_path": "src/qgeom/geometry/structures.py",
+      "matches_pinned_git_blob": true,
+      "runtime_path": "runtime/geometry/structures.py",
+      "runtime_sha256": "afc7ddc06648e33d500f5126caf32dc9792e39ffcc08837519a3ba244144e7b7",
+      "import_adaptations": [],
+      "non_import_ast_equal": true
+    },
+    {
+      "path": "snapshot/src/qgeom/geometry/hermitian_forms.py",
+      "sha256": "e226d4613f76cdbb56322d851ed7123304db162ea2489b2d0c57c74f069c2e4d",
+      "bytes": 6588,
+      "upstream_path": "src/qgeom/geometry/hermitian_forms.py",
+      "matches_pinned_git_blob": true,
+      "runtime_path": "runtime/geometry/hermitian_forms.py",
+      "runtime_sha256": "e226d4613f76cdbb56322d851ed7123304db162ea2489b2d0c57c74f069c2e4d",
+      "import_adaptations": [],
+      "non_import_ast_equal": true
+    },
+    {
+      "path": "snapshot/src/qgeom/geometry/projector_jets.py",
+      "sha256": "043588028f7686590451a8b921f16abac0cbd5a45ef9b0b5c690dbaf7eda8cd2",
+      "bytes": 7628,
+      "upstream_path": "src/qgeom/geometry/projector_jets.py",
+      "matches_pinned_git_blob": true,
+      "runtime_path": "runtime/geometry/projector_jets.py",
+      "runtime_sha256": "043588028f7686590451a8b921f16abac0cbd5a45ef9b0b5c690dbaf7eda8cd2",
+      "import_adaptations": [],
+      "non_import_ast_equal": true
+    },
+    {
+      "path": "snapshot/src/qgeom/geometry/multiband_jets.py",
+      "sha256": "96ef7746c861da70b5e71c9562da1884553be4c973dedde7d1e60d52d23232bc",
+      "bytes": 4055,
+      "upstream_path": "src/qgeom/geometry/multiband_jets.py",
+      "matches_pinned_git_blob": true,
+      "runtime_path": "runtime/geometry/multiband_jets.py",
+      "runtime_sha256": "96ef7746c861da70b5e71c9562da1884553be4c973dedde7d1e60d52d23232bc",
+      "import_adaptations": [],
+      "non_import_ast_equal": true
+    },
+    {
+      "path": "snapshot/src/qgeom/geometry/multistate_invariants.py",
+      "sha256": "0a064380212ebe1d3fc09a6efac8a4e9edc7734b577d6fca46b217af44f6d15e",
+      "bytes": 10472,
+      "upstream_path": "src/qgeom/geometry/multistate_invariants.py",
+      "matches_pinned_git_blob": true,
+      "runtime_path": "runtime/geometry/multistate_invariants.py",
+      "runtime_sha256": "0a064380212ebe1d3fc09a6efac8a4e9edc7734b577d6fca46b217af44f6d15e",
+      "import_adaptations": [],
+      "non_import_ast_equal": true
+    },
+    {
+      "path": "snapshot/src/qgeom/geometry/dipole_loops.py",
+      "sha256": "5f91aa02d8630b409a36194ce8de1729ba877c1ec5180185f6ef90518da1946a",
+      "bytes": 4571,
+      "upstream_path": "src/qgeom/geometry/dipole_loops.py",
+      "matches_pinned_git_blob": true,
+      "runtime_path": "runtime/geometry/dipole_loops.py",
+      "runtime_sha256": "5f91aa02d8630b409a36194ce8de1729ba877c1ec5180185f6ef90518da1946a",
+      "import_adaptations": [],
+      "non_import_ast_equal": true
+    },
+    {
+      "path": "snapshot/studies/phu/phase5/f_library_frozen.json",
+      "sha256": "ce56c6c4b0907fcfd4431ff23e6ea162310adaa857965c8ad15ec5554ff0b8c8",
+      "bytes": 57653,
+      "upstream_path": "studies/phu/phase5/f_library_frozen.json",
+      "matches_pinned_git_blob": true
+    },
+    {
+      "path": "snapshot/studies/phu/phase5/results/f_fit.json",
+      "sha256": "79d32c4c23748a5f8d3eec0bdfd2769bd74b379589c91348f5c02ae24e0f3937",
+      "bytes": 21257,
+      "upstream_path": "studies/phu/phase5/results/f_fit.json",
+      "matches_pinned_git_blob": true
+    },
+    {
+      "path": "snapshot/studies/phu/phase5/results/translate_3D_n5.json",
+      "sha256": "fc938759d8f889268cc690d2d2a49659b54a5c0fe1441a41c3600f443235956a",
+      "bytes": 74245,
+      "upstream_path": "studies/phu/phase5/results/translate_3D_n5.json",
+      "matches_pinned_git_blob": true
+    },
+    {
+      "path": "snapshot/studies/phu/fourth_order/common.py",
+      "sha256": "23c562c77d99b8e6dd78514c9932c5cdf0102ef707558aff6602bfea20db9d40",
+      "bytes": 1738,
+      "upstream_path": "studies/phu/fourth_order/common.py",
+      "matches_pinned_git_blob": true
+    }
+  ],
+  "shared_canonical_helpers": [
+    {
+      "path": "src/qgeom/core/bands.py",
+      "sha256": "e8a01c5c61444b3733a11756821ad1a25bf9a558509257a960543062d066217f",
+      "matches_snapshot": true
+    },
+    {
+      "path": "src/qgeom/core/model.py",
+      "sha256": "7a6b227a7430957971708427a1422795f6af8afc690ddeea11916f3cb268ae7a",
+      "matches_snapshot": true
+    }
+  ]
+}

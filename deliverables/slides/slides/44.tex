@@ -1,0 +1,16 @@
+\begin{frame}{Three targets of increasing size}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrrr@{}}
+\toprule
+\textbf{Target}&\textbf{Independent candidates}&\textbf{Terms found}&\textbf{Held-out error}\\\midrule
+Many bands, first order in $q$&small trace library&9&$2.4\times10^{-15}$\\
+Many bands, second order in $q$&161 (of 2{,}960)&79&$1.6\times10^{-14}$\\
+Change from a charge-conserving current&655 (of 4{,}171)&47&$3.7\times10^{-14}$\\\bottomrule
+\end{tabularx}
+\par\medskip
+\aside{Independent candidates: the candidates left after removing exact relations between them (the rank of the design matrix).}
+\onslide<2->
+\ruleline
+\head{Exact answers, found blind}
+All weights are exact rational numbers. The fits never saw the earlier hand calculations, and they exposed sign errors in them.
+\note{The table shows three targets of growing size. In the largest, the fit selects 79 terms out of 161 independent candidates. The last row is the change from using a current that conserves charge exactly: 47 terms out of 655. Every held-out error is at machine precision. Every weight came out as an exact fraction, and because the fits were blind, they caught sign errors in earlier hand calculations.}
+\end{frame}

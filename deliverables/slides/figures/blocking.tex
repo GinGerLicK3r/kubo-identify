@@ -1,0 +1,12 @@
+\begin{tikzpicture}[font=\scriptsize,x=1cm,y=1cm]
+\fill[Sea!60] (0,0) rectangle (2.7,1.5);
+\draw[Teal,line width=.6pt] (0,0) rectangle (2.7,1.5);
+\node[align=center,text=Ink] at (1.35,0.75) {one joint fit: 4{,}171 columns\\plus energy sampling};
+\draw[-{Stealth[length=2mm]},line width=.8pt,Muted] (2.9,0.75)--(3.6,0.75);
+\foreach \i/\w/\h in {0/0.50/1.20,1/0.44/1.00,2/0.38/0.85,3/0.34/0.75,4/0.30/0.65,5/0.26/0.55}{
+  \pgfmathsetmacro{\x}{3.8+\i*0.6}
+  \fill[Sea!60] (\x,1.5-\h) rectangle (\x+\w,1.5);
+  \draw[Teal,line width=.6pt] (\x,1.5-\h) rectangle (\x+\w,1.5);}
+\node[text=Muted] at (7.55,1.25) {$\cdots$};
+\node[align=left,text=Ink,anchor=west] at (8.0,0.75) {12 geometric blocks,\\one per energy factor;\\largest 7{,}296 $\times$ 2{,}073};
+\end{tikzpicture}

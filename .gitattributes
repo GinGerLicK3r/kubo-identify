@@ -4,6 +4,10 @@
 # Historical packets are immutable, including their original whitespace.
 workflow/outbox/** -whitespace
 workflow/inbox/** -whitespace
+deliverables/report/** -whitespace
+deliverables/slides/** -whitespace
+deliverables/**/evidence/** -whitespace
+third_party/phu_phase5/snapshot/** -whitespace
 
 *.png binary
 *.jpg binary

@@ -1,0 +1,147 @@
+\documentclass[aspectratio=169,10pt,handout]{beamer}
+% Edit the main-talk slides in complete-slides/01.tex through 16.tex.
+% Preview one main-talk slide by setting this to its talk number (1-16).
+% Use 0 for the full main talk. To include the Q&A appendix set ShowAppendix to 1.
+\newcommand{\ShowAppendix}{0}
+\newcommand{\SlideToPreview}{0}
+\input{theme}
+\title{Machine Learning Facilitates the Study of Quantum Geometry}
+\author{Wen Li \and Phu Nguyen}
+\institute{CMU 10-749}
+\date{Fall 2026}
+\newcommand{\GapDesign}{%
+\begin{frame}{Learning the Energy Weights}
+\footnotesize
+Start from $E_v,E_c$. Grow arithmetic and derivative expressions, pair with geometry, then fit to Kubo labels.
+\par\smallskip
+{\centering
+\begin{tikzpicture}[x=1cm,y=.68cm,
+  inp/.style={circle,draw=teal!70!black,fill=teal!10,minimum size=6.3mm,inner sep=1pt,font=\footnotesize},
+  op/.style={circle,draw=gray,fill=white,minimum size=6.3mm,inner sep=1pt,font=\small},
+  fixed/.style={->,draw=gray!85,line width=.6pt},
+  fit/.style={->,draw=teal!70!black,line width=1.1pt},
+  lab/.style={font=\footnotesize}, stageheading/.style={font=\small\bfseries}]
+\node[stageheading] at (0,1.4) {Band energies};
+\node[stageheading] at (2.6,1.4) {Fixed arithmetic};
+\node[stageheading] at (5.9,1.4) {Candidate terms};
+\node[stageheading] at (8.65,1.4) {Fitted sum};
+\node[inp] (v) at (0,.65) {$E_v$};
+\node[inp] (c) at (0,-.55) {$E_c$};
+\node[op] (der) at (2,.65) {$\partial_x$};
+\node[op] (sub) at (2,-.55) {$-$};
+\node[op] (div) at (3.75,.65) {$\div$};
+\draw[fixed] (v)--(der); \draw[fixed] (v)--(sub); \draw[fixed] (c)--(sub);
+\draw[fixed] (der)--(div); \draw[fixed] (sub)--(div);
+\node[lab,below=1pt] at (sub.south) {$E_c-E_v$};
+\node[op] (mul) at (5.9,.65) {$\times$};
+\node[lab,text=orange!85!black] (geom) at (5.9,-.03) {$g_{xy}$};
+\draw[fixed] (geom)--(mul); \draw[fixed] (div)--(mul);
+\node[lab] (other) at (5.9,-.7) {other candidates};
+\node[op] (sum) at (8.45,.2) {$+$};
+\draw[fit] (mul)--node[above,lab,text=teal!70!black] {$\beta_1$} (sum);
+\draw[fit] (other.east)--node[below,lab,text=teal!70!black] {$\beta_2,\ldots$} (sum);
+\draw[fixed] (sum)--(9.25,.2) node[right] {$\widehat K_1$};
+\end{tikzpicture}
+\par}
+\smallskip
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.56\textwidth}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lr@{}}\toprule
+\textbf{Cumulative library}&\textbf{Validation error}\\\midrule
+$1,E_v,E_c$ & $16.17\%$\\
+Products and ratios & $16.21\%$\\
+First derivatives & $2.970\%$\\
+Derivatives / band energy & $0.195\%$\\
+Derivatives / band sums or differences & $\mathbf{0.145\%}$\\
+Quadratic denominators & $0.145\%$\\\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{.41\textwidth}
+\textbf{Prune and refit}\
+Sharing weights across band derivatives reduces five scalars to three.
+\end{column}
+\end{columns}
+\[
+\widehat K_1=1.0011\frac{\partial_x(E_c+E_v)}{E_c-E_v}g_{xy}
+-1.0017\frac{\partial_y(E_c+E_v)}{E_c-E_v}g_{xx}-1.0031\partial_xg_{xy}.
+\]
+\textbf{Held-out:} response $0.1773\%$, energy weights $0.3060\%$ (test scales $0.51,1.76$).
+\note{Gray arithmetic is fixed; colored edges carry fitted scalar coefficients. Candidate expressions start from raw two-band energies with derivative operators. Select on validation, prune and refit. This fits Kubo labels directly, unlike symbolic distillation of the frozen network on slide5. The library-growth validation experiment and the five-scale held-out fit are different evaluations and their errors must not be conflated. The one/three/five-scale comparison shows negligible improvement at fixed7200 labels. Historical data and source provenance retained in project history.}
+\end{frame}}
+\begin{document}
+\ifnum\SlideToPreview=0\relax
+\section{Main talk}
+\input{complete-slides/01} % Title
+\input{complete-slides/02} % Electrons in a crystal
+\input{complete-slides/03} % Responses: energy weight $\times$ geometry
+\input{complete-slides/04} % A benchmark with a known answer
+\input{complete-slides/05} % Three ways to learn a response integrand
+\input{complete-slides/07} % Neural networks: the output structure matters
+\GapDesign
+
+\input{complete-slides/09} % Sparse selection of one term out of 135
+\input{complete-slides/10} % Part 2: learning a formula nobody had derived
+\input{complete-slides/11} % Selecting terms
+\input{complete-slides/12} % Independent columns
+\input{complete-slides/14} % Recovered q2 contributions
+\input{complete-slides/06} % Multiband coefficient targets
+\input{complete-slides/13} % Geometry-aware network
+\input{complete-slides/15} % Conclusions
+\input{complete-slides/16} % Questions
+\ifnum\ShowAppendix=1\relax
+\appendix % backup slides start here (no reveals)
+\QandAtrue
+\section{Questions and supporting results}
+\input{complete-slides/symbolic-method}
+\input{complete-slides/symbolic-coefficients}
+\input{complete-slides/symbolic-geometry}
+\input{complete-slides/symbolic-direct}
+\input{slides/02}
+\input{slides/03}
+\input{slides/05}
+\input{slides/06}
+\input{slides/07}
+\input{slides/08}
+\input{slides/09}
+\input{slides/10}
+\input{slides/11}
+\input{slides/12}
+\input{slides/24}
+\input{slides/27}
+\input{slides/28}
+\input{slides/29}
+\input{slides/30}
+\input{slides/13}
+\input{slides/14}
+\input{slides/15}
+\input{slides/16}
+\input{slides/17}
+\input{slides/18}
+\input{slides/19}
+\input{slides/20}
+\input{slides/21}
+\fi
+\else
+  \setcounter{framenumber}{\numexpr\SlideToPreview-1\relax}
+  \ifcase\SlideToPreview\relax
+  \or \input{complete-slides/01}
+  \or \input{complete-slides/02}
+  \or \input{complete-slides/03}
+  \or \input{complete-slides/04}
+  \or \input{complete-slides/05}
+  \or \input{complete-slides/07}
+  \or \GapDesign
+
+  \or \input{complete-slides/09}
+  \or \input{complete-slides/10}
+  \or \input{complete-slides/11}
+  \or \input{complete-slides/12}
+  \or \input{complete-slides/14}
+  \or \input{complete-slides/06}
+  \or \input{complete-slides/13}
+  \or \input{complete-slides/15}
+  \or \input{complete-slides/16}
+  \fi
+\fi
+\end{document}

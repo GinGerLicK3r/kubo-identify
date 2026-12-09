@@ -1,0 +1,110 @@
+{
+  "worst_final_response_rel": 1.3226946691750404e-15,
+  "worst_final_coefficient_rel": 2.8403000512835797e-15,
+  "summary": [
+    {
+      "regime": "broad",
+      "strategy": "random",
+      "recovery_labels": [
+        224,
+        224,
+        256,
+        224
+      ],
+      "successes": 4,
+      "median_final_response_rel": 7.233157684085529e-16,
+      "median_final_coefficient_rel": 1.358151087490168e-15
+    },
+    {
+      "regime": "broad",
+      "strategy": "geometry",
+      "recovery_labels": [
+        224,
+        224,
+        256,
+        224
+      ],
+      "successes": 4,
+      "median_final_response_rel": 8.777439957635053e-16,
+      "median_final_coefficient_rel": 1.3523372173015008e-15
+    },
+    {
+      "regime": "broad",
+      "strategy": "adaptive",
+      "recovery_labels": [
+        224,
+        224,
+        224,
+        192
+      ],
+      "successes": 4,
+      "median_final_response_rel": 9.719837038787149e-16,
+      "median_final_coefficient_rel": 1.6340869982407024e-15
+    },
+    {
+      "regime": "broad",
+      "strategy": "full_feature_dopt",
+      "recovery_labels": [
+        224,
+        224,
+        224,
+        224
+      ],
+      "successes": 4,
+      "median_final_response_rel": 7.69490219916582e-16,
+      "median_final_coefficient_rel": 1.0584523972921316e-15
+    },
+    {
+      "regime": "redundant",
+      "strategy": "random",
+      "recovery_labels": [
+        256,
+        224,
+        256,
+        224
+      ],
+      "successes": 4,
+      "median_final_response_rel": 7.854875576961227e-16,
+      "median_final_coefficient_rel": 1.3823321166263712e-15
+    },
+    {
+      "regime": "redundant",
+      "strategy": "geometry",
+      "recovery_labels": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "successes": 4,
+      "median_final_response_rel": 9.874746108228979e-16,
+      "median_final_coefficient_rel": 1.6865785831587515e-15
+    },
+    {
+      "regime": "redundant",
+      "strategy": "adaptive",
+      "recovery_labels": [
+        224,
+        256,
+        224,
+        256
+      ],
+      "successes": 4,
+      "median_final_response_rel": 9.443364925536164e-16,
+      "median_final_coefficient_rel": 1.5685006071796434e-15
+    },
+    {
+      "regime": "redundant",
+      "strategy": "full_feature_dopt",
+      "recovery_labels": [
+        224,
+        224,
+        224,
+        256
+      ],
+      "successes": 4,
+      "median_final_response_rel": 8.70716850237055e-16,
+      "median_final_coefficient_rel": 1.3030333291334444e-15
+    }
+  ]
+}

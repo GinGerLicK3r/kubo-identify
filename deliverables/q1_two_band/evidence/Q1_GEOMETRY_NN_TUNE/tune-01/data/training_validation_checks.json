@@ -1,0 +1,56 @@
+{
+  "train": {
+    "points": 512,
+    "textures": 8,
+    "scalar_kubo_labels": 4096,
+    "gap_min": 2.0688086478278156,
+    "gap_max": 5.620534647614739,
+    "Sx_min": -0.8552892059441213,
+    "Sx_max": 0.7285422468188476,
+    "Sy_min": -0.9331752272443121,
+    "Sy_max": 0.9173944865478167,
+    "minimum_filling_margin": 0.7863071420196224,
+    "finite": true,
+    "numeric_geometry_only": true,
+    "independent_matrix_kubo_labels": true,
+    "geometry_rms_scale": [
+      0.11939131393434492,
+      0.21806799700733712,
+      0.060523049439391644,
+      0.07786379219060177
+    ],
+    "rank_min": 4,
+    "rank_max": 4,
+    "column_scaled_condition_median": 4.8752082262826075,
+    "column_scaled_condition_max": 35.24069128863453,
+    "tomography_relative_response_residual": 0.00016493864852761892,
+    "method": "Column-scaled batched SVD, rcond=1e-12; targets inferred from this bundle's G and independent Kubo y."
+  },
+  "validation": {
+    "points": 256,
+    "textures": 4,
+    "scalar_kubo_labels": 1024,
+    "gap_min": 2.196056867369503,
+    "gap_max": 5.875392681540599,
+    "Sx_min": -0.7359117711653823,
+    "Sx_max": 0.8065250358770453,
+    "Sy_min": -0.7403118330584499,
+    "Sy_max": 0.7899389049437175,
+    "minimum_filling_margin": 0.6968364741171073,
+    "finite": true,
+    "numeric_geometry_only": true,
+    "independent_matrix_kubo_labels": true,
+    "geometry_rms_scale": [
+      0.1317511127144451,
+      0.17474344501002653,
+      0.06995547051382053,
+      0.0658117443416847
+    ],
+    "rank_min": 4,
+    "rank_max": 4,
+    "column_scaled_condition_median": 22.116385232375237,
+    "column_scaled_condition_max": 36938.01744790856,
+    "tomography_relative_response_residual": 6.686132688518576e-16,
+    "method": "Column-scaled batched SVD, rcond=1e-12; targets inferred from this bundle's G and independent Kubo y."
+  }
+}

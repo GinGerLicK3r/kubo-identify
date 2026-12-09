@@ -1,0 +1,159 @@
+Geometric simplification: staged pilot, 2026-12-01
+================================================
+
+Outcome
+-------
+Exact partial geometric simplification succeeded. Three small ML approaches
+were actually trained and evaluated: transformer imitation, contrastive
+state/action matching, and reinforcement learning. None demonstrated an
+advantage over strong classical methods on the physical expressions tested.
+The full nonlinear answer is NOT yet reduced exclusively to g, Omega, T and
+their derivatives. Every unresolved term is retained in the exports.
+
+1. Two-band Q1: exact three-object result
+---------------------------------------
+The raw reduced static interband Kubo derivative was reconstructed from general
+local projector jets, independently of the named-object representation.
+
+  Y_K = (S_x/Delta) g_xy - (S_y/Delta) g_xx - partial_x g_xy,
+  Delta=E_c-E_v, S_i=partial_i(E_c+E_v).
+
+Ten expanded scalar monomials collect into three named geometric objects.
+All classical and learned arms recover this expression. Back-substitution
+gives an exactly zero rational-function residual; no IBP or sampled tolerance.
+This verifies the representation identity for the specified reduced Q1 target,
+not an arbitrary complete conductivity. The formula was previously known.
+
+Additional disjoint-from-training, previously exposed synthetic test bank:
+                         completed / 48    test inference seconds
+  Fixed greedy                31                 0.01185
+  Width-eight beam            36                 0.06959
+  Transformer guidance        35                 1.35694
+  Contrastive guidance        37                 0.71363
+  REINFORCE guidance          12                 0.59742
+  Exact linear basis change   48                 0.08327
+
+Completion means no residual raw components. Every output, including incomplete
+ones, retains exact algebraic equality. The exact linear baseline need not use
+the fewest named objects. Transformer/contrastive training uses inverse
+expansions; REINFORCE uses sampled legal moves and expression-cost rewards.
+These are tiny local models, not published-scale reproductions. Contrastive
+learning ranks supplied candidate groups/actions, not arbitrary term subsets.
+
+2. Saved multiband q^2 formula
+----------------------------
+All 47 source terms were collected into 39 distinct geometry groups.
+Scalar-expression tree cost fell from 285 to 185 under the recorded count_ops
+definition. This is classical coefficient collection, not an ML gain.
+22 of the 39 groups still contain explicit trace structures.
+
+An actual compact subgroup is
+
+  (partial_i D)/(36 D) *
+    [partial_h Omega_jk^{nu gamma}
+     + Im(tau_{h,jk}^{nu gamma}) - 3 T_hjk^{nu gamma}],
+  D=E_gamma-E_nu.
+
+All source tensor projections and band sums remain in force. Exact equality is
+to the saved fraction fields reconstructed in the earlier fit; this is not a
+new symbolic proof that that fitted formula equals arbitrary Kubo theory.
+
+Full 39-group export:
+workflow/work/GEOMETRIC_SIMPLIFY/compare-01/multiband/multiband_groups.txt
+
+3. All three saved nonlinear sectors
+-----------------------------------
+The same exact rules were applied to the existing regulated three-band chart:
+anchor cancellation; pair/triangle contraction; reverse Leibniz collection;
+first-derivative quantum connections; reversible energy-gap collection.
+
+Sector       final groups   no individual derivative edges   unresolved groups
+q1^2             334                    238                         96
+q1 q2            443                    321                        122
+q2^2             347                    242                        105
+
+The middle column includes Q, C, ordered triangles J, and their collected
+derivatives. It does NOT mean all those groups contain only g/Omega/T.
+For mixed q1 q2, 87 groups still contain J or its derivatives.
+
+Mixed-sector reverse Leibniz collection reduced scalar-times-geometry terms
+from 6065 to 5761. Its geometry-group count changed 439 to 443, so it did not
+reduce the number of distinct displayed geometry groups. The connection pass
+reduced factor occurrences from 1043 to 907 in that representation.
+
+Collecting scalar energy weights into gaps and gap derivatives gives:
+Sector       scalar operation count before / after
+q1^2                       13873 / 5480
+q1 q2                      19838 / 7666
+q2^2                       15174 / 6014
+
+These count displayed arithmetic with each W kernel treated as one symbol;
+they are not measured solver speedups or complexity estimates for evaluating W.
+
+The explicit geometric bridge to the requested objects is
+
+  C_{i,kj}^{ab} = Gamma_{i,kj}^{ab}
+                 + i[T_{ikj}^{ab}+Gammatilde_{i,kj}^{ab}/2]
+                 + K_{i,kj}^{ab},
+  Gamma_{i,kj} = (partial_k g_ij+partial_j g_ik-partial_i g_kj)/2,
+  Gammatilde_{i,kj} = -(partial_k Omega_ij+partial_j Omega_ik)/3,
+  K_{i,kj} = tau_{i,kj}/2 - Re(tau_{k,ji}+tau_{j,ki})/2
+            + i Im(tau_{k,ji}+tau_{j,ki})/6.
+
+T is symmetric; tau is torsion. J is an ordered dipole triangle, not T.
+Generic three-by-three symbolic matrices verify the pair and connection
+identities, and six independent complex tensor permutations verify this
+decomposition. All three exact proof residuals are zero.
+
+Important convention: Qdip^{ab}=-Qpaper^{ba} and Cdip^{ab}=-Cpaper^{ba}.
+The FINAL exports below already incorporate these signs and reversed band
+labels. Earlier intermediate files use chart conventions and are retained as
+evidence; do not copy their g labels into manuscript conventions without this
+translation.
+
+FINAL complete formula lists (including every unresolved term):
+workflow/work/GEOMETRIC_EXPORT/export-01/q1_squared/compact/all_expressions.txt
+workflow/work/GEOMETRIC_EXPORT/export-01/q1_q2/all_expressions.txt
+workflow/work/GEOMETRIC_EXPORT/export-01/q2_squared/compact/all_expressions.txt
+Each has a matching JSON file with LaTeX scalar coefficients and status flags.
+
+4. What the ML comparison establishes
+-------------------------------------
+Each of the three graph policies trains on synthetic graphs with at most eight
+edges, then freezes before evaluation on 32 longer graphs and the physical
+chart. All three achieve the DP-optimal factor count on 32/32 graph cases.
+On the actual mixed nonlinear chart, all three produce the same basic 439
+groups, 144 groups without residual edges, and 1081 factors as exact DP.
+The subsequent improvements through derivatives and C identities are classical
+passes with additional supplied rules. They are not results of learning those
+identities. No benefit on actual physical expressions or training-inclusive
+runtime has been demonstrated by this pilot.
+
+The multiband 47-term collection did not train a separate policy: it groups
+already supplied named columns, so it is not an ML comparison on all raw q^2
+traces. The nonlinear graph policies likewise do not yet choose higher
+derivative or torsion rewrites.
+
+All expression transformations are checked by exact expansion against their
+saved inputs. No new Kubo calculations, continuum validation, minimal-basis
+proof, or novel physical identity is claimed. Covariant derivatives retain
+their order, and no integration by parts is used. W Taylor coefficients retain
+their existing definitions; the full scalar kernel has not been re-derived.
+
+One focused next problem
+------------------------
+Complete the named-object rewrite rules for the remaining higher derivative
+and ordered-triangle structures, beginning with the 122 mixed-sector groups.
+Those rules are the present limitation. Once competing multi-step reductions
+exist, compare learned search with exact/classical search on that richer task.
+
+Evidence and checkpoints
+------------------------
+workflow/work/GEOMETRIC_SIMPLIFY/compare-01/results.json
+workflow/work/GEOMETRIC_COMPLETE/complete-01/results.json
+workflow/work/GEOMETRIC_EXPORT/export-01/results.json
+workflow/work/GEOMETRIC_ML_VARIANTS/variants-01/results.json
+workflow/work/GEOMETRIC_ML_VARIANTS/variants-01/two_band/MODEL_FREEZE.json
+workflow/work/GEOMETRIC_COMPLETE/complete-01/connection_reduction/matrix_and_decomposition_proofs.json
+
+All previous physics evidence, fits, and failures are preserved.

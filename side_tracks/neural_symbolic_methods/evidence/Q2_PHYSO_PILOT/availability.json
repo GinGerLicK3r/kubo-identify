@@ -1,0 +1,24 @@
+{
+  "PhySO": {
+    "status": "COMPLETED_PARTIAL_RECOVERY",
+    "package": "1.1.11",
+    "source": "https://github.com/WassimTenachi/PhySO"
+  },
+  "Sym-Q": {
+    "status": "BLOCKED_MISSING_TRAINED_CHECKPOINT",
+    "source": "https://github.com/EPFL-IMOS/Sym-Q",
+    "commit": "104a486070f615cd4fdb93a0e95adfd59625ee64",
+    "evidence": [
+      "v1.0 release has no assets",
+      "repository recursive tree has no pt/pth/ckpt",
+      "symq_v2 cfg_3var.yaml Inference.weights_path empty",
+      "README prescribes full offline training using up to 10 million skeletons"
+    ],
+    "note": "NeSymReS encoder weights are not the trained Sym-Q policy. No substitute reported as Sym-Q."
+  },
+  "MOSAIC-SR": {
+    "status": "BLOCKED_CODE_AND_CHECKPOINT_NOT_LOCATED",
+    "paper": "https://arxiv.org/abs/2609.20997",
+    "evidence": "No implementation link located in paper or author/title web searches. Same-name barcode super-resolution repository is unrelated."
+  }
+}

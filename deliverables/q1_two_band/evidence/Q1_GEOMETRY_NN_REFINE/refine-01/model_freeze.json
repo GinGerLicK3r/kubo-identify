@@ -1,0 +1,473 @@
+{
+  "selected_architecture": "mlp_2x32_silu",
+  "selected_seed": 1202102,
+  "models": {
+    "mlp_2x32_tanh_1202101": {
+      "name": "mlp_2x32_tanh",
+      "seed": 1202101,
+      "parameters": 1316,
+      "input_mean": [
+        3.615695213371962,
+        -0.00032732492460163575,
+        0.005457799087970365
+      ],
+      "input_std": [
+        0.8129550793391241,
+        0.2839187581883682,
+        0.28783295196417313
+      ],
+      "output_scale": [
+        0.0860935775362397,
+        0.0864206637027153,
+        1.000515750537066,
+        0.050025787526853306
+      ],
+      "output_semantics": "network output times output_scale equals native C",
+      "source_provenance": null,
+      "initial_validation_response_pct": 0.6133048603019992,
+      "validation_response_pct": 0.07504314926293935,
+      "lbfgs_evaluations": 1116,
+      "training_seconds": 3.1346715000690892,
+      "checkpoint_sha256": "b685a464ff86008d2e63017c95f3cd36b54b678dd5eec744d57a4604cc82f424",
+      "selection": "validation Kubo response only; 8 stale20-iteration blocks or1000 iterations or8sec cap",
+      "source_checkpoint": "b57fa7c97a1742276419f83878890b365c44da57e23b479d53e97a91c6f23dd1"
+    },
+    "mlp_2x32_tanh_1202102": {
+      "name": "mlp_2x32_tanh",
+      "seed": 1202102,
+      "parameters": 1316,
+      "input_mean": [
+        3.615695213371962,
+        -0.00032732492460163575,
+        0.005457799087970365
+      ],
+      "input_std": [
+        0.8129550793391241,
+        0.2839187581883682,
+        0.28783295196417313
+      ],
+      "output_scale": [
+        0.0860935775362397,
+        0.0864206637027153,
+        1.000515750537066,
+        0.050025787526853306
+      ],
+      "output_semantics": "network output times output_scale equals native C",
+      "source_provenance": null,
+      "initial_validation_response_pct": 0.6320814552149185,
+      "validation_response_pct": 0.09727968038772591,
+      "lbfgs_evaluations": 1120,
+      "training_seconds": 1.6142465999582782,
+      "checkpoint_sha256": "8da9988083daae6da6c5a425649cb52b46ff1fce5cd75e7cd2839c7d1bb30437",
+      "selection": "validation Kubo response only; 8 stale20-iteration blocks or1000 iterations or8sec cap",
+      "source_checkpoint": "dd5f52d03259d3388f1d96cfdd79f82b2638eff5bbf0e50eae23afe31ae16042"
+    },
+    "mlp_4x19_tanh_1202101": {
+      "name": "mlp_4x19_tanh",
+      "seed": 1202101,
+      "parameters": 1296,
+      "input_mean": [
+        3.615695213371962,
+        -0.00032732492460163575,
+        0.005457799087970365
+      ],
+      "input_std": [
+        0.8129550793391241,
+        0.2839187581883682,
+        0.28783295196417313
+      ],
+      "output_scale": [
+        0.0860935775362397,
+        0.0864206637027153,
+        1.000515750537066,
+        0.050025787526853306
+      ],
+      "output_semantics": "network output times output_scale equals native C",
+      "source_provenance": null,
+      "initial_validation_response_pct": 0.6231871031468388,
+      "validation_response_pct": 0.08882650099769399,
+      "lbfgs_evaluations": 1110,
+      "training_seconds": 1.8815836999565363,
+      "checkpoint_sha256": "e9b318f7d127d3280f80779daba91798ce677eb6b0d458553f3e21f33fc2948b",
+      "selection": "validation Kubo response only; 8 stale20-iteration blocks or1000 iterations or8sec cap",
+      "source_checkpoint": "06284dd64dae0c37aa30f9d86f7a615f15199e88ba2611f495a16c21ed12a54a"
+    },
+    "mlp_4x19_tanh_1202102": {
+      "name": "mlp_4x19_tanh",
+      "seed": 1202102,
+      "parameters": 1296,
+      "input_mean": [
+        3.615695213371962,
+        -0.00032732492460163575,
+        0.005457799087970365
+      ],
+      "input_std": [
+        0.8129550793391241,
+        0.2839187581883682,
+        0.28783295196417313
+      ],
+      "output_scale": [
+        0.0860935775362397,
+        0.0864206637027153,
+        1.000515750537066,
+        0.050025787526853306
+      ],
+      "output_semantics": "network output times output_scale equals native C",
+      "source_provenance": null,
+      "initial_validation_response_pct": 0.6727887440930026,
+      "validation_response_pct": 0.0907076976491526,
+      "lbfgs_evaluations": 1111,
+      "training_seconds": 1.8660482000559568,
+      "checkpoint_sha256": "159406b8afd9cc4c1ed2de88bb4d1a2e2833ba090fb1a8a790c778733b167e72",
+      "selection": "validation Kubo response only; 8 stale20-iteration blocks or1000 iterations or8sec cap",
+      "source_checkpoint": "df1fdb65c63f00fbc8592fbb5e50c8b135da320f298b1192f0ede460df5075b2"
+    },
+    "mlp_2x32_silu_1202101": {
+      "name": "mlp_2x32_silu",
+      "seed": 1202101,
+      "parameters": 1316,
+      "input_mean": [
+        3.615695213371962,
+        -0.00032732492460163575,
+        0.005457799087970365
+      ],
+      "input_std": [
+        0.8129550793391241,
+        0.2839187581883682,
+        0.28783295196417313
+      ],
+      "output_scale": [
+        0.0860935775362397,
+        0.0864206637027153,
+        1.000515750537066,
+        0.050025787526853306
+      ],
+      "output_semantics": "network output times output_scale equals native C",
+      "source_provenance": null,
+      "initial_validation_response_pct": 0.7275551132750737,
+      "validation_response_pct": 0.07130242745815142,
+      "lbfgs_evaluations": 1115,
+      "training_seconds": 1.634867800050415,
+      "checkpoint_sha256": "7c46c12e1037f6df3f69b8f80bfe781c8e9784fdb5aee0f6c677003d291340fc",
+      "selection": "validation Kubo response only; 8 stale20-iteration blocks or1000 iterations or8sec cap",
+      "source_checkpoint": "92ebbaec27219a0c824b03542a552cea3951fbadc4e41607c255d11a3ea230af"
+    },
+    "mlp_2x32_silu_1202102": {
+      "name": "mlp_2x32_silu",
+      "seed": 1202102,
+      "parameters": 1316,
+      "input_mean": [
+        3.615695213371962,
+        -0.00032732492460163575,
+        0.005457799087970365
+      ],
+      "input_std": [
+        0.8129550793391241,
+        0.2839187581883682,
+        0.28783295196417313
+      ],
+      "output_scale": [
+        0.0860935775362397,
+        0.0864206637027153,
+        1.000515750537066,
+        0.050025787526853306
+      ],
+      "output_semantics": "network output times output_scale equals native C",
+      "source_provenance": null,
+      "initial_validation_response_pct": 0.4876579997688758,
+      "validation_response_pct": 0.06503987517485822,
+      "lbfgs_evaluations": 1105,
+      "training_seconds": 1.6324944000225514,
+      "checkpoint_sha256": "14df9512ebdb9f933247729fbe52df651b066315ee342dcd6c2b2ea210c3ca7d",
+      "selection": "validation Kubo response only; 8 stale20-iteration blocks or1000 iterations or8sec cap",
+      "source_checkpoint": "ae4c2608b8877e87485c66a4a4d12c2dab946eaf69992e440b0db0de26949583"
+    },
+    "mlp_2x64_tanh_1202101": {
+      "name": "mlp_2x64_tanh",
+      "seed": 1202101,
+      "parameters": 4676,
+      "input_mean": [
+        3.615695213371962,
+        -0.00032732492460163575,
+        0.005457799087970365
+      ],
+      "input_std": [
+        0.8129550793391241,
+        0.2839187581883682,
+        0.28783295196417313
+      ],
+      "output_scale": [
+        0.0860935775362397,
+        0.0864206637027153,
+        1.000515750537066,
+        0.050025787526853306
+      ],
+      "output_semantics": "network output times output_scale equals native C",
+      "source_provenance": null,
+      "initial_validation_response_pct": 0.6179179513186217,
+      "validation_response_pct": 0.1306551850696039,
+      "lbfgs_evaluations": 643,
+      "training_seconds": 2.108625900000334,
+      "checkpoint_sha256": "d45bc1261d3b4cbabc1940ca802f3d80407d2c171ff2974106804c3b37dc5001",
+      "selection": "validation Kubo response only; 8 stale20-iteration blocks or1000 iterations or8sec cap",
+      "source_checkpoint": "42b7939f3c3e030436367d343ac0645d2d7a50d2b2ec6da9c8c51fd488580f37"
+    },
+    "mlp_2x64_tanh_1202102": {
+      "name": "mlp_2x64_tanh",
+      "seed": 1202102,
+      "parameters": 4676,
+      "input_mean": [
+        3.615695213371962,
+        -0.00032732492460163575,
+        0.005457799087970365
+      ],
+      "input_std": [
+        0.8129550793391241,
+        0.2839187581883682,
+        0.28783295196417313
+      ],
+      "output_scale": [
+        0.0860935775362397,
+        0.0864206637027153,
+        1.000515750537066,
+        0.050025787526853306
+      ],
+      "output_semantics": "network output times output_scale equals native C",
+      "source_provenance": null,
+      "initial_validation_response_pct": 0.6781239404215084,
+      "validation_response_pct": 0.0817555965669807,
+      "lbfgs_evaluations": 1161,
+      "training_seconds": 3.426470300066285,
+      "checkpoint_sha256": "0daf59d603f27332ca4f278a68ab57ccd649ef852dc9af151ecdb84ba5348f44",
+      "selection": "validation Kubo response only; 8 stale20-iteration blocks or1000 iterations or8sec cap",
+      "source_checkpoint": "319bf6f47c921455a23419e76533e57b360232cbde4bd44186f1583894aea6cb"
+    },
+    "residual_32_2blocks_1202101": {
+      "name": "residual_32_2blocks",
+      "seed": 1202101,
+      "parameters": 4484,
+      "input_mean": [
+        3.615695213371962,
+        -0.00032732492460163575,
+        0.005457799087970365
+      ],
+      "input_std": [
+        0.8129550793391241,
+        0.2839187581883682,
+        0.28783295196417313
+      ],
+      "output_scale": [
+        0.0860935775362397,
+        0.0864206637027153,
+        1.000515750537066,
+        0.050025787526853306
+      ],
+      "output_semantics": "network output times output_scale equals native C",
+      "source_provenance": null,
+      "initial_validation_response_pct": 0.44696924377476654,
+      "validation_response_pct": 0.08333320327443774,
+      "lbfgs_evaluations": 1129,
+      "training_seconds": 3.9263989999890327,
+      "checkpoint_sha256": "375187edf7bc5a8f11cd3433b86c00a567dda632b49c040343363413bb71bacf",
+      "selection": "validation Kubo response only; 8 stale20-iteration blocks or1000 iterations or8sec cap",
+      "source_checkpoint": "4dccd752ceb218a05ed79459c6b7a83baefbb2b581da3b202fae610fb5f84ba3"
+    },
+    "residual_32_2blocks_1202102": {
+      "name": "residual_32_2blocks",
+      "seed": 1202102,
+      "parameters": 4484,
+      "input_mean": [
+        3.615695213371962,
+        -0.00032732492460163575,
+        0.005457799087970365
+      ],
+      "input_std": [
+        0.8129550793391241,
+        0.2839187581883682,
+        0.28783295196417313
+      ],
+      "output_scale": [
+        0.0860935775362397,
+        0.0864206637027153,
+        1.000515750537066,
+        0.050025787526853306
+      ],
+      "output_semantics": "network output times output_scale equals native C",
+      "source_provenance": null,
+      "initial_validation_response_pct": 0.6070962512533293,
+      "validation_response_pct": 0.09929653899115695,
+      "lbfgs_evaluations": 1123,
+      "training_seconds": 3.887069500051439,
+      "checkpoint_sha256": "087a92ea59d17dc4ffef8ca618a87d14d55fda546e6f2e93ba38c01145fb0968",
+      "selection": "validation Kubo response only; 8 stale20-iteration blocks or1000 iterations or8sec cap",
+      "source_checkpoint": "f0945a2f756758a8d2284fb17abac3b576041a2db37fc2ac9b80624c8b749c24"
+    },
+    "mlp_2x32_tomography_1202101": {
+      "name": "mlp_2x32_tomography",
+      "seed": 1202101,
+      "parameters": 1316,
+      "input_mean": [
+        3.615695213371962,
+        -0.00032732492460163575,
+        0.005457799087970365
+      ],
+      "input_std": [
+        0.8129550793391241,
+        0.2839187581883682,
+        0.28783295196417313
+      ],
+      "output_scale": [
+        0.0860935775362397,
+        0.0864206637027153,
+        1.000515750537066,
+        0.050025787526853306
+      ],
+      "output_semantics": "network output times output_scale equals native C",
+      "source_provenance": null,
+      "initial_validation_response_pct": 0.5413597378394128,
+      "validation_response_pct": 0.08732838164269789,
+      "lbfgs_evaluations": 953,
+      "training_seconds": 1.2894957999233156,
+      "checkpoint_sha256": "153920ccc83656208d94d948f2df5b82549bc45964b5f447c0093eba886ed0c6",
+      "selection": "validation Kubo response only; 8 stale20-iteration blocks or1000 iterations or8sec cap",
+      "source_checkpoint": "a1371eb7b3b5c5244950b883923b6319853d13bb1ab3e8f2fbe60c77f0576cf8"
+    },
+    "mlp_2x32_tomography_1202102": {
+      "name": "mlp_2x32_tomography",
+      "seed": 1202102,
+      "parameters": 1316,
+      "input_mean": [
+        3.615695213371962,
+        -0.00032732492460163575,
+        0.005457799087970365
+      ],
+      "input_std": [
+        0.8129550793391241,
+        0.2839187581883682,
+        0.28783295196417313
+      ],
+      "output_scale": [
+        0.0860935775362397,
+        0.0864206637027153,
+        1.000515750537066,
+        0.050025787526853306
+      ],
+      "output_semantics": "network output times output_scale equals native C",
+      "source_provenance": null,
+      "initial_validation_response_pct": 0.573462762811849,
+      "validation_response_pct": 0.1260834678182314,
+      "lbfgs_evaluations": 1110,
+      "training_seconds": 1.4899879000149667,
+      "checkpoint_sha256": "0ff1c0954e0403510ce44633c9ed8aba3df36685dbdddf0daf3a78456a82c914",
+      "selection": "validation Kubo response only; 8 stale20-iteration blocks or1000 iterations or8sec cap",
+      "source_checkpoint": "f2a4597909b78516f255eedf7dfdee8bf32d598ccab0fe19e83ad8a00999ff51"
+    },
+    "warm_mlp_2x32_tanh_1202101": {
+      "name": "warm_mlp_2x32_tanh",
+      "seed": 1202101,
+      "parameters": 1316,
+      "input_mean": [
+        3.615695213371962,
+        -0.00032732492460163575,
+        0.005457799087970365
+      ],
+      "input_std": [
+        0.8129550793391241,
+        0.2839187581883682,
+        0.28783295196417313
+      ],
+      "output_scale": [
+        0.0860935775362397,
+        0.0864206637027153,
+        1.000515750537066,
+        0.050025787526853306
+      ],
+      "output_semantics": "network output times output_scale equals native C",
+      "source_provenance": {
+        "checkpoint": "D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\workflow\\outbox\\Q1_2B_NN001\\neural_weights.npz",
+        "checkpoint_sha256": "ff70f04c32a24a3a98c821c7c8762b9906ba185121b122116323426ecbc20404",
+        "scales": "D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\workflow\\outbox\\Q1_2B_NN001\\training_scales.json",
+        "scales_sha256": "7de9010f40c5e9f5548f18c6bcb69341e7573b89e93a45a78a7627a84247a3fb",
+        "transformation": "exact first/last affine reparameterization; no source coefficient teacher",
+        "source_input_mean": [
+          7.391855489904041,
+          -5.789470194483143e-19,
+          5.866550192683284e-18
+        ],
+        "source_input_std": [
+          1.9117680079900785,
+          0.23043437243605833,
+          0.22237355957937177
+        ],
+        "source_output_native_conversion": [
+          2.036127395065398,
+          0.4335605574257601,
+          1.004878969280798,
+          0.642071484617102
+        ]
+      },
+      "initial_validation_response_pct": 0.779494912121113,
+      "validation_response_pct": 0.08242002833462193,
+      "lbfgs_evaluations": 1097,
+      "training_seconds": 1.6899748999858275,
+      "checkpoint_sha256": "3a8f1f80e7e02b4316931ea0caea19b9a112c3764399c9df3f8e364183a9de2b",
+      "selection": "validation Kubo response only; 8 stale20-iteration blocks or1000 iterations or8sec cap",
+      "source_checkpoint": "af206ca8c75d1c380fed958b8e3bc09b7cb56594bd52c2e02cf7a949ea55d17e"
+    },
+    "warm_mlp_2x32_tanh_1202102": {
+      "name": "warm_mlp_2x32_tanh",
+      "seed": 1202102,
+      "parameters": 1316,
+      "input_mean": [
+        3.615695213371962,
+        -0.00032732492460163575,
+        0.005457799087970365
+      ],
+      "input_std": [
+        0.8129550793391241,
+        0.2839187581883682,
+        0.28783295196417313
+      ],
+      "output_scale": [
+        0.0860935775362397,
+        0.0864206637027153,
+        1.000515750537066,
+        0.050025787526853306
+      ],
+      "output_semantics": "network output times output_scale equals native C",
+      "source_provenance": {
+        "checkpoint": "D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\workflow\\outbox\\Q1_2B_NN001\\neural_weights.npz",
+        "checkpoint_sha256": "ff70f04c32a24a3a98c821c7c8762b9906ba185121b122116323426ecbc20404",
+        "scales": "D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\workflow\\outbox\\Q1_2B_NN001\\training_scales.json",
+        "scales_sha256": "7de9010f40c5e9f5548f18c6bcb69341e7573b89e93a45a78a7627a84247a3fb",
+        "transformation": "exact first/last affine reparameterization; no source coefficient teacher",
+        "source_input_mean": [
+          7.391855489904041,
+          -5.789470194483143e-19,
+          5.866550192683284e-18
+        ],
+        "source_input_std": [
+          1.9117680079900785,
+          0.23043437243605833,
+          0.22237355957937177
+        ],
+        "source_output_native_conversion": [
+          2.036127395065398,
+          0.4335605574257601,
+          1.004878969280798,
+          0.642071484617102
+        ]
+      },
+      "initial_validation_response_pct": 0.8212515538103236,
+      "validation_response_pct": 0.08764413153528589,
+      "lbfgs_evaluations": 1105,
+      "training_seconds": 1.6328748000087216,
+      "checkpoint_sha256": "9698db8093a871205d45af57ccc2fc2f5eca9959f9b146da41fdbce54001f890",
+      "selection": "validation Kubo response only; 8 stale20-iteration blocks or1000 iterations or8sec cap",
+      "source_checkpoint": "b7f2133c20645e6e1881fcf0cfffc00b8521071168ed98d2c47af16ab3867fc7"
+    }
+  },
+  "data_configuration_sha256": "e38d1aae03b069c7f88f68f57cfe7f061dd27117c6d121dd400e993ef848a1b0",
+  "analytic_teacher_used": false,
+  "selection": "mean validation response across paired seeds; then lowest-validation seed"
+}

@@ -1,0 +1,17 @@
+\begin{frame}{Symbolic search recovers the inverse-gap dependence}
+\small
+We supply four geometric objects. Ridge fits a fixed energy library; symbolic search builds each energy coefficient from $1,\Delta,S_x,S_y$ and $+,-,\times,\div$ (up to two operations).
+\begin{center}
+\begin{tabular}{lrr}
+Method & Response error & Coefficient error\\\hline
+Ridge with inverse-gap features & 0.137\% & 0.295\%\\
+Ridge without inverse-gap features & 8.370\% & 3.776\%\\
+Symbolic coefficient search & 0.134\% & 0.258\%\\
+\end{tabular}
+\end{center}
+\[
+\widehat{C}=\left(S_x/\Delta,\;-S_y/\Delta,\;-1.00260,\;0\right).
+\]
+Both quotients emerged from the search. The benchmark constant is $-1$.
+\par\smallskip\footnotesize One split; pooled relative $L^2$ errors on six new textures at two extrapolation gap scales. Symbolic selection used additional validation labels available to all methods. Coefficient training targets came from matched-spectrum Kubo responses.
+\end{frame}

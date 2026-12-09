@@ -1,0 +1,47 @@
+[
+  {
+    "path": "scripts/distill_slide5_network.py",
+    "before_sha256": "14e2a3219a75416d6352644a239e94c642a13d04ad25eecb8d0ce20ef724b43b",
+    "after_sha256": "8aac415bad4e145b277c3ff2932988cd4738179302edbeade51e0f3a985ea72d",
+    "removed_lines": [
+      "sys.path[:0]=[str(ROOT/'tmp/pse_deps'),str(ROOT/'tmp/neural_sr_deps')]\n"
+    ],
+    "reason": "Use the installed, version-recorded environment instead of ignored temporary package directories."
+  },
+  {
+    "path": "scripts/refine_geometry_network.py",
+    "before_sha256": "c06b2e182ffbdcad34f4b72e04c01662501057599c2bd94f43fec23f80c0e2be",
+    "after_sha256": "f34f586e860eb4903341acddd70e81eba9985df33fd35eeb2afa77a80db152cc",
+    "removed_lines": [
+      "sys.path[:0]=[str(ROOT/'tmp/pse_deps'),str(ROOT/'tmp/neural_sr_deps')]\n"
+    ],
+    "reason": "Use the installed, version-recorded environment instead of ignored temporary package directories."
+  },
+  {
+    "path": "scripts/tune_geometry_network.py",
+    "before_sha256": "06a5bb5474a1ea920788ef362e0b26fd1d2df56eb697a109c7ad550e71f04b77",
+    "after_sha256": "f0f0c6b28106cbc8cb6910ca57a324a9675cf697104f037b71eaec68e33b1eed",
+    "removed_lines": [
+      "sys.path[:0]=[str(ROOT/'tmp/pse_deps'),str(ROOT/'tmp/neural_sr_deps')]\n"
+    ],
+    "reason": "Use the installed, version-recorded environment instead of ignored temporary package directories."
+  },
+  {
+    "path": "scripts/run_q2_geometry_network.py",
+    "before_sha256": "bfef70332cf90e4194623aa3ac91f0fcac9ade5a80b884f461a34f66482d7c8a",
+    "after_sha256": "99134b26df10b32dafaccc00436bbea2a98e2da233705113e897cb63fa717cfa",
+    "removed_lines": [
+      "sys.path[:0] = [str(ROOT/'tmp/pse_deps'), str(ROOT/'tmp/neural_sr_deps')]\n"
+    ],
+    "reason": "Use the installed, version-recorded environment instead of ignored temporary package directories."
+  },
+  {
+    "path": "scripts/run_q2_geometry_network_full.py",
+    "before_sha256": "268528ce1483e8782b9c6d1d6f6fc3cf4758dc3e0776de439460480987b97034",
+    "after_sha256": "e2a9a358c25eb0b939aa6b5e52afc57825ed86c3078ae823bb87a3b4b4776435",
+    "removed_lines": [
+      "sys.path[:0] = [str(ROOT/'tmp/pse_deps'), str(ROOT/'tmp/neural_sr_deps')]\r\n"
+    ],
+    "reason": "Use the installed, version-recorded environment instead of ignored temporary package directories."
+  }
+]

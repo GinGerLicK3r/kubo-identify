@@ -1,0 +1,17 @@
+\begin{frame}{Limitations and next steps}
+\head{Limitations}
+\begin{itemize}
+\item Formulas are checked point by point in momentum, not after averaging over the crystal.
+\item Labels are exact, so behavior on noisy data is untested.
+\item The library must contain the right terms. This is guaranteed for the trace library, and a modelling choice for named geometric quantities.
+\item The energy factors were supplied, not learned.
+\end{itemize}
+\ruleline
+\head{Next steps}
+\begin{itemize}
+\item Test selection on noisy labels.
+\item Higher orders in $q$, where the libraries grow further.
+\item Combine the exact geometric library with learned energy weights.
+\end{itemize}
+\note{Finally, the limitations. Our formulas are checked point by point in momentum, not after averaging over the whole crystal. The labels are exact, so we have not tested how selection behaves with noisy data, which would matter for experimental or less precise data. The method needs the right terms in the library, which is guaranteed for the trace library but a modelling choice for named quantities. And the energy factors were supplied, not learned. Natural next steps are a noise test, higher orders in q, and combining the exact geometric library with learned energy weights.}
+\end{frame}

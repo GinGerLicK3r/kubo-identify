@@ -1,0 +1,26 @@
+{
+  "request": "what aboutq2morecomplicatedcase",
+  "scope": "five-band,one orderedpair,polarizedQ2noenergyderivatives; first2libraryblocks451columns; notfull47",
+  "spectra": "independentgaps broad or90%allgapsequal1",
+  "physics": "homogeneity fixesdenominatorpower1; libraryenergyforms supplied; discover sparsecoefficients",
+  "poolsize": 512,
+  "replicates": 4,
+  "budgets": [
+    32,
+    48,
+    64,
+    80,
+    96,
+    128,
+    160,
+    192,
+    256
+  ],
+  "learner": "commonOMP up to60terms andnumericalprune/refit, no referencesupport",
+  "adaptive": "6subsamplefitspredictvariance, batchvariance timesD-optdiversitypower.25",
+  "reference": "first451f_fit coefficients accessedafterfreeze",
+  "gates": "exactsupport,coeffrel<1e-5,response<1e-6; retrospective stablethreshold",
+  "labels": "one matchedP/spectrumscalarcall; noCartesianprelabeling",
+  "task_seconds": 600,
+  "test": "128freshlocaljets,largergaps2.8..4.5"
+}

@@ -1,0 +1,250 @@
+Geometric simplification comparison
+
+Two band: -dx_gxy - gxx*(-Delta_y + 2*Ec_y)/Delta + gxy*(-Delta_x + 2*Ec_x)/Delta
+Exact rational residual: 0.
+
+Two-band methods: {
+  "collection": {
+    "finished": true,
+    "seconds": 0.00028550007846206427,
+    "candidates": 18,
+    "named_terms": 3,
+    "raw_terms": 0,
+    "exact_equality": true,
+    "formula": "-dx_gxy + gxx*(Delta_y - 2*Ec_y)/Delta - gxy*(Delta_x - 2*Ec_x)/Delta",
+    "path": [
+      [
+        "dx_gxy",
+        -1.0
+      ],
+      [
+        "gxy",
+        1.0
+      ],
+      [
+        "gxx",
+        -2.0
+      ]
+    ]
+  },
+  "beam": {
+    "finished": true,
+    "seconds": 0.0028910000110045075,
+    "candidates": 325,
+    "named_terms": 3,
+    "raw_terms": 0,
+    "exact_equality": true,
+    "formula": "-dx_gxy + gxx*(Delta_y - 2*Ec_y)/Delta - gxy*(Delta_x - 2*Ec_x)/Delta",
+    "path": [
+      [
+        "dx_gxy",
+        -1.0
+      ],
+      [
+        "gxy",
+        1.0
+      ],
+      [
+        "gxx",
+        -2.0
+      ]
+    ]
+  },
+  "learned": {
+    "finished": true,
+    "seconds": 0.010281299939379096,
+    "candidates": 169,
+    "named_terms": 3,
+    "raw_terms": 0,
+    "exact_equality": true,
+    "formula": "-dx_gxy + gxx*(Delta_y - 2*Ec_y)/Delta - gxy*(Delta_x - 2*Ec_x)/Delta",
+    "path": [
+      [
+        "gxx",
+        -2.0
+      ],
+      [
+        "dx_gxy",
+        -1.0
+      ],
+      [
+        "gxy",
+        1.0
+      ]
+    ]
+  }
+}
+Synthetic holdouts: {
+  "collection": {
+    "complete": 31,
+    "cases": 48,
+    "mean_named_terms_completed": 2.935483870967742,
+    "mean_final_cost": 4.479166666666667,
+    "total_seconds": 0.012249700841493905,
+    "mean_candidates": 26.0
+  },
+  "beam": {
+    "complete": 36,
+    "cases": 48,
+    "mean_named_terms_completed": 2.9444444444444446,
+    "mean_final_cost": 4.3125,
+    "total_seconds": 0.07456610014196485,
+    "mean_candidates": 161.5
+  },
+  "learned": {
+    "complete": 37,
+    "cases": 48,
+    "mean_named_terms_completed": 2.945945945945946,
+    "mean_final_cost": 4.604166666666667,
+    "total_seconds": 0.46414950012695044,
+    "mean_candidates": 181.5625
+  }
+}
+Multiband: 47 source terms -> 39 geometry groups.
+(partial_i D)/(36 D) [partial_h Omega^{nu gamma}_{jk} + Im Torsion^{nu gamma}_{h,jk} - 3 T^{nu gamma}_{hjk}]
+Nonlinear policy: {
+  "method": "Supervised MLP scores legal Q/J contractions using exact-DP synthetic labels",
+  "training_states": 500,
+  "training_action_labels": 942,
+  "training_seed": 9271,
+  "training_max_edges": 8,
+  "updates": 150,
+  "hidden_layers": [
+    32,
+    32
+  ],
+  "input_features": 22,
+  "final_scaled_value_mse": 0.0014608836499974132,
+  "training_seconds": 0.27356729994062334,
+  "physical_csv_used_in_training": false,
+  "heldout_cases": 32,
+  "heldout_seed": 48391,
+  "heldout_edge_range": [
+    9,
+    12
+  ],
+  "learned_optimal_count": 32,
+  "pair_first_optimal_count": 11,
+  "sum_optimal_cost": 207,
+  "sum_learned_cost": 207,
+  "sum_pair_first_cost": 230,
+  "six_edge_motif": {
+    "pair_first_cost": 3,
+    "dp_cost": 2,
+    "learned_cost": 2
+  },
+  "checkpoint": "D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\workflow\\work\\GEOMETRIC_SIMPLIFY\\compare-01\\nonlinear_policy\\policy.pt",
+  "teacher_cached_states": 766,
+  "limitations": [
+    "Optimality is only for factor count within the Q/J contraction grammar.",
+    "The network does not learn tensor identities, energy coefficients, or new geometric objects.",
+    "It is a small supervised policy, not a reproduction of a published transformer, contrastive model, or RL method.",
+    "Exact-DP baseline is likely sufficient for these small three-band graphs.",
+    "Derivative edges are left untouched and add a constant residual cost.",
+    "This pilot does not establish reduced training-inclusive runtime or global symbolic minimality."
+  ],
+  "elapsed_seconds": 0.3242108999984339
+}
+Nonlinear methods: {
+  "collection": {
+    "status": "EXACT_PARTIAL_GEOMETRIC_REDUCTION",
+    "source": "docs\\dc_qpair_chart\\q1_q2_reduced.csv",
+    "source_sha256": "6eae3948f4bf50647b3f4e2dc8ea6ad42ae82eb6d9e7192d0ddc30be149f1762",
+    "source_rows": 6065,
+    "source_displayed_geometry_groups": 439,
+    "output_geometry_groups": 439,
+    "fully_named_geometry_groups": 144,
+    "metric_curvature_only_groups": 68,
+    "groups_containing_ordered_triangles": 76,
+    "groups_with_residual_covariant_edges": 295,
+    "input_anchor_ratio_occurrences_across_rows": 14353,
+    "output_anchor_denominators": 0,
+    "source_factor_occurrences_across_rows": 23618,
+    "output_factors_across_distinct_source_geometries": 1081,
+    "output_factors_across_collected_geometry_groups": 1081,
+    "exact_unique_geometry_certificates": 439,
+    "exact_row_expansion_checks": 6065,
+    "exact_complete_regrouping": true,
+    "energy_blocks_collected_as_gap_derivatives": 2670,
+    "limitations": [
+      "This is the saved three-band regulated mixed q1 q2 chart, not arbitrary-band nonlinear conductivity.",
+      "Q_ij^{ab}=e_i^{ab}e_j^{ba}=g_ij^{ab}-i Omega_ij^{ab}/2 follows the saved chart convention.",
+      "J is the ordered dipole triangle and is not relabelled as the symmetric T tensor.",
+      "Residual covariant derivative edges remain explicit; no derivative commutation or integration by parts is used.",
+      "W Taylor coefficients are opaque scalar atoms; their rational/occupation expansion is not simplified here.",
+      "Exact certificates prove equivalence to the saved chart; they are not an independent derivation of the response.",
+      "The source anchor chart assumes nonzero anchor dipoles. The polynomial rewrite introduces no anchor denominators."
+    ],
+    "elapsed_seconds": 0.192297299974598
+  },
+  "optimal_contraction_search": {
+    "status": "EXACT_PARTIAL_GEOMETRIC_REDUCTION",
+    "source": "docs\\dc_qpair_chart\\q1_q2_reduced.csv",
+    "source_sha256": "6eae3948f4bf50647b3f4e2dc8ea6ad42ae82eb6d9e7192d0ddc30be149f1762",
+    "source_rows": 6065,
+    "source_displayed_geometry_groups": 439,
+    "output_geometry_groups": 439,
+    "fully_named_geometry_groups": 144,
+    "metric_curvature_only_groups": 68,
+    "groups_containing_ordered_triangles": 76,
+    "groups_with_residual_covariant_edges": 295,
+    "input_anchor_ratio_occurrences_across_rows": 14353,
+    "output_anchor_denominators": 0,
+    "source_factor_occurrences_across_rows": 23618,
+    "output_factors_across_distinct_source_geometries": 1081,
+    "output_factors_across_collected_geometry_groups": 1081,
+    "exact_unique_geometry_certificates": 439,
+    "exact_row_expansion_checks": 6065,
+    "exact_complete_regrouping": true,
+    "energy_blocks_collected_as_gap_derivatives": 2670,
+    "limitations": [
+      "This is the saved three-band regulated mixed q1 q2 chart, not arbitrary-band nonlinear conductivity.",
+      "Q_ij^{ab}=e_i^{ab}e_j^{ba}=g_ij^{ab}-i Omega_ij^{ab}/2 follows the saved chart convention.",
+      "J is the ordered dipole triangle and is not relabelled as the symmetric T tensor.",
+      "Residual covariant derivative edges remain explicit; no derivative commutation or integration by parts is used.",
+      "W Taylor coefficients are opaque scalar atoms; their rational/occupation expansion is not simplified here.",
+      "Exact certificates prove equivalence to the saved chart; they are not an independent derivation of the response.",
+      "The source anchor chart assumes nonzero anchor dipoles. The polynomial rewrite introduces no anchor denominators."
+    ],
+    "elapsed_seconds": 0.12604739994276315
+  },
+  "learned": {
+    "status": "EXACT_PARTIAL_GEOMETRIC_REDUCTION",
+    "source": "docs\\dc_qpair_chart\\q1_q2_reduced.csv",
+    "source_sha256": "6eae3948f4bf50647b3f4e2dc8ea6ad42ae82eb6d9e7192d0ddc30be149f1762",
+    "source_rows": 6065,
+    "source_displayed_geometry_groups": 439,
+    "output_geometry_groups": 439,
+    "fully_named_geometry_groups": 144,
+    "metric_curvature_only_groups": 68,
+    "groups_containing_ordered_triangles": 76,
+    "groups_with_residual_covariant_edges": 295,
+    "input_anchor_ratio_occurrences_across_rows": 14353,
+    "output_anchor_denominators": 0,
+    "source_factor_occurrences_across_rows": 23618,
+    "output_factors_across_distinct_source_geometries": 1081,
+    "output_factors_across_collected_geometry_groups": 1081,
+    "exact_unique_geometry_certificates": 439,
+    "exact_row_expansion_checks": 6065,
+    "exact_complete_regrouping": true,
+    "energy_blocks_collected_as_gap_derivatives": 2670,
+    "limitations": [
+      "This is the saved three-band regulated mixed q1 q2 chart, not arbitrary-band nonlinear conductivity.",
+      "Q_ij^{ab}=e_i^{ab}e_j^{ba}=g_ij^{ab}-i Omega_ij^{ab}/2 follows the saved chart convention.",
+      "J is the ordered dipole triangle and is not relabelled as the symmetric T tensor.",
+      "Residual covariant derivative edges remain explicit; no derivative commutation or integration by parts is used.",
+      "W Taylor coefficients are opaque scalar atoms; their rational/occupation expansion is not simplified here.",
+      "Exact certificates prove equivalence to the saved chart; they are not an independent derivation of the response.",
+      "The source anchor chart assumes nonzero anchor dipoles. The polynomial rewrite introduces no anchor denominators."
+    ],
+    "elapsed_seconds": 0.13031189993489534
+  }
+}
+
+Scope:
+The first stage proves the supplied Q1 matrix expression reduces exactly to three geometric objects.
+The multiband stage is exact collection of the saved rationally reconstructed formula, not a fresh proof from Kubo.
+The nonlinear stage uses exact graph contractions and full Fraction regrouping; derivative objects remain unresolved.
+Two tiny supervised MLP policies were trained for ranking legal rewrites. This is not a replication of transformer, contrastive-learning, or reinforcement-learning papers.
+All learners saw synthetic expressions only; the real responses were excluded from training but historically known.
+Compare expression quality and timing with exact search; correctness alone cannot establish an ML advantage.

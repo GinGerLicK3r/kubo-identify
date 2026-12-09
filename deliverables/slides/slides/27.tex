@@ -1,0 +1,14 @@
+\begin{frame}{What the second part shows}
+\head{Exact identification scales when the dictionary is built from physics}
+Exact labels, rule-generated libraries and least squares with pruning recovered every target exactly (for example 79 terms from 161 independent traces, and 47 terms from 655 independent named columns), with single-use held-out errors at roundoff.
+\ruleline
+\head{Uniqueness is a separate problem from fitting}
+Exact identities among geometric columns make LASSO fail. Preference-ordered elimination gives one canonical formula, and agreement across $N=5$ and $N=6$ guards against small-system artifacts.
+\ruleline
+\head{Trust comes from independent checks}
+An independently written code on nine new models agrees with the final formulas to $\sim10^{-15}$ relative. Its two-band limit reproduces a known result that the fit never saw.
+\ruleline
+\head{Working with an AI coding agent}
+Unmeasured compute estimates were off by factors of 5--10. Pilot runs, memory budgets, frozen libraries and single-use held-out sets made the runs reliable.
+\note{To summarize the second part. When the dictionary is built from the physics, exact identification scales to formulas with dozens of terms chosen from hundreds of independent candidates. Fitting and uniqueness are different problems: exact collinearity breaks LASSO, and a preference-ordered elimination fixes it. Trust comes from independent checks: separate code on new models agrees to machine precision, and the two-band limit reproduces a known result the fit never saw. Finally, a practical lesson about AI coding agents: their compute estimates were often off by a factor of five to ten until we added pilot runs, memory budgets and frozen, single-use test sets.}
+\end{frame}

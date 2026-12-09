@@ -1,0 +1,167 @@
+MULTIBAND q2 GEOMETRY-AWARE COEFFICIENT NETWORKS -- 2026-12-02
+
+Outcome
+The bounded experiment is complete for review. A full polarized ordered-pair
+network was trained after a preserved three-sector pilot. Improved optimization
+and SiLU reduce in-domain errors, but neural gap extrapolation fails badly.
+Rational distillation improves prediction yet does NOT recover exact symbolic
+coefficients. Direct variable-projection rational regression remains decisively
+more accurate. This is a negative result for neural superiority and exact neural
+symbolic recovery, not a failed implementation.
+
+Target and scope
+The existing repository observable is the static interband Hall q^2 correction
+between the conserved-current and midpoint-current vertices, pair nu=0,gamma=1.
+The full stage includes all 20 first derivatives and all 30 mixed Hessians of
+five band energies, simultaneously, with four independent polarized directions
+(i,j,h,k). It is the complete local polarized PAIR target in that convention.
+It is not arbitrary full conductivity, an occupation-weighted band sum, a
+periodic integral, a finite-temperature response, or arbitrary-bandcount transfer.
+The earlier three-sector stage includes base plus gamma-h and gamma-hi only;
+it is supplementary and is not substituted for the full-stage result.
+
+No inverse-gap input, supplied source coefficient teacher, or old test labels
+enter neural fitting. Labels use the existing independent microscopic matrix
+current-pair expression; geometry uses numerical projector jets. A separate
+fresh finite-q check rediagonalizes cubic local Taylor Hamiltonians and compares
+literal current vertices. Its predictions were saved before labels were made.
+The named geometric dictionary and its tensor/band roles are supplied, so this
+is energy-function learning rather than discovery of the geometric language.
+
+Identifiability and geometry
+The previous 655 columns combine supplied energy factors with geometry across
+12 spectral blocks; 47 is their nonzero constant-coefficient count. Neither is
+the count of independent energy-free network outputs in this experiment.
+Here the base dictionary, resolved spectators and all derivative blocks are
+expanded under explicit ij/hk permutations. Scaled pivoted QR removes numerical
+identities and duplicates: 2749 columns -> 930 independent named columns.
+1700 matched-spectrum geometry contexts determine all coefficient tables.
+Scaled condition number is 378.924; train reconstruction error 3.70e-15 and
+fresh-validation geometry reconstruction error 3.61e-15. Full tests also check
+coefficient reconstruction against new geometry and independent matrix labels.
+These numerical rank results do not constitute an algebraic independence proof.
+Ordered loops retain their explicit names; they are not relabeled as T tensors.
+
+Training-only SVD of geometry-scaled coefficient tables yields rank25. The
+network learns 25 latent functions, then a fixed learned linear decoder returns
+930 named coefficients. The decoder is inferred from tomography, not a formula;
+all 930 native coefficient errors are evaluated after decoding. These25 latent
+outputs are not individually named geometric tensors. Rank compression passes
+the frozen1e-8 reconstruction threshold. Coefficient norms depend on the chosen
+QR basis, so geometry-scaled errors are also retained in metrics.csv.
+
+Design, training and selection
+Full stage:1280 training and256 validation spectra. Each of four adjacent gaps
+is sampled independently in[0.6,2.2]. All50 raw derivatives are independently
+uniform[-1,1]. Five centered raw energies plus50 uncentered derivatives give55
+inputs. Only constant common energy shifts are removed; derivative shifts are
+never removed. Input standardization, output scaling, geometry basis and latent
+decoder use training data only. Fresh seed namespaces are frozen in each plan.
+Tests:160 spectra per split times64 new geometry contexts, with independent
+train/validation/test seeds. No old exposed test set is reused as fresh evidence.
+
+Both arms use55->64->64->25 networks (9369 trainable parameters), two paired
+seeds1202521/1202522. Baseline:tanh and1000 full-batch Adam steps. Improved:SiLU,
+1000 Adam steps, then up to1600 L-BFGS iterations. Best checkpoints use normalized
+coefficient validation MSE; architecture selection uses its two-seed mean, then
+the better validation seed. All four checkpoints and histories are preserved.
+Both improved runs reached80 L-BFGS blocks; their20-second caps were not reached.
+Architecture and optimization change together; this does not isolate SiLU's
+benefit or establish an architecture ranking. This is a two-seed pilot.
+
+Full target results: all errors below are PERCENT relative Frobenius/L2
+Selected network: improved_silu_1202522. Baseline seed is selected by validation.
+Split             Baseline response  Neural response  Neural coefficient  Distilled response  Distilled coefficient
+id                         6.170936         0.682238            0.647300            0.137147               0.135329
+gap0_low                  55.356259        30.695345           29.655497            0.399285               0.421786
+gap0_high                 35.393290        61.324993           90.786609            0.123557               0.166331
+spectator_high             7.747208         0.877547            0.826031            0.147685               0.135663
+mixed                     63.817423        35.582522           35.619666            0.893680               0.873819
+
+Gap0_low changes only the pair adjacent gap to[0.2,0.4]; gap0_high changes it
+to[2.8,4]. Spectator_high changes the other three adjacent gaps independently
+to[2.8,4]. Mixed alternates independently sampled low/high adjacent gaps.
+The large high-gap coefficient error exceeds the response error: low response
+error cannot substitute for coefficient identification. No test-dependent model
+switching or retraining occurred. Both seeds, worst-geometry, worst-active-
+coefficient and zero-coefficient absolute errors are in metrics.csv/scores.json.
+The other improved seed is particularly poor on high pair gaps:260.655% response
+and387.735% coefficient error. This instability is preserved, not averaged away.
+
+Direct rational regression, refitted on identical training tomography, has
+response errors3.42e-15 to4.22e-15 and coefficient errors2.04e-15 to3.30e-15
+(across the five splits, dimensionless relative errors). This is the same
+variable-projection principle as the existing Q2_RATIONAL_TRAIN comparator,
+with a larger energy-free quotient representation. It is not a neural network.
+The historical rational run and its original47 product-basis coefficients are
+unchanged; its saved full tensor finite-q comparison was2.15e-8 relative.
+The strongest matched-data comparison here is the freshly fitted rational arm.
+
+Symbolic distillation and its limitation
+A shared affine energy denominator and affine energy/derivative numerators
+are hypothesized, then fitted ONLY to frozen selected-network training outputs.
+The denominator is continuously optimized using variable projection; no known
+gap denominator is inserted. This rational family is supplied, so the result
+is constrained distillation rather than unrestricted symbolic discovery.
+Let z_n=E_n-mean(E). The learned denominator, normalized to coefficient1 on
+z_nu, is approximately:
+ D_nn=0.000965880885 + z_nu -1.000241276765*z_gamma
+       +0.002566037149*z_2 -0.001215797911*z_3.
+Each decoded coefficient has an affine numerator in(1,z_nu,z_gamma,z_2,z_3)
+and all50 raw derivatives, divided by D_nn. Numerical numerator arrays and
+explicit geometry names are exported in symbolic_freeze.json/geometry_audit.json.
+The matched direct rational fit gives D=z_nu-z_gamma to numerical precision.
+This comparison is post-freeze and never teaches the neural network.
+
+Rational rounding with denominator limit4000 was frozen before tests. It does
+not yield exact recovery: worst rounded response error0.894630%, coefficient
+error0.882835%. Unrounded worst errors are0.893680%/0.873819%. Tiny spurious
+terms and denominator offsets remain. No47-term symbolic recovery is claimed.
+The direct rational result in a930-column quotient is also not a newly derived
+47-term formula or an analytic proof.
+
+Fresh finite-q check (separate from training and main held-outs)
+20 fresh local five-band Hamiltonians,4 per split, four-dimensional polarization.
+Literal finite-q rediagonalization uses steps(.024,.012,.006) and(.012,.006,.003),
+with Richardson extrapolation. Coarse/fine matrix-label discrepancies are
+7.93e-8/1.23e-9, both passing the frozen3e-6 gate. Input/model hashes are unchanged.
+Split             Selected neural response%  Distilled response%  Direct rational response(relative)
+id                                 0.861514             0.073393                      7.563261e-11
+gap0_low                          25.381861             0.538845                      1.047843e-09
+gap0_high                         66.659455             0.113537                      7.242468e-11
+spectator_high                     1.039919             0.070619                      2.974991e-11
+mixed                             34.093877             0.930070                      1.790221e-09
+
+The finite-q sample is a small independent implementation check, not a replacement
+for the larger main tests or a statistical extrapolation guarantee.
+
+Invariance control
+Constant common energy-zero shifts change inputs/labels/predictions only at
+roundoff. All raw energy gradients and Hessians remain inputs. Adding0.2 to every
+band's gradients and mixed Hessians changes THIS conserved-minus-midpoint pair
+correction by3.25e-16 relative. Scalar-shift contributions cancel here; this is
+not a claim that general conductivity is invariant under momentum-dependent
+energy shifts. The network's shifted-case response error is0.666506%, and the
+direct rational error is3.41e-15. The raw control is retained for review.
+
+Preserved three-sector pilot
+Rank601 geometry /6 latent functions; selected in-domain response0.094095%,
+coefficient0.109588%; mixed response27.1276%, coefficient28.8639%. Its separate
+models, data and failed exact symbolic recovery remain in Q2_GEOMETRY_NN.
+
+Budget and artifacts
+Accounted scientific use: 78.048006600 seconds total; project cumulative 2844.199578501/3000; remaining 155.800421499 seconds.
+Q2_GEOMETRY_NN: 24.289792700 seconds.
+Q2_GEOMETRY_NN_FULL: 50.129834400 seconds.
+Q2_GEOMETRY_NN_VERIFY: 3.628379500 seconds.
+One scientific worker, two CPU threads, all runs via run_framework_checks.py.
+No repairs, reruns, tolerance changes, historical run replays, slides, commits,
+pushes or publication. All old failures/checkpoints/review states are preserved.
+Unused budget is not spent on further tuning. New test seeds are now exposed.
+
+Primary evidence:workflow/work/Q2_GEOMETRY_NN_FULL/experiment-01/
+Finite-q check:workflow/work/Q2_GEOMETRY_NN_VERIFY/verify-01/
+Subset pilot:workflow/work/Q2_GEOMETRY_NN/experiment-01/
+Drivers:scripts/run_q2_geometry_network.py,run_q2_geometry_network_full.py,
+verify_q2_geometry_network.py. Each stage has a prospective PLAN_FREEZE.json.
+Return packet:workflow/outbox/Q2_GEOMETRY_NN_return.zip.

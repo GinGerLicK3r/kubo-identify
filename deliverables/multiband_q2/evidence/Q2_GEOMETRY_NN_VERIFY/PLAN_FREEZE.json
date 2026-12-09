@@ -1,0 +1,24 @@
+{
+  "task": "fresh finite-q rediagonalization of frozen complete-pair models",
+  "target": "conserved-current minus midpoint-current static interband Hall q2 correction; pair0,1 tensor i0,j1,h2,k3 in4-dimensional polarization",
+  "seed": 1202601,
+  "count": 20,
+  "splits": "4 each id/gap0_low/gap0_high/spectator_high/mixed, spectral seeds1202610..14",
+  "steps": [
+    [
+      0.024,
+      0.012,
+      0.006
+    ],
+    [
+      0.012,
+      0.006,
+      0.003
+    ]
+  ],
+  "gate": "both finite-q sequences versus independent matrix jet target relative<3e-6; report all predictor errors with no refit",
+  "budget": 35,
+  "project_ceiling": 3000,
+  "frozen_models": "Q2_GEOMETRY_NN_FULL/experiment-01",
+  "physical_scope": "local polynomial Taylor Hamiltonian to cubic order, not periodic integrated conductivity"
+}

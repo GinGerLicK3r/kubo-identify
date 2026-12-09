@@ -1,0 +1,30 @@
+{
+  "name": "mlp_2x32_tomography",
+  "seed": 1202102,
+  "parameters": 1316,
+  "input_mean": [
+    3.615695213371962,
+    -0.00032732492460163575,
+    0.005457799087970365
+  ],
+  "input_std": [
+    0.8129550793391241,
+    0.2839187581883682,
+    0.28783295196417313
+  ],
+  "output_scale": [
+    0.0860935775362397,
+    0.0864206637027153,
+    1.000515750537066,
+    0.050025787526853306
+  ],
+  "output_semantics": "network output times output_scale equals native C",
+  "source_provenance": null,
+  "initial_validation_response_pct": 0.573462762811849,
+  "validation_response_pct": 0.1260834678182314,
+  "lbfgs_evaluations": 1110,
+  "training_seconds": 1.4899879000149667,
+  "checkpoint_sha256": "0ff1c0954e0403510ce44633c9ed8aba3df36685dbdddf0daf3a78456a82c914",
+  "selection": "validation Kubo response only; 8 stale20-iteration blocks or1000 iterations or8sec cap",
+  "source_checkpoint": "f2a4597909b78516f255eedf7dfdee8bf32d598ccab0fe19e83ad8a00999ff51"
+}

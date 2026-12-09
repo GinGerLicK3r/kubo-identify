@@ -44,6 +44,26 @@ Desktop.ini
 *.pth
 *.ckpt
 
+# Explicitly published frozen submission models
+!/deliverables/**/*.pt
+!/deliverables/**/*.pth
+!/deliverables/**/*.ckpt
+
 # Documentation build intermediates and local maintenance
 /artifacts/
 /tmp/
+
+# TeX compiler products (final PDFs and source remain explicitly publishable)
+*.aux
+*.log
+*.out
+*.nav
+*.snm
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Local editorial drafts superseded by the live Overleaf export in deliverables/
+/docs/final-report/
+/output/report-humanizer/

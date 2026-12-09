@@ -1,0 +1,18 @@
+\begin{frame}{An arithmetic network recovers three of four coefficient laws}
+\small
+Each geometric term gets a learned coefficient: a ratio of two affine functions of $(\Delta,S_x,S_y)$. Both training objectives use the same Kubo data.
+\begin{center}
+\begin{tabular}{lrr}
+Training target & Response error & Coefficient error\\\hline
+Total Kubo response & 0.183\% & 0.311\%\\
+Coefficients inferred at matched energies & 0.205\% & 0.269\%\\
+\end{tabular}
+\end{center}
+After simplification, both objectives recover $-S_y/\Delta$, $-1$, and $0$ in all five runs. The remaining term retains an extra denominator contribution:
+\[
+\widehat C_1=\frac{S_x}{\Delta+\alpha S_x},\qquad
+\alpha\approx 0.032\text{--}0.038
+\quad (\text{benchmark }\alpha=0).
+\]
+\footnotesize Errors are pooled relative $L^2$ errors before simplification, median over five initializations. Test: six new textures at two held-out gap scales. Simplification used a fixed 0.02 tolerance.
+\end{frame}

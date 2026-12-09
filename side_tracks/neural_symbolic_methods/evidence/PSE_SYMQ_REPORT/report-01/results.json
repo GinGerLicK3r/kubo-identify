@@ -1,0 +1,482 @@
+{
+  "summary": [
+    {
+      "case": 0,
+      "kind": "hessian",
+      "representative": 4,
+      "numerical_passes": 3,
+      "symbolic_matches": 3,
+      "heldout_min": 1.0458043195372597e-15,
+      "heldout_median": 1.151326334850724e-15,
+      "heldout_max": 1.151326334850724e-15,
+      "baseline_heldout": 1.0458043195372597e-15,
+      "baseline_seconds": 0.05300159996841103,
+      "PSE_mean_seconds": 16.139340900001116,
+      "PSE_mean_refit_seconds": 0.023260966641828418,
+      "previous_formula": "1/(24*(Egamma - Enu))"
+    },
+    {
+      "case": 1,
+      "kind": "slope",
+      "representative": 3,
+      "numerical_passes": 2,
+      "symbolic_matches": 2,
+      "heldout_min": 1.5762044896936717e-15,
+      "heldout_median": 1.5762044896936717e-15,
+      "heldout_max": 0.48136050791335033,
+      "baseline_heldout": 1.5762044896936717e-15,
+      "baseline_seconds": 0.015613299910910428,
+      "PSE_mean_seconds": 15.415766466602994,
+      "PSE_mean_refit_seconds": 0.04705943334071586,
+      "previous_formula": "1/(6*(Egamma - Enu))"
+    },
+    {
+      "case": 2,
+      "kind": "base",
+      "representative": 523,
+      "numerical_passes": 0,
+      "symbolic_matches": 0,
+      "heldout_min": 0.003520123955872238,
+      "heldout_median": 0.1780659276843963,
+      "heldout_max": 0.4207995868243462,
+      "baseline_heldout": 1.8625107361381104e-15,
+      "baseline_seconds": 0.018258700030855834,
+      "PSE_mean_seconds": 15.052209099948717,
+      "PSE_mean_refit_seconds": 0.07861350003319482,
+      "previous_formula": "-(E3 + 18*E4 - 19*Emu)/(54*(Egamma - Enu))"
+    },
+    {
+      "case": 3,
+      "kind": "base",
+      "representative": 261,
+      "numerical_passes": 0,
+      "symbolic_matches": 0,
+      "heldout_min": 0.004248234328826267,
+      "heldout_median": 0.13025547407843602,
+      "heldout_max": 0.2659276082476879,
+      "baseline_heldout": 3.972356344478595e-16,
+      "baseline_seconds": 0.018810799927450716,
+      "PSE_mean_seconds": 15.428379900016202,
+      "PSE_mean_refit_seconds": 0.08039836667012423,
+      "previous_formula": "(14*E3 - 9*Egamma + 4*Emu - 9*Enu)/(54*(Egamma - Enu))"
+    }
+  ],
+  "runs": [
+    {
+      "case": 0,
+      "kind": "hessian",
+      "representative": 4,
+      "seed": 1050101,
+      "official_status": "COMPLETE",
+      "official_seconds": 17.824333099997602,
+      "refit_seconds": 0.0350839999737218,
+      "selected": {
+        "expression": "-6.58002056043032e-18 - 0.0320700416666667/(0.769681*x0 - 0.769681*x1)",
+        "validation_rel": 1.3877569166335636e-15,
+        "train_rel": 1.0952358048980707e-15,
+        "complexity": 6,
+        "heldout_rel": 1.151326334850724e-15,
+        "large_shift_rel": 1.228550695616373e-15,
+        "recovered_gate": true
+      },
+      "baseline": {
+        "expression": "-1/(24*x0 - 24*x1)",
+        "validation_rel": 6.282576627489593e-16,
+        "train_rel": 4.350085948856249e-16,
+        "complexity": 5,
+        "seconds": 0.05300159996841103,
+        "heldout_rel": 1.0458043195372597e-15,
+        "large_shift_rel": 1.113817874319487e-15,
+        "recovered_gate": true
+      },
+      "candidate_count": 4,
+      "geometric_object": "\u03a9^{\u03bd\u03b3}_{jk}",
+      "postfreeze_rationalized": "-1/(24*x0 - 24*x1)",
+      "rationalized_matches_previous_formula": true,
+      "previous_formula": "1/(24*(Egamma - Enu))"
+    },
+    {
+      "case": 0,
+      "kind": "hessian",
+      "representative": 4,
+      "seed": 1050201,
+      "official_status": "COMPLETE",
+      "official_seconds": 15.307038699975237,
+      "refit_seconds": 0.01794079993851483,
+      "selected": {
+        "expression": "-6.58002056043032e-18 - 0.0320700416666667/(0.769681*x0 - 0.769681*x1)",
+        "validation_rel": 1.3877569166335636e-15,
+        "train_rel": 1.0952358048980707e-15,
+        "complexity": 6,
+        "heldout_rel": 1.151326334850724e-15,
+        "large_shift_rel": 1.228550695616373e-15,
+        "recovered_gate": true
+      },
+      "baseline": {
+        "expression": "-1/(24*x0 - 24*x1)",
+        "validation_rel": 6.282576627489593e-16,
+        "train_rel": 4.350085948856249e-16,
+        "complexity": 5,
+        "seconds": 0.05300159996841103,
+        "heldout_rel": 1.0458043195372597e-15,
+        "large_shift_rel": 1.113817874319487e-15,
+        "recovered_gate": true
+      },
+      "candidate_count": 3,
+      "geometric_object": "\u03a9^{\u03bd\u03b3}_{jk}",
+      "postfreeze_rationalized": "-1/(24*x0 - 24*x1)",
+      "rationalized_matches_previous_formula": true,
+      "previous_formula": "1/(24*(Egamma - Enu))"
+    },
+    {
+      "case": 0,
+      "kind": "hessian",
+      "representative": 4,
+      "seed": 1050301,
+      "official_status": "COMPLETE",
+      "official_seconds": 15.286650900030509,
+      "refit_seconds": 0.016758100013248622,
+      "selected": {
+        "expression": "-1/(24*x0 - 24*x1)",
+        "validation_rel": 6.282576627489593e-16,
+        "train_rel": 4.350085948856249e-16,
+        "complexity": 5,
+        "heldout_rel": 1.0458043195372597e-15,
+        "large_shift_rel": 1.113817874319487e-15,
+        "recovered_gate": true
+      },
+      "baseline": {
+        "expression": "-1/(24*x0 - 24*x1)",
+        "validation_rel": 6.282576627489593e-16,
+        "train_rel": 4.350085948856249e-16,
+        "complexity": 5,
+        "seconds": 0.05300159996841103,
+        "heldout_rel": 1.0458043195372597e-15,
+        "large_shift_rel": 1.113817874319487e-15,
+        "recovered_gate": true
+      },
+      "candidate_count": 3,
+      "geometric_object": "\u03a9^{\u03bd\u03b3}_{jk}",
+      "postfreeze_rationalized": "-1/(24*x0 - 24*x1)",
+      "rationalized_matches_previous_formula": true,
+      "previous_formula": "1/(24*(Egamma - Enu))"
+    },
+    {
+      "case": 1,
+      "kind": "slope",
+      "representative": 3,
+      "seed": 1050101,
+      "official_status": "COMPLETE",
+      "official_seconds": 15.285504499915987,
+      "refit_seconds": 0.016226100036874413,
+      "selected": {
+        "expression": "-1/(6*x0 - 6*x1)",
+        "validation_rel": 6.520884571746945e-16,
+        "train_rel": 6.837165833404715e-16,
+        "complexity": 5,
+        "heldout_rel": 1.5762044896936717e-15,
+        "large_shift_rel": 1.5995569393074516e-15,
+        "recovered_gate": true
+      },
+      "baseline": {
+        "expression": "-1/(6*x0 - 6*x1)",
+        "validation_rel": 6.520884571746945e-16,
+        "train_rel": 6.837165833404715e-16,
+        "complexity": 5,
+        "seconds": 0.015613299910910428,
+        "heldout_rel": 1.5762044896936717e-15,
+        "large_shift_rel": 1.5995569393074516e-15,
+        "recovered_gate": true
+      },
+      "candidate_count": 3,
+      "geometric_object": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]",
+      "postfreeze_rationalized": "-1/(6*x0 - 6*x1)",
+      "rationalized_matches_previous_formula": true,
+      "previous_formula": "1/(6*(Egamma - Enu))"
+    },
+    {
+      "case": 1,
+      "kind": "slope",
+      "representative": 3,
+      "seed": 1050201,
+      "official_status": "COMPLETE",
+      "official_seconds": 15.584296199958771,
+      "refit_seconds": 0.11561810004059225,
+      "selected": {
+        "expression": "0.0596555818023847 - 0.553349585308838/(x4*(1.35159617172483*x0 - 1.25949769871374*x1 + 0.123558792359375))",
+        "validation_rel": 0.19488613447617256,
+        "train_rel": 0.2030839860565328,
+        "complexity": 7,
+        "heldout_rel": 0.48136050791335033,
+        "large_shift_rel": 0.43021006221197433,
+        "recovered_gate": false
+      },
+      "baseline": {
+        "expression": "-1/(6*x0 - 6*x1)",
+        "validation_rel": 6.520884571746945e-16,
+        "train_rel": 6.837165833404715e-16,
+        "complexity": 5,
+        "seconds": 0.015613299910910428,
+        "heldout_rel": 1.5762044896936717e-15,
+        "large_shift_rel": 1.5995569393074516e-15,
+        "recovered_gate": true
+      },
+      "candidate_count": 8,
+      "geometric_object": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]",
+      "postfreeze_rationalized": "(20133381944521846*x0*x4 - 18761488728030048*x1*x4 + 1840521919922763*x4 - 138171414410204472)/(337493598368995068*x0*x4 - 314496608776922418*x1*x4 + 30852639769638960*x4)",
+      "rationalized_matches_previous_formula": false,
+      "previous_formula": "1/(6*(Egamma - Enu))"
+    },
+    {
+      "case": 1,
+      "kind": "slope",
+      "representative": 3,
+      "seed": 1050301,
+      "official_status": "COMPLETE",
+      "official_seconds": 15.377498699934222,
+      "refit_seconds": 0.00933409994468093,
+      "selected": {
+        "expression": "-1/(6*x0 - 6*x1)",
+        "validation_rel": 6.520884571746945e-16,
+        "train_rel": 6.837165833404715e-16,
+        "complexity": 5,
+        "heldout_rel": 1.5762044896936717e-15,
+        "large_shift_rel": 1.5995569393074516e-15,
+        "recovered_gate": true
+      },
+      "baseline": {
+        "expression": "-1/(6*x0 - 6*x1)",
+        "validation_rel": 6.520884571746945e-16,
+        "train_rel": 6.837165833404715e-16,
+        "complexity": 5,
+        "seconds": 0.015613299910910428,
+        "heldout_rel": 1.5762044896936717e-15,
+        "large_shift_rel": 1.5995569393074516e-15,
+        "recovered_gate": true
+      },
+      "candidate_count": 2,
+      "geometric_object": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]",
+      "postfreeze_rationalized": "-1/(6*x0 - 6*x1)",
+      "rationalized_matches_previous_formula": true,
+      "previous_formula": "1/(6*(Egamma - Enu))"
+    },
+    {
+      "case": 2,
+      "kind": "base",
+      "representative": 523,
+      "seed": 1050101,
+      "official_status": "COMPLETE",
+      "official_seconds": 15.103506200015545,
+      "refit_seconds": 0.1070472999708727,
+      "selected": {
+        "expression": "1.59730545539906*x4/((0.918688358677691*x0 - 0.92174206973082*x1 - 0.157010756147744)*(1.31772141918733*x2 - 0.279937688516916*x3 + 3.76187950264074)) + 0.270904799997502",
+        "validation_rel": 0.08314168833391639,
+        "train_rel": 0.09257318879206494,
+        "complexity": 12,
+        "heldout_rel": 0.4207995868243462,
+        "large_shift_rel": 0.6076017371756751,
+        "recovered_gate": false
+      },
+      "baseline": {
+        "expression": "(-19*x2 + x3 + 18*x4)/(54*x0 - 54*x1)",
+        "validation_rel": 1.7751885412213133e-15,
+        "train_rel": 1.7084783512875754e-15,
+        "complexity": 8,
+        "seconds": 0.018258700030855834,
+        "heldout_rel": 1.8625107361381104e-15,
+        "large_shift_rel": 1.884159747335003e-15,
+        "recovered_gate": true
+      },
+      "candidate_count": 6,
+      "geometric_object": "spectator=4: Re[Tr[e^{\u03bd\u03bc}_h e^{\u03bc\u03b3}_i \u2202_k e^{\u03b3\u03bd}_j]]",
+      "postfreeze_rationalized": "(156280212793994404840812473306297007177106560*x0*x2 - 33200088383797318681671379583138756801086080*x0*x3 + 446153803720973801144518465687758583236723360*x0 - 156799529570409605983459990215939715944821235*x1*x2 + 33310525268234066519281928870733397156349568*x1*x3 - 447636919255771898848694898521487386247145920*x1 - 26709463852670494693009106816229803691218880*x2 + 5674094482712372458101610464987505976763520*x3 + 761171917938634796106836277458318460123878400*x4 - 76251091288509860302193175937333677520264320)/(576881666094339019715870918054814300101669760*x0*x2 - 122553062556716280839676322688962581681976320*x0*x3 + 1646903134897657957681329543486313819041665040*x0 - 578798853419345131446398903824355058825836160*x1*x2 + 122960557758874318750974574127310126074444160*x1*x3 - 1652377371858453036548590418982432990518919360*x1 - 98593513879771744627899277265568131609512560*x2 + 20944987353400066046082986848495981692992640*x3 - 281468087504731957901964662128085837104400640)",
+      "rationalized_matches_previous_formula": false,
+      "previous_formula": "-(E3 + 18*E4 - 19*Emu)/(54*(Egamma - Enu))"
+    },
+    {
+      "case": 2,
+      "kind": "base",
+      "representative": 523,
+      "seed": 1050201,
+      "official_status": "COMPLETE",
+      "official_seconds": 15.03343759989366,
+      "refit_seconds": 0.09778060007374734,
+      "selected": {
+        "expression": "0.00957331462301911 + 1.00050934287903*(-0.950645759514512*x2 + 0.954951961523464*x4 + 0.0288487935364907)/(2.77057766294527*x0 - 2.77385940512691*x1 - 0.0224216390296506)",
+        "validation_rel": 0.008355488465043536,
+        "train_rel": 0.00851031554436738,
+        "complexity": 10,
+        "heldout_rel": 0.003520123955872238,
+        "large_shift_rel": 0.003265281273861293,
+        "recovered_gate": false
+      },
+      "baseline": {
+        "expression": "(-19*x2 + x3 + 18*x4)/(54*x0 - 54*x1)",
+        "validation_rel": 1.7751885412213133e-15,
+        "train_rel": 1.7084783512875754e-15,
+        "complexity": 8,
+        "seconds": 0.018258700030855834,
+        "heldout_rel": 1.8625107361381104e-15,
+        "large_shift_rel": 1.884159747335003e-15,
+        "recovered_gate": true
+      },
+      "candidate_count": 6,
+      "geometric_object": "spectator=4: Re[Tr[e^{\u03bd\u03bc}_h e^{\u03bc\u03b3}_i \u2202_k e^{\u03b3\u03bd}_j]]",
+      "postfreeze_rationalized": "(1750266213229796220*x0 - 1752335596943468775*x1 - 62764052833925246160*x2 + 63048478481011103836*x4 + 1890490574921549580)/(182827413770822764680*x0 - 183043969783580624040*x1 - 1479570194555501580)",
+      "rationalized_matches_previous_formula": false,
+      "previous_formula": "-(E3 + 18*E4 - 19*Emu)/(54*(Egamma - Enu))"
+    },
+    {
+      "case": 2,
+      "kind": "base",
+      "representative": 523,
+      "seed": 1050301,
+      "official_status": "COMPLETE",
+      "official_seconds": 15.019683499936946,
+      "refit_seconds": 0.031012600054964423,
+      "selected": {
+        "expression": "-0.157857012236186*x4/(-0.718176710634517*x0 + 0.775028446100195*x1 - 0.0321610751379706) + 0.151324751625913",
+        "validation_rel": 0.16890245084419792,
+        "train_rel": 0.16145334393154598,
+        "complexity": 7,
+        "heldout_rel": 0.1780659276843963,
+        "large_shift_rel": 0.48355002022953614,
+        "recovered_gate": false
+      },
+      "baseline": {
+        "expression": "(-19*x2 + x3 + 18*x4)/(54*x0 - 54*x1)",
+        "validation_rel": 1.7751885412213133e-15,
+        "train_rel": 1.7084783512875754e-15,
+        "complexity": 8,
+        "seconds": 0.018258700030855834,
+        "heldout_rel": 1.8625107361381104e-15,
+        "large_shift_rel": 1.884159747335003e-15,
+        "recovered_gate": true
+      },
+      "candidate_count": 3,
+      "geometric_object": "spectator=4: Re[Tr[e^{\u03bd\u03bc}_h e^{\u03bc\u03b3}_i \u2202_k e^{\u03b3\u03bd}_j]]",
+      "postfreeze_rationalized": "(8158768685375*x0 - 8804631675840*x1 + 11850794067840*x4 + 365360603520)/(53915642771760*x0 - 58183676110560*x1 + 2414424654928)",
+      "rationalized_matches_previous_formula": false,
+      "previous_formula": "-(E3 + 18*E4 - 19*Emu)/(54*(Egamma - Enu))"
+    },
+    {
+      "case": 3,
+      "kind": "base",
+      "representative": 261,
+      "seed": 1050101,
+      "official_status": "COMPLETE",
+      "official_seconds": 15.786005300004035,
+      "refit_seconds": 0.07603849994484335,
+      "selected": {
+        "expression": "3.96435330900917*x3/((0.129405087616079*x0 + 0.0316959179682258*x1 + 1.17002319291696)*(-9.88436265852313*x0 + 10.716438572235*x1 + 0.137367179128319*x3 - 0.193253440388351)) - 0.116835471501648",
+        "validation_rel": 0.05267957941245952,
+        "train_rel": 0.05062962704333805,
+        "complexity": 14,
+        "heldout_rel": 0.2659276082476879,
+        "large_shift_rel": 0.4169558782893581,
+        "recovered_gate": false
+      },
+      "baseline": {
+        "expression": "(9*x0 + 9*x1 - 4*x2 - 14*x3)/(54*x0 - 54*x1)",
+        "validation_rel": 4.176840734535342e-16,
+        "train_rel": 5.597866762275914e-16,
+        "complexity": 11,
+        "seconds": 0.018810799927450716,
+        "heldout_rel": 3.972356344478595e-16,
+        "large_shift_rel": 5.657786986718022e-16,
+        "recovered_gate": true
+      },
+      "candidate_count": 5,
+      "geometric_object": "spectator=3: Re[\u2202_iTr[e^{\u03bd\u03b3}_j e^{\u03b3\u03bc}_h e^{\u03bc\u03bd}_k]]",
+      "postfreeze_rationalized": "(-24574769707041316968327278114925733421434880*x0**2 + 20624381086107074437245934143822413150187520*x0*x1 + 503137601991682123159226045162735026331385*x0*x3 - 222674060246909461852819278162325192285083648*x0 + 6525812595813584472641513239349470132531200*x1**2 + 240780805565749138578541329000400762150659200*x1 - 648820245003377660724030411870072005855739904*x3 - 4344122297128857454595678501236430581478400)/(210336047780812033493525942849150917881630720*x0**2 - 176523765619429247983680198822209671139897856*x0*x1 - 2923193784053801385049914724803634989862912*x0*x3 + 1905878656310463032877709464901164914689228800*x0 - 55855534870595075039575720111216235629957120*x1**2 - 716070749742157740257188978800056521144320*x1*x3 - 2060851617757929976460189880986562667853352960*x1 - 26429645626905161608979671445803945724313600*x3 + 37182351644768794201009184033154873469906944)",
+      "rationalized_matches_previous_formula": false,
+      "previous_formula": "(14*E3 - 9*Egamma + 4*Emu - 9*Enu)/(54*(Egamma - Enu))"
+    },
+    {
+      "case": 3,
+      "kind": "base",
+      "representative": 261,
+      "seed": 1050201,
+      "official_status": "COMPLETE",
+      "official_seconds": 15.253263900056481,
+      "refit_seconds": 0.07545300002675503,
+      "selected": {
+        "expression": "0.237515282965695*x3/((-0.127464793171493*x0 + 0.138688253179017*x1 - 0.00547973925368288)*(0.161375031041189*x0 + 1.19707716605417*x1 - 0.544912530338253*x2 + 7.49798517556595)) + 0.068020315569311",
+        "validation_rel": 0.03112563333177859,
+        "train_rel": 0.04146633952365608,
+        "complexity": 14,
+        "heldout_rel": 0.13025547407843602,
+        "large_shift_rel": 0.2608987699042808,
+        "recovered_gate": false
+      },
+      "baseline": {
+        "expression": "(9*x0 + 9*x1 - 4*x2 - 14*x3)/(54*x0 - 54*x1)",
+        "validation_rel": 4.176840734535342e-16,
+        "train_rel": 5.597866762275914e-16,
+        "complexity": 11,
+        "seconds": 0.018810799927450716,
+        "heldout_rel": 3.972356344478595e-16,
+        "large_shift_rel": 5.657786986718022e-16,
+        "recovered_gate": true
+      },
+      "candidate_count": 5,
+      "geometric_object": "spectator=3: Re[\u2202_iTr[e^{\u03bd\u03b3}_j e^{\u03b3\u03bc}_h e^{\u03bc\u03bd}_k]]",
+      "postfreeze_rationalized": "(6464708195892371717301211131807948767757312000*x0**2 + 40918164378790411255285129898806600859495424000*x0*x1 - 21828418692792694704499419298420111792894464000*x0*x2 + 300634252352305499025137506464475915782661632000*x0 - 52176907132967393587179720446340657540860928000*x1**2 + 23752174142619485140432559307662538134272512000*x1*x2 - 324741653988483864351477437762732386857104486400*x1 - 1165572998697880008112046977744182169186712625*x2 - 1097374620629877841462681881295747340722610688000*x3 + 12912726095237689118636928603206754810640896000)/(95036509420762038319505919384406197663710976000*x0**2 + 601573161193904225527255731312300262076333568000*x0*x1 - 320908041193192223617647075852543480187226112000*x0*x2 + 4419771373647604807004856843747231768461223936000*x0 - 767052711761753653125129070281654006508196502528*x1**2 + 349164586352706345062976670093555078067320320000*x1*x2 - 4774187002666516513226944420840170164988774912000*x1 - 13794603895280189557524662103819771950322176000*x2 + 189831480694629805003075122556888419209008896000)",
+      "rationalized_matches_previous_formula": false,
+      "previous_formula": "(14*E3 - 9*Egamma + 4*Emu - 9*Enu)/(54*(Egamma - Enu))"
+    },
+    {
+      "case": 3,
+      "kind": "base",
+      "representative": 261,
+      "seed": 1050301,
+      "official_status": "COMPLETE",
+      "official_seconds": 15.245870499988087,
+      "refit_seconds": 0.08970360003877431,
+      "selected": {
+        "expression": "3.77082545545885*(-2.38854738785657*x0 + 2.33839054471381*x1 + 0.0560602317026849*x3 + 0.0261888697385943)/(-0.815270619951656*x0 + 0.822022127289963*x1 - 0.00497645695383688*x2 + 0.00801503532341161) - 10.8845798905984",
+        "validation_rel": 0.00247237335947317,
+        "train_rel": 0.0021938193250169787,
+        "complexity": 14,
+        "heldout_rel": 0.004248234328826267,
+        "large_shift_rel": 0.004386967100072478,
+        "recovered_gate": false
+      },
+      "baseline": {
+        "expression": "(9*x0 + 9*x1 - 4*x2 - 14*x3)/(54*x0 - 54*x1)",
+        "validation_rel": 4.176840734535342e-16,
+        "train_rel": 5.597866762275914e-16,
+        "complexity": 11,
+        "seconds": 0.018810799927450716,
+        "heldout_rel": 3.972356344478595e-16,
+        "large_shift_rel": 5.657786986718022e-16,
+        "recovered_gate": true
+      },
+      "candidate_count": 4,
+      "geometric_object": "spectator=3: Re[\u2202_iTr[e^{\u03bd\u03b3}_j e^{\u03b3\u03bc}_h e^{\u03bc\u03bd}_k]]",
+      "postfreeze_rationalized": "(35939303122535238540840*x0 + 35070185758436840231220*x1 - 14646059748842489583616*x2 - 57158343872120591700600*x3 - 3113125302037993873995)/(220439924018818142624700*x0 - 222265398922863562626360*x1 + 1345580290672261523880*x2 - 2167174326470978574750)",
+      "rationalized_matches_previous_formula": false,
+      "previous_formula": "(14*E3 - 9*Egamma + 4*Emu - 9*Enu)/(54*(Egamma - Enu))"
+    }
+  ],
+  "geometry_checks": [
+    {
+      "kind": "hessian",
+      "coefficient_extraction_rel": 5.7387405142488196e-15,
+      "fresh_geometry_reconstruction_rel": 7.149229991851292e-15
+    },
+    {
+      "kind": "slope",
+      "coefficient_extraction_rel": 2.96168290256534e-15,
+      "fresh_geometry_reconstruction_rel": 4.592056539774133e-15
+    },
+    {
+      "kind": "base",
+      "coefficient_extraction_rel": 1.2836598476076896e-15,
+      "fresh_geometry_reconstruction_rel": 1.1893823786177378e-15
+    }
+  ],
+  "scope": "four separated Q2 coefficient groups, raw five energies, not full47; exact reference support not imposed",
+  "SymQ_status": "NOT_EVALUATED_NO_TRAINED_CHECKPOINT",
+  "rationalization_note": "Postfreeze normalized-polynomial rationalization for comparison only; frozen predictions/errors unchanged; not a proof of microscopic identity."
+}

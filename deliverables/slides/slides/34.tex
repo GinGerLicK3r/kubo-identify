@@ -1,0 +1,20 @@
+\begin{frame}{Regression on a physics-inspired library}
+\formula{\widehat Y=\sum_j\beta_j\phi_j(\zz,\G),\qquad
+L=L_{\rm resp}+\lambda\lVert\bm\beta\rVert_2^2,\quad\lambda=10^{-6}\text{ fixed in advance}}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrr@{}}
+\toprule
+\textbf{Basis supplied to the ridge fit}&\textbf{Weights}&\textbf{Test error}\\\midrule
+Four geometric terms with constant weights&4&7.37\%\\
+Random features of all seven inputs&128&14.40\%\\
+Linear and quadratic terms in the seven inputs&36&3.53\%\\
+Geometry times random energy features&128&1.38\%\\
+Four geometric terms times $1/\Delta$, $1$, $\Delta$&12&\textbf{0.036\%}\\\bottomrule
+\end{tabularx}
+\normalsize
+\onslide<2->
+\ruleline
+\pair{\head{The answer key}\formula{\gaplaw}}
+{\uncover<3->{\head{What the 12-column fit recovered}Leading weights $+1.001$, $-1.001$, $-0.997$ against the exact $+1,-1,-1$. Test errors at the three gap sizes: $0.16\%$, $0.036\%$, $0.056\%$.}}
+\note{Ridge regression on different bases, with the penalty fixed in advance. Random features of the raw inputs do poorly; separating energy from geometry helps at the same number of weights. The best basis multiplies the four geometric terms by inverse gap, one and gap: twelve columns, 0.036 percent error. It recovers the exact weights, plus one, minus one, minus one, and it stays accurate when the gap changes, because the correct gap dependence was supplied. This shows the value of informed feature design.}
+\end{frame}

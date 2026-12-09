@@ -1,0 +1,32 @@
+[
+  {
+    "channel": "hessian",
+    "expression_normalized": "1.04860179643128/(Egamma - Enu)",
+    "scale": 0.015004515113988282,
+    "validation_rel": 4.173828406873069e-15,
+    "heldout_gap_rel": 4.143772021368427e-15,
+    "train_rel": 4.073183915492478e-15,
+    "seconds": 4.850413799984381,
+    "pareto_size": 2
+  },
+  {
+    "channel": "slope",
+    "expression_normalized": "0.185841508230056*(E4 + Enu)/(-Egamma + Enu)",
+    "scale": 0.016236586843800294,
+    "validation_rel": 0.27279413494255716,
+    "heldout_gap_rel": 1.8329318141092406,
+    "train_rel": 0.31268491325444886,
+    "seconds": 175.73627160000615,
+    "pareto_size": 5
+  },
+  {
+    "channel": "base",
+    "expression_normalized": "-3.05837386069486 + (3.08226791409534*Egamma + Emu - Enu)/Emu",
+    "scale": 0.026703132676548967,
+    "validation_rel": 0.4496327768488833,
+    "heldout_gap_rel": 0.7588290728002011,
+    "train_rel": 0.4694752094635505,
+    "seconds": 175.6775794000132,
+    "pareto_size": 6
+  }
+]

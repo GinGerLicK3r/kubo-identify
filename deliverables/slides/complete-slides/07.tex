@@ -1,0 +1,65 @@
+\begin{frame}{Ridge regression with a gap library}
+\small
+
+\textbf{Supply candidate energy--geometry products}
+\[
+\phi_j(z,G):
+\qquad
+\frac{S_x}{\Delta}g_{xy},\quad
+\frac{S_y}{\Delta}g_{xx},\quad
+\partial_xg_{xy},\quad \ldots
+\]
+The gap library contains 12 prescribed candidate terms.
+
+\medskip
+\textbf{Fit constant coefficients}
+\[
+\widehat K_1=\sum_{j=1}^{12}\beta_j\phi_j(z,G),
+\qquad
+\min_{\beta}\;
+L_{\rm resp}+\lambda\sum_{j=1}^{12}\beta_j^2,
+\quad \lambda=10^{-6}.
+\]
+Only the 12 numbers $\beta_j$ are trained;
+the candidate functions are fixed.
+
+\medskip
+\textbf{Read the expression directly from the fitted weights}
+\[
+\widehat K_1 \approx
+1.001\,\frac{S_x}{\Delta}g_{xy}
+-1.001\,\frac{S_y}{\Delta}g_{xx}
+-0.997\,\partial_xg_{xy}.
+\]
+
+\medskip
+\textbf{Response error:} \textbf{0.036\%} at the reference gap.
+
+\smallskip
+\textbf{Limitation:} the library already contains the correct
+functional dependence.
+
+\note{
+Ridge regression fits scalar coefficients multiplying
+prescribed energy--geometry products. It minimizes the
+normalized Kubo response error plus an L2 penalty, with
+lambda fixed at 10^{-6}.
+
+Unlike either neural model, no separate symbolic extraction
+is needed: the fitted predictor is already an explicit
+expression in the supplied candidate functions.
+
+The displayed expression shows the leading fitted terms;
+it is not the full 12-term ridge predictor. Ridge generally
+shrinks coefficients rather than making them exactly zero.
+The reported response error belongs to the full predictor.
+
+The exact leading coefficients are +1, -1 and -1.
+Response errors at gap scales 0.45, 1 and 1.85 are
+0.16 percent, 0.036 percent and 0.056 percent, respectively.
+
+This demonstrates coefficient recovery within a suitable
+library. It does not demonstrate discovery of inverse-gap
+dependence without providing inverse-gap candidates.
+}
+\end{frame}

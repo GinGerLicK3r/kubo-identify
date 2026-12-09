@@ -1,0 +1,19 @@
+{
+  "purpose": "RemoveOMPfitterconfound byusingL1insideadaptiveacquisition andallarms",
+  "allmodels": "minimumL1 LP andthresholdOLSrefit, solver2sectimeout; abortonfailure",
+  "newseeds": "allpoolandtestseeds+50000",
+  "budgets": [
+    32,
+    64,
+    96,
+    128,
+    160,
+    192,
+    224,
+    256
+  ],
+  "replicates": 4,
+  "other_settings": "sameasADAPTIVE_Q2_SAMPLING",
+  "scope": "retrospectivecurvesrestricted451columnQ2sector; notonline/full47",
+  "cap_seconds": 500
+}

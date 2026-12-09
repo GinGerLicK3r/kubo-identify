@@ -1,0 +1,21 @@
+\begin{frame}{Geometry-aware symbolic fits for all five seeds}
+\formula{\widehat Y_{\rm sym}=C_1g_{xy}+C_2g_{xx}+C_3\partial_xg_{xy}+C_4\partial_yg_{xx}}
+\small Each row is one frozen seed's selected expression. Amplitudes below are rounded for display.
+\par\medskip
+\setlength{\tabcolsep}{6pt}
+\begin{tabularx}{\linewidth}{@{}rXXXX@{}}\toprule
+Seed & $C_1$ & $C_2$ & $C_3$ & $C_4$\\\midrule
+17 & $1.100S_x/\Delta$ & $-0.204S_y$ & $-0.998$ & $0.0000659\Delta^2$\\
+29 & $1.208S_x/\Delta$ & $-1.091S_y/\Delta$ & $-0.979$ & $0.00537\Delta S_y$\\
+43 & $1.104S_x/\Delta$ & $-1.077S_y/\Delta$ & $-0.978$ & $-0.00773\Delta S_y$\\
+59 & $1.185S_x/\Delta$ & $-0.222S_y$ & $-0.986$ & $-0.000978\Delta^2S_y$\\
+71 & $0.232S_x$ & $-1.188S_y/\Delta$ & $-0.995$ & $-0.0436S_y$\\
+\bottomrule\end{tabularx}
+\ruleline
+\head{Validation fidelity of the two energy coefficients}
+\small Relative errors of the expressions against their neural targets, listed as $(C_1,C_2)$ by seed\par\smallskip
+17$\,(42.5\%,\ 24.4\%)$, 29$\,(45.8\%,\ 23.5\%)$, 43$\,(49.0\%,\ 12.5\%)$, 59$\,(56.5\%,\ 20.8\%)$, 71$\,(45.4\%,\ 23.6\%)$.
+\par\medskip
+\aside{The benchmark coefficients are $(S_x/\Delta,-S_y/\Delta,-1,0)$. The symbolic grammar explicitly includes these possible dependences.}
+\note{All five seeds appear, without selecting a favorable example after evaluation. Formula amplitudes come from training neural coefficients or, for the direct model, analytic physical input gradients. Validation chooses among the 46 expressions per channel. Errors here measure validation fidelity to those neural targets, rather than agreement with the analytic law. Full-precision amplitudes and rankings remain in the frozen recovery ZIP.}
+\end{frame}

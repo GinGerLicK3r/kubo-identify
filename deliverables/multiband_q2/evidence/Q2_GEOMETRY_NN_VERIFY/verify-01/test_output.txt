@@ -1,0 +1,100 @@
+{
+  "controls": {
+    "matrix_vs_coarse_rel": 7.931997531798668e-08,
+    "matrix_vs_fine_rel": 1.2331629137323678e-09,
+    "finite_q_sequence_difference_rel": 7.80870017179681e-08,
+    "all_hashes_unchanged": true
+  },
+  "splits": {
+    "id": {
+      "selected_network": {
+        "finite_q_response_rel": 0.008615142150776108,
+        "matrix_response_rel": 0.008615142137146958
+      },
+      "neural_distillation": {
+        "finite_q_response_rel": 0.0007339344674578977,
+        "matrix_response_rel": 0.0007339345214956907
+      },
+      "rounded_distillation": {
+        "finite_q_response_rel": 0.0008885877030252938,
+        "matrix_response_rel": 0.0008885877021075279
+      },
+      "direct_rational": {
+        "finite_q_response_rel": 7.563261356436247e-11,
+        "matrix_response_rel": 3.81731099184023e-15
+      }
+    },
+    "gap0_low": {
+      "selected_network": {
+        "finite_q_response_rel": 0.25381860908876475,
+        "matrix_response_rel": 0.2538186083023242
+      },
+      "neural_distillation": {
+        "finite_q_response_rel": 0.005388452871083937,
+        "matrix_response_rel": 0.005388451844555427
+      },
+      "rounded_distillation": {
+        "finite_q_response_rel": 0.0035712055918933196,
+        "matrix_response_rel": 0.003571204558043817
+      },
+      "direct_rational": {
+        "finite_q_response_rel": 1.0478429403713981e-09,
+        "matrix_response_rel": 3.522976734423167e-15
+      }
+    },
+    "gap0_high": {
+      "selected_network": {
+        "finite_q_response_rel": 0.6665945457414337,
+        "matrix_response_rel": 0.6665945457352778
+      },
+      "neural_distillation": {
+        "finite_q_response_rel": 0.0011353671954664355,
+        "matrix_response_rel": 0.00113536719075659
+      },
+      "rounded_distillation": {
+        "finite_q_response_rel": 0.001031167852069173,
+        "matrix_response_rel": 0.0010311678486129743
+      },
+      "direct_rational": {
+        "finite_q_response_rel": 7.242467689396768e-11,
+        "matrix_response_rel": 3.4279728501449357e-15
+      }
+    },
+    "spectator_high": {
+      "selected_network": {
+        "finite_q_response_rel": 0.010399190949857924,
+        "matrix_response_rel": 0.010399190936005522
+      },
+      "neural_distillation": {
+        "finite_q_response_rel": 0.0007061949382556832,
+        "matrix_response_rel": 0.0007061949378442071
+      },
+      "rounded_distillation": {
+        "finite_q_response_rel": 0.0007880562478393723,
+        "matrix_response_rel": 0.0007880562638258673
+      },
+      "direct_rational": {
+        "finite_q_response_rel": 2.974991188479632e-11,
+        "matrix_response_rel": 1.3755811613116658e-15
+      }
+    },
+    "mixed": {
+      "selected_network": {
+        "finite_q_response_rel": 0.34093876604709594,
+        "matrix_response_rel": 0.3409387665701739
+      },
+      "neural_distillation": {
+        "finite_q_response_rel": 0.00930070283706839,
+        "matrix_response_rel": 0.0093007021903073
+      },
+      "rounded_distillation": {
+        "finite_q_response_rel": 0.008897943099584573,
+        "matrix_response_rel": 0.008897942784225728
+      },
+      "direct_rational": {
+        "finite_q_response_rel": 1.7902210437034637e-09,
+        "matrix_response_rel": 2.8749855589430623e-15
+      }
+    }
+  }
+}

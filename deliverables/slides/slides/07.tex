@@ -1,0 +1,12 @@
+\begin{frame}{Learning the weights of geometric terms}
+\formula{\widehat Y=\G^\top C_\theta(\zz),\qquad 3\ \longrightarrow\ 30\ \longrightarrow\ 4}
+The network sees three spectral inputs and returns four weights. The final dot product enforces linearity in the measured geometry. Both architectures have 244 parameters.
+\par\smallskip
+\textbf{Same comparison:} two-band Hamiltonians, Adam, five seeds and validation checkpoint rule. Train each architecture with $L_{\rm resp}$ alone or add $L_{\rm pair}$ to match the response difference under opposite energy tilts.
+\par\smallskip
+\centering\input{figures/model-bars}\par\raggedright
+{\scriptsize Reference-gap test error (\%). \quad\textcolor{Teal}{\rule{.3cm}{.8ex} Response loss}\quad
+\textcolor{Rust}{\rule{.3cm}{.8ex} Response + pair loss}}
+\aside{The geometric readout reduced response-only error from $53.77\%$ to $5.45\%$. Extra weight on tilt differences raised its response error to $12.84\%$.}
+\talknote{07}
+\end{frame}

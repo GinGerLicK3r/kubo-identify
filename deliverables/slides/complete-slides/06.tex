@@ -1,0 +1,39 @@
+\begin{frame}{Multiband $q^2$: coefficient targets}
+\small
+\[
+K_2(x,\mathcal G)=\sum_{j=1}^{930}C_j(x)G_j(\mathcal G).
+\]
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\textbf{1. Extract weights from Kubo labels}
+\par\smallskip
+Fix the energies; vary the eigenstate geometry.
+\[
+A_{sj}=G_j(\mathcal G_s),\qquad
+C(x)=\arg\min_u\|Au-\mathbf K_2\|_2^2.
+\]
+Repeat across energy configurations.
+\end{column}
+\begin{column}{.48\textwidth}
+\textbf{2. Compress the training targets}
+\par\smallskip
+SVD identifies 25 shared coefficient patterns:
+\[
+C(x)\simeq D\,a(x),\qquad D\in\mathbb R^{930\times25}.
+\]
+Freeze $D$; train the network to predict $a(x)$.
+\end{column}
+\end{columns}
+\par\bigskip
+{\centering
+\begin{tikzpicture}[>=Stealth,b/.style={draw=Teal,fill=Teal!5,rounded corners,align=center,font=\footnotesize,minimum height=.7cm}]
+\node[b] (a) at (0,0) {Kubo labels\\varied geometry};
+\node[b] (b) at (4.5,0) {930 coefficient\\targets};
+\node[b] (c) at (9,0) {25 latent\\amplitudes};
+\draw[->] (a)--(b) node[midway,above=4mm,font=\scriptsize] {least squares};
+\draw[->] (b)--(c) node[midway,above=4mm,font=\scriptsize] {training-only SVD};
+\end{tikzpicture}\par}
+\par\medskip
+\footnotesize The 25 patterns depend on the numerical tolerance; they are not 25 physical terms.
+\note{Source docs/MULTIBAND_Q2_GEOMETRY_NETWORK.txt and other chat Geometry-aware neural learning for multiband. Scope is local five-band ordered-pair q2 Hall correction in the repository convention, not full conductivity or arbitrary band count. Four polarization slots i,j,h,k do not require four physical spatial dimensions. 55 inputs have54 independent coordinates because centered energies sum to zero. 2749 energy-free geometric columns reduced by scaled pivoted QR to930;1700 geometry contexts; numerical sufficiency not minimality proof. Training1280 spectra, validation256; coefficient SVD rank25. The25 functions are latent coordinates, not25 physical tensors or symbolic terms. Fixed decoder930x25. Network55-64-64-25,9369 parameters. Two paired seeds. Baseline1000Adam; improved1000Adam and up to1600L-BFGS. Validation coefficient loss selects checkpoint. Architecture/optimization changes confounded. Native coefficient errors are basis-dependent. Direct rational response error3.42e-15 to4.22e-15 dimensionless on matched data. Finite-q independent check gives neural ID0.8615percent, distilled0.0734percent; direct rational7.56e-11 relative. No analytical coefficient teacher. Rational distillation uses supplied affine-over-affine structure; not unrestricted symbolic discovery. Learned denominator normalized on z_nu is .00096588+z_nu-1.00024128z_gamma+.00256604z_2-.00121580z_3. Poor gap extrapolation and incomplete symbolic recovery are retained explicitly.}
+\end{frame}

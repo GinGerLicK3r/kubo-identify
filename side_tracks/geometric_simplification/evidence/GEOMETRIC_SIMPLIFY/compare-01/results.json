@@ -1,0 +1,1569 @@
+{
+  "two_band": {
+    "status": "EXACT_Q1_REDUCTION",
+    "raw_expanded_terms": 10,
+    "raw_component_terms": 7,
+    "target_named_terms": 3,
+    "formula": "-dx_gxy - gxx*(-Delta_y + 2*Ec_y)/Delta + gxy*(-Delta_x + 2*Ec_x)/Delta",
+    "definition_library": {
+      "gxx": "a*b",
+      "gxy": "a*d/2 + b*c/2",
+      "Omega_over_i": "a*d - b*c",
+      "dx_gxy": "A*d/2 + B*c/2 + C*b/2 + D*a/2",
+      "dx_Omega_over_i": "A*d - B*c - C*b + D*a",
+      "ReQ3_y_xx": "A*d/2 + B*c/2",
+      "ReQ3_x_xy": "C*b/2 + D*a/2",
+      "antiQ3_y_xx": "A*d - B*c",
+      "antiQ3_x_xy": "-C*b + D*a"
+    },
+    "training": {
+      "training_seconds": 1.73282720008865,
+      "training_pairs": 9205,
+      "seed": 71937,
+      "architecture": "28-32-16-1 MLP, tanh; action ranking",
+      "objective": "binary imitation of inverse expansions",
+      "optimizer_steps": 180,
+      "train_support": "one or two named objects",
+      "limitation": "monotone supplied identities; no transformer, contrastive model, or RL trained",
+      "input_width": 28
+    },
+    "methods": {
+      "collection": {
+        "finished": true,
+        "seconds": 0.00028550007846206427,
+        "candidates": 18,
+        "named_terms": 3,
+        "raw_terms": 0,
+        "exact_equality": true,
+        "formula": "-dx_gxy + gxx*(Delta_y - 2*Ec_y)/Delta - gxy*(Delta_x - 2*Ec_x)/Delta",
+        "path": [
+          [
+            "dx_gxy",
+            -1.0
+          ],
+          [
+            "gxy",
+            1.0
+          ],
+          [
+            "gxx",
+            -2.0
+          ]
+        ]
+      },
+      "beam": {
+        "finished": true,
+        "seconds": 0.0028910000110045075,
+        "candidates": 325,
+        "named_terms": 3,
+        "raw_terms": 0,
+        "exact_equality": true,
+        "formula": "-dx_gxy + gxx*(Delta_y - 2*Ec_y)/Delta - gxy*(Delta_x - 2*Ec_x)/Delta",
+        "path": [
+          [
+            "dx_gxy",
+            -1.0
+          ],
+          [
+            "gxy",
+            1.0
+          ],
+          [
+            "gxx",
+            -2.0
+          ]
+        ]
+      },
+      "learned": {
+        "finished": true,
+        "seconds": 0.010281299939379096,
+        "candidates": 169,
+        "named_terms": 3,
+        "raw_terms": 0,
+        "exact_equality": true,
+        "formula": "-dx_gxy + gxx*(Delta_y - 2*Ec_y)/Delta - gxy*(Delta_x - 2*Ec_x)/Delta",
+        "path": [
+          [
+            "gxx",
+            -2.0
+          ],
+          [
+            "dx_gxy",
+            -1.0
+          ],
+          [
+            "gxy",
+            1.0
+          ]
+        ]
+      }
+    },
+    "synthetic_test": {
+      "collection": {
+        "complete": 31,
+        "cases": 48,
+        "mean_named_terms_completed": 2.935483870967742,
+        "mean_final_cost": 4.479166666666667,
+        "total_seconds": 0.012249700841493905,
+        "mean_candidates": 26.0
+      },
+      "beam": {
+        "complete": 36,
+        "cases": 48,
+        "mean_named_terms_completed": 2.9444444444444446,
+        "mean_final_cost": 4.3125,
+        "total_seconds": 0.07456610014196485,
+        "mean_candidates": 161.5
+      },
+      "learned": {
+        "complete": 37,
+        "cases": 48,
+        "mean_named_terms_completed": 2.945945945945946,
+        "mean_final_cost": 4.604166666666667,
+        "total_seconds": 0.46414950012695044,
+        "mean_candidates": 181.5625
+      }
+    },
+    "exact_residual": "0 as a rational function of independent local jets",
+    "scope": "isolated two-band reduced static interband Q1, pointwise; no IBP",
+    "exposure": "Q1 known beforehand but excluded from policy training; definitions supplied",
+    "test_split": "Raw coefficient vectors disjoint from training; three-object generators may simplify to fewer objects, so no complexity-extrapolation claim."
+  },
+  "multiband": {
+    "status": "EXACT_REPRESENTATION_COLLECTION_PASS",
+    "method": "classical exact collection and reversible gap-variable factorization",
+    "source": "tmp\\colleague-phu-phase5-3efde62\\studies\\phu\\phase5\\results\\f_fit.json",
+    "source_sha256": "79d32c4c23748a5f8d3eec0bdfd2769bd74b379589c91348f5c02ae24e0f3937",
+    "definition_source": "tmp\\colleague-phu-phase5-3efde62\\src\\qgeom\\geometry\\multistate_invariants.py",
+    "definition_source_sha256": "0a064380212ebe1d3fc09a6efac8a4e9edc7734b577d6fca46b217af44f6d15e",
+    "coefficient_provenance": "Use the existing source fraction fields reconstructed from an earlier least-squares fit; no new fit or coefficient estimation.",
+    "normalization": "Each saved energy-block numerator is divided by (E_gamma-E_nu)^2, preserving the source's tensor projection and internal-band-sum conventions.",
+    "input_term_count": 47,
+    "output_distinct_geometry_count": 39,
+    "all_source_terms_accounted": true,
+    "exact_equal_to_reconstructed_input": true,
+    "arithmetic_tree_cost_input": 285,
+    "arithmetic_tree_cost_output": 185,
+    "cost_definition": "Sum of SymPy scalar count_ops plus one multiplication per geometry term and additions between terms; does not count hidden geometric-object evaluation or shared intermediates.",
+    "geometry_canonicalization": "Only identical existing geometry strings are collected; no guessed tensor/band symmetries are imposed.",
+    "compact_group": {
+      "source_indices": [
+        479,
+        480,
+        482,
+        623,
+        624,
+        626
+      ],
+      "expression": "diD*(G0 - 3*G1 + G2)/(36*D)",
+      "symbol_map": {
+        "G0": "Im[\ud835\udcaf^{\u03bd\u03b3}_{h,jk}]",
+        "G1": "T^{\u03bd\u03b3}_{hjk}",
+        "G2": "\u2202_h\u03a9^{\u03bd\u03b3}_{jk}"
+      },
+      "readable": "(partial_i D)/(36 D) [partial_h Omega^{nu gamma}_{jk} + Im Torsion^{nu gamma}_{h,jk} - 3 T^{nu gamma}_{hjk}]",
+      "exact_equal": true
+    },
+    "trace_to_named_calibration": {
+      "status": "CONSTRUCTED_DEFINITION_CALIBRATION",
+      "source_selected_column": 10,
+      "source_weight_after_gap_cancellation": "-1/24",
+      "named_output": "partial_h partial_k Omega^{a b}_{i j}",
+      "raw_product_rule_terms": 18,
+      "cyclically_collected_trace_terms": 18,
+      "named_objects": 1,
+      "exact_normal_form_equal": true,
+      "common_phase": "i",
+      "raw_normal_form": [
+        {
+          "coefficient": -1,
+          "trace_word": [
+            [
+              "a",
+              [
+                "h",
+                "i"
+              ]
+            ],
+            [
+              "b",
+              []
+            ],
+            [
+              "b",
+              [
+                "j",
+                "k"
+              ]
+            ]
+          ]
+        },
+        {
+          "coefficient": 1,
+          "trace_word": [
+            [
+              "a",
+              [
+                "h",
+                "i"
+              ]
+            ],
+            [
+              "b",
+              [
+                "j"
+              ]
+            ],
+            [
+              "b",
+              [
+                "k"
+              ]
+            ]
+          ]
+        },
+        {
+          "coefficient": 1,
+          "trace_word": [
+            [
+              "a",
+              [
+                "h",
+                "i"
+              ]
+            ],
+            [
+              "b",
+              [
+                "j",
+                "k"
+              ]
+            ],
+            [
+              "b",
+              []
+            ]
+          ]
+        },
+        {
+          "coefficient": -1,
+          "trace_word": [
+            [
+              "a",
+              [
+                "h",
+                "i"
+              ]
+            ],
+            [
+              "b",
+              [
+                "k"
+              ]
+            ],
+            [
+              "b",
+              [
+                "j"
+              ]
+            ]
+          ]
+        },
+        {
+          "coefficient": -1,
+          "trace_word": [
+            [
+              "a",
+              [
+                "h",
+                "i",
+                "k"
+              ]
+            ],
+            [
+              "b",
+              []
+            ],
+            [
+              "b",
+              [
+                "j"
+              ]
+            ]
+          ]
+        },
+        {
+          "coefficient": 1,
+          "trace_word": [
+            [
+              "a",
+              [
+                "h",
+                "i",
+                "k"
+              ]
+            ],
+            [
+              "b",
+              [
+                "j"
+              ]
+            ],
+            [
+              "b",
+              []
+            ]
+          ]
+        },
+        {
+          "coefficient": -1,
+          "trace_word": [
+            [
+              "a",
+              [
+                "i"
+              ]
+            ],
+            [
+              "b",
+              []
+            ],
+            [
+              "b",
+              [
+                "h",
+                "j",
+                "k"
+              ]
+            ]
+          ]
+        },
+        {
+          "coefficient": -1,
+          "trace_word": [
+            [
+              "a",
+              [
+                "i"
+              ]
+            ],
+            [
+              "b",
+              [
+                "h"
+              ]
+            ],
+            [
+              "b",
+              [
+                "j",
+                "k"
+              ]
+            ]
+          ]
+        },
+        {
+          "coefficient": 1,
+          "trace_word": [
+            [
+              "a",
+              [
+                "i"
+              ]
+            ],
+            [
+              "b",
+              [
+                "h",
+                "j"
+              ]
+            ],
+            [
+              "b",
+              [
+                "k"
+              ]
+            ]
+          ]
+        },
+        {
+          "coefficient": 1,
+          "trace_word": [
+            [
+              "a",
+              [
+                "i"
+              ]
+            ],
+            [
+              "b",
+              [
+                "h",
+                "j",
+                "k"
+              ]
+            ],
+            [
+              "b",
+              []
+            ]
+          ]
+        },
+        {
+          "coefficient": -1,
+          "trace_word": [
+            [
+              "a",
+              [
+                "i"
+              ]
+            ],
+            [
+              "b",
+              [
+                "h",
+                "k"
+              ]
+            ],
+            [
+              "b",
+              [
+                "j"
+              ]
+            ]
+          ]
+        },
+        {
+          "coefficient": 1,
+          "trace_word": [
+            [
+              "a",
+              [
+                "i"
+              ]
+            ],
+            [
+              "b",
+              [
+                "j"
+              ]
+            ],
+            [
+              "b",
+              [
+                "h",
+                "k"
+              ]
+            ]
+          ]
+        },
+        {
+          "coefficient": 1,
+          "trace_word": [
+            [
+              "a",
+              [
+                "i"
+              ]
+            ],
+            [
+              "b",
+              [
+                "j",
+                "k"
+              ]
+            ],
+            [
+              "b",
+              [
+                "h"
+              ]
+            ]
+          ]
+        },
+        {
+          "coefficient": -1,
+          "trace_word": [
+            [
+              "a",
+              [
+                "i"
+              ]
+            ],
+            [
+              "b",
+              [
+                "k"
+              ]
+            ],
+            [
+              "b",
+              [
+                "h",
+                "j"
+              ]
+            ]
+          ]
+        },
+        {
+          "coefficient": -1,
+          "trace_word": [
+            [
+              "a",
+              [
+                "i",
+                "k"
+              ]
+            ],
+            [
+              "b",
+              []
+            ],
+            [
+              "b",
+              [
+                "h",
+                "j"
+              ]
+            ]
+          ]
+        },
+        {
+          "coefficient": -1,
+          "trace_word": [
+            [
+              "a",
+              [
+                "i",
+                "k"
+              ]
+            ],
+            [
+              "b",
+              [
+                "h"
+              ]
+            ],
+            [
+              "b",
+              [
+                "j"
+              ]
+            ]
+          ]
+        },
+        {
+          "coefficient": 1,
+          "trace_word": [
+            [
+              "a",
+              [
+                "i",
+                "k"
+              ]
+            ],
+            [
+              "b",
+              [
+                "h",
+                "j"
+              ]
+            ],
+            [
+              "b",
+              []
+            ]
+          ]
+        },
+        {
+          "coefficient": 1,
+          "trace_word": [
+            [
+              "a",
+              [
+                "i",
+                "k"
+              ]
+            ],
+            [
+              "b",
+              [
+                "j"
+              ]
+            ],
+            [
+              "b",
+              [
+                "h"
+              ]
+            ]
+          ]
+        }
+      ],
+      "limitation": "Built by expanding a supplied named-object definition; not recovery from the full Kubo expression."
+    },
+    "groups": [
+      {
+        "geometry": "\u2202_h\u2202_k\u03a9^{\u03bd\u03b3}_{ij}",
+        "source_indices": [
+          10
+        ],
+        "input_count": 1,
+        "energy_coefficient_raw": "-1/24",
+        "energy_coefficient_compact": "-1/24",
+        "energy_coefficient_latex": "- \\frac{1}{24}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "g^\u03bd_{hi} \u03a9^{\u03bd\u03b3}_{jk}",
+        "source_indices": [
+          16
+        ],
+        "input_count": 1,
+        "energy_coefficient_raw": "-1/12",
+        "energy_coefficient_compact": "-1/12",
+        "energy_coefficient_latex": "- \\frac{1}{12}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "g^\u03bd_{hk} \u03a9^{\u03bd\u03b3}_{ij}",
+        "source_indices": [
+          17
+        ],
+        "input_count": 1,
+        "energy_coefficient_raw": "-1/12",
+        "energy_coefficient_compact": "-1/12",
+        "energy_coefficient_latex": "- \\frac{1}{12}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "\u03a9^\u03bd_{hi} g^{\u03bd\u03b3}_{jk}",
+        "source_indices": [
+          21
+        ],
+        "input_count": 1,
+        "energy_coefficient_raw": "-1/12",
+        "energy_coefficient_compact": "-1/12",
+        "energy_coefficient_latex": "- \\frac{1}{12}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "g^\u03b3_{hi} \u03a9^{\u03bd\u03b3}_{jk}",
+        "source_indices": [
+          26
+        ],
+        "input_count": 1,
+        "energy_coefficient_raw": "-1/4",
+        "energy_coefficient_compact": "-1/4",
+        "energy_coefficient_latex": "- \\frac{1}{4}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "\u03a9^\u03b3_{hi} g^{\u03bd\u03b3}_{jk}",
+        "source_indices": [
+          28
+        ],
+        "input_count": 1,
+        "energy_coefficient_raw": "1/12",
+        "energy_coefficient_compact": "1/12",
+        "energy_coefficient_latex": "\\frac{1}{12}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "Im[Tr[\u2202_h e^{\u03b3\u03bd}_i \u2202_k e^{\u03bd\u03b3}_j]]",
+        "source_indices": [
+          40
+        ],
+        "input_count": 1,
+        "energy_coefficient_raw": "1/6",
+        "energy_coefficient_compact": "1/6",
+        "energy_coefficient_latex": "\\frac{1}{6}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\u2202_hTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]",
+        "source_indices": [
+          53
+        ],
+        "input_count": 1,
+        "energy_coefficient_raw": "1/6",
+        "energy_coefficient_compact": "1/6",
+        "energy_coefficient_latex": "\\frac{1}{6}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\u2202_iTr[e^{\u03bd\u03b3}_j e^{\u03b3\u03c3}_h e^{\u03c3\u03bd}_k]]",
+        "source_indices": [
+          57
+        ],
+        "input_count": 1,
+        "energy_coefficient_raw": "-1/6",
+        "energy_coefficient_compact": "-1/6",
+        "energy_coefficient_latex": "- \\frac{1}{6}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_h \u2202_j e^{\u03c3\u03bd}_k]]",
+        "source_indices": [
+          71
+        ],
+        "input_count": 1,
+        "energy_coefficient_raw": "-1/6",
+        "energy_coefficient_compact": "-1/6",
+        "energy_coefficient_latex": "- \\frac{1}{6}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03b3}_i \u2202_k e^{\u03b3\u03bd}_j]]",
+        "source_indices": [
+          79
+        ],
+        "input_count": 1,
+        "energy_coefficient_raw": "1/6",
+        "energy_coefficient_compact": "1/6",
+        "energy_coefficient_latex": "\\frac{1}{6}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03b3}_k \u2202_i e^{\u03b3\u03bd}_j]]",
+        "source_indices": [
+          81
+        ],
+        "input_count": 1,
+        "energy_coefficient_raw": "1/6",
+        "energy_coefficient_compact": "1/6",
+        "energy_coefficient_latex": "\\frac{1}{6}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_h e^{\u03c3\u03c4}_j e^{\u03c4\u03bd}_k]]",
+        "source_indices": [
+          116
+        ],
+        "input_count": 1,
+        "energy_coefficient_raw": "-1/6",
+        "energy_coefficient_compact": "-1/6",
+        "energy_coefficient_latex": "- \\frac{1}{6}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "g^{\u03bd\u03b3}_{hi} \u03a9^{\u03bd\u03bc}_{jk}",
+        "source_indices": [
+          216
+        ],
+        "input_count": 1,
+        "energy_coefficient_raw": "-(E_mu - E_nu)/(12*(E_gamma - E_nu))",
+        "energy_coefficient_compact": "-(E_mu - E_nu)/(12*D)",
+        "energy_coefficient_latex": "- \\frac{E_{\\mu} - E_{\\nu}}{12 D}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "g^{\u03bd\u03b3}_{hi} \u03a9^{\u03b3\u03bc}_{jk}",
+        "source_indices": [
+          219
+        ],
+        "input_count": 1,
+        "energy_coefficient_raw": "-(E_mu - E_nu)/(12*(E_gamma - E_nu))",
+        "energy_coefficient_compact": "-(E_mu - E_nu)/(12*D)",
+        "energy_coefficient_latex": "- \\frac{E_{\\mu} - E_{\\nu}}{12 D}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "\u03a9^{\u03bd\u03b3}_{hi} g^{\u03bd\u03bc}_{jk}",
+        "source_indices": [
+          221
+        ],
+        "input_count": 1,
+        "energy_coefficient_raw": "(E_mu - E_nu)/(4*(E_gamma - E_nu))",
+        "energy_coefficient_compact": "(E_mu - E_nu)/(4*D)",
+        "energy_coefficient_latex": "\\frac{E_{\\mu} - E_{\\nu}}{4 D}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "\u03a9^{\u03bd\u03b3}_{hi} g^{\u03b3\u03bc}_{jk}",
+        "source_indices": [
+          224
+        ],
+        "input_count": 1,
+        "energy_coefficient_raw": "-(E_mu - E_nu)/(4*(E_gamma - E_nu))",
+        "energy_coefficient_compact": "-(E_mu - E_nu)/(4*D)",
+        "energy_coefficient_latex": "- \\frac{E_{\\mu} - E_{\\nu}}{4 D}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "Re[\u2202_hTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_j e^{\u03bc\u03bd}_k]]",
+        "source_indices": [
+          253
+        ],
+        "input_count": 1,
+        "energy_coefficient_raw": "-(E_mu - E_nu)/(3*(E_gamma - E_nu))",
+        "energy_coefficient_compact": "-(E_mu - E_nu)/(3*D)",
+        "energy_coefficient_latex": "- \\frac{E_{\\mu} - E_{\\nu}}{3 D}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "Re[\u2202_hTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_k e^{\u03bc\u03bd}_j]]",
+        "source_indices": [
+          255
+        ],
+        "input_count": 1,
+        "energy_coefficient_raw": "-(E_mu - E_nu)/(6*(E_gamma - E_nu))",
+        "energy_coefficient_compact": "-(E_mu - E_nu)/(6*D)",
+        "energy_coefficient_latex": "- \\frac{E_{\\mu} - E_{\\nu}}{6 D}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_h \u2202_k e^{\u03bc\u03bd}_j]]",
+        "source_indices": [
+          282
+        ],
+        "input_count": 1,
+        "energy_coefficient_raw": "-(E_mu - E_nu)/(6*(E_gamma - E_nu))",
+        "energy_coefficient_compact": "-(E_mu - E_nu)/(6*D)",
+        "energy_coefficient_latex": "- \\frac{E_{\\mu} - E_{\\nu}}{6 D}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_j \u2202_h e^{\u03bc\u03bd}_k]]",
+        "source_indices": [
+          284
+        ],
+        "input_count": 1,
+        "energy_coefficient_raw": "(E_mu - E_nu)/(6*(E_gamma - E_nu))",
+        "energy_coefficient_compact": "(E_mu - E_nu)/(6*D)",
+        "energy_coefficient_latex": "\\frac{E_{\\mu} - E_{\\nu}}{6 D}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "Re[Tr[e^{\u03bd\u03bc}_h e^{\u03bc\u03b3}_i \u2202_k e^{\u03b3\u03bd}_j]]",
+        "source_indices": [
+          288
+        ],
+        "input_count": 1,
+        "energy_coefficient_raw": "-(E_mu - E_nu)/(3*(E_gamma - E_nu))",
+        "energy_coefficient_compact": "-(E_mu - E_nu)/(3*D)",
+        "energy_coefficient_latex": "- \\frac{E_{\\mu} - E_{\\nu}}{3 D}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "Re[Tr[e^{\u03bd\u03bc}_i e^{\u03bc\u03b3}_h \u2202_k e^{\u03b3\u03bd}_j]]",
+        "source_indices": [
+          294
+        ],
+        "input_count": 1,
+        "energy_coefficient_raw": "-(E_mu - E_nu)/(6*(E_gamma - E_nu))",
+        "energy_coefficient_compact": "-(E_mu - E_nu)/(6*D)",
+        "energy_coefficient_latex": "- \\frac{E_{\\mu} - E_{\\nu}}{6 D}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_h e^{\u03bc\u03c3}_j e^{\u03c3\u03bd}_k]]",
+        "source_indices": [
+          400
+        ],
+        "input_count": 1,
+        "energy_coefficient_raw": "(E_mu - E_nu)/(3*(E_gamma - E_nu))",
+        "energy_coefficient_compact": "(E_mu - E_nu)/(3*D)",
+        "energy_coefficient_latex": "\\frac{E_{\\mu} - E_{\\nu}}{3 D}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_j e^{\u03bc\u03c3}_h e^{\u03c3\u03bd}_k]]",
+        "source_indices": [
+          402
+        ],
+        "input_count": 1,
+        "energy_coefficient_raw": "(E_mu - E_nu)/(6*(E_gamma - E_nu))",
+        "energy_coefficient_compact": "(E_mu - E_nu)/(6*D)",
+        "energy_coefficient_latex": "\\frac{E_{\\mu} - E_{\\nu}}{6 D}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_h e^{\u03c3\u03bc}_j e^{\u03bc\u03bd}_k]]",
+        "source_indices": [
+          406
+        ],
+        "input_count": 1,
+        "energy_coefficient_raw": "-(E_mu - E_nu)/(3*(E_gamma - E_nu))",
+        "energy_coefficient_compact": "-(E_mu - E_nu)/(3*D)",
+        "energy_coefficient_latex": "- \\frac{E_{\\mu} - E_{\\nu}}{3 D}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_h e^{\u03c3\u03bc}_k e^{\u03bc\u03bd}_j]]",
+        "source_indices": [
+          408
+        ],
+        "input_count": 1,
+        "energy_coefficient_raw": "-(E_mu - E_nu)/(6*(E_gamma - E_nu))",
+        "energy_coefficient_compact": "-(E_mu - E_nu)/(6*D)",
+        "energy_coefficient_latex": "- \\frac{E_{\\mu} - E_{\\nu}}{6 D}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "\u2202_k\u03a9^{\u03bd\u03b3}_{ij}",
+        "source_indices": [
+          457,
+          601
+        ],
+        "input_count": 2,
+        "energy_coefficient_raw": "-v_gamma_h/(24*(E_gamma - E_nu)) + v_nu_h/(24*(E_gamma - E_nu))",
+        "energy_coefficient_compact": "-dhD/(24*D)",
+        "energy_coefficient_latex": "- \\frac{dhD}{24 D}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]",
+        "source_indices": [
+          467,
+          611
+        ],
+        "input_count": 2,
+        "energy_coefficient_raw": "v_gamma_h/(6*(E_gamma - E_nu)) + v_nu_h/(6*(E_gamma - E_nu))",
+        "energy_coefficient_compact": "(dhD + 2*v_nu_h)/(6*D)",
+        "energy_coefficient_latex": "\\frac{dhD + 2 v_{\\nu h}}{6 D}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "\u2202_h\u03a9^{\u03bd\u03b3}_{jk}",
+        "source_indices": [
+          479,
+          623
+        ],
+        "input_count": 2,
+        "energy_coefficient_raw": "v_gamma_i/(36*(E_gamma - E_nu)) - v_nu_i/(36*(E_gamma - E_nu))",
+        "energy_coefficient_compact": "diD/(36*D)",
+        "energy_coefficient_latex": "\\frac{diD}{36 D}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "T^{\u03bd\u03b3}_{hjk}",
+        "source_indices": [
+          480,
+          624
+        ],
+        "input_count": 2,
+        "energy_coefficient_raw": "-v_gamma_i/(12*(E_gamma - E_nu)) + v_nu_i/(12*(E_gamma - E_nu))",
+        "energy_coefficient_compact": "-diD/(12*D)",
+        "energy_coefficient_latex": "- \\frac{diD}{12 D}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "Im[\ud835\udcaf^{\u03bd\u03b3}_{h,jk}]",
+        "source_indices": [
+          482,
+          626
+        ],
+        "input_count": 2,
+        "energy_coefficient_raw": "v_gamma_i/(36*(E_gamma - E_nu)) - v_nu_i/(36*(E_gamma - E_nu))",
+        "energy_coefficient_compact": "diD/(36*D)",
+        "energy_coefficient_latex": "\\frac{diD}{36 D}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_j e^{\u03b3\u03c3}_h e^{\u03c3\u03bd}_k]]",
+        "source_indices": [
+          491,
+          635
+        ],
+        "input_count": 2,
+        "energy_coefficient_raw": "-v_gamma_i/(12*(E_gamma - E_nu)) - v_nu_i/(12*(E_gamma - E_nu))",
+        "energy_coefficient_compact": "-(diD + 2*v_nu_i)/(12*D)",
+        "energy_coefficient_latex": "- \\frac{diD + 2 v_{\\nu i}}{12 D}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_j e^{\u03bc\u03bd}_k]]",
+        "source_indices": [
+          517
+        ],
+        "input_count": 1,
+        "energy_coefficient_raw": "-v_mu_h/(6*(E_gamma - E_nu))",
+        "energy_coefficient_compact": "-v_mu_h/(6*D)",
+        "energy_coefficient_latex": "- \\frac{v_{\\mu h}}{6 D}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_k e^{\u03bc\u03bd}_j]]",
+        "source_indices": [
+          519
+        ],
+        "input_count": 1,
+        "energy_coefficient_raw": "-v_mu_h/(6*(E_gamma - E_nu))",
+        "energy_coefficient_compact": "-v_mu_h/(6*D)",
+        "energy_coefficient_latex": "- \\frac{v_{\\mu h}}{6 D}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "Re[Tr[e^{\u03bd\u03b3}_j e^{\u03b3\u03bc}_h e^{\u03bc\u03bd}_k]]",
+        "source_indices": [
+          572
+        ],
+        "input_count": 1,
+        "energy_coefficient_raw": "v_mu_i/(6*(E_gamma - E_nu))",
+        "energy_coefficient_compact": "v_mu_i/(6*D)",
+        "energy_coefficient_latex": "\\frac{v_{\\mu i}}{6 D}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "Im[\ud835\udcaf^{\u03bd\u03b3}_{i,jk}]",
+        "source_indices": [
+          603
+        ],
+        "input_count": 1,
+        "energy_coefficient_raw": "-v_nu_h/(6*(E_gamma - E_nu))",
+        "energy_coefficient_compact": "-v_nu_h/(6*D)",
+        "energy_coefficient_latex": "- \\frac{v_{\\nu h}}{6 D}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "\u03a9^{\u03bd\u03b3}_{jk}",
+        "source_indices": [
+          642,
+          651
+        ],
+        "input_count": 2,
+        "energy_coefficient_raw": "dhiE_gamma/(24*(E_gamma - E_nu)) - dhiE_nu/(24*(E_gamma - E_nu))",
+        "energy_coefficient_compact": "dhiD/(24*D)",
+        "energy_coefficient_latex": "\\frac{dhiD}{24 D}",
+        "exact_residual": "0",
+        "exact_equal": true
+      },
+      {
+        "geometry": "\u03a9^{\u03bd\u03b3}_{ij}",
+        "source_indices": [
+          645,
+          654
+        ],
+        "input_count": 2,
+        "energy_coefficient_raw": "-dhkE_gamma/(12*(E_gamma - E_nu)) + dhkE_nu/(12*(E_gamma - E_nu))",
+        "energy_coefficient_compact": "-dhkD/(12*D)",
+        "energy_coefficient_latex": "- \\frac{dhkD}{12 D}",
+        "exact_residual": "0",
+        "exact_equal": true
+      }
+    ],
+    "original_terms": [
+      {
+        "source_index": 10,
+        "source_fraction": "-1/24",
+        "energy_block": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+        "geometry": "\u2202_h\u2202_k\u03a9^{\u03bd\u03b3}_{ij}",
+        "scalar": "-1/24"
+      },
+      {
+        "source_index": 16,
+        "source_fraction": "-1/12",
+        "energy_block": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+        "geometry": "g^\u03bd_{hi} \u03a9^{\u03bd\u03b3}_{jk}",
+        "scalar": "-1/12"
+      },
+      {
+        "source_index": 17,
+        "source_fraction": "-1/12",
+        "energy_block": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+        "geometry": "g^\u03bd_{hk} \u03a9^{\u03bd\u03b3}_{ij}",
+        "scalar": "-1/12"
+      },
+      {
+        "source_index": 21,
+        "source_fraction": "-1/12",
+        "energy_block": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+        "geometry": "\u03a9^\u03bd_{hi} g^{\u03bd\u03b3}_{jk}",
+        "scalar": "-1/12"
+      },
+      {
+        "source_index": 26,
+        "source_fraction": "-1/4",
+        "energy_block": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+        "geometry": "g^\u03b3_{hi} \u03a9^{\u03bd\u03b3}_{jk}",
+        "scalar": "-1/4"
+      },
+      {
+        "source_index": 28,
+        "source_fraction": "1/12",
+        "energy_block": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+        "geometry": "\u03a9^\u03b3_{hi} g^{\u03bd\u03b3}_{jk}",
+        "scalar": "1/12"
+      },
+      {
+        "source_index": 40,
+        "source_fraction": "1/6",
+        "energy_block": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+        "geometry": "Im[Tr[\u2202_h e^{\u03b3\u03bd}_i \u2202_k e^{\u03bd\u03b3}_j]]",
+        "scalar": "1/6"
+      },
+      {
+        "source_index": 53,
+        "source_fraction": "1/6",
+        "energy_block": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+        "geometry": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\u2202_hTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]",
+        "scalar": "1/6"
+      },
+      {
+        "source_index": 57,
+        "source_fraction": "-1/6",
+        "energy_block": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+        "geometry": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[\u2202_iTr[e^{\u03bd\u03b3}_j e^{\u03b3\u03c3}_h e^{\u03c3\u03bd}_k]]",
+        "scalar": "-1/6"
+      },
+      {
+        "source_index": 71,
+        "source_fraction": "-1/6",
+        "energy_block": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+        "geometry": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_h \u2202_j e^{\u03c3\u03bd}_k]]",
+        "scalar": "-1/6"
+      },
+      {
+        "source_index": 79,
+        "source_fraction": "1/6",
+        "energy_block": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+        "geometry": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03b3}_i \u2202_k e^{\u03b3\u03bd}_j]]",
+        "scalar": "1/6"
+      },
+      {
+        "source_index": 81,
+        "source_fraction": "1/6",
+        "energy_block": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+        "geometry": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03c3}_h e^{\u03c3\u03b3}_k \u2202_i e^{\u03b3\u03bd}_j]]",
+        "scalar": "1/6"
+      },
+      {
+        "source_index": 116,
+        "source_fraction": "-1/6",
+        "energy_block": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+        "geometry": "\u03a3_{\u03c3,\u03c4\u2209{\u03bd,\u03b3}} Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_h e^{\u03c3\u03c4}_j e^{\u03c4\u03bd}_k]]",
+        "scalar": "-1/6"
+      },
+      {
+        "source_index": 216,
+        "source_fraction": "-1/12",
+        "energy_block": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)",
+        "geometry": "g^{\u03bd\u03b3}_{hi} \u03a9^{\u03bd\u03bc}_{jk}",
+        "scalar": "-(E_mu - E_nu)/(12*(E_gamma - E_nu))"
+      },
+      {
+        "source_index": 219,
+        "source_fraction": "-1/12",
+        "energy_block": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)",
+        "geometry": "g^{\u03bd\u03b3}_{hi} \u03a9^{\u03b3\u03bc}_{jk}",
+        "scalar": "-(E_mu - E_nu)/(12*(E_gamma - E_nu))"
+      },
+      {
+        "source_index": 221,
+        "source_fraction": "1/4",
+        "energy_block": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)",
+        "geometry": "\u03a9^{\u03bd\u03b3}_{hi} g^{\u03bd\u03bc}_{jk}",
+        "scalar": "(E_mu - E_nu)/(4*(E_gamma - E_nu))"
+      },
+      {
+        "source_index": 224,
+        "source_fraction": "-1/4",
+        "energy_block": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)",
+        "geometry": "\u03a9^{\u03bd\u03b3}_{hi} g^{\u03b3\u03bc}_{jk}",
+        "scalar": "-(E_mu - E_nu)/(4*(E_gamma - E_nu))"
+      },
+      {
+        "source_index": 253,
+        "source_fraction": "-1/3",
+        "energy_block": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)",
+        "geometry": "Re[\u2202_hTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_j e^{\u03bc\u03bd}_k]]",
+        "scalar": "-(E_mu - E_nu)/(3*(E_gamma - E_nu))"
+      },
+      {
+        "source_index": 255,
+        "source_fraction": "-1/6",
+        "energy_block": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)",
+        "geometry": "Re[\u2202_hTr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_k e^{\u03bc\u03bd}_j]]",
+        "scalar": "-(E_mu - E_nu)/(6*(E_gamma - E_nu))"
+      },
+      {
+        "source_index": 282,
+        "source_fraction": "-1/6",
+        "energy_block": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)",
+        "geometry": "Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_h \u2202_k e^{\u03bc\u03bd}_j]]",
+        "scalar": "-(E_mu - E_nu)/(6*(E_gamma - E_nu))"
+      },
+      {
+        "source_index": 284,
+        "source_fraction": "1/6",
+        "energy_block": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)",
+        "geometry": "Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_j \u2202_h e^{\u03bc\u03bd}_k]]",
+        "scalar": "(E_mu - E_nu)/(6*(E_gamma - E_nu))"
+      },
+      {
+        "source_index": 288,
+        "source_fraction": "-1/3",
+        "energy_block": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)",
+        "geometry": "Re[Tr[e^{\u03bd\u03bc}_h e^{\u03bc\u03b3}_i \u2202_k e^{\u03b3\u03bd}_j]]",
+        "scalar": "-(E_mu - E_nu)/(3*(E_gamma - E_nu))"
+      },
+      {
+        "source_index": 294,
+        "source_fraction": "-1/6",
+        "energy_block": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)",
+        "geometry": "Re[Tr[e^{\u03bd\u03bc}_i e^{\u03bc\u03b3}_h \u2202_k e^{\u03b3\u03bd}_j]]",
+        "scalar": "-(E_mu - E_nu)/(6*(E_gamma - E_nu))"
+      },
+      {
+        "source_index": 400,
+        "source_fraction": "1/3",
+        "energy_block": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)",
+        "geometry": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_h e^{\u03bc\u03c3}_j e^{\u03c3\u03bd}_k]]",
+        "scalar": "(E_mu - E_nu)/(3*(E_gamma - E_nu))"
+      },
+      {
+        "source_index": 402,
+        "source_fraction": "1/6",
+        "energy_block": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)",
+        "geometry": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_j e^{\u03bc\u03c3}_h e^{\u03c3\u03bd}_k]]",
+        "scalar": "(E_mu - E_nu)/(6*(E_gamma - E_nu))"
+      },
+      {
+        "source_index": 406,
+        "source_fraction": "-1/3",
+        "energy_block": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)",
+        "geometry": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_h e^{\u03c3\u03bc}_j e^{\u03bc\u03bd}_k]]",
+        "scalar": "-(E_mu - E_nu)/(3*(E_gamma - E_nu))"
+      },
+      {
+        "source_index": 408,
+        "source_fraction": "-1/6",
+        "energy_block": "(\u03b5^\u03b3 \u2212 \u03b5^\u03bd) (\u03b5^\u03bc \u2212 \u03b5^\u03bd)",
+        "geometry": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3,\u03bc}} Im[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_h e^{\u03c3\u03bc}_k e^{\u03bc\u03bd}_j]]",
+        "scalar": "-(E_mu - E_nu)/(6*(E_gamma - E_nu))"
+      },
+      {
+        "source_index": 457,
+        "source_fraction": "-1/24",
+        "energy_block": "v^\u03b3_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+        "geometry": "\u2202_k\u03a9^{\u03bd\u03b3}_{ij}",
+        "scalar": "-v_gamma_h/(24*(E_gamma - E_nu))"
+      },
+      {
+        "source_index": 467,
+        "source_fraction": "1/6",
+        "energy_block": "v^\u03b3_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+        "geometry": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]",
+        "scalar": "v_gamma_h/(6*(E_gamma - E_nu))"
+      },
+      {
+        "source_index": 479,
+        "source_fraction": "1/36",
+        "energy_block": "v^\u03b3_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+        "geometry": "\u2202_h\u03a9^{\u03bd\u03b3}_{jk}",
+        "scalar": "v_gamma_i/(36*(E_gamma - E_nu))"
+      },
+      {
+        "source_index": 480,
+        "source_fraction": "-1/12",
+        "energy_block": "v^\u03b3_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+        "geometry": "T^{\u03bd\u03b3}_{hjk}",
+        "scalar": "-v_gamma_i/(12*(E_gamma - E_nu))"
+      },
+      {
+        "source_index": 482,
+        "source_fraction": "1/36",
+        "energy_block": "v^\u03b3_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+        "geometry": "Im[\ud835\udcaf^{\u03bd\u03b3}_{h,jk}]",
+        "scalar": "v_gamma_i/(36*(E_gamma - E_nu))"
+      },
+      {
+        "source_index": 491,
+        "source_fraction": "-1/12",
+        "energy_block": "v^\u03b3_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+        "geometry": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_j e^{\u03b3\u03c3}_h e^{\u03c3\u03bd}_k]]",
+        "scalar": "-v_gamma_i/(12*(E_gamma - E_nu))"
+      },
+      {
+        "source_index": 517,
+        "source_fraction": "-1/6",
+        "energy_block": "v^\u03bc_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+        "geometry": "Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_j e^{\u03bc\u03bd}_k]]",
+        "scalar": "-v_mu_h/(6*(E_gamma - E_nu))"
+      },
+      {
+        "source_index": 519,
+        "source_fraction": "-1/6",
+        "energy_block": "v^\u03bc_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+        "geometry": "Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03bc}_k e^{\u03bc\u03bd}_j]]",
+        "scalar": "-v_mu_h/(6*(E_gamma - E_nu))"
+      },
+      {
+        "source_index": 572,
+        "source_fraction": "1/6",
+        "energy_block": "v^\u03bc_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+        "geometry": "Re[Tr[e^{\u03bd\u03b3}_j e^{\u03b3\u03bc}_h e^{\u03bc\u03bd}_k]]",
+        "scalar": "v_mu_i/(6*(E_gamma - E_nu))"
+      },
+      {
+        "source_index": 601,
+        "source_fraction": "1/24",
+        "energy_block": "v^\u03bd_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+        "geometry": "\u2202_k\u03a9^{\u03bd\u03b3}_{ij}",
+        "scalar": "v_nu_h/(24*(E_gamma - E_nu))"
+      },
+      {
+        "source_index": 603,
+        "source_fraction": "-1/6",
+        "energy_block": "v^\u03bd_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+        "geometry": "Im[\ud835\udcaf^{\u03bd\u03b3}_{i,jk}]",
+        "scalar": "-v_nu_h/(6*(E_gamma - E_nu))"
+      },
+      {
+        "source_index": 611,
+        "source_fraction": "1/6",
+        "energy_block": "v^\u03bd_h (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+        "geometry": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_i e^{\u03b3\u03c3}_j e^{\u03c3\u03bd}_k]]",
+        "scalar": "v_nu_h/(6*(E_gamma - E_nu))"
+      },
+      {
+        "source_index": 623,
+        "source_fraction": "-1/36",
+        "energy_block": "v^\u03bd_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+        "geometry": "\u2202_h\u03a9^{\u03bd\u03b3}_{jk}",
+        "scalar": "-v_nu_i/(36*(E_gamma - E_nu))"
+      },
+      {
+        "source_index": 624,
+        "source_fraction": "1/12",
+        "energy_block": "v^\u03bd_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+        "geometry": "T^{\u03bd\u03b3}_{hjk}",
+        "scalar": "v_nu_i/(12*(E_gamma - E_nu))"
+      },
+      {
+        "source_index": 626,
+        "source_fraction": "-1/36",
+        "energy_block": "v^\u03bd_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+        "geometry": "Im[\ud835\udcaf^{\u03bd\u03b3}_{h,jk}]",
+        "scalar": "-v_nu_i/(36*(E_gamma - E_nu))"
+      },
+      {
+        "source_index": 635,
+        "source_fraction": "-1/12",
+        "energy_block": "v^\u03bd_i (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+        "geometry": "\u03a3_{\u03c3\u2209{\u03bd,\u03b3}} Re[Tr[e^{\u03bd\u03b3}_j e^{\u03b3\u03c3}_h e^{\u03c3\u03bd}_k]]",
+        "scalar": "-v_nu_i/(12*(E_gamma - E_nu))"
+      },
+      {
+        "source_index": 642,
+        "source_fraction": "1/24",
+        "energy_block": "\u2202_h\u2202_i\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+        "geometry": "\u03a9^{\u03bd\u03b3}_{jk}",
+        "scalar": "dhiE_gamma/(24*(E_gamma - E_nu))"
+      },
+      {
+        "source_index": 645,
+        "source_fraction": "-1/12",
+        "energy_block": "\u2202_h\u2202_k\u03b5^\u03b3 (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+        "geometry": "\u03a9^{\u03bd\u03b3}_{ij}",
+        "scalar": "-dhkE_gamma/(12*(E_gamma - E_nu))"
+      },
+      {
+        "source_index": 651,
+        "source_fraction": "-1/24",
+        "energy_block": "\u2202_h\u2202_i\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+        "geometry": "\u03a9^{\u03bd\u03b3}_{jk}",
+        "scalar": "-dhiE_nu/(24*(E_gamma - E_nu))"
+      },
+      {
+        "source_index": 654,
+        "source_fraction": "1/12",
+        "energy_block": "\u2202_h\u2202_k\u03b5^\u03bd (\u03b5^\u03b3 \u2212 \u03b5^\u03bd)",
+        "geometry": "\u03a9^{\u03bd\u03b3}_{ij}",
+        "scalar": "dhkE_nu/(12*(E_gamma - E_nu))"
+      }
+    ],
+    "limitations": [
+      "Equality is exact relative to the saved rationally reconstructed 47-term formula; its equality to microscopic Kubo theory is not newly proved here.",
+      "This collects coefficients of identical named geometry; it is not an independent/minimal invariant-basis reduction.",
+      "Unreduced trace loops remain where present in the source. No generic conversion of those loops into g, Omega, T is claimed.",
+      "The trace-to-named example is constructed from a supplied definition, not a blind learned recovery."
+    ],
+    "seconds": 0.14688210003077984
+  },
+  "nonlinear_policy": {
+    "method": "Supervised MLP scores legal Q/J contractions using exact-DP synthetic labels",
+    "training_states": 500,
+    "training_action_labels": 942,
+    "training_seed": 9271,
+    "training_max_edges": 8,
+    "updates": 150,
+    "hidden_layers": [
+      32,
+      32
+    ],
+    "input_features": 22,
+    "final_scaled_value_mse": 0.0014608836499974132,
+    "training_seconds": 0.27356729994062334,
+    "physical_csv_used_in_training": false,
+    "heldout_cases": 32,
+    "heldout_seed": 48391,
+    "heldout_edge_range": [
+      9,
+      12
+    ],
+    "learned_optimal_count": 32,
+    "pair_first_optimal_count": 11,
+    "sum_optimal_cost": 207,
+    "sum_learned_cost": 207,
+    "sum_pair_first_cost": 230,
+    "six_edge_motif": {
+      "pair_first_cost": 3,
+      "dp_cost": 2,
+      "learned_cost": 2
+    },
+    "checkpoint": "D:\\Machine Learning And Quantum Geometry\\quantum_geometry_discovery\\workflow\\work\\GEOMETRIC_SIMPLIFY\\compare-01\\nonlinear_policy\\policy.pt",
+    "teacher_cached_states": 766,
+    "limitations": [
+      "Optimality is only for factor count within the Q/J contraction grammar.",
+      "The network does not learn tensor identities, energy coefficients, or new geometric objects.",
+      "It is a small supervised policy, not a reproduction of a published transformer, contrastive model, or RL method.",
+      "Exact-DP baseline is likely sufficient for these small three-band graphs.",
+      "Derivative edges are left untouched and add a constant residual cost.",
+      "This pilot does not establish reduced training-inclusive runtime or global symbolic minimality."
+    ],
+    "elapsed_seconds": 0.3242108999984339
+  },
+  "nonlinear": {
+    "collection": {
+      "status": "EXACT_PARTIAL_GEOMETRIC_REDUCTION",
+      "source": "docs\\dc_qpair_chart\\q1_q2_reduced.csv",
+      "source_sha256": "6eae3948f4bf50647b3f4e2dc8ea6ad42ae82eb6d9e7192d0ddc30be149f1762",
+      "source_rows": 6065,
+      "source_displayed_geometry_groups": 439,
+      "output_geometry_groups": 439,
+      "fully_named_geometry_groups": 144,
+      "metric_curvature_only_groups": 68,
+      "groups_containing_ordered_triangles": 76,
+      "groups_with_residual_covariant_edges": 295,
+      "input_anchor_ratio_occurrences_across_rows": 14353,
+      "output_anchor_denominators": 0,
+      "source_factor_occurrences_across_rows": 23618,
+      "output_factors_across_distinct_source_geometries": 1081,
+      "output_factors_across_collected_geometry_groups": 1081,
+      "exact_unique_geometry_certificates": 439,
+      "exact_row_expansion_checks": 6065,
+      "exact_complete_regrouping": true,
+      "energy_blocks_collected_as_gap_derivatives": 2670,
+      "limitations": [
+        "This is the saved three-band regulated mixed q1 q2 chart, not arbitrary-band nonlinear conductivity.",
+        "Q_ij^{ab}=e_i^{ab}e_j^{ba}=g_ij^{ab}-i Omega_ij^{ab}/2 follows the saved chart convention.",
+        "J is the ordered dipole triangle and is not relabelled as the symmetric T tensor.",
+        "Residual covariant derivative edges remain explicit; no derivative commutation or integration by parts is used.",
+        "W Taylor coefficients are opaque scalar atoms; their rational/occupation expansion is not simplified here.",
+        "Exact certificates prove equivalence to the saved chart; they are not an independent derivation of the response.",
+        "The source anchor chart assumes nonzero anchor dipoles. The polynomial rewrite introduces no anchor denominators."
+      ],
+      "elapsed_seconds": 0.192297299974598
+    },
+    "optimal_contraction_search": {
+      "status": "EXACT_PARTIAL_GEOMETRIC_REDUCTION",
+      "source": "docs\\dc_qpair_chart\\q1_q2_reduced.csv",
+      "source_sha256": "6eae3948f4bf50647b3f4e2dc8ea6ad42ae82eb6d9e7192d0ddc30be149f1762",
+      "source_rows": 6065,
+      "source_displayed_geometry_groups": 439,
+      "output_geometry_groups": 439,
+      "fully_named_geometry_groups": 144,
+      "metric_curvature_only_groups": 68,
+      "groups_containing_ordered_triangles": 76,
+      "groups_with_residual_covariant_edges": 295,
+      "input_anchor_ratio_occurrences_across_rows": 14353,
+      "output_anchor_denominators": 0,
+      "source_factor_occurrences_across_rows": 23618,
+      "output_factors_across_distinct_source_geometries": 1081,
+      "output_factors_across_collected_geometry_groups": 1081,
+      "exact_unique_geometry_certificates": 439,
+      "exact_row_expansion_checks": 6065,
+      "exact_complete_regrouping": true,
+      "energy_blocks_collected_as_gap_derivatives": 2670,
+      "limitations": [
+        "This is the saved three-band regulated mixed q1 q2 chart, not arbitrary-band nonlinear conductivity.",
+        "Q_ij^{ab}=e_i^{ab}e_j^{ba}=g_ij^{ab}-i Omega_ij^{ab}/2 follows the saved chart convention.",
+        "J is the ordered dipole triangle and is not relabelled as the symmetric T tensor.",
+        "Residual covariant derivative edges remain explicit; no derivative commutation or integration by parts is used.",
+        "W Taylor coefficients are opaque scalar atoms; their rational/occupation expansion is not simplified here.",
+        "Exact certificates prove equivalence to the saved chart; they are not an independent derivation of the response.",
+        "The source anchor chart assumes nonzero anchor dipoles. The polynomial rewrite introduces no anchor denominators."
+      ],
+      "elapsed_seconds": 0.12604739994276315
+    },
+    "learned": {
+      "status": "EXACT_PARTIAL_GEOMETRIC_REDUCTION",
+      "source": "docs\\dc_qpair_chart\\q1_q2_reduced.csv",
+      "source_sha256": "6eae3948f4bf50647b3f4e2dc8ea6ad42ae82eb6d9e7192d0ddc30be149f1762",
+      "source_rows": 6065,
+      "source_displayed_geometry_groups": 439,
+      "output_geometry_groups": 439,
+      "fully_named_geometry_groups": 144,
+      "metric_curvature_only_groups": 68,
+      "groups_containing_ordered_triangles": 76,
+      "groups_with_residual_covariant_edges": 295,
+      "input_anchor_ratio_occurrences_across_rows": 14353,
+      "output_anchor_denominators": 0,
+      "source_factor_occurrences_across_rows": 23618,
+      "output_factors_across_distinct_source_geometries": 1081,
+      "output_factors_across_collected_geometry_groups": 1081,
+      "exact_unique_geometry_certificates": 439,
+      "exact_row_expansion_checks": 6065,
+      "exact_complete_regrouping": true,
+      "energy_blocks_collected_as_gap_derivatives": 2670,
+      "limitations": [
+        "This is the saved three-band regulated mixed q1 q2 chart, not arbitrary-band nonlinear conductivity.",
+        "Q_ij^{ab}=e_i^{ab}e_j^{ba}=g_ij^{ab}-i Omega_ij^{ab}/2 follows the saved chart convention.",
+        "J is the ordered dipole triangle and is not relabelled as the symmetric T tensor.",
+        "Residual covariant derivative edges remain explicit; no derivative commutation or integration by parts is used.",
+        "W Taylor coefficients are opaque scalar atoms; their rational/occupation expansion is not simplified here.",
+        "Exact certificates prove equivalence to the saved chart; they are not an independent derivation of the response.",
+        "The source anchor chart assumes nonzero anchor dipoles. The polynomial rewrite introduces no anchor denominators."
+      ],
+      "elapsed_seconds": 0.13031189993489534
+    }
+  },
+  "seconds": 3.358108500018716,
+  "interpretation": [
+    "The first stage proves the supplied Q1 matrix expression reduces exactly to three geometric objects.",
+    "The multiband stage is exact collection of the saved rationally reconstructed formula, not a fresh proof from Kubo.",
+    "The nonlinear stage uses exact graph contractions and full Fraction regrouping; derivative objects remain unresolved.",
+    "Two tiny supervised MLP policies were trained for ranking legal rewrites. This is not a replication of transformer, contrastive-learning, or reinforcement-learning papers.",
+    "All learners saw synthetic expressions only; the real responses were excluded from training but historically known.",
+    "Compare expression quality and timing with exact search; correctness alone cannot establish an ML advantage."
+  ]
+}

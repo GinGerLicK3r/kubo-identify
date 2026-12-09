@@ -1,0 +1,12 @@
+\begin{frame}{Testing a hypothesis before fitting}
+Replacing the midpoint current by the conserved current changes the order-$q^2$ term. Expanding the current predicts that the change contains only five energy factors over one power of the gap $\Delta=\varepsilon^\gamma-\varepsilon^\nu$:
+\formula{1,\quad \frac{\varepsilon^\mu-\varepsilon^\nu}{\Delta},\quad \frac{v^\gamma_a-v^\nu_a}{\Delta},\quad \frac{v^\mu_a-v^\nu_a}{\Delta},\quad \frac{\partial_a\partial_b\varepsilon^\gamma-\partial_a\partial_b\varepsilon^\nu}{\Delta}}
+with no $1/\Delta^2$ and no product of two velocities.
+\ruleline
+\head{Test}
+Keep the eigenstates fixed and treat all 120 energy derivatives (3D, $N=6$) as free inputs. Exactly the five predicted factors appear, and a model linear in them reproduces 12 random energy settings to $8\times10^{-15}$. A sixth factor above $10^{-10}$ would have stopped the run.
+\ruleline
+\head{Two routes to the same trace formula}
+The least-squares fit on a rule-generated trace library (13 traces) and a direct derivation (12 traces) agree to $2.5\times10^{-15}$.
+\note{Backup: before fitting the conserved-current correction we stated a hypothesis: only five energy factors can occur. We tested it directly by treating every energy derivative as a free input at fixed eigenstates. Exactly the five predicted factors appeared. The fitted trace formula and a direct derivation agree to machine precision.}
+\end{frame}
