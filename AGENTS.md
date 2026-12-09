@@ -1,3 +1,14 @@
+## Code-only publication correction - 2026-12-09
+
+The user clarified: GitHub is for organized project code, not copies of the
+final report or slides. Remove editorial documents from the published branch;
+retain them locally and in Overleaf. The new ignore rules exclude report,
+slide and publication-output folders. Preserve computational code, technical
+documentation, reproducibility assets and scientific state. This supersedes
+the document-export portion of the December 8 publication instructions below.
+A normal corrective commit and push to the existing deliverables branch are
+authorized. Do not upload report/slides again unless explicitly requested.
+
 ## Final-deliverable organization and publication - 2026-12-08
 
 The user explicitly requested aligning this GitHub repository with the live

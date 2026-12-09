@@ -86,8 +86,8 @@ identify the models preserved through the cache repair. Freeze records also
 reference omitted historical artifacts; their inclusion is not a claim that
 the whole training and response-cache workflow is bundled.
 
-The [midway report](../output/pdf/qgeom_midway_report_neurips_2026_10_22.pdf)
-presents the research progression and figures. Consult [live state](../workflow/state.json)
+The [research history](RESEARCH_STATUS_HISTORY.md) links the recorded results
+for this progression. Consult [live state](../workflow/state.json)
 and the [cumulative ledger](../workflow/budget_ledger.csv) before any new scientific
 work. The colleague's momentum-expansion implementation remains on its separate
 branch; our reproduction report is a separate audit, not a fifth framework stage.

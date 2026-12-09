@@ -1,61 +1,49 @@
-# Final-deliverable organization, December 8, 2026
+# Code repository organization
 
-The user requested that the GitHub code repository follow the Overleaf slides
-and final report, with side tracks in separate folders and necessary local work
-published. This is a maintenance and publication task, not a new experiment.
+The repository contains the computational projects, technical documentation,
+configurations, dependencies and frozen evidence required to inspect their
+results. The report and slides define the project scope; they are maintained
+separately in Overleaf and local document folders.
 
-## Editorial source
+## Project layout
 
-Both documents belong to the same
-[Overleaf project](https://www.overleaf.com/project/6b0c53dfff29986c18b3674a).
-The current project source and compiled report were downloaded through Overleaf
-on December 8. `final-report/main_report.tex` includes the full 47-term appendix,
-Hamiltonian/BZ and Kubo background, and expanded AI disclosure. `complete.tex`
-selects the current presentation. Older local drafts were not used as the final
-submission source. Document manifests record the exact exported bytes.
+- `deliverables/q1_two_band/` maps the two-band benchmark, sparse baseline,
+  neural tuning and symbolic distillation to their code and saved evidence.
+- `deliverables/multiband_q2/` maps the rational reconstruction and full neural
+  comparison to their code, checkpoints and evaluation arrays.
+- `side_tracks/` separates supplementary implementations into twelve topic
+  folders. Historical `scripts/` entry points preserve imports and execution
+  guards through compatibility loaders.
+- `third_party/phu_phase5/` contains the attributed dependency pinned to commit
+  `3efde62a59568d58a85e7b9e951794baebe551d2`, with exact snapshots and isolated
+  import adaptations.
+- `src/qgeom/` retains the shared scientific package and benchmark hierarchy.
 
-## Publication contents
+Frozen evidence has SHA-256 manifests. The materializer restores missing legacy
+input paths after validating all package bytes and refuses different existing
+files. Five neural drivers use installed dependencies instead of ignored
+local package directories; their import changes are recorded in
+`deliverables/provenance/portable_import_changes.json`.
 
-- `deliverables/report/` and `deliverables/slides/` contain the editorial snapshot.
-- `deliverables/q1_two_band/` and `deliverables/multiband_q2/` contain evidence and
-  code maps for the reported studies, including failed extrapolation/recovery.
-- `side_tracks/` separates supplementary experiment implementations into twelve
-  topic folders. Original `scripts/` names remain compatibility entry points;
-  their path context and execution guards are preserved.
-- `third_party/phu_phase5/` packages the necessary colleague dependency, pinned
-  to `3efde62a59568d58a85e7b9e951794baebe551d2`. Exact source snapshots and
-  isolated import adaptations are separately recorded.
-- Five main neural drivers now use installed libraries rather than prepend
-  ignored temporary dependency directories. Only those path insertions changed;
-  their original and new hashes are recorded in
-  `deliverables/provenance/portable_import_changes.json`.
+## Publication scope
 
-The established `qgeom` package hierarchy and benchmark import paths remain.
-Historical workflow records are not relocated: preserving their paths avoids
-breaking provenance, source hashes and recorded commands. Compact evidence was
-copied with SHA-256 manifests; the materializer restores legacy input paths only
-after validation and refuses different existing bytes.
+On December 9, 2026, the user clarified that GitHub is for organized project code,
+not copies of their final report or slides. The document folders and older
+standalone publication PDFs were removed from the branch's tracked files.
+Local copies remain intact. Ignore rules prevent accidental re-addition.
+Code documentation and scientific reproducibility records remain included.
 
-## Preserved state and limits
+This correction is applied to `deliverables/final-report-2026-12-08` using a
+normal removal commit. Existing Git history is not rewritten.
 
-Scientific use remains **2852.480490700791 / 3000 seconds** at publication.
-No labels, fits, training, symbolic searches or new holdouts were generated.
-Scientific acceptance, exposure histories, failed gates, STOP records, ledger
-values and original archived evidence remain unchanged by this maintenance.
-Pre-existing local state/ledger updates are included so publication reflects
-the completed December studies.
+## Validation and preservation
 
-Validation covers syntax, hashes, source/dependency preservation, compatibility
-loaders, document assets and repository links. It does not claim a fresh replay
-of every experiment. A recorded environment with pinned direct dependencies is
-included; a clean installation on every operating system was not tested.
+The integrity checker verifies code syntax, dependency/source hashes,
+compatibility mappings, evidence and navigation links. A clean Git export is
+checked independently of ignored local files. It does not rerun experiments.
 
-The full historical research workspaces, duplicate ZIP returns, temporary
-dependency installations, stale local editorial drafts, rendered page previews,
-and workspace recovery backups are not bulk-published. They remain local.
-Supplementary folders are historical studies, not a promise of turnkey replay
-of every experiment or availability of every optional external solver.
-
-The publication uses an ordinary new branch,
-`deliverables/final-report-2026-12-08`. Main and the colleague's branches are
-preserved; no history is rewritten.
+No labels, fits, training or new holdouts were generated by repository
+organization. Scientific accounting remains 2852.480490700791 / 3000 seconds.
+Scientific review states, failed checks, STOPs, exposure history and frozen
+archived bytes are preserved. The recorded direct-dependency versions are an
+environment snapshot, not a claim of historical or cross-platform equivalence.

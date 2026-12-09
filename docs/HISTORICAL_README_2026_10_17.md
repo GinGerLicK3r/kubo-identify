@@ -1,6 +1,6 @@
 # Archived pre-refactor README
 
-Historical text preserved verbatim below. Exposure/status statements describe their original task, not current authorization. Consult workflow/state.json and the current README.
+Historical narrative retained below; publication links and repository-relative links were updated for the code-only repository. Exposure/status statements describe their original task, not current authorization. Consult workflow/state.json and the current README.
 
 # Two-band Kubo-to-geometry machine learning
 
@@ -10,13 +10,13 @@ from independently calculated two-band Kubo data. The GitHub repository keeps
 its existing name, `GinGerLicK3r/kubo-identify`; the Python package is `qgeom`.
 
 The preserved sparse baseline below now has a separate, explicitly requested
-[neural coefficient-function pilot](docs/NEURAL_PILOT.md). Its network receives
+[neural coefficient-function pilot](NEURAL_PILOT.md). Its network receives
 raw Delta, Sx and Sy, and learns four coefficient functions without supplied
 inverse-gap features. The first frozen neural test errors are **2.23% and 1.73%**;
 the 1% target was not met. Post-training symbolic fitting suggests the expected
 Sx/Delta and -Sy/Delta structures but does not establish reliable coefficient
-recovery. See its [report](workflow/outbox/Q1_2B_NN001/report.md) and
-[return package](workflow/outbox/Q1_2B_NN001_return.zip).
+recovery. See its [report](../workflow/outbox/Q1_2B_NN001/report.md) and
+[return-archive index](../workflow/ARTIFACT_INDEX.json).
 
 ## Physics and learned expression
 
@@ -54,53 +54,53 @@ It is used after selection; it does not generate the Kubo labels or fix the fit.
 T001-T005 have scoped acceptance. T006 passes its prescribed numerical criteria
 and awaits scientific review. H1-H8 are all exposed; new tuning needs new tests.
 
-Read the six-page [physics supplement](output/pdf/two_band_kubo_geometry_supplement.pdf)
-for the Hamiltonian, Kubo formula, actual sparse-model architecture, frozen
-results, numerical comparisons, and exact usage commands. Its
-[build sources and provenance](docs/paper/README.md) use saved evidence only.
+Read the [two-band code and evidence guide](../deliverables/q1_two_band/README.md)
+for the implementation, sparse-model architecture, frozen results, and usage.
+The six-page physics supplement and its build sources remain local publication
+materials, outside the code repository.
 
 ## Run on this computer
 
-The subsequent [controlled spline/MultKAN comparison](docs/FUNCTION_COMPARISON.md)
+The subsequent [controlled spline/MultKAN comparison](FUNCTION_COMPARISON.md)
 learns spectral coefficient functions without supplied inverse-gap features.
 Its frozen fresh-test response errors are 0.0747% for the spline and 0.1462% for
 the validation-selected neural model. Neural coefficient recovery remains seed
-dependent. The [NN002 report](workflow/outbox/Q1_2B_NN002/report.md) preserves all
+dependent. The [NN002 report](../workflow/outbox/Q1_2B_NN002/report.md) preserves all
 results, the corrected static-test audit, and the cumulative 300-second task
 accounting. This is a separate pilot; the sparse-model supplement is unchanged.
 
-The later [matched-spectrum identifiability pilot](docs/ISOSPECTRAL_IDENTIFIABILITY.md)
+The later [matched-spectrum identifiability pilot](ISOSPECTRAL_IDENTIFIABILITY.md)
 separates the spectral inputs from eigenstate geometry. Direct coefficient
 recovery gives 0.06527% aggregate response error on four new geometry families;
 its median geometric condition number is 4.66 versus 772.8 for narrow controls.
 It returns sampled coefficient tables, not another trained neural network.
-See the [ID001 report](workflow/outbox/Q1_2B_ID001/report.md) for refinement,
+See the [ID001 report](../workflow/outbox/Q1_2B_ID001/report.md) for refinement,
 limitations, and the preserved cumulative budget.
 
-The user-supplied [Mitscherling DC benchmark](docs/MITSCHERLING_DC.md) adds a
+The user-supplied [Mitscherling DC benchmark](MITSCHERLING_DC.md) adds a
 separate homogeneous, finite-broadening longitudinal response to the same
 repository. Raw matrix Kubo labels and independent spectral/projector features
 produce a frozen four-term empirical formula. All twelve final-test blocks
 pass 1%, with 0.1088% aggregate error; grid-refinement sensitivity remains.
 The paper's final formula was not used or compared locally. The
-[example](examples/mitscherling_dc_metric/README.md) documents the reusable APIs.
+[example](../examples/mitscherling_dc_metric/README.md) documents the reusable APIs.
 
-The subsequent [spectral-projector backend intervention](docs/SPECTRAL_PROJECTOR_BACKEND.md)
+The subsequent [spectral-projector backend intervention](SPECTRAL_PROJECTOR_BACKEND.md)
 reuses those labels and replaces only the metric construction. The old D1
 coefficient collapses to floating-point zero in the forced old-support refit;
 the selected model reaches roundoff-scale validation error. Its five-term
 support includes two coefficients around 1e-13, which are retained as selected.
 This supports finite-difference compensation, without proving an exact minimal
 formula. M5/M6 are previously exposed diagnostics. The
-[T002 return](workflow/outbox/MITS_DC_T002/report.md) preserves the full results.
+[T002 return](../workflow/outbox/MITS_DC_T002/report.md) preserves the full results.
 
-The new [smooth coefficient discovery layer](docs/SMOOTH_COEFFICIENT_DISCOVERY.md)
+The new [smooth coefficient discovery layer](SMOOTH_COEFFICIENT_DISCOVERY.md)
 learns generic spectral functions from raw coordinates with cubic splines and
 whole-channel sparsity. It is the primary functional-discovery method; the
 sparse energy-library workflow remains available as a baseline. Its fixed
 T003 benchmark failed validation (335.8% aggregate relative error), so no model
 was frozen and M7/M8 remain reserved. The
-[T003 report](workflow/outbox/MITS_DC_T003/report.md) preserves the failed fits,
+[T003 report](../workflow/outbox/MITS_DC_T003/report.md) preserves the failed fits,
 passing implementation checks, and unchanged experimental settings.
 
 ```powershell
@@ -151,8 +151,8 @@ MITS_DC_T003R implements generic local-jet coefficient tomography followed by
 a smooth coefficient-table spline. Tomography passed; the fixed functional fit
 FAILED C_plus validation (1.072816570% against <1%). There is no accepted
 coefficient-function freeze. Reserved spectral targets and M7/M8 remain unexposed.
-See [the method and limits](docs/COEFFICIENT_TOMOGRAPHY.md) and
-[the complete return](workflow/outbox/MITS_DC_T003R/report.md). Preserve the
+See [the method and limits](COEFFICIENT_TOMOGRAPHY.md) and
+[the complete return](../workflow/outbox/MITS_DC_T003R/report.md). Preserve the
 failed result; no further experiment is authorized.
 
 ## Latest dependency-selection revision
@@ -161,15 +161,15 @@ MITS_DC_T003R2 automatically selected which raw energies each coefficient uses.
 Validation and the reserved spectral coefficient test passed, but frozen M7/M8
 response prediction FAILED: 57.70755% equal-block RMS and nine failing blocks.
 The two intermediate freezes are preserved; M7/M8 and the spectral-final points
-are now exposed. See [method and limits](docs/SPECTRAL_DEPENDENCY_SELECTION.md)
-and [the return](workflow/outbox/MITS_DC_T003R2/report.md). No next task is authorized.
+are now exposed. See [method and limits](SPECTRAL_DEPENDENCY_SELECTION.md)
+and [the return](../workflow/outbox/MITS_DC_T003R2/report.md). No next task is authorized.
 
 ## Latest continuous-domain revision
 
 MITS_DC_T003R3 passed continuous coefficient validation and all ten fresh
 M9/M10 response blocks: **0.205864% equal-block RMS**, **0.384592% worst block**.
 Generic LOG_POSITIVE targets were validation-selected for all three spline
-functions, with measured-support guards. See [method and limits](docs/CONTINUOUS_COEFFICIENT_FUNCTIONS.md)
-and [the return](workflow/outbox/MITS_DC_T003R3/report.md). Scientific review is
+functions, with measured-support guards. See [method and limits](CONTINUOUS_COEFFICIENT_FUNCTIONS.md)
+and [the return](../workflow/outbox/MITS_DC_T003R3/report.md). Scientific review is
 pending; M9/M10 and the continuous-final points are now exposed. No next task
 is authorized. Prior failed returns remain preserved.

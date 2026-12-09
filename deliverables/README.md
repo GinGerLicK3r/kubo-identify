@@ -1,11 +1,10 @@
-# Submission deliverables
+# Project code and reproducibility assets
 
-The code and evidence are organized around the current final report and slides.
+The folders map each computational project to its implementation and frozen
+evidence. Editorial report and presentation files are maintained separately.
 
 | Folder | Start here |
 |---|---|
-| [report](report/) | Final report source and compiled PDF |
-| [slides](slides/) | Presentation source, supporting assets and compiled PDF |
 | [q1_two_band](q1_two_band/) | Known two-band benchmark and two learning methods |
 | [multiband_q2](multiband_q2/) | 47-term rational reconstruction and full neural comparison |
 | [provenance](provenance/) | Packaging changes and final integrity record |

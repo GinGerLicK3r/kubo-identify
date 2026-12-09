@@ -1,16 +1,14 @@
-# Machine Learning Facilitates the Study of Quantum Geometry
+# Quantum geometry project code
 
-Code and frozen evidence for the CMU 10-749 final report by Wen Li and Phu Nguyen.
-The submission follows the current Overleaf report and slides: a known two-band
-Q1 benchmark, neural coefficient learning and explicit library recovery, then a
-five-band local Hall correction at order q².
+Organized computational projects by Wen Li and Phu Nguyen: a known two-band Q1
+benchmark, neural coefficient learning and explicit library recovery, then a
+five-band local Hall correction at order q². This repository contains code,
+technical documentation, configurations and frozen reproducibility assets.
 
-## Deliverables
+## Projects
 
 | Material | Contents |
 |---|---|
-| [Final report](deliverables/report/) | Current Overleaf source, style file and compiled PDF, including the full 47-term appendix |
-| [Presentation](deliverables/slides/) | Current Overleaf Beamer source, assets and compiled slides |
 | [Two-band Q1](deliverables/q1_two_band/) | Sparse baseline, neural tuning, frozen-network distillation and staged energy-library evidence |
 | [Multiband Hall q²](deliverables/multiband_q2/) | Named 47-term rational reconstruction, full geometry-aware neural comparison and independent finite-q checks |
 | [Side tracks](side_tracks/) | Twelve separate folders for supplementary studies, their code and saved outcomes |
@@ -58,7 +56,7 @@ documented in the two study folders; closed task records are retained.
 |---|---|
 | `src/qgeom/` | Shared microscopic labels, numerical geometry, learners, validation and benchmark adapters |
 | `scripts/` | Main Q1/q² experiment drivers, integrity tools and compatibility entry points |
-| `deliverables/` | Report, slides, study evidence, source maps and provenance |
+| `deliverables/` | Study evidence, code maps and provenance |
 | `side_tracks/` | Supplementary experiment implementations, separated by topic |
 | `third_party/phu_phase5/` | Attributed, pinned dependency for the multiband catalog and response code |
 | `configs/` | Original experiment configurations |
@@ -86,5 +84,5 @@ saved evaluation tables, including failed cases, alongside the report.
 
 Wen Li and Phu Nguyen's contributions and extensive AI assistance are disclosed
 in the report. Third-party source attribution is retained in the dependency
-manifest. Overleaf remains the editorial source; the repository contains the
-snapshot exported on December 8, 2026.
+manifest. Reports and presentations are maintained separately in Overleaf and
+local document folders and are excluded from this repository.

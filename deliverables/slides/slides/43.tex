@@ -1,9 +1,0 @@
-\begin{frame}{Neural networks: the output structure matters}
-\centering\vspace*{4mm}\input{figures/model-bars}\par
-{\scriptsize Test error at the reference gap (\%). \quad\textcolor{Teal}{\rule{.3cm}{.8ex} Response loss}\quad
-\textcolor{Rust}{\rule{.3cm}{.8ex} Response + pair loss}}\par\raggedright\vspace*{4mm}
-\ruleline
-\pair{\uncover<2->{\head{Building in the structure helps}The geometric sum in the output: $53.77\%\to5.45\%$. The extra pair loss made both networks worse.}}
-{\uncover<3->{\head{Low error does not certify the weights}At $5.45\%$ error, two learned weights were still off by $70.4\%$ and $38.4\%$. Errors in a weighted sum can cancel.}}
-\note{Building in the structure reduces the test error from 54 to about 5 percent. The extra loss on tilt differences made both networks worse: built-in structure helped, structure added as a penalty did not. But the main warning is on the right. Even at 5 percent error, two learned weights were off by 70 and 38 percent, because the geometric features are correlated and errors in a weighted sum can cancel. A good prediction does not mean the learned physics is right.}
-\end{frame}

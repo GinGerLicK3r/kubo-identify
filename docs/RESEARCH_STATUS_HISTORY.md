@@ -129,7 +129,7 @@ Old public paths remain deprecated compatibility imports to one authoritative im
 
 | Study | Saved outcome; no research rerun in this refactor |
 |---|---|
-| [Q1 sparse baseline](paper/README.md) | Twelve candidates, LASSO support `[0,3,7]`, OLS refit; frozen H7/H8 errors 0.0800653% / 0.100702% |
+| [Q1 sparse baseline](../deliverables/q1_two_band/README.md) | Twelve candidates, LASSO support `[0,3,7]`, OLS refit; frozen H7/H8 errors 0.0800653% / 0.100702% |
 | [NN001](NEURAL_PILOT.md) | Neural pilot failed its 1% response goal; reliable coefficient recovery not established |
 | [NN002](FUNCTION_COMPARISON.md) | Controlled spline/MultKAN comparison; neural recovery depended on seed |
 | [Identifiability](ISOSPECTRAL_IDENTIFIABILITY.md) | Matched spectra and different geometry improve tomography |
@@ -140,7 +140,7 @@ Old public paths remain deprecated compatibility imports to one authoritative im
 
 T003R3 remains **READY_FOR_REVIEW**, not scientifically accepted. All previously used final models and targets remain exposed. Reorganization creates no new scientific acceptance or test reservation. Frozen packets under `workflow/outbox/` retain original bytes, failures, source snapshots and chronology. The append-only [budget ledger](../workflow/budget_ledger.csv) and [live state](../workflow/state.json) remain authoritative.
 
-The [physics supplement](../output/pdf/two_band_kubo_geometry_supplement.pdf) documents the sparse baseline. The [archived README](HISTORICAL_README_2026_10_17.md) preserves the earlier narrative. The API/refactor return is [QGEOM_FRAMEWORK_REORG](../workflow/outbox/QGEOM_FRAMEWORK_REORG/report.md).
+The [two-band code and evidence guide](../deliverables/q1_two_band/README.md) documents the sparse baseline. The [archived README](HISTORICAL_README_2026_10_17.md) preserves the earlier narrative. The API/refactor return is [QGEOM_FRAMEWORK_REORG](../workflow/outbox/QGEOM_FRAMEWORK_REORG/report.md).
 
 The [T007R solver audit](ULRICH_NLHE_SOLVER_AUDIT.md) stopped at a failed
 synthetic recurrence check before any physical-table comparison. Its outcome is

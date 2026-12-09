@@ -119,9 +119,9 @@ def markdown_sources(audit):
     sources.update(audit.path("side_tracks").rglob("README.md"))
     for path in audit.path("deliverables").rglob("*.md"):
         relative = path.relative_to(audit.path("deliverables"))
-        if not any(part in {"evidence", "snapshot", "original"} for part in relative.parts):
+        if not any(part in {"evidence", "snapshot", "original", "report", "slides"} for part in relative.parts):
             sources.add(path)
-    for name in ("docs/DELIVERABLES.md", "docs/REPRODUCIBILITY.md", "docs/REPOSITORY_ORGANIZATION.md", "docs/FRAMEWORK_GUIDE.md"):
+    for name in ("docs/DELIVERABLES.md", "docs/DELIVERABLES_ORGANIZATION.md", "docs/REPRODUCIBILITY.md", "docs/REPOSITORY_ORGANIZATION.md", "docs/FRAMEWORK_GUIDE.md"):
         path = audit.path(name)
         if path.exists():
             sources.add(path)
@@ -206,9 +206,8 @@ def main():
     audit = Audit(args.root)
     audit.run("third_party_snapshot", lambda: check_third_party(audit))
     audit.run("side_tracks", lambda: check_side_tracks(audit))
-    for name in ("q1_two_band", "multiband_q2", "report", "slides"):
-        filename = "manifest.json" if name in {"report", "slides"} else "MANIFEST_SHA256.json"
-        relative = f"deliverables/{name}/{filename}"
+    for name in ("q1_two_band", "multiband_q2"):
+        relative = f"deliverables/{name}/MANIFEST_SHA256.json"
         audit.run(name + "_manifest", lambda relative=relative: check_manifest(audit, relative))
     audit.run("python_syntax", lambda: check_python_syntax(audit))
     audit.run("markdown_links", lambda: check_markdown_links(audit))

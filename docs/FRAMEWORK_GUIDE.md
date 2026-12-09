@@ -26,8 +26,8 @@ benchmarks are **Q1 reduced static interband**, **Mitscherling longitudinal DC**
 
 Read [the four-stage/four-observable guide](../docs/FOUR_STAGES_AND_OBSERVABLES.md)
 for the implementation map, measured improvements and remaining limitations.
-The [midway report](../output/pdf/qgeom_midway_report_neurips_2026_10_22.pdf)
-describes this progression with figures. These are four scientific benchmarks;
+The [research history](RESEARCH_STATUS_HISTORY.md) links the recorded results
+for this progression. These are four scientific benchmarks;
 the five small software demos below exercise reusable parts of the framework.
 
 The [hybrid-method comparison](../docs/HYBRID_METHODS.md) connects analytic projector
