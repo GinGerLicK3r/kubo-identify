@@ -1,9 +1,10 @@
 # Quantum geometry project code
 
-Organized computational projects by Wen Li and Phu Nguyen: a known two-band Q1
-benchmark, neural coefficient learning and explicit library recovery, then a
-five-band local Hall correction at order q². This repository contains code,
-technical documentation, configurations and frozen reproducibility assets.
+This repository collects the computational projects of Wen Li and Phu Nguyen.
+The studies begin with a known two-band Q1 benchmark, continue with neural
+coefficient learning and explicit library recovery, and extend to a five-band
+local Hall correction at order q². This repository contains code, technical
+documentation, configurations and frozen reproducibility assets.
 
 ## Projects
 
@@ -21,7 +22,7 @@ not the full integrated conductivity.
 
 ## Inspect a fresh checkout
 
-These commands check packaged bytes and syntax using the Python standard library.
+These commands verify file hashes and check Python syntax using the standard library.
 They do not train models, generate labels, or rerun historical experiments.
 
 ```sh
@@ -34,7 +35,7 @@ Models, formulas, plans, evaluation arrays and negative results are included.
 Use the materializer only when a legacy experiment reader needs the historical
 `workflow/work/` paths; it verifies hashes and refuses to replace different files.
 
-For code use, the recorded submission environment is Python 3.13.1:
+The recorded submission environment uses Python 3.13.1:
 
 ```sh
 python -m venv .venv
@@ -84,11 +85,11 @@ saved evaluation tables, including failed cases, alongside the report.
 
 ## AI disclosure
 
-ChatGPT (including Codex) and Claude (including Claude Code) were used extensively
-throughout the project to study the relevant physics and machine-learning
-methods, develop and clarify ideas, organize the project, assist with code
-implementation and debugging, and prepare figures and documentation. These tools
-also supported discussions of derivations and interpretation of numerical results.
+We used ChatGPT (including Codex) and Claude (including Claude Code) extensively
+throughout the project. They helped us study the relevant physics and
+machine-learning methods, develop and clarify ideas, and organize the project.
+We also used them to implement and debug code, prepare figures and documentation,
+and discuss derivations and the interpretation of numerical results.
 Wen Li and Phu Nguyen are responsible for verifying the calculations, checking
 the scientific claims, and explaining the submitted work.
 
