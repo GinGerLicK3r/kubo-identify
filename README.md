@@ -82,7 +82,16 @@ transfer and exact multiband symbolic recovery fail. Neither numerical agreement
 nor repository publication establishes a universal analytical identity. Read the
 saved evaluation tables, including failed cases, alongside the report.
 
-Wen Li and Phu Nguyen's contributions and extensive AI assistance are disclosed
-in the report. Third-party source attribution is retained in the dependency
-manifest. Reports and presentations are maintained separately in Overleaf and
-local document folders and are excluded from this repository.
+## AI disclosure
+
+ChatGPT (including Codex) and Claude (including Claude Code) were used extensively
+throughout the project to study the relevant physics and machine-learning
+methods, develop and clarify ideas, organize the project, assist with code
+implementation and debugging, and prepare figures and documentation. These tools
+also supported discussions of derivations and interpretation of numerical results.
+Wen Li and Phu Nguyen are responsible for verifying the calculations, checking
+the scientific claims, and explaining the submitted work.
+
+Third-party source attribution is retained in the dependency manifest. Reports
+and presentations are maintained separately in Overleaf and local document
+folders and are excluded from this repository.
