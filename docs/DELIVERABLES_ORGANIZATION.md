@@ -19,10 +19,10 @@ separately in Overleaf and local document folders.
   import adaptations.
 - `src/qgeom/` retains the shared scientific package and benchmark hierarchy.
 
-Frozen evidence has SHA-256 manifests. The materializer restores missing legacy
-input paths after validating all package bytes and refuses different existing
-files. Five neural drivers use installed dependencies instead of ignored
-local package directories; their import changes are recorded in
+Frozen evidence has SHA-256 manifests. Before restoring missing legacy inputs,
+the materializer verifies their hashes. It refuses to overwrite an existing file
+with different contents. Five neural drivers use installed dependencies instead
+of ignored local package directories; their import changes are recorded in
 `deliverables/provenance/portable_import_changes.json`.
 
 ## Publication scope
@@ -33,8 +33,14 @@ standalone publication PDFs were removed from the branch's tracked files.
 Local copies remain intact. Ignore rules prevent accidental re-addition.
 Code documentation and scientific reproducibility records remain included.
 
-This correction is applied to `deliverables/final-report-2026-12-08` using a
+The correction was applied to `deliverables/final-report-2026-12-08` using a
 normal removal commit. Existing Git history is not rewritten.
+
+On December 10, 2026, the user requested a documentation polish and branch
+organization. The organized code is now published on `main`; the previous
+deliverables branch is preserved as an archive tag. The separate
+`feature/phu-phase5` development branch remains available. See the
+[branch guide](BRANCHES.md) for the archive mapping and recovery commands.
 
 ## Validation and preservation
 

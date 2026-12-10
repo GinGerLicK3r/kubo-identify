@@ -1,8 +1,8 @@
 # Earlier colleague-branch reproduction
 
-Reproduction of the earlier phase-2 colleague submission. Its preserved six finite-q subtest failures and diagnosed interpolation-weight issue are historical evidence, separate from the final report's later phase-5 dependency.
+This folder records reproduction of the earlier phase-2 colleague submission. Its preserved six finite-q subtest failures and diagnosed interpolation-weight issue are historical evidence, separate from the final report's later phase-5 dependency.
 
-These folders separate supplementary research from the main report deliverables. Historical commands, guards and implementations are preserved; no experiment was rerun during organization. All existing holdout exposures, failures and review states still apply.
+This folder separates supplementary research from the main report deliverables. Historical commands, guards and implementations are preserved; no experiment was rerun during organization. All existing holdout exposures, failures and review states still apply.
 
 ## Code
 

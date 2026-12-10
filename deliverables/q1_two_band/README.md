@@ -41,7 +41,7 @@ C3 = -1.0005672583090317
 C4 =  0
 ```
 
-These are numerical recovery within a supplied arithmetic grammar. The known
+These represent numerical recovery within a supplied arithmetic grammar. The known
 coefficients were used for post-freeze evaluation, not neural training.
 Rounding gives the known three-term form; its numerical-geometry response error
 is higher than the unrounded fit. See
@@ -68,7 +68,7 @@ python scripts/materialize_deliverable_evidence.py
 The first checks SHA-256 hashes. The second restores absent original paths under
 `workflow/work/` and the five historical reference-loader inputs under
 `workflow/outbox/`. It checks all archive files before copying, skips identical
-existing files, and refuses an existing different file. The
+existing files, and refuses to overwrite a different existing file. The
 [manifest](MANIFEST_SHA256.json) maps every package file to its original path.
 
 [Historical dependencies](historical_dependencies/) contains the NN001 weights
@@ -84,7 +84,7 @@ Use the submission's environment instructions. `command.json`, `result.json`,
 plans, hashes, and failure logs record the actual historical execution. Local
 absolute paths in those immutable records describe the original computer.
 
-The original accounted invocations had the following form, from repository root:
+The original accounted invocations had the following form, from the repository root:
 
 ```bash
 python scripts/run_framework_checks.py --task Q1_GEOMETRY_NN_TUNE --timeout 235 tune-01 scripts/tune_geometry_network.py

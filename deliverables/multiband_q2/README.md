@@ -76,7 +76,7 @@ python scripts/materialize_deliverable_evidence.py --verify-only
 python scripts/materialize_deliverable_evidence.py
 ```
 
-These commands use only Python's standard library, execute no science, and do
+These commands use only Python's standard library, perform no scientific calculations, and do
 not modify accounting. The [manifest](MANIFEST_SHA256.json) records exact bytes,
 hashes and original paths. Materialization restores missing historical paths and
 refuses to overwrite a different existing file. Full neural arrays are included
@@ -108,5 +108,5 @@ The named-fit `block_cache` files are small fitted-block records needed to retai
 the original staged result, not omitted binary caches. Failure/status records and
 small execution logs are preserved.
 
-The earlier three-sector neural pilot and periodic diagnostic are separated in
+The earlier three-sector neural pilot and periodic diagnostic are documented separately in
 [supplementary](supplementary/README.md); neither substitutes for the main result.

@@ -202,7 +202,7 @@ retune the dictionary or thresholds after inspecting test responses.
 
 Before fitting, the simple constant-polar-angle helix limit was inspected
 analytically and recognized as related to isolated two-level dimers. That
-exposure is part of the information regime: the study is not blind to every
+exposure means the study is not blind to every
 solvable limit. General periodic textures are needed to avoid relying on
 special identities of that limit.
 

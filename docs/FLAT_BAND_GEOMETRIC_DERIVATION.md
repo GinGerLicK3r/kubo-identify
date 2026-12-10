@@ -4,7 +4,7 @@ This derivation starts from the response equation and obtains the geometric
 terms by differential identities and periodic integration by parts. It does not
 fit spectral coefficients. The invariant names are chosen from geometric
 identities, and their sufficiency for this response is established by exact
-reduction; automatic discovery of every possible invariant is not claimed.
+reduction. Automatic discovery of every possible invariant is not claimed.
 The resulting formulas were previously exposed by the bounded numerical pilot;
 this is an analytical derivation of that candidate, not a blind rediscovery.
 
@@ -274,7 +274,7 @@ the integrand is
 \]
 
 Substitution of (4) for order four and a second integration by parts produces
-(9). This provides a short auditable route from the source recurrence to E5.
+(9). This connects the source recurrence to E5.
 
 Let \(N\) be \(K_3\) times the integrand inside the bracket of (9), so that
 \(\sigma^{(5)}=-\Delta\langle N\rangle/(2D_1D_2D_3D_4D_5)\). Substituting

@@ -15,7 +15,7 @@ All four are CONVERGED_CANCELLATION_DOMINATED. This does not assert zero respons
 The unchanged T=0, Gamma=.18 raw Green-function backend and full-tensor projector
 were used. The exact N12/N20 evidence was reused. Only N32/48/64/96/128 and
 half-cell shifted N96 were newly evaluated; no model or threshold tuning occurred.
-The generic scalar diagnostic lives in `validation/bz_convergence.py`, with the
+The generic scalar diagnostic is implemented in `validation/bz_convergence.py`, with the
 bounded adapter in `benchmarks/ulrich_nlhe/bz_convergence_run.py`.
 
 Seven tests, 16 spot residuals and 178 pipeline checks passed. The

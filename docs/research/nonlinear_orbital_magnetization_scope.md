@@ -1,7 +1,7 @@
 # Finite-sample quantum orbital rectification
 
 QGEOM_BASELINE_NLOM_T001 calibrates the total orbital moment of two finite open
-embedded lattices at zero temperature, clean off resonance, under an adiabatically
+embedded lattices at zero temperature, in the clean, off-resonant regime, under an adiabatically
 continued occupied projector. It does not resume the blocked semiclassical QCNM
 construction. The source is straight-bond Peierls magnetic coupling and a uniform
 length-gauge electric drive, with charge -1 and hbar=1. Spin and atomic moments

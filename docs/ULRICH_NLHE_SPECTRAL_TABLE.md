@@ -2,7 +2,7 @@
 
 **ULRICH_NLHE_T006 v1.0: COEFFICIENT_TABLE_READY.** All 128 permitted spectra
 passed primary calibration, subset stability, rank, frozen x;yy transfer and
-response-withheld y;xx/x;yy gates. Worst withheld relative L2 error:
+response-withheld y;xx/x;yy gates. The worst withheld relative L2 error is
 2.32522767122e-12 (limit 1e-8).
 
 The full 11-coordinate table has 96 future-function training and 32 development

@@ -72,6 +72,7 @@ isolated from the canonical geometry package.
 
 See the [code guide](docs/CODE_GUIDE.md), [framework examples](docs/FRAMEWORK_GUIDE.md),
 and [organization record](docs/DELIVERABLES_ORGANIZATION.md) for further detail.
+The [branch guide](docs/BRANCHES.md) lists the maintained branches and archived stages.
 The original starter kit and workspace recovery backups are outside this Git root.
 
 ## Scope of the results

@@ -1,8 +1,8 @@
 # Xiang and QCNM source-gated studies
 
-Separate finite-frequency calibration and source/operator audits. The QCNM blocked gates remain blocked; organizing their records does not resolve or authorize the missing microscopic correspondence.
+This folder contains separate finite-frequency calibration and source/operator audits. The QCNM blocked gates remain blocked; organizing their records does not resolve or authorize the missing microscopic correspondence.
 
-These folders separate supplementary research from the main report deliverables. Historical commands, guards and implementations are preserved; no experiment was rerun during organization. All existing holdout exposures, failures and review states still apply.
+This folder separates supplementary research from the main report deliverables. Historical commands, guards and implementations are preserved; no experiment was rerun during organization. All existing holdout exposures, failures and review states still apply.
 
 ## Scientific records
 

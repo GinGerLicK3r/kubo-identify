@@ -1,10 +1,10 @@
 # Workflow and reproduction
 
-Users supply model, raw observable, structures, spectral coordinates and splits. Microscopic labels and structural evaluation remain independent until `build_discovery_dataset`. Tomography groups equal spectra with diverse geometry; arbitrary points cannot be grouped just because they share a Hamiltonian.
+Users supply the model, raw observable, structures, spectral coordinates and splits. Microscopic labels and structural evaluation remain independent until `build_discovery_dataset`. Tomography groups equal spectra with diverse geometry; arbitrary points cannot be grouped just because they share a Hamiltonian.
 
 1. `discovery.pipeline.build_discovery_dataset` returns flattened labels, structures, coordinates, group/split IDs and definition hashes.
 2. `discovery.tomography.tomograph_coefficients` operates on explicit grouped designs. Inspect ranks, conditions, residuals and subset stability; retain failures.
-3. `discovery.dependency.select_dependencies` uses named coefficient columns, a finite capped list and disjoint train/validation/final IDs. Missing selection means stop, not alter gates.
+3. `discovery.dependency.select_dependencies` uses named coefficient columns, a finite capped list and disjoint train/validation/final IDs. If selection is missing, stop without altering the gates.
 4. `discovery.pipeline.fit_smooth_coefficients` uses configured spline/transform paths and returns every rejected candidate. Scaling is train-only; selection uses validation.
 5. `results.formula.FormulaResult` records functions, structure order, complete provenance and `functional_learned` status; save through versioned JSON.
 6. Freeze before accessing reserved labels, then call `verify_on_new_models(result, ids, dataset_factory, freeze, exposure_sink)`. The factory provides independent labels, matching observable/structure definitions and `final` roles. Persist exposures and compare metrics with previously frozen criteria externally.

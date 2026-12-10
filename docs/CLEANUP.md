@@ -13,7 +13,7 @@ outside the repository. A verified local pre-cleanup ZIP is outside the reposito
 in the workspace's _cleanup_backups folder; it is not part of the published tree.
 
 All Q1 source modules, configs, and immutable outbox packets are retained.
-physics.py now contains only periodic_grid; geometry.py only occupied_projector.
+physics.py now contains only periodic_grid; geometry.py contains only occupied_projector.
 Those function ASTs match their frozen executed-source snapshots exactly.
 The old unrelated runner was replaced by run_support.py with the same process
 control helpers; run_task.py now registers Q1 tickets only. Historical preparation

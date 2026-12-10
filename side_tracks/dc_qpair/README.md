@@ -8,15 +8,15 @@ These folders separate supplementary research from the main report deliverables.
 
 Canonical historical implementations are in `scripts/` below. Use their compatibility entry points from the repository root; do not invoke the moved files directly. The loader preserves the original `__file__`, root discovery, module names and sibling imports.
 
-- [check_dc_chart_reduction.py](scripts/check_dc_chart_reduction.py) — entry point `python scripts/check_dc_chart_reduction.py`
-- [check_dc_qpair_bz.py](scripts/check_dc_qpair_bz.py) — entry point `python scripts/check_dc_qpair_bz.py`
-- [export_dc_chart.py](scripts/export_dc_chart.py) — entry point `python scripts/export_dc_chart.py`
-- [qpair_stencil.py](scripts/qpair_stencil.py) — entry point `python scripts/qpair_stencil.py`
-- [reduce_dc_chart.py](scripts/reduce_dc_chart.py) — entry point `python scripts/reduce_dc_chart.py`
-- [render_dc_chart.py](scripts/render_dc_chart.py) — entry point `python scripts/render_dc_chart.py`
-- [render_dc_mixed.py](scripts/render_dc_mixed.py) — entry point `python scripts/render_dc_mixed.py`
-- [run_dc_kubo_qpair.py](scripts/run_dc_kubo_qpair.py) — entry point `python scripts/run_dc_kubo_qpair.py`
-- [run_dc_qpair_av.py](scripts/run_dc_qpair_av.py) — entry point `python scripts/run_dc_qpair_av.py`
+- [check_dc_chart_reduction.py](scripts/check_dc_chart_reduction.py): entry point `python scripts/check_dc_chart_reduction.py`
+- [check_dc_qpair_bz.py](scripts/check_dc_qpair_bz.py): entry point `python scripts/check_dc_qpair_bz.py`
+- [export_dc_chart.py](scripts/export_dc_chart.py): entry point `python scripts/export_dc_chart.py`
+- [qpair_stencil.py](scripts/qpair_stencil.py): entry point `python scripts/qpair_stencil.py`
+- [reduce_dc_chart.py](scripts/reduce_dc_chart.py): entry point `python scripts/reduce_dc_chart.py`
+- [render_dc_chart.py](scripts/render_dc_chart.py): entry point `python scripts/render_dc_chart.py`
+- [render_dc_mixed.py](scripts/render_dc_mixed.py): entry point `python scripts/render_dc_mixed.py`
+- [run_dc_kubo_qpair.py](scripts/run_dc_kubo_qpair.py): entry point `python scripts/run_dc_kubo_qpair.py`
+- [run_dc_qpair_av.py](scripts/run_dc_qpair_av.py): entry point `python scripts/run_dc_qpair_av.py`
 
 ## Scientific records
 
@@ -29,4 +29,4 @@ Canonical historical implementations are in `scripts/` below. Use their compatib
 
 ## Historical execution requirements
 
-These are preserved research entry points, not an automatic rerun pipeline. Some prepare/package scripts refer to original handoff files or local temporary dependencies. Their saved output is the evidence of the completed task. A new execution must first reconcile its dependencies, frozen inputs and the accounted runner's task authorization. When capturing source for a new run, include both the legacy loader and the canonical implementation listed in the manifest.
+These are preserved research entry points, not an automatic sequence for rerunning experiments. Some prepare/package scripts refer to original handoff files or local temporary dependencies. Their saved output is the evidence of the completed task. A new execution must first reconcile its dependencies, frozen inputs and the accounted runner's task authorization. When capturing source for a new run, include both the legacy loader and the canonical implementation listed in the manifest.

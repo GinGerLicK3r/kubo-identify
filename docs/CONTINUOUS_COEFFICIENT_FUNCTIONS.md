@@ -7,7 +7,7 @@ targets compete under relative-L2 and stabilized pointwise-q95 validation.
 All three coefficients selected LOG_POSITIVE. Support guards enforce measured
 coordinate extrema, the fixed rectangle and the physical gap domain.
 
-All fixed numerical criteria passed. Fresh M9/M10 response errors have
+All fixed numerical criteria passed. Fresh M9/M10 response errors are
 0.205864215% equal-block RMS and 0.384592218% worst-block relative L2. This is
 READY_FOR_REVIEW, not analytical proof or scientific checkpoint acceptance.
 Read workflow/outbox/MITS_DC_T003R3/report.md for full metrics, failures of

@@ -2,7 +2,7 @@
 
 The original null-signal calibration and the signed-model revision are preserved as distinct results. A finite-sample calibration does not establish a bulk response or a learned universal identity.
 
-These folders separate supplementary research from the main report deliverables. Historical commands, guards and implementations are preserved; no experiment was rerun during organization. All existing holdout exposures, failures and review states still apply.
+This folder separates supplementary research from the main report deliverables. Historical commands, guards and implementations are preserved; no experiment was rerun during organization. All existing holdout exposures, failures and review states still apply.
 
 ## Code
 

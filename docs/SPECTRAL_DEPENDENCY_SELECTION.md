@@ -3,7 +3,7 @@
 The generic selector compares constant, first-coordinate, second-coordinate,
 and full two-coordinate spline classes for every coefficient. It reuses the
 T003R measured table and full-2D path, with a retained design condition <=1e4.
-Among validation-acceptable classes it chooses fewest raw coordinates, then
+Among validation-acceptable classes it chooses the fewest raw coordinates, then
 validation error, parameter count and larger smoothness for exact ties.
 
 The data selected C_plus(xi_plus), C_minus(xi_minus), and C_g(xi_plus,xi_minus).

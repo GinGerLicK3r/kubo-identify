@@ -31,7 +31,7 @@ From the repository root, check all packaged bytes and the static import closure
 python third_party/phu_phase5/verify_snapshot.py
 ```
 
-This check performs no imports of scientific code, labels, fits, or training.
+This check does not import scientific code, calculate labels, fit models, or run training.
 The package preparation script is a maintenance utility for rebuilding from the
 same extracted tree when the pinned Git objects are available. It refuses any
 source file that differs from the pinned commit.

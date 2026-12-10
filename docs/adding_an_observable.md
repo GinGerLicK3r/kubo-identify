@@ -4,7 +4,7 @@ Supply `HamiltonianModel` metadata, H and derivatives; the protocol has no fixed
 
 Implement `RawObservable.evaluate_pointwise(model, state, config)` returning raw scalar labels with the leading sample shape of `state.k`, and `tensor_metadata()` declaring kernel, tensor, frequency/momentum limits, symmetrization, occupations, units, chemical potential, broadening/temperature and extraction. See the [Q1 adapter](../src/qgeom/benchmarks/q1_two_band/observable.py) and [DC specification](../src/qgeom/observables/dc_conductivity.py). Do not import geometry, candidate libraries, learned functions or a final response identity into the backend.
 
-The public workflow uses actual implemented APIs:
+The public workflow uses these implemented APIs:
 
 ```python
 from qgeom.discovery.pipeline import (

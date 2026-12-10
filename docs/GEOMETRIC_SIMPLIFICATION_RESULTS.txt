@@ -4,7 +4,7 @@ Geometric simplification: staged pilot, 2026-12-01
 Outcome
 -------
 Exact partial geometric simplification succeeded. Three small ML approaches
-were actually trained and evaluated: transformer imitation, contrastive
+were trained and evaluated: transformer imitation, contrastive
 state/action matching, and reinforcement learning. None demonstrated an
 advantage over strong classical methods on the physical expressions tested.
 The full nonlinear answer is NOT yet reduced exclusively to g, Omega, T and
@@ -47,7 +47,7 @@ Scalar-expression tree cost fell from 285 to 185 under the recorded count_ops
 definition. This is classical coefficient collection, not an ML gain.
 22 of the 39 groups still contain explicit trace structures.
 
-An actual compact subgroup is
+A compact subgroup is
 
   (partial_i D)/(36 D) *
     [partial_h Omega_jk^{nu gamma}
@@ -90,7 +90,7 @@ q2^2                       15174 / 6014
 These count displayed arithmetic with each W kernel treated as one symbol;
 they are not measured solver speedups or complexity estimates for evaluating W.
 
-The explicit geometric bridge to the requested objects is
+The explicit geometric relation to the requested objects is
 
   C_{i,kj}^{ab} = Gamma_{i,kj}^{ab}
                  + i[T_{ikj}^{ab}+Gammatilde_{i,kj}^{ab}/2]

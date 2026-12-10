@@ -7,7 +7,7 @@ limits, the occupied-state preparation, the electromagnetic source and its
 contact/mixed derivatives. Separate magnetic dipole, electric quadrupole and
 transport contributions before interpreting a transverse finite-q current.
 
-One must resolve integration-by-parts equivalences, boundary terms, degeneracy,
+A bulk extension must resolve integration-by-parts equivalences, boundary terms, degeneracy,
 possible nonlocal terms and the order of frequency/wavevector/size limits.
 A proposed {g, Omega, partial g, partial Omega} library is a future hypothesis;
 this calibration proves neither its completeness nor uniqueness. No two-band

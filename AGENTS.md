@@ -1,3 +1,19 @@
+## Documentation and branch organization - 2026-12-10
+
+The user requested an Academic Humanizer pass on the repository READMEs and
+technical documentation, with scientific meaning and AI disclosures unchanged,
+followed by publication and organization of the twelve GitHub branches.
+The organized code is now maintained on main. The separate feature/phu-phase5
+branch retains the colleague's development history. Completed remote branch
+tips are preserved as archive/2026-12-10/<former-branch-name> tags; see
+GIT_GUIDE.md and docs/BRANCHES.md for the exact mapping and recovery commands.
+This supersedes the earlier instruction to publish only the deliverables branch
+and leave main unchanged. Preserve archive tags, colleague development, all
+scientific state, failed checks, exposure records and frozen evidence. Historical
+outbox packets, source snapshots and historical README/status records are not
+prose-editing targets. No new scientific computation is authorized by this work.
+Reports and slides remain excluded from the published code tree.
+
 ## Code-only publication correction - 2026-12-09
 
 The user clarified: GitHub is for organized project code, not copies of the

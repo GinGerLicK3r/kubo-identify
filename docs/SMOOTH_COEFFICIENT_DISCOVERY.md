@@ -85,7 +85,7 @@ stage's failed test records the prescribed scientific stop, not a successful
 selection. All failed candidate fits and original logs are retained.
 
 No selection freeze or post-freeze coefficient grid was produced. The report
-lists unavailable artifacts explicitly rather than creating a fake freeze
+lists unavailable artifacts explicitly rather than creating a fabricated freeze
 that could open the reserved-data gate. All candidate spline coefficient
 blocks and the training quadratic system are saved for review.
 

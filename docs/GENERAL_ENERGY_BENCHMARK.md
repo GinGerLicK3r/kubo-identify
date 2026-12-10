@@ -6,17 +6,17 @@ The expanded hybrid is more expressive than affine-ratio and fixed-D linear-nume
 
 ## What was tested
 
-Inputs are three raw band energies, centered by their mean. Independent coordinates are the first two centered energies divided by3, avoiding the linear dependency among all three. D=Egamma-Enu is TRANSFERRED from the previous PhySO result; it is not newly learned on these targets. Define S=Emu-Egamma and U=Emu-Enu for reporting only.
+Inputs are three raw band energies, centered by their mean. Independent coordinates are the first two centered energies divided by 3, avoiding the linear dependency among all three. D=Egamma-Enu is TRANSFERRED from the previous PhySO result; it is not newly learned on these targets. Define S=Emu-Egamma and U=Emu-Enu for reporting only.
 
 Seven main synthetic targets: U/D, 1/D^2, U^2/D^4, 1/(D*S), (U+2D)/(D^2*S^2), 1/[(D-1.5)^2+0.25], and exp(-D)/D^2. These deliberately test model classes, not unknown physics. The scalar resonance is merely an algebraic proxy and has no claim to being a complete optical response.
 
-Models: affine numerator/affine denominator (implicit SVD initialization plus nonlinear output refinement); fixed learned D and linear numerator (OLS); expanded hybrid P_degree<=3/[D^p Q_degree<=2], p<=4 and total denominator degree<=4; general rational P_degree<=3/Q_degree<=4 without D. The expanded hybrid tries48 structures, general rational20, restricted models1. Unequal search counts and timings are recorded, so this is not an equal-candidate comparison. General rational fitting uses an implicit homogeneous SVD and is not an optimized state-of-the-art baseline; noise comparisons are implementation-specific.
+Models: affine numerator/affine denominator (implicit SVD initialization plus nonlinear output refinement); fixed learned D and linear numerator (OLS); expanded hybrid P_degree<=3/[D^p Q_degree<=2], p<=4 and total denominator degree<=4; general rational P_degree<=3/Q_degree<=4 without D. The expanded hybrid tries 48 structures, general rational 20, and the restricted models 1. Unequal search counts and timings are recorded, so this is not an equal-candidate comparison. General rational fitting uses an implicit homogeneous SVD and is not an optimized state-of-the-art baseline; noise comparisons are implementation-specific.
 
 This experiment performs no new neural training. It tests the usefulness and limits of a previously learned denominator within algebraic model search. It cannot establish that a neural network beats ordinary rational regression.
 
-Three training seeds;160 training and100 validation spectra each. Adjacent gaps0.6..2.4, common offsets-1..1. Noise is independent Gaussian with RMS0.1% of training/validation label RMS. All final errors compare predictions against CLEAN target functions. Models chosen within10% of the best validation error (floor1e-9), then by parameter-count-plus-power complexity. Final models frozen before final tests.
+Three training seeds use 160 training and 100 validation spectra each. Adjacent gaps are 0.6..2.4, with common offsets -1..1. Noise is independent Gaussian with RMS 0.1% of training/validation label RMS. All final errors compare predictions against CLEAN target functions. Models are chosen within 10% of the best validation error (floor 1e-9), then by parameter-count-plus-power complexity. Final models are frozen before final tests.
 
-Fresh final audit uses300 spectra per split: large gaps2.7..4.2, small gaps0.2..0.5, plus in-range gaps and common shifts. No refitting. Exact symbolic recovery is checked after freezing by rationalizing successful noiseless coefficients (max denominator10000) and exact symbolic cancellation against the synthetic truth. Original benchmark and fixed-denominator fitting correction are preserved. The corrected run used initial exposed tests; all main results below use a new final audit.
+The fresh final audit uses 300 spectra per split: large gaps 2.7..4.2, small gaps 0.2..0.5, plus in-range gaps and common shifts. No refitting. Exact symbolic recovery is checked after freezing by rationalizing successful noiseless coefficients (max denominator 10000) and exact symbolic cancellation against the synthetic truth. The original benchmark and fixed-denominator fitting correction are preserved. The corrected run used initial exposed tests; all main results below use a new final audit.
 
 ## Final results
 
@@ -81,11 +81,11 @@ Median errors over three seeds; errors below are relative L2, not percentages.
 | exponential_control | 0.001 | expanded_hybrid | 1.24571 | 0.0171203 | 0 |
 | exponential_control | 0.001 | general_rational | 1.24571 | 0.384306 | 0 |
 
-All six main rational targets are recovered exactly in3/3 noiseless runs by both expanded hybrid and general rational search. Worst larger-gap error among noiseless hybrid rational runs is1.25e-14. Small-gap tests are more sensitive; their full errors are in the table.
+All six main rational targets are recovered exactly in 3/3 noiseless runs by both expanded hybrid and general rational search. The worst larger-gap error among noiseless hybrid rational runs is 1.25e-14. Small-gap tests are more sensitive; their full errors are in the table.
 
 ## Explicit transferred-factor failure
 
-After the main results, a separate challenge was frozen without changing any algorithm parameters: 1/S^4, where S is different from transferred D. It uses new spectra with all seeds offset by170000. This challenge was added to test a suspected limitation, not to retune a model.
+After the main results, a separate challenge was frozen without changing any algorithm parameters: 1/S^4, where S is different from transferred D. It uses new spectra with all seeds offset by 170000. This challenge was added to test a suspected limitation, not to retune a model.
 
 | Noise | Method | Median larger-gap error | Exact recoveries /3 |
 |---|---|---:|---:|
@@ -98,7 +98,7 @@ After the main results, a separate challenge was frozen without changing any alg
 | 0.001 | expanded_hybrid | 4.88401 | 0 |
 | 0.001 | general_rational | 4.88401 | 0 |
 
-The hybrid residual denominator is limited to degree2; multiplying it by powers of the wrong transferred D cannot represent 1/S^4 within these degree bounds. General rational degree4 can and recovers it noiselessly. Under noise both searches can select unstable extrapolants. Extending the hybrid to discover multiple reusable factors is a future task, not a demonstrated capability.
+The hybrid residual denominator is limited to degree 2; multiplying it by powers of the wrong transferred D cannot represent 1/S^4 within these degree bounds. General rational degree 4 can and recovers it noiselessly. Under noise both searches can select unstable extrapolants. Extending the hybrid to discover multiple reusable factors is a future task, not a demonstrated capability.
 
 ## Practical interpretation
 
@@ -106,6 +106,6 @@ Use the expanded hybrid when independent evidence supports reusable denominator 
 
 ## Evidence and accounting
 
-New accounted runtime 7.197285 seconds including the corrected rerun and fresh audit. Project cumulative 2156.892450/3000 seconds; 843.107550 remain. Fast runtime reflects small linear algebra problems and reuse of the learned factor, not new neural training. No slides updated.
+New accounted runtime is 7.197285 seconds including the corrected rerun and fresh audit. Project cumulative use is 2156.892450/3000 seconds; 843.107550 remain. Fast runtime reflects small linear algebra problems and reuse of the learned factor, not new neural training. No slides were updated.
 
 Source: scripts/benchmark_general_energy.py, scripts/audit_general_energy.py, scripts/challenge_general_energy.py. Plans: workflow/work/GENERAL_ENERGY_BENCH/. Frozen corrected models and formulas: workflow/work/GENERAL_ENERGY_BENCH_V2/bench-02/. Final main metrics: workflow/work/GENERAL_ENERGY_AUDIT/audit-01/. Challenge: workflow/work/GENERAL_ENERGY_CHALLENGE/challenge-01/. All test seeds are now exposed.

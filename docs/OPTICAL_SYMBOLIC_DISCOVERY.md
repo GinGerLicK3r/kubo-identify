@@ -42,8 +42,8 @@ grids and five frequencies. These sets are now exposed permanently.
 
 Thirteen synthetic/contract tests and four post-freeze existing Q1/DC/Xiang/optical
 smokes passed. Pre-freeze smoke checks reused saved results to avoid regenerating
-microscopic labels. Actual tiny raw smokes ran only after the prospective stages;
-no full old calibration was rerun. The task used 45.916013800073415 accounted
+microscopic labels. The small raw smoke checks ran only after the prospective stages;
+no full previous calibration was rerun. The task used 45.916013800073415 accounted
 seconds, bringing cumulative consumption to 708.8632171001938/900 seconds.
 
 ## Generic API
@@ -73,6 +73,6 @@ examined fits, `search.frontier` the four-objective frontier. SciPy supplies SVD
 already-installed SymPy supplies exact post-fit cancellation/factoring.
 
 Searches in the budget-managed checkout must use the accounted runner. The return
-contains the actually executed commands and exact source snapshots; it is not
+contains the commands that were executed and exact source snapshots; it is not
 authorization to replay completed stages. No analytical verification, new task,
 retuning or GitHub push was performed or authorized.

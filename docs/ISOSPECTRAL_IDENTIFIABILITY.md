@@ -49,7 +49,7 @@ at matched points have N256/N128 ratios 0.24999, 0.24989, 0.24990, and 0.24954.
 This supports second-order finite-difference error as the dominant error in
 this pilot. It does not establish an exact continuum identity by learning.
 
-The four held-out geometries times six spectral profiles give 24 full-grid
+Combining the four held-out geometries with six spectral profiles gives 24 full-grid
 tests: RMS of per-case relative response errors **0.0652711%**, worst case
 **0.104097%**. Every case meets the 1% goal. All coefficient goals pass.
 The analytical identity, used only after freezing for diagnosis, agrees with

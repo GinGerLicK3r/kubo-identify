@@ -4,7 +4,7 @@ XIANG_FF_T001 version 2.0 implements the supplied microscopic density-matrix
 Eqs. (5)-(7) in the globally insulating two-band sector. It adds an explicit
 band-harmonic response and an independent orbital Liouville solve, plus generic
 complex-to-real harmonic helpers. The prescribed projector geometry and bare
-velocity columns meet raw labels only in the existing dataset/tomography APIs.
+velocity columns are combined with raw labels only in the existing dataset/tomography APIs.
 
 The fixed calibration contains three 24 by 24 periodic models, three subgap
 frequencies per model and two symmetric tensor projections. Local tomography

@@ -140,7 +140,7 @@ error; their success does not imply success of every response block.
 Ten generic integrity/regression tests passed. All 1,228 six-channel tomography
 cases passed rank, conditioning, reconstruction and subset-stability gates.
 All rejected fits, including an ill-conditioned zero-penalty fit and a
-nonfinite Hall log candidate, are retained. No setting was changed after results.
+nonfinite Hall log candidate, are retained. No setting was changed after the results were obtained.
 
 `OPTICAL_FUNCTION_SELECTION_FREEZE.json` records the validation-selected models.
 It is retained evidence of an unsuccessful transfer experiment, not an accepted

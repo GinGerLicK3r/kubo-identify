@@ -2,7 +2,7 @@
 
 This note derives geometric building blocks from the map from momentum to an
 occupied state. The purpose is to generate and reduce the response dictionary
-using differential geometry and algebra, before asking a regression to determine
+using differential geometry and algebra, before using regression to determine
 spectral coefficients. It does not infer geometry from a literature search or
 claim that numerical agreement proves an identity.
 
@@ -44,7 +44,7 @@ determined by the speed. The quantum metric uses a sphere metric scaled by
 \(1/4\); the convention above keeps \(\kappa\) explicitly tied to the unit
 Bloch sphere to avoid a curvature-normalization ambiguity.
 
-Differentiate these three equations rather than inventing higher geometric
+Differentiate these three equations to obtain higher geometric
 features:
 
 \[

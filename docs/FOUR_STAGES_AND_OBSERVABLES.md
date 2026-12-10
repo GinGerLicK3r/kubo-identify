@@ -55,7 +55,7 @@ The five deterministic software demos are `q1`, `dc`, `sparse`, `function` and
 `rational`. They exercise reusable components; they do not replay the four full
 scientific experiments. All five demos and both saved-evidence readers passed
 from a Git-only export in the [publication check](../workflow/outbox/QGEOM_EXAMPLES_PUBLICATION_20261021/report.md).
-The earlier 28-test core result is also recorded. This documentation publication
+The earlier 28-test core result is also recorded. This documentation
 reuses those results because the numerical source is unchanged.
 
 Historical Q1 neural/MultKAN code needs both optional dependency groups

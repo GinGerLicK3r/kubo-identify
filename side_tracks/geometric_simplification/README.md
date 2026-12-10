@@ -1,6 +1,6 @@
 # Geometric representation and learning pilots
 
-Exact representation changes and transformer, contrastive and policy-gradient pilots. The saved results do not demonstrate an ML advantage over the classical methods, a complete g/Omega/T reduction, or a new validated Kubo identity. The final nonlinear exports use the manuscript Q/C signs and swapped band labels.
+This folder contains exact representation changes and transformer, contrastive and policy-gradient pilots. The saved results do not demonstrate an ML advantage over the classical methods, a complete g/Omega/T reduction, or a new validated Kubo identity. The final nonlinear exports use the manuscript Q/C signs and swapped band labels.
 
 These folders separate supplementary research from the main report deliverables. Historical commands, guards and implementations are preserved; no experiment was rerun during organization. All existing holdout exposures, failures and review states still apply.
 

@@ -2,7 +2,7 @@
 
 The earlier fixed-momentum supplied-library and smooth coefficient-learning comparison is retained as a separate pilot. Its in-domain interpolation result is not an extrapolation or universal-recovery claim.
 
-These folders separate supplementary research from the main report deliverables. Historical commands, guards and implementations are preserved; no experiment was rerun during organization. All existing holdout exposures, failures and review states still apply.
+This folder separates supplementary research from the main report deliverables. Historical commands, guards and implementations are preserved; no experiment was rerun during organization. All existing holdout exposures, failures and review states still apply.
 
 ## Code
 

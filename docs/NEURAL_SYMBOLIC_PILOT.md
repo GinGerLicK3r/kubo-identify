@@ -1,12 +1,12 @@
 # Neural symbolic regression pilot
 
-Only PhySO ran. Sym-Q and MOSAIC-SR remain blocked by unavailable trained assets. No slides updated.
+Only PhySO ran. Sym-Q and MOSAIC-SR remain blocked by unavailable trained assets. No slides were updated.
 
 ## Method
 
 Official PhySO 1.1.11: 64-unit recurrent policy, arithmetic trees (+,-,*,/), two trainable constants, dimensional constraints, maximum length 15, batch 128, two CPU threads, 175 seconds per channel. Inputs: five raw energies; no gaps or rational templates supplied. One seed.
 
-Independent microscopic static interband Hall q2 pair labels at ONE fixed five-band projector geometry. Channels are Hessian sensitivity, slope sensitivity, and base response. This is neither full conductivity nor all-47 recovery. Labels normalized by training RMS.
+Independent microscopic static interband Hall q2 pair labels at ONE fixed five-band projector geometry. Channels are Hessian sensitivity, slope sensitivity, and base response. This is neither full conductivity nor all-47 recovery. Labels were normalized by training RMS.
 
 Train: 96 spectra; validation: 80 spectra; independently varied adjacent gaps [0.35,2.7], common offsets [-0.9,0.9]. Selected formulas were saved before testing on 160 spectra with gaps [2.8,4.5] and offsets [-4,4]. Thus held-out testing changes BOTH gaps and common energy shift; it does not test new geometry.
 

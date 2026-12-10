@@ -1,9 +1,9 @@
 # Coefficient tomography and smooth energy dependence (T003R)
 
 MITS_DC_T003R separates coefficient identifiability from functional learning.
-Eight fixed local Hermitian current jets at each spectrum yield three coefficients
-through unregularized overdetermined inversion of independently computed matrix
-Kubo labels against velocity squares and projector metric. A generic cubic tensor
+At each spectrum, eight fixed local Hermitian current jets yield three coefficients.
+These are obtained by unregularized overdetermined inversion of independently
+computed matrix Kubo labels against velocity squares and projector metric. A generic cubic tensor
 spline learns only the resulting coefficient table using raw individual energies
 and the ticket's internal asinh coordinate warp.
 

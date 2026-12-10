@@ -124,7 +124,7 @@ coefficients = original_coefficients(network, raw, freeze['scales'])
 prediction = predict(network, raw, geometry, freeze['scales'])
 ```
 
-The actually executed PowerShell commands were:
+The executed PowerShell commands were:
 
 ```powershell
 & 'C:\Users\goose\AppData\Local\Programs\Python\Python313\python.exe' -B scripts\run_task.py --task Q1_2B_NN001 --phase controls

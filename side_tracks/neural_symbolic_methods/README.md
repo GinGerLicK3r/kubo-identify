@@ -1,8 +1,8 @@
 # Additional symbolic-regression methods
 
-PhySO, PSE, Sym-Q availability/comparison and general-energy pilots. These are distinct from the report's direct rational reconstruction and neural distillation. Availability limits, unsuccessful recoveries and failed extrapolation remain part of the saved evidence.
+This folder contains PhySO, PSE, Sym-Q availability/comparison and general-energy pilots. These are distinct from the report's direct rational reconstruction and neural distillation. Availability limits, unsuccessful recoveries and failed extrapolation remain part of the saved evidence.
 
-These folders separate supplementary research from the main report deliverables. Historical commands, guards and implementations are preserved; no experiment was rerun during organization. All existing holdout exposures, failures and review states still apply.
+This folder separates supplementary research from the main report deliverables. Historical commands, guards and implementations are preserved; no experiment was rerun during organization. All existing holdout exposures, failures and review states still apply.
 
 ## Code
 

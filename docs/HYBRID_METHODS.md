@@ -35,10 +35,10 @@ Headers identify Phu's contribution, source commit
 `82601666d111b70e87805df7a5553cbe5b177708`, original paths and hashes. Their original
 `[M]`/`[H]` convention references belong to that commit's `docs/notes/CONVENTIONS.md`.
 In code, for example, `g_ab=Tr[(d_a P)(d_b P)]/2`,
-`Omega_ab=i Tr[P(d_a P)(d_b P)-P(d_b P)(d_a P)]`, and `T` is the cyclicly averaged
+`Omega_ab=i Tr[P(d_a P)(d_b P)-P(d_b P)(d_a P)]`, and `T` is the cyclically averaged
 imaginary third-order projector form. No normal-frame quantities were added.
 
-The bridge exposes
+The common representation gives
 
 \[
 X_\ell=G_{j(\ell)}E_\ell,
@@ -123,7 +123,7 @@ meets the intended scientific question, and keep the supplied-dictionary fit as
 a control. The narrower dictionary method remains valuable inside that framework.
 
 The remaining bottleneck for higher-order free-function discovery is designing
-independent geometric probes at fixed **all relevant energy derivatives**, while
+independent geometric probes with **all relevant energy derivatives** fixed, while
 keeping the resulting coordinate dimension manageable. This is a design problem
 that more samples or a larger neural network alone do not resolve.
 

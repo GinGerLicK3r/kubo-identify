@@ -8,7 +8,7 @@ These folders separate supplementary research from the main report deliverables.
 
 Canonical historical implementations are in `scripts/` below. Use their compatibility entry points from the repository root; do not invoke the moved files directly. The loader preserves the original `__file__`, root discovery, module names and sibling imports.
 
-- [verify_symbolic_smokes.py](scripts/verify_symbolic_smokes.py) — entry point `python scripts/verify_symbolic_smokes.py`
+- [verify_symbolic_smokes.py](scripts/verify_symbolic_smokes.py): entry point `python scripts/verify_symbolic_smokes.py`
 
 ## Scientific records
 
@@ -20,4 +20,4 @@ Original archived returns remain under `workflow/outbox/`: OPTICAL_T001, OPTICAL
 
 ## Historical execution requirements
 
-These are preserved research entry points, not an automatic rerun pipeline. Some prepare/package scripts refer to original handoff files or local temporary dependencies. Their saved output is the evidence of the completed task. A new execution must first reconcile its dependencies, frozen inputs and the accounted runner's task authorization. When capturing source for a new run, include both the legacy loader and the canonical implementation listed in the manifest.
+These are preserved research entry points, not an automatic sequence for rerunning experiments. Some prepare/package scripts refer to original handoff files or local temporary dependencies. Their saved output is the evidence of the completed task. A new execution must first reconcile its dependencies, frozen inputs and the accounted runner's task authorization. When capturing source for a new run, include both the legacy loader and the canonical implementation listed in the manifest.

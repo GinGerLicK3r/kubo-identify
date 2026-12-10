@@ -32,7 +32,7 @@ Coefficient extraction is ordinary finite polynomial convolution. For each scala
 
 Take alpha=gamma=nu, beta=mu different from nu, p=s u. In this paragraph E,M,C and W refer to precisely these bands. The two inner overlaps first become nonzero at order st. Their product is -st times the ordered return e_v^(nu mu) e_u^(mu nu). The closing vertex at zero displacement is v_a^nu. If u=v=x this return is the band-resolved metric g_xx^(nu mu). The part where both remaining derivatives land on the scalar W contributes +v_a^nu g_xx^(nu mu) times [s^2]W, [st]W or [t^2]W, respectively. Add the exchanged ordering separately. Derivatives on the vertex or the return add other chart terms.
 
-For example the f''(epsilon^mu) term of [s^2]W in this ordering gives
+For example, the f''(epsilon^mu) term of [s^2]W in this ordering gives
 \[
  - v_a^\nu g_{xx}^{\nu\mu}\,
  \frac{ f''(\epsilon^\mu)(v_x^\mu)^2}{2(2i\eta)}

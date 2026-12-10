@@ -8,14 +8,14 @@ These folders separate supplementary research from the main report deliverables.
 
 Canonical historical implementations are in `scripts/` below. Use their compatibility entry points from the repository root; do not invoke the moved files directly. The loader preserves the original `__file__`, root discovery, module names and sibling imports.
 
-- [check_flat_optical.py](scripts/check_flat_optical.py) — entry point `python scripts/check_flat_optical.py`
-- [check_harmonic_current.py](scripts/check_harmonic_current.py) — entry point `python scripts/check_harmonic_current.py`
-- [flat_algebra_admin.py](scripts/flat_algebra_admin.py) — entry point `python scripts/flat_algebra_admin.py`
-- [flat_optical_admin.py](scripts/flat_optical_admin.py) — entry point `python scripts/flat_optical_admin.py`
-- [harmonic_pilot_admin.py](scripts/harmonic_pilot_admin.py) — entry point `python scripts/harmonic_pilot_admin.py`
-- [prove_flat_optical.py](scripts/prove_flat_optical.py) — entry point `python scripts/prove_flat_optical.py`
-- [run_flat_optical.py](scripts/run_flat_optical.py) — entry point `python scripts/run_flat_optical.py`
-- [run_harmonic_pilot.py](scripts/run_harmonic_pilot.py) — entry point `python scripts/run_harmonic_pilot.py`
+- [check_flat_optical.py](scripts/check_flat_optical.py): entry point `python scripts/check_flat_optical.py`
+- [check_harmonic_current.py](scripts/check_harmonic_current.py): entry point `python scripts/check_harmonic_current.py`
+- [flat_algebra_admin.py](scripts/flat_algebra_admin.py): entry point `python scripts/flat_algebra_admin.py`
+- [flat_optical_admin.py](scripts/flat_optical_admin.py): entry point `python scripts/flat_optical_admin.py`
+- [harmonic_pilot_admin.py](scripts/harmonic_pilot_admin.py): entry point `python scripts/harmonic_pilot_admin.py`
+- [prove_flat_optical.py](scripts/prove_flat_optical.py): entry point `python scripts/prove_flat_optical.py`
+- [run_flat_optical.py](scripts/run_flat_optical.py): entry point `python scripts/run_flat_optical.py`
+- [run_harmonic_pilot.py](scripts/run_harmonic_pilot.py): entry point `python scripts/run_harmonic_pilot.py`
 
 ## Scientific records
 
@@ -28,4 +28,4 @@ Original archived returns remain under `workflow/outbox/`: QGEOM_EFIELD35_PILOT_
 
 ## Historical execution requirements
 
-These are preserved research entry points, not an automatic rerun pipeline. Some prepare/package scripts refer to original handoff files or local temporary dependencies. Their saved output is the evidence of the completed task. A new execution must first reconcile its dependencies, frozen inputs and the accounted runner's task authorization. When capturing source for a new run, include both the legacy loader and the canonical implementation listed in the manifest.
+These are preserved research entry points, not an automatic sequence for rerunning experiments. Some prepare/package scripts refer to original handoff files or local temporary dependencies. Their saved output is the evidence of the completed task. A new execution must first reconcile its dependencies, frozen inputs and the accounted runner's task authorization. When capturing source for a new run, include both the legacy loader and the canonical implementation listed in the manifest.

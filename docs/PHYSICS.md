@@ -105,8 +105,8 @@ Each distinct nonempty support is refitted by unpenalized least squares,
 then coefficients are converted back to original units (`beta_j=b_j/s_j`).
 
 A candidate support is acceptable if both H5 and H6 have relative L2 <1%.
-Select smallest cardinality, then smallest equal-Hamiltonian aggregate error,
-then larger first lambda for ties within 1e-12. One full OLS and 11 Ridge
+Select the smallest cardinality, then the smallest equal-Hamiltonian aggregate error,
+then the larger first lambda for ties within 1e-12. One full OLS and 11 Ridge
 baselines are reported separately. Seven nonempty support refits were reached.
 Source coefficients are inspected only after selection is frozen. T006 reads
 the exact original frozen vector, performs no fitting, and exposes H7/H8 once.

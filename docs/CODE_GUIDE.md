@@ -18,7 +18,7 @@ Start with `python -m qgeom demo function` and
 3. Call `select_dependencies`. Compare an explicit list of coordinate choices on
    validation data. In the example, the coefficient depends on `x`, not `y`.
 4. Call `fit_smooth_coefficients`, create a `FormulaResult`, and use `predict`.
-   The example also serializes the result and checks that predictions survive.
+   The example also serializes the result and checks that predictions are preserved.
 
 The other examples use the same command interface:
 

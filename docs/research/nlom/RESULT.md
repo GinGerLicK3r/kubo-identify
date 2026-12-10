@@ -69,13 +69,13 @@ remaining: 250.008231699832 s. No budget reset or increase.
 Peak measured subprocess memory: 73572352 bytes, below the
 advisory 2 GiB target. CPU, two numerical threads, one worker; no installs or agents.
 
-See REPRODUCTION.md for the actually executed wrapper command and its expected
+See REPRODUCTION.md for the executed wrapper command and its expected
 failed nonvacuity outcome, not an unexecuted claim of successful reproduction.
 Exact argv/environment, Python/NumPy/SciPy/BLAS configuration, stdout/traceback,
 source/configuration/model hashes, staged/committed diffs, immutable chronology,
 ledger prefix verification and live state are included. Scientific source bytes
-match the pre-calculation construction freeze. Packaging performs I/O and summary
-of saved scalars only, with no new scientific calculations.
+match the pre-calculation construction freeze. Packaging performs I/O and summarizes
+saved scalars only, with no new scientific calculations.
 
 ## Scope and stop
 

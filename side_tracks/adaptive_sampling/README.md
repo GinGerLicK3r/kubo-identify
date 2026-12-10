@@ -8,13 +8,13 @@ These folders separate supplementary research from the main report deliverables.
 
 Canonical historical implementations are in `scripts/` below. Use their compatibility entry points from the repository root; do not invoke the moved files directly. The loader preserves the original `__file__`, root discovery, module names and sibling imports.
 
-- [adaptive_kubo_sampling.py](scripts/adaptive_kubo_sampling.py) — entry point `python scripts/adaptive_kubo_sampling.py`
-- [adaptive_q2_l1.py](scripts/adaptive_q2_l1.py) — entry point `python scripts/adaptive_q2_l1.py`
-- [adaptive_q2_sampling.py](scripts/adaptive_q2_sampling.py) — entry point `python scripts/adaptive_q2_sampling.py`
-- [audit_adaptive_online.py](scripts/audit_adaptive_online.py) — entry point `python scripts/audit_adaptive_online.py`
-- [plot_adaptive_sampling.py](scripts/plot_adaptive_sampling.py) — entry point `python scripts/plot_adaptive_sampling.py`
-- [refit_q2_sampling_l1.py](scripts/refit_q2_sampling_l1.py) — entry point `python scripts/refit_q2_sampling_l1.py`
-- [report_q2_sampling.py](scripts/report_q2_sampling.py) — entry point `python scripts/report_q2_sampling.py`
+- [adaptive_kubo_sampling.py](scripts/adaptive_kubo_sampling.py): entry point `python scripts/adaptive_kubo_sampling.py`
+- [adaptive_q2_l1.py](scripts/adaptive_q2_l1.py): entry point `python scripts/adaptive_q2_l1.py`
+- [adaptive_q2_sampling.py](scripts/adaptive_q2_sampling.py): entry point `python scripts/adaptive_q2_sampling.py`
+- [audit_adaptive_online.py](scripts/audit_adaptive_online.py): entry point `python scripts/audit_adaptive_online.py`
+- [plot_adaptive_sampling.py](scripts/plot_adaptive_sampling.py): entry point `python scripts/plot_adaptive_sampling.py`
+- [refit_q2_sampling_l1.py](scripts/refit_q2_sampling_l1.py): entry point `python scripts/refit_q2_sampling_l1.py`
+- [report_q2_sampling.py](scripts/report_q2_sampling.py): entry point `python scripts/report_q2_sampling.py`
 
 ## Saved summaries
 
@@ -22,4 +22,4 @@ Canonical historical implementations are in `scripts/` below. Use their compatib
 
 ## Historical execution requirements
 
-These are preserved research entry points, not an automatic rerun pipeline. Some prepare/package scripts refer to original handoff files or local temporary dependencies. Their saved output is the evidence of the completed task. A new execution must first reconcile its dependencies, frozen inputs and the accounted runner's task authorization. When capturing source for a new run, include both the legacy loader and the canonical implementation listed in the manifest.
+These are preserved research entry points, not an automatic sequence for rerunning experiments. Some prepare/package scripts refer to original handoff files or local temporary dependencies. Their saved output is the evidence of the completed task. A new execution must first reconcile its dependencies, frozen inputs and the accounted runner's task authorization. When capturing source for a new run, include both the legacy loader and the canonical implementation listed in the manifest.

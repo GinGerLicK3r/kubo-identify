@@ -5,8 +5,8 @@ The validation-selected model is a 3 -> 32 -> 32 -> 4 SiLU MLP (1,316
 trainable parameters), seed 1202102. Its final fresh-test in-domain response
 error is 0.1428%; the two energy-dependent coefficient
 channels have joint error 0.3181%.
-Longer quasi-Newton optimization produced the clearest improvement. Extra
-layers/width and residual blocks did not consistently improve this benchmark.
+Longer quasi-Newton optimization produced the clearest improvement. Additional
+layers, greater width and residual blocks did not consistently improve this benchmark.
 This is a two-seed pilot, not a statistically established architecture ranking.
 
 What the network learns

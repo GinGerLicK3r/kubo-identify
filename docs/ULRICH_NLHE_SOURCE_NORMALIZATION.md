@@ -22,7 +22,7 @@ crop of PDF page 11, coordinates (35,548,575,599) points. No main Eq. (4),
 Table I, or geometric formula was opened or used. A TeX label-name inventory
 and neighboring prose after the two raw equations were encountered; the latter
 mentions geometric terminology and a comparison to other literature, but no
-geometric formula or coefficient was read. This exposure is logged, not hidden.
+geometric formula or coefficient was read. This exposure is logged.
 The entire downloaded paper is quarantined outside the production source.
 
 ## Microscopic equation and sign

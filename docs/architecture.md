@@ -1,6 +1,6 @@
 # Architecture
 
-The generic library knows numerical and physical interfaces; benchmark adapters define papers, Hamiltonian families and experimental policy.
+The generic library provides numerical and physical interfaces; benchmark adapters specify paper conventions, Hamiltonian families and experimental policy.
 
 ```mermaid
 flowchart TD

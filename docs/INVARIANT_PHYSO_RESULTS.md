@@ -14,7 +14,7 @@ Geometry fits use 80 contexts for each derivative channel and 1170 for the base 
 
 ## Pure PhySO
 
-Official PhySO 1.1.11, one 128-unit recurrent layer, batch128, maximum31 tokens, six dimensionless constants, arithmetic operators only, 270-second search allowance per group, one seed per group. Constant optimization uses LBFGS. Derivative searches stopped early. Rationalization for successful candidates was frozen before test access (denominator limit4000); raw and rounded errors are separately retained.
+Official PhySO 1.1.11 uses one 128-unit recurrent layer, batch size 128, a maximum of 31 tokens, six dimensionless constants, arithmetic operators only, a 270-second search allowance per group, and one seed per group. Constant optimization uses LBFGS. Derivative searches stopped early. Rationalization for successful candidates was frozen before test access (denominator limit 4000); raw and rounded errors are separately retained.
 
 | Coefficient group | Validation | Gap-only | Shift-only | Combined | Selected contribution, new geometry |
 |---|---:|---:|---:|---:|---:|
@@ -57,7 +57,7 @@ For the slope channel the second nonzero column is derivative_k Omega_ij with co
 
 ## Hybrid using the learned denominator
 
-The reciprocal coefficient found by PhySO gives D=Egamma-Enu. We then hypothesize each separated coefficient has form (a0+sum_n a_n z_n)/D and fit the numerator coefficients by least squares. This linear-numerator/shared-denominator restriction is supplied by us and tested, not discovered by unrestricted PhySO. All 251 nonzero coefficients across the three channels are exported. No held-out refitting.
+The reciprocal coefficient found by PhySO gives D=Egamma-Enu. We then hypothesize that each separated coefficient has the form (a0+sum_n a_n z_n)/D and fit the numerator coefficients by least squares. This linear-numerator/shared-denominator restriction is supplied by us and tested, not discovered by unrestricted PhySO. All 251 nonzero coefficients across the three channels are exported. No held-out refitting.
 
 | Channel | Coefficient held-out relative L2 | Full channel response on fresh geometry | Nonzero coefficients |
 |---|---:|---:|---:|

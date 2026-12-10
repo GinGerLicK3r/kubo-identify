@@ -15,7 +15,7 @@ The repair reused all eleven selected T007S candidates. Stable evaluations
 reproduce the original 128-row predictions exactly. It read the 256 existing
 T006 calibration/validation tensor blocks and checked both y;xx and x;yy:
 512 blocks and 16,384 predicted values. All original response gates pass.
-Worst relative L2 is 8.47099924510209e-11, below 1e-8. Reprojecting saved raw
+The worst relative L2 is 8.47099924510209e-11, below 1e-8. Reprojecting saved raw
 tensors reproduces saved Hall and Ohmic tensors exactly.
 
 Fine-versus-Richardson sensitivity is recorded separately; its largest RMS is
@@ -31,6 +31,6 @@ predictions. IDs 128..159 remain closed.
 The task used 5.333257600024808 accounted seconds. Cumulative usage is
 883.9636284001009 / 900 seconds. The new freeze and return are under
 `workflow/outbox/ULRICH_NLHE_T007S_CACHE_REPAIR/`; the old task remains
-`NUMERICAL_IMPLEMENTATION_INCONCLUSIVE`. New status is
+`NUMERICAL_IMPLEMENTATION_INCONCLUSIVE`. The new status is
 `CANDIDATE_FROZEN_ON_EXPOSED_DATA`, awaiting review. This is not prospective
 validation, an analytical identity or exact constant recovery.
